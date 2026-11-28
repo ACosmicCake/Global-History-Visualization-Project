@@ -114,7 +114,7 @@
   #pinlist .d { grid-column: 2; font: 11px var(--f-mono); color: var(--muted); }
   #pinlist h3 { margin: 8px 0 2px 6px; font: 600 11px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
   #list-btn, #world-btn { flex: none; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; font-size: 11px; color: var(--soft); }
-  .p-share { cursor: pointer; background: transparent; }
+  .p-share, .p-here { cursor: pointer; background: transparent; }
   .p-where small { display: block; font-size: 12px; color: var(--muted); }
   .rel .because { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
   .mw-h { margin: 8px 0 4px; font-size: 11px; color: var(--muted); }
@@ -471,6 +471,8 @@
   .phone-only { display: none !important; }
   @media (max-width: 760px) {
     .phone-only { display: inline-flex !important; }
+    .desk-only { display: none !important; }
+    #hint .phone-only { display: inline !important; }
     #masthead { gap: 8px; }
     .brand { align-items: center; gap: 6px; }
     .brand h1 { font-size: 21px; }
@@ -554,7 +556,7 @@
 <div id="empty" class="glass" hidden><p id="empty-text"></p><div id="empty-near"></div><button id="empty-btn">Show the whole period</button></div>
 <div id="planet-ring" hidden aria-hidden="true"></div>
 <button id="cue" class="glass" hidden></button>
-<div id="hint" class="glass">Drag to rotate · scroll or pinch to zoom · click a pin to read its record</div>
+<div id="hint" class="glass">Drag to rotate · scroll or pinch to zoom · click a pin to read its record<span class="desk-only"> · right-click a place for its history</span><span class="phone-only"> · hold a place for its history</span></div>
 
 <section id="panel" class="glass" hidden aria-label="Record" tabindex="-1"></section>
 <dialog id="welcome" class="glass" aria-labelledby="welcome-title"></dialog>

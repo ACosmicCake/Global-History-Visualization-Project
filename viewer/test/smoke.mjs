@@ -174,6 +174,21 @@ async function run(name, opts, budget) {
   const world = await page.evaluate(() => ({ title: document.querySelector('#pinlist h2')?.textContent, regions: document.querySelectorAll('#pinlist h3').length, rows: document.querySelectorAll('#pinlist button[data-id]').length }));
   check(world.title?.startsWith('Around the world in 1500') && world.regions >= 6 && world.rows <= world.regions * 2, `around the world at 1500 lists records from ${world.regions} regions`);
   await page.click('#pinlist h2 button');
+  // What happened here: right-click Rome (on a phone, a long-press does the same) lists records near it from more than
+  // one era, draws the circle searched, and a choice jumps to that record
+  if (!phone) {
+    await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 41.9, lng: 12.5, altitude: 1.2 }));
+    await page.waitForTimeout(600);
+    const vp = page.viewportSize();
+    await page.mouse.click(vp.width / 2, vp.height / 2, { button: 'right' });
+    const here = await soon(() => document.querySelector('#pinlist').dataset.kind === 'here' && !document.querySelector('#pinlist').hidden);
+    const info = await page.evaluate(() => ({ eras: document.querySelectorAll('#pinlist h3').length, rows: document.querySelectorAll('#pinlist button[data-id]').length, ring: window.atlas.globe.pathsData().some(x => x.ring) }));
+    check(here && info.eras >= 2 && info.rows >= 5 && info.ring, `right-click lists what happened at a spot through time (${info.rows} records in ${info.eras} eras)`);
+    const id = await page.getAttribute('#pinlist button[data-id]', 'data-id');
+    await page.click('#pinlist button[data-id]');
+    check(await soon(id => window.atlas.state.selected === id && document.querySelector('#pinlist').hidden && !window.atlas.globe.pathsData().some(x => x.ring && x.color.startsWith('rgba(217')), id), 'choosing one opens that record and clears the circle');
+    await page.evaluate(() => document.querySelector('.p-close')?.click());
+  }
   // a tour plays itself: each stop opens with its tour note, its sequence plays, then the next stop, with no click
   // (here the holds are shortened and each sequence is skipped to its last beat)
   await page.evaluate(() => { window.atlas.state.tourPace = 0.05; window.atlas.startTour('space', 0, true); });

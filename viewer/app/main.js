@@ -28,7 +28,7 @@ import {
 import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
 import { PAUSE, PLAY, drawDensity, fadeTabs, slideRange, stopPlay, timer } from './timebar.js';
-import { aroundTheWorld, closePanel, fetchSoon, openRecord, recordCache } from './panel.js';
+import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
 import { loadTours, startTour, tourPlaying } from './tours.js';
 import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
@@ -123,7 +123,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     }
   })
   .customLayerLabel(tip)
-  .onCustomLayerClick(p => (p.cluster ? openCluster(p) : openRecord(p.id)))
+  .onCustomLayerClick(p => (pressQuiet() ? null : p.cluster ? openCluster(p) : openRecord(p.id)))
   .onCustomLayerHover(p => {
     $('#globe').style.cursor = p ? 'pointer' : '';
     hoverId = p?.id ?? null;
@@ -138,7 +138,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
   .labelAltitude(0.03)
   .labelResolution(2)
   .labelLabel(tip)
-  .onLabelClick(p => openRecord(p.id))
+  .onLabelClick(p => pressQuiet() || openRecord(p.id))
   .pathPoints('pts')
   .pathPointLat(p => p.lat)
   .pathPointLng(p => p.lon)
@@ -162,7 +162,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     a =>
       `<div class="tip"><span class="d">${esc(a.label)}</span><b>${esc(a.title)}</b>${a.because ? `<p>${esc(a.because)}</p>` : ''}</div>`,
   )
-  .onArcClick(a => goTo(a.id));
+  .onArcClick(a => pressQuiet() || goTo(a.id));
 window.Space.init(globe); // satellite Earth, clouds, stars, Sun and Moon (space.js)
 window.Fossils.init(globe, () => {
   fossilCountMa = null;
@@ -675,8 +675,13 @@ function eonNote(ma) {
 }
 function uncertaintyRing(p) {
   // the open record's margin of error for its place, as a circle on the globe
-  const q = placed(p),
-    r = p.unc / 6371,
+  const q = placed(p);
+  return { pts: circlePts(q.lat, q.lon, p.unc), color: 'rgba(255,255,255,0.7)', ring: true };
+}
+// a circle of km kilometres around a point, as path points
+function circlePts(lat0, lon0, km) {
+  const q = { lat: lat0, lon: lon0 },
+    r = km / 6371,
     lat = (q.lat * Math.PI) / 180,
     lon = (q.lon * Math.PI) / 180,
     pts = [];
@@ -688,9 +693,10 @@ function uncertaintyRing(p) {
       lon: ((lon + Math.atan2(Math.sin(b) * Math.sin(r) * Math.cos(lat), Math.cos(r) - Math.sin(lat) * Math.sin(la))) * 180) / Math.PI,
     });
   }
-  return { pts, color: 'rgba(255,255,255,0.7)', ring: true };
+  return pts;
 }
-let shownArcs = null;
+let shownArcs = null,
+  here = null; // What happened here: { lat, lon, km } while its list is open
 export function render() {
   tierKey = tier();
   updateSky();
@@ -736,7 +742,8 @@ export function render() {
         pins
           .filter(p => p.id === state.selected && p.unc >= 5 && p.unc < 5000 && (!p.geometry || p.geometry === 'point'))
           .map(uncertaintyRing),
-      ),
+      )
+      .concat(here ? [{ pts: circlePts(here.lat, here.lon, here.km), color: 'rgba(217,179,106,0.85)', ring: true }] : []),
   );
   const arcs = window.Sequence?.playing ? [] : state.arcs;
   if (arcs !== shownArcs) {
@@ -1073,12 +1080,16 @@ function openPinList(title, pins, groups = null, by = '#list-btn') {
   });
   box.dataset.kind = groups ? 'world' : 'list';
   show(box, true);
-  $(listBy).setAttribute('aria-expanded', 'true');
+  if (listBy) $(listBy).setAttribute('aria-expanded', 'true');
   box.querySelector('button[data-id]')?.focus({ preventScroll: true });
 }
 function closePinList() {
   show($('#pinlist'), false);
-  $(listBy).setAttribute('aria-expanded', 'false');
+  if (listBy) $(listBy).setAttribute('aria-expanded', 'false');
+  if (here) {
+    here = null;
+    render();
+  }
 }
 function openCluster(c) {
   openPinList(`${c.cluster.length} records here`, c.cluster);
@@ -1098,6 +1109,110 @@ export function openWorld() {
   openPinList(`Around the world in ${fmtYear(Math.round(state.t))}`, null, groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], '#world-btn');
 }
 $('#world-btn').onclick = openWorld;
+// ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
+// time" on a record, for every record placed near it in any era, oldest first, grouped by scale. A choice jumps the
+// time bar to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
+export const hereRadius = alt => Math.round(Math.min(600, Math.max(25, alt * 300)));
+export function recordsNear(lat, lon, km) {
+  return state.pins
+    .filter(p => p.lat != null && !p.global)
+    .map(p => ({ p, q: placed(p) }))
+    .filter(({ q }) => kmBetween(lat, lon, q.lat, q.lon) <= km)
+    .map(({ p }) => p);
+}
+export function openHere(lat, lon, km = hereRadius(state.alt)) {
+  if (state.film || lat == null) return;
+  let near = recordsNear(lat, lon, km);
+  const total = near.length,
+    MAX = 80; // a crowded spot keeps its most important records
+  if (total > MAX) near = near.sort((a, b) => b.importance - a.importance || a.start - b.start).slice(0, MAX);
+  near.sort((a, b) => a.start - b.start || b.importance - a.importance);
+  const groups = [];
+  for (const p of near) {
+    const label = LEVELS[levelFor(p.start)].name;
+    if (groups[groups.length - 1]?.label !== label) groups.push({ label, pins: [] });
+    groups[groups.length - 1].pins.push(p);
+  }
+  const where = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
+  openPinList(
+    `Here through time · ${total > MAX ? `${MAX} of ${total}` : total} within ${km} km`,
+    null,
+    groups.length ? groups : [{ label: `Nothing recorded within ${km} km of ${where} yet`, pins: [] }],
+    null,
+  );
+  $('#pinlist').dataset.kind = 'here';
+  here = { lat, lon, km }; // after openPinList, whose closing of any earlier list clears the last spot
+  render();
+}
+// the point on the globe under a screen position (x, y in CSS pixels from the canvas's corner), or null off the globe
+const _ray = new THREE.Raycaster(),
+  _sphere = new THREE.Sphere(new THREE.Vector3(), GLOBE_R),
+  _hit = new THREE.Vector3();
+function globeAt(x, y) {
+  const el = globe.renderer().domElement;
+  _ray.setFromCamera({ x: (x / el.clientWidth) * 2 - 1, y: -(y / el.clientHeight) * 2 + 1 }, globe.camera());
+  if (!_ray.ray.intersectSphere(_sphere, _hit)) return null;
+  const g = globe.toGeoCoords(_hit);
+  return { lat: g.lat, lon: g.lng };
+}
+const globeEl = $('#globe');
+globeEl.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  const r = globe.renderer().domElement.getBoundingClientRect(),
+    g = globeAt(e.clientX - r.left, e.clientY - r.top);
+  if (g) openHere(g.lat, g.lon);
+});
+// long-press: a finger held still for half a second (a second finger, a drag or lifting it first cancels). The finger
+// lifting after it is not also a tap on the pin beneath it.
+let press = null,
+  swallow = false; // a long-press fired: the click its lifting finger makes is not a tap on the pin beneath
+function pressQuiet() {
+  const was = swallow;
+  swallow = false;
+  return was;
+}
+globeEl.addEventListener(
+  'touchstart',
+  e => {
+    clearTimeout(press?.timer);
+    press = null;
+    swallow = false;
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    press = {
+      x: t.clientX,
+      y: t.clientY,
+      timer: setTimeout(() => {
+        const r = globe.renderer().domElement.getBoundingClientRect(),
+          g = globeAt(press.x - r.left, press.y - r.top);
+        press = null;
+        if (g) {
+          swallow = true;
+          navigator.vibrate?.(10);
+          openHere(g.lat, g.lon);
+        }
+      }, 550),
+    };
+  },
+  { passive: true },
+);
+globeEl.addEventListener(
+  'touchmove',
+  e => {
+    const t = e.touches[0];
+    if (press && (e.touches.length !== 1 || Math.hypot(t.clientX - press.x, t.clientY - press.y) > 10)) {
+      clearTimeout(press.timer);
+      press = null;
+    }
+  },
+  { passive: true },
+);
+for (const ev of ['touchend', 'touchcancel'])
+  globeEl.addEventListener(ev, e => {
+    clearTimeout(press?.timer);
+    press = null;
+    if (swallow && e.cancelable) e.preventDefault(); // nor the browser's click, on whatever list opened under the finger
+  });
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && (!$('#pinlist').hidden || welcome.open)) {
     e.preventDefault();
@@ -1283,7 +1398,7 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere }; // handy for debugging from the console
 buildChrome();
 initCue();
 setLevel(4);
