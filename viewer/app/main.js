@@ -34,6 +34,8 @@ import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { renderVitals } from './vitals.js';
 import { initCue } from './cue.js';
+import { gameMarks, gameTick, startGame } from './game.js';
+import { renderChip } from './mytour.js';
 const { THREE, Globe } = window;
 
 export const GLOBE_R = 100;
@@ -162,7 +164,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     a =>
       `<div class="tip"><span class="d">${esc(a.label)}</span><b>${esc(a.title)}</b>${a.because ? `<p>${esc(a.because)}</p>` : ''}</div>`,
   )
-  .onArcClick(a => pressQuiet() || goTo(a.id));
+  .onArcClick(a => pressQuiet() || a.game || goTo(a.id));
 window.Space.init(globe); // satellite Earth, clouds, stars, Sun and Moon (space.js)
 window.Fossils.init(globe, () => {
   fossilCountMa = null;
@@ -249,7 +251,7 @@ let planetList = [],
   planetKey = '';
 function renderPlanet(planet) {
   planetList = [...planet].sort((a, b) => b.importance - a.importance || a.start - b.start);
-  const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing;
+  const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing && !state.game;
   if (!on) planetOpen = false;
   const key = planetList.map(p => p.id).join('|') + planetOpen;
   if (key !== planetKey) {
@@ -743,7 +745,8 @@ export function render() {
           .filter(p => p.id === state.selected && p.unc >= 5 && p.unc < 5000 && (!p.geometry || p.geometry === 'point'))
           .map(uncertaintyRing),
       )
-      .concat(here ? [{ pts: circlePts(here.lat, here.lon, here.km), color: 'rgba(217,179,106,0.85)', ring: true }] : []),
+      .concat(here ? [{ pts: circlePts(here.lat, here.lon, here.km), color: 'rgba(217,179,106,0.85)', ring: true }] : [])
+      .concat(gameMarks().map(g => ({ pts: circlePts(g.lat, g.lon, 40 + 120 * Math.min(1, state.alt / 2)), color: '#8fb0e8', ring: true }))),
   );
   const arcs = window.Sequence?.playing ? [] : state.arcs;
   if (arcs !== shownArcs) {
@@ -790,7 +793,7 @@ export function render() {
   show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && !$('#seqbar').hidden)); // on a phone it would cover what a sequence is showing
   const anyInLevel = state.pins.some(p => inLevel(p) && domainOn(p) && p.until >= from && p.start <= to),
     anyPublished = anyInLevel || state.pins.some(p => inLevel(p) && p.until >= from && p.start <= to);
-  show($('#empty'), state.pins.length > 0 && pins.length === 0 && $('#seqbar').hidden);
+  show($('#empty'), state.pins.length > 0 && pins.length === 0 && $('#seqbar').hidden && !state.game);
   const period = state.t < -11700 && periodAt(-state.t / 1e6);
   $('#empty').classList.toggle('period', !!period);
   if (period && pins.length === 0) renderPeriod(period);
@@ -808,6 +811,8 @@ export function render() {
   show($('#empty-btn'), !period && !wholeNow() && anyInLevel);
   renderVitals();
   drawDensity();
+  gameTick();
+  renderChip();
   queueURL();
 }
 
@@ -1121,7 +1126,7 @@ export function recordsNear(lat, lon, km) {
     .map(({ p }) => p);
 }
 export function openHere(lat, lon, km = hereRadius(state.alt)) {
-  if (state.film || lat == null) return;
+  if (state.film || state.game || lat == null) return; // in the game it would give the answer away
   let near = recordsNear(lat, lon, km);
   const total = near.length,
     MAX = 80; // a crowded spot keeps its most important records
@@ -1148,7 +1153,7 @@ export function openHere(lat, lon, km = hereRadius(state.alt)) {
 const _ray = new THREE.Raycaster(),
   _sphere = new THREE.Sphere(new THREE.Vector3(), GLOBE_R),
   _hit = new THREE.Vector3();
-function globeAt(x, y) {
+export function globeAt(x, y) {
   const el = globe.renderer().domElement;
   _ray.setFromCamera({ x: (x / el.clientWidth) * 2 - 1, y: -(y / el.clientHeight) * 2 + 1 }, globe.camera());
   if (!_ray.ray.intersectSphere(_sphere, _hit)) return null;
@@ -1249,6 +1254,7 @@ async function openWelcome() {
       <button id="tours-btn" class="w-choice" aria-expanded="false" aria-controls="w-tours"><b>Take a tour</b><span>${list.length} guided routes through the records</span></button>
       <button id="welcome-close" class="w-choice" autofocus><b>Explore</b><span>The globe, on your own</span></button>
     </div>
+    <button id="game-btn" class="w-game"><b>Play: Where and when?</b><span>Five records. Guess the place on the globe and the date on the time bar.</span></button>
     <ul id="w-tours" class="tour-list" hidden>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
     ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-today w-recent">${fresh.map(r => `<li><button data-id="${esc(r.id)}" title="${esc(r.display)}"><b>${esc(r.title)}</b><span>${esc(r.display)}</span></button></li>`).join('')}</ul>` : ''}
     ${today.length ? `<h3>On this day</h3><ul class="tour-list w-today">${today.map(p => `<li><button data-id="${esc(p.id)}" title="${esc(p.display)}"><b>${esc(p.title)}</b><span>${esc(p.display)}</span></button></li>`).join('')}</ul>` : ''}
@@ -1270,6 +1276,7 @@ async function openWelcome() {
   };
   welcome.querySelector('#welcome-close').onclick = closeWelcome;
   welcome.querySelector('#film-btn').onclick = startFilm;
+  welcome.querySelector('#game-btn').onclick = () => startGame();
   prefetchPaleo(welcome.querySelector('#film-btn'));
   if (!welcome.open) welcome.showModal();
   // showModal focuses Explore (autofocus), not the film: focus there would start its 4 MB download
@@ -1398,7 +1405,7 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame }; // handy for debugging from the console
 buildChrome();
 initCue();
 setLevel(4);

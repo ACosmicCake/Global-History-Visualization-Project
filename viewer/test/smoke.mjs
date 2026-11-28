@@ -188,6 +188,27 @@ async function run(name, opts, budget) {
     await page.click('#pinlist button[data-id]');
     check(await soon(id => window.atlas.state.selected === id && document.querySelector('#pinlist').hidden && !window.atlas.globe.pathsData().some(x => x.ring && x.color.startsWith('rgba(217')), id), 'choosing one opens that record and clears the circle');
     await page.evaluate(() => document.querySelector('.p-close')?.click());
+    // Where and when?: a round hides the pins, takes a click on the globe as the place and the time bar as the date, then
+    // shows the answer's pin and a score
+    await page.evaluate(() => window.atlas.startGame());
+    const hidden = await soon(() => !document.querySelector('#game').hidden && window.atlas.globe.customLayerData().length === 0);
+    await page.mouse.click(vp.width / 2, vp.height * 0.4);
+    await soon(() => !document.querySelector('#game .g-guess').disabled);
+    await page.click('#game .g-guess');
+    const scored = await soon(() => document.querySelector('#game .g-score b') && window.atlas.globe.customLayerData().length === 1);
+    check(hidden && scored, `a game round hides the pins, takes a guess and scores it (${await page.evaluate(() => document.querySelector('#game .g-score b')?.textContent)})`);
+    await page.click('#game .g-close');
+    // My tour: two records added from their panels play as a tour, and its link carries the stops
+    for (const r of ['-0507-classical-athens', '-0489-battle-of-marathon']) {
+      await page.evaluate(r => window.atlas.goTo(r), r);
+      await page.waitForSelector('#p-mine', { state: 'attached', timeout: 30000 });
+      await page.evaluate(() => document.querySelector('#p-mine').click());
+    }
+    await page.evaluate(() => document.querySelector('.p-close')?.click());
+    await page.click('#mine .pw-pill');
+    await page.click('#mytour .mt-play');
+    check(await soon(() => window.atlas.state.tour?.custom && window.atlas.state.tour.stops.length === 2 && location.hash.includes('tour=mine&stops=')), 'my tour of two records plays, and the address carries its stops');
+    await page.evaluate(() => { document.querySelector('.p-close')?.click(); localStorage.removeItem('atlas.mytour'); });
   }
   // a tour plays itself: each stop opens with its tour note, its sequence plays, then the next stop, with no click
   // (here the holds are shortened and each sequence is skipped to its last beat)

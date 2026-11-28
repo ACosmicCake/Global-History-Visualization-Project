@@ -2,6 +2,7 @@
 import { EARTH, LEVELS, NOW, range } from './time.js';
 import { DEFAULT_T, state } from './state.js';
 import { loadTours } from './tours.js';
+import { customTour } from './mytour.js';
 import { closePanel, openRecord } from './panel.js';
 import { $, show } from './dom.js';
 import { dataReady, goTo, levelFor, render, setLevel } from './main.js';
@@ -22,6 +23,11 @@ export function stateHash() {
   }
   if (state.selected) h.set('r', state.selected);
   if (state.tour) h.set('tour', state.tour.id);
+  if (state.tour?.custom) {
+    // a visitor's own tour carries its stops and name, so the link plays it anywhere (mytour.js)
+    h.set('stops', state.tour.stops.join(','));
+    h.set('name', state.tour.title);
+  }
   const out = h.toString();
   return out ? `#${out}` : '';
 }
@@ -52,7 +58,10 @@ export async function applyHash() {
     // a date with no scale (#t=1500) opens on a scale that reaches it, not on whichever scale was showing
     else if (!Number.isNaN(t) && (state.t < range().from || state.t > range().to)) setLevel(levelFor(state.t), true);
     else render();
-    if (tour && state.tour?.id !== tour) {
+    if (tour === 'mine') {
+      const stops = (h.get('stops') || '').split(',').filter(Boolean);
+      if (state.tour?.stops.join(',') !== stops.join(',')) state.tour = customTour(stops, h.get('name'), r);
+    } else if (tour && state.tour?.id !== tour) {
       const x = (await loadTours()).find(k => k.id === tour);
       if (x) state.tour = { id: tour, title: x.title, stops: x.stops, lines: x.lines, i: Math.max(0, x.stops.indexOf(r)) };
     }

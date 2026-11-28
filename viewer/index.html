@@ -75,8 +75,35 @@
   #film-btn { border-color: var(--brass); background: var(--brass-dim); }
   #film-btn b { color: var(--brass); }
   #w-tours { margin-top: 8px; }
-  @media (max-width: 560px) { .w-main { grid-template-columns: 1fr; } .w-choice { min-height: 0; } #welcome { padding: 16px; } }
+  @media (max-width: 560px) { .w-main { grid-template-columns: 1fr; } .w-choice { min-height: 0; } #welcome { padding: 16px; } .w-game { padding: 7px 12px; } .w-game span { display: none; } }
   #welcome h2 { margin: 0 0 4px; font: 600 24px/1.2 var(--f-display); }
+  .w-game { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; width: 100%; margin-top: 8px; padding: 9px 12px; text-align: left; border: 1px dashed var(--rule-strong); border-radius: 10px; background: transparent; }
+  .w-game:hover, .w-game:focus-visible { border-color: var(--brass); }
+  .w-game b { font: 600 14px var(--f-ui); color: var(--brass); }
+  .w-game span { font-size: 12px; color: var(--muted); }
+  /* Where and when? (app/game.js): a card at the top right; the time bar's named landmarks would give dates away */
+  #game { position: absolute; top: 16px; right: var(--gut); width: min(340px, calc(100vw - 32px)); max-height: calc(100dvh - var(--time-top, 176px) - 32px); overflow-y: auto; padding: 12px 14px 14px; z-index: 6; background: var(--glass-strong); }
+  #game .g-head { display: flex; justify-content: space-between; align-items: center; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  #game .g-close { border: 0; background: transparent; color: var(--soft); font-size: 16px; }
+  #game h2 { margin: 6px 0 4px; font: 600 20px/1.2 var(--f-display); outline: none; }
+  #game h2 small { font: 13px var(--f-ui); color: var(--muted); }
+  #game .g-note, #game .g-when, #game .g-off { margin: 4px 0 8px; font-size: 13px; color: var(--soft); }
+  #game .g-when { font: 12px var(--f-mono); color: var(--muted); }
+  #game .g-now { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin: 6px 0 10px; font-size: 13px; }
+  #game .g-now dt { color: var(--muted); } #game .g-now dd { margin: 0; font-family: var(--f-mono); }
+  #game .g-score { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 10px; } #game .g-score b { font: 600 22px var(--f-display); color: var(--brass); } #game .g-score span { font-size: 12px; color: var(--muted); }
+  #game .g-results { margin: 6px 0 10px; padding-left: 20px; font-size: 13px; } #game .g-results li { margin: 4px 0; } #game .g-results a { color: var(--text); } #game .g-results span { display: block; font-size: 12px; color: var(--muted); }
+  #game .g-actions { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+  #game .g-actions a { margin-right: auto; font-size: 12px; color: var(--brass); }
+  #game .g-actions button { height: 32px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--text); font-size: 13px; }
+  #game .g-actions button:disabled { opacity: .4; border-color: var(--rule-strong); background: transparent; }
+  body.game #landmarks, body.game #planet, body.game #planet-ring, body.game #cue { visibility: hidden; }
+  @media (max-width: 760px) {
+    #game { top: 60px; left: 12px; right: 12px; width: auto; padding: 8px 12px 10px; max-height: calc(100dvh - var(--time-top, 176px) - 76px); }
+    #game .g-note { display: none; }
+    #game h2 { font-size: 18px; margin: 2px 0; }
+    #game .g-now { grid-template-columns: auto 1fr auto 1fr; margin: 4px 0 6px; }
+  }
   #welcome > p { margin: 0 0 12px; color: var(--soft); font-size: 13px; }
   #welcome h3 { margin: 14px 0 6px; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .w-recent li { min-width: 0; }
@@ -183,12 +210,33 @@
   #follow:disabled { opacity: .4; }
   /* planet-wide records (no single place): a faint ring on the globe's edge and one small pill above it that opens a short list */
   #planet-ring { position: absolute; border-radius: 50%; pointer-events: none; z-index: 1; box-shadow: 0 0 0 1px rgba(217,179,106,.18), 0 0 18px rgba(217,179,106,.10); }
-  #planet { display: flex; flex-direction: column; align-items: flex-start; }
-  #planet .pw-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 4px 11px 4px 9px; border-radius: 999px; border: 1px solid rgba(217,179,106,.32);
+  #planet, #mine { display: flex; flex-direction: column; align-items: flex-start; }
+  #mine { margin-top: 6px; }
+  #mytour { position: absolute; right: var(--gut); bottom: calc(var(--time-top, 176px) + 10px); width: min(360px, calc(100vw - 32px)); max-height: min(60vh, 520px); overflow-y: auto; padding: 10px 12px 12px; z-index: 5; background: var(--glass-strong); }
+  #mytour h2 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px 2px; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  #mytour h2 button { border: 0; background: transparent; color: var(--soft); font-size: 14px; }
+  #mytour .mt-name { width: 100%; box-sizing: border-box; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--rule-strong); background: rgba(255,255,255,.04); color: var(--text); font-size: 13px; }
+  #mytour ol { list-style: none; margin: 8px 0; padding: 0; counter-reset: stop; }
+  #mytour li { display: flex; align-items: center; gap: 4px; counter-increment: stop; }
+  #mytour li::before { content: counter(stop); width: 16px; flex: none; font: 11px var(--f-mono); color: var(--muted); text-align: right; }
+  #mytour .mt-go { flex: 1; min-width: 0; display: grid; grid-template-columns: 20px 1fr; gap: 0 8px; align-items: center; text-align: left; padding: 5px 6px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; }
+  #mytour .mt-go:hover, #mytour .mt-go:focus-visible { background: var(--brass-dim); }
+  #mytour .mt-go img { width: 20px; height: 20px; } #mytour .mt-go .d { grid-column: 2; font: 11px var(--f-mono); color: var(--muted); }
+  #mytour .mt-row { display: flex; flex: none; } #mytour .mt-row button { width: 26px; height: 26px; border: 0; border-radius: 6px; background: transparent; color: var(--soft); }
+  #mytour .mt-row button:hover { background: var(--brass-dim); } #mytour .mt-row button:disabled { opacity: .25; }
+  #mytour .mt-note { margin: 4px 2px 10px; font-size: 12px; color: var(--muted); }
+  #mytour .mt-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  #mytour .mt-actions button { height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; color: var(--soft); font-size: 12px; }
+  #mytour .mt-actions .mt-play { border-color: var(--brass); background: var(--brass-dim); color: var(--text); }
+  #mytour .mt-actions button:disabled { opacity: .4; }
+  #mytour .mt-clear { margin-right: auto; }
+  @media (max-width: 760px) { #mytour { right: 16px; } #mytour .mt-row button { width: 40px; height: 40px; } #mytour .mt-actions button { height: 40px; } }
+  .p-mine { cursor: pointer; background: transparent; } .p-mine[aria-pressed=true] { border-color: var(--brass); color: var(--brass); }
+  #planet .pw-pill, #mine .pw-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 4px 11px 4px 9px; border-radius: 999px; border: 1px solid rgba(217,179,106,.32);
     background: rgba(10,16,28,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--soft); font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-  #planet .pw-pill:hover, #planet .pw-pill[aria-expanded=true] { border-color: var(--brass); color: var(--text); }
-  #planet .pw-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 8px var(--brass); }
-  #planet .pw-n { color: var(--brass); }
+  #planet .pw-pill:hover, #planet .pw-pill[aria-expanded=true], #mine .pw-pill:hover, #mine .pw-pill[aria-expanded=true] { border-color: var(--brass); color: var(--text); }
+  #planet .pw-dot, #mine .pw-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 8px var(--brass); }
+  #planet .pw-n, #mine .pw-n { color: var(--brass); }
   #planet .pw-one { text-transform: none; letter-spacing: 0; font-size: 12px; font-family: inherit; color: var(--text); max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
   #planet .pw-list { list-style: none; margin: 6px 0 0; padding: 4px; width: 290px; max-height: 300px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--rule-strong); background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
   #planet .pw-list button { width: 100%; display: grid; grid-template-columns: 16px 1fr; column-gap: 8px; text-align: left; padding: 6px 7px; border: 0; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; }
@@ -551,6 +599,7 @@
   </div>
   <div id="notice" class="glass" hidden></div>
   <div id="planet" hidden aria-label="Planet-wide records"></div>
+  <div id="mine" hidden aria-label="My tour"></div>
 </div>
 
 <div id="empty" class="glass" hidden><p id="empty-text"></p><div id="empty-near"></div><button id="empty-btn">Show the whole period</button></div>
@@ -561,6 +610,8 @@
 <section id="panel" class="glass" hidden aria-label="Record" tabindex="-1"></section>
 <dialog id="welcome" class="glass" aria-labelledby="welcome-title"></dialog>
 <section id="pinlist" class="glass" hidden aria-label="Records"></section>
+<section id="mytour" class="glass" hidden aria-label="My tour"></section>
+<section id="game" class="glass" hidden aria-live="polite" aria-label="Where and when? game"></section>
 <section id="film" hidden tabindex="-1" aria-label="Film: A billion years of Earth">
   <div class="film-bars" aria-hidden="true"></div>
   <div id="film-big"></div>
