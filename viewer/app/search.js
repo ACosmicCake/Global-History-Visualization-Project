@@ -120,6 +120,7 @@ addEventListener('pointerdown', e => {
 }); // a click elsewhere closes the list
 $('#q').onkeydown = e => {
   if (e.key === 'Escape') {
+    e.preventDefault(); // Escape here clears the search; it does not also close the open record (url.js)
     if (!e.target.value) closeSearch();
     e.target.value = '';
     show($('#results'), false);
@@ -143,6 +144,7 @@ $('#results').onkeydown = e => {
     (i > 0 ? all[i - 1] : $('#q')).focus();
   }
   if (e.key === 'Escape') {
+    e.preventDefault();
     show($('#results'), false);
     $('#q').focus();
   }

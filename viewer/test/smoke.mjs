@@ -88,6 +88,14 @@ async function run(name, opts, budget) {
   check(shown.title, 'the record title is on screen when the record opens');
   check(await soon(() => { const fig = document.querySelector('#panel .p-fig'), img = fig?.querySelector('img');
     return !fig || fig.hidden || !img || img.hidden || (img.complete && img.naturalWidth > 0); }), 'a picture that cannot load leaves no empty box');
+  // one Escape closes one thing: the speed menu over an open record closes, and the record stays (desktop: on a
+  // phone the record sheet covers the time console)
+  if (!(await page.isVisible('#search-open'))) {
+    await page.click('#speed');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(100);
+    check(await page.evaluate(() => document.querySelector('#time-menu').hidden && !document.querySelector('#panel').hidden), 'Escape closes the speed menu and leaves the record open');
+  }
   await page.waitForFunction(id => location.hash.includes(`r=${id}`), id, { timeout: 5000 }).catch(() => {});
   await page.goBack();
   check(await soon(() => document.querySelector('#panel').hidden && !window.atlas.state.selected), 'Back closes the record');

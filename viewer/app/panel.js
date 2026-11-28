@@ -6,7 +6,7 @@ import { $, esc, show } from './dom.js';
 import { DOMAINS } from './badges.js';
 import { NOW, fmtSpan, fmtYear } from './time.js';
 import { placed } from './pins.js';
-import { LIVE, deepTime, globe, goTo, playSequence, render } from './main.js';
+import { LIVE, deepTime, globe, goTo, playSequence, render, stopSequence } from './main.js';
 import { flash, writeURL } from './url.js';
 import { playTour, stopPlaying, tourNav, tourPlaying, tourStep } from './tours.js';
 
@@ -124,6 +124,12 @@ export function panelFromPin(p) {
 export async function openRecord(id) {
   const token = ++openToken,
     pin = state.pins.find(p => p.id === id);
+  // another record opened while a sequence plays (a pin, search, a link): the sequence stops rather than keep moving the
+  // date under the new record, and a tour waiting on it stops too (a tour moves on only once its sequence has ended)
+  if (window.Sequence?.playing && !state.film && window.Sequence.recordId !== id) {
+    stopPlaying();
+    stopSequence();
+  }
   if (document.activeElement && !$('#panel').contains(document.activeElement)) lastFocus = document.activeElement;
   if (pin) {
     panelFromPin(pin);

@@ -333,7 +333,9 @@ addEventListener('pointerdown', e => {
   if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('#speed, #more-btn')) closeTimeMenu(false);
 });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeTimeMenu(true);
+  if (e.key !== 'Escape' || menu.hidden) return;
+  e.preventDefault(); // one Escape closes one thing: the open record stays (url.js)
+  closeTimeMenu(true);
 });
 $('#speed').textContent = speedLabel();
 // On a phone the scale tabs scroll sideways; a faded edge shows there is more past it

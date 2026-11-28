@@ -284,6 +284,7 @@ addEventListener('pointerdown', e => {
 });
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && planetOpen) {
+    e.preventDefault(); // one Escape closes one thing: the open record stays (url.js)
     planetOpen = false;
     renderPlanet(planetList);
   }
@@ -486,7 +487,10 @@ function routeSoFar(p) {
     last = pts[pts.length - 1];
   if (last && next) {
     const f = (state.t - last.year) / (next.year - last.year);
-    pts.push({ lat: last.lat + (next.lat - last.lat) * f, lon: last.lon + (next.lon - last.lon) * f });
+    // the short way round: a leg from 179°W to 178°E crosses the date line, not the whole globe (globe.gl draws the
+    // finished legs that way too)
+    const dLon = ((((next.lon - last.lon) % 360) + 540) % 360) - 180;
+    pts.push({ lat: last.lat + (next.lat - last.lat) * f, lon: last.lon + dLon * f });
   }
   return pts;
 }
@@ -647,7 +651,9 @@ function renderNearest() {
         b2.textContent = arrow === '←' ? `← ${p.title}` : `${p.title} →`;
         b2.title = `Go to ${fmtYear(p.start)}`;
         b2.onclick = () => {
-          state.t = Math.min(p.start, NOW);
+          // a long record can begin before the scale in view: go to where it enters the scale, not off its left end
+          const from = LEVELS[state.level].key === 'event' ? -Infinity : range().from;
+          state.t = Math.min(Math.max(p.start, from), NOW);
           render();
         };
         return b2;
@@ -981,6 +987,8 @@ export function playSequence(r, onDone) {
       else render();
     },
     onStart: n => {
+      state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
+      setSeqPauseButton();
       show($('#panel'), false);
       show($('#seqbar'), true);
       show($('#hint'), false);
@@ -1008,21 +1016,27 @@ export function playSequence(r, onDone) {
     },
   });
 }
-$('#seq-pause').onclick = () => {
-  state.seqPaused = !state.seqPaused;
-  window.Sequence.setPaused(state.seqPaused);
+function setSeqPauseButton() {
   $('#seq-pause').setAttribute('aria-label', state.seqPaused ? 'Resume sequence' : 'Pause sequence');
   $('#seq-pause').innerHTML = state.seqPaused
     ? PLAY.replace('12" height="12"', '11" height="11"')
     : PAUSE.replace('12" height="12"', '11" height="11"');
+}
+$('#seq-pause').onclick = () => {
+  state.seqPaused = !state.seqPaused;
+  window.Sequence.setPaused(state.seqPaused);
+  setSeqPauseButton();
 };
-$('#seq-stop').onclick = () => {
+// stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
+export function stopSequence() {
   window.Sequence.stop();
   state.seqPaused = false;
+  setSeqPauseButton();
   show($('#seqbar'), false);
   show($('#panel'), !!state.selected);
   render();
-};
+}
+$('#seq-stop').onclick = stopSequence;
 // skip back and forth: the buttons, the arrow keys, or a click on one of the beat dots
 $('#seq-prev').onclick = () => window.Sequence.step(-1);
 $('#seq-next').onclick = () => window.Sequence.step(1);
@@ -1085,7 +1099,8 @@ export function openWorld() {
 }
 $('#world-btn').onclick = openWorld;
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
+  if (e.key === 'Escape' && (!$('#pinlist').hidden || welcome.open)) {
+    e.preventDefault();
     closePinList();
     closeWelcome();
   }
@@ -1255,6 +1270,7 @@ $('#globe').addEventListener('pointerdown', () => {
 });
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !collapsed && phoneLayout()) {
+    e.preventDefault();
     setLegend(true);
     $('#layers-btn').focus({ preventScroll: true });
   }
