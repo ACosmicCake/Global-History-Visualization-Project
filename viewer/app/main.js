@@ -28,12 +28,14 @@ import {
 import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
 import { PAUSE, PLAY, drawDensity, fadeTabs, slideRange, stopPlay, timer } from './timebar.js';
-import { aroundTheWorld, closePanel, fetchSoon, openRecord, recordCache } from './panel.js';
+import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
 import { loadTours, startTour, tourPlaying } from './tours.js';
 import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { renderVitals } from './vitals.js';
 import { initCue } from './cue.js';
+import { gameMarks, gameTick, startGame } from './game.js';
+import { renderChip } from './mytour.js';
 const { THREE, Globe } = window;
 
 export const GLOBE_R = 100;
@@ -123,7 +125,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     }
   })
   .customLayerLabel(tip)
-  .onCustomLayerClick(p => (p.cluster ? openCluster(p) : openRecord(p.id)))
+  .onCustomLayerClick(p => (pressQuiet() ? null : p.cluster ? openCluster(p) : openRecord(p.id)))
   .onCustomLayerHover(p => {
     $('#globe').style.cursor = p ? 'pointer' : '';
     hoverId = p?.id ?? null;
@@ -138,7 +140,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
   .labelAltitude(0.03)
   .labelResolution(2)
   .labelLabel(tip)
-  .onLabelClick(p => openRecord(p.id))
+  .onLabelClick(p => pressQuiet() || openRecord(p.id))
   .pathPoints('pts')
   .pathPointLat(p => p.lat)
   .pathPointLng(p => p.lon)
@@ -162,7 +164,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     a =>
       `<div class="tip"><span class="d">${esc(a.label)}</span><b>${esc(a.title)}</b>${a.because ? `<p>${esc(a.because)}</p>` : ''}</div>`,
   )
-  .onArcClick(a => goTo(a.id));
+  .onArcClick(a => pressQuiet() || a.game || goTo(a.id));
 window.Space.init(globe); // satellite Earth, clouds, stars, Sun and Moon (space.js)
 window.Fossils.init(globe, () => {
   fossilCountMa = null;
@@ -249,7 +251,7 @@ let planetList = [],
   planetKey = '';
 function renderPlanet(planet) {
   planetList = [...planet].sort((a, b) => b.importance - a.importance || a.start - b.start);
-  const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing;
+  const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing && !state.game;
   if (!on) planetOpen = false;
   const key = planetList.map(p => p.id).join('|') + planetOpen;
   if (key !== planetKey) {
@@ -284,6 +286,7 @@ addEventListener('pointerdown', e => {
 });
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && planetOpen) {
+    e.preventDefault(); // one Escape closes one thing: the open record stays (url.js)
     planetOpen = false;
     renderPlanet(planetList);
   }
@@ -486,7 +489,10 @@ function routeSoFar(p) {
     last = pts[pts.length - 1];
   if (last && next) {
     const f = (state.t - last.year) / (next.year - last.year);
-    pts.push({ lat: last.lat + (next.lat - last.lat) * f, lon: last.lon + (next.lon - last.lon) * f });
+    // the short way round: a leg from 179°W to 178°E crosses the date line, not the whole globe (globe.gl draws the
+    // finished legs that way too)
+    const dLon = ((((next.lon - last.lon) % 360) + 540) % 360) - 180;
+    pts.push({ lat: last.lat + (next.lat - last.lat) * f, lon: last.lon + dLon * f });
   }
   return pts;
 }
@@ -647,7 +653,9 @@ function renderNearest() {
         b2.textContent = arrow === '←' ? `← ${p.title}` : `${p.title} →`;
         b2.title = `Go to ${fmtYear(p.start)}`;
         b2.onclick = () => {
-          state.t = Math.min(p.start, NOW);
+          // a long record can begin before the scale in view: go to where it enters the scale, not off its left end
+          const from = LEVELS[state.level].key === 'event' ? -Infinity : range().from;
+          state.t = Math.min(Math.max(p.start, from), NOW);
           render();
         };
         return b2;
@@ -669,8 +677,13 @@ function eonNote(ma) {
 }
 function uncertaintyRing(p) {
   // the open record's margin of error for its place, as a circle on the globe
-  const q = placed(p),
-    r = p.unc / 6371,
+  const q = placed(p);
+  return { pts: circlePts(q.lat, q.lon, p.unc), color: 'rgba(255,255,255,0.7)', ring: true };
+}
+// a circle of km kilometres around a point, as path points
+function circlePts(lat0, lon0, km) {
+  const q = { lat: lat0, lon: lon0 },
+    r = km / 6371,
     lat = (q.lat * Math.PI) / 180,
     lon = (q.lon * Math.PI) / 180,
     pts = [];
@@ -682,9 +695,10 @@ function uncertaintyRing(p) {
       lon: ((lon + Math.atan2(Math.sin(b) * Math.sin(r) * Math.cos(lat), Math.cos(r) - Math.sin(lat) * Math.sin(la))) * 180) / Math.PI,
     });
   }
-  return { pts, color: 'rgba(255,255,255,0.7)', ring: true };
+  return pts;
 }
-let shownArcs = null;
+let shownArcs = null,
+  here = null; // What happened here: { lat, lon, km } while its list is open
 export function render() {
   tierKey = tier();
   updateSky();
@@ -730,7 +744,9 @@ export function render() {
         pins
           .filter(p => p.id === state.selected && p.unc >= 5 && p.unc < 5000 && (!p.geometry || p.geometry === 'point'))
           .map(uncertaintyRing),
-      ),
+      )
+      .concat(here ? [{ pts: circlePts(here.lat, here.lon, here.km), color: 'rgba(217,179,106,0.85)', ring: true }] : [])
+      .concat(gameMarks().map(g => ({ pts: circlePts(g.lat, g.lon, 40 + 120 * Math.min(1, state.alt / 2)), color: '#8fb0e8', ring: true }))),
   );
   const arcs = window.Sequence?.playing ? [] : state.arcs;
   if (arcs !== shownArcs) {
@@ -777,7 +793,7 @@ export function render() {
   show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && !$('#seqbar').hidden)); // on a phone it would cover what a sequence is showing
   const anyInLevel = state.pins.some(p => inLevel(p) && domainOn(p) && p.until >= from && p.start <= to),
     anyPublished = anyInLevel || state.pins.some(p => inLevel(p) && p.until >= from && p.start <= to);
-  show($('#empty'), state.pins.length > 0 && pins.length === 0 && $('#seqbar').hidden);
+  show($('#empty'), state.pins.length > 0 && pins.length === 0 && $('#seqbar').hidden && !state.game);
   const period = state.t < -11700 && periodAt(-state.t / 1e6);
   $('#empty').classList.toggle('period', !!period);
   if (period && pins.length === 0) renderPeriod(period);
@@ -795,6 +811,8 @@ export function render() {
   show($('#empty-btn'), !period && !wholeNow() && anyInLevel);
   renderVitals();
   drawDensity();
+  gameTick();
+  renderChip();
   queueURL();
 }
 
@@ -981,6 +999,8 @@ export function playSequence(r, onDone) {
       else render();
     },
     onStart: n => {
+      state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
+      setSeqPauseButton();
       show($('#panel'), false);
       show($('#seqbar'), true);
       show($('#hint'), false);
@@ -1008,21 +1028,27 @@ export function playSequence(r, onDone) {
     },
   });
 }
-$('#seq-pause').onclick = () => {
-  state.seqPaused = !state.seqPaused;
-  window.Sequence.setPaused(state.seqPaused);
+function setSeqPauseButton() {
   $('#seq-pause').setAttribute('aria-label', state.seqPaused ? 'Resume sequence' : 'Pause sequence');
   $('#seq-pause').innerHTML = state.seqPaused
     ? PLAY.replace('12" height="12"', '11" height="11"')
     : PAUSE.replace('12" height="12"', '11" height="11"');
+}
+$('#seq-pause').onclick = () => {
+  state.seqPaused = !state.seqPaused;
+  window.Sequence.setPaused(state.seqPaused);
+  setSeqPauseButton();
 };
-$('#seq-stop').onclick = () => {
+// stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
+export function stopSequence() {
   window.Sequence.stop();
   state.seqPaused = false;
+  setSeqPauseButton();
   show($('#seqbar'), false);
   show($('#panel'), !!state.selected);
   render();
-};
+}
+$('#seq-stop').onclick = stopSequence;
 // skip back and forth: the buttons, the arrow keys, or a click on one of the beat dots
 $('#seq-prev').onclick = () => window.Sequence.step(-1);
 $('#seq-next').onclick = () => window.Sequence.step(1);
@@ -1059,12 +1085,16 @@ function openPinList(title, pins, groups = null, by = '#list-btn') {
   });
   box.dataset.kind = groups ? 'world' : 'list';
   show(box, true);
-  $(listBy).setAttribute('aria-expanded', 'true');
+  if (listBy) $(listBy).setAttribute('aria-expanded', 'true');
   box.querySelector('button[data-id]')?.focus({ preventScroll: true });
 }
 function closePinList() {
   show($('#pinlist'), false);
-  $(listBy).setAttribute('aria-expanded', 'false');
+  if (listBy) $(listBy).setAttribute('aria-expanded', 'false');
+  if (here) {
+    here = null;
+    render();
+  }
 }
 function openCluster(c) {
   openPinList(`${c.cluster.length} records here`, c.cluster);
@@ -1084,8 +1114,113 @@ export function openWorld() {
   openPinList(`Around the world in ${fmtYear(Math.round(state.t))}`, null, groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], '#world-btn');
 }
 $('#world-btn').onclick = openWorld;
+// ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
+// time" on a record, for every record placed near it in any era, oldest first, grouped by scale. A choice jumps the
+// time bar to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
+export const hereRadius = alt => Math.round(Math.min(600, Math.max(25, alt * 300)));
+export function recordsNear(lat, lon, km) {
+  return state.pins
+    .filter(p => p.lat != null && !p.global)
+    .map(p => ({ p, q: placed(p) }))
+    .filter(({ q }) => kmBetween(lat, lon, q.lat, q.lon) <= km)
+    .map(({ p }) => p);
+}
+export function openHere(lat, lon, km = hereRadius(state.alt)) {
+  if (state.film || state.game || lat == null) return; // in the game it would give the answer away
+  let near = recordsNear(lat, lon, km);
+  const total = near.length,
+    MAX = 80; // a crowded spot keeps its most important records
+  if (total > MAX) near = near.sort((a, b) => b.importance - a.importance || a.start - b.start).slice(0, MAX);
+  near.sort((a, b) => a.start - b.start || b.importance - a.importance);
+  const groups = [];
+  for (const p of near) {
+    const label = LEVELS[levelFor(p.start)].name;
+    if (groups[groups.length - 1]?.label !== label) groups.push({ label, pins: [] });
+    groups[groups.length - 1].pins.push(p);
+  }
+  const where = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
+  openPinList(
+    `Here through time · ${total > MAX ? `${MAX} of ${total}` : total} within ${km} km`,
+    null,
+    groups.length ? groups : [{ label: `Nothing recorded within ${km} km of ${where} yet`, pins: [] }],
+    null,
+  );
+  $('#pinlist').dataset.kind = 'here';
+  here = { lat, lon, km }; // after openPinList, whose closing of any earlier list clears the last spot
+  render();
+}
+// the point on the globe under a screen position (x, y in CSS pixels from the canvas's corner), or null off the globe
+const _ray = new THREE.Raycaster(),
+  _sphere = new THREE.Sphere(new THREE.Vector3(), GLOBE_R),
+  _hit = new THREE.Vector3();
+export function globeAt(x, y) {
+  const el = globe.renderer().domElement;
+  _ray.setFromCamera({ x: (x / el.clientWidth) * 2 - 1, y: -(y / el.clientHeight) * 2 + 1 }, globe.camera());
+  if (!_ray.ray.intersectSphere(_sphere, _hit)) return null;
+  const g = globe.toGeoCoords(_hit);
+  return { lat: g.lat, lon: g.lng };
+}
+const globeEl = $('#globe');
+globeEl.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  const r = globe.renderer().domElement.getBoundingClientRect(),
+    g = globeAt(e.clientX - r.left, e.clientY - r.top);
+  if (g) openHere(g.lat, g.lon);
+});
+// long-press: a finger held still for half a second (a second finger, a drag or lifting it first cancels). The finger
+// lifting after it is not also a tap on the pin beneath it.
+let press = null,
+  swallow = false; // a long-press fired: the click its lifting finger makes is not a tap on the pin beneath
+function pressQuiet() {
+  const was = swallow;
+  swallow = false;
+  return was;
+}
+globeEl.addEventListener(
+  'touchstart',
+  e => {
+    clearTimeout(press?.timer);
+    press = null;
+    swallow = false;
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    press = {
+      x: t.clientX,
+      y: t.clientY,
+      timer: setTimeout(() => {
+        const r = globe.renderer().domElement.getBoundingClientRect(),
+          g = globeAt(press.x - r.left, press.y - r.top);
+        press = null;
+        if (g) {
+          swallow = true;
+          navigator.vibrate?.(10);
+          openHere(g.lat, g.lon);
+        }
+      }, 550),
+    };
+  },
+  { passive: true },
+);
+globeEl.addEventListener(
+  'touchmove',
+  e => {
+    const t = e.touches[0];
+    if (press && (e.touches.length !== 1 || Math.hypot(t.clientX - press.x, t.clientY - press.y) > 10)) {
+      clearTimeout(press.timer);
+      press = null;
+    }
+  },
+  { passive: true },
+);
+for (const ev of ['touchend', 'touchcancel'])
+  globeEl.addEventListener(ev, e => {
+    clearTimeout(press?.timer);
+    press = null;
+    if (swallow && e.cancelable) e.preventDefault(); // nor the browser's click, on whatever list opened under the finger
+  });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
+  if (e.key === 'Escape' && (!$('#pinlist').hidden || welcome.open)) {
+    e.preventDefault();
     closePinList();
     closeWelcome();
   }
@@ -1119,6 +1254,7 @@ async function openWelcome() {
       <button id="tours-btn" class="w-choice" aria-expanded="false" aria-controls="w-tours"><b>Take a tour</b><span>${list.length} guided routes through the records</span></button>
       <button id="welcome-close" class="w-choice" autofocus><b>Explore</b><span>The globe, on your own</span></button>
     </div>
+    <button id="game-btn" class="w-game"><b>Play: Where and when?</b><span>Five records. Guess the place on the globe and the date on the time bar.</span></button>
     <ul id="w-tours" class="tour-list" hidden>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
     ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-today w-recent">${fresh.map(r => `<li><button data-id="${esc(r.id)}" title="${esc(r.display)}"><b>${esc(r.title)}</b><span>${esc(r.display)}</span></button></li>`).join('')}</ul>` : ''}
     ${today.length ? `<h3>On this day</h3><ul class="tour-list w-today">${today.map(p => `<li><button data-id="${esc(p.id)}" title="${esc(p.display)}"><b>${esc(p.title)}</b><span>${esc(p.display)}</span></button></li>`).join('')}</ul>` : ''}
@@ -1140,6 +1276,7 @@ async function openWelcome() {
   };
   welcome.querySelector('#welcome-close').onclick = closeWelcome;
   welcome.querySelector('#film-btn').onclick = startFilm;
+  welcome.querySelector('#game-btn').onclick = () => startGame();
   prefetchPaleo(welcome.querySelector('#film-btn'));
   if (!welcome.open) welcome.showModal();
   // showModal focuses Explore (autofocus), not the film: focus there would start its 4 MB download
@@ -1255,6 +1392,7 @@ $('#globe').addEventListener('pointerdown', () => {
 });
 addEventListener('keydown', e => {
   if (e.key === 'Escape' && !collapsed && phoneLayout()) {
+    e.preventDefault();
     setLegend(true);
     $('#layers-btn').focus({ preventScroll: true });
   }
@@ -1267,7 +1405,7 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame }; // handy for debugging from the console
 buildChrome();
 initCue();
 setLevel(4);

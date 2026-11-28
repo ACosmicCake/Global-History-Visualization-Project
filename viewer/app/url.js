@@ -1,10 +1,11 @@
 // The address bar: the date, scale, open record and tour live in the hash, so a link restores the view and Back closes a record.
-import { LEVELS, NOW } from './time.js';
+import { EARTH, LEVELS, NOW, range } from './time.js';
 import { DEFAULT_T, state } from './state.js';
 import { loadTours } from './tours.js';
+import { customTour } from './mytour.js';
 import { closePanel, openRecord } from './panel.js';
 import { $, show } from './dom.js';
-import { dataReady, goTo, render, setLevel } from './main.js';
+import { dataReady, goTo, levelFor, render, setLevel } from './main.js';
 
 // ---------- the address bar: #t=1945&l=modern&r=<record id>&tour=<id>. Opening or closing a record adds a history entry,
 // so Back returns to the record before; moving through time only updates the current entry.
@@ -22,6 +23,11 @@ export function stateHash() {
   }
   if (state.selected) h.set('r', state.selected);
   if (state.tour) h.set('tour', state.tour.id);
+  if (state.tour?.custom) {
+    // a visitor's own tour carries its stops and name, so the link plays it anywhere (mytour.js)
+    h.set('stops', state.tour.stops.join(','));
+    h.set('name', state.tour.title);
+  }
   const out = h.toString();
   return out ? `#${out}` : '';
 }
@@ -47,10 +53,15 @@ export async function applyHash() {
     tour = h.get('tour');
   restoring = true;
   try {
-    if (!Number.isNaN(t)) state.t = Math.min(t, NOW + 1);
+    if (!Number.isNaN(t)) state.t = Math.min(Math.max(t, EARTH), NOW + 1);
     if (l >= 0) setLevel(l, true);
+    // a date with no scale (#t=1500) opens on a scale that reaches it, not on whichever scale was showing
+    else if (!Number.isNaN(t) && (state.t < range().from || state.t > range().to)) setLevel(levelFor(state.t), true);
     else render();
-    if (tour && state.tour?.id !== tour) {
+    if (tour === 'mine') {
+      const stops = (h.get('stops') || '').split(',').filter(Boolean);
+      if (state.tour?.stops.join(',') !== stops.join(',')) state.tour = customTour(stops, h.get('name'), r);
+    } else if (tour && state.tour?.id !== tour) {
       const x = (await loadTours()).find(k => k.id === tour);
       if (x) state.tour = { id: tour, title: x.title, stops: x.stops, lines: x.lines, i: Math.max(0, x.stops.indexOf(r)) };
     }
@@ -62,8 +73,13 @@ export async function applyHash() {
   }
 }
 addEventListener('popstate', applyHash);
+// Escape closes the open record only when nothing in front of it took the key: a menu, list, search box or dialog
+// closed by the same press calls preventDefault, so one press closes one thing. Checked once every listener has run.
 addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#panel').hidden) closePanel();
+  if (e.key !== 'Escape' || $('#panel').hidden) return;
+  setTimeout(() => {
+    if (!e.defaultPrevented && !$('#panel').hidden) closePanel();
+  });
 });
 export function flash(msg) {
   const n = $('#notice');
