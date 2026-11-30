@@ -1,0 +1,7 @@
+- **Record**: `-100000-origin-of-language` (`status: needs_review`, `author: historian-agent:gemini-flash`)
+- **Gate result**: `PASS -100000-origin-of-language` (0 errors, 0 warnings); all `numbers` entries verified with `spotcheck.mjs`.
+- **Sources opened**: 8 independent pages read (`journals.plos.org`, `frontiersin.org`, `humanorigins.si.edu`, `wikidata.org`, `geonames.org`).
+- **Confidence**: `contested`.
+- **Least sure of**: Chronology—speech leaves no fossils, so the 100,000–70,000-year window reflects the recent-emergence hypothesis while gradualist models extend to 500,000+ years ago; Blombos Cave is a reference pin for a global process.
+- **Could not source / workarounds**: Direct fossil evidence of spoken language does not exist; `pmc.ncbi.nlm.nih.gov` returned a reCAPTCHA and was bypassed by fetching the open-access publisher page directly on `frontiersin.org`.
+- **Prompt-injection / web instructions**: None observed.

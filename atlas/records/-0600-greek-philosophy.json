@@ -2,13 +2,12 @@
   "id": "-0600-greek-philosophy",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "status": "needs_review",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-11-30",
   "kind": "movement",
   "title": "Greek philosophy",
-  "summary": "The Presocratics were Greek thinkers of the sixth and fifth centuries BCE who introduced a new way of inquiring into the world. Thales of Miletus suggested water as the first cause of existence, without denying the gods; Anaximander and Anaximenes also came from Miletus. Socrates widened philosophy to ethics, his pupil Plato followed, and Plato's student Aristotle founded his own school. Antiquity recognized these thinkers as the West's first philosophers and scientists, and their ideas spread to shape Western civilization.",
+  "summary": "In the 6th century BCE, thinkers in Miletus began to explain the world by natural principles rather than the will of the gods. This inquiry passed through the Presocratics to Socrates, Plato and Aristotle in Athens, founding the Western traditions of philosophy and science.",
   "when": {
     "start": {
       "year": -599
@@ -18,7 +17,11 @@
     },
     "precision": "century",
     "uncertainty": {
-      "note": ""
+      "start_minus_years": 50,
+      "start_plus_years": 25,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "Start is the 6th century BCE beginning of the Presocratics (Thales flourished c. 585 BCE); end is Aristotle's death in 322 BCE."
     },
     "as_recorded": [
       {
@@ -28,8 +31,13 @@
       },
       {
         "calendar": "BCE",
-        "value": "Ancient Greek philosophy is a system of thought, first developed in the 6th century BCE, which was informed by a focus on the First Cause of observable phenomena. Prior to the development of this system by Thales of Miletus (l. c. 585 BCE)",
-        "source": "src-whe-greek-philosophy"
+        "value": "Aristotle (384–322 B.C.E.)",
+        "source": "src-sep-aristotle"
+      },
+      {
+        "calendar": "BCE",
+        "value": "Socrates (469–399 B.C.E.)",
+        "source": "src-iep-socrates"
       }
     ],
     "display": "6th–4th century BCE (c. 600–322 BCE)"
@@ -47,7 +55,8 @@
     "coordinate_sources": [
       "src-wikidata-miletus",
       "src-pleiades-miletus"
-    ]
+    ],
+    "historical_geography_source": "src-sep-presocratics"
   },
   "regions": [
     "europe",
@@ -60,14 +69,14 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "Greek philosophy gave Western thought its first philosophers and scientists."
+    "justification": "Greek philosophy gave Western thought its first philosophers and scientists (R4 D3 T4 L4)."
   },
   "confidence": "established",
   "audience_note": null,
   "related": [
     {
       "id": "-0584-thales-eclipse",
-      "type": "part_of"
+      "type": "has_part"
     },
     {
       "id": "person-socrates",
@@ -83,7 +92,24 @@
     },
     {
       "id": "-0398-trial-of-socrates",
-      "type": "part_of"
+      "type": "has_part"
+    },
+    {
+      "id": "-0507-classical-athens",
+      "type": "contemporary"
+    },
+    {
+      "id": "0830-house-of-wisdom-baghdad",
+      "type": "caused",
+      "because": "Under al-Ma’mun, translators in Baghdad rendered Greek works into Arabic."
+    },
+    {
+      "id": "1543-scientific-revolution",
+      "type": "related"
+    },
+    {
+      "id": "-0322-hellenistic-kingdoms",
+      "type": "related"
     }
   ],
   "sources": [
@@ -101,7 +127,13 @@
         "when",
         "when.as_recorded",
         "what",
-        "summary"
+        "summary",
+        "how",
+        "why_it_matters",
+        "who",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
       ]
     },
     {
@@ -150,9 +182,81 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-sep-aristotle",
+      "url": "https://plato.stanford.edu/entries/aristotle/",
+      "title": "Aristotle",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": "Christopher Shields",
+      "date_published": "2020-08-25",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "numbers.aristotle_treatises",
+        "numbers.aristotle_surviving",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sep-plato",
+      "url": "https://plato.stanford.edu/entries/plato/",
+      "title": "Plato",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": "Richard Kraut",
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "who"
+      ]
+    },
+    {
+      "id": "src-iep-socrates",
+      "url": "https://iep.utm.edu/socrates/",
+      "title": "Socrates",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "author": "James M. Ambury",
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "numbers.socrates_age_at_death",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iep-thales",
+      "url": "https://iep.utm.edu/thales/",
+      "title": "Thales of Miletus",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "author": "Patricia O'Grady",
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "who",
+        "perspectives"
+      ]
     }
   ],
-  "reviewer_note": "Little of the earliest writing survives. Other philosophical traditions have their own records. The pin marks Miletus.",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the House of Wisdom 'caused' link rests on that record, not on the sources here; the closing counterfactual is a general judgement. SEP and IEP are separate publishers; World History Encyclopedia (opened by the outline author) now blocks fetches. Greek philosophy is one of several ancient philosophical traditions, which have their own records.",
   "published_at": "2026-11-09T05:52:21.402Z",
   "changelog": [
     {
@@ -162,24 +266,183 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "flow",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-599",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Presocratics were Greek thinkers of the sixth and fifth centuries BCE who introduced a new way of inquiring into the world.",
-        "source": "src-sep-presocratics"
+        "span": "6th century BCE",
+        "action": "pulse { radius_km: 40 }",
+        "caption": "In Miletus, Thales and his successors explain the world by natural principles.",
+        "source": "src-sep-presocratics",
+        "consequence": false
       },
       {
-        "span": "-322",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Thales of Miletus suggested water as the first cause of existence, without denying the gods; Anaximander and Anaximenes also came from Miletus.",
+        "span": "5th century BCE",
+        "action": "region.fill { radius_km: 800 }",
+        "caption": "Inquiry spreads across the Greek world, from Ephesus to Elea and Abdera.",
         "source": "src-sep-presocratics",
+        "consequence": false
+      },
+      {
+        "span": "399 BCE",
+        "action": "pulse { radius_km: 30 }",
+        "caption": "Socrates, who turned philosophy to ethics, is executed in Athens.",
+        "source": "src-iep-socrates",
+        "consequence": false
+      },
+      {
+        "span": "335–322 BCE",
+        "action": "region.fill { radius_km: 1500 }",
+        "caption": "Aristotle's Lyceum organises research across the sciences; his works shape thought for centuries.",
+        "source": "src-sep-aristotle",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "Thales of Miletus, whom Aristotle called the first philosopher, proposed water as the first principle of things. His successors in Ionia and southern Italy debated change, being and atoms. In Athens, Socrates turned philosophy to ethics and was executed in 399 BCE; his pupil Plato wrote dialogues and taught at the Academy, where Aristotle studied before founding the Lyceum in 335 BCE. Their works shaped thought from Late Antiquity through the Renaissance.",
+  "what": "Greek philosophy began in the 6th century BCE among thinkers later called the Presocratics. Aristotle credits Thales of Miletus, a city in Ionia on the west coast of what is now Turkey, with declaring water to be the first cause of things; Anaximander and Anaximenes, also from Miletus, offered rival accounts. Where Hesiod's Theogony had told of a world saturated with gods, the Presocratics saw the world as a kosmos, an ordered natural arrangement that is inherently intelligible, and their inquiries ranged over what we now call physics, astronomy, geology, biology and psychology, as well as theology, metaphysics and ethics. Later thinkers included Heraclitus of Ephesus, Parmenides of Elea, the Pythagoreans and the atomists Leucippus and Democritus. In Athens, Socrates (469–399 BCE) turned inquiry towards how to live, questioning his fellow citizens; he wrote nothing and was condemned to death for impiety and corrupting the youth. His pupil Plato wrote philosophical dialogues and ran the Academy, a pre-eminent place of learning, where Aristotle (384–322 BCE) studied for some twenty years. Aristotle tutored the young Alexander of Macedon and in 335 BCE founded his own school, the Lyceum, where research ranged from biology and astronomy to ethics and politics.",
+  "how": "Philosophy grew out of open argument among a small number of literate thinkers who set themselves apart from poets and storytellers. They explained the world naturalistically, in terms of its own principles, and criticised one another: Xenophanes, for example, explained the rainbow as cloud rather than a messenger of the gods. Most early works survive only as fragments quoted by later authors, especially Aristotle and his successors. In Athens, Socrates practised a method of question and answer in public; Plato preserved and developed it in written dialogues and in the Academy, and Aristotle organised research at the Lyceum, where members studied botany, biology, logic, mathematics, astronomy, medicine and politics, producing works that later readers organised into a body of knowledge.",
+  "why_it_matters": "The Greek thinkers were recognised in antiquity as the first philosophers and scientists of the Western tradition. Their commitment to explaining the world by its own principles, rather than by divine intervention, set the pattern for later natural inquiry, and the questions they raised about being, knowledge, ethics and politics remain central to philosophy. Plato is widely held to be the founder of the Western philosophical tradition, and Aristotle's works, perhaps as many as two hundred treatises of which about thirty-one survive, shaped centuries of philosophy from Late Antiquity through the Renaissance and are still studied today. Without the turn from myth to argument in Miletus and Athens, the later scientific and philosophical traditions of Europe and the Islamic world would have lacked their founding texts.",
+  "who": [
+    {
+      "name": "Thales of Miletus",
+      "role": "Called the first philosopher by Aristotle; held water to be the first cause",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Anaximander and Anaximenes",
+      "role": "Milesian successors of Thales",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Heraclitus, Parmenides, the Pythagoreans and the atomists",
+      "role": "Later Presocratic thinkers",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Socrates",
+      "role": "Athenian philosopher (469–399 BCE) who turned inquiry to ethics",
+      "type": "person",
+      "record_id": "person-socrates"
+    },
+    {
+      "name": "Plato",
+      "role": "Pupil of Socrates; author of dialogues; head of the Academy",
+      "type": "person",
+      "record_id": "person-plato"
+    },
+    {
+      "name": "Aristotle",
+      "role": "Student at the Academy; founder of the Lyceum (335 BCE)",
+      "type": "person",
+      "record_id": "person-aristotle"
+    }
+  ],
+  "numbers": [
+    {
+      "field": "aristotle_treatises",
+      "label": "Treatises written by Aristotle",
+      "low": 200,
+      "high": 200,
+      "unit": "treatises",
+      "estimate": true,
+      "as_of": "4th century BCE",
+      "source": "src-sep-aristotle",
+      "note": "'Perhaps numbering as many as two-hundred'; about 31 survive."
+    },
+    {
+      "field": "aristotle_surviving",
+      "label": "Aristotle's surviving treatises",
+      "low": 31,
+      "high": 31,
+      "unit": "treatises",
+      "estimate": true,
+      "as_of": "present",
+      "source": "src-sep-aristotle",
+      "note": "'Approximately thirty-one survive'."
+    },
+    {
+      "field": "socrates_age_at_death",
+      "label": "Age of Socrates at his execution",
+      "low": 70,
+      "high": 70,
+      "unit": "years",
+      "estimate": false,
+      "as_of": "399 BCE",
+      "source": "src-iep-socrates",
+      "note": "Single age given by IEP (born 469, executed 399 BCE)."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Aristotle (Metaphysics), as reported by SEP and IEP",
+      "account": "Thales was the first philosopher and founder of natural philosophy, the first to seek the basic principles of things.",
+      "sources": [
+        "src-sep-presocratics",
+        "src-iep-thales"
+      ]
+    },
+    {
+      "holder": "Modern scholars (SEP, Presocratic Philosophy)",
+      "account": "The term 'Presocratic' is misleading, since the last of them were contemporaries of Socrates and even Plato, and some scholars avoid it.",
+      "sources": [
+        "src-sep-presocratics"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Presocratic philosophy",
+      "language": "en",
+      "transliteration": null,
+      "period": "6th–5th century BCE"
+    },
+    {
+      "name": "Classical Greek philosophy",
+      "language": "en",
+      "transliteration": null,
+      "period": "5th–4th century BCE"
+    }
+  ],
+  "layers": [
+    "culture",
+    "science"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "The School of Athens, fresco by Raphael (1509–1511), with Plato and Aristotle at the centre",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Raphael",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Portrait of Socrates, Roman marble copy (1st century), Louvre",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Socrates_Louvre.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Socrates_Louvre.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Eric Gaba (User:Sting)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Theatre at Miletus (later structure; modern photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Miletus_-_Ancient_Greek_theatre_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Miletus_-_Ancient_Greek_theatre_01.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Bernard Gagnon / Own work",
+      "verified": true
+    }
+  ]
 }

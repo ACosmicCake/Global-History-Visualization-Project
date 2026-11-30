@@ -1,26 +1,25 @@
 {
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "id": "-1000000-control-of-fire",
-  "kind": "event",
+  "kind": "process",
   "title": "Early hominin control of fire",
-  "summary": "Controlling fire was a crucial turning point in human evolution, but there is no consensus on when it began. The earliest secure evidence for burning in an archaeological setting is burned bone and ashed plant remains from about 1 million years ago at Wonderwerk Cave, South Africa. The earliest hearths date to the time of Homo erectus, and were used for cooking, warmth and keeping predators away.",
+  "summary": "Hominins learned to use fire gradually. Burned material appears at a few African sites from about 1.5 million years ago, secure in-place burning at Wonderwerk Cave dates to about 1 million years ago, and regular hearths become common only after about 400,000 years ago.",
   "when": {
     "start": {
       "year": -1000000
     },
     "end": {
-      "year": -1000000
+      "year": -400000
     },
     "precision": "hundred_millennia",
     "uncertainty": {
-      "start_minus_years": 100000,
-      "start_plus_years": 100000,
+      "start_minus_years": 500000,
+      "start_plus_years": 0,
       "end_minus_years": 100000,
-      "end_plus_years": 100000,
-      "note": "Wonderwerk Cave early Acheulean strata are dated to approximately 1.0 Ma; earlier traces around 1.5–1.8 Ma remain debated."
+      "end_plus_years": 0,
+      "note": "Burned material at Koobi Fora and Chesowanja about 1.5 Ma (contested); secure in-place burning at Wonderwerk about 1.0 Ma; habitual hearths widespread after about 0.4 Ma."
     },
     "as_recorded": [
       {
@@ -30,11 +29,16 @@
       },
       {
         "calendar": "years ago",
-        "value": "Between about 1.89 million and 110,000 years ago",
-        "source": "src-si-homo-erectus"
+        "value": "from 1.5 Ma onward surprising numbers of sites preserve some evidence of burnt material",
+        "source": "src-gowlett-2016"
+      },
+      {
+        "calendar": "years ago",
+        "value": "From around 400 000 years ago, traces of fire become much more numerous",
+        "source": "src-gowlett-2016"
       }
     ],
-    "display": "c. 1.0 million years ago"
+    "display": "c. 1.5 million – 400,000 years ago"
   },
   "where": {
     "lat": -27.845,
@@ -47,8 +51,13 @@
     },
     "uncertainty_km": 5000,
     "coordinate_sources": [
-      "src-wd-wonderwerk"
-    ]
+      "src-wd-wonderwerk",
+      "src-osm-wonderwerk"
+    ],
+    "historical_geography_source": "src-pmc-wonderwerk",
+    "paleo": {
+      "not_applicable": "Under about 1 million years old; continental positions essentially modern."
+    }
   },
   "regions": [
     "sub_saharan_africa"
@@ -85,6 +94,18 @@
     {
       "id": "-40ka-extinction-of-neanderthals",
       "type": "related"
+    },
+    {
+      "id": "-18000-invention-of-pottery",
+      "type": "related"
+    },
+    {
+      "id": "-5000-origins-of-metallurgy",
+      "type": "related"
+    },
+    {
+      "id": "-100000-origin-of-language",
+      "type": "related"
     }
   ],
   "sources": [
@@ -118,7 +139,9 @@
       "supports": [
         "when",
         "when.as_recorded",
-        "summary"
+        "summary",
+        "why_it_matters",
+        "who"
       ]
     },
     {
@@ -126,17 +149,57 @@
       "url": "https://www.wikidata.org/wiki/Q2543042",
       "title": "Wonderwerk Cave",
       "publisher": "Wikidata",
-      "author": "Wikidata",
-      "date_published": "n.d.",
+      "author": null,
+      "date_published": null,
       "accessed": "2026-11-04",
       "class": "dataset",
       "opened": true,
-      "supports": "Coordinates"
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-gowlett-2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4874402/",
+      "title": "The discovery of fire by humans: a long and convoluted process",
+      "publisher": "Philosophical Transactions of the Royal Society B (via PubMed Central)",
+      "author": "J. A. J. Gowlett",
+      "date_published": "2016",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "when",
+        "when.as_recorded",
+        "why_it_matters",
+        "numbers.brain_volume_change",
+        "numbers.gby_sequence",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-wonderwerk",
+      "url": "https://nominatim.openstreetmap.org/search?q=Wonderwerk%20Cave&format=json&limit=1",
+      "title": "Wonderwerk Cave (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
     }
   ],
-  "reviewer_note": "Burning at a site does not prove people could make or control fire at will. Earlier claims remain debated. The pin marks Wonderwerk Cave.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the Smithsonian page supports Homo erectus hearths in general only.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-11-30",
   "published_at": "2026-11-04T22:15:32.393Z",
   "changelog": [
     {
@@ -146,24 +209,155 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "compare",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-1000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Controlling fire was a crucial turning point in human evolution, but there is no consensus on when it began.",
-        "source": "src-pmc-wonderwerk"
+        "span": "1.5 Ma",
+        "action": "pulse { radius_km: 300 }",
+        "caption": "Burned patches and baked clay at Koobi Fora and Chesowanja, Kenya: possible early fire, hard to prove human.",
+        "source": "src-gowlett-2016",
+        "consequence": false
       },
       {
-        "span": "-1000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The earliest secure evidence for burning in an archaeological setting is burned bone and ashed plant remains from about 1 million years ago at Wonderwerk Cave, South Africa.",
+        "span": "1.0 Ma",
+        "action": "pulse { radius_km: 100 }",
+        "caption": "Ash and burned bone inside Wonderwerk Cave: the earliest secure in-place burning.",
         "source": "src-pmc-wonderwerk",
+        "consequence": false
+      },
+      {
+        "span": "0.4 Ma",
+        "action": "region.fill { radius_km: 4000 }",
+        "caption": "Hearths become common across Africa, Europe and Asia, making fire a regular part of human life.",
+        "source": "src-gowlett-2016",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "No single moment marks the human mastery of fire. Early humans would have met wildfire often, and traces of burning appear at Koobi Fora and Chesowanja in Kenya around 1.5 million years ago. Ash and burned bone deep inside Wonderwerk Cave in South Africa show fire in use about a million years ago. Only after about 400,000 years ago do hearths become common across Africa, Europe and Asia.",
+  "what": "Many animals react to wildfire, but only humans learned to control fire and later to make it at will. Archaeologists see this as a long, uneven process rather than a single discovery. Lightning-caused bush fires would have been familiar to early hominins living in open landscapes. The two earliest claimed sites, FxJj20 at East Turkana (Koobi Fora) and Chesowanja near Lake Baringo in Kenya, preserve burned patches or baked clay dating to about 1.5 million years ago, but it is hard to prove that people rather than natural fires produced them. The first secure evidence of burning in an archaeological setting comes from stratum 10 of Wonderwerk Cave in South Africa, dated to about 1 million years ago: microscopic analysis shows burned bone and ashed grass deep inside the cave, alongside early Acheulean stone tools. At Gesher Benot Ya'aqov in Israel, burned material recurs through a 30-metre sequence about 700,000 years old. From about 400,000 years ago traces of fire become far more numerous, with a large hearth maintained over time at Qesem Cave in Israel and hearths at Beeches Pit in England, and fire was frequent at European sites by about 300,000 years ago. These dates overlap with the time range of Homo erectus, whose hearths are the earliest known, and with the later emergence of Neanderthals and early Homo sapiens. Researchers still disagree on when fire use became habitual.",
+  "how": "Fire use probably developed in stages. Early hominins could forage in landscapes recently burned by natural fires, where food was easier to find. Next came keeping and carrying fire taken from natural sources, maintaining it in a hearth for warmth, protection and cooking. Later still came using fire as a tool, for example to make pitch, and finally the ability to start fire at will. Archaeologists detect these uses through burned bone, ash, baked sediment and heated stone, and through micromorphology and infrared spectroscopy that distinguish fire lit in place from material washed or blown in.",
+  "why_it_matters": "Control of fire changed what humans could eat, where they could live and how they lived together. Cooking makes many foods far more digestible, and the 'cooking hypothesis' of Richard Wrangham and colleagues links it to the larger bodies and brains of Homo erectus; average brain size rose from about 600 to 1,300 cubic centimetres over the Pleistocene. Fire gave warmth and protection from large predators, and hearths became places to gather, which researchers connect with social cooperation and even the origins of language. Fire also became a tool for shaping landscapes and making materials such as pitch. The Smithsonian notes that hearths were probably used for cooking and sharing food, warmth and keeping predators away; without control of fire, much of later human technology could not have developed.",
+  "who": [
+    {
+      "name": "Homo erectus",
+      "role": "Early human species in whose time range the earliest hearths occur",
+      "type": "species",
+      "record_id": null
+    },
+    {
+      "name": "Neanderthals",
+      "role": "Used fire regularly at European sites from about 300,000 years ago",
+      "type": "species",
+      "record_id": null
+    },
+    {
+      "name": "Early Homo sapiens",
+      "role": "Associated with habitual fire use after about 400,000 years ago",
+      "type": "species",
+      "record_id": null
+    },
+    {
+      "name": "Francesco Berna and colleagues",
+      "role": "Identified in-place burning at Wonderwerk Cave (2012)",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Richard Wrangham",
+      "role": "Proposed the cooking hypothesis",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "John Gowlett",
+      "role": "Archaeologist who reviewed fire origins as a long, convoluted process (2016)",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "brain_volume_change",
+      "label": "Average hominin brain volume over the Pleistocene",
+      "low": 600,
+      "high": 1300,
+      "unit": "cubic centimetres",
+      "estimate": true,
+      "as_of": "Pleistocene",
+      "source": "src-gowlett-2016",
+      "note": "Rise from about 600 to 1,300 cc; linked to cooking only by hypothesis."
+    },
+    {
+      "field": "gby_sequence",
+      "label": "Thickness of the burned sequence at Gesher Benot Ya'aqov",
+      "low": 30,
+      "high": 30,
+      "unit": "metres",
+      "estimate": true,
+      "as_of": "c. 700,000 years ago",
+      "source": "src-gowlett-2016",
+      "note": "Burnt materials at numerous levels."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Richard Wrangham and colleagues (cooking hypothesis), as summarised by Gowlett (2016)",
+      "account": "Cooking arrived with Homo erectus about 1.7 million years ago and drove its larger body and brain.",
+      "sources": [
+        "src-gowlett-2016"
+      ]
+    },
+    {
+      "holder": "Berna et al. (2012), PNAS",
+      "account": "Wonderwerk shows burning about 1 million years ago, but unequivocal habitual fire use appears only after about 0.4 million years ago, tying regular control of fire mainly to early Homo sapiens and Neanderthals.",
+      "sources": [
+        "src-pmc-wonderwerk"
+      ]
+    },
+    {
+      "holder": "John Gowlett (2016), Philosophical Transactions of the Royal Society B",
+      "account": "Fire use emerged over a long, convoluted process from fire foraging to hearths to fire as a tool; most uses presuppose some degree of control.",
+      "sources": [
+        "src-gowlett-2016"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Domestication of fire",
+      "language": "en",
+      "transliteration": null,
+      "period": "scholarly usage"
+    }
+  ],
+  "layers": [
+    "human_origins",
+    "science"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Burned animal bones from Qesem Cave, Israel (modern photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Qesem_Cave_burned_animal_bones.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Qesem_Cave_burned_animal_bones.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Ruth Blasco / EurekAlert",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Reconstruction of an adult female Homo erectus, Smithsonian Hall of Human Origins (model by John Gurche; photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Homo.erectus.adult.female.smithsonian.timevanson.flickr.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Homo.erectus.adult.female.smithsonian.timevanson.flickr.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "Tim Evanson / Flickr",
+      "verified": true
+    }
+  ]
 }

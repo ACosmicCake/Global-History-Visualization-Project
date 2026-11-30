@@ -2,11 +2,10 @@
   "id": "1493-columbian-exchange",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "kind": "process",
   "title": "Columbian Exchange",
-  "summary": "After Columbus's voyages of 1492, plants, animals and diseases crossed between the Old World and the Americas. On his second voyage (1493-1496) horses, cattle, pigs and chickens reached the New World, while maize, potatoes, tomatoes and tobacco travelled east. Smallpox and other diseases are linked with an estimated 90% loss of native populations by 1650.",
+  "summary": "After 1492, plants, animals, diseases and people crossed the Atlantic in both directions. Maize, potatoes and cassava fed the Old World; horses, cattle and sugar transformed the Americas; and Old World diseases killed perhaps 90 percent of many Native American societies.",
   "when": {
     "start": {
       "year": 1493
@@ -16,7 +15,7 @@
     },
     "precision": "decade",
     "uncertainty": {
-      "note": "World History Encyclopedia says the exchange began in the aftermath of the 1492 voyages; 1493 is the second voyage. End 1650 is the date by which it estimates 90% of native populations had perished. The 90% figure is an estimate."
+      "note": "Dated from Columbus's first voyage (1492) and second voyage (1493); the exchange has no clear end. The 1650 end marks the period of the main demographic collapse; crop and population transfers continued for centuries."
     },
     "as_recorded": [
       {
@@ -33,6 +32,11 @@
         "calendar": "CE",
         "value": "by 1650 it has been estimated that 90% of the native populations perished",
         "source": "src-wh-colex"
+      },
+      {
+        "calendar": "Gregorian",
+        "value": "the tsunami of biological exchange did not begin until 1492",
+        "source": "src-nhc-crosby-1"
       }
     ],
     "display": "1493 to c. 1650"
@@ -48,15 +52,23 @@
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-wd-hispaniola"
-    ]
+      "src-wd-hispaniola",
+      "src-osm-hispaniola"
+    ],
+    "historical_geography_source": "src-enc-colex-gale"
   },
   "regions": [
-    "global"
+    "global",
+    "latin_america_caribbean",
+    "europe",
+    "sub_saharan_africa",
+    "eastern_asia"
   ],
   "domains": [
     "trade_exploration",
-    "disease"
+    "disease",
+    "life_extinction",
+    "atrocity_injustice"
   ],
   "scale": "modern",
   "importance": {
@@ -64,7 +76,7 @@
     "justification": "Reshaped diets, farming and populations on both sides of the Atlantic."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Describes mass death from epidemic disease among Native American peoples and the enslavement of Africans.",
   "related": [
     {
       "id": "1492-columbus-first-voyage",
@@ -77,6 +89,27 @@
     },
     {
       "id": "1501-transatlantic-slave-trade",
+      "type": "caused",
+      "because": "Native population collapse from disease and lucrative plantation crops created a labour demand met by enslaved Africans (Nunn and Qian)."
+    },
+    {
+      "id": "1492-great-dying-of-the-americas",
+      "type": "has_part"
+    },
+    {
+      "id": "1495-syphilis-epidemic",
+      "type": "has_part"
+    },
+    {
+      "id": "-6000-andean-potato-domestication",
+      "type": "related"
+    },
+    {
+      "id": "-6750-maize-domestication-central-balsas",
+      "type": "related"
+    },
+    {
+      "id": "1500-caribbean-sugar-plantation-system",
       "type": "related"
     }
   ],
@@ -99,19 +132,19 @@
       ]
     },
     {
-      "id": "src-ency-colex",
+      "id": "src-enc-colex-gale",
       "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/columbian-exchange",
       "title": "Columbian Exchange",
       "publisher": "Encyclopedia.com (Gale)",
       "author": "Encyclopedia.com (Gale)",
       "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "accessed": "2026-11-30",
       "class": "reference",
       "opened": true,
       "supports": [
+        "what",
         "when",
-        "where",
-        "summary",
+        "where.historical_geography_source",
         "animation"
       ]
     },
@@ -128,45 +161,253 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-nunn-qian-2010",
+      "url": "https://www.kellogg.northwestern.edu/faculty/qian/resources/NunnQianJEP.pdf",
+      "title": "The Columbian Exchange: A History of Disease, Food, and Ideas (Journal of Economic Perspectives 24:2)",
+      "publisher": "Journal of Economic Perspectives (American Economic Association; author copy)",
+      "author": "Nathan Nunn and Nancy Qian",
+      "date_published": "2010",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers.central_mexico_population",
+        "numbers.typical_population_loss",
+        "numbers.enslaved_africans",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nhc-crosby",
+      "url": "https://nationalhumanitiescenter.org/tserve/nattrans/ntecoindian/essays/columbianb.htm",
+      "title": "The Columbian Exchange: Plants, Animals, and Disease between the Old and New Worlds (TeacherServe)",
+      "publisher": "National Humanities Center",
+      "author": "Alfred W. Crosby",
+      "date_published": "2002",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "when.as_recorded",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-osm-hispaniola",
+      "url": "https://nominatim.openstreetmap.org/search?q=Hispaniola&format=json&limit=1",
+      "title": "Hispaniola (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-nhc-crosby-1",
+      "url": "https://nationalhumanitiescenter.org/tserve/nattrans/ntecoindian/essays/columbian.htm",
+      "title": "The Columbian Exchange: Plants, Animals, and Disease between the Old and New Worlds, part 1 (TeacherServe)",
+      "publisher": "National Humanities Center",
+      "author": "Alfred W. Crosby",
+      "date_published": "2002",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when.as_recorded",
+        "what"
+      ]
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "flow",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 35,
     "beats": [
       {
-        "span": "1492",
+        "span": "1492 / 1493",
         "action": "pulse { radius_km: 300 }",
-        "caption": "Columbus lands at Hispaniola with horses and cattle, the first such animals seen in the Western Hemisphere.",
-        "source": "src-ency-colex",
+        "caption": "Columbus brings horses and cattle to Hispaniola; maize and other American crops start their voyage east.",
+        "source": "src-enc-colex-gale",
         "consequence": false
       },
       {
-        "span": "1493-1496",
-        "action": "region.fill { radius_km: 500 }",
-        "caption": "On the second voyage, horses, cattle, pigs and chickens are introduced to the New World.",
-        "source": "src-wh-colex",
-        "consequence": false
+        "span": "1519 / c. 1619",
+        "action": "numbers.counter { range: [15000000, 1500000] }",
+        "caption": "Old World diseases cut central Mexico's population from about 15 million to about 1.5 million in a century.",
+        "source": "src-nunn-qian-2010",
+        "consequence": true
       },
       {
-        "span": "1650",
-        "action": "region.fill { radius_km: 1500 }",
-        "caption": "Smallpox, measles and other imported diseases devastate Indigenous peoples; an estimated 90% of native populations perish by 1650.",
-        "source": "src-wh-colex",
+        "span": "16th–19th centuries",
+        "action": "path.trace {}",
+        "caption": "Plantation labour demand drives the forced transport of over 12 million Africans to the Americas.",
+        "source": "src-nunn-qian-2010",
         "consequence": true
       }
     ]
   },
-  "reviewer_note": "Least sure: the 90% figure is an estimate the source frames two ways; Encyclopedia.com has Columbus landing at Hispaniola in 1492 with horses and cattle, which conflicts with World History Encyclopedia placing animals on the second voyage, so the 1492 beat leans on Encyclopedia.com alone. Point is an island centre standing for a global process.",
-  "author": "historian-agent:o-s55",
-  "updated": "2026-10-22",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the 90% figure is a typical-society estimate (Cook, via Nunn and Qian); World History Encyclopedia (opened by the outline author, now blocked to fetches) and Gale disagree on whether horses arrived in 1492 or 1493. OSM coordinates for Hispaniola to be confirmed against Wikidata by the reviewer.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-11-30",
   "published_at": "2026-10-22T11:13:36.707Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    }
+  ],
+  "card": "Columbus's voyages ended thousands of years of separation between the hemispheres. Europeans brought horses, cattle, pigs and crops such as wheat and sugar to the Americas, and carried maize, potatoes, tomatoes and chili peppers home, where they became culinary staples from Italy to Korea. They also brought smallpox, measles and other diseases to which Native Americans had no immunity, and the resulting collapse helped drive the enslavement and forced transport of millions of Africans.",
+  "what": "The Columbian Exchange is the transfer of crops, animals, diseases, ideas and people between the Old World and the New that followed Christopher Columbus's voyages from 1492. Historian Alfred Crosby, who named it, describes a sudden flood of biological exchange after centuries of separation. The two hemispheres' crops were almost entirely different: the Americas had maize, white and sweet potatoes, manioc (cassava), peanuts, tomatoes, squash, cacao and chili peppers, while the Old World had rice, wheat, barley, oats, sugar and coffee. The Americas also lacked wild horses or cattle to tame. Columbus brought horses and cattle to Hispaniola, and later expeditions introduced sheep, pigs, goats and chickens across the Americas. New World crops spread through Europe, Africa and Asia, where tomatoes became centrepieces of Mediterranean cooking and chili peppers of Indian and Korean cooking. Old World diseases, smallpox, measles, typhus and others, struck Native Americans who had no immunity. Within fifty years the Taíno of Hispaniola were virtually extinct, and central Mexico's population fell from just under 15 million in 1519 to about 1.5 million a century later; a typical society may have lost 90 percent of its people. Syphilis travelled the other way, reaching much of the Old World within decades. New World quinine helped Europeans colonise malarial regions, and the demand for labour on American plantations was met by the forced transport of over 12 million Africans.",
+  "how": "The exchange moved on ships. Each crossing carried seeds, livestock, pathogens and people. Settlers planted familiar crops and raised familiar animals in the Americas, while sailors and merchants carried American plants back to Europe and on to Africa and Asia. Diseases struck populations with no previous contact and so no immunity. Crops settled where they grew best: today 57 percent of coffee, an Old World crop, is grown in the New World, and 98 percent of natural rubber, a New World tree, is produced in the Old World. Labour followed the crops, as enslaved Africans were shipped to work American plantations.",
+  "why_it_matters": "The Columbian Exchange reshaped the diets, populations and landscapes of the whole world. New World crops such as potatoes raised the food supply of the Old World: economists Nathan Nunn and Nancy Qian find that the potato significantly increased population and urbanization there. American crops became culinary staples across Europe, Africa and Asia. In the Americas, the disease catastrophe destroyed many Native American societies and opened the way to European conquest and settlement. The resulting demand for labour, together with lucrative plantation crops such as sugar, drove the Atlantic slave trade and the forced movement of over 12 million Africans. Without the exchange, neither the modern global food system nor the population history of the Americas, Africa and Europe can be understood.",
+  "who": [
+    {
+      "name": "Native American peoples",
+      "role": "Suffered catastrophic population loss from introduced diseases",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Taíno of Hispaniola",
+      "role": "Virtually extinct within fifty years of contact",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Christopher Columbus",
+      "role": "His voyages from 1492 began the exchange",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Enslaved Africans",
+      "role": "Over 12 million forcibly transported to meet the labour demand of American plantations",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "European settlers and sailors",
+      "role": "Carried crops, livestock and pathogens across the Atlantic",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Alfred W. Crosby",
+      "role": "Historian who named and described the Columbian Exchange (1972)",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Nathan Nunn and Nancy Qian",
+      "role": "Economists who measured the exchange's effects on the Old World",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "central_mexico_population",
+      "label": "Population of central Mexico, 1519 to about 1619",
+      "low": 1500000,
+      "high": 15000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1519 → c. 1619",
+      "source": "src-nunn-qian-2010",
+      "note": "Fell from just under 15 million in 1519 to about 1.5 million a century later."
+    },
+    {
+      "field": "typical_population_loss",
+      "label": "Share of population lost by a typical Native American society",
+      "low": 80,
+      "high": 100,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "c. 1650",
+      "source": "src-nunn-qian-2010",
+      "note": "Noble David Cook: least affected regions lost 80%, most affected 100%, a typical society 90%."
+    },
+    {
+      "field": "enslaved_africans",
+      "label": "Africans forcibly transported to the Americas, 16th–19th centuries",
+      "low": 12000000,
+      "high": 12000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "19th century",
+      "source": "src-nunn-qian-2010",
+      "note": "'Over 12 million'."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Alfred W. Crosby (National Humanities Center essay)",
+      "account": "The exchange was above all a biological event: crops, animals and above all diseases crossing between hemispheres that had been separate, with devastating effects on Native Americans.",
+      "sources": [
+        "src-nhc-crosby"
+      ]
+    },
+    {
+      "holder": "Nathan Nunn and Nancy Qian (Journal of Economic Perspectives, 2010)",
+      "account": "Much research looks at the New World; the Old World also gained greatly, especially from new staple crops such as potatoes, which raised population and urbanization.",
+      "sources": [
+        "src-nunn-qian-2010"
+      ]
+    },
+    {
+      "holder": "Estimates cited by Nunn and Qian",
+      "account": "Pre-contact population figures are highly uncertain: Hispaniola's Taíno are estimated at anywhere between 60,000 and 8 million.",
+      "sources": [
+        "src-nunn-qian-2010"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Intercambio colombino",
+      "language": "es",
+      "transliteration": null,
+      "period": "scholarly usage"
+    }
+  ],
+  "layers": [
+    "trade",
+    "disease"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Nahua people with smallpox, Florentine Codex, Book XII, folio 54 (16th century)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/FlorentineCodex_BK12_F54_smallpox.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:FlorentineCodex_BK12_F54_smallpox.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Bernardino de Sahagún (compiler); unknown 16th-century artist",
+      "verified": true
+    },
+    {
+      "type": "diagram",
+      "title": "The Columbian Exchange of crops, livestock and diseases between the Old and New Worlds (modern diagram)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/BRI_Columbian_Exchange.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:BRI_Columbian_Exchange.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Mark Christensen / Bill of Rights Institute",
+      "verified": true
     }
   ]
 }

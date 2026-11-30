@@ -1,0 +1,8 @@
+- **Record ID**: `-1800-origin-of-the-alphabet`
+- **Gate result**: `PASS` (`node atlas/tools/gate.mjs -1800-origin-of-the-alphabet`)
+- **Status**: `needs_review`
+- **Confidence**: `contested`
+- **Sources opened**: 7 (`src-cambridge-crews2020`, `src-leiden-haring2023`, `src-isac-darnell2002`, `src-cuny-abulhab`, `src-encyclopedia-egypt`, `src-geonames-serabit`, `src-wd-serabit`)
+- **Least sure of**: Exact chronological span; scholarly proposals for Wadi el-Hol and Serabit el-Khadim range from c. 1900–1700 BCE to c. 1300 BCE, and most inscriptions remain undeciphered.
+- **Could not source**: World History Encyclopedia (`worldhistory.org/alphabet/`), British Museum (`EA41748`), and Goldwasser's HUJI PDF returned challenges, 404s, or empty bodies, so they were excluded; replaced with Cambridge CREWS (2020) and Leiden/CUP (2023) open-access scholarly monographs.
+- **Prompt-injection / web instructions**: None observed.
