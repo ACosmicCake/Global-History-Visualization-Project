@@ -5,9 +5,10 @@
 //   node atlas/tools/gemini.mjs nudge <record-id> "<message>"  send a follow-up to that pass's conversation
 //   node atlas/tools/gemini.mjs wait <record-id> [...] [--timeout-min N]   block until each pass writes its report file
 //   node atlas/tools/gemini.mjs status                         list passes and whether their report exists
-// Needs the Antigravity app running. Connection details are read from its language_server process;
+// Needs the Antigravity app running. Connection details are read from the daemon file it writes under ~/.gemini/antigravity/daemon;
 // the project id comes from ANTIGRAVITY_PROJECT_ID or atlas/gemini.json.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT, readJSON, writeJSON, acquireLock, today } from './lib.mjs';
@@ -17,21 +18,28 @@ const cfg = readJSON('gemini.json', {});
 const REPO = path.resolve(ROOT, '..');
 
 function connection() {
-  const ps = `$p = Get-CimInstance Win32_Process -Filter "Name='language_server.exe'" | Where-Object { $_.CommandLine -match 'csrf_token' } | Select-Object -First 1;
-    if (-not $p) { exit 3 }; $p.CommandLine; (Get-NetTCPConnection -OwningProcess $p.ProcessId -State Listen).LocalPort -join ','`;
-  let out;
-  try { out = execFileSync('powershell', ['-NoProfile', '-Command', ps], { encoding: 'utf8' }); }
-  catch { throw new Error('Antigravity is not running: start the Antigravity app first.'); }
-  const [cmd, ports] = out.trim().split(/\r?\n/);
-  const csrf = cmd.match(/--csrf_token (\S+)/)[1];
-  const env = { ...process.env, ANTIGRAVITY_CSRF_TOKEN: csrf,
-    ANTIGRAVITY_PROJECT_ID: process.env.ANTIGRAVITY_PROJECT_ID || cfg.project_id };
-  // The agent API port is the one that answers a metadata read for a known conversation.
-  for (const port of ports.split(',')) {
-    const r = api({ ...env, ANTIGRAVITY_LS_ADDRESS: `127.0.0.1:${port}` }, ['get-conversation-metadata', cfg.probe_conversation]);
-    if (r.response && Object.keys(r.response).length) return { ...env, ANTIGRAVITY_LS_ADDRESS: `127.0.0.1:${port}` };
+  // Each running Antigravity language server writes ~/.gemini/antigravity/daemon/hub_<port>.json
+  // ({pid, httpPort, httpsPort, csrfToken}); files from earlier runs are left behind. Try the newest
+  // files whose process is still alive, and keep the one whose port answers a metadata read.
+  const dir = path.join(os.homedir(), '.gemini', 'antigravity', 'daemon');
+  let files = [];
+  try { files = fs.readdirSync(dir).filter(f => /^hub_\d+\.json$/.test(f)); } catch {}
+  const hubs = files.map(f => {
+    try { return { ...JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), mtime: fs.statSync(path.join(dir, f)).mtimeMs }; }
+    catch { return null; }
+  }).filter(h => h && h.csrfToken && h.httpPort && alive(h.pid)).sort((x, y) => y.mtime - x.mtime);
+  if (!hubs.length) throw new Error('Antigravity is not running: start the Antigravity app first.');
+  const base = { ...process.env, ANTIGRAVITY_PROJECT_ID: process.env.ANTIGRAVITY_PROJECT_ID || cfg.project_id };
+  for (const h of hubs) {
+    const env = { ...base, ANTIGRAVITY_CSRF_TOKEN: h.csrfToken, ANTIGRAVITY_LS_ADDRESS: `127.0.0.1:${h.httpPort}` };
+    const r = api(env, ['get-conversation-metadata', cfg.probe_conversation]);
+    if (r.response && Object.keys(r.response).length) return env;
   }
-  throw new Error(`no agent API port answered among ${ports}`);
+  throw new Error(`Antigravity is running but its agent API did not answer (tried ports ${hubs.map(h => h.httpPort).join(', ')})`);
+}
+
+function alive(pid) {
+  try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; }
 }
 
 function api(env, args) {
@@ -144,6 +152,8 @@ if (cmd === 'launch') {
   }
   for (const id of left) console.log(`TIMEOUT ${id}`);
 } else if (cmd === 'status') {
+  try { console.log(`Antigravity: connected on ${connection().ANTIGRAVITY_LS_ADDRESS}`); }
+  catch (e) { console.log(`Antigravity: ${e.message}`); }
   for (const [id, r] of Object.entries(readJSON(runsFile, {})))
     console.log(`${fs.existsSync(reportPath(id)) ? 'done   ' : 'running'} ${id}  ${r.model}  ${r.started}`);
 } else {
