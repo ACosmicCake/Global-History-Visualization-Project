@@ -1084,6 +1084,24 @@ export function openWorld() {
   openPinList(`Around the world in ${fmtYear(Math.round(state.t))}`, null, groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], '#world-btn');
 }
 $('#world-btn').onclick = openWorld;
+// a click or tap anywhere outside the list closes it; a drag (turning the globe) does not.
+// The buttons that open it toggle it themselves, and the record panel it opens stays usable alongside it.
+let awayFrom = null;
+addEventListener(
+  'pointerdown',
+  e => {
+    awayFrom = $('#pinlist').hidden || e.target.closest('#pinlist, #list-btn, #world-btn, #panel') ? null : { x: e.clientX, y: e.clientY };
+  },
+  true,
+);
+addEventListener(
+  'pointerup',
+  e => {
+    if (awayFrom && Math.hypot(e.clientX - awayFrom.x, e.clientY - awayFrom.y) < 8) closePinList();
+    awayFrom = null;
+  },
+  true,
+);
 addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closePinList();
@@ -1122,7 +1140,7 @@ async function openWelcome() {
     <ul id="w-tours" class="tour-list" hidden>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
     ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-today w-recent">${fresh.map(r => `<li><button data-id="${esc(r.id)}" title="${esc(r.display)}"><b>${esc(r.title)}</b><span>${esc(r.display)}</span></button></li>`).join('')}</ul>` : ''}
     ${today.length ? `<h3>On this day</h3><ul class="tour-list w-today">${today.map(p => `<li><button data-id="${esc(p.id)}" title="${esc(p.display)}"><b>${esc(p.title)}</b><span>${esc(p.display)}</span></button></li>`).join('')}</ul>` : ''}
-    <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span></div>`;
+    <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span><button id="w-keys" class="w-keys">Keyboard shortcuts <kbd>?</kbd></button></div>`;
   welcome.querySelectorAll('button[data-tour]').forEach(b => {
     b.onclick = () => startTour(b.dataset.tour, 0, true); // chosen from the welcome, a tour plays itself
   });
@@ -1139,6 +1157,7 @@ async function openWelcome() {
     if (open) welcome.querySelector('#w-tours button')?.focus();
   };
   welcome.querySelector('#welcome-close').onclick = closeWelcome;
+  welcome.querySelector('#w-keys').onclick = () => openKeys();
   welcome.querySelector('#film-btn').onclick = startFilm;
   prefetchPaleo(welcome.querySelector('#film-btn'));
   if (!welcome.open) welcome.showModal();
@@ -1267,6 +1286,71 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
+// ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
+// Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
+// themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
+const SHORTCUTS = [
+  ['Space', 'Play or pause time'],
+  ['← →', 'Step the date back or forward (hold Shift for bigger steps)'],
+  ['[ ]', 'Previous or next time scale'],
+  ['+ −', 'Zoom the globe in or out'],
+  ['/', 'Search'],
+  ['L', 'List the records shown now'],
+  ['W', 'Around the world at this date'],
+  ['Esc', 'Close the open card, list or record'],
+  ['?', 'Show these shortcuts'],
+];
+const keysCard = $('#keys');
+export function openKeys() {
+  closeWelcome();
+  keysCard.innerHTML = `<h2>Keyboard shortcuts<button aria-label="Close">×</button></h2><dl>${SHORTCUTS.map(
+    ([k, d]) => `<dt>${k.split(' ').map(x => `<kbd>${esc(x)}</kbd>`).join(' ')}</dt><dd>${esc(d)}</dd>`,
+  ).join('')}</dl>`;
+  keysCard.querySelector('h2 button').onclick = () => keysCard.close();
+  if (!keysCard.open) keysCard.showModal();
+}
+keysCard.addEventListener('click', e => e.target === keysCard && keysCard.close()); // a click on the backdrop
+const typing = el => el?.closest?.('input, textarea, select, [contenteditable]');
+const onControl = el => el?.closest?.('button, a[href], summary, [role="button"], [role="tab"], [role="slider"]');
+const zoom = f => globe.pointOfView({ altitude: Math.min(6, Math.max(0.12, state.alt * f)) }, 300);
+addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const el = document.activeElement,
+    busy = state.film || !$('#seqbar').hidden; // they have keys of their own
+  if (typing(el) || keysCard.open || welcome.open) return;
+  const k = e.key;
+  if (k === '?') {
+    e.preventDefault();
+    return openKeys();
+  }
+  if (busy) return;
+  if (k === ' ') {
+    if (onControl(el) || e.repeat) return;
+    e.preventDefault();
+    return $('#play').click();
+  }
+  if (k === 'ArrowLeft' || k === 'ArrowRight') {
+    if (onControl(el)) return;
+    e.preventDefault();
+    if (timer) stopPlay();
+    const { from, to } = range();
+    state.t = Math.min(to, Math.max(from, state.t + (k === 'ArrowRight' ? 1 : -1) * (to - from) * (e.shiftKey ? 0.1 : 0.01)));
+    return render();
+  }
+  const act = {
+    '[': () => setLevel(Math.max(0, state.level - 1)),
+    ']': () => setLevel(Math.min(LEVELS.length - 1, state.level + 1)),
+    '+': () => zoom(1 / 1.5),
+    '=': () => zoom(1 / 1.5),
+    '-': () => zoom(1.5),
+    '/': () => ($('#search-open').offsetParent ? $('#search-open').click() : $('#q').focus()),
+    l: () => $('#list-btn').click(),
+    w: () => openWorld(),
+  }[k.length === 1 ? k.toLowerCase() : k];
+  if (!act) return;
+  e.preventDefault();
+  act();
+});
 window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying }; // handy for debugging from the console
 buildChrome();
 initCue();
