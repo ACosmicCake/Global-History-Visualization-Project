@@ -15,6 +15,7 @@ import { ROOT, readJSON, writeJSON, acquireLock, today } from './lib.mjs';
 
 const LS = path.join(process.env.LOCALAPPDATA, 'Programs', 'Antigravity', 'resources', 'bin', 'language_server.exe');
 const cfg = readJSON('gemini.json', {});
+const MODEL_IDS = { hydrogen: 'gemini-4-hydrogen-medium' }; // Gemini 4 Hydrogen (runs as MODEL_PLACEHOLDER_M526, the picker's default)
 const REPO = path.resolve(ROOT, '..');
 
 function connection() {
@@ -113,7 +114,7 @@ if (cmd === 'launch') {
   const [id, model = 'flash'] = rest.filter((x, i) => ti < 0 || (i !== ti && i !== ti + 1));
   const env = connection();
   fs.rmSync(reportPath(id), { force: true });
-  const r = api(env, ['new-conversation', `--model=${model}`, `--title=atlas ${id}`, prompt(id, task)]);
+  const r = api(env, ['new-conversation', `--model=${MODEL_IDS[model] || model}`, `--title=atlas ${id}`, prompt(id, task)]);
   const conv = r.response?.newConversation?.conversationId;
   if (!conv) { console.error(`launch failed: ${r.error || JSON.stringify(r)}`); process.exit(1); }
   const release = acquireLock();
@@ -129,7 +130,7 @@ if (cmd === 'launch') {
   const items = ids.map(id => { const it = q.items.find(i => i.id === id) || {}; return { id, title: it.title || id, note: it.note || '' }; });
   const env = connection();
   fs.rmSync(reportPath(batch), { force: true });
-  const r = api(env, ['new-conversation', `--model=${model}`, `--title=atlas outlines ${batch}`, outlinePrompt(batch, items)]);
+  const r = api(env, ['new-conversation', `--model=${MODEL_IDS[model] || model}`, `--title=atlas outlines ${batch}`, outlinePrompt(batch, items)]);
   const conv = r.response?.newConversation?.conversationId;
   if (!conv) { console.error(`launch failed: ${r.error || JSON.stringify(r)}`); process.exit(1); }
   const release = acquireLock();
