@@ -1,0 +1,168 @@
+{
+  "id": "1495-syphilis-epidemic",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "tier": "outline",
+  "status": "needs_review",
+  "kind": "event",
+  "title": "Syphilis epidemic in Europe",
+  "summary": "Syphilis first appeared in European medical records during French King Charles VIII's 1495 campaign in Naples. When his multinational mercenary army disbanded, soldiers spread the severe, sexually transmitted disease across Europe. Called the French disease or great pox, it was named syphilis by Girolamo Fracastoro in 1530. Scholars still debate whether Columbus's 1493 return introduced it from the Americas or an Old World strain grew virulent amid war.",
+  "when": {
+    "start": {
+      "year": 1495
+    },
+    "end": {
+      "year": 1495
+    },
+    "precision": "year",
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 5,
+      "note": "Charles VIII reached Naples in February 1495 and demobilized months later, initiating rapid spread across Europe in 1495 and subsequent years; whether the pathogen existed in Europe before 1495 remains debated."
+    },
+    "as_recorded": [
+      {
+        "calendar": "Gregorian, as recorded",
+        "value": "February 1495",
+        "source": "src-ekselius2024"
+      },
+      {
+        "calendar": "Gregorian, as recorded",
+        "value": "first recorded syphilis epidemic was in 1495",
+        "source": "src-eid-syphilis"
+      },
+      {
+        "calendar": "Gregorian, as recorded",
+        "value": "invasion of Naples (Italy) by the French army of Charles VIII in 1495",
+        "source": "src-hekint-syphilis"
+      }
+    ],
+    "display": "1495 (outbreak at Naples and European spread)"
+  },
+  "where": {
+    "lat": 40.8358846,
+    "lon": 14.2487679,
+    "elevation_m": null,
+    "modern_name": "Naples, Campania, Italy (initial documented outbreak; spread across Europe)",
+    "historical_name": "Naples, Kingdom of Naples (occupied by French forces in 1495 during the First Italian War)",
+    "geometry": {
+      "type": "point"
+    },
+    "uncertainty_km": 10,
+    "coordinate_sources": [
+      "src-osm-naples"
+    ]
+  },
+  "regions": [
+    "europe"
+  ],
+  "domains": [
+    "disease"
+  ],
+  "scale": "modern",
+  "importance": {
+    "score": 3,
+    "justification": "Triggered a continent-wide epidemic that reshaped European medicine, public health responses, and debates over Columbian-era disease exchange (R3 D2 T3 L1)."
+  },
+  "confidence": "established",
+  "audience_note": null,
+  "related": [
+    {
+      "id": "1493-columbian-exchange",
+      "type": "related"
+    },
+    {
+      "id": "1928-discovery-of-penicillin",
+      "type": "related"
+    }
+  ],
+  "animation": {
+    "template": "point",
+    "spec_version": 1,
+    "duration_s": 25,
+    "beats": [
+      {
+        "span": "1495",
+        "action": "pulse { radius_km: 80 }",
+        "caption": "A severe new venereal outbreak strikes mercenaries in Naples during Charles VIII's 1495 Italian campaign.",
+        "source": "src-ekselius2024",
+        "consequence": false
+      },
+      {
+        "span": "1495–1530",
+        "action": "region.fill { radius_km: 1400 }",
+        "caption": "Disbanded troops carry the great pox across Europe; Girolamo Fracastoro names it syphilis in 1530.",
+        "source": "src-eid-syphilis",
+        "consequence": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-ekselius2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926575/",
+      "title": "The Syphilis Pandemic Prior to Penicillin: Origin, Health Issues, Cultural Representation and Ethical Challenges",
+      "publisher": "Medical Journals Sweden (Acta Dermato-Venereologica, via PubMed Central)",
+      "author": "Lisa Ekselius, Bengt Gerdin, Anders Vahlquist",
+      "date_published": "2024-03-04",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "summary",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-eid-syphilis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3673317/",
+      "title": "Etymologia: Syphilis",
+      "publisher": "Centers for Disease Control and Prevention (Emerging Infectious Diseases, via PubMed Central)",
+      "author": "Ronnie Henry",
+      "date_published": "2012-06",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "summary",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hekint-syphilis",
+      "url": "https://hekint.org/2023/06/07/the-ships-surgeons-toxic-toolkit/",
+      "title": "The ships' surgeons' toxic toolkit",
+      "publisher": "Hektoen International",
+      "author": "Richard de Grijs",
+      "date_published": "2023-06-07",
+      "accessed": "2026-11-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "when",
+        "summary"
+      ]
+    },
+    {
+      "id": "src-osm-naples",
+      "url": "https://nominatim.openstreetmap.org/search?q=Naples,Italy&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim result for Naples, Italy",
+      "publisher": "OpenStreetMap contributors",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    }
+  ],
+  "reviewer_note": "Pinned to Naples where the 1495 outbreak was first documented; whether Treponema pallidum reached Europe from the Americas in 1493 or existed earlier in milder form remains unsettled.",
+  "author": "historian-agent:gemini-flash-outline",
+  "updated": "2026-11-30"
+}
