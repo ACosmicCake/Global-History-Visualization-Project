@@ -240,41 +240,111 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-antioch",
+      "url": "https://nominatim.openstreetmap.org/search?q=Antakya&format=json&limit=1",
+      "title": "Antakya (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-rome",
+      "url": "https://nominatim.openstreetmap.org/search?q=Rome&format=json&limit=1",
+      "title": "Rome (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-aegean",
+      "url": "https://nominatim.openstreetmap.org/search?q=Aegean%20Sea&format=json&limit=1",
+      "title": "Aegean Sea (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Religious subject: the Pentecost account and resurrection belief are reported as the tradition and belief of the first Christians, not as historical fact. Least sure of: the closing clause of why_it_matters on its world-historical role is a general judgement. World History Encyclopedia (opened by the outline author) now blocks fetches.",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Religious subject: the Pentecost account and resurrection belief are reported as the tradition and belief of the first Christians, not as historical fact. Least sure of: the closing clause of why_it_matters on its world-historical role is a general judgement. World History Encyclopedia (opened by the outline author) now blocks fetches. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "animation": {
-    "template": "flow",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 35,
+    "duration_s": 72,
     "beats": [
       {
         "span": "c. 30 CE",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Jesus is executed by the Romans in Jerusalem; his followers proclaim him risen.",
+        "action": "pulse { lat: 31.776679, lon: 35.234156, radius_km: 20 }",
+        "caption": "Jesus of Nazareth is executed by the Roman authorities in Jerusalem; his followers proclaim that he has risen.",
         "source": "src-dowley-ch1",
         "consequence": false
       },
       {
-        "span": "c. 35 / 45 CE",
-        "action": "path.trace {}",
-        "caption": "Persecution scatters believers to Samaria, Cyprus and Antioch; Christians are in Rome within about fifteen years.",
+        "span": "c. 30 CE",
+        "action": "pulse { lat: 31.776679, lon: 35.234156, radius_km: 20 }",
+        "caption": "In the account of Acts, thousands in Jerusalem are baptised at Pentecost; the first community is Jewish in practice.",
+        "source": "src-acts",
+        "consequence": false
+      },
+      {
+        "span": "c. 30 CE / c. 45 CE",
+        "action": "pulse { lat: 36.2026, lon: 36.1641, radius_km: 60 }",
+        "caption": "After Stephen's execution, persecution scatters believers to Samaria, Cyprus and Antioch, where the mission to non-Jews begins.",
         "source": "src-dowley-ch1",
         "consequence": false
       },
       {
-        "span": "50s CE",
-        "action": "region.fill { radius_km: 1500 }",
-        "caption": "Paul's letters reach churches across Asia Minor and Greece, the oldest Christian writings.",
+        "span": "c. 45 CE",
+        "action": "pulse { lat: 41.8933, lon: 12.4829, radius_km: 40 }",
+        "caption": "Within about fifteen years, Christians are established in Rome, the imperial capital.",
         "source": "src-dowley-ch1",
         "consequence": false
+      },
+      {
+        "span": "50 CE / 59 CE",
+        "action": "region.fill { lat: 38.0622, lon: 25.7206, radius_km: 500 }",
+        "caption": "Paul's letters to churches in Asia Minor and Greece, written in the 50s, are the oldest Christian writings.",
+        "source": "src-dowley-ch1",
+        "consequence": false
+      },
+      {
+        "span": "c. 60 CE",
+        "action": "region.fill { lat: 36.2026, lon: 36.1641, radius_km: 1300 }",
+        "caption": "Within about thirty years the faith has reached most of the eastern Roman Empire.",
+        "source": "src-dowley-ch1",
+        "consequence": false
+      },
+      {
+        "span": "3rd century",
+        "action": "numbers.counter { range: [1500, 1500], lat: 41.8933, lon: 12.4829 }",
+        "caption": "The church at Rome supports over 1,500 widows and needy people: welfare networks help the faith grow.",
+        "source": "src-pbs-appeal",
+        "consequence": true
       },
       {
         "span": "2020",
-        "action": "region.fill { radius_km: 8000 }",
-        "caption": "The Jerusalem sect has become the world's largest religion, with about 2.3 billion followers.",
+        "action": "region.fill { lat: 31.776679, lon: 35.234156, radius_km: 8000 }",
+        "caption": "The Jerusalem movement is now the world's largest religion, with about 2.3 billion followers.",
         "source": "src-pew-landscape",
         "consequence": true
       }

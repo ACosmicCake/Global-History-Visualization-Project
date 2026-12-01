@@ -193,42 +193,63 @@
   "animation": {
     "template": "directed",
     "spec_version": 1,
-    "duration_s": 90,
+    "duration_s": 72,
     "beats": [
       {
-        "span": "7th millennium BCE (contested precursor)",
-        "action": "marker.pulse { at: [33.6, 113.6], label: 'Jiahu Neolithic incised shells (ritual sign use, not full writing)' }",
-        "caption": "In seventh-millennium BCE Henan, incised tortoise shells at Jiahu show ritual sign use that scholars debate as a distant precursor to Chinese characters.",
+        "span": "7000 BCE / 6000 BCE",
+        "action": "pulse { lat: 33.4588, lon: 113.6159, radius_km: 30 }",
+        "caption": "At Jiahu, tortoise shells in graves carry incised signs: ritual symbols that presage writing, not yet writing itself.",
         "source": "src-li2003-antiquity",
         "consequence": false
       },
       {
-        "span": "c. 1200 BCE / 1046 BCE",
-        "action": "marker.pin { at: [36.1409, 114.3034], label: 'Yinxu: Shang oracle-bone script (jiaguwen)' }",
-        "caption": "Around 1200 BCE under King Wu Ding at Yinxu, diviners carve full sentences onto tortoise shells and ox scapulae, inaugurating China's attested written history.",
+        "span": "1250 BCE",
+        "action": "pulse { lat: 36.1409, lon: 114.3034, radius_km: 10 }",
+        "caption": "Fu Hao, consort of King Wu Ding, is buried at Anyang; oracle bones record her campaigns and sacrifices.",
+        "source": "src-uw-fuhao",
+        "consequence": false
+      },
+      {
+        "span": "1198 BCE / 1189 BCE",
+        "action": "pulse { lat: 36.1409, lon: 114.3034, radius_km: 10 }",
+        "caption": "Diviners at Wu Ding's court carve questions on shells and bones: China's written history begins about 1200 BCE.",
         "source": "src-columbia-afe",
         "consequence": false
       },
       {
-        "span": "1600 BCE / 256 BCE",
-        "action": "region.fill { region: 'Yellow River and Central Plains', label: 'Bronze inscriptions (jinwen) and Warring States scripts' }",
-        "caption": "Ritual bronze inscriptions flourish under the Shang and Zhou, while Warring States polities develop divergent regional script styles.",
+        "span": "1046 BCE / 256 BCE",
+        "action": "region.fill { lat: 36.1409, lon: 114.3034, radius_km: 800 }",
+        "caption": "Under the Zhou, inscriptions are cast into bronze ritual vessels.",
         "source": "src-princeton-chi",
         "consequence": false
       },
       {
         "span": "221 BCE / 207 BCE",
-        "action": "layer.script { style: 'Small Seal (xiaozhuan)', label: 'Qin script standardization' }",
-        "caption": "After unifying China in 221 BCE, the Qin dynasty simplifies and standardizes regional scripts into uniform Small Seal characters.",
+        "action": "region.fill { lat: 36.1409, lon: 114.3034, radius_km: 1500 }",
+        "caption": "After the Warring States scripts diverge, the First Emperor of Qin unifies the script as Small Seal.",
+        "source": "src-princeton-chi",
+        "consequence": false
+      },
+      {
+        "span": "206 BCE / 220 CE",
+        "action": "region.fill { lat: 36.1409, lon: 114.3034, radius_km: 1500 }",
+        "caption": "Han clerical script marks the turning point after which characters enter their modern stage.",
+        "source": "src-princeton-chi",
+        "consequence": false
+      },
+      {
+        "span": "618 / 907",
+        "action": "region.fill { lat: 36.1409, lon: 114.3034, radius_km: 2000 }",
+        "caption": "Regular script matures in the early Tang; since then the mainstream script has seen no major change.",
         "source": "src-princeton-chi",
         "consequence": true
       },
       {
-        "span": "206 BCE / 907 CE",
-        "action": "numbers.counter { field: oracle_bone_fragments, range: [160000, 160000], unit: 'fragments' }",
-        "caption": "Han clerical script (lishu) and Tang regular script (kaishu) establish the modern character form, preserving a continuous 3,000-year written tradition.",
+        "span": "1899",
+        "action": "numbers.counter { range: [160000, 160000], lat: 36.1409, lon: 114.3034 }",
+        "caption": "Oracle bones, found from 1899, yield 160,000 pieces and over 4,600 characters; only about a thousand are deciphered.",
         "source": "src-wang2024-scidata",
-        "consequence": true
+        "consequence": false
       }
     ]
   },
@@ -399,6 +420,20 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-jiahu",
+      "url": "https://nominatim.openstreetmap.org/search?q=Wuyang%20County%2C%20Henan&format=json&limit=1",
+      "title": "Wuyang County, Henan (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -491,7 +526,7 @@
     "science",
     "civilizations"
   ],
-  "reviewer_note": "Least sure whether the process span should close at 1046 BCE (end of late Shang) or 907 CE (early Tang maturation of Regular Script); also UNESCO WHC 1114 and World History Encyclopedia returned HTTP 403 and were replaced with GeoNames, OSM, Smithsonian, and peer-reviewed sources. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; numbers confirmed (160,000 pieces, more than 4,600 characters, about 1,000 deciphered, 1,588 in the 2024 dataset, Wu Ding r. 1198–1189 BCE); as_recorded values replaced with verbatim quotes; unsourced claims removed (the only ancient script in continuous use, mutual intelligibility across spoken varieties, East Asian literacy, a comparison with post-Roman Europe, Shang astronomy and weather records); the Jiahu debate restated as Li et al.'s own conclusion; why_it_matters rewritten from the sources; author corrected to Gemini 4 Hydrogen.",
+  "reviewer_note": "Least sure whether the process span should close at 1046 BCE (end of late Shang) or 907 CE (early Tang maturation of Regular Script); also UNESCO WHC 1114 and World History Encyclopedia returned HTTP 403 and were replaced with GeoNames, OSM, Smithsonian, and peer-reviewed sources. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; numbers confirmed (160,000 pieces, more than 4,600 characters, about 1,000 deciphered, 1,588 in the 2024 dataset, Wu Ding r. 1198–1189 BCE); as_recorded values replaced with verbatim quotes; unsourced claims removed (the only ancient script in continuous use, mutual intelligibility across spoken varieties, East Asian literacy, a comparison with post-Roman Europe, Shang astronomy and weather records); the Jiahu debate restated as Li et al.'s own conclusion; why_it_matters rewritten from the sources; author corrected to Gemini 4 Hydrogen. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "parent_reconciliation": "Parent polity-shang-dynasty covers the Shang state broadly and does not carry oracle-bone fragment or character counts; these corpus numbers are specific to the writing-system record.",
   "changelog": [
     {
@@ -501,5 +536,5 @@
     }
   ],
   "author": "historian-agent:gemini-4-hydrogen-medium",
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

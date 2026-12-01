@@ -172,29 +172,50 @@
     }
   ],
   "animation": {
-    "template": "flow",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 54,
     "beats": [
       {
-        "span": "c. 130–125 Ma",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Early flowering plants such as the aquatic Montsechia grow in freshwater wetlands of what is now Spain.",
+        "span": "130 Ma / 125 Ma",
+        "action": "pulse { lat: 42.03333, lon: 0.76667, radius_km: 30 }",
+        "caption": "In freshwater lakes at El Montsec, the submerged plant Montsechia grows: one of the earliest flowering plants.",
         "source": "src-pnas-montsechia",
         "consequence": false
       },
       {
-        "span": "Albian",
-        "action": "region.fill { radius_km: 1500 }",
-        "caption": "Angiosperms spread into floodplain understories as conifer woodland closes.",
+        "span": "130 Ma / 125 Ma",
+        "action": "pulse { lat: 40.5756, lon: -2.3899, radius_km: 30 }",
+        "caption": "Montsechia also grows at Las Hoyas; tricolpate pollen shows that eudicots already exist.",
+        "source": "src-pnas-montsechia",
+        "consequence": false
+      },
+      {
+        "span": "125 Ma / 100 Ma",
+        "action": "region.fill { lat: 42.03333, lon: 0.76667, radius_km: 1500 }",
+        "caption": "As conifer woodland closes, flowering plants move from wetlands into floodplain understories.",
         "source": "src-coiffard2012",
         "consequence": false
       },
       {
-        "span": "c. 100–84 Ma",
-        "action": "region.fill { radius_km: 4000 }",
-        "caption": "Flowering trees colonise river margins and swamps, displacing conifers.",
+        "span": "100 Ma / 84 Ma",
+        "action": "region.fill { lat: 42.03333, lon: 0.76667, radius_km: 2500 }",
+        "caption": "Flowering trees such as laurels and planes colonise river margins and swamps, displacing conifers.",
         "source": "src-coiffard2012",
+        "consequence": true
+      },
+      {
+        "span": "66 Ma",
+        "action": "region.fill { lat: 42.03333, lon: 0.76667, radius_km: 20000 }",
+        "caption": "Diversification, rising through the Early Cretaceous, holds steady through the end-Cretaceous mass extinction.",
+        "source": "src-natcomm-diversification",
+        "consequence": false
+      },
+      {
+        "span": "2023",
+        "action": "numbers.counter { range: [14244, 14244], lat: 42.03333, lon: 0.76667 }",
+        "caption": "Today: 14,244 recognised genera of flowering plants, the dominant plants of most land ecosystems.",
+        "source": "src-natcomm-diversification",
         "consequence": true
       }
     ]
@@ -314,6 +335,20 @@
       "supports": [
         "where",
         "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-osm-lashoyas",
+      "url": "https://nominatim.openstreetmap.org/search?q=Las%20Hoyas%2C%20Cuenca&format=json&limit=1",
+      "title": "Las Hoyas, Cuenca (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
@@ -446,9 +481,9 @@
     "life",
     "climate"
   ],
-  "reviewer_note": "Least sure of the start bound: Barremian fossils begin c. 130–125 Ma, but molecular clocks place crown-angiosperm divergence at 256–149 Ma; the pin at el Montsec d'Ares is a stand-in for a global process. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; numbers confirmed (130–125 Ma, crown age 149–256 Ma, cryptic history 23–121 Myr, 11 Barremian genera with 5 aquatic, ~45 Myr, 14,244 genera); as_recorded values replaced with verbatim quotes; unsourced claims removed (Darwin's 1879 letter to Hooker, Archaefructus location, '0 to 4 of 11 taxa', birds and mammals, human crops and timber); the second diversification burst restated as the paper gives it; animation added (the draft had none); author corrected to Gemini 4 Hydrogen.",
+  "reviewer_note": "Least sure of the start bound: Barremian fossils begin c. 130–125 Ma, but molecular clocks place crown-angiosperm divergence at 256–149 Ma; the pin at el Montsec d'Ares is a stand-in for a global process. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; numbers confirmed (130–125 Ma, crown age 149–256 Ma, cryptic history 23–121 Myr, 11 Barremian genera with 5 aquatic, ~45 Myr, 14,244 genera); as_recorded values replaced with verbatim quotes; unsourced claims removed (Darwin's 1879 letter to Hooker, Archaefructus location, '0 to 4 of 11 taxa', birds and mammals, human crops and timber); the second diversification burst restated as the paper gives it; animation added (the draft had none); author corrected to Gemini 4 Hydrogen. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "parent_reconciliation": null,
   "changelog": [],
   "author": "historian-agent:gemini-4-hydrogen-medium",
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

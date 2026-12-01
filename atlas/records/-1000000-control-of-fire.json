@@ -195,11 +195,95 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-kooobifora",
+      "url": "https://nominatim.openstreetmap.org/search?q=Koobi%20Fora&format=json&limit=1",
+      "title": "Koobi Fora (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-chesowanja",
+      "url": "https://nominatim.openstreetmap.org/search?q=Lake%20Baringo&format=json&limit=1",
+      "title": "Lake Baringo (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-gby",
+      "url": "https://nominatim.openstreetmap.org/search?q=Bnot%20Ya'akov%20Bridge&format=json&limit=1",
+      "title": "Bnot Ya'akov Bridge (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-qesem",
+      "url": "https://nominatim.openstreetmap.org/search?q=Rosh%20HaAyin&format=json&limit=1",
+      "title": "Rosh HaAyin (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-beeches",
+      "url": "https://nominatim.openstreetmap.org/search?q=West%20Stow%2C%20Suffolk&format=json&limit=1",
+      "title": "West Stow, Suffolk (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-europe",
+      "url": "https://nominatim.openstreetmap.org/search?q=Europe&format=json&limit=1",
+      "title": "Europe (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the Smithsonian page supports Homo erectus hearths in general only.",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the Smithsonian page supports Homo erectus hearths in general only. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "published_at": "2026-11-04T22:15:32.393Z",
   "changelog": [
     {
@@ -209,28 +293,56 @@
     }
   ],
   "animation": {
-    "template": "compare",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 63,
     "beats": [
       {
         "span": "1.5 Ma",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Burned patches and baked clay at Koobi Fora and Chesowanja, Kenya: possible early fire, hard to prove human.",
+        "action": "pulse { lat: 3.9475, lon: 36.187, radius_km: 30 }",
+        "caption": "At FxJj20, East Turkana, burned sediments and heat-altered tools: perhaps the earliest fire use, but hard to prove.",
+        "source": "src-gowlett-2016",
+        "consequence": false
+      },
+      {
+        "span": "1.5 Ma",
+        "action": "pulse { lat: 0.6185, lon: 36.1183, radius_km: 30 }",
+        "caption": "At Chesowanja near Lake Baringo, burned material may record early fire, or a natural burn.",
         "source": "src-gowlett-2016",
         "consequence": false
       },
       {
         "span": "1.0 Ma",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Ash and burned bone inside Wonderwerk Cave: the earliest secure in-place burning.",
+        "action": "pulse { lat: -27.845, lon: 23.553889, radius_km: 20 }",
+        "caption": "Deep inside Wonderwerk Cave, ashed grass and burned bone lie beside Acheulean tools: the first secure burning.",
         "source": "src-pmc-wonderwerk",
         "consequence": false
       },
       {
+        "span": "0.7 Ma",
+        "action": "pulse { lat: 33.0104, lon: 35.6283, radius_km: 20 }",
+        "caption": "At Gesher Benot Ya'aqov, burned material recurs through a 30-metre sequence.",
+        "source": "src-gowlett-2016",
+        "consequence": false
+      },
+      {
         "span": "0.4 Ma",
-        "action": "region.fill { radius_km: 4000 }",
-        "caption": "Hearths become common across Africa, Europe and Asia, making fire a regular part of human life.",
+        "action": "pulse { lat: 32.0953, lon: 34.9533, radius_km: 20 }",
+        "caption": "At Qesem Cave a large hearth is kept going over time.",
+        "source": "src-gowlett-2016",
+        "consequence": false
+      },
+      {
+        "span": "0.4 Ma",
+        "action": "pulse { lat: 52.3055, lon: 0.6673, radius_km: 20 }",
+        "caption": "Hearths burn at Beeches Pit in England.",
+        "source": "src-gowlett-2016",
+        "consequence": false
+      },
+      {
+        "span": "0.3 Ma",
+        "action": "region.fill { lat: 51, lon: 10, radius_km: 2000 }",
+        "caption": "By about 300,000 years ago fire is frequent at European sites: a regular part of human life.",
         "source": "src-gowlett-2016",
         "consequence": true
       }

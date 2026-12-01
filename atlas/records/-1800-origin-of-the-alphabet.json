@@ -184,34 +184,55 @@
   "animation": {
     "template": "directed",
     "spec_version": 1,
-    "duration_s": 90,
+    "duration_s": 63,
     "beats": [
       {
-        "span": "c. 1900 BCE / c. 1800 BCE",
-        "action": "marker.pin { label: 'Wadi el-Hol, Western Desert', radius_km: 150 }",
-        "caption": "Along the Farshut Road between Thebes and Abydos, two short rock inscriptions of 28 characters total appear beside Egyptian military expedition texts.",
+        "span": "1900 BCE / 1800 BCE",
+        "action": "pulse { lat: 25.7021, lon: 32.6472, radius_km: 80 }",
+        "caption": "In the desert near Thebes, Semitic-speaking traders or mercenaries write their own language in simplified Egyptian hieroglyphs.",
+        "source": "src-encyclopedia-egypt",
+        "consequence": false
+      },
+      {
+        "span": "1900 BCE / 1800 BCE",
+        "action": "pulse { lat: 25.7021, lon: 32.6472, radius_km: 80 }",
+        "caption": "The two Wadi el-Hol texts hold only 28 characters, 14 different signs, each standing for a consonant.",
         "source": "src-cambridge-crews2020",
         "consequence": false
       },
       {
-        "span": "c. 1850 BCE / c. 1500 BCE",
-        "action": "marker.pulse { at: [28.9991, 33.452], radius_km: 200, label: 'Serabit el-Khadim, Sinai' }",
-        "caption": "At Egyptian turquoise mines and the Temple of Hathor in Sinai, Semitic speakers carve Proto-Sinaitic dedications using 22 to 31 acrophonic signs.",
+        "span": "19th century BCE / 16th century BCE",
+        "action": "pulse { lat: 28.9991, lon: 33.452, radius_km: 30 }",
+        "caption": "At Serabit el-Khadim's turquoise mines and Hathor temple, workers carve Proto-Sinaitic texts; their date is debated.",
         "source": "src-cambridge-crews2020",
         "consequence": false
       },
       {
-        "span": "c. 1750 BCE / c. 1300 BCE",
-        "action": "flow.arcs { from: 'Egypt and Sinai', to: 'Levant (Lakhish, Ugarit)', label: 'early alphabetic spread', schematic: true }",
-        "caption": "Short alphabetic inscriptions appear on objects from El-Lahun and Lakhish to Theban Tomb 99 and Ugarit, though dating and readings remain debated.",
+        "span": "1750 BCE / 1650 BCE",
+        "action": "pulse { lat: 31.5655, lon: 34.8492, radius_km: 30 }",
+        "caption": "A bronze dagger from Lakhish, perhaps the oldest Near Eastern find, carries early alphabetic signs.",
         "source": "src-cambridge-crews2020",
         "consequence": false
       },
       {
-        "span": "c. 1200 BCE / c. 1050 BCE",
-        "action": "region.fill { region: 'Levant and Mediterranean', label: '22-character Phoenician abjad', schematic: true }",
-        "caption": "Linear West Semitic writing stabilizes into the 22-character Phoenician abjad, which later gives rise to Greek, Arabic, Hebrew, and Latin alphabets.",
-        "source": "src-leiden-haring2023",
+        "span": "15th century BCE",
+        "action": "pulse { lat: 25.7021, lon: 32.6472, radius_km: 40 }",
+        "caption": "An ostracon from a Theban tomb lists letters in the halaham order: the iconic signs are still in use.",
+        "source": "src-cambridge-crews2020",
+        "consequence": false
+      },
+      {
+        "span": "1050 BCE",
+        "action": "region.fill { lat: 31.5655, lon: 34.8492, radius_km: 400 }",
+        "caption": "Linear alphabets of generally 22 signs settle in the Levant: the Early Linear Phoenician phase begins.",
+        "source": "src-cambridge-crews2020",
+        "consequence": false
+      },
+      {
+        "span": "1050 BCE / 2020",
+        "action": "region.fill { lat: 28.9991, lon: 33.452, radius_km: 4000 }",
+        "caption": "Most scholars trace the alphabets of the Near East and Europe, Arabic and Latin included, to this script; a minority dissents.",
+        "source": "src-cuny-abulhab",
         "consequence": true
       }
     ]
@@ -342,6 +363,34 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-thebes",
+      "url": "https://nominatim.openstreetmap.org/search?q=Luxor&format=json&limit=1",
+      "title": "Luxor (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-lachish",
+      "url": "https://nominatim.openstreetmap.org/search?q=Tel%20Lachish&format=json&limit=1",
+      "title": "Tel Lachish (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "contested",
@@ -433,9 +482,9 @@
     "technology",
     "art"
   ],
-  "reviewer_note": "Least sure of the exact chronological span: scholars place the Wadi el-Hol and Serabit el-Khadim inscriptions anywhere between c. 1900–1700 BCE and c. 1300 BCE, and most of the texts remain undeciphered. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; confirmed Petrie 1905–1906, Gardiner 1916, Sethe and Eisler, BM EA 41748, 28 characters and 14 signs at Wadi el-Hol, the Amenemhet III, c. 1650–1550 and c. 1300 BC dating proposals, the Lakhish dagger and El-Lahun heddle jack, the halaham ostracon from TT 99, 1050 BC, and Abulhab's Akkadian-cuneiform hypothesis; corrected the Wadi el-Hol discovery to its 1999 announcement; removed unsourced figures (22 to 31 signs, 24 Egyptian mono-consonantal signs) and the attribution to Darnell and Rollston; as_recorded values replaced with verbatim quotes; why_it_matters rewritten, including the source's caution about mass literacy; author corrected to Gemini 4 Hydrogen.",
+  "reviewer_note": "Least sure of the exact chronological span: scholars place the Wadi el-Hol and Serabit el-Khadim inscriptions anywhere between c. 1900–1700 BCE and c. 1300 BCE, and most of the texts remain undeciphered. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; confirmed Petrie 1905–1906, Gardiner 1916, Sethe and Eisler, BM EA 41748, 28 characters and 14 signs at Wadi el-Hol, the Amenemhet III, c. 1650–1550 and c. 1300 BC dating proposals, the Lakhish dagger and El-Lahun heddle jack, the halaham ostracon from TT 99, 1050 BC, and Abulhab's Akkadian-cuneiform hypothesis; corrected the Wadi el-Hol discovery to its 1999 announcement; removed unsourced figures (22 to 31 signs, 24 Egyptian mono-consonantal signs) and the attribution to Darnell and Rollston; as_recorded values replaced with verbatim quotes; why_it_matters rewritten, including the source's caution about mass literacy; author corrected to Gemini 4 Hydrogen. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "parent_reconciliation": null,
   "changelog": [],
   "author": "historian-agent:gemini-4-hydrogen-medium",
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

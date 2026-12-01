@@ -175,40 +175,47 @@
   "animation": {
     "template": "directed",
     "spec_version": 1,
-    "duration_s": 90,
+    "duration_s": 54,
     "beats": [
       {
-        "span": "t = 0 / < 10^-24 s",
-        "action": "region.fill { scope: 'global', mode: 'inflation_expansion', reconstruction: true }",
-        "caption": "Schematic view: roughly 13.8 billion years ago, space-time undergoes inflation, expanding by more than a trillion-trillion-fold and stretching tiny quantum fluctuations.",
+        "span": "13.8 Ga",
+        "action": "region.fill { radius_km: 20000, label: \"schematic\" }",
+        "caption": "About 13.8 billion years ago, space itself begins expanding from an extremely hot, dense state; a brief inflation stretches it.",
         "source": "src-nasa-wmap",
         "consequence": false
       },
       {
-        "span": "t = 10^-6 s / minutes",
-        "action": "layer.physics { stage: 'nucleosynthesis', temperature_k: 10000000000, reconstruction: true }",
-        "caption": "Within millionths of a second quarks form protons and neutrons; within minutes at about 10 billion degrees, nuclear fusion creates primordial hydrogen and helium nuclei.",
+        "span": "13.8 Ga",
+        "action": "region.fill { radius_km: 20000, label: \"schematic\" }",
+        "caption": "Within millionths of a second quarks bind into protons and neutrons; within minutes, fusion makes the first hydrogen and helium nuclei.",
         "source": "src-cern-early-universe",
         "consequence": false
       },
       {
-        "span": "t = +375,000 / +380,000 years",
-        "action": "overlay.cmb { temperature_c: 2700, map: 'planck_wmap_allsky' }",
-        "caption": "At about 2,700 °C, electrons bind to nuclei to form neutral atoms, releasing the cosmic microwave background that carries the density seeds of future structure.",
+        "span": "13.8 Ga",
+        "action": "region.fill { radius_km: 20000, label: \"schematic\" }",
+        "caption": "About 380,000 years on, neutral atoms form and light travels freely: the oldest light, seen today as the microwave background.",
         "source": "src-esa-planck",
-        "consequence": true
+        "consequence": false
       },
       {
-        "span": "t = +150 million / +200 million years",
-        "action": "points.emerge { type: 'first_stars', label: 'End of cosmic dark ages', reconstruction: true }",
-        "caption": "Primordial gas clouds collapse into the first stars 150–200 million years after the Big Bang, forging heavier elements and ending the cosmic dark ages.",
+        "span": "13.8 Ga / 13.6 Ga",
+        "action": "region.fill { radius_km: 20000, label: \"schematic\" }",
+        "caption": "Gas clouds collapse into the first stars 150–200 million years after the Big Bang, which forge heavier elements.",
         "source": "src-cern-early-universe",
         "consequence": true
       },
       {
-        "span": "1964 / 2018",
-        "action": "marker.pulse { at: [40.34511, -74.18403], label: 'Holmdel CMB discovery to Planck 13.787 Ga' }",
-        "caption": "Detected at Holmdel in 1964 and mapped by WMAP and Planck, the relic radiation pins the universe's age at 13.787 ± 0.020 billion years.",
+        "span": "1964",
+        "action": "pulse { lat: 40.34511, lon: -74.18403, radius_km: 20 }",
+        "caption": "At Holmdel, New Jersey, Arno Penzias and Robert Wilson detect the cosmic microwave background.",
+        "source": "src-nobel-1978",
+        "consequence": false
+      },
+      {
+        "span": "2018",
+        "action": "numbers.counter { range: [13.787, 13.787], lat: 40.34511, lon: -74.18403 }",
+        "caption": "Planck's full-mission maps date the universe to 13.787 ± 0.020 billion years.",
         "source": "src-planck-2018",
         "consequence": true
       }
@@ -514,9 +521,9 @@
   "layers": [
     "science"
   ],
-  "reviewer_note": "Least sure of the earliest Planck-epoch physics before inflation, the unresolved Hubble tension (67.4 vs 73.48 km/s/Mpc), and using Holmdel, NJ as a stand-in Earth pin for a cosmic event. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; removed the unsourced 7 cm wavelength, COBE mention, one-part-in-ten-thousand figure and 25% dark-matter bound; author corrected to Gemini 4 Hydrogen.",
+  "reviewer_note": "Least sure of the earliest Planck-epoch physics before inflation, the unresolved Hubble tension (67.4 vs 73.48 km/s/Mpc), and using Holmdel, NJ as a stand-in Earth pin for a cosmic event. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; removed the unsourced 7 cm wavelength, COBE mention, one-part-in-ten-thousand figure and 25% dark-matter bound; author corrected to Gemini 4 Hydrogen. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "parent_reconciliation": null,
   "changelog": [],
   "author": "historian-agent:gemini-4-hydrogen-medium",
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

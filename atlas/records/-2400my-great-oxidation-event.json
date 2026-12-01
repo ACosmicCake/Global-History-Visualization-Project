@@ -5,7 +5,7 @@
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "id": "-2400my-great-oxidation-event",
   "kind": "process",
   "title": "Great Oxidation Event",
@@ -223,9 +223,23 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-pilbara",
+      "url": "https://nominatim.openstreetmap.org/search?q=Pilbara%2C%20Western%20Australia&format=json&limit=1",
+      "title": "Pilbara, Western Australia (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the exact end date (sources range from 2.30 to 2.22 Ga); author names for the Schirrmeister and Garcia-Pichel papers taken from their PMC pages' headers and not double-checked; the stand-in pin at Hotazel near the Ongeluk dating locality. The outline's Science News article is a secondary source. spotcheck note: in the PDF text layer the quote \"2,460 and 2,426 Ma\" is interleaved with a caption; both numbers were confirmed on the page.",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the exact end date (sources range from 2.30 to 2.22 Ga); author names for the Schirrmeister and Garcia-Pichel papers taken from their PMC pages' headers and not double-checked; the stand-in pin at Hotazel near the Ongeluk dating locality. The outline's Science News article is a secondary source. spotcheck note: in the PDF text layer the quote \"2,460 and 2,426 Ma\" is interleaved with a caption; both numbers were confirmed on the page. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "published_at": "2026-10-22T05:24:21.466Z",
   "changelog": [
     {
@@ -235,28 +249,42 @@
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 45,
     "beats": [
       {
         "span": "2.66 Ga",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "A brief whiff of oxygen in the Jeerinah Formation: early oxygenation repeatedly tries and fails.",
+        "action": "pulse { lat: -23.3686, lon: 119.7313, radius_km: 300 }",
+        "caption": "A brief 'whiff' of oxygen in Western Australia's Jeerinah Formation: oxygenation tries and fails.",
         "source": "src-nasa-goe",
         "consequence": false
       },
       {
-        "span": "2,460 Ma / 2,426 Ma",
-        "action": "region.fill { radius_km: 20000 }",
-        "caption": "Oxygen accumulates in the air, destroys methane and plunges Earth into global glaciation.",
+        "span": "2460 Ma / 2426 Ma",
+        "action": "pulse { lat: -27.204, lon: 22.9604, radius_km: 100 }",
+        "caption": "Ongeluk lavas, dated to 2,426 million years, bracket the first global glaciation and the start of the GOE.",
+        "source": "src-gumsley-2017",
+        "consequence": false
+      },
+      {
+        "span": "2460 Ma / 2426 Ma",
+        "action": "region.fill { lat: -27.204, lon: 22.9604, radius_km: 20000 }",
+        "caption": "Rising oxygen destroys methane, a powerful greenhouse gas, and plunges Earth into global glaciation.",
         "source": "src-gumsley-2017",
         "consequence": true
       },
       {
-        "span": "2,250 Ma / 2,240 Ma",
-        "action": "region.fill { radius_km: 20000 }",
-        "caption": "After 200 million years of oscillation, oxygen stays; an ozone layer now shields life from harsh UV.",
+        "span": "2426 Ma / 2250 Ma",
+        "action": "region.fill { lat: -27.204, lon: 22.9604, radius_km: 20000 }",
+        "caption": "For some 200 million years oxygen oscillates, with climatic instability.",
+        "source": "src-gumsley-2017",
+        "consequence": false
+      },
+      {
+        "span": "2250 Ma / 2240 Ma",
+        "action": "region.fill { lat: -27.204, lon: 22.9604, radius_km: 20000 }",
+        "caption": "Oxygen stays; an ozone layer forms that shields life from harsh ultraviolet light.",
         "source": "src-garcia-pichel-2019",
         "consequence": true
       }

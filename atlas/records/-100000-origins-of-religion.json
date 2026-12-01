@@ -4,7 +4,7 @@
   "record_version": 1,
   "status": "needs_review",
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "kind": "process",
   "title": "Origins of religion and ritual burial",
   "summary": "Belief leaves no direct trace, but ritual does. About 100,000 years ago, modern humans at Qafzeh Cave in Israel buried their dead with red ochre, and by 9600 BCE hunter-gatherers at Göbekli Tepe were raising carved stone monuments probably used for rituals.",
@@ -264,9 +264,23 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-gobekli",
+      "url": "https://nominatim.openstreetmap.org/search?q=G%C3%B6bekli%20Tepe&format=json&limit=1",
+      "title": "Göbekli Tepe (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Belief leaves no direct trace; the record reports burials, ochre and monuments as evidence of ritual and the trait sequence as a model inferred from living hunter-gatherers. Least sure of: the counterfactual closing why_it_matters is a general judgement. The OSM point is the Mount Precipice peak, about 2 km from the Wikidata cave point. Other early traditions (for example Neanderthal burials) are not covered here.",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Belief leaves no direct trace; the record reports burials, ochre and monuments as evidence of ritual and the trait sequence as a model inferred from living hunter-gatherers. Least sure of: the counterfactual closing why_it_matters is a general judgement. The OSM point is the Mount Precipice peak, about 2 km from the Wikidata cave point. Other early traditions (for example Neanderthal burials) are not covered here. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "published_at": "2026-11-09T05:52:18.288Z",
   "changelog": [
     {
@@ -401,28 +415,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 45,
     "beats": [
       {
         "span": "c. 120,000 years ago",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "At Qafzeh, people string perforated shells as beads, a sign of symbolic behaviour.",
+        "action": "pulse { lat: 32.688518, lon: 35.317998, radius_km: 20 }",
+        "caption": "At Qafzeh, people collect perforated shells and hang them on string: early symbolic behaviour.",
         "source": "src-pmc-qafzeh",
         "consequence": false
       },
       {
         "span": "c. 100,000 years ago",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Modern humans bury their dead at Qafzeh with red ochre, suggesting ritual.",
+        "action": "pulse { lat: 32.688518, lon: 35.317998, radius_km: 20 }",
+        "caption": "At Qafzeh, people bury as many as 15 dead with 71 pieces of red ochre, suggesting ritual.",
         "source": "src-si-qafzeh-burial",
         "consequence": false
       },
       {
-        "span": "9600–8200 BCE",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "Hunter-gatherers raise carved pillars at Göbekli Tepe, probably for rituals.",
+        "span": "c. 100,000 years ago",
+        "action": "pulse { lat: 32.688518, lon: 35.317998, radius_km: 20 }",
+        "caption": "Such burials may imply a belief that a person's identity extends beyond death.",
+        "source": "src-si-burial",
+        "consequence": false
+      },
+      {
+        "span": "9600 BCE / 8200 BCE",
+        "action": "pulse { lat: 37.2239, lon: 38.9221, radius_km: 30 }",
+        "caption": "At Göbekli Tepe, hunter-gatherers raise carved T-shaped pillars, probably for funerary rituals: shared belief now organises monumental building.",
         "source": "src-unesco-gobekli",
         "consequence": true
       }

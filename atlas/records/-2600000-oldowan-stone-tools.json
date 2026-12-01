@@ -176,33 +176,33 @@
   "animation": {
     "template": "directed",
     "spec_version": 1,
-    "duration_s": 90,
+    "duration_s": 45,
     "beats": [
       {
         "span": "2.61 Ma / 2.58 Ma",
-        "action": "marker.pulse { at: [11.3, 40.2], label: 'Bokol Dora 1, Ledi-Geraru, Ethiopia' }",
-        "caption": "At Bokol Dora 1 in Ethiopia's Afar region, hominins flake 300 recovered stone artifacts between 2.61 and 2.58 million years ago.",
+        "action": "pulse { lat: 11.1039, lon: 40.5439, radius_km: 80 }",
+        "caption": "In Ethiopia's lower Awash Valley, Bokol Dora 1 yields 300 flaked stones, slightly older than the tools at Gona.",
         "source": "src-braun2019",
         "consequence": false
       },
       {
-        "span": "c. 2.6 Ma",
-        "action": "flow.arcs { from: 'Awach drainage', to: 'Nyayanga, Kenya', label: 'up to 13 km cobble transport' }",
-        "caption": "At Nyayanga in western Kenya, early toolmakers transport nonlocal stone cobbles up to 13 km to flake tools for hippopotamid butchery.",
+        "span": "2.6 Ma",
+        "action": "pulse { lat: -0.564, lon: 34.3188, radius_km: 30 }",
+        "caption": "At Nyayanga, toolmakers carry cobbles up to 13 km and use the flakes to butcher hippopotamids: tools open up meat.",
         "source": "src-finestone2025",
         "consequence": true
       },
       {
-        "span": "c. 1.85 Ma / 1.6 Ma",
-        "action": "marker.pin { at: [-2.98333, 35.35], label: 'Olduvai Gorge, Tanzania (type site)' }",
-        "caption": "At Olduvai Gorge—the type site explored by Louis Leakey in 1931—Oldowan hammerstones and choppers date between 1.85 and 1.6 million years ago.",
-        "source": "src-nhm-habilis",
+        "span": "1.75 Ma",
+        "action": "pulse { lat: 5.25, lon: 37.5, radius_km: 40 }",
+        "caption": "At Konso, large Acheulean handaxes appear by 1.75 million years ago, yet Oldowan flaking goes on.",
+        "source": "src-semaw2020",
         "consequence": false
       },
       {
-        "span": "c. 1.76 Ma / 1.26 Ma",
-        "action": "region.fill { region: 'East African Rift', label: 'Oldowan and Acheulean co-occurrence' }",
-        "caption": "After Acheulean handaxes appear around 1.76 million years ago, Oldowan tools continue to be made alongside them, persisting at Gona until at least 1.26 million years ago.",
+        "span": "1.6 Ma / 1.26 Ma",
+        "action": "pulse { lat: 11.1039, lon: 40.5439, radius_km: 60 }",
+        "caption": "At Gona, Oldowan and Acheulean tools lie with Homo erectus fossils: hominins keep both technologies side by side.",
         "source": "src-semaw2020",
         "consequence": true
       }
@@ -382,6 +382,48 @@
       "supports": [
         "where.paleo"
       ]
+    },
+    {
+      "id": "src-osm-gona",
+      "url": "https://nominatim.openstreetmap.org/search?q=Gona%20Shet'&format=json&limit=1",
+      "title": "Gona Shet' (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-nyayanga",
+      "url": "https://nominatim.openstreetmap.org/search?q=Homa%20Bay%2C%20Kenya&format=json&limit=1",
+      "title": "Homa Bay, Kenya (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-konso",
+      "url": "https://nominatim.openstreetmap.org/search?q=Konso%2C%20Ethiopia&format=json&limit=1",
+      "title": "Konso, Ethiopia (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -479,9 +521,9 @@
     "science",
     "human_migration"
   ],
-  "reviewer_note": "Least sure of whether the earliest Oldowan onset should be anchored at 2.61–2.58 Ma (Bokol Dora 1) or earlier (~2.9–3.0 Ma) and which hominin species (early Homo vs. Paranthropus) made the earliest assemblages. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; as_recorded values replaced with verbatim quotes; the unsourced 1.76 Ma Acheulean date replaced with the 1.75 Ma Konso figure in Semaw et al.; unsourced why_it_matters claims rewritten; author corrected to Gemini 4 Hydrogen.",
+  "reviewer_note": "Least sure of whether the earliest Oldowan onset should be anchored at 2.61–2.58 Ma (Bokol Dora 1) or earlier (~2.9–3.0 Ma) and which hominin species (early Homo vs. Paranthropus) made the earliest assemblages. Coordinator review 2026-11-30 (Claude): all cited pages re-opened; as_recorded values replaced with verbatim quotes; the unsourced 1.76 Ma Acheulean date replaced with the 1.75 Ma Konso figure in Semaw et al.; unsourced why_it_matters claims rewritten; author corrected to Gemini 4 Hydrogen. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "parent_reconciliation": null,
   "changelog": [],
   "author": "historian-agent:gemini-4-hydrogen-medium",
-  "updated": "2026-11-30"
+  "updated": "2026-12-01"
 }

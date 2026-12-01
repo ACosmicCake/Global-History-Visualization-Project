@@ -308,11 +308,53 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-baku",
+      "url": "https://nominatim.openstreetmap.org/search?q=Baku&format=json&limit=1",
+      "title": "Baku (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-bobrka",
+      "url": "https://nominatim.openstreetmap.org/search?q=B%C3%B3brka%2C%20Krosno&format=json&limit=1",
+      "title": "Bóbrka, Krosno (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-usa",
+      "url": "https://nominatim.openstreetmap.org/search?q=United%20States&format=json&limit=1",
+      "title": "United States (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the ASME yield figure (1,000 gallons a day averaged over three years) and the share of the American Oil & Gas Historical Society account (class other). The Baku 1848 and Bóbrka 1854 priority claims rest on one scholarly source (Krzywiec); Oil Springs, Ontario (1858) appears only in search leads and is not used.",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the ASME yield figure (1,000 gallons a day averaged over three years) and the share of the American Oil & Gas Historical Society account (class other). The Baku 1848 and Bóbrka 1854 priority claims rest on one scholarly source (Krzywiec); Oil Springs, Ontario (1858) appears only in search leads and is not used. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "card": "In August 1859 Edwin Drake's driller, William Smith, struck oil 69.5 feet down beside Oil Creek in north-western Pennsylvania. Earlier wells had been sunk in Baku and the Carpathians, but Drake's success set off the first great oil boom: Pennsylvania's output rose from about 2,000 barrels in 1859 to about 500,000 in 1865. Cheap kerosene lit homes, and the industry born there grew into a global enterprise.",
   "what": "In the 1850s Americans lit their homes mainly with whale oil, which had become scarce and costly, while chemists had shown that a lamp fuel, kerosene, could be distilled from coal and from petroleum. Rock oil was already gathered from seeps along Oil Creek in north-western Pennsylvania and sold as medicine. George Bissell, a lawyer, formed the Pennsylvania Rock Oil Company in 1854; after Yale chemist Benjamin Silliman Jr. reported that the oil could yield a valuable illuminant, investors reorganised it in 1858 as the Seneca Oil Company of New Haven, Connecticut. The company sent Edwin L. Drake, a former railroad conductor, to Titusville. He borrowed the methods of salt-well drillers, raised a derrick, drove iron pipe down to the rock to keep seeping creek water out of the hole, and hired the driller William Smith. On 27 August 1859 the bit reached 69.5 feet and oil rose in the well. Drake's well was not the first to produce oil: a well had been drilled near Baku in 1848, and Ignacy Łukasiewicz had opened an oil mine at Bóbrka in Galicia in 1854. But the Pennsylvania strike started the world's first oil boom. Derricks and boomtowns filled the valley, Pennsylvania production rose from about 2,000 barrels in 1859 to about 500,000 in 1865, and the first exports followed in 1866. Drake himself gained little; he was deposed as the company's president in 1860 and died in 1880.",
   "how": "Drake adapted the cable-tool method that salt-well drillers already used. A steam engine worked a wooden derrick that repeatedly lifted and dropped a heavy bit, chipping its way down through rock. The decisive problem was water from Oil Creek seeping into the hole, which Drake solved by driving an iron pipe down to the rock and starting the drill inside it. Once oil was found, it was pumped from the well and carried away in barrels to refiners, who distilled it into kerosene for lamps and lubricants for machinery. Other drillers copied the technique at once, sinking many wells along Oil Creek as derricks filled the valley.",
@@ -511,29 +553,50 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 54,
     "beats": [
       {
+        "span": "1848",
+        "action": "pulse { lat: 40.3756, lon: 49.8328, radius_km: 40 }",
+        "caption": "Near Baku, the Bibi-Eybat well becomes the first documented well drilled to produce petroleum.",
+        "source": "src-krzywiec-carpathians",
+        "consequence": false
+      },
+      {
+        "span": "1854",
+        "action": "pulse { lat: 49.6309, lon: 21.7006, radius_km: 30 }",
+        "caption": "In Galicia, Ignacy Łukasiewicz opens an oil mine at Bóbrka.",
+        "source": "src-krzywiec-carpathians",
+        "consequence": false
+      },
+      {
         "span": "1859-08-27",
-        "action": "pulse { radius_km: 5 }",
-        "caption": "Drake's driller strikes oil 69.5 feet down beside Oil Creek, near Titusville.",
+        "action": "pulse { lat: 41.6108, lon: -79.6577, radius_km: 5 }",
+        "caption": "Beside Oil Creek, Drake's driller William Smith strikes oil 69.5 feet down, using pipe to keep creek water out.",
         "source": "src-nrhp-drake",
         "consequence": false
       },
       {
-        "span": "1859 / 1865",
-        "action": "numbers.counter { range: [2000, 500000] }",
-        "caption": "Pennsylvania output soars from about 2,000 to about 500,000 barrels a year as the first oil boom spreads.",
+        "span": "1859-08-27 / 1865",
+        "action": "numbers.counter { range: [2000, 500000], lat: 41.6108, lon: -79.6577 }",
+        "caption": "The first oil boom: Pennsylvania output rises from about 2,000 barrels in 1859 to about 500,000 in 1865.",
         "source": "src-ebsco-commercial-drilling",
         "consequence": true
       },
       {
         "span": "1866",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The first oil exports leave the region, easing the first glut in the market.",
+        "action": "region.fill { lat: 41.6108, lon: -79.6577, radius_km: 300 }",
+        "caption": "The region's first oil exports follow in 1866.",
         "source": "src-asme-drake",
+        "consequence": false
+      },
+      {
+        "span": "2022",
+        "action": "region.fill { lat: 39.7837, lon: -100.4459, radius_km: 2000 }",
+        "caption": "Today transportation uses about two-thirds of the petroleum consumed in the United States.",
+        "source": "src-eia-use-of-oil",
         "consequence": true
       }
     ]
