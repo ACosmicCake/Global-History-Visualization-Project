@@ -1,0 +1,8 @@
+- **id**: `1796-jenner-smallpox-vaccination`
+- **gate**: `PASS` (0 errors, 0 warnings)
+- **status**: `needs_review`
+- **confidence**: `established`
+- **sources_opened**: 7 (Jenner 1798 *Inquiry* excerpt via RRCHNM, Riedel 2005 PMC, Pead 2014 PMC, WHO 2020, Harvard Countway Library 1798 catalog, GeoNames, OpenStreetMap Nominatim)
+- **least_sure**: Exact building in Berkeley where James Phipps was inoculated on 14 May 1796 (omitted in Case XVII) and exact date of the second variolous challenge ("several months afterwards").
+- **could_not_source**: Full Project Gutenberg text (#29414 returned a 913-byte stub), worked around using RRCHNM's primary excerpt of Cases XVI–XX; exact street-level inoculation site in Berkeley.
+- **prompt_injection_observed**: None.

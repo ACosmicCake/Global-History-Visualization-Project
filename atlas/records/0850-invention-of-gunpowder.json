@@ -1,42 +1,46 @@
 {
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s54",
-  "updated": "2026-10-22",
+  "status": "needs_review",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "id": "0850-invention-of-gunpowder",
   "kind": "event",
   "title": "Invention of gunpowder",
-  "summary": "In the mid-ninth century, according to EBSCO, Daoist alchemists in China found that sulfur, saltpeter and a carbon material such as charcoal made a flammable mixture. A Harvard thesis says a ninth-century Daoist text warned against combining them. EBSCO says the first book with a gunpowder formula appeared in 1044.",
+  "summary": "Chinese alchemists seeking an elixir of life invented gunpowder, a mix of saltpetre, sulphur and charcoal, by the 9th century. Song armies used it in bombs and fire arrows; guns followed in the 1280s and spread to Europe and the Islamic world.",
   "when": {
     "start": {
       "year": 850
     },
     "end": {
-      "year": 850
+      "year": 1453
     },
     "precision": "century",
     "uncertainty": {
-      "start_minus_years": 50,
+      "start_minus_years": 200,
       "start_plus_years": 49,
-      "end_minus_years": 50,
-      "end_plus_years": 49,
-      "note": "Sources say mid-ninth century or ninth century; a Cambridge excerpt says first made in the seventh or eighth century."
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "Sources date the first gunpowder to the 7th–8th century (Ágoston) or the 9th century (EBSCO; Dimaculangan); 850 follows the mid-9th-century date. The record follows the technology to the 1450s, when cannon decided sieges."
     },
     "as_recorded": [
       {
         "calendar": "CE",
-        "value": "Mid-9th century",
-        "source": "src-ebsco"
+        "value": "first appeared in a ninth century Daoist text",
+        "source": "src-harvard"
       },
       {
         "calendar": "CE",
-        "value": "first appeared in a ninth century Daoist text",
-        "source": "src-harvard"
+        "value": "The first book containing a formula for gunpowder appeared in 1044.",
+        "source": "src-ebsco"
+      },
+      {
+        "calendar": "AD",
+        "value": "was first made in China in the seventh or eighth century AD and the first proper firearms were manufactured there from the 1280s onward",
+        "source": "src-cup"
       }
     ],
-    "display": "mid-9th century"
+    "display": "9th century to the 1450s"
   },
   "where": {
     "lat": 34.5412252,
@@ -49,8 +53,10 @@
     },
     "uncertainty_km": 2500,
     "coordinate_sources": [
-      "src-osm"
-    ]
+      "src-osm",
+      "src-ebsco"
+    ],
+    "historical_geography_source": "src-ebsco"
   },
   "regions": [
     "eastern_asia"
@@ -62,13 +68,30 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "The mixture later underlay gunpowder weapons that changed warfare."
+    "justification": "The mixture later underlay gunpowder weapons that changed warfare (R4 D4 T3 L4)."
   },
   "confidence": "probable",
   "audience_note": null,
   "related": [
     {
       "id": "polity-tang-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "1453-fall-of-constantinople",
+      "type": "caused",
+      "because": "By the 1450s cannon had become decisive in siege warfare, as the Ottoman conquest of Constantinople showed."
+    },
+    {
+      "id": "polity-song-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "1206-founding-of-the-mongol-empire",
+      "type": "contemporary"
+    },
+    {
+      "id": "1543-scientific-revolution",
       "type": "related"
     }
   ],
@@ -84,36 +107,58 @@
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary"
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "perspectives",
+        "where.historical_geography_source",
+        "where.coordinate_sources",
+        "animation"
       ]
     },
     {
       "id": "src-harvard",
       "url": "https://dash.harvard.edu/server/api/core/bitstreams/4a5f9505-c599-4a27-b13f-121e7f10da03/content",
       "title": "The Great Military Divergence: The Gunpowder Revolutions of China and Advancement in the West",
-      "publisher": "Harvard University Division of Continuing Education (DASH)",
+      "publisher": "Harvard University (master's thesis, DASH)",
       "author": "Pierre Dimaculangan",
-      "date_published": null,
+      "date_published": "2024",
       "accessed": "2026-10-22",
       "class": "scholarly",
       "opened": true,
       "supports": [
+        "summary",
+        "card",
+        "what",
         "when.as_recorded",
-        "summary"
+        "who",
+        "animation"
       ]
     },
     {
       "id": "src-cup",
       "url": "https://assets.cambridge.org/97805218/43133/excerpt/9780521843133_excerpt.pdf",
-      "title": "Introduction: firearms and armaments industries (excerpt)",
+      "title": "Guns for the Sultan: Military Power and the Weapons Industry in the Ottoman Empire (excerpt, chapter 1)",
       "publisher": "Cambridge University Press",
-      "author": null,
+      "author": "Gábor Ágoston",
       "date_published": null,
       "accessed": "2026-10-22",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "when.uncertainty"
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -130,9 +175,51 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-kaifeng",
+      "url": "https://nominatim.openstreetmap.org/search?q=Kaifeng&format=json&limit=1",
+      "title": "Kaifeng (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-europe",
+      "url": "https://nominatim.openstreetmap.org/search?q=Europe&format=json&limit=1",
+      "title": "Europe (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-constantinople",
+      "url": "https://nominatim.openstreetmap.org/search?q=Istanbul%20Fatih&format=json&limit=1",
+      "title": "Istanbul Fatih (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "No site is named in any source, so the pin is only a country marker with 2500 km uncertainty. The 850 year is the id convention; sources say mid-9th century. Specific text title not stated on opened scholarly pages, so omitted.",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Least sure of: the first-making date (7th–8th century per Ágoston vs 9th century per EBSCO and Dimaculangan); the Harvard source is a master's thesis, so the 9th-century Daoist text claim rests partly on a student work citing a textbook. The closing counterfactual is a general judgement. No specific site is named for the invention; places in the sequence are regional. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "published_at": "2026-10-22T11:03:02.779Z",
   "changelog": [
     {
@@ -142,24 +229,154 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 72,
     "beats": [
       {
-        "span": "850",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In the mid-ninth century, according to EBSCO, Daoist alchemists in China found that sulfur, saltpeter and a carbon material such as charcoal made a flammable mixture.",
-        "source": "src-ebsco"
+        "span": "7th century / 8th century",
+        "action": "region.fill { lat: 34.5412252, lon: 108.9237067, radius_km: 1200 }",
+        "caption": "In China, alchemists seeking an elixir of life discover that saltpetre, sulphur and charcoal burn fiercely together.",
+        "source": "src-cup",
+        "consequence": false
       },
       {
-        "span": "850",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "EBSCO says the first book with a gunpowder formula appeared in 1044.",
+        "span": "9th century",
+        "action": "region.fill { lat: 34.5412252, lon: 108.9237067, radius_km: 1200 }",
+        "caption": "A Daoist text records the mixture and warns alchemists against combining the three.",
+        "source": "src-harvard",
+        "consequence": false
+      },
+      {
+        "span": "960 / 1000",
+        "action": "region.fill { lat: 34.6042, lon: 114.4972, radius_km: 800 }",
+        "caption": "Early Song soldiers use gunpowder in bombs, grenades and powder-driven fire arrows.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1044",
+        "action": "pulse { lat: 34.6042, lon: 114.4972, radius_km: 60 }",
+        "caption": "The military manual Wujing Zongyao prints the first known gunpowder formula.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1280",
+        "action": "region.fill { lat: 34.5412252, lon: 108.9237067, radius_km: 1200 }",
+        "caption": "True firearms, with metal barrels and nitrate-rich powder, are made in China from the 1280s.",
+        "source": "src-cup",
+        "consequence": false
+      },
+      {
+        "span": "1300 / 1350",
+        "action": "region.fill { lat: 51, lon: 10, radius_km: 1500 }",
+        "caption": "Gunpowder weapons spread west: by the early 14th century firearms are used on European battlefields.",
+        "source": "src-cup",
+        "consequence": false
+      },
+      {
+        "span": "1453",
+        "action": "pulse { lat: 41.0064, lon: 28.9759, radius_km: 40 }",
+        "caption": "Ottoman cannon breach Constantinople: by the 1450s cannon decide sieges.",
+        "source": "src-cup",
+        "consequence": true
+      },
+      {
+        "span": "1453 / 1550",
+        "action": "region.fill { lat: 51, lon: 10, radius_km: 2000 }",
+        "caption": "Castles fall to cannon and knights are no match for guns: gunpowder helps end Europe's feudal warfare.",
         "source": "src-ebsco",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "Chinese alchemists searching for an elixir of life discovered that saltpetre, sulphur and charcoal burn fiercely together; a 9th-century Daoist text warned them not to mix the three. By the early Song dynasty, soldiers used gunpowder in bombs, grenades and rocket-like fire arrows, and the Wujing Zongyao of 1044 gave the first printed formula. True firearms appeared in China from the 1280s; within decades they were used in European battles, and by the 1450s cannon decided sieges.",
+  "what": "Gunpowder, Chinese 'fire medicine', is a mixture of potassium nitrate (saltpetre), sulphur and a carbon material such as charcoal. It was discovered in China through the experiments of Daoist alchemists in their quest for an elixir of life. Historians date its first making to between the 7th and 9th centuries: one account places it in the 7th or 8th century, while a 9th-century Daoist text containing the formula warned alchemists not to mix the ingredients because of the danger of burning. At the end of the Tang dynasty and in the early decades of the Song dynasty (960–1279), soldiers used gunpowder in new weapons such as bombs and grenades, and a bamboo tube filled with gunpowder, attached to an arrow, propelled flaming arrows to their targets. The first book with a gunpowder formula, the military manual Wujing Zongyao, appeared in 1044. True firearms, with metal barrels, nitrate-rich powder and projectiles filling the muzzle, were made in China from the 1280s. Gunpowder weapons spread to the Islamic world and to Europe in the late 13th century; by the first decades of the 14th century firearms were used on European battlefields and in sieges, by mid-century they had reached Hungary and the Balkans, and by the 1380s the Ottomans knew them. By the 1450s, as the Ottoman conquest of Constantinople showed, cannons had become decisive in siege warfare.",
+  "how": "Gunpowder burns rapidly because saltpetre supplies oxygen to the sulphur and charcoal, so the mixture does not need air. Alchemists found this by accident while experimenting with substances for medicines and elixirs. Soldiers then put it to use in stages: incendiary weapons and bombs, fire arrows driven by burning powder in bamboo tubes, and finally guns, in which a nitrate-rich charge in a metal barrel drives a tightly fitting projectile. Whether the step from bamboo tube to metal gun and cannon happened in China in the 13th century, as Joseph Needham argued, or in Europe is debated.",
+  "why_it_matters": "Gunpowder transformed warfare and, with it, states. Its introduction to the West in the late 13th century contributed to the downfall of Europe's aristocratic military feudalism: castles fell easily to cannon fire, and mounted knights with lances were no match for guns. By the 1450s cannon had become decisive in siege warfare, as the Ottoman conquest of Constantinople showed, and from the early 15th century they were mounted on European ships. In China, guns helped preserve the Ming dynasty (1368–1644), whose defences depended on them, but gunpowder was absorbed into the existing bureaucratic order rather than overturning it. Without gunpowder, the fortified castle and the armoured knight would have dominated warfare far longer, and the military revolutions that built Europe's and the Ottomans' empires could not have happened as they did.",
+  "who": [
+    {
+      "name": "Daoist alchemists of China",
+      "role": "Discovered the explosive mixture while seeking an elixir of life",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Song dynasty soldiers and engineers",
+      "role": "Used gunpowder in bombs, grenades and fire arrows",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Compilers of the Wujing Zongyao",
+      "role": "Recorded the first printed gunpowder formula (1044)",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Ottoman and European gunners",
+      "role": "Made cannon decisive in siege warfare by the 1450s",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Joseph Needham (as reported by EBSCO)",
+      "account": "The transition from bamboo tube to metal barrel, gun and cannon took place in China in the 13th century; others argue these weapons were European inventions.",
+      "sources": [
+        "src-ebsco"
+      ]
+    },
+    {
+      "holder": "EBSCO Research Starters",
+      "account": "In Europe gunpowder helped bring revolutionary social change, while in China it was absorbed into the existing bureaucratic system.",
+      "sources": [
+        "src-ebsco"
+      ]
+    },
+    {
+      "holder": "Gábor Ágoston (Guns for the Sultan)",
+      "account": "Gunpowder and the mass use of firearms were among the most significant developments of the late Middle Ages, spreading rapidly to Islamic and Christian lands.",
+      "sources": [
+        "src-cup"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Huoyao (fire medicine)",
+      "language": "zh",
+      "transliteration": "huǒyào",
+      "period": "Tang–Song"
+    }
+  ],
+  "layers": [
+    "technology",
+    "war"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Gunpowder formula in the Wujing Zongyao (1044), part I, volume 12",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/%E6%AD%A6%E7%BB%8F%E6%80%BB%E8%A6%81%E5%85%A8%E5%89%8D%E9%9B%86%E5%8D%B7%E5%8D%81%E4%BA%8C_%E7%81%AB%E8%8D%AF%E5%88%B6%E6%B3%95.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E7%BB%8F%E6%80%BB%E8%A6%81%E5%85%A8%E5%89%8D%E9%9B%86%E5%8D%B7%E5%8D%81%E4%BA%8C_%E7%81%AB%E8%8D%AF%E5%88%B6%E6%B3%95.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Zeng Gongliang et al. (11th century)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Page of the Wujing Zongyao with the earliest known written gunpowder formula (later printing)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Chinese_Gunpowder_Formula.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chinese_Gunpowder_Formula.JPG",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "PericlesofAthens (photograph of a printed edition)",
+      "verified": true
+    }
+  ]
 }

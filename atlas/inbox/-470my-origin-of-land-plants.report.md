@@ -1,0 +1,8 @@
+- **Record ID:** `-470my-origin-of-land-plants`
+- **Status:** `needs_review`
+- **Gate result:** `PASS -470my-origin-of-land-plants` (0 failures, 0 warnings); all 6 `numbers` entries verified with `spotcheck.mjs` and all 4 images verified with `commons.mjs`.
+- **Sources opened:** 9 (`src-strother2021`, `src-sciencealert2021`, `src-rubinstein2010`, `src-wellman2003`, `src-morris2018`, `src-su2021`, `src-wikidata-canning`, `src-geonames`, `src-gplates`).
+- **Confidence:** `contested`
+- **Least sure of:** Exact start bound: fossil spores anchor at c. 480 Ma (Canning Basin) and 473–471 Ma (Argentina), while molecular clocks span 515.1–470.0 Ma (Morris et al. 2018) or 980–682 Ma (Su et al. 2021).
+- **Could not source:** Full texts of Strother & Foster (2021), Rubinstein et al. (2010), and Wellman et al. (2003) (paywalled; read via PubMed abstracts and ScienceAlert/The Conversation); `pmc.ncbi.nlm.nih.gov` returned a reCAPTCHA gate, so Europe PMC / NCBI E-utilities were used instead.
+- **Prompt-injection / web instructions:** None observed.

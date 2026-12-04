@@ -1,15 +1,14 @@
 {
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "audience_note": null,
-  "author": "historian-agent:o-s52",
-  "updated": "2026-10-22",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "id": "-0500-rise-of-buddhism",
   "kind": "movement",
   "title": "Rise of Buddhism",
-  "summary": "Buddhism was founded in northeast India around 500 BCE by Siddhartha Gautama, whose traditional dates one scholar gives as 546–486 BCE. World History Encyclopedia describes it as a relatively minor school until the reign of Ashoka of the Mauryan Empire (268–232 BCE). A university course outline says missionaries travelled in his time to Sri Lanka and much of Southeast Asia.",
+  "summary": "Buddhism arose in the Gangetic plain of northern India around the 5th century BCE from the teaching of Siddhartha Gautama, the Buddha, a wandering ascetic who taught a path to end suffering. A minor school at first, it spread across India and to Sri Lanka under the Mauryan emperor Ashoka in the 3rd century BCE.",
   "when": {
     "start": {
       "year": -499
@@ -23,18 +22,23 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Sources give different Buddha dates (546–486 or c. 563–483 BCE); start is the \"ca. 500 BCE\" founding date, end is the last year of Ashoka's reign (232 BCE = -231)."
+      "note": "The Buddha's dates are disputed (UNESCO 623 BCE birth; traditional 546–486 or 563–483; many scholars now favour death c. 405 BCE). Start is the c. 500 BCE founding date; end is the last year of Ashoka's reign (232 BCE)."
     },
     "as_recorded": [
       {
-        "calendar": "BCE (proleptic Gregorian)",
-        "value": "Founded in northeast India ca. 500 BCE by Siddhartha Gautama (traditional dates 546-486 BCE)",
+        "calendar": "BCE",
+        "value": "500 BCE by Siddhartha Gautama (traditional dates 546-486 BCE)",
         "source": "src-uga-buddhism"
       },
       {
-        "calendar": "BCE (proleptic Gregorian)",
-        "value": "c. 563 BCE - c. 483 BCE (generally accepted dates of the life of Siddhartha Gautama); Ashoka the Great (268-232 BCE)",
-        "source": "src-whe-buddhism"
+        "calendar": "BCE",
+        "value": "Up until recently his dates were thought to be approximately 560–480 BCE, but many scholars now hold that he must have died around 405 BCE.",
+        "source": "src-sep-buddha"
+      },
+      {
+        "calendar": "BC",
+        "value": "testified by the inscription on the pillar erected by the Mauryan Emperor Asoka in 249 BC",
+        "source": "src-unesco-666"
       }
     ],
     "display": "c. 500 BCE – 232 BCE (founding to the end of Ashoka's reign)"
@@ -50,8 +54,10 @@
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-osm"
-    ]
+      "src-osm",
+      "src-unesco-1056"
+    ],
+    "historical_geography_source": "src-sep-buddha"
   },
   "regions": [
     "southern_asia"
@@ -62,7 +68,7 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "The origin of a world religion that spread across Asia."
+    "justification": "The origin of a world religion that spread across Asia (R3 D4 T4 L4)."
   },
   "confidence": "probable",
   "related": [
@@ -81,6 +87,15 @@
     {
       "id": "-0248-ashoka-lumbini-pillar-inscription",
       "type": "related"
+    },
+    {
+      "id": "-0300-spread-of-buddhism-across-asia",
+      "type": "caused",
+      "because": "Ashoka's missions carried Buddhism beyond India, beginning its spread across Asia."
+    },
+    {
+      "id": "-0500-rise-of-confucianism",
+      "type": "contemporary"
     }
   ],
   "sources": [
@@ -95,8 +110,14 @@
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "when",
-        "summary"
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "animation"
       ]
     },
     {
@@ -110,9 +131,10 @@
       "class": "reference",
       "opened": true,
       "supports": [
-        "when",
         "summary",
-        "where"
+        "what",
+        "why_it_matters",
+        "who"
       ]
     },
     {
@@ -126,12 +148,129 @@
       "class": "reference",
       "opened": true,
       "supports": [
-        "where.lat",
-        "where.lon"
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-sep-buddha",
+      "url": "https://plato.stanford.edu/entries/buddha/",
+      "title": "Buddha",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": null,
+      "date_published": "2023-03-06",
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "when.as_recorded",
+        "who",
+        "numbers.teaching_years",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco-666",
+      "url": "https://whc.unesco.org/en/list/666/",
+      "title": "Lumbini, the Birthplace of the Lord Buddha",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "when.as_recorded",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco-1056",
+      "url": "https://whc.unesco.org/en/list/1056/",
+      "title": "Mahabodhi Temple Complex at Bodh Gaya",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "card",
+        "what",
+        "where",
+        "where.coordinate_sources",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco-524",
+      "url": "https://whc.unesco.org/en/list/524/",
+      "title": "Buddhist Monuments at Sanchi",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-lumbini",
+      "url": "https://nominatim.openstreetmap.org/search?q=Lumbini%20Sanskritik&format=json&limit=1",
+      "title": "Lumbini Sanskritik (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-sanchi",
+      "url": "https://nominatim.openstreetmap.org/search?q=Sanchi&format=json&limit=1",
+      "title": "Sanchi (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-srilanka",
+      "url": "https://nominatim.openstreetmap.org/search?q=Sri%20Lanka&format=json&limit=1",
+      "title": "Sri Lanka (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "Least sure of the pin: the source says northeast India, so the point at Bodh Gaya is representative with a wide uncertainty, not a founding site. Buddha dates differ between sources.",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Religious subject: the Buddha's life is reported as tradition where sources do. Least sure of: the Buddha's dates, which differ widely between sources and are presented as disputed; Lumbini as birthplace and Bodh Gaya as enlightenment site follow UNESCO and tradition. The later spread across Asia has its own record (-0300-spread-of-buddhism-across-asia). World History Encyclopedia (opened by the outline author) now blocks fetches. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "published_at": "2026-10-22T10:55:44.945Z",
   "changelog": [
     {
@@ -139,5 +278,167 @@
       "version": 1,
       "change": "outline"
     }
-  ]
+  ],
+  "card": "Born into the Shakya clan near the modern India–Nepal border, Siddhartha Gautama left his home to seek an end to suffering. By tradition he attained enlightenment at Bodh Gaya and taught for 45 years: the Four Noble Truths, the Eightfold Path and a monastic community, the Sangha, open to all, including women. His dates are disputed. In the 3rd century BCE, Ashoka built the first temple at Bodh Gaya and sent missionaries as far as Sri Lanka.",
+  "what": "Buddhism grew from the teachings of Siddhartha Gautama, the Buddha, who lived in northern India in the 5th century BCE or earlier; his dates are uncertain. Traditional dates include 546–486 BCE, and UNESCO, following the Lumbini tradition, gives his birth as 623 BCE; until recently scholars put his life at about 560–480 BCE, but many now hold that he died around 405 BCE. He was born into a wealthy and powerful family of the Shakya clan, near the present border of India and Nepal, at Lumbini. In early adulthood, the story goes, he left his comfortable life, his wife and young son to seek a solution to suffering, joined wandering ascetics (shramanas), and then, through insight and meditation, attained enlightenment, by tradition at Bodh Gaya. He devoted the remaining 45 years of his life to teaching. His teaching set out the Four Noble Truths and the Eightfold Path to the cessation of suffering, nirvana, and he founded a monastic community, the Sangha, open to anyone; women were admitted during his lifetime, and the early Sangha had women elders as well as men. After his death the community divided into schools, among them the Theravada, 'the Way of the Elders'. Buddhism remained a relatively minor school until the Mauryan emperor Ashoka (r. 268–232 BCE). Ashoka built the first temple at Bodh Gaya, erected an inscribed pillar at Lumbini in 249 BCE, and in his reign Buddhist missionaries travelled throughout India and beyond, to Sri Lanka and most of Southeast Asia; by tradition his son Mahinda set out from Sanchi on his mission to Sri Lanka.",
+  "how": "Buddhism spread through a teaching community. The Buddha taught that suffering arises from attachment, which can be ended by following the Eightfold Path, and that each person must work out their own liberation. Because this is hard to do alone, he founded the Sangha, a monastic community where people could practise together, supported by lay followers. Pilgrimage to the places of his life, such as Lumbini and Bodh Gaya, sustained the faith, and royal patronage, above all Ashoka's, built monuments such as the stupas at Sanchi and sent missionaries far beyond the Gangetic plain.",
+  "why_it_matters": "Buddhism became one of the world's great religions. From a minor school of wandering ascetics in the Gangetic basin, it grew under Ashoka into a faith carried across India and to Sri Lanka and Southeast Asia, where Theravada Buddhism remains strong today, and later, in its Mahayana forms, across Asia. Its monuments, from the Ashokan pillar at Lumbini to the stupas of Sanchi and the Mahabodhi Temple, became centres of pilgrimage and shaped Asian art and architecture; Sanchi documents the history of Buddhism from the 3rd century BCE to the 12th century CE. Buddhism died out in most of India by the 13th century, but it continued to flourish elsewhere. Without Ashoka's patronage it might have remained one minor school among many.",
+  "who": [
+    {
+      "name": "Siddhartha Gautama, the Buddha",
+      "role": "Founder of Buddhism",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The Sangha",
+      "role": "Monastic community of monks and nuns",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Ashoka",
+      "role": "Mauryan emperor (r. 268–232 BCE) who patronised Buddhism",
+      "type": "person",
+      "record_id": "person-ashoka"
+    },
+    {
+      "name": "Mahinda",
+      "role": "Ashoka's son, by tradition missionary to Sri Lanka",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Shramanas",
+      "role": "Wandering ascetics among whom the Buddha first sought liberation",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "teaching_years",
+      "label": "Years the Buddha spent teaching, by tradition",
+      "low": 45,
+      "high": 45,
+      "unit": "years",
+      "estimate": true,
+      "as_of": "tradition",
+      "source": "src-sep-buddha",
+      "note": "He is said to have lived to 80."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Stanford Encyclopedia of Philosophy (entry on the Buddha)",
+      "account": "Many scholars now hold that the Buddha died around 405 BCE, later than the older dates of about 560–480 BCE.",
+      "sources": [
+        "src-sep-buddha"
+      ]
+    },
+    {
+      "holder": "UNESCO (Lumbini)",
+      "account": "The Buddha was born in 623 BCE at Lumbini, as testified by the pillar Ashoka erected there in 249 BCE.",
+      "sources": [
+        "src-unesco-666"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Early Buddhism",
+      "language": "en",
+      "transliteration": null,
+      "period": "5th–3rd centuries BCE"
+    }
+  ],
+  "layers": [
+    "religion"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Mahabodhi Temple, Bodh Gaya, where by tradition the Buddha attained enlightenment (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Mahabodhi_Temple_South_Wall_%282%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mahabodhi_Temple_South_Wall_(2).jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Sumitsurai / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Great Stupa (Stupa 1) at Sanchi, west gateway (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Stupa_1%2C_Sanchi_02.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stupa_1,_Sanchi_02.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Bernard Gagnon / Own work",
+      "verified": true
+    }
+  ],
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 72,
+    "beats": [
+      {
+        "span": "6th century BCE / 5th century BCE",
+        "action": "pulse { lat: 27.4691, lon: 83.2475, radius_km: 30 }",
+        "caption": "At Lumbini, by tradition, Siddhartha Gautama is born into the Shakya clan; his dates are disputed.",
+        "source": "src-unesco-666",
+        "consequence": false
+      },
+      {
+        "span": "5th century BCE",
+        "action": "pulse { lat: 24.6959303, lon: 84.9913903, radius_km: 20 }",
+        "caption": "After years among wandering ascetics, he attains enlightenment, by tradition at Bodh Gaya.",
+        "source": "src-sep-buddha",
+        "consequence": false
+      },
+      {
+        "span": "5th century BCE",
+        "action": "region.fill { lat: 24.6959303, lon: 84.9913903, radius_km: 500 }",
+        "caption": "For 45 years he teaches the Four Noble Truths and founds the Sangha, open to women as well as men.",
+        "source": "src-uga-buddhism",
+        "consequence": false
+      },
+      {
+        "span": "c. 405 BCE",
+        "action": "region.fill { lat: 24.6959303, lon: 84.9913903, radius_km: 500 }",
+        "caption": "The Buddha dies, by many scholars' reckoning around 405 BCE; the community later divides into schools.",
+        "source": "src-sep-buddha",
+        "consequence": false
+      },
+      {
+        "span": "268 BCE / 232 BCE",
+        "action": "region.fill { lat: 24.6959303, lon: 84.9913903, radius_km: 1500 }",
+        "caption": "Under the Mauryan emperor Ashoka, missionaries carry Buddhism across India and beyond.",
+        "source": "src-uga-buddhism",
+        "consequence": true
+      },
+      {
+        "span": "3rd century BCE",
+        "action": "pulse { lat: 23.4876, lon: 77.7361, radius_km: 20 }",
+        "caption": "By tradition, Ashoka's son Mahinda leaves Sanchi on his mission to Sri Lanka.",
+        "source": "src-unesco-524",
+        "consequence": false
+      },
+      {
+        "span": "3rd century BCE",
+        "action": "region.fill { lat: 7.5555, lon: 80.7138, radius_km: 300 }",
+        "caption": "Buddhism reaches Sri Lanka and much of Southeast Asia, where Theravada remains strong today.",
+        "source": "src-uga-buddhism",
+        "consequence": true
+      },
+      {
+        "span": "249 BCE",
+        "action": "pulse { lat: 27.4691, lon: 83.2475, radius_km: 20 }",
+        "caption": "Ashoka erects an inscribed pillar at Lumbini marking the Buddha's birthplace.",
+        "source": "src-unesco-666",
+        "consequence": false
+      }
+    ]
+  }
 }
