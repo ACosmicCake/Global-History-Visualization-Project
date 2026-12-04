@@ -2,11 +2,10 @@
   "id": "0800-islamic-law",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "kind": "process",
   "title": "Islamic law (sharia)",
-  "summary": "In the early eighth century, groups of pious specialists formed the ancient schools of Islamic law, among them those of Kufa, Basra, Medina, Mecca and Syria. In his Risalah (815–820), al-Shafi'i set out four sources of the law: the Quran, the Sunnah, consensus and analogy. Major schools today include the Hanafi, Maliki, Shafi'i and Hanbali, and the Ja'fari, the main Shia school. About half of Muslim-majority countries have sharia-based laws, typically on marriage, divorce, inheritance and child custody.",
+  "summary": "Islamic law grew from the Qur'an, Muhammad's example and the practice of early Muslim society. In the 8th century, scholars in Kufa, Basra, Medina, Mecca and Syria formed the ancient schools of law; al-Shafi'i then set out its four sources. Its schools still guide Muslims, and about half of Muslim-majority countries have sharia-based laws.",
   "when": {
     "start": {
       "year": 720
@@ -16,17 +15,26 @@
     },
     "precision": "decade",
     "uncertainty": {
-      "note": ""
+      "start_minus_years": 20,
+      "start_plus_years": 20,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "Start marks the formation of the ancient schools in the first decades of the 8th century (Schacht); the record continues to the present."
     },
     "as_recorded": [
       {
         "calendar": "second/eighth century",
-        "value": "The first half of the second/eighth century was a period of particularly rapid development for Islamic law",
+        "value": "they developed, in the first decades of the second/eighth century, into what may be called the ancient schools of law",
         "source": "src-fordham-schacht"
       },
       {
         "calendar": "CE",
         "value": "Muhammad ibn Idris al-Shafi’i 767–820 Theologian and jurist",
+        "source": "src-enc-shafii"
+      },
+      {
+        "calendar": "CE",
+        "value": "laid down in his al-Risalah (The Treatise, 815–820)",
         "source": "src-enc-shafii"
       }
     ],
@@ -43,8 +51,10 @@
     },
     "uncertainty_km": 2000,
     "coordinate_sources": [
-      "src-geonames-medina"
-    ]
+      "src-geonames-medina",
+      "src-osm-medina"
+    ],
+    "historical_geography_source": "src-fordham-schacht"
   },
   "regions": [
     "western_asia",
@@ -60,7 +70,7 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "Islamic law framed legal thought across the Muslim world, and it still shapes the laws of many countries."
+    "justification": "Islamic law framed legal thought across the Muslim world, and it still shapes the laws of many countries (R4 D4 T4 L3)."
   },
   "confidence": "established",
   "audience_note": null,
@@ -76,6 +86,19 @@
     {
       "id": "0622-constitution-of-medina",
       "type": "related"
+    },
+    {
+      "id": "0650-compilation-of-the-quran",
+      "type": "caused_by",
+      "because": "The Qur'an is the first of the sources of Islamic law in al-Shafi'i's theory."
+    },
+    {
+      "id": "0661-umayyad-caliphate",
+      "type": "related"
+    },
+    {
+      "id": "person-muhammad",
+      "type": "related"
     }
   ],
   "sources": [
@@ -90,9 +113,18 @@
       "class": "scholarly",
       "opened": true,
       "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
         "when",
         "when.as_recorded",
-        "summary"
+        "who",
+        "numbers.ancient_schools",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
       ]
     },
     {
@@ -106,9 +138,14 @@
       "class": "reference",
       "opened": true,
       "supports": [
-        "when",
+        "summary",
+        "card",
+        "what",
+        "how",
         "when.as_recorded",
-        "summary"
+        "who",
+        "numbers.sources_of_law",
+        "animation"
       ]
     },
     {
@@ -121,7 +158,10 @@
       "date_published": "n.d.",
       "accessed": "2026-11-08",
       "opened": true,
-      "supports": "Coordinates"
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
     },
     {
       "id": "src-cfr-sharia",
@@ -133,12 +173,90 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "The major schools and sharia in law today"
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-medina",
+      "url": "https://nominatim.openstreetmap.org/search?q=Medina%2C%20Saudi%20Arabia&format=json&limit=1",
+      "title": "Medina, Saudi Arabia (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-damascus",
+      "url": "https://nominatim.openstreetmap.org/search?q=Damascus%2C%20Syria&format=json&limit=1",
+      "title": "Damascus, Syria (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-kufa",
+      "url": "https://nominatim.openstreetmap.org/search?q=Kufa%2C%20Iraq&format=json&limit=1",
+      "title": "Kufa, Iraq (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-baghdad",
+      "url": "https://nominatim.openstreetmap.org/search?q=Baghdad&format=json&limit=1",
+      "title": "Baghdad (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-cairo",
+      "url": "https://nominatim.openstreetmap.org/search?q=Cairo&format=json&limit=1",
+      "title": "Cairo (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The start date is approximate, and fiqh developed over hundreds of years. The pin at Medina is a stand-in for several early centres.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Religious subject: sharia is described as Muslims understand it; historical claims follow Schacht. Least sure of: Schacht's account (Cambridge History of Islam, via the Fordham sourcebook) is mid-20th-century and some of his views, such as on the late origin of hadith, are disputed by later scholars; founders' dates for the Hanafi, Maliki and Hanbali schools are not in the opened sources and are omitted. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "published_at": "2026-11-09T04:56:40.289Z",
   "changelog": [
     {
@@ -148,24 +266,169 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 54,
     "beats": [
       {
-        "span": "720",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In the early eighth century, groups of pious specialists formed the ancient schools of Islamic law, among them those of Kufa, Basra, Medina, Mecca and Syria.",
-        "source": "src-fordham-schacht"
+        "span": "622 / 632",
+        "action": "pulse { lat: 24.46861, lon: 39.61417, radius_km: 40 }",
+        "caption": "At Medina, Muhammad becomes ruler and lawgiver of a new society, replacing tribal arbitration with authoritative decisions.",
+        "source": "src-fordham-schacht",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Major schools today include the Hanafi, Maliki, Shafi'i and Hanbali, and the Ja'fari, the main Shia school.",
+        "span": "661 / 750",
+        "action": "region.fill { lat: 33.5131, lon: 36.3096, radius_km: 1500 }",
+        "caption": "Umayyad governors appoint the first Islamic judges, qadis, in the cities of the new Arab kingdom.",
         "source": "src-fordham-schacht",
+        "consequence": false
+      },
+      {
+        "span": "700 / 750",
+        "action": "pulse { lat: 32.0344, lon: 44.4031, radius_km: 60 }",
+        "caption": "Pious specialists form the ancient schools of law, in Kufa and Basra, Medina and Mecca, and Syria.",
+        "source": "src-fordham-schacht",
+        "consequence": false
+      },
+      {
+        "span": "814",
+        "action": "pulse { lat: 33.3062, lon: 44.3872, radius_km: 40 }",
+        "caption": "After a last visit to Baghdad, al-Shafi'i withdraws from the Abbasid civil war to Egypt.",
+        "source": "src-enc-shafii",
+        "consequence": false
+      },
+      {
+        "span": "815 / 820",
+        "action": "pulse { lat: 30.0444, lon: 31.2357, radius_km: 40 }",
+        "caption": "In Egypt he writes al-Risalah: the law has four sources, the Qur'an, Sunnah, consensus and analogy.",
+        "source": "src-enc-shafii",
+        "consequence": true
+      },
+      {
+        "span": "2020",
+        "action": "region.fill { lat: 24.46861, lon: 39.61417, radius_km: 6000 }",
+        "caption": "Hanafi, Maliki, Shafi'i, Hanbali and Ja'fari schools still guide Muslims; about half of Muslim-majority countries have sharia-based laws.",
+        "source": "src-cfr-sharia",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "Muhammad, ruler and lawgiver of a new society at Medina, replaced tribal arbitration with decisions grounded in revelation. Under the Umayyads, governors appointed the first Islamic judges, qadis. In the early 8th century, groups of pious specialists formed the ancient schools of law, and in his Risalah (815–820) al-Shafi'i named four sources: the Qur'an, the Sunnah, consensus and analogy. The Hanafi, Maliki, Shafi'i, Hanbali and Ja'fari schools still differ in method today.",
+  "what": "Sharia is, for Muslims, the ideal form of divine guidance for a righteous life; fiqh, the human interpretation of it by scholars, is the basis of Islamic law. Its history runs parallel with that of Islamic civilisation. In Mecca Muhammad was a religious reformer; in Medina he became the ruler and lawgiver of a new society on a religious basis, rejecting the arbitration of pagan Arabia in favour of authoritative decisions. Arab customary law and arbitration continued under the first caliphs at Medina, and elements of Roman and Byzantine law, Eastern church law, Talmudic and rabbinic law and Sasanian law entered the nascent law through converts familiar with them. After 661 the Umayyads and their governors appointed the first Islamic judges, qadis, in the urban centres of the Arab kingdom. In the first decades of the 8th century, groups of pious specialists grew into the ancient schools of law, the most important of which were those of Kufa and Basra in Iraq, of Medina and Mecca in the Hijaz, and of Syria; their differences arose mainly from local conditions and custom, not from disagreement on principles. Muhammad ibn Idris al-Shafi'i (767–820), born in Gaza and a student of the Medinan jurist Malik ibn Anas, withdrew to Egypt around 814 and there wrote his al-Risalah (815–820), the first organised theory of law known in Islam. It set out four sources: the Qur'an, the Sunnah (which he equated with verified hadith of the Prophet), the consensus of the community and analogy. All Sunnis eventually accepted these sources, though the schools interpreted them differently. Today the main schools are the Hanafi, Maliki, Shafi'i and Hanbali among Sunnis, and the Ja'fari, the main Shia school.",
+  "how": "Islamic law developed through scholars rather than legislatures. Early specialists, private individuals distinguished by their piety and learning, reasoned about the Qur'an, the example of the Prophet and the practice of their own communities, and their circles grew into regional schools. Al-Shafi'i's theory restricted personal opinion and required reasoning to proceed from texts by systematic inference and analogy, a principle that made the law more uniform in method but, in Joseph Schacht's judgement, less flexible. Judges applied the law in courts, while each school's method shaped its rulings: the Hanafi school gives most weight to reason and analogy, the Hanbali is the most text-focused, the Maliki alone counts the consensus of seventh-century Medina as a source, and the Ja'fari gives great weight to the fatwas of early jurists.",
+  "why_it_matters": "Islamic law became the core of Muslim religious life; it has often been said that law, not theology, is the kernel of Islam. Its schools spread across the Muslim world, the Hanafi from the Balkans and Turkey to Central Asia, China and South Asia, the Maliki in North and sub-Saharan Africa, the Hanbali in Saudi Arabia and the Ja'fari in Iran and among Shia communities, and they still frame how Muslims understand religious duty. About half the world's Muslim-majority countries have sharia-based laws, and most Muslims follow aspects of sharia in their private religious practice, while its place in modern criminal justice, democracy and human rights remains intensely debated. Without the scholars who systematised it, the rules of the early Muslim community would not have become a shared legal tradition across many societies.",
+  "who": [
+    {
+      "name": "Muhammad",
+      "role": "Ruler and lawgiver of the community at Medina",
+      "type": "person",
+      "record_id": "person-muhammad"
+    },
+    {
+      "name": "Qadis",
+      "role": "Islamic judges, first appointed by Umayyad governors",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Scholars of the ancient schools (Kufa, Basra, Medina, Mecca, Syria)",
+      "role": "Developed early legal doctrine",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Muhammad ibn Idris al-Shafi'i",
+      "role": "Jurist (767–820) who set out the four sources of law",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Malik ibn Anas",
+      "role": "Medinan jurist, al-Shafi'i's teacher",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "sources_of_law",
+      "label": "Sources of law in al-Shafi'i's theory",
+      "low": 4,
+      "high": 4,
+      "unit": "sources",
+      "estimate": false,
+      "as_of": "815–820",
+      "source": "src-enc-shafii",
+      "note": "Qur'an, Sunnah, consensus, analogy."
+    },
+    {
+      "field": "ancient_schools",
+      "label": "Major ancient schools of law named by Schacht",
+      "low": 5,
+      "high": 5,
+      "unit": "schools",
+      "estimate": false,
+      "as_of": "early 8th century",
+      "source": "src-fordham-schacht",
+      "note": "Kufa, Basra, Medina, Mecca, Syria."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Joseph Schacht (Cambridge History of Islam)",
+      "account": "By binding reasoning to the hadith, al-Shafi'i cut himself off from the living development of the ancient schools, which in the long run led to inflexibility.",
+      "sources": [
+        "src-fordham-schacht"
+      ]
+    },
+    {
+      "holder": "Council on Foreign Relations backgrounder",
+      "account": "Sharia is the ideal of divine guidance; fiqh is human interpretation of it, and its place in modern law is fiercely debated.",
+      "sources": [
+        "src-cfr-sharia"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Fiqh",
+      "language": "ar",
+      "transliteration": "fiqh",
+      "period": "classical"
+    },
+    {
+      "name": "Sharia",
+      "language": "ar",
+      "transliteration": "sharīʿa",
+      "period": "classical"
+    }
+  ],
+  "layers": [
+    "religion",
+    "law"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Mausoleum of Imam al-Shafi'i, Cairo (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Schafi%27i-Mausoleum_in_Kairo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Schafi%27i-Mausoleum_in_Kairo.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "PaFra / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Handwritten Arabic book, probably for teaching fiqh (Tropenmuseum)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/COLLECTIE_TROPENMUSEUM_Handgeschreven_religieus_boek_in_Arabisch_schrift_vermoedelijk_een_fiqh-boek_TMnr_1671-6.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Handgeschreven_religieus_boek_in_Arabisch_schrift_vermoedelijk_een_fiqh-boek_TMnr_1671-6.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Tropenmuseum / Wereldmuseum Amsterdam",
+      "verified": true
+    }
+  ]
 }
