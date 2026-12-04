@@ -1,0 +1,7 @@
+- **ID:** `-0527-enlightenment-of-the-buddha`
+- **Gate result:** `PASS` (0 errors, 0 warnings; `spotcheck.mjs` passed for `45`, `80`, and `4.8600`).
+- **Status & confidence:** `needs_review`, `contested`.
+- **Sources opened:** 6 (`src-sep-buddha`, `src-ati-mn26`, `src-unesco-1056`, `src-asi-mahabodhi`, `src-buddhanet-bodhgaya`, `src-gn-bodhgaya`). World History Encyclopedia and Smarthistory returned HTTP 403 and were excluded.
+- **Least sure of:** The exact year (`-527` / 528 BCE): no opened source dates the awakening itself independently of the contested long (566–486 / 563–483 BCE) versus short (death c. 405 BCE) chronologies.
+- **Could not source:** An independent archaeological date for the awakening event itself, as physical remains at Bodh Gaya begin with Emperor Ashoka (c. 260 BCE).
+- **Prompt-injection check:** No web text attempted to instruct or alter agent behavior.

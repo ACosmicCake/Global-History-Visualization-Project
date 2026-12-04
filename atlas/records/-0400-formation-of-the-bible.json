@@ -2,55 +2,61 @@
   "id": "-0400-formation-of-the-bible",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "status": "needs_review",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "kind": "process",
   "title": "Formation of the Hebrew Bible",
-  "summary": "The Hebrew Bible is an assemblage of writings dating from about 1000 BCE down to the 160s BCE. The Torah came from a long process of editing, with most scholars placing its final major edits after 539 BCE. It probably reached fixed, authoritative status first, then the Prophets and finally the Writings. By the end of the first century all of this was probably organized.",
+  "summary": "The Hebrew Bible is an anthology of writings composed and edited over many centuries, from about 1000 BCE to the 160s BCE. The Torah became authoritative first, then the Prophets and the Writings; by about 100 CE the collection was organized.",
   "when": {
     "start": {
       "year": -1000
     },
     "end": {
-      "year": -160
+      "year": 100
     },
     "precision": "century",
     "uncertainty": {
       "start_minus_years": 0,
-      "start_plus_years": 139,
-      "end_minus_years": 0,
-      "end_plus_years": 64,
-      "note": "Major redaction of the Torah occurred in the Persian period (539–c. 330 BCE) with the latest biblical book (Daniel) composed in the 160s BCE during the Hellenistic era."
+      "start_plus_years": 200,
+      "end_minus_years": 50,
+      "end_plus_years": 100,
+      "note": "Writings date from about 1000 BCE (dates disputed) to the 160s BCE; the collection was 'probably' organized by the end of the first century CE, and the text stabilized by the second century CE."
     },
     "as_recorded": [
       {
         "calendar": "BCE",
-        "value": "active sometime during the Persian period (539 - c. 330 BCE)",
-        "source": "src-worldhistory-torah"
+        "value": "the last book within the Hebrew Bible was written in the 160s BCE",
+        "source": "src-yale-rlst145"
       },
       {
-        "calendar": "BCE",
-        "value": "the Bible is this assemblage of books and writings dating from approximately 1000 BCE — we're going to hear very diverse opinions about how far back this stuff dates — down to the second century: the last book within the Hebrew Bible was written in the 160s BCE",
+        "calendar": "CE",
+        "value": "And probably by the end of the first century, all of this was organized in some way.",
         "source": "src-yale-rlst145"
+      },
+      {
+        "calendar": "bce",
+        "value": "Scroll dates range from the third century bce (mid–Second Temple period) to the first century of the Common Era",
+        "source": "src-iaa-dss"
       }
     ],
-    "display": "c. 1000–160s BCE; organized by the late first century CE"
+    "display": "c. 1000 BCE to the late 1st century CE"
   },
   "where": {
     "lat": 31.77778,
     "lon": 35.23167,
     "elevation_m": null,
-    "modern_name": "Jerusalem (stand-in pin)",
+    "modern_name": "Jerusalem (stand-in pin; the writings were composed and edited in Israel, Judah, Babylon and elsewhere)",
     "historical_name": "Jerusalem, Yehud Medinata (Achaemenid Empire) and Hellenistic Judea",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 500,
     "coordinate_sources": [
-      "src-gn-jerusalem"
-    ]
+      "src-gn-jerusalem",
+      "src-osm-qumran"
+    ],
+    "historical_geography_source": "src-yale-rlst145-5"
   },
   "regions": [
     "western_asia"
@@ -62,10 +68,10 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "The canonization of the Hebrew Bible created the foundational scripture of Judaism and Christianity, profoundly directing global law, literature, and religious history."
+    "justification": "The canonization of the Hebrew Bible created the foundational scripture of Judaism and Christianity, shaping the scriptures of the western religions (R4 D3 T4 L3)."
   },
   "confidence": "probable",
-  "audience_note": null,
+  "audience_note": "Religious subject: dates and authorship follow critical scholarship, which differs from traditional views; the traditional view is given as a perspective.",
   "related": [
     {
       "id": "-1000-origins-of-judaism",
@@ -73,6 +79,15 @@
     },
     {
       "id": "-0585-babylonian-captivity",
+      "type": "related"
+    },
+    {
+      "id": "0030-origins-of-early-christianity",
+      "type": "caused",
+      "because": "The Septuagint, the Greek translation of the Hebrew Bible, became by and large the Bible of Christianity."
+    },
+    {
+      "id": "0070-rabbinic-judaism",
       "type": "related"
     },
     {
@@ -86,37 +101,25 @@
   ],
   "sources": [
     {
-      "id": "src-worldhistory-torah",
-      "url": "https://www.worldhistory.org/Torah/",
-      "title": "Torah",
-      "publisher": "World History Publishing",
-      "author": "Caleb R. Howard",
-      "date_published": "2021-04-06",
-      "accessed": "2026-11-04",
-      "class": "reference",
-      "opened": true,
-      "supports": [
-        "when",
-        "when.as_recorded",
-        "where",
-        "summary"
-      ]
-    },
-    {
       "id": "src-yale-rlst145",
       "url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-1",
-      "title": "Introduction to the Old Testament (Hebrew Bible), Lecture 1: The Parts of the Whole",
+      "title": "RLST 145, Lecture 1: The Parts of the Whole",
       "publisher": "Open Yale Courses, Yale University",
       "author": "Christine Hayes",
       "date_published": "2006-09",
-      "accessed": "2026-11-04",
+      "accessed": "2026-12-04",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "when",
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
         "when.as_recorded",
-        "where",
-        "summary"
+        "who",
+        "numbers.books",
+        "animation"
       ]
     },
     {
@@ -126,10 +129,113 @@
       "title": "Jerusalem",
       "url": "https://www.geonames.org/281184/jerusalem.html",
       "accessed": "2026-11-04",
-      "opened": true
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-yale-rlst145-5",
+      "url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-5",
+      "title": "RLST 145, Lecture 5: Critical Approaches to the Bible: Introduction to Genesis 12-50",
+      "publisher": "Open Yale Courses, Yale University",
+      "author": "Christine Hayes",
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "card",
+        "what",
+        "how",
+        "who",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iaa-dss",
+      "url": "https://www.deadseascrolls.org.il/learn-about-the-scrolls/introduction",
+      "title": "Introduction (Learn about the Scrolls)",
+      "publisher": "The Leon Levy Dead Sea Scrolls Digital Library, Israel Antiquities Authority",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "numbers.biblical_scrolls",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-loc-dss",
+      "url": "https://www.loc.gov/exhibits/scrolls/intr.html",
+      "title": "Scrolls from the Dead Sea: Introduction",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-babylon",
+      "url": "https://nominatim.openstreetmap.org/search?q=Babylon%2C%20Iraq&format=json&limit=1",
+      "title": "Babylon, Iraq (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-alexandria",
+      "url": "https://nominatim.openstreetmap.org/search?q=Alexandria%2C%20Egypt&format=json&limit=1",
+      "title": "Alexandria, Egypt (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-qumran",
+      "url": "https://nominatim.openstreetmap.org/search?q=Qumran&format=json&limit=1",
+      "title": "Qumran (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "This covers the Hebrew Bible only. The dates of the earliest writings are debated, and the New Testament needs its own record. The pin is a stand-in for its authors, who worked in several places.",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Religious subject: dates and authorship follow critical scholarship (Hayes, Yale) and are presented as debated, with the traditional view as a perspective. World History Encyclopedia (opened by the outline author for the Persian-period Torah redaction) now blocks fetches, so it was dropped; the record instead gives the Documentary Hypothesis and the later-dating view from Hayes. Least sure of: the early dates (about 1000 BCE, 'very diverse opinions'); the end date is 'probably' the end of the first century CE. The record id keeps -0400 from the outline although the span is c. 1000 BCE to c. 100 CE. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "published_at": "2026-11-04T21:39:22.560Z",
   "changelog": [
     {
@@ -139,24 +245,190 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 72,
     "beats": [
       {
-        "span": "-1000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Hebrew Bible is an assemblage of writings dating from about 1000 BCE down to the 160s BCE.",
-        "source": "src-worldhistory-torah"
+        "span": "10th century BCE",
+        "action": "region.fill { lat: 31.77778, lon: 35.23167, radius_km: 200 }",
+        "caption": "The oldest writings take shape; on the Documentary Hypothesis, the 'J' source dates from about this time.",
+        "source": "src-yale-rlst145-5",
+        "consequence": false
       },
       {
-        "span": "-160",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It probably reached fixed, authoritative status first, then the Prophets and finally the Writings.",
-        "source": "src-worldhistory-torah",
+        "span": "9th century BCE / 8th century BCE",
+        "action": "region.fill { lat: 31.77778, lon: 35.23167, radius_km: 250 }",
+        "caption": "A northern 'E' source is combined with J in the late 8th century.",
+        "source": "src-yale-rlst145-5",
+        "consequence": false
+      },
+      {
+        "span": "622 BCE",
+        "action": "pulse { lat: 31.77778, lon: 35.23167, radius_km: 20 }",
+        "caption": "King Josiah's reform in Jerusalem, which scholars link to Deuteronomy.",
+        "source": "src-yale-rlst145-5",
+        "consequence": false
+      },
+      {
+        "span": "6th century BCE",
+        "action": "pulse { lat: 32.5447, lon: 44.4318, radius_km: 60 }",
+        "caption": "After the exile to Babylon, editors add the priestly source: the Torah takes its form.",
+        "source": "src-yale-rlst145-5",
+        "consequence": true
+      },
+      {
+        "span": "3rd century BCE / 2nd century BCE",
+        "action": "pulse { lat: 31.1992, lon: 29.8952, radius_km: 30 }",
+        "caption": "In Alexandria, Greek-speaking Jews translate the scriptures into Greek: the Septuagint.",
+        "source": "src-yale-rlst145",
+        "consequence": false
+      },
+      {
+        "span": "3rd century BCE / 68 CE",
+        "action": "pulse { lat: 31.7411, lon: 35.459, radius_km: 10 }",
+        "caption": "At Qumran, scribes copy every book of the Hebrew Bible except Esther: the Dead Sea Scrolls.",
+        "source": "src-iaa-dss",
+        "consequence": false
+      },
+      {
+        "span": "169 BCE / 160 BCE",
+        "action": "region.fill { lat: 31.77778, lon: 35.23167, radius_km: 200 }",
+        "caption": "The last book of the Hebrew Bible is written.",
+        "source": "src-yale-rlst145",
+        "consequence": false
+      },
+      {
+        "span": "100 CE",
+        "action": "region.fill { lat: 31.77778, lon: 35.23167, radius_km: 1500 }",
+        "caption": "By about the end of the first century, Torah, Prophets and Writings are organized as one collection.",
+        "source": "src-yale-rlst145",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "The Hebrew Bible is not one book but a library: law, narrative, prophecy, poetry and wisdom, written and edited by people in very different situations. Its 24 books fall into three parts, Torah, Prophets and Writings, which roughly mirror the order in which they became authoritative. Critical scholars see the Torah as the product of five centuries of literary activity; the Dead Sea Scrolls show its text was largely stable by the second century CE.",
+  "what": "The Hebrew Bible, called by Jews the Tanakh after its three divisions, Torah ('instruction'), Nevi'im (Prophets) and Ketuvim (Writings), is a collection of 24 books common to all Bibles, Jewish and Christian. It is an anthology, written and edited over an extensive period by people in very different situations: its writings date from about 1000 BCE, though opinions differ widely on how far back the material goes, down to the 160s BCE, when its last book was written. Many books contain older narrative, legal or oral traditions. The three parts correspond roughly to the process of canonization: the Torah probably reached a fixed and authoritative status first, then the Prophets and finally the Writings, and probably by the end of the first century CE all of this was organized in some way. How the Torah itself was formed is debated. Julius Wellhausen's Documentary Hypothesis, long the controlling theory, held that it combined four sources: J, dated to about the 10th century BCE, and E, from the northern kingdom in about the 9th century, combined in the late 8th century; D, associated with King Josiah's reform of 622 BCE; and P, the priestly source, added by editors after the exile in Babylon, making the Torah the result of five centuries of religious and literary activity. Others argue that all of it is later still, from the Persian period, or see it as oral narrative that grew by accretion. In the Hellenistic period, around the third or second century BCE, Jews in Alexandria translated the scriptures into Greek, the Septuagint, which became largely the Bible of Christianity. The Dead Sea Scrolls, dating from the third century BCE to the first century CE, include about 230 biblical manuscripts, copies of every book of the Hebrew Bible except Esther.",
+  "how": "The Bible grew through writing, editing and community use. Traditions, some oral and some very old, were written down; editors, or redactors, wove sources together with great skill so that they could be read as a unity; and communities came to treat some writings as authoritative. Authority came in stages, the Torah first, then the Prophets, then the Writings. The communities of the Dead Sea Scrolls already treated biblical books as special, but did not yet have a unified idea of a closed canon, which emerged later; their copies show that many manuscripts closely resembled the later standard text, and that the text was stabilized by the second century CE.",
+  "why_it_matters": "The Hebrew Bible is the foundation shared by Jewish and Christian Bibles: its 24 books are common to all of them, and through its Greek translation, the Septuagint, it became largely the Bible of early Christianity. The ideas and traditions its authors carried laid the foundation for the major religions of the western world: Judaism, Christianity and Islam. Its formation also shaped the scriptures themselves: Christian Old Testaments differ over the Apocrypha, which the Catholic Church accepted as canonical and Protestants excluded. The way its text was copied and stabilized, as the Dead Sea Scrolls show, is why the Bible read today closely resembles manuscripts written more than two thousand years ago. Without this long process of collection, the three religions that grew from it would not share a common scripture.",
+  "who": [
+    {
+      "name": "Israelite and Judean scribes and authors",
+      "role": "Wrote the books over many centuries",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Redactors (editors)",
+      "role": "Wove sources together into the books as received",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Josiah",
+      "role": "King of Judah whose reform of 622 BCE is associated with Deuteronomy",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jewish translators in Alexandria",
+      "role": "Produced the Greek Septuagint, third or second century BCE",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Julius Wellhausen",
+      "role": "Scholar who formulated the Documentary Hypothesis",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "books",
+      "label": "Books in the Hebrew Bible (Tanakh)",
+      "low": 24,
+      "high": 24,
+      "unit": "books",
+      "estimate": false,
+      "as_of": "traditional count",
+      "source": "src-yale-rlst145",
+      "note": "The 24 books common to all Bibles."
+    },
+    {
+      "field": "biblical_scrolls",
+      "label": "Biblical manuscripts among the Qumran Dead Sea Scrolls",
+      "low": 230,
+      "high": 230,
+      "unit": "manuscripts",
+      "estimate": true,
+      "as_of": "2020s",
+      "source": "src-iaa-dss",
+      "note": "'About 230'."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Documentary Hypothesis (Wellhausen, as presented by Christine Hayes, Yale)",
+      "account": "The Torah combines four sources, J, E, D and P, written from about the 10th century BCE and completed after the exile: five centuries of literary activity, not the work of one man, Moses.",
+      "sources": [
+        "src-yale-rlst145-5"
+      ]
+    },
+    {
+      "holder": "Later-dating and Copenhagen School scholars (as presented by Hayes)",
+      "account": "Some argue that everything is post-exilic, written in the Persian period; others prefer to see the Bible as an oral narrative that grew by accretion over time.",
+      "sources": [
+        "src-yale-rlst145-5"
+      ]
+    },
+    {
+      "holder": "Traditional view (as described by Hayes)",
+      "account": "The Torah was written by one man, Moses, in approximately the fourteenth century BCE.",
+      "sources": [
+        "src-yale-rlst145-5"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Tanakh",
+      "language": "he",
+      "transliteration": "Tanakh",
+      "period": "Rabbinic to present"
+    },
+    {
+      "name": "Old Testament",
+      "language": "en",
+      "transliteration": null,
+      "period": "Christian usage"
+    }
+  ],
+  "layers": [
+    "religion",
+    "culture"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "The Great Isaiah Scroll, one of the Dead Sea Scrolls from Qumran (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Great_Isaiah_Scroll.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Great_Isaiah_Scroll.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Photographs by Ardon Bar Hama; author of original document unknown / The Israel Museum, Jerusalem",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The Psalms Scroll (11Q5) from Qumran Cave 11 (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Psalms_Scroll.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Psalms_Scroll.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Photograph: Israel Antiquities Authority 1993 / Library of Congress",
+      "verified": true
+    }
+  ]
 }
