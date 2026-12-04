@@ -1,0 +1,8 @@
+- **Record id:** `-5000-origins-of-metallurgy`
+- **Gate result:** `PASS -5000-origins-of-metallurgy` (all 7 `numbers` entries verified with `spotcheck.mjs`)
+- **Status:** `needs_review`
+- **Confidence:** `established`
+- **Sources opened:** 11 (9 scholarly/journalism/educational + 2 coordinate gazetteers: PMC10171686, PMC6016796, Cambridge Core Radivojević 2015 & Blank et al. 2025, Univ. of Kiel Föll, PMC12604785, PMC9492654, PMC5282569, Archaeology Magazine 2025, Wikidata Q3485398, OSM Nominatim)
+- **Least sure of:** Whether Pre-Pottery Neolithic high-temperature copper finds (e.g., Gre Fılla) will revise the c. 5000 BCE consensus for intentional smelting; `where.lat/lon` uses Rudna Glava (`Q3485398`) as the Balkan mining reference while `geometry.regions` spans Anatolia, the Balkans, the Levant, and Iran.
+- **Could not source:** None dropped; Radivojević (2015) full PDF was paywalled/restricted so only its open-access abstract page was used, supplemented by Blank et al. (2025) and Brozio et al. (2023).
+- **Prompt-injection / web instructions:** None observed.
