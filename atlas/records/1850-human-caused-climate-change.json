@@ -2,12 +2,11 @@
   "id": "1850-human-caused-climate-change",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
+  "status": "needs_review",
+  "author": "historian-agent:claude-outline-gap5",
   "kind": "process",
   "title": "Human-caused climate change",
-  "summary": "Earth's temperature has risen by an average of 0.06°C per decade since 1850, about 2°F in total, and more than three times as fast since 1982. 2024 was the warmest year on record. Carbon dioxide is rising mostly because of the fossil fuels people burn for energy. John Tyndall discovered the greenhouse effect in 1859 by measuring how gases absorb heat.",
+  "summary": "Since the industrial era began, burning fossil fuels has raised carbon dioxide by half and warmed the Earth. Human activities have unequivocally caused global warming: the planet was 1.1°C warmer in 2011–2020 than in 1850–1900, and 2024 was the warmest year on record.",
   "when": {
     "start": {
       "year": 1850
@@ -26,13 +25,18 @@
     "as_recorded": [
       {
         "calendar": "Gregorian",
-        "value": "since 1850",
+        "value": "2024 was the warmest year since global records began in 1850 by a wide margin.",
         "source": "src-noaa-temp"
       },
       {
         "calendar": "Gregorian",
-        "value": "first created and joined together in 1859 by John Tyndall",
+        "value": "In 1859, discovered the Greenhouse Effect using this tube amongst a collection of apparatus by measuring the absorptive powers of gases in the atmosphere.",
         "source": "src-ri-tyndall"
+      },
+      {
+        "calendar": "Gregorian",
+        "value": "global surface temperature reaching 1.1°C above 1850-1900 in 2011-2020",
+        "source": "src-ipcc-ar6-spm"
       }
     ],
     "display": "c. 1850–present"
@@ -48,8 +52,10 @@
     },
     "uncertainty_km": 20000,
     "coordinate_sources": [
-      "src-geonames-mayfair"
-    ]
+      "src-geonames-mayfair",
+      "src-osm-london"
+    ],
+    "historical_geography_source": "src-ri-tyndall"
   },
   "regions": [
     "europe",
@@ -62,20 +68,37 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "Anthropogenic climate change has altered Earth's atmospheric composition and heat balance, driving worldwide environmental transformation and ecological crises."
+    "justification": "Anthropogenic climate change has altered Earth's atmospheric composition and heat balance, driving worldwide environmental transformation and ecological crises (R4 D4 T3 L4)."
   },
   "confidence": "established",
   "audience_note": null,
   "related": [
     {
-      "id": "1800-fossil-fuel-age",
-      "type": "related",
-      "because": "The burning of coal and other fossil fuels released the carbon dioxide driving global temperature rise."
-    },
-    {
       "id": "1988-ipcc-climate-change",
       "type": "related",
       "because": "Mounting evidence of anthropogenic warming prompted governments to establish the Intergovernmental Panel on Climate Change."
+    },
+    {
+      "id": "1859-drake-well-and-the-oil-industry",
+      "type": "related"
+    },
+    {
+      "id": "-9700-start-of-the-holocene",
+      "type": "related"
+    },
+    {
+      "id": "1760-industrial-revolution",
+      "type": "caused_by",
+      "because": "Fossil fuels have been burned for energy since the start of the Industrial Revolution, raising carbon dioxide."
+    },
+    {
+      "id": "2015-paris-agreement",
+      "type": "related"
+    },
+    {
+      "id": "1800-fossil-fuel-age",
+      "type": "caused_by",
+      "because": "Carbon dioxide is rising mostly because of the fossil fuels burned since the start of the Industrial Revolution."
     }
   ],
   "sources": [
@@ -90,9 +113,12 @@
       "class": "government",
       "opened": true,
       "supports": [
+        "summary",
+        "card",
+        "what",
         "when",
         "when.as_recorded",
-        "summary"
+        "animation"
       ]
     },
     {
@@ -106,10 +132,13 @@
       "class": "museum",
       "opened": true,
       "supports": [
-        "when",
+        "card",
+        "what",
+        "how",
         "when.as_recorded",
-        "summary",
-        "where"
+        "who",
+        "where.historical_geography_source",
+        "animation"
       ]
     },
     {
@@ -137,11 +166,72 @@
       "accessed": "2026-11-04",
       "class": "government",
       "opened": true,
-      "supports": "Carbon dioxide is rising mostly because of fossil fuels"
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "numbers.co2_2024",
+        "numbers.fossil_co2_2024",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ipcc-ar6-spm",
+      "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf",
+      "title": "AR6 Synthesis Report: Summary for Policymakers",
+      "publisher": "Intergovernmental Panel on Climate Change",
+      "author": "IPCC",
+      "date_published": "2023",
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "numbers.warming_2011_2020",
+        "numbers.sea_level_rise_1901_2018",
+        "numbers.vulnerable_people",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-london",
+      "url": "https://nominatim.openstreetmap.org/search?q=London&format=json&limit=1",
+      "title": "London (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-maunaloa",
+      "url": "https://nominatim.openstreetmap.org/search?q=Mauna%20Loa%20Observatory&format=json&limit=1",
+      "title": "Mauna Loa Observatory (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The pin is a stand-in at the Royal Institution in London, where Tyndall's apparatus is held, because the warming is worldwide. Start date follows the temperature record, not an agreed beginning.",
-  "updated": "2026-11-04",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Least sure of: 'the rate of sea level rise has roughly tripled' compares IPCC's 1.3 mm/yr (1901–1971) with 3.7 mm/yr (2006–2018), our arithmetic; the closing counterfactual is a general judgement. Tyndall's own finding concerned water vapour above all; the Royal Institution credits him with discovering the greenhouse effect. The IPCC's founding and the Paris Agreement have their own records or are not covered here. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
+  "updated": "2026-12-01",
   "published_at": "2026-11-04T21:56:57.646Z",
   "changelog": [
     {
@@ -149,5 +239,234 @@
       "version": 1,
       "change": "outline"
     }
-  ]
+  ],
+  "card": "In 1859 John Tyndall measured how gases absorb radiant heat, laying the foundation for understanding the greenhouse effect. Since then, burning coal, oil and gas has pushed atmospheric carbon dioxide 50 percent above its pre-industrial level, to a record 422.8 parts per million in 2024. Warming has accelerated to 0.2°C per decade since 1982. The IPCC finds that humans have unequivocally caused it, and that 3.3–3.6 billion people live in places highly vulnerable to its effects.",
+  "what": "Human-caused climate change is the warming of Earth's climate driven mainly by greenhouse gases emitted by human activity, above all carbon dioxide from burning fossil fuels. Global temperature records begin in 1850. In 1859 John Tyndall, at the Royal Institution in London, measured the absorption of radiant heat by atmospheric gases and found that water vapour absorbs far more than the main gases of the air, arguing for its importance in moderating Earth's climate through what is now called the greenhouse effect. Fossil fuels contain carbon stored over millions of years of photosynthesis; burning them since the Industrial Revolution has overwhelmed the natural carbon cycle, and natural sinks remove only about half of the carbon dioxide emitted. Of the 2,400 billion tonnes of carbon dioxide emitted from 1850 to 2019, 58 percent was released before 1990 and 42 percent between 1990 and 2019. Measurements at Mauna Loa in Hawaii since 1958 record the rise; by 2019 carbon dioxide was higher than at any time in at least 2 million years, and in 2024 it reached a record global average of 422.8 parts per million, 50 percent above pre-industrial levels. Annual fossil emissions grew from close to 11 billion tons in the 1960s to an estimated 37.4 billion in 2024. Earth has warmed by an average of 0.06°C per decade since 1850, and more than three times as fast, 0.2°C per decade, since 1982. The IPCC finds that human activities have unequivocally caused global warming, with global surface temperature 1.1°C above 1850–1900 in 2011–2020; 2024 was the warmest year on record, 1.35°C above the pre-industrial average. Global mean sea level rose by 0.20 m between 1901 and 2018.",
+  "how": "Greenhouse gases let sunlight through but absorb heat radiated from Earth's surface, warming the lower atmosphere, as Tyndall's experiments on the absorption of radiant heat by gases first showed. Fossil fuels such as coal, oil and gas release carbon that plants removed from the air over millions of years, adding it to the atmosphere far faster than natural sinks, plants and the ocean, can take it up; they absorb only about half. The extra carbon dioxide, joined by methane and nitrous oxide, strengthens the greenhouse effect. Warming in turn heats and expands the ocean and melts ice, raising sea levels, and increases the frequency of extremes such as concurrent heatwaves and droughts.",
+  "why_it_matters": "Human-caused climate change is reshaping the planet that all societies depend on. The IPCC reports widespread and rapid changes in the atmosphere, ocean, ice and living world, with human-caused climate change already affecting weather and climate extremes in every region and causing widespread adverse impacts on people and nature. Approximately 3.3 to 3.6 billion people live in contexts highly vulnerable to it, and the rate of sea level rise has roughly tripled since the early 20th century. Because carbon dioxide stays in the atmosphere and emissions are still growing, today's choices will shape the climate for generations. Without the industrial burning of fossil fuels, atmospheric carbon dioxide would not have climbed to levels unseen in at least 2 million years.",
+  "who": [
+    {
+      "name": "John Tyndall",
+      "role": "Physicist who measured the absorption of radiant heat by gases (1859)",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Industrial and modern societies burning fossil fuels",
+      "role": "Source of the emissions driving warming",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "People in highly vulnerable regions",
+      "role": "3.3–3.6 billion people most exposed to climate impacts",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Intergovernmental Panel on Climate Change (IPCC)",
+      "role": "Assesses the science; concluded humans unequivocally caused warming",
+      "type": "organization",
+      "record_id": null
+    },
+    {
+      "name": "NOAA Global Monitoring Laboratory",
+      "role": "Measures atmospheric carbon dioxide, including at Mauna Loa",
+      "type": "organization",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "warming_2011_2020",
+      "label": "Global surface warming, 2011–2020 vs 1850–1900",
+      "low": 0.95,
+      "high": 1.2,
+      "unit": "°C",
+      "estimate": true,
+      "as_of": "2011–2020",
+      "source": "src-ipcc-ar6-spm",
+      "note": "Best estimate 1.09°C."
+    },
+    {
+      "field": "co2_2024",
+      "label": "Global average atmospheric CO2",
+      "low": 422.8,
+      "high": 422.8,
+      "unit": "ppm",
+      "estimate": true,
+      "as_of": "2024",
+      "source": "src-noaa-co2",
+      "note": "Record high; 50% above pre-industrial."
+    },
+    {
+      "field": "fossil_co2_2024",
+      "label": "Annual CO2 emissions from fossil fuels",
+      "low": 37.4,
+      "high": 37.4,
+      "unit": "billion tons",
+      "estimate": true,
+      "as_of": "2024",
+      "source": "src-noaa-co2",
+      "note": "Close to 11 billion tons a year in the 1960s."
+    },
+    {
+      "field": "sea_level_rise_1901_2018",
+      "label": "Global mean sea level rise, 1901–2018",
+      "low": 0.15,
+      "high": 0.25,
+      "unit": "m",
+      "estimate": true,
+      "as_of": "2018",
+      "source": "src-ipcc-ar6-spm",
+      "note": "Best estimate 0.20 m."
+    },
+    {
+      "field": "vulnerable_people",
+      "label": "People living in contexts highly vulnerable to climate change",
+      "low": 3300000000,
+      "high": 3600000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2023",
+      "source": "src-ipcc-ar6-spm",
+      "note": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "IPCC Sixth Assessment, Synthesis Report (2023)",
+      "account": "Human activities, principally through greenhouse gas emissions, have unequivocally caused global warming.",
+      "sources": [
+        "src-ipcc-ar6-spm"
+      ]
+    },
+    {
+      "holder": "NOAA Climate.gov",
+      "account": "Carbon dioxide is rising mostly because of fossil fuels burned since the Industrial Revolution, which overwhelm the natural carbon cycle.",
+      "sources": [
+        "src-noaa-co2"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Global warming",
+      "language": "en",
+      "transliteration": null,
+      "period": "modern"
+    },
+    {
+      "name": "Anthropogenic climate change",
+      "language": "en",
+      "transliteration": null,
+      "period": "modern"
+    }
+  ],
+  "layers": [
+    "climate"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "chart",
+      "title": "The Keeling curve: carbon dioxide measured at Mauna Loa (chart from NOAA data)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Mauna_Loa_Carbon_Dioxide-en.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mauna_Loa_Carbon_Dioxide-en.svg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Sémhur, after Robert A. Rohde (NOAA data)",
+      "verified": true
+    },
+    {
+      "type": "chart",
+      "title": "Global average temperature anomaly, 1850–2016 (World Meteorological Organization)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/WMO_Global_average_temperature_anomaly_1850_2016.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:WMO_Global_average_temperature_anomaly_1850_2016.png",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "World Meteorological Organization",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Tyndall's apparatus for measuring radiant heat absorption by gases (1861 illustration, annotated)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Tyndalls_setup_for_measuring_radiant_heat_absorption_by_gases_annotated.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tyndalls_setup_for_measuring_radiant_heat_absorption_by_gases_annotated.svg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "John Tyndall (annotated)",
+      "verified": true
+    }
+  ],
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 81,
+    "beats": [
+      {
+        "span": "1850",
+        "action": "region.fill { radius_km: 20000 }",
+        "caption": "Global temperature records begin, at the dawn of the fossil-fuel age.",
+        "source": "src-noaa-temp",
+        "consequence": false
+      },
+      {
+        "span": "1859",
+        "action": "pulse { lat: 51.50954, lon: -0.149, radius_km: 10 }",
+        "caption": "At the Royal Institution, Tyndall measures how gases absorb radiant heat: the basis of the greenhouse effect.",
+        "source": "src-ri-tyndall",
+        "consequence": false
+      },
+      {
+        "span": "1901 / 2018",
+        "action": "region.fill { radius_km: 20000 }",
+        "caption": "Global mean sea level rises about 20 centimetres, ever faster.",
+        "source": "src-ipcc-ar6-spm",
+        "consequence": false
+      },
+      {
+        "span": "1958",
+        "action": "pulse { lat: 19.5358, lon: -155.5762, radius_km: 30 }",
+        "caption": "Measurements of carbon dioxide begin at Mauna Loa Observatory in Hawaii.",
+        "source": "src-noaa-co2",
+        "consequence": false
+      },
+      {
+        "span": "1960 / 2024",
+        "action": "numbers.counter { range: [11, 37.4] }",
+        "caption": "Fossil carbon dioxide emissions climb from close to 11 to 37.4 billion tons a year.",
+        "source": "src-noaa-co2",
+        "consequence": false
+      },
+      {
+        "span": "1982",
+        "action": "region.fill { radius_km: 20000 }",
+        "caption": "Warming speeds up to 0.2°C per decade, more than three times the rate since 1850.",
+        "source": "src-noaa-temp",
+        "consequence": false
+      },
+      {
+        "span": "2011 / 2020",
+        "action": "region.fill { radius_km: 20000 }",
+        "caption": "The planet is 1.1°C warmer than in 1850–1900; human activities have unequivocally caused it.",
+        "source": "src-ipcc-ar6-spm",
+        "consequence": true
+      },
+      {
+        "span": "2023",
+        "action": "numbers.counter { range: [3300000000, 3600000000] }",
+        "caption": "3.3 to 3.6 billion people live in places highly vulnerable to climate change.",
+        "source": "src-ipcc-ar6-spm",
+        "consequence": true
+      },
+      {
+        "span": "2024",
+        "action": "numbers.counter { range: [422.8, 422.8], lat: 19.5358, lon: -155.5762 }",
+        "caption": "Carbon dioxide reaches a record 422.8 ppm, and 2024 is the warmest year on record.",
+        "source": "src-noaa-co2",
+        "consequence": false
+      }
+    ]
+  }
 }

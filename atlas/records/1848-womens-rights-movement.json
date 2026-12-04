@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "id": "1848-womens-rights-movement",
   "kind": "movement",
   "title": "Women's rights and suffrage",
-  "summary": "In 1848 a convention at Seneca Falls, New York, resolved that women should secure the elective franchise. Sweden gave some women local votes in 1862, and New Zealand's Electoral Act of 1893 made it the first self-governing nation to give women the national vote. American women won it in 1920, after decades of struggle, and women in France and Italy at the end of World War II. Switzerland followed in 1971 and Liechtenstein in 1984. Saudi Arabia was the last, in December 2015.",
+  "summary": "The organised struggle for women's rights took shape at Seneca Falls in 1848. Suffrage spread unevenly: New Zealand first nationally in 1893, the United States in 1920, France, Italy and Japan around 1945, Switzerland in 1971 and Saudi Arabia, last, in 2015.",
   "when": {
     "start": {
       "year": 1848
@@ -25,17 +24,17 @@
     "as_recorded": [
       {
         "calendar": "Gregorian",
-        "value": "July 19th and 20th, 1848",
+        "value": "19th and 20th of July, 1848",
         "source": "src-nps-seneca-falls"
       },
       {
         "calendar": "Gregorian",
-        "value": "August 18, 1920",
+        "value": "Passed by Congress June 4, 1919, and ratified on August 18, 1920",
         "source": "src-nara-19th-amendment"
       },
       {
         "calendar": "Gregorian",
-        "value": "The last country to extend voting rights to women was Saudi Arabia, in December of 2015",
+        "value": "The last country to extend voting rights to women was Saudi Arabia, in December of 2015.",
         "source": "src-oer-suffrage"
       }
     ],
@@ -52,8 +51,10 @@
     },
     "uncertainty_km": 4000,
     "coordinate_sources": [
-      "src-geonames-seneca-falls"
-    ]
+      "src-geonames-seneca-falls",
+      "src-osm-senecafalls"
+    ],
+    "historical_geography_source": "src-oer-suffrage"
   },
   "regions": [
     "global",
@@ -67,15 +68,14 @@
   "scale": "modern",
   "importance": {
     "score": 5,
-    "justification": "Women won the vote across the world, across more than a century of struggle."
+    "justification": "Women won the vote across the world, across more than a century of struggle (R4 D4 T3 L4)."
   },
   "confidence": "established",
   "audience_note": null,
   "related": [
     {
       "id": "1893-new-zealand-womens-suffrage",
-      "type": "related",
-      "because": "New Zealand became the first self-governing country to grant women the right to vote in parliamentary elections in 1893."
+      "type": "has_part"
     },
     {
       "id": "1915-04-28-international-congress-of-women-at-the-hague",
@@ -83,6 +83,18 @@
     },
     {
       "id": "1834-lowell-mill-girls-strike",
+      "type": "related"
+    },
+    {
+      "id": "1760-industrial-revolution",
+      "type": "related"
+    },
+    {
+      "id": "1789-08-26-declaration-of-the-rights-of-man",
+      "type": "related"
+    },
+    {
+      "id": "1787-abolition-of-slavery",
       "type": "related"
     }
   ],
@@ -97,10 +109,14 @@
       "class": "government",
       "opened": true,
       "supports": [
-        "when",
+        "summary",
+        "card",
+        "what",
+        "how",
         "when.as_recorded",
-        "where",
-        "summary"
+        "who",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -113,9 +129,12 @@
       "class": "archive",
       "opened": true,
       "supports": [
-        "when",
+        "summary",
+        "card",
+        "what",
+        "how",
         "when.as_recorded",
-        "summary"
+        "animation"
       ]
     },
     {
@@ -141,12 +160,215 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "Suffrage around the world"
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "when.as_recorded",
+        "who",
+        "numbers.nz_petition_signatures",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sep-wollstonecraft",
+      "url": "https://plato.stanford.edu/entries/wollstonecraft/",
+      "title": "Mary Wollstonecraft",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "card",
+        "what",
+        "how",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-un-beijing",
+      "url": "https://www.un.org/en/conferences/women/beijing1995",
+      "title": "Fourth World Conference on Women, Beijing 1995",
+      "publisher": "United Nations",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "numbers.beijing_countries",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unwomen-facts",
+      "url": "https://www.unwomen.org/en/what-we-do/leadership-and-political-participation/facts-and-figures",
+      "title": "Facts and figures: Women's leadership and political participation",
+      "publisher": "UN Women",
+      "author": null,
+      "date_published": "2026",
+      "accessed": "2026-12-04",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "card",
+        "why_it_matters",
+        "numbers.women_cabinet_share",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-senecafalls",
+      "url": "https://nominatim.openstreetmap.org/search?q=Seneca%20Falls%2C%20New%20York&format=json&limit=1",
+      "title": "Seneca Falls, New York (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-london",
+      "url": "https://nominatim.openstreetmap.org/search?q=London&format=json&limit=1",
+      "title": "London (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-stockholm",
+      "url": "https://nominatim.openstreetmap.org/search?q=Stockholm&format=json&limit=1",
+      "title": "Stockholm (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-christchurch",
+      "url": "https://nominatim.openstreetmap.org/search?q=Christchurch&format=json&limit=1",
+      "title": "Christchurch (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-australia",
+      "url": "https://nominatim.openstreetmap.org/search?q=Australia&format=json&limit=1",
+      "title": "Australia (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-washington",
+      "url": "https://nominatim.openstreetmap.org/search?q=Washington%2C%20D.C.&format=json&limit=1",
+      "title": "Washington, D.C. (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-italy",
+      "url": "https://nominatim.openstreetmap.org/search?q=Italy&format=json&limit=1",
+      "title": "Italy (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-bern",
+      "url": "https://nominatim.openstreetmap.org/search?q=Bern&format=json&limit=1",
+      "title": "Bern (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-zhongdu",
+      "url": "https://nominatim.openstreetmap.org/search?q=Beijing&format=json&limit=1",
+      "title": "Beijing (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-riyadh",
+      "url": "https://nominatim.openstreetmap.org/search?q=Riyadh&format=json&limit=1",
+      "title": "Riyadh (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The right to vote is only one part of women's rights, and rights in law did not always mean rights in practice. The pin at Seneca Falls is a stand-in.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Scope: centred on suffrage; other women's rights (property, education, work) are mentioned only briefly. Least sure of: the OER Project article (a school text) also says women in Spain gained the vote only in 1971 and that Britain equalised the vote in May 1929, which conflict with other accounts (1931 and 1928), so those claims are left out; 'women now vote in every country that holds elections' is our inference from Saudi Arabia being the last to extend the vote. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "published_at": "2026-11-09T04:56:48.606Z",
   "changelog": [
     {
@@ -156,24 +378,215 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 99,
     "beats": [
       {
-        "span": "1848",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In 1848 a convention at Seneca Falls, New York, resolved that women should secure the elective franchise.",
-        "source": "src-nps-seneca-falls"
+        "span": "1792",
+        "action": "pulse { lat: 51.5074, lon: -0.1278, radius_km: 30 }",
+        "caption": "London-born Mary Wollstonecraft publishes A Vindication of the Rights of Woman.",
+        "source": "src-sep-wollstonecraft",
+        "consequence": false
       },
       {
-        "span": "2015",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Sweden gave some women local votes in 1862, and New Zealand's Electoral Act of 1893 made it the first self-governing nation to give women the national vote.",
+        "span": "1848-07-19 / 1848-07-20",
+        "action": "pulse { lat: 42.91062, lon: -76.79662, radius_km: 15 }",
+        "caption": "At Seneca Falls, a convention adopts the Declaration of Sentiments and resolves that women must win the vote.",
         "source": "src-nps-seneca-falls",
+        "consequence": false
+      },
+      {
+        "span": "1862",
+        "action": "pulse { lat: 59.3251, lon: 18.0711, radius_km: 300 }",
+        "caption": "Sweden gives rural widows and unmarried women a vote in local elections.",
+        "source": "src-oer-suffrage",
+        "consequence": false
+      },
+      {
+        "span": "1893",
+        "action": "pulse { lat: -43.531, lon: 172.6364, radius_km: 300 }",
+        "caption": "After Kate Sheppard's petitions of almost 32,000 women, New Zealand becomes the first nation to give women the national vote.",
+        "source": "src-oer-suffrage",
+        "consequence": true
+      },
+      {
+        "span": "1902",
+        "action": "region.fill { lat: -24.7761, lon: 134.755, radius_km: 1500 }",
+        "caption": "Australia gives women the national vote, but only white women.",
+        "source": "src-oer-suffrage",
+        "consequence": false
+      },
+      {
+        "span": "1920-08-18",
+        "action": "pulse { lat: 38.8951, lon: -77.0364, radius_km: 40 }",
+        "caption": "The 19th Amendment is ratified: American women win the vote after decades of struggle.",
+        "source": "src-nara-19th-amendment",
+        "consequence": false
+      },
+      {
+        "span": "1945",
+        "action": "region.fill { lat: 42.6384, lon: 12.6743, radius_km: 800 }",
+        "caption": "At the end of the Second World War, women in France, Italy and Japan win full suffrage.",
+        "source": "src-oer-suffrage",
+        "consequence": false
+      },
+      {
+        "span": "1971",
+        "action": "pulse { lat: 46.9485, lon: 7.4522, radius_km: 120 }",
+        "caption": "Women in Switzerland win the vote.",
+        "source": "src-oer-suffrage",
+        "consequence": false
+      },
+      {
+        "span": "1995-09",
+        "action": "pulse { lat: 39.9057, lon: 116.3913, radius_km: 40 }",
+        "caption": "In Beijing, 189 countries adopt a global agenda for gender equality.",
+        "source": "src-un-beijing",
+        "consequence": false
+      },
+      {
+        "span": "2015-12",
+        "action": "pulse { lat: 24.6389, lon: 46.716, radius_km: 60 }",
+        "caption": "Saudi Arabia becomes the last country to extend voting rights to women.",
+        "source": "src-oer-suffrage",
+        "consequence": false
+      },
+      {
+        "span": "2026",
+        "action": "region.fill { radius_km: 20000 }",
+        "caption": "Women hold 22.4 percent of ministerial posts; at this rate parity at the top is 130 years away.",
+        "source": "src-unwomen-facts",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "Mary Wollstonecraft's Vindication of the Rights of Woman (1792) argued for women's equality. In July 1848, a convention at Seneca Falls, New York, adopted a Declaration of Sentiments and resolved that women must secure the vote. Sweden granted some women local votes in 1862; New Zealand, after Kate Sheppard's petitions, gave all women the national vote in 1893. The US followed in 1920. Women still hold only 22.4 percent of cabinet posts worldwide.",
+  "what": "The women's rights movement sought equality for women in law, education, work and politics, and its best-known goal was the right to vote. In 1792 Mary Wollstonecraft published her Vindication of the Rights of Woman, the work for which she is best remembered as a founder of feminism. On 19 and 20 July 1848, a convention at Seneca Falls, New York, discussed the rights of women for two days, the first day by women alone. Lucretia Mott was its moving spirit, and Elizabeth Cady Stanton read the Declaration of Sentiments; the convention resolved that it was the duty of the women of the country to secure their sacred right to the elective franchise. Suffrage came in small, uneven victories. In 1862 Sweden gave voting rights to rural widows and unmarried women, and Finland allowed tax-paying women to vote in 1872. In New Zealand, Kate Sheppard, head of the Women's Christian Temperance Union, gathered nearly 32,000 women's signatures, and the Electoral Act of 1893 made New Zealand the first self-governing nation to give women the vote in national elections. Australia followed in 1902, though only for white women. In the United States, after decades of agitation, the 19th Amendment, passed by Congress on 4 June 1919, was ratified on 18 August 1920. Women in France, Italy and Japan won the vote at the end of the Second World War, women in Switzerland in 1971 and in Liechtenstein in 1984; Saudi Arabia, in December 2015, was the last country to extend voting rights to women. In 1995, 189 countries adopted the Beijing Declaration and Platform for Action, a global agenda for women's empowerment in twelve areas.",
+  "how": "Campaigners worked through writing, conventions, petitions, lobbying and protest. Wollstonecraft's argument linked women's subordination to their lack of education. At Seneca Falls, organisers adapted the language of rights to women's position and debated resolutions in public. In New Zealand, mass petitions organised through the temperance movement showed the breadth of support; in Britain, some suffragists used militant tactics to force attention, and a century of organising, protests, petitions and arrests preceded equal voting rights. In the United States, generations of supporters lectured, wrote, marched, lobbied and practised civil disobedience before the constitutional amendment passed. Later, international bodies such as the United Nations turned equality into shared policy commitments.",
+  "why_it_matters": "The movement changed who counts as a full citizen. Women now vote in every country that holds elections, a right that in 1848 none of the nations represented at Seneca Falls granted. The vote opened the way to office: as of 1 September 2026, 30 women serve as heads of state or government in 28 countries. Yet equality remains incomplete: women hold 22.4 percent of the cabinet posts that head ministries, and at the current rate parity in the highest positions of power will not be reached for another 130 years. The Beijing Platform of 1995 remains the key global policy document on gender equality. Without the organised struggle that began in the 19th century, the political rights that women in most countries now take for granted would have come much later, if at all.",
+  "who": [
+    {
+      "name": "Mary Wollstonecraft",
+      "role": "Author of A Vindication of the Rights of Woman (1792)",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Lucretia Mott",
+      "role": "Moving spirit of the Seneca Falls convention",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Elizabeth Cady Stanton",
+      "role": "Read the Declaration of Sentiments at Seneca Falls",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Kate Sheppard",
+      "role": "Led New Zealand's suffrage petitions",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Suffragists and suffragettes worldwide",
+      "role": "Campaigned for women's votes over generations",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "nz_petition_signatures",
+      "label": "Signatures gathered for New Zealand women's suffrage",
+      "low": 32000,
+      "high": 32000,
+      "unit": "signatures (almost)",
+      "estimate": true,
+      "as_of": "1893",
+      "source": "src-oer-suffrage",
+      "note": null
+    },
+    {
+      "field": "beijing_countries",
+      "label": "Countries adopting the Beijing Platform for Action",
+      "low": 189,
+      "high": 189,
+      "unit": "countries",
+      "estimate": false,
+      "as_of": "1995",
+      "source": "src-un-beijing",
+      "note": null
+    },
+    {
+      "field": "women_cabinet_share",
+      "label": "Share of cabinet members heading ministries who are women",
+      "low": 22.4,
+      "high": 22.4,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "1 January 2026",
+      "source": "src-unwomen-facts",
+      "note": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Seneca Falls convention (1848)",
+      "account": "The equality of human rights follows from the identity of the human race in capabilities and responsibilities, so women must secure the elective franchise.",
+      "sources": [
+        "src-nps-seneca-falls"
+      ]
+    },
+    {
+      "holder": "OER Project",
+      "account": "Suffrage came in a series of small, uneven victories, often first for some women only, as in Australia where only white women were enfranchised in 1902.",
+      "sources": [
+        "src-oer-suffrage"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Women's suffrage movement",
+      "language": "en",
+      "transliteration": null,
+      "period": "19th–20th centuries"
+    },
+    {
+      "name": "First-wave feminism",
+      "language": "en",
+      "transliteration": null,
+      "period": "19th–early 20th centuries"
+    }
+  ],
+  "layers": [
+    "politics",
+    "society"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Mary Wollstonecraft, portrait by John Opie, c. 1797",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Mary_Wollstonecraft_by_John_Opie_%28c._1797%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mary_Wollstonecraft_by_John_Opie_(c._1797).jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "John Opie",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Kate Sheppard, leader of the New Zealand suffrage campaign (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Kate_Sheppard.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kate_Sheppard.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "H. H. Clifford",
+      "verified": true
+    }
+  ]
 }
