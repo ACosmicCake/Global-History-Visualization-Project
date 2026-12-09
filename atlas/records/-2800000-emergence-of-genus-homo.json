@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "id": "-2800000-emergence-of-genus-homo",
   "kind": "process",
   "title": "Emergence of the genus Homo",
-  "summary": "A jaw with teeth from Ledi-Geraru in Ethiopia establishes the presence of the genus Homo at 2.80 to 2.75 million years ago. It combines primitive traits seen in early Australopithecus with features found in later Homo. Later Homo habilis lived in eastern and southern Africa from 2.4 to 1.4 million years ago.",
+  "summary": "Our own genus, Homo, appears in the fossil record in East Africa by 2.8 million years ago. Early species such as Homo habilis kept ape-like traits; by 1.9 million years ago Homo erectus, with human-like body proportions, had appeared and soon spread beyond Africa.",
   "when": {
     "start": {
       "year": -2800000
@@ -20,18 +19,23 @@
       "start_plus_years": 50000,
       "end_minus_years": 100000,
       "end_plus_years": 100000,
-      "note": "Start is the 2.80–2.75 Ma age of the Ledi-Geraru LD 350-1 mandible; end marks the transition to early Homo erectus and global Pleistocene dispersals by c. 1.8 Ma."
+      "note": "Start is the 2.80–2.75 Ma age of the Ledi-Geraru LD 350-1 jaw; end is the last appearance of Homo habilis at about 1.4 Ma (Smithsonian), by which time Homo erectus had spread beyond Africa."
     },
     "as_recorded": [
       {
-        "calendar": "Ma (Science / Pennsylvania State University portal)",
+        "calendar": "Ma",
         "value": "establishes the presence of Homo at 2.80 to 2.75 Ma",
         "source": "src-psu-ledigeraru"
       },
       {
-        "calendar": "million years ago (Smithsonian Human Origins Program)",
+        "calendar": "million years ago",
         "value": "2.4 million to 1.4 million years ago",
         "source": "src-si-homohabilis"
+      },
+      {
+        "calendar": "million years ago",
+        "value": "Between about 1.89 million and 110,000 years ago",
+        "source": "src-si-homoerectus"
       }
     ],
     "display": "c. 2.8–1.4 million years ago"
@@ -47,7 +51,8 @@
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-wd-ledigeraru"
+      "src-wd-ledigeraru",
+      "src-osm-afar"
     ],
     "paleo": {
       "lat": 10.11,
@@ -55,7 +60,8 @@
       "age_ma": 2.8,
       "plate_model": "MERDITH2021",
       "source": "src-gplates"
-    }
+    },
+    "historical_geography_source": "src-psu-ledigeraru"
   },
   "regions": [
     "sub_saharan_africa"
@@ -66,7 +72,7 @@
   "scale": "human_origins",
   "importance": {
     "score": 5,
-    "justification": "The origin of the genus Homo marks the founding of our own genus, initiating encephalization, stone tool cultures, and the lineage leading directly to Homo sapiens."
+    "justification": "The origin of the genus Homo marks the founding of our own genus, initiating encephalization, stone tool cultures, and the lineage leading directly to Homo sapiens (R3 D4 T4 L4)."
   },
   "confidence": "probable",
   "audience_note": null,
@@ -82,8 +88,8 @@
     },
     {
       "id": "-300ka-rise-of-homo-sapiens",
-      "type": "related",
-      "because": "The evolutionary lineage of the genus Homo produced the speciation event of Homo sapiens in Africa."
+      "type": "caused",
+      "because": "Populations of Homo erectus likely led to later species of Homo and ultimately to Homo sapiens."
     },
     {
       "id": "-60my-origin-of-primates",
@@ -94,6 +100,14 @@
       "id": "-1000000-control-of-fire",
       "type": "related",
       "because": "Encephalization and dietary developments in early Homo fostered advanced subsistence strategies including controlled fire."
+    },
+    {
+      "id": "-2600000-oldowan-stone-tools",
+      "type": "contemporary"
+    },
+    {
+      "id": "-100000-origin-of-language",
+      "type": "related"
     }
   ],
   "sources": [
@@ -108,10 +122,14 @@
       "class": "scholarly",
       "opened": true,
       "supports": [
+        "summary",
+        "card",
+        "what",
         "when",
         "when.as_recorded",
-        "where",
-        "summary",
+        "who",
+        "numbers.ld350_age",
+        "where.historical_geography_source",
         "animation"
       ]
     },
@@ -126,9 +144,16 @@
       "class": "museum",
       "opened": true,
       "supports": [
-        "when.as_recorded",
         "summary",
-        "why_it_matters"
+        "card",
+        "what",
+        "how",
+        "when.as_recorded",
+        "who",
+        "numbers.habilis_span",
+        "numbers.coexistence",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -159,11 +184,138 @@
       "supports": [
         "where.paleo"
       ]
+    },
+    {
+      "id": "src-si-homoerectus",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-erectus",
+      "title": "Homo erectus",
+      "publisher": "Smithsonian National Museum of Natural History, Human Origins Program",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-si-homorudolfensis",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-rudolfensis",
+      "title": "Homo rudolfensis",
+      "publisher": "Smithsonian National Museum of Natural History, Human Origins Program",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "who",
+        "numbers.knm_er_1470_braincase",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-am-homohabilis",
+      "url": "https://australian.museum/learn/science/human-evolution/homo-habilis/",
+      "title": "Homo habilis",
+      "publisher": "Australian Museum",
+      "author": "Fran Dorey",
+      "date_published": "2020-02-10",
+      "accessed": "2026-12-04",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers.knm_er_1813_brain",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-afar",
+      "url": "https://nominatim.openstreetmap.org/search?q=Afar%20Region%2C%20Ethiopia&format=json&limit=1",
+      "title": "Afar Region, Ethiopia (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-olduvai",
+      "url": "https://nominatim.openstreetmap.org/search?q=Olduvai%20Gorge&format=json&limit=1",
+      "title": "Olduvai Gorge (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-kooobifora",
+      "url": "https://nominatim.openstreetmap.org/search?q=Koobi%20Fora&format=json&limit=1",
+      "title": "Koobi Fora (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-dmanisi",
+      "url": "https://nominatim.openstreetmap.org/search?q=Dmanisi&format=json&limit=1",
+      "title": "Dmanisi (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-ileret",
+      "url": "https://nominatim.openstreetmap.org/search?q=Ileret&format=json&limit=1",
+      "title": "Ileret (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "This rests on one jaw, and the boundaries of the genus are debated. The pin marks the find, not necessarily where Homo first arose.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-05",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Least sure of: the closing counterfactual is a general judgement; the Ledi-Geraru jaw is a single specimen, so the 2.8 Ma start rests on one find. The Smithsonian pages are one publisher; independence comes from the Science paper (via the Penn State portal) and the Australian Museum. Smithsonian and Australian Museum give slightly different ranges for Homo habilis (2.4–1.4 vs 2.3–1.5 Ma). Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "published_at": "2026-11-05T00:04:26.465Z",
   "changelog": [
     {
@@ -171,5 +323,245 @@
       "version": 1,
       "change": "outline"
     }
-  ]
+  ],
+  "card": "A jaw found at Ledi-Geraru in Ethiopia shows that Homo existed 2.80 to 2.75 million years ago, mixing Australopithecus traits with those of later Homo. Homo habilis, the 'handy man', lived in eastern and southern Africa from 2.4 to 1.4 million years ago, alongside Homo rudolfensis. By about 1.9 million years ago Homo erectus, tall and long-legged, had appeared; it spread to Georgia, China and Indonesia.",
+  "what": "The genus Homo, to which modern humans belong, emerged in Africa in the late Pliocene. Its origin has been hard to study because the East African fossil record between 3.0 and 2.0 million years ago is thin. In 2015 researchers reported a partial lower jaw with teeth, LD 350-1, from the Ledi-Geraru research area in Ethiopia's Afar region, which establishes the presence of Homo at 2.80 to 2.75 million years ago. The jaw combines primitive traits of early Australopithecus with features seen in later Homo, showing that the teeth and jaws departed from the australopith pattern early in the Homo lineage. Homo habilis, named 'handy man' in 1964 after fossils found by Louis and Mary Leakey's team at Olduvai Gorge in Tanzania, lived in eastern and southern Africa from about 2.4 to 1.4 million years ago. It had a slightly larger braincase and a smaller face and teeth than Australopithecus but kept long arms and a projecting face; one adult skull, KNM-ER 1813, held a brain of only about 510 cubic centimetres. Homo rudolfensis, known chiefly from the skull KNM-ER 1470 at Koobi Fora in Kenya with a braincase of 775 cubic centimetres, lived about 1.9 to 1.8 million years ago. By about 1.9 million years ago Homo erectus appeared, the oldest known human with modern body proportions. Early Homo species overlapped: a 1.44-million-year-old Homo habilis and a 1.55-million-year-old Homo erectus from Ileret, Kenya, show that the two lived side by side for almost half a million years.",
+  "how": "Scientists reconstruct the emergence of Homo from fossil teeth, jaws and skulls dated by the volcanic layers around them, comparing their shape with that of australopiths and later humans. Several changes appear piecemeal rather than all at once. Early Homo had smaller teeth than Australopithecus but still thick enamel and strong jaws; wear on the teeth suggests a flexible diet including leaves, woody plants and some animal tissue. Brains enlarged in some species, and in Homo erectus the body became tall, with long legs and shorter arms, suited to life on the ground and to walking, and possibly running, long distances. Because the oldest stone tools are slightly older than the oldest Homo, and several hominin species lived at the same time, it is hard to say which species made the first tools.",
+  "why_it_matters": "The emergence of Homo began the lineage that led to our own species. Homo erectus, which most scientists think descended from an earlier Homo such as Homo habilis, made one of the widest dispersals of early humans, from Africa to Georgia, China and Indonesia, and distinct populations of it probably gave rise to later species such as Homo heidelbergensis and ultimately Homo sapiens. Soon after Homo erectus appears, the archaeological record shows the first major innovation in stone tools, the Acheulean, by about 1.76 million years ago. The finds also show that human evolution was a branching bush rather than a ladder: Homo habilis, Homo rudolfensis, Homo erectus and Paranthropus boisei shared East Africa around 1.9 million years ago. Had the Homo lineage not arisen, there would have been no tall, large-brained, long-distance walkers to spread across the Old World.",
+  "who": [
+    {
+      "name": "Early Homo population at Ledi-Geraru",
+      "role": "Owner of the LD 350-1 jaw, the oldest dated Homo fossil",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Homo habilis",
+      "role": "Early Homo species, 'handy man', eastern and southern Africa",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Homo rudolfensis",
+      "role": "Early Homo species known from KNM-ER 1470",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Homo erectus",
+      "role": "First human with modern body proportions; dispersed beyond Africa",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Louis and Mary Leakey",
+      "role": "Led the team that found Homo habilis at Olduvai Gorge",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Brian Villmoare and colleagues",
+      "role": "Reported the Ledi-Geraru jaw (2015)",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "ld350_age",
+      "label": "Age of the Ledi-Geraru jaw LD 350-1",
+      "low": 2.75,
+      "high": 2.8,
+      "unit": "million years ago",
+      "estimate": true,
+      "as_of": "2015",
+      "source": "src-psu-ledigeraru",
+      "note": null
+    },
+    {
+      "field": "habilis_span",
+      "label": "Time range of Homo habilis",
+      "low": 1.4,
+      "high": 2.4,
+      "unit": "million years ago",
+      "estimate": true,
+      "as_of": "Smithsonian",
+      "source": "src-si-homohabilis",
+      "note": "Australian Museum gives 2.3–1.5 Ma."
+    },
+    {
+      "field": "knm_er_1470_braincase",
+      "label": "Braincase of KNM-ER 1470 (Homo rudolfensis)",
+      "low": 775,
+      "high": 775,
+      "unit": "cubic centimetres",
+      "estimate": true,
+      "as_of": "Smithsonian",
+      "source": "src-si-homorudolfensis",
+      "note": "Single measured value."
+    },
+    {
+      "field": "knm_er_1813_brain",
+      "label": "Brain size of KNM-ER 1813 (Homo habilis)",
+      "low": 510,
+      "high": 510,
+      "unit": "cubic centimetres",
+      "estimate": true,
+      "as_of": "Australian Museum",
+      "source": "src-am-homohabilis",
+      "note": "Single measured value."
+    },
+    {
+      "field": "coexistence",
+      "label": "Overlap of Homo habilis and Homo erectus in East Africa",
+      "low": 0.5,
+      "high": 0.5,
+      "unit": "million years (almost)",
+      "estimate": true,
+      "as_of": "Smithsonian",
+      "source": "src-si-homohabilis",
+      "note": "'Almost half a million years'."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Smithsonian Human Origins Program",
+      "account": "Homo habilis and Homo erectus did not simply follow one another: fossils from Ileret show they coexisted for almost half a million years.",
+      "sources": [
+        "src-si-homohabilis"
+      ]
+    },
+    {
+      "holder": "Australian Museum (Fran Dorey)",
+      "account": "Homo habilis was the earliest ancestor to show a significant increase in brain size and the first found associated with stone tools.",
+      "sources": [
+        "src-am-homohabilis"
+      ]
+    },
+    {
+      "holder": "Smithsonian Human Origins Program",
+      "account": "Because the oldest stone tools are slightly older than the oldest Homo, and several species lived at once, the first toolmaker cannot be named with certainty.",
+      "sources": [
+        "src-si-homohabilis",
+        "src-si-homorudolfensis"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Early Homo",
+      "language": "en",
+      "transliteration": null,
+      "period": "Pliocene–Pleistocene"
+    }
+  ],
+  "layers": [
+    "life"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "The LD 350-1 jaw from Ledi-Geraru, the oldest dated Homo fossil (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/48/LD_350-1_mandible.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:LD_350-1_mandible.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Brian Villmoare",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Cast of a Homo habilis skull (Lyon natural history collection; photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Homo_habilis-MGL_95213-P4150645-black.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Homo_habilis-MGL_95213-P4150645-black.jpg",
+      "license": "CC BY-SA 3.0 fr",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+      "credit": "Rama / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Cast of the Homo rudolfensis skull KNM-ER 1470 (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Homo_rudolfensis_%28KNM-ER_1470_cast%29_at_G%C3%B6teborgs_Naturhistoriska_Museum_8559.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Homo_rudolfensis_(KNM-ER_1470_cast)_at_G%C3%B6teborgs_Naturhistoriska_Museum_8559.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Gunnar Creutz / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Skull of early Homo from Dmanisi, Georgia (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Dmanisi_skull_1.8_MYA_front.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dmanisi_skull_1.8_MYA_front.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Jonathan Cardy / Own work",
+      "verified": true
+    }
+  ],
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 72,
+    "beats": [
+      {
+        "span": "2.8 Ma / 2.75 Ma",
+        "action": "pulse { lat: 11.35, lon: 40.8666667, radius_km: 30 }",
+        "caption": "At Ledi-Geraru, a jaw 2.80–2.75 million years old mixes Australopithecus traits with those of later Homo: our genus has begun.",
+        "source": "src-psu-ledigeraru",
+        "consequence": false
+      },
+      {
+        "span": "2.4 Ma / 1.4 Ma",
+        "action": "region.fill { lat: -2.9764, lon: 35.3379, radius_km: 2500 }",
+        "caption": "Homo habilis, the 'handy man', lives in eastern and southern Africa: a bigger braincase, smaller teeth, still long arms.",
+        "source": "src-si-homohabilis",
+        "consequence": false
+      },
+      {
+        "span": "1.9 Ma",
+        "action": "pulse { lat: 3.9475, lon: 36.187, radius_km: 40 }",
+        "caption": "At Koobi Fora, the skull KNM-ER 1470 of Homo rudolfensis holds a 775 cubic-centimetre brain.",
+        "source": "src-si-homorudolfensis",
+        "consequence": false
+      },
+      {
+        "span": "1.89 Ma",
+        "action": "pulse { lat: 3.9475, lon: 36.187, radius_km: 300 }",
+        "caption": "Homo erectus appears, tall with long legs and human-like proportions, sharing East Africa with three other hominin species.",
+        "source": "src-si-homoerectus",
+        "consequence": false
+      },
+      {
+        "span": "1.89 Ma / 110,000 years ago",
+        "action": "pulse { lat: 41.331, lon: 44.2041, radius_km: 60 }",
+        "caption": "Homo erectus makes one of the widest early human dispersals, reaching Dmanisi in Georgia, China and Indonesia.",
+        "source": "src-si-homoerectus",
+        "consequence": true
+      },
+      {
+        "span": "1.8 Ma",
+        "action": "pulse { lat: -2.9764, lon: 35.3379, radius_km: 30 }",
+        "caption": "At Olduvai Gorge lives the Homo habilis later called 'Twiggy'; its 1.8-million-year-old skull survives in hundreds of fragments.",
+        "source": "src-am-homohabilis",
+        "consequence": false
+      },
+      {
+        "span": "1.55 Ma / 1.44 Ma",
+        "action": "pulse { lat: 4.3116, lon: 36.227, radius_km: 40 }",
+        "caption": "Fossils from Ileret show Homo habilis and Homo erectus living side by side for almost half a million years.",
+        "source": "src-si-homohabilis",
+        "consequence": false
+      },
+      {
+        "span": "1.4 Ma",
+        "action": "region.fill { lat: -2.9764, lon: 35.3379, radius_km: 4000 }",
+        "caption": "Homo habilis disappears; Homo erectus populations likely lead on to later species and ultimately to Homo sapiens.",
+        "source": "src-si-homoerectus",
+        "consequence": true
+      }
+    ]
+  }
 }

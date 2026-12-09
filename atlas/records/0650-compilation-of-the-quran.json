@@ -2,13 +2,12 @@
   "id": "0650-compilation-of-the-quran",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "status": "needs_review",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "kind": "event",
   "title": "Compilation of the Quran",
-  "summary": "In about 650 CE, some 18 years after the death of Muhammad, the verses of the Quran were collected and assembled into the book's current form by the third caliph, Uthman ibn Affan. Its final, authoritative written form was fixed under his direction. Muslims believe that the Quran they read today is the same text standardized under Uthman.",
+  "summary": "According to Muslim tradition, the Qur'an was revealed to Muhammad between 610 and 632 and preserved in memory and on scattered materials. The first caliph had it collected; around 650 the third caliph, Uthman, fixed an authoritative text and sent copies to major cities. Muslims hold it to be the text read today.",
   "when": {
     "start": {
       "year": 650
@@ -22,18 +21,23 @@
       "start_plus_years": 3,
       "end_minus_years": 0,
       "end_plus_years": 3,
-      "note": "Traditional Islamic chronologies place the Uthmanic standardization around 650–653 CE (approximately 18–20 years after the death of the Prophet Muhammad in 632 CE)."
+      "note": "Traditional chronologies place the Uthmanic standardisation around 650, within Uthman's reign (644–656), about 18 years after Muhammad's death in 632."
     },
     "as_recorded": [
       {
-        "calendar": "Julian / CE, as recorded (AD)",
+        "calendar": "AD",
         "value": "The final, authoritative written form was completed and fixed under the direction of the third leader, Caliph Uthman, in about AD 650.",
         "source": "src-birmingham-quran"
       },
       {
+        "calendar": "AD",
+        "value": "Radiocarbon analysis has dated the parchment on which the text is written to the period between AD 568 and 645 with 95.4% accuracy.",
+        "source": "src-birmingham-quran"
+      },
+      {
         "calendar": "CE",
-        "value": "Approximately 18 years after the death of the Prophet Muhammad in around the year 650 the verses of the Qur’an were collected and assembled into the book’s current form by the third Muslim caliph, Uthman ibn Affan (c. 573-656).",
-        "source": "src-worldhistory-quran"
+        "value": "By the time of Uthman's reign (644 – 656)",
+        "source": "src-enc-quran"
       }
     ],
     "display": "c. 650 CE"
@@ -49,8 +53,10 @@
     },
     "uncertainty_km": 500,
     "coordinate_sources": [
-      "src-gn-medina"
-    ]
+      "src-gn-medina",
+      "src-osm-medina"
+    ],
+    "historical_geography_source": "src-enc-quran"
   },
   "regions": [
     "western_asia"
@@ -62,7 +68,7 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "The Uthmanic recension fixed the canonical Arabic text of the Quran, defining the spiritual, legal, and linguistic foundation of Islamic civilization across Afro-Eurasia."
+    "justification": "The Uthmanic recension fixed the canonical Arabic text of the Quran, defining the spiritual, legal, and linguistic foundation of Islamic civilization across Afro-Eurasia (R4 D4 T4 L3)."
   },
   "confidence": "established",
   "audience_note": null,
@@ -100,10 +106,16 @@
       "class": "scholarly",
       "opened": true,
       "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
         "when",
         "when.as_recorded",
-        "where",
-        "summary"
+        "who",
+        "numbers.birmingham_parchment",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -130,10 +142,82 @@
       "title": "Medina",
       "url": "https://www.geonames.org/109223/medina.html",
       "accessed": "2026-11-04",
-      "opened": true
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-enc-quran",
+      "url": "https://www.encyclopedia.com/philosophy-and-religion/islam/islam/quran",
+      "title": "Qur'an (Encyclopedia of the Modern Middle East and North Africa, and other entries)",
+      "publisher": "Encyclopedia.com (Gale)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "numbers.suras",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pew-landscape",
+      "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+      "title": "How the Global Religious Landscape Changed From 2010 to 2020",
+      "publisher": "Pew Research Center",
+      "author": null,
+      "date_published": "2025-06-09",
+      "accessed": "2026-12-04",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers.muslim_share_2020",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-medina",
+      "url": "https://nominatim.openstreetmap.org/search?q=Medina%2C%20Saudi%20Arabia&format=json&limit=1",
+      "title": "Medina, Saudi Arabia (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-birmingham",
+      "url": "https://nominatim.openstreetmap.org/search?q=Birmingham%2C%20England&format=json&limit=1",
+      "title": "Birmingham, England (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Sources date this to about 650 and do not name the place. The pin at Medina is a stand-in.",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Religious subject: revelation is reported as Muslim belief and tradition, not as historical fact. Least sure of: the place of compilation is not named in the sources (the Medina pin is a stand-in, presumably the caliphal seat); the Birmingham press release is a university source rather than the peer-reviewed dating study; revisionist scholarship is represented only through the encyclopedia's summary. World History Encyclopedia (opened by the outline author) now blocks fetches. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "published_at": "2026-11-04T21:39:23.219Z",
   "changelog": [
     {
@@ -143,24 +227,187 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 63,
     "beats": [
       {
-        "span": "650",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In about 650 CE, some 18 years after the death of Muhammad, the verses of the Quran were collected and assembled into the book's current form by the…",
-        "source": "src-birmingham-quran"
+        "span": "610 / 632",
+        "action": "region.fill { lat: 24.471153, lon: 39.611122, radius_km: 400 }",
+        "caption": "According to Muslim tradition, Muhammad receives the revelations; followers memorise them and write some on parchment, stone and bone.",
+        "source": "src-birmingham-quran",
+        "consequence": false
+      },
+      {
+        "span": "632 / 634",
+        "action": "pulse { lat: 24.471153, lon: 39.611122, radius_km: 40 }",
+        "caption": "After Muhammad's death, Caliph Abu Bakr orders the material collected; his secretary Zayd ibn Thabit gathers it.",
+        "source": "src-enc-quran",
+        "consequence": false
+      },
+      {
+        "span": "644 / 656",
+        "action": "region.fill { lat: 24.471153, lon: 39.611122, radius_km: 1500 }",
+        "caption": "Under Caliph Uthman, variant readings and unofficial copies spread with the growing community.",
+        "source": "src-enc-quran",
+        "consequence": false
       },
       {
         "span": "650",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Muslims believe that the Quran they read today is the same text standardized under Uthman.",
+        "action": "pulse { lat: 24.471153, lon: 39.611122, radius_km: 40 }",
+        "caption": "Uthman has Zayd fix an official text in Muhammad's Quraysh dialect, approved by the Companions.",
+        "source": "src-enc-quran",
+        "consequence": false
+      },
+      {
+        "span": "650 / 656",
+        "action": "region.fill { lat: 24.471153, lon: 39.611122, radius_km: 1800 }",
+        "caption": "Master copies go to major cities and other manuscripts are ordered destroyed: one text spreads.",
+        "source": "src-enc-quran",
+        "consequence": true
+      },
+      {
+        "span": "2015",
+        "action": "pulse { lat: 52.4949, lon: -1.8518, radius_km: 20 }",
+        "caption": "In Birmingham, radiocarbon dates the parchment of two Qur'an leaves to 568–645, within two decades of Muhammad's death.",
         "source": "src-birmingham-quran",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "region.fill { radius_km: 20000 }",
+        "caption": "The Uthmanic text is used throughout the Muslim world, 25.6 percent of humanity.",
+        "source": "src-pew-landscape",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "The Qur'an was first a recitation, memorised by Muhammad's followers and partly written on parchment, stone, palm leaves and camel shoulder blades. After his death in 632, Caliph Abu Bakr ordered the material collected, a task tradition credits to the secretary Zayd ibn Thabit. As variant readings spread, Caliph Uthman (644–656) had Zayd establish an official text around 650, sent master copies to major cities and ordered other copies destroyed.",
+  "what": "The Qur'an, whose name means 'recitation' and 'reading', is the sacred scripture of Islam, regarded by Muslims as the word of God revealed to the Prophet Muhammad. It is divided into 114 chapters (suras). According to Muslim tradition, Muhammad received the revelations between 610 and 632, the year of his death. They were not yet compiled into a book: they were preserved in 'the memories of men', and parts were written down on parchment, stone, palm leaves and the shoulder blades of camels. Muhammad relied mainly on his followers' memorisation, but secretaries also transcribed the text. After his death, Caliph Abu Bakr, the first leader of the Muslim community, ordered all Qur'anic material collected into a book, and the transcriptions were gathered by Zayd ibn Thabit, one of Muhammad's main secretaries, though no official canon was yet established. By the reign of the third caliph, Uthman (644–656), variant readings and unofficial manuscripts had spread. Uthman ordered Zayd to establish an official canon in the dialect of the Quraysh, Muhammad's tribe, based on the original collection and approved by the Companions; authoritative copies were sent as masters to several major cities, and other manuscripts were ordered destroyed. This final, authoritative written form was fixed around 650. Radiocarbon dating of two Qur'an leaves in the University of Birmingham's Mingana Collection placed their parchment between 568 and 645, with 95.4 percent probability, suggesting that parts of the text existed in written form within about two decades of Muhammad's death.",
+  "how": "The compilation moved from an oral to a written scripture. Revelations were first memorised and recited, and fragments written on whatever materials were at hand. The first collection under Abu Bakr gathered these into one body of text without making it binding. Under Uthman, Zayd ibn Thabit and his colleagues prepared a standard text in the Quraysh dialect, checked by Muhammad's Companions, and copies made from it were distributed as reference masters while divergent personal copies were withdrawn. The written text still allowed several ways of reciting it; ten readings were eventually accepted as legitimate, based on the authenticity of the oral traditions that transmitted them.",
+  "why_it_matters": "The compilation gave Islam a single written scripture, the fundamental text of the faith and, in the view of many, the greatest masterpiece of the Arabic language. The Uthmanic text is in use throughout the Muslim world, and the early community accepted it: even dissenting political groups, such as the early Shi'ites and Kharijites, did not claim a different text but argued instead over its interpretation. A shared text helped bind together a community spreading rapidly across the Middle East and beyond, and it remains central to the worship and law of about a quarter of humanity, the 25.6 percent of the world's people who were Muslim in 2020. Without a fixed text, the variant readings that alarmed Uthman's generation might have hardened into rival scriptures.",
+  "who": [
+    {
+      "name": "Muhammad",
+      "role": "Prophet of Islam, to whom Muslims believe the Qur'an was revealed",
+      "type": "person",
+      "record_id": "person-muhammad"
+    },
+    {
+      "name": "Abu Bakr",
+      "role": "First caliph; ordered the Qur'anic material collected",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Zayd ibn Thabit",
+      "role": "Muhammad's secretary; gathered the text and led the Uthmanic standardisation",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Uthman ibn Affan",
+      "role": "Third caliph (644–656); fixed the authoritative text",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The Companions of Muhammad",
+      "role": "Confirmed and approved the standard text",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "suras",
+      "label": "Chapters (suras) of the Qur'an",
+      "low": 114,
+      "high": 114,
+      "unit": "chapters",
+      "estimate": false,
+      "as_of": "standard text",
+      "source": "src-enc-quran",
+      "note": null
+    },
+    {
+      "field": "birmingham_parchment",
+      "label": "Radiocarbon date of the Birmingham Qur'an parchment",
+      "low": 568,
+      "high": 645,
+      "unit": "CE (95.4% probability)",
+      "estimate": true,
+      "as_of": "2015",
+      "source": "src-birmingham-quran",
+      "note": null
+    },
+    {
+      "field": "muslim_share_2020",
+      "label": "Share of the world population that is Muslim",
+      "low": 25.6,
+      "high": 25.6,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "2020",
+      "source": "src-pew-landscape",
+      "note": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Muslim belief (as reported by the University of Birmingham)",
+      "account": "The Qur'an read today is the same text standardised under Uthman, the exact record of the revelations delivered to Muhammad.",
+      "sources": [
+        "src-birmingham-quran"
+      ]
+    },
+    {
+      "holder": "Encyclopedia of the Modern Middle East and North Africa (via Encyclopedia.com)",
+      "account": "Scholarly views range from calling the text a late forgery to near-total endorsement of the Muslim account, but with very few exceptions there is agreement that the current text accords with Uthman's canon.",
+      "sources": [
+        "src-enc-quran"
+      ]
+    },
+    {
+      "holder": "David Thomas (University of Birmingham)",
+      "account": "The radiocarbon dates could take the written text back to within a few years of the founding of Islam.",
+      "sources": [
+        "src-birmingham-quran"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Uthmanic codex (mushaf)",
+      "language": "en",
+      "transliteration": null,
+      "period": "c. 650 onward"
+    }
+  ],
+  "layers": [
+    "religion"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Leaf of the Sana'a 1 palimpsest (Stanford '07 folio), an early Qur'an manuscript",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Sana%27a1_Stanford_%2707_recto.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sana%27a1_Stanford_%2707_recto.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Stanford University (via Wikimedia Commons)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Early Qur'an manuscript in Hijazi script, Great Mosque of Sana'a library",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Qur%27anic_Manuscript_-_Hijazi_script.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Qur%27anic_Manuscript_-_Hijazi_script.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown calligrapher",
+      "verified": true
+    }
+  ]
 }

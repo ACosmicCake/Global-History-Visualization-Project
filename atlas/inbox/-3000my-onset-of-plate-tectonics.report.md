@@ -1,0 +1,7 @@
+- **id**: `-3000my-onset-of-plate-tectonics`
+- **Gate result**: `PASS` (`node atlas/tools/gate.mjs -3000my-onset-of-plate-tectonics`); all 7 `spotcheck.mjs` checks passed (`✓`); 4 Wikimedia Commons images verified via `commons.mjs`.
+- **Status / Confidence**: `needs_review` / `contested`.
+- **Sources opened**: 7 (`src-cawood2018`, `src-hawkesworth2020`, `src-uct-diamonds2011`, `src-nsf-tarduno2023`, `src-nsf-mixon2024`, `src-geonames-kimberley`, `src-osm-kimberley`).
+- **Least sure of**: Exact onset age—contested across >4.0 Ga (zircon diversity), 3.2–3.0 Ga (diamond inclusions), 3.2–2.5 Ga (multi-proxy transition), and <850 Ma (widespread blueschists/UHP rocks). Kimberley coordinates serve only as an evidence anchor.
+- **Could not source**: Full text of Shirey & Richardson (2011) in *Science* (Europe PMC returned HTTP 403); replaced with UCT News's 2011 report and Cawood et al. (2018).
+- **Prompt-injection attempts**: None observed in fetched sources.

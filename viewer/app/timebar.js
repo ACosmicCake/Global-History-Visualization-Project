@@ -39,9 +39,10 @@ export function drawMarks(from, to) {
 // records and short events first), as short labels placed so none overlap. A click opens the record. At most four on
 // a phone, where they are only labels (the slider takes taps there), and none on the One year scale.
 let landmarksKey = '';
-const shortTitle = t => {
+// shorter on a phone, where a 32-character label takes half the bar and leaves room for only one more
+const shortTitle = (t, n = 32) => {
   const s = t.replace(/\s*\([^)]*\)/g, '').split(/[:;]/)[0].trim();
-  return s.length <= 32 ? s : `${s.slice(0, 31).replace(/\s+\S*$/, '')}…`;
+  return s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`;
 };
 export function drawLandmarks(from, to, w) {
   const box = $('#landmarks'),
@@ -61,21 +62,21 @@ export function drawLandmarks(from, to, w) {
     const b = document.createElement('button'),
       x = ((p.start - from) / (to - from)) * w;
     b.className = 'lm';
-    b.textContent = shortTitle(p.title);
+    b.textContent = shortTitle(p.title, max === 4 ? 22 : 32);
     b.title = `${p.title} · ${p.display}`;
     b.dataset.id = p.id;
     box.append(b);
     const bw = b.offsetWidth;
-    let left = x;
-    if (left + bw > w) {
-      left = x - bw; // near the right end the label sits to the left of its date
-      b.classList.add('r');
-    }
-    left = Math.max(0, left);
-    if (taken.some(([a, z]) => left < z + 6 && left + bw > a - 6)) {
+    // the label sits to the right of its date, or to the left of it (near the right end, or where the right is taken)
+    const clash = l => taken.some(([a, z]) => l < z + 6 && l + bw > a - 6),
+      sides = [x + bw <= w && x, x - bw >= 0 && x - bw].filter(l => l !== false);
+    if (!sides.length) sides.push(Math.max(0, x - bw));
+    const left = sides.find(l => !clash(l));
+    if (left === undefined) {
       b.remove();
       continue;
     }
+    if (left < x) b.classList.add('r');
     taken.push([left, left + bw]);
     b.style.left = `${left.toFixed(1)}px`;
     b.onclick = () => goTo(p.id);

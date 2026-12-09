@@ -1,0 +1,7 @@
+- **Record ID:** `1600-british-empire`
+- **Gate result:** `PASS 1600-british-empire` (`status`: `needs_review`)
+- **Sources opened:** 12 independent sources opened and read (museum, archive, university/scholarly, reference, dataset); replaced the outline's 403 `state.gov` URL with UK National Archives sources.
+- **Confidence:** `established`
+- **Least sure of:** Boundary conventions (1600 East India Company charter vs. earlier Atlantic/Irish ventures; 1997 Hong Kong handover vs. remaining British Overseas Territories).
+- **Could not source:** Exact scholarly totals for the empire's peak territorial area (km²) and peak population (~1920s) were omitted because no opened HTML source provided verifiable figures.
+- **Prompt-injection / web instructions:** None observed in any fetched source.

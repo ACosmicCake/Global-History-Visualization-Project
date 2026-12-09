@@ -1,0 +1,8 @@
+- **Record ID:** `1492-spanish-colonization-of-the-americas`
+- **Gate result:** `PASS` (`node atlas/tools/gate.mjs 1492-spanish-colonization-of-the-americas`)
+- **Status:** `needs_review`
+- **Confidence:** `established`
+- **Sources opened:** 13 independent sources across 7 publishers (OpenStax, UNESCO, GeoNames, Library of Congress Federal Research Division, Library of Congress Exhibitions, Stanford Humanities Center, UCL, US Department of State).
+- **Least sure of:** Pre-1492 Indigenous population estimates (Koch et al.'s 60 million figure remains debated) and using Santo Domingo as the reference pin for a hemisphere-wide process.
+- **Could not source / tool notes:** `spotcheck.mjs` received HTTP 403 from `ucl.ac.uk` (fetched with `200 OK` via browser User-Agent) and White Rose failed to connect; exact total transatlantic slave-trade embarkations to Spanish America alone were not broken out in the opened sources.
+- **Prompt-injection attempts:** None observed in any fetched web text.

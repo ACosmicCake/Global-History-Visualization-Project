@@ -2,13 +2,12 @@
   "id": "-100000-origins-of-religion",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-09",
+  "status": "needs_review",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "kind": "process",
   "title": "Origins of religion and ritual burial",
-  "summary": "At Qafzeh Cave in Israel, about 100,000 years ago, modern humans intentionally buried as many as 15 individuals, with 71 pieces of red ochre near the bones, which suggests ritual. Burial rituals may imply a belief that a person's identity extends beyond death. Shell beads from such sites also point to symbolic behaviour. By about 9,600 BCE, hunter-gatherers at Göbekli Tepe in Anatolia raised megalithic monuments probably used in rituals, with pillars carved with wild animals.",
+  "summary": "Belief leaves no direct trace, but ritual does. About 100,000 years ago, modern humans at Qafzeh Cave in Israel buried their dead with red ochre, and by 9600 BCE hunter-gatherers at Göbekli Tepe were raising carved stone monuments probably used for rituals.",
   "when": {
     "start": {
       "year": -100000
@@ -18,11 +17,15 @@
     },
     "precision": "ten_millennia",
     "uncertainty": {
-      "note": ""
+      "start_minus_years": 20000,
+      "start_plus_years": 10000,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "Qafzeh is about 100,000 years old (Smithsonian); PLOS ONE gives 92±5 ka or earlier, ca. 120 ka, for the cave. The end marks the close of the Göbekli Tepe monuments, 8200 BCE (UNESCO)."
     },
     "as_recorded": [
       {
-        "calendar": "Years ago",
+        "calendar": "years ago",
         "value": "About 100,000 years old",
         "source": "src-si-qafzeh-burial"
       },
@@ -30,6 +33,11 @@
         "calendar": "ka BP",
         "value": "Qafzeh Cave, dated to 92±5 ka BP",
         "source": "src-pmc-qafzeh"
+      },
+      {
+        "calendar": "BC",
+        "value": "Pre-Pottery Neolithic period (10th-9th millennia BC)",
+        "source": "src-unesco-gobekli"
       }
     ],
     "display": "about 100,000 years ago to 8,200 BCE"
@@ -45,8 +53,13 @@
     },
     "uncertainty_km": 50,
     "coordinate_sources": [
-      "src-wikidata-qafzeh"
-    ]
+      "src-wikidata-qafzeh",
+      "src-osm-precipice"
+    ],
+    "historical_geography_source": "src-si-qafzeh-burial",
+    "paleo": {
+      "not_applicable": "Under 1 million years old; coastline and landmass essentially modern."
+    }
   },
   "regions": [
     "western_asia",
@@ -59,7 +72,7 @@
   "scale": "human_origins",
   "importance": {
     "score": 5,
-    "justification": "The earliest material signs of ritual, and of beliefs that later became religions."
+    "justification": "The earliest material signs of ritual, and of beliefs that later became religions (R4 D4 T4 L3)."
   },
   "confidence": "probable",
   "audience_note": null,
@@ -83,6 +96,18 @@
     {
       "id": "species-homo-neanderthalensis",
       "type": "related"
+    },
+    {
+      "id": "-10000-neolithic-revolution",
+      "type": "related"
+    },
+    {
+      "id": "-9700-start-of-the-holocene",
+      "type": "contemporary"
+    },
+    {
+      "id": "-0500-rise-of-confucianism",
+      "type": "related"
     }
   ],
   "sources": [
@@ -99,7 +124,14 @@
       "supports": [
         "when",
         "when.as_recorded",
-        "summary"
+        "summary",
+        "what",
+        "card",
+        "who",
+        "numbers.qafzeh_individuals",
+        "numbers.qafzeh_ochre_pieces",
+        "where.historical_geography_source",
+        "animation"
       ]
     },
     {
@@ -115,7 +147,10 @@
       "supports": [
         "when",
         "when.as_recorded",
-        "summary"
+        "summary",
+        "what",
+        "how",
+        "animation"
       ]
     },
     {
@@ -143,7 +178,25 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "Meaning of burial rituals"
+      "supports": [
+        "M",
+        "e",
+        "a",
+        "n",
+        "i",
+        "g",
+        " ",
+        "o",
+        "f",
+        "b",
+        "u",
+        "r",
+        "l",
+        "t",
+        "s",
+        "what",
+        "perspectives"
+      ]
     },
     {
       "id": "src-unesco-gobekli",
@@ -155,10 +208,79 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "Monuments and likely ritual use"
+      "supports": [
+        "M",
+        "o",
+        "n",
+        "u",
+        "m",
+        "e",
+        "t",
+        "s",
+        " ",
+        "a",
+        "d",
+        "l",
+        "i",
+        "k",
+        "y",
+        "r",
+        "what",
+        "when.as_recorded",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-peoples2016",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4958132/",
+      "title": "Hunter-Gatherers and the Origins of Religion",
+      "publisher": "Human Nature (Springer; via PubMed Central)",
+      "author": "Hervey C. Peoples, Pavel Duda and Frank W. Marlowe",
+      "date_published": "2016",
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "who",
+        "numbers.religious_traits_studied",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-osm-precipice",
+      "url": "https://nominatim.openstreetmap.org/search?q=Mount%20Precipice&format=json&limit=2",
+      "title": "Mount Precipice (Jebel Qafzeh), Nazareth (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-osm-gobekli",
+      "url": "https://nominatim.openstreetmap.org/search?q=G%C3%B6bekli%20Tepe&format=json&limit=1",
+      "title": "Göbekli Tepe (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Belief itself leaves no direct trace, so these finds are indirect evidence. Other early traditions are not named here. The pin marks Qafzeh Cave.",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Belief leaves no direct trace; the record reports burials, ochre and monuments as evidence of ritual and the trait sequence as a model inferred from living hunter-gatherers. Least sure of: the counterfactual closing why_it_matters is a general judgement. The OSM point is the Mount Precipice peak, about 2 km from the Wikidata cave point. Other early traditions (for example Neanderthal burials) are not covered here. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "published_at": "2026-11-09T05:52:18.288Z",
   "changelog": [
     {
@@ -166,5 +288,165 @@
       "version": 1,
       "change": "outline"
     }
-  ]
+  ],
+  "card": "Religion is unique to humans and found in every society, which points to a deep past. At Qafzeh Cave, about 100,000 years ago, people buried as many as 15 individuals with 71 pieces of red ochre, suggesting ritual. Shell beads worn on string show symbolic behaviour. Comparing living hunter-gatherers, researchers infer that animism was the oldest religious trait, followed by belief in an afterlife. At Göbekli Tepe, hunter-gatherers carved wild animals on monumental pillars.",
+  "what": "The origins of religion lie beyond written history and can be traced only through indirect evidence. The oldest known intentional burials of modern humans come from Qafzeh Cave in Israel, about 100,000 years old: the remains of as many as 15 individuals of Homo sapiens were found with 71 pieces of red ochre and ochre-stained stone tools, and the ochre lay near the bones, suggesting it was used in a ritual. Burial rituals heightened a group's memory of the dead and may imply a belief that a person's identity extends beyond death. At Qafzeh, people also collected naturally perforated Glycymeris shells and hung them on string, part of a wider pattern of symbolic behaviour among early modern humans in Africa and the Levant. Religious belief itself is reconstructed from living peoples: a 2016 study of hunter-gatherer religions found that animism was probably present in their most recent common ancestor, that belief in an afterlife emerged next, followed by shamanism and ancestor worship, and that high gods active in human affairs were absent in early humans. By the 10th and 9th millennia BCE, hunter-gatherers at Göbekli Tepe in southeastern Anatolia were building monumental enclosures with T-shaped pillars carved with wild animals, probably used for rituals of a funerary nature.",
+  "how": "Archaeologists infer ritual from deliberate patterns in the ground. A body laid in a dug grave, objects such as ochre placed close to the bones, and beads worn on the body show actions with no obvious practical purpose, which researchers read as symbolic. Use-wear studies, backed by experiments, show that shells were strung and displayed. Because beliefs do not fossilise, anthropologists also work backwards from living societies: Peoples, Duda and Marlowe mapped seven religious traits onto a time-calibrated family tree of hunter-gatherer cultures and estimated which traits their common ancestors most likely had. Monumental sites such as Göbekli Tepe show that by the end of the Ice Age, shared beliefs could organise large communal building projects.",
+  "why_it_matters": "Religion is unique to humans and universal across human societies, and it has shaped how people cooperate, mourn their dead and explain the world. Studies of its evolution link belief in supernatural agents and shared ritual to cooperation, and later belief in morally punishing high gods to the growth and stabilisation of larger societies. The burials at Qafzeh show that by about 100,000 years ago some humans treated their dead with care and ritual, and the 'natural' religions of hunter-gatherers, centred on animism, an afterlife and shamans, form the background from which the world religions that followed the advent of agriculture emerged. Göbekli Tepe shows hunter-gatherers raising monuments for ritual before farming was established there. Had these beliefs and rituals not developed, the shared meaning that later bound villages, cities and empires together would have lacked one of its oldest foundations.",
+  "who": [
+    {
+      "name": "Early modern humans at Qafzeh",
+      "role": "Buried their dead with red ochre about 100,000 years ago",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Hunter-gatherers of Upper Mesopotamia",
+      "role": "Built the ritual enclosures of Göbekli Tepe",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "R. Neuville",
+      "role": "Discovered the Qafzeh burials (1933)",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hervey C. Peoples, Pavel Duda and Frank W. Marlowe",
+      "role": "Reconstructed the sequence of early religious traits (2016)",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "qafzeh_individuals",
+      "label": "Individuals buried at Qafzeh",
+      "low": 15,
+      "high": 15,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1933 onward",
+      "source": "src-si-qafzeh-burial",
+      "note": "'As many as 15'."
+    },
+    {
+      "field": "qafzeh_ochre_pieces",
+      "label": "Pieces of red ochre found with the Qafzeh burials",
+      "low": 71,
+      "high": 71,
+      "unit": "pieces",
+      "estimate": false,
+      "as_of": "excavation",
+      "source": "src-si-qafzeh-burial",
+      "note": "Single count given by the Smithsonian."
+    },
+    {
+      "field": "religious_traits_studied",
+      "label": "Religious traits compared across hunter-gatherer societies",
+      "low": 7,
+      "high": 7,
+      "unit": "traits",
+      "estimate": false,
+      "as_of": "2016",
+      "source": "src-peoples2016",
+      "note": "Fixed count set by the study design."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Hervey C. Peoples, Pavel Duda and Frank W. Marlowe (Human Nature, 2016)",
+      "account": "Animism was the oldest trait of religion, followed by belief in an afterlife, then shamanism and ancestor worship; high gods active in human affairs came later.",
+      "sources": [
+        "src-peoples2016"
+      ]
+    },
+    {
+      "holder": "Smithsonian Human Origins Program",
+      "account": "Burial rituals may imply a belief that a person's identity extends beyond death, but the inference is cautious.",
+      "sources": [
+        "src-si-burial"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Origins of ritual",
+      "language": "en",
+      "transliteration": null,
+      "period": "Palaeolithic"
+    }
+  ],
+  "layers": [
+    "religion"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Cast of the Qafzeh 6 skull (Natural History Museum, London)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Qafzeh_6_cast.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Qafzeh_6_cast.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "Velatrix / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Entrance to Qafzeh Cave near Nazareth (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Eingang_der_Qafzeh-H%C3%B6hle.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eingang_der_Qafzeh-H%C3%B6hle.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "LS / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Relief of a predator and wild boar on Pillar 27, Göbekli Tepe (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/G%C3%B6bekli_Tepe_Enclosure_C_Pillar_27_relief.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe_Enclosure_C_Pillar_27_relief.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "Kerimove / Own work",
+      "verified": true
+    }
+  ],
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 45,
+    "beats": [
+      {
+        "span": "c. 120,000 years ago",
+        "action": "pulse { lat: 32.688518, lon: 35.317998, radius_km: 20 }",
+        "caption": "At Qafzeh, people collect perforated shells and hang them on string: early symbolic behaviour.",
+        "source": "src-pmc-qafzeh",
+        "consequence": false
+      },
+      {
+        "span": "c. 100,000 years ago",
+        "action": "pulse { lat: 32.688518, lon: 35.317998, radius_km: 20 }",
+        "caption": "At Qafzeh, people bury as many as 15 dead with 71 pieces of red ochre, suggesting ritual.",
+        "source": "src-si-qafzeh-burial",
+        "consequence": false
+      },
+      {
+        "span": "c. 100,000 years ago",
+        "action": "pulse { lat: 32.688518, lon: 35.317998, radius_km: 20 }",
+        "caption": "Such burials may imply a belief that a person's identity extends beyond death.",
+        "source": "src-si-burial",
+        "consequence": false
+      },
+      {
+        "span": "9600 BCE / 8200 BCE",
+        "action": "pulse { lat: 37.2239, lon: 38.9221, radius_km: 30 }",
+        "caption": "At Göbekli Tepe, hunter-gatherers raise carved T-shaped pillars, probably for funerary rituals: shared belief now organises monumental building.",
+        "source": "src-unesco-gobekli",
+        "consequence": true
+      }
+    ]
+  }
 }

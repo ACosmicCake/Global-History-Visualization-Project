@@ -1,0 +1,8 @@
+- **id**: `-385my-first-forests`
+- **gate**: `PASS` (no errors or warnings)
+- **status**: `needs_review`
+- **confidence**: `established`
+- **sources opened**: 8 (PubMed Stein et al. 2020 abstract, Binghamton University 2019 release, Xu et al. 2017 PNAS/PMC, Khudadad 2021 PLOS ONE/PMC, Sønderholm & Bjerrum 2021 Geobiology/PMC, GeoNames, OpenStreetMap Nominatim, GPlates Web Service)
+- **least sure of**: Exact end boundary of the transition (383 Ma Givetian vs. 372 Ma Frasnian), and using Cairo, NY as the representative pin for a global process.
+- **could not source**: Europe PMC's web page for Stein et al. (2020) returned a JS challenge, so PubMed's abstract and Binghamton's release were used instead; MULLER2019 does not cover 385 Ma.
+- **prompt-injection attempts**: None observed.

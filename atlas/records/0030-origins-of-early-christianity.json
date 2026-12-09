@@ -2,11 +2,10 @@
   "id": "0030-origins-of-early-christianity",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "kind": "movement",
   "title": "Origins of early Christianity",
-  "summary": "Christianity emerged in the first century CE from a small sect of Second Temple Judaism. In the Acts account, the first community formed in Jerusalem around Pentecost, when about three thousand people were baptised; one essay says it was led by Jesus's family. Gentile converts later became the majority. Acts is religious tradition, so the early details are debated.",
+  "summary": "After Jesus was executed in Jerusalem around 30 CE, his followers proclaimed him risen. A Jewish movement at first, it spread through Judea, Antioch and the cities of the Roman Empire, reached Rome within about fifteen years, and grew into the world's largest religion.",
   "when": {
     "start": {
       "year": 30
@@ -17,10 +16,10 @@
     "precision": "century",
     "uncertainty": {
       "start_minus_years": 4,
-      "start_plus_years": 0,
+      "start_plus_years": 6,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Sources place the crucifixion between 26 and 36 CE; the Apostolic Council c. 49 CE; gentile converts dominated by the end of the century. Start year 30 is the id marker only."
+      "note": "Jesus executed around 30 CE (Dowley; World History Encyclopedia gives 26–36 CE); the record covers the first century of the movement."
     },
     "as_recorded": [
       {
@@ -37,6 +36,11 @@
         "calendar": "traditional",
         "value": "the day of Pentecost",
         "source": "src-acts"
+      },
+      {
+        "calendar": "CE",
+        "value": "Jesus was executed by the Roman authorities in the city of Jerusalem around ad 30",
+        "source": "src-dowley-ch1"
       }
     ],
     "display": "1st century CE (from c. 30 CE)"
@@ -52,8 +56,10 @@
     },
     "uncertainty_km": 20,
     "coordinate_sources": [
-      "src-wd-jerusalem"
-    ]
+      "src-wd-jerusalem",
+      "src-osm-jerusalem"
+    ],
+    "historical_geography_source": "src-dowley-ch1"
   },
   "regions": [
     "western_asia",
@@ -86,6 +92,19 @@
     },
     {
       "id": "0064-neronian-persecution-of-christians",
+      "type": "related"
+    },
+    {
+      "id": "-1000-origins-of-judaism",
+      "type": "caused_by",
+      "because": "Christianity began as a Second Temple Jewish movement among Jewish followers of Jesus."
+    },
+    {
+      "id": "0070-rabbinic-judaism",
+      "type": "contemporary"
+    },
+    {
+      "id": "-0508-rise-of-rome",
       "type": "related"
     }
   ],
@@ -144,37 +163,192 @@
       "author": null,
       "date_published": null,
       "accessed": "2026-10-22",
-      "class": "reference",
+      "class": "dataset",
       "opened": true,
       "supports": [
-        "where.lat",
-        "where.lon"
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-dowley-ch1",
+      "url": "https://ms.fortresspress.com/downloads/Dowley_Short_Ch1.pdf",
+      "title": "The Church Begins: From Jerusalem to Rome (chapter 1 of A Short Introduction to the History of Christianity)",
+      "publisher": "Fortress Press",
+      "author": "Tim Dowley",
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "when",
+        "when.as_recorded",
+        "how",
+        "who",
+        "numbers.rome_presence_years",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pbs-appeal",
+      "url": "https://www.pbs.org/wgbh/pages/frontline/shows/religion/why/appeal.html",
+      "title": "The Great Appeal (From Jesus to Christ: The First Christians)",
+      "publisher": "PBS Frontline (WGBH)",
+      "author": "L. Michael White, Elizabeth Clark and others (interviews)",
+      "date_published": "1998",
+      "accessed": "2026-11-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers.rome_widows_roster",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-pew-landscape",
+      "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+      "title": "How the Global Religious Landscape Changed From 2010 to 2020",
+      "publisher": "Pew Research Center",
+      "author": null,
+      "date_published": "2025-06-09",
+      "accessed": "2026-11-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers.christians_2020",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-jerusalem",
+      "url": "https://nominatim.openstreetmap.org/search?q=Jerusalem&format=json&limit=1",
+      "title": "Jerusalem (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-osm-antioch",
+      "url": "https://nominatim.openstreetmap.org/search?q=Antakya&format=json&limit=1",
+      "title": "Antakya (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-rome",
+      "url": "https://nominatim.openstreetmap.org/search?q=Rome&format=json&limit=1",
+      "title": "Rome (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-aegean",
+      "url": "https://nominatim.openstreetmap.org/search?q=Aegean%20Sea&format=json&limit=1",
+      "title": "Aegean Sea (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "Religious subject: the Jerusalem origin and Pentecost come from Acts and one essay, treated as tradition. The World History Encyclopedia page does not name a place. Start year 30 matches the record id but is not stated on any opened page; sourced range is the 26-36 CE crucifixion window and the 1st century.",
-  "author": "historian-agent:o-s37",
-  "updated": "2026-10-22",
+  "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Religious subject: the Pentecost account and resurrection belief are reported as the tradition and belief of the first Christians, not as historical fact. Least sure of: the closing clause of why_it_matters on its world-historical role is a general judgement. World History Encyclopedia (opened by the outline author) now blocks fetches. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 72,
     "beats": [
       {
-        "span": "30",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Christianity emerged in the first century CE from a small sect of Second Temple Judaism.",
-        "source": "src-whe-chr"
+        "span": "c. 30 CE",
+        "action": "pulse { lat: 31.776679, lon: 35.234156, radius_km: 20 }",
+        "caption": "Jesus of Nazareth is executed by the Roman authorities in Jerusalem; his followers proclaim that he has risen.",
+        "source": "src-dowley-ch1",
+        "consequence": false
       },
       {
-        "span": "100",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "In the Acts account, the first community formed in Jerusalem around Pentecost, when about three thousand people were baptised; one essay says it was led by Jesus's family.",
-        "source": "src-whe-chr",
+        "span": "c. 30 CE",
+        "action": "pulse { lat: 31.776679, lon: 35.234156, radius_km: 20 }",
+        "caption": "In the account of Acts, thousands in Jerusalem are baptised at Pentecost; the first community is Jewish in practice.",
+        "source": "src-acts",
+        "consequence": false
+      },
+      {
+        "span": "c. 30 CE / c. 45 CE",
+        "action": "pulse { lat: 36.2026, lon: 36.1641, radius_km: 60 }",
+        "caption": "After Stephen's execution, persecution scatters believers to Samaria, Cyprus and Antioch, where the mission to non-Jews begins.",
+        "source": "src-dowley-ch1",
+        "consequence": false
+      },
+      {
+        "span": "c. 45 CE",
+        "action": "pulse { lat: 41.8933, lon: 12.4829, radius_km: 40 }",
+        "caption": "Within about fifteen years, Christians are established in Rome, the imperial capital.",
+        "source": "src-dowley-ch1",
+        "consequence": false
+      },
+      {
+        "span": "50 CE / 59 CE",
+        "action": "region.fill { lat: 38.0622, lon: 25.7206, radius_km: 500 }",
+        "caption": "Paul's letters to churches in Asia Minor and Greece, written in the 50s, are the oldest Christian writings.",
+        "source": "src-dowley-ch1",
+        "consequence": false
+      },
+      {
+        "span": "c. 60 CE",
+        "action": "region.fill { lat: 36.2026, lon: 36.1641, radius_km: 1300 }",
+        "caption": "Within about thirty years the faith has reached most of the eastern Roman Empire.",
+        "source": "src-dowley-ch1",
+        "consequence": false
+      },
+      {
+        "span": "3rd century",
+        "action": "numbers.counter { range: [1500, 1500], lat: 41.8933, lon: 12.4829 }",
+        "caption": "The church at Rome supports over 1,500 widows and needy people: welfare networks help the faith grow.",
+        "source": "src-pbs-appeal",
+        "consequence": true
+      },
+      {
+        "span": "2020",
+        "action": "region.fill { lat: 31.776679, lon: 35.234156, radius_km: 8000 }",
+        "caption": "The Jerusalem movement is now the world's largest religion, with about 2.3 billion followers.",
+        "source": "src-pew-landscape",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
+    ]
   },
   "published_at": "2026-10-22T09:45:45.054Z",
   "changelog": [
@@ -182,6 +356,162 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    }
+  ],
+  "card": "The first Christians were Jews in Jerusalem who believed that Jesus, crucified by the Romans around 30 CE, had risen and was the promised Messiah. Persecution scattered some of them to Samaria, Cyprus and Antioch, where the mission to non-Jews began. Paul's letters of the 50s, the oldest Christian writings, show churches across Asia Minor and Greece, and a Christian presence was established in Rome within about fifteen years.",
+  "what": "Christianity began as a movement among the Jewish followers of Jesus of Nazareth. Jesus was executed by the Roman authorities in Jerusalem around 30 CE on a charge of sedition. According to the Acts of the Apostles, at the feast of Pentecost his disciples began proclaiming that he had risen, and thousands of Jews and converts in Jerusalem came to believe that his death was part of God's plan to save humanity. The early Jerusalem community, in which Peter was the key figure, preached mainly to fellow Jews and shared practices such as baptism with other Jewish groups of the time. The execution of Stephen, who saw the faith as meant for all people, set off a persecution that scattered believers through Judea and Samaria to the Palestinian coast, Cyprus and Antioch in Syria, the empire's third city, where the mission to non-Jews flourished. Paul wrote letters to congregations in the 50s CE, and these with Acts provide most of what is known of first-century growth. A Christian presence existed in Rome within about fifteen years of the resurrection belief, and within about thirty years the faith had reached most of the eastern Roman Empire. Its insistence on worshipping only Christ brought local persecution. By the second and third centuries the churches had become networks of mutual support, caring for widows and the poor.",
+  "how": "The movement spread along the networks of the Roman world. Jewish communities scattered across the empire, many with members who visited Jerusalem for festivals, gave the first preachers an audience, and persecution in Jerusalem pushed believers outward. Apostles and travelling missionaries such as Paul and Barnabas founded house churches in cities and kept in touch by letters. Growth was urban. In the second and third centuries churches built up welfare networks, supporting widows, the sick and the poor, and historians interviewed by PBS Frontline argue that this mutual support, and better survival rates in times of plague and famine, helped the faith grow amid the changing life of Roman cities.",
+  "why_it_matters": "From a small community of Jewish followers in Jerusalem, Christianity grew into the largest religion in the world: according to the Pew Research Center there were about 2.3 billion Christians in 2020, 28.8 percent of humanity, and sub-Saharan Africa is now home to the largest number of them. Within about thirty years of its beginning it had reached most of the eastern Roman Empire and Rome itself, and historians describe its growth in the second and third centuries as a phenomenon to be reckoned with, socially and religiously. The churches became a new kind of social welfare agency in the Roman Empire, with care for widows, the sick and the poor. Had the first believers not carried their message from Jerusalem into the cities of the empire, the movement might have remained a small local group; instead it became one of the main forces shaping the history and cultures of much of the world.",
+  "who": [
+    {
+      "name": "Jesus of Nazareth",
+      "role": "Jewish teacher whose followers founded the movement",
+      "type": "person",
+      "record_id": "person-jesus-of-nazareth"
+    },
+    {
+      "name": "Peter",
+      "role": "Leading figure of the Jerusalem community in Acts 1–12",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Paul of Tarsus",
+      "role": "Former persecutor turned missionary; author of the earliest Christian writings",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Stephen",
+      "role": "Early preacher executed in Jerusalem; his death scattered believers",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Barnabas",
+      "role": "Paul's travelling companion",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jerusalem Christian community",
+      "role": "First body of believers, Jewish in practice",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Widows and the poor in the early churches",
+      "role": "Supported by church welfare; over 1,500 on the Roman church's roster in the third century",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "rome_presence_years",
+      "label": "Years after the resurrection belief by which Christians were established in Rome",
+      "low": 15,
+      "high": 15,
+      "unit": "years",
+      "estimate": true,
+      "as_of": "c. 45 CE",
+      "source": "src-dowley-ch1",
+      "note": "'Within fifteen years'."
+    },
+    {
+      "field": "rome_widows_roster",
+      "label": "Widows and needy people on the roster of the church at Rome",
+      "low": 1500,
+      "high": 1500,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "3rd century",
+      "source": "src-pbs-appeal",
+      "note": "'Over 1,500', as cited by L. Michael White."
+    },
+    {
+      "field": "christians_2020",
+      "label": "Christians worldwide",
+      "low": 2300000000,
+      "high": 2300000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2020",
+      "source": "src-pew-landscape",
+      "note": "28.8% of the world population."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Acts of the Apostles (traditional account)",
+      "account": "The movement began at Pentecost in Jerusalem, when the disciples, filled with the Holy Spirit, preached and thousands were baptised.",
+      "sources": [
+        "src-acts"
+      ]
+    },
+    {
+      "holder": "Historians interviewed by PBS Frontline (L. Michael White and others)",
+      "account": "Christianity's growth in the second and third centuries is best explained socially, by its welfare networks, its community and the changing life of Roman cities.",
+      "sources": [
+        "src-pbs-appeal"
+      ]
+    },
+    {
+      "holder": "Tim Dowley (Fortress Press introduction)",
+      "account": "Acts and the New Testament letters give a clear but partial insight into first-century growth, focused on a few churches and on Peter and Paul.",
+      "sources": [
+        "src-dowley-ch1"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Early Church",
+      "language": "en",
+      "transliteration": null,
+      "period": "1st–3rd centuries"
+    },
+    {
+      "name": "The Way",
+      "language": "en",
+      "transliteration": null,
+      "period": "1st century (Acts)"
+    }
+  ],
+  "layers": [
+    "religion"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Christ healing the paralytic, wall painting from the Dura-Europos house church, c. 232 CE (Yale University Art Gallery)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Christ_Healing_the_Paralytic_-_Dura-Europos_circa_232.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Christ_Healing_the_Paralytic_-_Dura-Europos_circa_232.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Yale University Art Gallery",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The Good Shepherd, Catacomb of Priscilla, Rome (early Christian painting; reproduction by Joseph Wilpert)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Good_Shepherd_Catacomb_of_Priscilla.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Good_Shepherd_Catacomb_of_Priscilla.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Joseph Wilpert (1857–1944)",
+      "verified": true
+    },
+    {
+      "type": "map",
+      "title": "Paul's missionary journeys (modern map)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Biblica_Open_Bible_Map_16_17_Paul_missionary_journeys_map.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Biblica_Open_Bible_Map_16_17_Paul_missionary_journeys_map.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Biblica, Inc. / Biblica Open Study Bible Resources",
+      "verified": true
     }
   ]
 }

@@ -1,0 +1,7 @@
+- **Record ID**: `-0600-lydian-coinage`
+- **Gate Result**: `PASS -0600-lydian-coinage` (all `spotcheck.mjs` checks passed)
+- **Status / Confidence**: `needs_review` / `probable`
+- **Sources Opened**: 7 independent sources (Sardis Expedition essay by John H. Kroll, Herodotus 1.94 via LacusCurtius, *Encyclopædia Iranica* "Croesus" and "Daric", UNESCO World Heritage List 1731, GeoNames, ToposText).
+- **Least Sure Of**: The exact start year in the second half of the 7th century BCE; the Ephesus Artemision deposit is dated to the late 7th century BCE and WALWET coins anchor to Alyattes (ca. 610–560 BCE), but whether minting began c. 650, 630, or 610 BCE remains debated.
+- **Could Not Source / Tool Blocks**: World History Encyclopedia (403), Met Museum (429), British Museum (403), ÖAW (403), and Pleiades (Anubis PoW challenge) were unreachable; replaced with the 7 opened sources above.
+- **Prompt-Injection Attempts**: None observed in opened sources.

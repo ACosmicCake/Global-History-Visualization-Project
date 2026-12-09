@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "id": "0001-smallpox-in-human-history",
   "kind": "process",
   "title": "Smallpox in human history",
-  "summary": "Smallpox, caused by the variola virus, was one of the greatest infectious killers of humankind and dates back at least 3,000 years. The earliest material evidence is the mummy of Pharaoh Ramses V, who died in 1157 BCE. Variolation was an early method of control, and vaccination began in 1796 with Edward Jenner. The last natural case was in 1977, and the world was declared free of it in 1980.",
+  "summary": "Smallpox, caused by the variola virus, killed up to 30 percent of those it infected for at least 3,000 years. Variolation offered early protection, and Edward Jenner's vaccine of 1796 led, after a worldwide campaign, to the last natural case in 1977: the first human disease eradicated.",
   "when": {
     "start": {
       "year": -1157
@@ -29,8 +28,13 @@
         "source": "src-bruessow-smallpox"
       },
       {
-        "calendar": "Years before present",
-        "value": "The finding of smallpox-like rashes on Egyptian mummies suggests that smallpox has existed for at least 3,000 years",
+        "calendar": "years",
+        "value": "The finding of smallpox-like rashes on Egyptian mummies suggests that smallpox has existed for at least 3,000 years.",
+        "source": "src-cdc-smallpox"
+      },
+      {
+        "calendar": "Gregorian",
+        "value": "the 33 rd World Health Assembly declared the world free of this disease on May 8, 1980",
         "source": "src-cdc-smallpox"
       }
     ],
@@ -47,8 +51,10 @@
     },
     "uncertainty_km": 20000,
     "coordinate_sources": [
-      "src-geonames-luxor"
-    ]
+      "src-geonames-luxor",
+      "src-osm-thebes"
+    ],
+    "historical_geography_source": "src-bruessow-smallpox"
   },
   "regions": [
     "global",
@@ -65,7 +71,7 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "Smallpox was one of the deadliest infectious diseases in human history, shaping demographics, imperial conquests, and the development of immunization until its global eradication."
+    "justification": "Smallpox was one of the deadliest infectious diseases in human history, shaping demographics, imperial conquests, and the development of immunization until its global eradication (R4 D4 T4 L3)."
   },
   "confidence": "probable",
   "audience_note": null,
@@ -85,6 +91,10 @@
     {
       "id": "1980-eradication-of-smallpox",
       "type": "has_part"
+    },
+    {
+      "id": "1493-columbian-exchange",
+      "type": "related"
     }
   ],
   "sources": [
@@ -99,9 +109,14 @@
       "class": "government",
       "opened": true,
       "supports": [
-        "when",
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
         "when.as_recorded",
-        "summary"
+        "who",
+        "animation"
       ]
     },
     {
@@ -115,9 +130,17 @@
       "class": "scholarly",
       "opened": true,
       "supports": [
+        "summary",
+        "card",
+        "what",
         "when",
         "when.as_recorded",
-        "summary"
+        "who",
+        "numbers.cases_1959_1974",
+        "how",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
       ]
     },
     {
@@ -134,11 +157,191 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-who-smallpox",
+      "url": "https://www.who.int/health-topics/smallpox",
+      "title": "Smallpox (health topic)",
+      "publisher": "World Health Organization",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "summary",
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers.case_fatality",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-riedel-2005",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1200696/",
+      "title": "Edward Jenner and the history of smallpox and vaccination",
+      "publisher": "Baylor University Medical Center Proceedings (via PubMed Central)",
+      "author": "Stefan Riedel",
+      "date_published": "2005",
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "who",
+        "numbers.europe_annual_deaths_18c",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-thebes",
+      "url": "https://nominatim.openstreetmap.org/search?q=Luxor&format=json&limit=1",
+      "title": "Luxor (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-china",
+      "url": "https://nominatim.openstreetmap.org/search?q=China&format=json&limit=1",
+      "title": "China (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-japan",
+      "url": "https://nominatim.openstreetmap.org/search?q=Nara%2C%20Japan&format=json&limit=1",
+      "title": "Nara, Japan (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-iran",
+      "url": "https://nominatim.openstreetmap.org/search?q=Iran&format=json&limit=1",
+      "title": "Iran (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-mexicocity",
+      "url": "https://nominatim.openstreetmap.org/search?q=Mexico%20City&format=json&limit=1",
+      "title": "Mexico City (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-europe",
+      "url": "https://nominatim.openstreetmap.org/search?q=Europe&format=json&limit=1",
+      "title": "Europe (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-london",
+      "url": "https://nominatim.openstreetmap.org/search?q=London&format=json&limit=1",
+      "title": "London (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-berkeley",
+      "url": "https://nominatim.openstreetmap.org/search?q=Berkeley%2C%20Gloucestershire&format=json&limit=1",
+      "title": "Berkeley, Gloucestershire (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-merca",
+      "url": "https://nominatim.openstreetmap.org/search?q=Merca%2C%20Somalia&format=json&limit=1",
+      "title": "Merca, Somalia (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-geneva",
+      "url": "https://nominatim.openstreetmap.org/search?q=Geneva&format=json&limit=1",
+      "title": "Geneva (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The evidence from the mummy is suggestive, not proven. The pin near Luxor marks the Valley of the Kings, and the disease itself was global. Other records cover its effects in the Americas.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Least sure of: the Ramses V evidence is suggestive, not proven (no ancient DNA confirms it); the closing counterfactual is a general judgement. Separate records cover the Mexico epidemic of 1520, Chinese variolation, Jenner's vaccine and the 1980 eradication. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "published_at": "2026-11-05T04:35:10.347Z",
   "changelog": [
     {
@@ -148,24 +351,207 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 90,
     "beats": [
       {
-        "span": "-1157",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Smallpox, caused by the variola virus, was one of the greatest infectious killers of humankind and dates back at least 3,000 years.",
-        "source": "src-cdc-smallpox"
+        "span": "1157 BCE",
+        "action": "pulse { lat: 25.69893, lon: 32.6421, radius_km: 30 }",
+        "caption": "Pharaoh Ramses V dies; pustules on his mummy are the earliest physical evidence of smallpox.",
+        "source": "src-bruessow-smallpox",
+        "consequence": false
       },
       {
-        "span": "1980",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Variolation was an early method of control, and vaccination began in 1796 with Edward Jenner.",
+        "span": "340",
+        "action": "region.fill { lat: 34.5412, lon: 108.9237, radius_km: 1500 }",
+        "caption": "In China, the physician Ko Hung gives the first unmistakable description of smallpox.",
+        "source": "src-bruessow-smallpox",
+        "consequence": false
+      },
+      {
+        "span": "6th century",
+        "action": "region.fill { lat: 34.6845, lon: 135.8048, radius_km: 500 }",
+        "caption": "Increased trade with China and Korea brings smallpox to Japan.",
+        "source": "src-cdc-smallpox",
+        "consequence": false
+      },
+      {
+        "span": "910",
+        "action": "region.fill { lat: 32.6475, lon: 54.5644, radius_km: 800 }",
+        "caption": "The Persian physician Rhazes writes the clearest early account, telling smallpox apart from measles.",
+        "source": "src-bruessow-smallpox",
+        "consequence": false
+      },
+      {
+        "span": "1518 / 1520",
+        "action": "region.fill { lat: 19.3208, lon: -99.1515, radius_km: 1500 }",
+        "caption": "Carried from Europe, smallpox strikes the Aztec and Inca states with epidemics of apocalyptic scale.",
+        "source": "src-bruessow-smallpox",
+        "consequence": true
+      },
+      {
+        "span": "1700 / 1799",
+        "action": "numbers.counter { range: [400000, 400000], lat: 51, lon: 10 }",
+        "caption": "In Europe, smallpox kills about 400,000 people a year; a third of survivors go blind.",
+        "source": "src-riedel-2005",
+        "consequence": false
+      },
+      {
+        "span": "1721",
+        "action": "pulse { lat: 51.5074, lon: -0.1278, radius_km: 40 }",
+        "caption": "Variolation, long practised in Africa, India and China, reaches London via Istanbul with Lady Mary Wortley Montagu.",
+        "source": "src-riedel-2005",
+        "consequence": false
+      },
+      {
+        "span": "1796",
+        "action": "pulse { lat: 51.6914, lon: -2.4585, radius_km: 20 }",
+        "caption": "Edward Jenner inoculates James Phipps with cowpox and shows it protects against smallpox.",
+        "source": "src-cdc-smallpox",
+        "consequence": false
+      },
+      {
+        "span": "1967 / 1977",
+        "action": "pulse { lat: 1.7148, lon: 44.7699, radius_km: 200 }",
+        "caption": "WHO's intensified campaign clears Latin America, then Asia, and closes in on Somalia for the last stand.",
+        "source": "src-who-smallpox",
+        "consequence": false
+      },
+      {
+        "span": "1980-05-08",
+        "action": "pulse { lat: 46.2018, lon: 6.1466, radius_km: 20 }",
+        "caption": "The World Health Assembly declares the world free of smallpox, the first disease eradicated.",
         "source": "src-cdc-smallpox",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "Pustules on the mummy of Ramses V, who died in 1157 BCE, are the earliest physical sign of smallpox. The disease spread with trade and conquest, devastating the Aztec and Inca states in 1518–1520; in 18th-century Europe it killed 400,000 people a year. Variolation, practised in Africa, India and China, reached England in 1721, and Jenner's cowpox vaccine followed in 1796. A WHO campaign ended smallpox, declared eradicated in 1980.",
+  "what": "Smallpox was an acute contagious disease caused by the variola virus, fatal in up to 30 percent of cases. Its origin is unknown. Smallpox-like rashes on Egyptian mummies suggest that it has existed for at least 3,000 years, and the earliest material evidence is the mummy of Pharaoh Ramses V, who died in 1157 BCE. The first unmistakable medical descriptions come from the Chinese physician Ko Hung around 340 CE, from writers in India and the Mediterranean around 600 CE and, most clearly, from the Persian physician Rhazes around 910 CE. Ancient DNA has revealed a now-extinct clade of the virus circulating in the Viking Age, while no older human remains in Eurasia or the Americas have yielded variola sequences. Trade and conquest carried the disease: increased contact with China and Korea brought it to Japan in the 6th century, Portuguese occupation brought it to parts of western Africa in the 15th, and European settlers carried it to the Americas, where the densely populated Aztec and Inca states suffered epidemics of apocalyptic dimensions between 1518 and 1520, and in the 18th century to Australia. In 18th-century Europe, smallpox killed about 400,000 people a year, and a third of survivors went blind. Variolation, deliberate infection with material from smallpox sores, was practised in Africa, India and China long before it reached Europe from Istanbul; Lady Mary Wortley Montagu had her daughter inoculated in London in 1721. In 1796 Edward Jenner inoculated eight-year-old James Phipps with cowpox and showed that it protected against smallpox. The World Health Organization began an eradication plan in 1959 and intensified it in 1967; the last natural case was reported in 1977, and on 8 May 1980 the World Health Assembly declared the world free of smallpox.",
+  "how": "Smallpox spread from person to person and had no animal reservoir, so it moved with people along trade routes, armies and colonial voyages, striking hardest in populations that had never met it. Survivors were immune, which inspired variolation: scratching material from a pustule into the skin or inhaling it, which usually caused a milder illness and fewer deaths than natural infection. Jenner noticed that milkmaids who had caught cowpox were protected, and inoculating cowpox, from the Latin vacca for cow, gave the method its name, vaccination. The WHO campaign combined vaccination with surveillance; its multinational teams wiped out smallpox in Latin America within four years of 1967, then in Asia, and closed in on Somalia for 'the last stand'.",
+  "why_it_matters": "Smallpox was one of the great killers of human history, killing up to three in ten of those infected and, in 18th-century Europe alone, some 400,000 people a year. Its arrival in the Americas brought catastrophic epidemics to the Aztec and Inca states, shaping the European conquest. The struggle against it gave medicine two of its most important ideas: variolation, an early form of deliberate immunisation, and Jenner's vaccination, the basis of every later vaccine. Its global eradication, certified by an independent commission in December 1979 and declared by the World Health Assembly in 1980, remains the first and only human disease wiped out by deliberate effort. Without vaccination, smallpox would still be killing and blinding millions.",
+  "who": [
+    {
+      "name": "People infected by smallpox",
+      "role": "Victims of a disease fatal in up to 30% of cases",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Ramses V",
+      "role": "Pharaoh whose mummy is the earliest material evidence of smallpox",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ko Hung and Rhazes",
+      "role": "Physicians who gave early clear descriptions of smallpox",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Lady Mary Wortley Montagu",
+      "role": "Championed variolation in England",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Edward Jenner",
+      "role": "Showed that cowpox inoculation protects against smallpox (1796)",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "World Health Organization",
+      "role": "Led the global eradication campaign (1959–1980)",
+      "type": "organization",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "case_fatality",
+      "label": "Case fatality of smallpox",
+      "low": 0,
+      "high": 30,
+      "unit": "percent (up to)",
+      "estimate": true,
+      "as_of": "WHO",
+      "source": "src-who-smallpox",
+      "note": "'Fatal in up to 30% of cases'."
+    },
+    {
+      "field": "europe_annual_deaths_18c",
+      "label": "Annual smallpox deaths in 18th-century Europe",
+      "low": 400000,
+      "high": 400000,
+      "unit": "people a year",
+      "estimate": true,
+      "as_of": "18th century",
+      "source": "src-riedel-2005",
+      "note": "A third of survivors went blind."
+    },
+    {
+      "field": "cases_1959_1974",
+      "label": "Smallpox cases reported to WHO each year, 1959–1974",
+      "low": 30000,
+      "high": 200000,
+      "unit": "cases a year",
+      "estimate": true,
+      "as_of": "1959–1974",
+      "source": "src-bruessow-smallpox",
+      "note": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Harald Brüssow (2023)",
+      "account": "Ancient DNA finds no variola in human remains older than the Viking Age, which sits uneasily with older textual and mummy evidence; the disease's early history remains uncertain.",
+      "sources": [
+        "src-bruessow-smallpox"
+      ]
+    },
+    {
+      "holder": "Stefan Riedel (2005)",
+      "account": "Variolation was likely practised in Africa, India and China long before the 18th century, so Jenner built on older practice.",
+      "sources": [
+        "src-riedel-2005"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Variola",
+      "language": "la",
+      "transliteration": null,
+      "period": "medieval onward"
+    }
+  ],
+  "layers": [
+    "disease"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Smallpox (variola) virus particles, transmission electron micrograph (CDC)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Smallpox_virus_virions_TEM_PHIL_1849.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Smallpox_virus_virions_TEM_PHIL_1849.JPG",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "CDC / Dr. Fred Murphy; Sylvia Whitfield",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Edward Jenner vaccinating a boy, oil painting by E.-E. Hillemacher (Wellcome Collection)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Eugène Ernest Hillemacher (Wellcome Collection)",
+      "verified": true
+    }
+  ]
 }

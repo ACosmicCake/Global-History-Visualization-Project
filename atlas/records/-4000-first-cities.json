@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "needs_review",
   "id": "-4000-first-cities",
   "kind": "process",
   "title": "The first cities",
-  "summary": "An urban way of life developed in southern Mesopotamia starting in the 4th millennium BCE. Uruk, Ur, Nippur and Lagash were among the places where, for the first time in human history, large numbers of people came to live together in cities. They grew in the marshy delta of the Tigris and Euphrates, and depended on exchange with the highlands for metals, timber and stone.",
+  "summary": "In the 4th millennium BCE, people in southern Mesopotamia began living together in cities for the first time. Uruk, Ur, Nippur and Lagash grew in the Tigris–Euphrates delta, trading textiles for highland metal, timber and stone. Cities later arose independently elsewhere.",
   "when": {
     "start": {
       "year": -3999
@@ -24,14 +23,19 @@
     },
     "as_recorded": [
       {
-        "calendar": "Archaeological period, conventional BCE",
-        "value": "4th millennium BCE",
+        "calendar": "BCE",
+        "value": "the development of an urban lifeway starting in the 4th millennium BCE",
         "source": "src-penn-pittman2018"
       },
       {
-        "calendar": "BCE (UNESCO evaluation)",
+        "calendar": "BCE",
         "value": "between the 4th and the 3rd millennium BCE",
         "source": "src-unesco-1481"
+      },
+      {
+        "calendar": "B.C.",
+        "value": "the Uruk state, which emerged around 3500 B.C. with its capital at the site of Uruk, an occupation of 200 ha",
+        "source": "src-spencer2010"
       }
     ],
     "display": "c. 4000–3000 BCE (4th millennium BCE)"
@@ -47,8 +51,10 @@
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-pleiades-uruk"
-    ]
+      "src-pleiades-uruk",
+      "src-osm-uruk"
+    ],
+    "historical_geography_source": "src-unesco-1481"
   },
   "regions": [
     "western_asia"
@@ -60,7 +66,7 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "The rise of the first cities marked the urban revolution in human history, inventing centralized administration, specialized labor, monumental architecture, and writing that defined subsequent civilized societies."
+    "justification": "The rise of the first cities marked the urban revolution in human history, inventing centralized administration, specialized labor, monumental architecture, and writing that defined subsequent civilized societies (R4 D4 T4 L3)."
   },
   "confidence": "established",
   "audience_note": null,
@@ -84,6 +90,19 @@
     {
       "id": "place-ahwar-of-southern-iraq",
       "type": "related"
+    },
+    {
+      "id": "-3200-origin-of-the-state",
+      "type": "contemporary"
+    },
+    {
+      "id": "-3300-invention-of-writing",
+      "type": "caused",
+      "because": "Writing and scribes appeared to support the urban textile economy of southern Mesopotamia."
+    },
+    {
+      "id": "-6000-invention-of-irrigation",
+      "type": "related"
     }
   ],
   "sources": [
@@ -98,9 +117,15 @@
       "class": "museum",
       "opened": true,
       "supports": [
-        "when",
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
         "when.as_recorded",
-        "summary"
+        "who",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -114,10 +139,11 @@
       "class": "government",
       "opened": true,
       "supports": [
-        "when",
+        "what",
+        "why_it_matters",
         "when.as_recorded",
-        "where.historical_name",
-        "summary"
+        "where.historical_geography_source",
+        "animation"
       ]
     },
     {
@@ -134,11 +160,161 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-spencer2010",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2867764/",
+      "title": "Territorial expansion and primary state formation",
+      "publisher": "Proceedings of the National Academy of Sciences (via PubMed Central)",
+      "author": "Charles S. Spencer",
+      "date_published": "2010",
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "card",
+        "what",
+        "why_it_matters",
+        "when.as_recorded",
+        "numbers.uruk_area",
+        "numbers.monte_alban_area",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco-1405",
+      "url": "https://whc.unesco.org/en/list/1405/",
+      "title": "Neolithic Site of Çatalhöyük",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-un-urbanization",
+      "url": "https://www.un.org/development/desa/en/news/population/2018-revision-of-world-urbanization-prospects.html",
+      "title": "68% of the world population projected to live in urban areas by 2050, says UN",
+      "publisher": "United Nations Department of Economic and Social Affairs",
+      "author": null,
+      "date_published": "2018-05-16",
+      "accessed": "2026-12-04",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers.urban_share_2018",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-uruk",
+      "url": "https://nominatim.openstreetmap.org/search?q=Warka%2C%20Iraq&format=json&limit=1",
+      "title": "Warka, Iraq (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-catalhoyuk",
+      "url": "https://nominatim.openstreetmap.org/search?q=%C3%87atalh%C3%B6y%C3%BCk&format=json&limit=1",
+      "title": "Çatalhöyük (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-nippur",
+      "url": "https://nominatim.openstreetmap.org/search?q=Nippur&format=json&limit=1",
+      "title": "Nippur (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-eridu",
+      "url": "https://nominatim.openstreetmap.org/search?q=Abu%20Shahrain&format=json&limit=1",
+      "title": "Abu Shahrain (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-mohenjo",
+      "url": "https://nominatim.openstreetmap.org/search?q=Mohenjo-daro&format=json&limit=1",
+      "title": "Mohenjo-daro (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-erlitou",
+      "url": "https://nominatim.openstreetmap.org/search?q=Erlitou&format=json&limit=1",
+      "title": "Erlitou (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-montealban",
+      "url": "https://nominatim.openstreetmap.org/search?q=Monte%20Alb%C3%A1n&format=json&limit=1",
+      "title": "Monte Albán (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-01",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Cities later arose independently elsewhere, and some early towns are older but smaller. The pin marks Uruk, one of several cities.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Least sure of: the closing counterfactual is a general judgement; the Penn Museum article is a magazine essay by a specialist rather than a peer-reviewed paper (scholarly backing comes from Spencer 2010). Lagash has no reliable coordinates in OpenStreetMap, so it is named but not pinned in the sequence. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
+  "author": "historian-agent:claude-outline-gap5",
+  "updated": "2026-12-01",
   "published_at": "2026-11-05T04:35:15.551Z",
   "changelog": [
     {
@@ -148,24 +324,207 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 90,
     "beats": [
       {
-        "span": "-3999",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "An urban way of life developed in southern Mesopotamia starting in the 4th millennium BCE.",
-        "source": "src-penn-pittman2018"
+        "span": "7400 BCE / 6200 BCE",
+        "action": "pulse { lat: 37.6668, lon: 32.8253, radius_km: 20 }",
+        "caption": "Long before cities, Çatalhöyük packs houses back to back with no streets, entered through the roofs.",
+        "source": "src-unesco-1405",
+        "consequence": false
       },
       {
-        "span": "-3000",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Uruk, Ur, Nippur and Lagash were among the places where, for the first time in human history, large numbers of people came to live together in cities.",
+        "span": "4000 BCE / 3000 BCE",
+        "action": "region.fill { lat: 31.3234, lon: 45.6391, radius_km: 250 }",
+        "caption": "In the marshy Tigris–Euphrates delta, Uruk, Ur, Nippur and Lagash gather people together: the first cities.",
+        "source": "src-penn-pittman2018",
+        "consequence": false
+      },
+      {
+        "span": "3500 BCE",
+        "action": "pulse { lat: 31.3234, lon: 45.6391, radius_km: 20 }",
+        "caption": "Uruk spreads over 200 hectares, with large temples and administrative buildings at its heart.",
+        "source": "src-spencer2010",
+        "consequence": false
+      },
+      {
+        "span": "3500 BCE / 3000 BCE",
+        "action": "pulse { lat: 32.1261, lon: 45.2309, radius_km: 100 }",
+        "caption": "Farmers, fishers and herders feed the cities; weavers make cloth on a scale far beyond local need.",
+        "source": "src-penn-pittman2018",
+        "consequence": false
+      },
+      {
+        "span": "3200 BCE / 3000 BCE",
+        "action": "region.fill { lat: 31.3234, lon: 45.6391, radius_km: 1200 }",
+        "caption": "Cloth is traded to the highlands for copper, carnelian and lapis lazuli; writing appears to manage it all.",
         "source": "src-penn-pittman2018",
         "consequence": true
+      },
+      {
+        "span": "3000 BCE",
+        "action": "pulse { lat: 30.8173, lon: 45.9958, radius_km: 40 }",
+        "caption": "Uruk, Ur and Eridu stand as cities of the Sumerian urban world that grows into the 3rd millennium.",
+        "source": "src-unesco-1481",
+        "consequence": false
+      },
+      {
+        "span": "2500 BCE / 1900 BCE",
+        "action": "pulse { lat: 27.3253, lon: 68.1349, radius_km: 40 }",
+        "caption": "Independently, Indus cities rise: Mohenjo-daro covers some 200 hectares and Harappa at least 100.",
+        "source": "src-spencer2010",
+        "consequence": false
+      },
+      {
+        "span": "1800 BCE / 1500 BCE",
+        "action": "pulse { lat: 34.6833, lon: 112.6887, radius_km: 40 }",
+        "caption": "In China, Erlitou grows to 300 hectares.",
+        "source": "src-spencer2010",
+        "consequence": false
+      },
+      {
+        "span": "300 BCE / 100 BCE",
+        "action": "pulse { lat: 17.0457, lon: -96.7683, radius_km: 40 }",
+        "caption": "In Mexico, Monte Albán reaches 442 hectares and perhaps 10,000–20,000 people.",
+        "source": "src-spencer2010",
+        "consequence": false
+      },
+      {
+        "span": "2018",
+        "action": "region.fill { radius_km: 20000 }",
+        "caption": "Today 55 percent of the world's people live in urban areas, projected to reach 68 percent by 2050.",
+        "source": "src-un-urbanization",
+        "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "For most of history people lived in villages and hamlets. In southern Mesopotamia in the 4th millennium BCE, Uruk, Ur, Nippur and Lagash drew large numbers of people together. Uruk covered 200 hectares by about 3500 BCE. Farmers, fishers and herders fed them; textile workers turned out cloth on a vast scale, traded to the highlands for copper, timber and stone. Writing was invented to manage it. Cities later appeared independently in the Indus Valley, China and the Americas.",
+  "what": "The first cities grew in southern Mesopotamia, in the marshy delta of the Tigris and Euphrates, starting in the 4th millennium BCE. Uruk (ancient Warka), Ur, Nippur and Lagash were among the places where, for the first time in human history, large numbers of people came to live close together. Earlier settlements could be large: Çatalhöyük in Anatolia, occupied from 7400 to 6200 BCE, was a dense cluster of houses with no streets, entered through the roofs. But the Mesopotamian centres were cities of a new kind. Uruk, capital of the earliest state, covered about 200 hectares by around 3500 BCE, with several large temples and administrative buildings. The cities' food came from fish and birds of the rivers and marshes and from abundant harvests of grain, vegetables and fruit from nearby farming hamlets, while the uplands on either side supported huge flocks of sheep and goats. Large numbers of textile specialists made far more cloth than the cities needed, and by the end of the 4th millennium textiles were southern Mesopotamia's most important manufactured commodity. Because the delta lacked metals, hard timber and colourful stone, the cities exchanged cloth, foods and ointments with highland peoples for copper, carnelian and lapis lazuli. Writing and scribes appeared to support this economy. Cities arose later, and independently, in other regions: in the Indus Valley, where Mohenjo-daro covered some 200 hectares and Harappa at least 100 in 2500–1900 BCE; in China at Erlitou, 300 hectares, in 1800–1500 BCE; and in Mexico at Monte Albán, which reached 442 hectares by 300–100 BCE.",
+  "how": "Cities grew where farming produced a reliable surplus and where people could be organised to share it. In southern Mesopotamia the alluvial land only needed water to yield more food than farmers needed, and rivers and marshes added fish, birds and reeds for building and boats. Specialists who did not farm, such as weavers, scribes and temple staff, could then live in town. Because the delta lacked metals and stone, cities depended on long-distance exchange with the highlands, using surplus textiles and foods as the goods of trade. Managing workers, rations and trade encouraged new tools: cylinder seals marked and protected goods, and writing recorded the economy. Temples and administrative buildings at the centre of each city housed the institutions that ran it.",
+  "why_it_matters": "The first cities created a new way of life that most of humanity now shares. By concentrating people, they made possible specialised crafts, long-distance trade, monumental temples and, through the need to keep records, writing itself; the cities of Uruk, Ur and Eridu are the relict remains of the Sumerian urban world. Mesopotamia's urban economy tied the lowlands to distant highlands through exchange, and the city became the seat of the first states. Similar cities later grew up independently in the Indus Valley, China and Mesoamerica. Today 55 percent of the world's people live in urban areas, a share the United Nations projects will reach 68 percent by 2050. Had people not first gathered into cities, the institutions of civilisation, from bureaucracy to written literature, would not have developed as they did.",
+  "who": [
+    {
+      "name": "People of Uruk, Ur, Nippur and Lagash",
+      "role": "First large urban populations",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Textile workers",
+      "role": "Specialists who produced cloth for local use and trade",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Farmers, fishers and herders of the delta and uplands",
+      "role": "Fed the cities",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Scribes",
+      "role": "Kept the records of the urban economy",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "uruk_area",
+      "label": "Area of Uruk around 3500 BCE",
+      "low": 200,
+      "high": 200,
+      "unit": "hectares",
+      "estimate": true,
+      "as_of": "c. 3500 BCE",
+      "source": "src-spencer2010",
+      "note": "Single figure given by Spencer."
+    },
+    {
+      "field": "monte_alban_area",
+      "label": "Area of Monte Albán, Late Monte Albán I",
+      "low": 442,
+      "high": 442,
+      "unit": "hectares",
+      "estimate": true,
+      "as_of": "300–100 BCE",
+      "source": "src-spencer2010",
+      "note": "Population estimated at 10,200–20,400."
+    },
+    {
+      "field": "urban_share_2018",
+      "label": "Share of the world's population living in urban areas",
+      "low": 55,
+      "high": 55,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "2018",
+      "source": "src-un-urbanization",
+      "note": "Projected 68% by 2050."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Holly Pittman (Penn Museum, Expedition)",
+      "account": "Interaction with the highlands was fundamental to the urban way of life: the lowland cities needed highland metals, timber and stone, paid for chiefly in textiles.",
+      "sources": [
+        "src-penn-pittman2018"
+      ]
+    },
+    {
+      "holder": "Charles S. Spencer (PNAS, 2010)",
+      "account": "Uruk's growth as a city went with the rise of state administration and territorial expansion.",
+      "sources": [
+        "src-spencer2010"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Urban revolution (Mesopotamia)",
+      "language": "en",
+      "transliteration": null,
+      "period": "4th millennium BCE"
+    }
+  ],
+  "layers": [
+    "cities",
+    "economy"
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Remains of Uruk at Warka, Iraq (aerial photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Uruk_Archaeological_site_at_Warka.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Uruk_Archaeological_site_at_Warka.jpg",
+      "license": "OGL v1.0",
+      "license_url": "http://NationalArchives.gov.uk/doc/open-government-licence/version/1/",
+      "credit": "SAC Andy Holmes (RAF)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The ziggurat of Ur, a later 3rd-millennium monument (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ancient_ziggurat_at_Ali_Air_Base_Iraq_2005.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "credit": "Hardnfast (English Wikipedia)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Çatalhöyük, an earlier dense Neolithic settlement in Anatolia (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/%C3%87atalh%C3%B6y%C3%BCk%2C_7400_BC%2C_Konya%2C_Turkey_-_UNESCO_World_Heritage_Site%2C_02.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%C3%87atalh%C3%B6y%C3%BCk,_7400_BC,_Konya,_Turkey_-_UNESCO_World_Heritage_Site,_02.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Murat Özsoy 1958 / Own work",
+      "verified": true
+    }
+  ],
+  "parent_reconciliation": "The figures here are site areas and a modern urban share; they do not overlap with counts in related records on Uruk."
 }

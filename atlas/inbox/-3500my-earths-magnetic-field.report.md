@@ -1,0 +1,8 @@
+- **id**: `-3500my-earths-magnetic-field`
+- **gate**: `PASS` (0 errors, 0 warnings; all 7 `numbers` entries passed `spotcheck.mjs`)
+- **status**: `needs_review`
+- **confidence**: `contested`
+- **sources opened**: 8 (Taylor et al. 2023 *Sci. Adv.* PDF via Oxford ORA; Tarduno et al. 2020 *PNAS* via PMC; Nichols et al. 2024 *JGR* via Univ. Vienna u:cris; Brenner et al. 2022 via NSF PAR; Univ. of Rochester; NASA Science; GeoNames 1021086; OpenStreetMap Nominatim)
+- **least sure of**: True onset age of the geodynamo (3.5 Ga Barberton undisputed vs. 3.7 Ga Isua vs. contested 4.2 Ga Jack Hills zircons).
+- **could not source**: Full paywalled text of Nichols et al. (2024) and Brenner et al. (2022) (used repository abstracts); `ox.ac.uk` news and `whc.unesco.org` returned bot/redirect blocks, so we used alternative open sources.
+- **prompt injection**: None observed in fetched web pages.

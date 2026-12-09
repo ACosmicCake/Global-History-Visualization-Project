@@ -1,0 +1,7 @@
+- **Record**: `-4400my-origin-of-earths-oceans` (`status`: `needs_review`)
+- **Gate result**: `PASS -4400my-origin-of-earths-oceans` (all checks passed, 0 warnings)
+- **Sources opened**: 10 (5 scholarly, 2 government, 1 dataset, 1 other/university news; all fetched and read, including PubMed E-utilities XML for Komiya et al. 1999 and Piani et al. 2020 because `pubmed.ncbi.nlm.nih.gov` returned HTTP 203 to automated fetch).
+- **Confidence**: `contested`
+- **Least sure of**: Exact timing of permanent global oceans (4.4–4.3 Ga from Jack Hills zircon oxygen isotopes vs. c. 3.8 Ga in NOAA condensation summary and Isua pillow lavas) and the relative share of endogenous accretion versus carbonaceous-chondrite delivery.
+- **Could not source**: Exact date of the unverified `W74/2-36` / `4,404 ± 8 Ma` claim from the outline's UW–Madison news URL (that page did not contain those figures, so they were removed and replaced with verified Wilde et al. / NASA / IUGS / PMC figures).
+- **Prompt-injection / web instructions**: None observed in fetched pages.

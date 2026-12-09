@@ -1,0 +1,7 @@
+- **Record ID**: `-7my-evolution-of-human-bipedalism`
+- **Gate Result**: `PASS -7my-evolution-of-human-bipedalism`
+- **Status / Confidence**: `needs_review` / `probable`
+- **Sources Opened**: 12 independent URLs fetched and read (Smithsonian Human Origins, Australian Museum, *PNAS* via Europe PMC API, *Science Advances* 2022 & 2026, *Nature* 2025, Paleobiology Database, GPlates Web Service).
+- **Least Sure Of**: Whether *Sahelanthropus tchadensis* (~7 Ma) was habitually bipedal or primarily quadrupedal/arboreal; the primary pin marks its TM 266 discovery site for a pan-African process.
+- **Could Not Source / Workarounds**: `pmc.ncbi.nlm.nih.gov` returned a reCAPTCHA and UNESCO returned 403; worked around via Europe PMC REST API and Paleobiology Database API. Earlier draft's `7.04 ± 0.18 Ma` was replaced with the abstract-verified `6.8–7.2 Ma` bracket.
+- **Prompt Injection**: None detected in any fetched web page.

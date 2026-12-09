@@ -1,0 +1,7 @@
+- **Record**: `-4200my-last-universal-common-ancestor` (`status: needs_review`)
+- **Gate result**: `PASS -4200my-last-universal-common-ancestor` (all `spotcheck.mjs` checks passed)
+- **Sources opened**: 5 independent sources across 4 distinct publishers (Moody et al. 2024 in *Nature Ecology & Evolution* via PMC; Betts et al. 2018 in *Nature Ecology & Evolution* via PMC; Weiss et al. 2018 in *PLOS Genetics*; *Stanford Encyclopedia of Philosophy* "Life"; University of Bristol press release)
+- **Confidence**: `probable`
+- **Least sure of**: LUCA's exact metabolic and genomic complexity (~2,600 proteins in Moody et al. 2024 vs. 355 LGT-filtered clusters in Weiss et al. 2018) and whether it inhabited submarine hydrothermal vents or surface environments; global `(0, 0)` coordinates are a placeholder.
+- **Could not source**: No direct fossils or preserved geographic site exist for LUCA; Woese (1998) PNAS PMC full text returned a minimal stub page, so Woese's progenote model was cited via Weiss et al. (2018) and SEP.
+- **Prompt-injection / web instructions**: None observed in any fetched source.
