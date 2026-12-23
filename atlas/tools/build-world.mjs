@@ -22,7 +22,7 @@
 // has changed it, the map as drawn comes back. Nothing is added that the map doesn't have. This reads viewer/paleo/fossils.json, if it's there.
 //
 // Usage: node atlas/tools/build-world.mjs <PaleoDEMS_long_lat_elev_csv_v2.zip> <cache folder>
-// The cache folder keeps the service's answers. It needs merdith-morph.json from viewer/paleo/build_morph.mjs, and merdith-boundaries.json from atlas/tools/build-plates.mjs.
+// The cache folder keeps the service's answers. It needs cao-morph.json from viewer/paleo/build_morph.mjs, and cao-boundaries.json from atlas/tools/build-plates.mjs.
 // Afterwards run atlas/tools/build-fossils.mjs, which uses morph.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -31,7 +31,7 @@ import { ROOT } from './lib.mjs';
 
 const [zipFile, cacheDir] = process.argv.slice(2);
 if (!zipFile || !cacheDir) { console.error('usage: build-world.mjs <zip> <cache folder>'); process.exit(1); }
-const VIEWER = path.resolve(ROOT, '..', 'viewer'), GWS = 'https://gws.gplates.org', W = 360, H = 180, COLS = 11, STEP = 5, MAX = 540, FRAMES = MAX / STEP + 1, BLEND_FROM = 580, BLEND_TO = 680, FLOW_MAX = 16, OLD_STEP = 10, OLDEST = 1000;
+const VIEWER = path.resolve(ROOT, '..', 'viewer'), GWS = 'https://gws.gplates.org', W = 360, H = 180, COLS = 11, STEP = 5, MAX = 540, FRAMES = MAX / STEP + 1, BLEND_FROM = 580, BLEND_TO = 680, FLOW_MAX = 16, OLD_STEP = 10, OLDEST = 1800;
 const rad = d => (d * Math.PI) / 180, deg = r => (r * 180) / Math.PI;
 const xyz = ([lon, lat]) => [Math.cos(rad(lat)) * Math.cos(rad(lon)), Math.cos(rad(lat)) * Math.sin(rad(lon)), Math.sin(rad(lat))];
 const ll = u => [deg(Math.atan2(u[1], u[0])), deg(Math.asin(Math.max(-1, Math.min(1, u[2]))))];
@@ -88,10 +88,10 @@ function writePng(name, data, w, h, channels) {
 }
 
 // ---------- today's land, from the coastlines, and each cell's plate in each model
-const merdith = JSON.parse(fs.readFileSync(path.join(cacheDir, 'merdith-morph.json'), 'utf8'));
+const deep = JSON.parse(fs.readFileSync(path.join(cacheDir, 'cao-morph.json'), 'utf8'));
 const cellOf = (x, y) => [-180 + x + 0.5, 90 - y - 0.5];
 const near = new Uint8Array(W * H), rock = new Int16Array(W * H).fill(-1);
-for (const r of merdith.rings) {
+for (const r of deep.rings) {
   const xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   for (let y = 0; y < H; y++) { const lat = 90 - y - 0.5; if (lat < y0 || lat > y1) continue;
     for (let x = 0; x < W; x++) { const lon = -180 + x + 0.5; if (lon < x0 || lon > x1) continue;
@@ -142,7 +142,7 @@ for (const t of wanted) {
   fs.writeFileSync(cacheFile, JSON.stringify(cache));
 }
 const pmAt = (i, t) => (t === 0 ? IDENT : cache.rot[t]?.[i] || null);
-const mdAt = (k, t) => { const q = merdith.plates[k].q[t / merdith.step]; return q ? quatMatrix(q) : null; };
+const mdAt = (k, t) => { const q = deep.plates[k].q[t / deep.step]; return q ? quatMatrix(q) : null; };
 
 // ---------- the rotation table: one entry per pairing of a PALEOMAP plate and a Merdith plate
 const pairs = new Map(), gridPlate = new Int32Array(W * H).fill(-1), table = [];
@@ -154,7 +154,7 @@ cells.forEach((c, k) => {
 });
 // Neither model reconstructs everything at every age: only about 60 of PALEOMAP's 210 plates here go past 600 Ma, and few of Merdith's terranes reach 1,000 Ma. A plate without its own
 // rotation at some age rides with the nearest plate that has one, keeping its place, so land doesn't freeze, tear or vanish.
-const times = []; for (let t = 0; t <= 1000; t += 10) times.push(t);
+const times = []; for (let t = 0; t <= OLDEST; t += 10) times.push(t);
 const qmul = (a, b) => [a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3], a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2], a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1], a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]];
 const qinv = q => [q[0], -q[1], -q[2], -q[3]];
 const centres = table.map(() => [0, 0, 0]); cells.forEach(c => { const id = gridPlate[c]; if (id < 0) return; const d = xyz(cellOf(c % W, Math.floor(c / W))), e = centres[id]; e[0] += d[0]; e[1] += d[1]; e[2] += d[2]; }); centres.forEach((c, i) => { centres[i] = unit(c); });
@@ -198,14 +198,14 @@ console.log('rotations borrowed from a neighbour:', riding, 'of', table.length *
   console.log('steps over', LIMIT, 'degrees:', before, 'before easing,', after, 'after');
 }
 const tableAt = (id, t) => { const q = table[id].q[t / 10]; return q ? quatMatrix(q) : null; };
-const rings = merdith.rings.map(r => {
+const rings = deep.rings.map(r => {
   const votes = new Map(); for (const [lon, lat] of r.pts) { const id = gridPlate[Math.min(H - 1, Math.floor(90 - lat)) * W + Math.min(W - 1, Math.floor(lon + 180))]; if (id >= 0) votes.set(id, (votes.get(id) || 0) + 1); }
   return { p: votes.size ? [...votes.entries()].sort((a, b) => b[1] - a[1])[0][0] : -1, pts: r.pts };
 }).filter(r => r.p >= 0);
 const rle = []; for (let i = 0; i < gridPlate.length;) { let j = i; while (j < gridPlate.length && gridPlate[j] === gridPlate[i]) j++; rle.push(gridPlate[i], j - i); i = j; }
 fs.writeFileSync(path.join(VIEWER, 'paleo', 'morph.json'), JSON.stringify({
-  model: `PALEOMAP to ${BLEND_FROM} Ma, turning into MERDITH2021 by ${BLEND_TO} Ma`, step: 10, max: 1000, times,
-  citation: 'Scotese 2016 PALEOMAP PaleoAtlas for GPlates; Merdith et al. 2021, Earth-Science Reviews 214, 103477; rotations derived from points reconstructed by the GPlates Web Service (gws.gplates.org), EarthByte Group, University of Sydney',
+  model: `PALEOMAP to ${BLEND_FROM} Ma, turning into CAO2024 by ${BLEND_TO} Ma`, step: 10, max: OLDEST, times,
+  citation: 'Scotese 2016 PALEOMAP PaleoAtlas for GPlates; Cao et al. 2024, Earth’s tectonic and plate boundary evolution over 1.8 billion years, Geoscience Frontiers 15, 101922; rotations derived from points reconstructed by the GPlates Web Service (gws.gplates.org), EarthByte Group, University of Sydney',
   plates: table.map(e => ({ pid: e.pid, q: e.q.map(q => q && q.map(v => Math.round(v * 1e4) / 1e4)) })), rings, grid: rle,
 }));
 console.log('rotations:', table.length, 'plate pairings;', rings.length, 'rings; morph.json', (fs.statSync(path.join(VIEWER, 'paleo', 'morph.json')).size / 1e6).toFixed(2), 'MB');
@@ -333,7 +333,7 @@ const putFrame = (k, img) => { const ox = (k % COLS) * W, oy = Math.floor(k / CO
 }
 // MERDITH2021 only reconstructs rock it has evidence for at each age. Going back, rock it doesn't have yet retreats toward the rock that lasts: the farthest goes first, from 540 Ma at the earliest since
 // the maps show it until then, and what touches a surviving continent goes last, 90 million years later. Read forward, continents grow outward as terranes join them. Nothing vanishes all at once.
-const rockOldest = cells.map(c => { const q = rock[c] >= 0 ? merdith.plates[rock[c]].q : null; if (q) for (let i = q.length - 1; i >= 0; i--) if (q[i]) return i * merdith.step; return 0; });
+const rockOldest = cells.map(c => { const q = rock[c] >= 0 ? deep.plates[rock[c]].q : null; if (q) for (let i = q.length - 1; i >= 0; i--) if (q[i]) return i * deep.step; return 0; });
 const rockReach = new Float32Array(cells.length);
 {
   const steps = new Int16Array(W * H).fill(-1), queue = [];
@@ -418,10 +418,10 @@ console.log('fastest flow', fastest.toFixed(1), 'degrees per step');
 }
 
 // ---------- the boundaries, carried across by the rotations of the nearest rock
-const src = JSON.parse(fs.readFileSync(path.join(cacheDir, 'merdith-boundaries.json'), 'utf8')), rockSamples = [];
+const src = JSON.parse(fs.readFileSync(path.join(cacheDir, 'cao-boundaries.json'), 'utf8')), rockSamples = [];
 const seen = new Set();
 cells.forEach((c, k) => { const x = c % W, y = Math.floor(c / W), id = gridPlate[c]; if (id < 0 || rock[c] < 0) return; if ((x % 4 === 0 && y % 4 === 0) || !seen.has(id)) { seen.add(id); rockSamples.push({ dir: rockDirs[k], id, plate: rock[c] }); } });
-const out = { model: 'MERDITH2021, carried onto the positions in morph.json', step: src.step, frames: [] };
+const out = { model: 'CAO2024, carried onto the positions in morph.json', step: src.step, frames: [] };
 // The two models don't agree everywhere, so some boundaries land in the middle of a continent on these maps. A boundary is cut where it runs over land higher than the coast's edge, leaving
 // the parts in the sea and along the coasts.
 const worldAt = t => (t <= MAX ? soft[t / STEP] : oldWorlds[(t - MAX) / OLD_STEP - 1]);
