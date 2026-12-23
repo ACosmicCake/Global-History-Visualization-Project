@@ -1,11 +1,11 @@
 // The address bar: the date, scale, the card on top of the drawer and the tour live in the hash, so a link restores the
 // view; each card opened is a history entry, so Back steps back through the drawer.
-import { EARTH, LEVELS, NOW, range } from './time.js';
+import { EARTH, LEVELS, NOW } from './time.js';
 import { DEFAULT_T, state } from './state.js';
 import { loadTours } from './tours.js';
 import { customTour } from './mytour.js';
 import { $, show } from './dom.js';
-import { dataReady, jumpTo, levelFor, render, setLevel } from './main.js';
+import { dataReady, jumpTo, levelFor, render, setLevel, setSpan } from './main.js';
 import { cardFromHash, cardHash, drawerOpen, restoreStack, setWriter, snapshotFor, stamp } from './drawer.js';
 
 // ---------- the address bar: #t=1945&l=modern&r=<record id>&tour=<id>, or v=<list>&… for a card that is not a record.
@@ -20,9 +20,11 @@ export function stateHash() {
   const h = new URLSearchParams(),
     level = LEVELS[state.level].key;
   const card = cardHash();
-  if (card.length || state.t !== DEFAULT_T || level !== 'civilization') {
+  const zoomed = Math.abs(state.span / LEVELS[state.level].span - 1) > 0.01; // the clock zoomed between two scales' spans
+  if (card.length || state.t !== DEFAULT_T || level !== 'civilization' || zoomed) {
     h.set('t', String(+state.t.toPrecision(7)));
     h.set('l', level);
+    if (zoomed) h.set('z', String(+state.span.toPrecision(4)));
   }
   for (const [k, v] of card) h.set(k, v);
   if (state.tour) h.set('tour', state.tour.id);
@@ -41,7 +43,7 @@ export function writeURL(push, entry = history.state) {
   if (restoring) return;
   const h = stateHash();
   try {
-    localStorage.setItem('atlas.last', JSON.stringify({ t: state.t, l: LEVELS[state.level].key })); // where a visit with no link resumes
+    localStorage.setItem('atlas.last', JSON.stringify({ t: state.t, l: LEVELS[state.level].key, z: state.span })); // where a visit with no link resumes
   } catch {}
   if (push || h !== location.hash || entry !== history.state) history[push ? 'pushState' : 'replaceState'](entry, '', h || location.pathname + location.search);
 }
@@ -56,13 +58,15 @@ export async function applyHash() {
     r = h.get('r'),
     t = parseFloat(h.get('t')),
     l = LEVELS.findIndex(x => x.key === h.get('l')),
+    z = parseFloat(h.get('z')),
     tour = h.get('tour');
   restoring = true;
   try {
     if (!Number.isNaN(t)) state.t = Math.min(Math.max(t, EARTH), NOW + 1);
-    if (l >= 0) setLevel(l, true);
-    // a date with no scale (#t=1500) opens on a scale that reaches it, not on whichever scale was showing
-    else if (!Number.isNaN(t) && (state.t < range().from || state.t > range().to)) setLevel(levelFor(state.t), true);
+    if (z > 0) setSpan(Math.min(NOW - EARTH, Math.max(1, z)));
+    else if (l >= 0) setLevel(l);
+    // a date with no zoom (#t=1500) opens at the zoom of the scale it belongs to, not whichever was showing
+    else if (!Number.isNaN(t)) setLevel(levelFor(state.t));
     else render();
     if (tour === 'mine') {
       const stops = (h.get('stops') || '').split(',').filter(Boolean);
@@ -101,6 +105,7 @@ export function resumeLast() {
   const l = LEVELS.findIndex(x => x.key === last?.l);
   if (l < 0 || !Number.isFinite(last.t)) return false;
   state.t = Math.min(last.t, NOW + 1);
-  setLevel(l, true);
+  if (last.z > 0) setSpan(Math.min(NOW - EARTH, Math.max(1, last.z)));
+  else setLevel(l);
   return true;
 }

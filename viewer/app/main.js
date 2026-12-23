@@ -18,6 +18,7 @@ import {
   fmtYear,
   inLevel,
   minImportance,
+  levelForSpan,
   paleoOn,
   range,
   rankOf,
@@ -27,7 +28,7 @@ import {
 } from './time.js';
 import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
-import { PAUSE, PLAY, drawDensity, fadeTabs, slideRange, stopPlay, timer } from './timebar.js';
+import { PAUSE, PLAY, closeJump, drawDensity, stopPlay, timer, zoomBy } from './timebar.js';
 import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
 import { loadTours, startTour, tourPlaying } from './tours.js';
 import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
@@ -727,22 +728,15 @@ export function render() {
     globe.arcsData(arcs);
   }
 
-  const { from, to } = range();
-  const within = state.autoWhole
-    ? ` across ${LEVELS[state.level].name}`
-    : state.whole || LEVELS[state.level].key === 'event'
-      ? ''
-      : ` within ${fmtSpan((windowNow().to - windowNow().from) / 2)}`;
+  const { from, to } = range(),
+    event = LEVELS[state.level].key === 'event';
+  const within = state.autoWhole ? ' across the ruler' : event ? '' : ` within ${fmtSpan((windowNow().to - windowNow().from) / 2)}`;
   $('#now').innerHTML = `${esc(fmtYear(state.t))}<small>${pins.length} shown${esc(within)}</small>`;
-  $('#slider').setAttribute('aria-valuetext', fmtYear(state.t));
-  $('#t0').textContent = fmtYear(from, true);
-  $('#tm').textContent = LEVELS[state.level].key === 'event' ? '' : fmtYear((from + to) / 2, true);
-  $('#t1').textContent = LEVELS[state.level].key === 'event' ? fmtYear(to, true) : 'today';
-  if (!slideRange) $('#slider').value = Math.round(((state.t - from) / (to - from)) * 1000);
-  const full = NOW - EARTH,
-    left = (from - EARTH) / full,
-    width = Math.max((to - from) / full, 0.004);
-  Object.assign($('#context .win').style, { left: `${Math.min(left, 1 - width) * 100}%`, width: `${width * 100}%` });
+  $('#span').textContent = event ? `the year ${fmtYear(from)}` : `ruler: ${fmtSpan(to - from)}`;
+  $('#ruler').setAttribute('aria-valuetext', `${fmtYear(state.t)}, on a ruler of ${fmtSpan(to - from)}`);
+  $('#ruler').setAttribute('aria-valuenow', Math.round(((state.t - from) / (to - from)) * 1000));
+  $('#zoom-in').disabled = event;
+  $('#zoom-out').disabled = to - from >= NOW - EARTH - 1;
 
   const notice =
     state.paleoMa != null && -state.t / 1e6 > window.Space.PALEO_MAX
@@ -777,11 +771,11 @@ export function render() {
         : wholeNow() || !anyInLevel
           ? anyInLevel
             ? 'Zoom in to see smaller events here.'
-            : `No published records in the ${LEVELS[state.level].name.toLowerCase()} scale yet.`
+            : `Nothing recorded near ${fmtYear(state.t)} at this zoom. Zoom the clock out to see more.`
           : `Nothing recorded near ${fmtYear(state.t)} yet.`;
     if (pins.length === 0) renderNearest();
   }
-  show($('#empty-btn'), !period && !wholeNow() && anyInLevel);
+  show($('#empty-btn'), !period && to - from < NOW - EARTH - 1);
   renderVitals();
   drawDensity();
   gameTick();
@@ -790,32 +784,9 @@ export function render() {
 }
 
 function buildChrome() {
-  $('#levels').innerHTML = LEVELS.map((l, i) => `<button role="tab" data-i="${i}" tabindex="-1">${l.name}</button>`).join('');
-  // the scale tabs are one stop for Tab; the arrow keys, Home and End move between them
-  $('#levels').onkeydown = e => {
-    const n = LEVELS.length,
-      i = { ArrowRight: state.level + 1, ArrowLeft: state.level - 1, Home: 0, End: n - 1 }[e.key];
-    if (i == null) return;
-    e.preventDefault();
-    setLevel((i + n) % n);
-    $('#levels .on')?.focus();
-  };
-  $('#levels')
-    .querySelectorAll('button')
-    .forEach(b => {
-      b.onclick = () => setLevel(+b.dataset.i);
-    });
-  $('#levels')
-    .querySelectorAll('button')
-    .forEach(b => {
-      const from = LEVELS[+b.dataset.i].from;
-      if (from < -2e6) prefetchPaleo(b);
-      if (from < -10000) prefetchIceAge(b);
-    });
-  $('#context').innerHTML =
-    EONS.map(
-      e => `<div class="eon" style="flex:${e.to - e.from};background:${e.color}" title="${e.name} eon"><span>${e.name}</span></div>`,
-    ).join('') + '<div class="win"></div><div class="humans" title="Human history"></div>';
+  // deep time's data starts loading as soon as the visitor reaches for the zoom-out button
+  prefetchPaleo($('#zoom-out'));
+  prefetchIceAge($('#zoom-out'));
 }
 function buildLegend() {
   const counts = {};
@@ -888,32 +859,22 @@ function buildLegend() {
       };
     });
 }
-export function setLevel(i, keepT = false) {
-  state.level = i;
-  const { from, to } = range();
-  if (!keepT && LEVELS[i].key !== 'event') state.t = Math.min(Math.max(state.t, from), to);
-  $('#levels')
-    .querySelectorAll('button')
-    .forEach(b => {
-      const on = +b.dataset.i === i;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-selected', on);
-      b.tabIndex = on ? 0 : -1;
-    });
-  const tabs = $('#levels'),
-    on = tabs.querySelector('.on'); // keep the active scale visible when the tabs scroll (phones)
-  if (on && tabs.scrollWidth > tabs.clientWidth)
-    tabs.scrollTo({ left: on.offsetLeft - tabs.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
-  fadeTabs();
-  $('#time').classList.toggle('deep', i === 0);
+// Zoom the clock: the ruler's span in years. The scale in force follows from it (time.js), and with it which records
+// exist at this zoom. setLevel zooms to a scale's own span, for tours, sequences, links and the film.
+export function setSpan(span) {
+  state.span = span;
+  state.level = levelForSpan(span);
+  $('#time').classList.toggle('deep', state.level === 0);
   render();
+}
+export function setLevel(i) {
+  setSpan(LEVELS[i].span);
 }
 setInterval(() => {
   if (state.realSun) updateSky();
 }, 60000); // the real Sun keeps moving while the page sits still
 for (const [id, key] of [
   ['#borders', 'borders'],
-  ['#whole', 'whole'],
   ['#paths', 'paths'],
   ['#coastlines', 'coastlines'],
   ['#clouds', 'clouds'],
@@ -934,8 +895,8 @@ export function jumpTo(id) {
   const p = state.pins.find(x => x.id === id);
   if (!p) return;
   const lvl = Math.max(scaleIndex(p), p.start < -1e6 ? 0 : p.start < SCALE_START.civilization ? 3 : p.start < SCALE_START.modern ? 4 : 5);
-  state.t = Math.min(Math.max(p.start, range(lvl).from ?? p.start), NOW);
-  setLevel(Math.min(lvl, 5), true);
+  state.t = Math.min(Math.max(p.start, LEVELS[lvl].from ?? p.start), NOW);
+  setLevel(Math.min(lvl, 5));
 }
 // jump the time axis to a record's date, then open it in the drawer
 export async function goTo(id, opts) {
@@ -970,7 +931,7 @@ export function playSequence(r, onDone) {
     setTime: y => {
       state.t = Math.min(y, NOW);
       const lv = levelFor(state.t);
-      if (lv !== state.level && state.level !== 6) setLevel(lv, true);
+      if (lv !== state.level && state.level !== 6) setLevel(lv);
       else render();
     },
     onStart: n => {
@@ -1414,7 +1375,7 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame, openCard, back }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame, openCard, back, setLevel, setSpan }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
 // themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
@@ -1467,8 +1428,8 @@ addEventListener('keydown', e => {
     return render();
   }
   const act = {
-    '[': () => setLevel(Math.max(0, state.level - 1)),
-    ']': () => setLevel(Math.min(LEVELS.length - 1, state.level + 1)),
+    '[': () => zoomBy(3),
+    ']': () => zoomBy(1 / 3),
     '+': () => zoom(1 / 1.5),
     '=': () => zoom(1 / 1.5),
     '-': () => zoom(1.5),
