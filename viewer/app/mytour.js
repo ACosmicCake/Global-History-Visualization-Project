@@ -1,4 +1,4 @@
-// My tour: a visitor's own tour. "Add to my tour" on a record collects it (kept in this browser, up to 20 stops); the
+// My tour: a visitor's own tour. Save on a record collects it (kept in this browser, up to 20 stops); the
 // My tour chip opens the list in the drawer, where stops can be reordered, named, played like any tour, and shared as a link that
 // carries the stops themselves (#tour=mine&stops=a,b,c&name=…), so it needs no server and opens on any device.
 import { state } from './state.js';
@@ -90,7 +90,7 @@ function drawEditor() {
         <span class="mt-row"><button class="mt-up" aria-label="Move ${esc(p.title)} earlier" ${i ? '' : 'disabled'}>↑</button><button class="mt-down" aria-label="Move ${esc(p.title)} later" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button class="mt-del" aria-label="Take ${esc(p.title)} out">×</button></span></li>`,
       )
       .join('')}</ol>
-    <p class="mt-note">${rows.length < 2 ? 'Add one more record to play it: open a record and press Add to my tour.' : `${rows.length} stops. The link carries the stops themselves, so it works for anyone.`}</p>
+    <p class="mt-note">${rows.length < 2 ? 'Save one more record to play them as a tour: open a record and press Save.' : `${rows.length} stops. The link carries the stops themselves, so it works for anyone.`}</p>
     <div class="mt-actions"><button class="mt-sort" ${rows.length > 1 ? '' : 'disabled'}>Sort by date</button><button class="mt-clear">Clear</button><button class="mt-copy" ${rows.length > 1 ? '' : 'disabled'}>Copy link</button><button class="mt-play" ${rows.length > 1 ? '' : 'disabled'}>Play</button></div>`;
   box.querySelector('.mt-name').oninput = e => {
     mine.name = e.target.value;

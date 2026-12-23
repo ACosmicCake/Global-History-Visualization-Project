@@ -66,12 +66,7 @@ async function run(name, opts, budget) {
   check(inside, 'Tab never leaves the open welcome dialog');
   await page.keyboard.press('Escape');
   check(await soon(() => !document.querySelector('#welcome').open), 'Escape closes the welcome dialog');
-  // vital signs: on and closed to one line on a desktop, off on a phone; no row that means nothing at 500 BCE
-  await soon(() => document.querySelectorAll('#v-rows .v-row').length > 0);
-  const vit = await page.evaluate(() => ({ on: window.atlas.state.vitals, rows: [...document.querySelectorAll('#v-rows .v-row')].filter(b => b.offsetParent).map(b => b.textContent) }));
   check(await page.evaluate(() => document.querySelector('#panel').hidden), 'the drawer is closed on a first visit');
-  if (budget) check(!vit.on, 'vital signs are off on a phone');
-  else check(vit.on && vit.rows.length === 1 && !vit.rows.some(t => /genera/i.test(t)), `vital signs show one line, with no known genera, at 500 BCE (${vit.rows.join(' | ')})`);
   await page.mouse.move(200, 300);
   check(await soon(() => window.atlas.state.pins.filter(p => p.summary).length > 2000), 'tooltip teasers arrive at the first pointer move');
 
@@ -192,18 +187,43 @@ async function run(name, opts, budget) {
   await page.click(phone ? '#more-btn' : '#speed');
   await page.click('#speeds button[data-s="2"]');
   check(await page.evaluate(() => document.querySelector('#time-menu').hidden && document.querySelector('#speed').textContent === '2×'), 'a speed can be chosen from the menu');
-  // Around the world: at 1500, the top records of at least six regions
+  // This moment: at 1500, Earth's vital signs (no known genera), then the top records of at least six regions; it
+  // follows the clock
   await page.evaluate(() => { window.atlas.setLevel(5); window.atlas.state.t = 1500; window.atlas.setLevel(5); });
-  if (phone) { await page.click('#more-btn'); await page.click('#m-world'); } else await page.click('#world-btn');
-  await soon(() => document.querySelector('#panel').dataset.card === 'list');
-  const world = await page.evaluate(() => ({ title: document.querySelector('#d-body .d-title')?.textContent, regions: document.querySelectorAll('#d-body h3').length, rows: document.querySelectorAll('#d-body button[data-id]').length }));
-  check(world.title?.startsWith('Around the world in 1500') && world.regions >= 6 && world.rows <= world.regions * 2, `around the world at 1500 lists records from ${world.regions} regions`);
-  // a record opened from the list stacks on it: the drawer's back button names the list, and Back returns to it
+  if (phone) { await page.click('#more-btn'); await page.click('#m-moment'); } else await page.click('#moment-btn');
+  await soon(() => document.querySelector('#panel').dataset.card === 'list' && document.querySelectorAll('#d-body .m-vitals .v-row').length > 0);
+  const world = await page.evaluate(() => ({ title: document.querySelector('#d-body .d-title')?.textContent, regions: [...document.querySelectorAll('#d-body .d-list > h3')].filter(h => h.textContent !== 'Planet-wide').length, vitals: [...document.querySelectorAll('#d-body .v-row span')].map(s => s.textContent) }));
+  check(world.title === 'The world in 1500 CE' && world.regions >= 6 && world.vitals.length >= 3 && !world.vitals.some(t => /genera/i.test(t)), `This moment at 1500 shows Earth (${world.vitals.join(', ')}) and records from ${world.regions} regions`);
+  await page.evaluate(() => { window.atlas.state.t = 1600; window.atlas.setLevel(5); });
+  check(await soon(() => document.querySelector('#d-body .d-title')?.textContent === 'The world in 1600 CE'), 'This moment follows the clock');
+  // a record opened from it stacks on it: the drawer's back button names it, the record ends with the next in the
+  // list, and Back returns to it
+  const ids = await page.evaluate(() => [...document.querySelectorAll('#d-body ul.rows')[0].querySelectorAll('button[data-id]')].map(b => b.dataset.id));
   await page.click('#d-body button[data-id]');
-  const stacked = await soon(() => document.querySelector('#panel').dataset.card === 'record' && /Around the world/.test(document.querySelector('#d-back-label').textContent) && !document.querySelector('#d-back').hidden);
+  const stacked = await soon(() => document.querySelector('#panel').dataset.card === 'record' && /This moment/.test(document.querySelector('#d-back-label').textContent) && !document.querySelector('#d-back').hidden);
+  if (ids.length > 1) {
+    await soon(() => document.querySelector('#p-next'));
+    await page.evaluate(() => document.querySelector('#p-next').click());
+    check(await soon(id => window.atlas.state.selected === id && /This moment/.test(document.querySelector('#d-back-label').textContent), ids[1]), 'Next in this list opens the next record, and its back button still names the list');
+  }
   await page.goBack();
-  check(stacked && await soon(() => document.querySelector('#panel').dataset.card === 'list' && /Around the world/.test(document.querySelector('#d-body .d-title')?.textContent)),
+  check(stacked && await soon(() => document.querySelector('#panel').dataset.card === 'list' && /The world in/.test(document.querySelector('#d-body .d-title')?.textContent)),
     'a record opened from a list shows ‹ the list, and Back returns to the list');
+  await page.click('#d-close');
+  // a record's actions: This moment and This place open their cards on top of it, and ⋯ holds Copy link
+  await page.evaluate(() => window.atlas.goTo('-0489-battle-of-marathon'));
+  await page.waitForSelector('#p-here', { timeout: 30000 });
+  await page.click('#p-more');
+  check(await page.evaluate(() => !document.querySelector('#p-menu').hidden && !!document.querySelector('#p-menu #p-share')), 'the ⋯ menu on a record holds Copy link');
+  await page.keyboard.press('Escape');
+  check(await page.evaluate(() => document.querySelector('#p-menu').hidden && document.querySelector('#panel').dataset.card === 'record'), 'Escape closes the ⋯ menu and leaves the record open');
+  await page.click('#p-moment');
+  check(await soon(() => document.querySelector('#d-body .d-title')?.textContent === 'The world in 490 BCE'), 'a record’s This moment opens the world at its date');
+  await page.click('#d-back');
+  await page.waitForSelector('#p-here');
+  await page.click('#p-here');
+  const place = await soon(() => / through time$/.test(document.querySelector('#d-body .d-title')?.textContent || '') && document.querySelectorAll('#d-body button[data-id]').length > 1);
+  check(place, `a record’s This place lists that place through time (${await page.evaluate(() => document.querySelector('#d-body .d-title')?.textContent)})`);
   await page.click('#d-close');
   // What happened here: right-click Rome (on a phone, a long-press does the same) lists records near it from more than
   // one era, draws the circle searched, and a choice jumps to that record
@@ -212,7 +232,7 @@ async function run(name, opts, budget) {
     await page.waitForTimeout(600);
     const vp = page.viewportSize();
     await page.mouse.click(vp.width / 2, vp.height / 2, { button: 'right' });
-    const here = await soon(() => document.querySelector('#d-body .d-title')?.textContent === 'Here through time' && !document.querySelector('#panel').hidden);
+    const here = await soon(() => document.querySelector('#d-body .d-title')?.textContent === 'This place through time' && !document.querySelector('#panel').hidden);
     const info = await page.evaluate(() => ({ eras: document.querySelectorAll('#d-body h3').length, rows: document.querySelectorAll('#d-body button[data-id]').length, ring: window.atlas.globe.pathsData().some(x => x.ring) }));
     check(here && info.eras >= 2 && info.rows >= 5 && info.ring, `right-click lists what happened at a spot through time (${info.rows} records in ${info.eras} eras)`);
     const id = await page.getAttribute('#d-body button[data-id]', 'data-id');

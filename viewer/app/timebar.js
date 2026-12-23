@@ -4,7 +4,7 @@
 import { $, esc, show } from './dom.js';
 import { EARTH, EONS, LEVELS, MAX_SPAN, MIN_SPAN, NOW, PERIODS, domainOn, fmtYear, inLevel, range, wholeNow, windowNow } from './time.js';
 import { state } from './state.js';
-import { deepTime, goTo, render, setSpan } from './main.js';
+import { deepTime, goTo, openMoment, render, setSpan } from './main.js';
 import { drawVitalCurve } from './vitals.js';
 import { parseDate } from './search.js';
 
@@ -317,7 +317,6 @@ ruler.addEventListener('keydown', e => {
 });
 $('#zoom-in').onclick = () => zoomBy(1 / 3);
 $('#zoom-out').onclick = () => zoomBy(3);
-$('#empty-btn').onclick = () => zoomBy(4);
 
 // ---------- go to a year or an era: the date opens it
 const ERAS = [
@@ -374,6 +373,10 @@ export function closeJump(refocus) {
   if (refocus) nowBtn.focus({ preventScroll: true });
 }
 nowBtn.onclick = () => (jump.hidden ? openJump() : closeJump(true));
+$('#jump-moment').onclick = () => {
+  closeJump(false);
+  openMoment();
+};
 addEventListener('pointerdown', e => {
   if (!jump.hidden && !jump.contains(e.target) && !nowBtn.contains(e.target)) closeJump(false);
 });
@@ -466,13 +469,9 @@ export function closeTimeMenu(refocus) {
   if (refocus) opener?.focus({ preventScroll: true });
 }
 for (const id of ['#speed', '#more-btn']) $(id).onclick = e => (menu.hidden ? openTimeMenu(e.currentTarget) : closeTimeMenu(true));
-$('#m-list').onclick = () => {
+$('#m-moment').onclick = () => {
   closeTimeMenu(false);
-  $('#list-btn').click();
-};
-$('#m-world').onclick = () => {
-  closeTimeMenu(false);
-  $('#world-btn').click();
+  $('#moment-btn').click();
 };
 addEventListener('pointerdown', e => {
   if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('#speed, #more-btn')) closeTimeMenu(false);

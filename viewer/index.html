@@ -95,7 +95,7 @@
   #game .g-actions a { margin-right: auto; font-size: 12px; color: var(--brass); }
   #game .g-actions button { height: 32px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--text); font-size: 13px; }
   #game .g-actions button:disabled { opacity: .4; border-color: var(--rule-strong); background: transparent; }
-  body.game #landmarks, body.game #planet, body.game #planet-ring, body.game #cue { visibility: hidden; }
+  body.game #landmarks, body.game #planet-ring, body.game #cue { visibility: hidden; }
   @media (max-width: 760px) {
     #game { top: 60px; left: 12px; right: 12px; width: auto; padding: 8px 12px 10px; max-height: calc(100dvh - var(--time-top, 176px) - 76px); }
     #game .g-note { display: none; }
@@ -151,8 +151,7 @@
   .rows li button:hover, .rows li button:focus-visible { background: var(--brass-dim); }
   .rows img { width: 20px; height: 20px; }
   .rows .d { grid-column: 2; font: 11px var(--f-mono); color: var(--muted); }
-  #list-btn, #world-btn { flex: none; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; font-size: 11px; color: var(--soft); }
-  .p-share, .p-here { cursor: pointer; background: transparent; }
+  #moment-btn { flex: none; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; font-size: 11px; color: var(--soft); }
   .p-where small { display: block; font-size: 12px; color: var(--muted); }
   .rel .because { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
   .mw-h { margin: 8px 0 4px; font-size: 11px; color: var(--muted); }
@@ -198,17 +197,7 @@
 
   /* ---------- notices */
   #notice { padding: 7px 12px; font-size: 12px; line-height: 1.45; color: var(--soft); text-align: left; background: rgba(8,12,20,0.55); border-radius: 8px; }
-  #empty { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); text-align: center; padding: 14px 18px; max-width: 320px; z-index: 2; }
-  #empty p { margin: 0 0 8px; color: var(--soft); }
-  #empty button { border: 1px solid var(--brass); color: var(--brass); background: var(--brass-dim); border-radius: 999px; padding: 4px 12px; font-size: 12px; }
   /* deep time between records: a quiet period card low on the screen, out of the globe's centre */
-  #empty.period { left: var(--gut); top: auto; bottom: calc(var(--time-top, 176px) + 10px); transform: none; width: min(340px, calc(100vw - 32px)); max-width: none; text-align: left; padding: 12px 16px; }
-  #empty.period p { font-size: 13px; line-height: 1.45; }
-  #empty.period b { display: block; font: 500 17px var(--f-display); color: var(--text); }
-  #empty.period small { display: block; font: 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin: 2px 0 6px; }
-  #empty.period em { display: block; margin-top: 7px; font-style: normal; font-size: 11px; color: var(--muted); }
-  #empty-near { display: flex; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
-  #empty-near button { max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-color: rgba(217,179,106,.45); background: transparent; }
   #hint { position: absolute; left: 50%; bottom: 200px; transform: translateX(-50%); padding: 6px 14px; font-size: 12px; color: var(--soft); white-space: nowrap; z-index: 2; transition: opacity .8s; pointer-events: none; }
   #hint.fade { opacity: 0; }
   /* the cue toward history out of view */
@@ -218,9 +207,14 @@
   #cue:hover, #cue:focus-visible { border-color: var(--brass); color: var(--brass); }
   #follow { flex: none; }
   #follow:disabled { opacity: .4; }
-  /* planet-wide records (no single place): a faint ring on the globe's edge and one small pill above it that opens a short list */
+  /* planet-wide records (no single place): a faint ring on the globe's edge; This moment lists them */
   #planet-ring { position: absolute; border-radius: 50%; pointer-events: none; z-index: 1; box-shadow: 0 0 0 1px rgba(217,179,106,.18), 0 0 18px rgba(217,179,106,.10); }
-  #planet, #mine { display: flex; flex-direction: column; align-items: flex-start; }
+  #mine { display: flex; flex-direction: column; align-items: flex-start; }
+  #mine .pw-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 4px 11px 4px 9px; border-radius: 999px; border: 1px solid rgba(217,179,106,.32);
+    background: rgba(10,16,28,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--soft); font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  #mine .pw-pill:hover, #mine .pw-pill[aria-expanded=true] { border-color: var(--brass); color: var(--text); }
+  #mine .pw-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 8px var(--brass); }
+  #mine .pw-n { color: var(--brass); }
   #mine { margin-top: 6px; }
   #mytour { padding: 2px 16px 18px; }
   #mytour .mt-name { width: 100%; box-sizing: border-box; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--rule-strong); background: rgba(255,255,255,.04); color: var(--text); font-size: 13px; }
@@ -240,49 +234,20 @@
   #mytour .mt-clear { margin-right: auto; }
   @media (max-width: 760px) { #mytour .mt-row button { width: 40px; height: 40px; } #mytour .mt-actions button { height: 40px; } }
   .p-mine { cursor: pointer; background: transparent; } .p-mine[aria-pressed=true] { border-color: var(--brass); color: var(--brass); }
-  #planet .pw-pill, #mine .pw-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 4px 11px 4px 9px; border-radius: 999px; border: 1px solid rgba(217,179,106,.32);
     background: rgba(10,16,28,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--soft); font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
-  #planet .pw-pill:hover, #planet .pw-pill[aria-expanded=true], #mine .pw-pill:hover, #mine .pw-pill[aria-expanded=true] { border-color: var(--brass); color: var(--text); }
-  #planet .pw-dot, #mine .pw-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 8px var(--brass); }
-  #planet .pw-n, #mine .pw-n { color: var(--brass); }
-  #planet .pw-one { text-transform: none; letter-spacing: 0; font-size: 12px; font-family: inherit; color: var(--text); max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-  #planet .pw-list { list-style: none; margin: 6px 0 0; padding: 4px; width: 290px; max-height: 300px; overflow-y: auto; border-radius: 10px; border: 1px solid var(--rule-strong); background: var(--glass-strong); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
-  #planet .pw-list button { width: 100%; display: grid; grid-template-columns: 16px 1fr; column-gap: 8px; text-align: left; padding: 6px 7px; border: 0; border-radius: 6px; background: transparent; color: var(--text); cursor: pointer; }
-  #planet .pw-list button:hover { background: var(--brass-dim); }
-  #planet .pw-list img { width: 16px; height: 16px; grid-row: span 2; margin-top: 1px; }
-  #planet .pw-list .t { font-size: 12.5px; line-height: 1.3; }
-  #planet .pw-list .d { font: 11px var(--f-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 760px) { #hint { white-space: normal; text-align: center; width: calc(100vw - 48px); bottom: 170px; } }
   #loading { position: absolute; inset: 0; display: grid; place-items: center; z-index: 5; background: var(--ink); transition: opacity .6s; font: 12px var(--f-mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
   #loading.gone { opacity: 0; pointer-events: none; }
 
-  /* ---------- Earth's vital signs: a quiet readout above the time bar; a row chooses the curve drawn along the bar */
+  /* ---------- the fossil key in deep time, above the clock (the vital signs readout is in This moment) */
   #vitals { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(var(--time-top, 176px) + 10px); width: 262px; padding: 9px 6px 8px; z-index: 3; }
   #vitals[hidden], #panel:not([hidden]) ~ #vitals, #welcome[open] ~ #vitals, #seqbar:not([hidden]) ~ #vitals { display: none; }
-  #vitals h2 { margin: 0 8px 5px; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  #v-rows { display: flex; flex-direction: column; gap: 1px; }
-  #v-head { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
-  /* desktop: closed, the readout is one line, the sign drawn on the time bar, and a click on it opens the rest */
-  @media (min-width: 901px) {
-    #vitals.compact { width: auto; min-width: 200px; padding: 4px; }
-    #vitals.compact h2, #vitals.compact #v-range, #vitals.compact #v-about { display: none; }
-    #vitals.compact .v-row:not([aria-pressed="true"]) { display: none; }
-    #vitals.compact .v-row { box-shadow: none; background: transparent; }
-    #vitals.compact .v-row:hover { background: rgba(255,255,255,.05); }
-    #vitals.compact .v-row b::after { content: "▸"; margin-left: 8px; color: var(--muted); font-size: 11px; }
-  }
   .v-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; color: var(--soft); font-size: 12px; text-align: left; cursor: pointer; }
   .v-row:hover { background: rgba(255,255,255,.05); }
   .v-row[aria-pressed="true"] { background: rgba(150,215,240,.12); color: var(--text); box-shadow: inset 2px 0 0 #96d7f0; }
   .v-row i { font-style: normal; }
   .v-row b { font: 500 12px var(--f-mono); color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  #v-range { margin: 6px 8px 0; font: 11px/1.35 var(--f-mono); color: #96d7f0; }
-  #v-about { margin: 5px 8px 0; font-size: 11px; color: var(--muted); }
-  #v-about summary { cursor: pointer; }
-  #v-about summary:hover { color: var(--soft); }
-  #v-about p { margin: 5px 0 0; line-height: 1.4; max-height: 150px; overflow-y: auto; }
   #vitals { max-height: calc(100vh - var(--time-top, 176px) - 24px); overflow-y: auto; }
-  #vitals.only-key h2, #vitals.only-key #v-rows, #vitals.only-key #v-range, #vitals.only-key #v-about { display: none; }
   #v-fossils { margin: 7px 8px 0; padding-top: 6px; border-top: 1px solid var(--rule); }
   #vitals.only-key #v-fossils { margin-top: 0; padding-top: 0; border-top: 0; }
   #v-fossils h3 { margin: 0 0 4px; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -297,16 +262,10 @@
   #v-caveat { margin: 4px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted); }
   @media (max-width: 900px) {
     #vitals { left: var(--gut); width: auto; padding: 3px; }
-    #vitals h2, #v-range, #v-about, #v-fossils h3, #v-caveat { display: none; }
     #v-fossils, #vitals.only-key #v-fossils { margin: 2px 0 0; padding-top: 2px; }
     #v-chips { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
     #v-chips::-webkit-scrollbar { display: none; }
     .f-chip { flex: none; }
-    #v-rows { flex-direction: row; gap: 2px; overflow-x: auto; scrollbar-width: none; }
-    #v-rows::-webkit-scrollbar { display: none; }
-    .v-row { flex: 1 0 auto; flex-direction: column; align-items: flex-start; gap: 0; padding: 3px 7px; font-size: 11px; }
-    .v-row[aria-pressed="true"] { box-shadow: inset 0 -2px 0 #96d7f0; }
-    .v-row b { font-size: 11px; }
   }
   /* ---------- time console */
   #time { position: absolute; left: var(--gut); right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); padding: 12px 16px 12px; z-index: 3; }
@@ -359,15 +318,17 @@
   #jump-form input { flex: 1; min-width: 0; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--rule-strong); background: rgba(255,255,255,.04); font-size: 16px; }
   #jump-form button { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--text); }
   #jump-form.bad input { border-color: var(--alert); }
+  #jump-moment { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin-top: 8px; min-height: 40px; padding: 8px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--brass-dim); color: var(--text); font-size: 13px; text-align: left; }
+  #jump-moment span { color: var(--brass); font-size: 12px; white-space: nowrap; }
   #jump-eras { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
   #jump-eras button { padding: 7px 9px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; text-align: left; font-size: 13px; }
   #jump-eras button:hover, #jump-eras button:focus-visible { border-color: var(--brass); }
   #jump-eras small { display: block; font: 11px var(--f-mono); color: var(--muted); }
   /* the speed menu (on a phone, the "more" menu, with List): six speeds to choose from */
   #time-menu { position: absolute; right: 12px; bottom: calc(100% + 8px); z-index: 6; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--glass-strong); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
-  #time-menu:not(.from-more) #m-list, #time-menu:not(.from-more) #m-world, #time-menu:not(.from-more) #m-follow { display: none !important; }
+  #time-menu:not(.from-more) #m-moment, #time-menu:not(.from-more) #m-follow { display: none !important; }
   #m-follow[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); background: var(--brass-dim); }
-  #m-list, #m-world, #m-follow { justify-content: flex-start; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; }
+  #m-moment, #m-follow { justify-content: flex-start; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; }
   .m-speed span { display: block; margin: 0 2px 4px; font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   #speeds { display: flex; gap: 4px; }
   #speeds button { min-width: 40px; height: 32px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--rule); background: transparent; color: var(--soft); font: 12px var(--f-mono); }
@@ -379,7 +340,7 @@
      and Layers; a sheet on the time console on a phone. */
   #panel { position: absolute; top: var(--drawer-top, 160px); left: var(--gut); bottom: calc(var(--time-top, 176px) + 10px); width: min(380px, calc(100vw - 32px)); z-index: 4; display: flex; flex-direction: column; overflow: hidden; background: var(--glass-strong); }
   #panel[hidden] { display: none; }
-  body.drawer-open #hint, body.drawer-open #planet, body.drawer-open #mine { display: none !important; }
+  body.drawer-open #hint, body.drawer-open #mine { display: none !important; }
   .d-bar { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 8px 4px 8px; }
   .d-back { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 75%; height: 30px; padding: 0 10px; margin-right: auto; border: 0; border-radius: 999px; background: transparent; color: var(--brass); font-size: 13px; }
   .d-back:hover { background: var(--brass-dim); }
@@ -391,8 +352,6 @@
   .p-hero { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; background: var(--deep); }
   .p-credit { font-size: 11px; color: var(--muted); padding: 4px 18px 0; }
   .p-credit a { color: var(--muted); }
-  a.badge.wiki-badge { color: #9cc3ff; border-color: rgba(156,195,255,.4); text-decoration: none; }
-  a.badge.wiki-badge:hover { background: rgba(156,195,255,.12); }
   .p-close, .d-size { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule-strong); background: rgba(4,7,12,.65); display: grid; place-items: center; }
   .d-size[disabled] { opacity: .35; cursor: default; }
   .p-body { padding: 0 20px 22px; min-width: 0; flex: none; }
@@ -400,12 +359,6 @@
   .p-intro h2 { font: 600 24px/1.2 var(--f-display); margin: 6px 0 4px; text-wrap: balance; }
   .p-when { font: 13px var(--f-mono); color: var(--soft); }
   .p-where { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
-  .badge { font: 500 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--rule-strong); color: var(--soft); }
-  .badge.conf-established { border-color: #5aa47a; color: #8fd0aa; }
-  .badge.conf-probable { border-color: #b39a4c; color: #e2c779; }
-  .badge.conf-contested { border-color: #b86a5c; color: #eda393; }
-  .badge.conf-legendary { border-color: #8a75b8; color: #c2b0ea; }
   .outline-note { margin: 0 0 12px; padding: 8px 12px; border: 1px dashed var(--rule-strong); border-radius: 8px; font-size: 12px; color: var(--soft); background: rgba(255,255,255,.02); }
   .warn { margin: 12px 0 0; padding: 8px 12px; border-left: 3px solid var(--alert); background: rgba(224,112,95,.08); font-size: 12px; color: var(--soft); border-radius: 0 6px 6px 0; }
   .lede { font: italic 400 16px/1.55 var(--f-display); color: var(--text); margin: 14px 0 0; }
@@ -437,13 +390,42 @@
   details[open] summary h3::after { content: "–"; }
   .meta-line { font: 11px var(--f-mono); color: var(--muted); margin-top: 18px; }
   .rel { display: flex; flex-wrap: wrap; gap: 6px; }
+  /* the record's actions: four icons with words, and ⋯ for the rest; its status is quiet text, not buttons */
+  .p-acts { display: flex; gap: 6px; margin: 12px 0 0; align-items: stretch; }
+  .p-act { flex: 1 1 0; min-width: 0; min-height: 52px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px 2px; border: 1px solid var(--rule-strong); border-radius: 10px; background: rgba(255,255,255,.03); color: var(--soft); font-size: 11.5px; line-height: 1.1; text-align: center; }
+  .p-act:hover, .p-act:focus-visible { border-color: var(--brass); color: var(--text); }
+  .p-act span { max-width: 100%; text-wrap: balance; }
+  #play-seq { border-color: var(--brass); background: var(--brass-dim); color: var(--brass); }
+  #p-mine[aria-pressed="true"] { color: var(--brass); border-color: rgba(217,179,106,.6); }
+  .p-more-wrap { position: relative; flex: 0 0 44px; display: flex; }
+  .p-more { flex: 1; }
+  .p-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 4; min-width: 210px; display: flex; flex-direction: column; padding: 6px; background: var(--glass-strong); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+  .p-menu[hidden] { display: none; }
+  .p-menu button, .p-menu a { display: block; padding: 9px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--text); font-size: 13px; text-align: left; text-decoration: none; }
+  .p-menu button:hover, .p-menu a:hover, .p-menu button:focus-visible, .p-menu a:focus-visible { background: var(--brass-dim); }
+  .p-menu small { display: block; margin-top: 1px; font-size: 11px; color: var(--muted); }
+  .p-status { margin: 10px 0 0; font: 11.5px var(--f-mono); color: var(--muted); }
+  .p-next { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; margin: 18px 0 4px; padding: 10px 12px; border: 1px solid var(--rule-strong); border-radius: 10px; background: rgba(255,255,255,.03); text-align: left; color: var(--text); font-size: 14px; }
+  .p-next:hover, .p-next:focus-visible { border-color: var(--brass); }
+  .p-next small { font: 11px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
+  /* This moment: Earth's vital signs, background in deep time, the nearest records across a gap, and everything shown */
+  .m-vitals { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px; margin: 4px 0 2px; }
+  .m-curve { margin: 2px 8px 6px; font: 11px/1.35 var(--f-mono); color: #96d7f0; }
+  .m-period { margin: 10px 6px 4px; padding: 10px 12px; border-left: 2px solid var(--brass); background: rgba(255,255,255,.03); border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.45; color: var(--soft); }
+  .m-period b { display: block; font: 500 17px var(--f-display); color: var(--text); }
+  .m-period small { display: block; font: 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brass); margin: 2px 0 6px; }
+  .m-period p { margin: 0; }
+  .m-period em { display: block; margin-top: 7px; font-style: normal; font-size: 11px; color: var(--muted); }
+  .m-near { display: flex; flex-direction: column; gap: 6px; margin: 4px 6px 8px; }
+  .m-near button { padding: 8px 10px; border: 1px solid rgba(217,179,106,.45); border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; text-align: left; }
+  .m-near small { display: block; font: 11px var(--f-mono); color: var(--muted); }
+  .m-all { margin: 14px 0 0; }
+  .m-all summary { padding: 8px 6px; cursor: pointer; font: 600 11px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
   .rel button { border: 1px solid var(--rule); background: rgba(255,255,255,.03); border-radius: 6px; padding: 4px 8px; font-size: 11px; color: var(--soft); text-align: left; }
   .rel button:hover { border-color: var(--brass); }
   .rel button i { font-style: normal; color: var(--muted); font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; margin-right: 4px; }
   .rel button[disabled] { opacity: .45; cursor: default; }
 
-  .play-seq { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--brass); font-size: 12px; font-weight: 500; }
-  .play-seq:hover { background: rgba(217,179,106,.28); }
   /* the film: everything else steps aside, and the words sit low over a dark fade */
   body.film > *:not(#film):not(script):not(#globe) { opacity: 0 !important; pointer-events: none !important; transition: opacity .6s; }
   #film { position: absolute; inset: 0; z-index: 20; pointer-events: none; color: var(--text); outline: none; }
@@ -519,7 +501,7 @@
     #span { display: none; }
     #more-btn { grid-area: more; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent; color: var(--soft); }
     #play { grid-area: play; margin-left: 0; width: 40px; height: 40px; }
-    #list-btn, #world-btn, #speed, #follow { display: none; }
+    #moment-btn, #speed, #follow { display: none; }
     #eras { grid-area: eras; height: 14px; margin-top: 3px; }
     #eras button { height: 14px; line-height: 14px; font-size: 9px; min-height: 0 !important; min-width: 0 !important; }
     .track { grid-area: track; margin-top: 4px; }
@@ -532,8 +514,6 @@
     #time-menu { right: 8px; }
     #speeds button { height: 40px; }
     #hint { bottom: calc(var(--time-top, 176px) + 12px); }
-    #empty.period { bottom: calc(var(--time-top, 176px) + 76px); }
-    .v-row i { display: none; }
   }
   /* phones: the header is one row (title, a search button that opens the field in its place, Layers, Start here),
      and the legend opens as a sheet from the bottom of the screen */
@@ -614,11 +594,9 @@
     </div>
   </div>
   <div id="notice" class="glass" hidden></div>
-  <div id="planet" hidden aria-label="Planet-wide records"></div>
   <div id="mine" hidden aria-label="My tour"></div>
 </div>
 
-<div id="empty" class="glass" hidden><p id="empty-text"></p><div id="empty-near"></div><button id="empty-btn">Zoom the clock out</button></div>
 <div id="planet-ring" hidden aria-hidden="true"></div>
 <button id="cue" class="glass" hidden></button>
 <div id="hint" class="glass">Drag to rotate · scroll or pinch to zoom · click a pin to read its record<span class="desk-only"> · right-click a place for its history</span><span class="phone-only"> · hold a place for its history</span><span class="hint-keys"> · press ? for shortcuts</span></div>
@@ -663,11 +641,7 @@
   <p id="seq-caption"></p><div id="seq-num"></div>
 </section>
 
-<section id="vitals" class="glass" hidden aria-label="Earth’s vital signs at the date shown">
-  <h2><button id="v-head" aria-expanded="false" aria-controls="v-rows">Earth’s vital signs<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></h2>
-  <div id="v-rows"></div>
-  <div id="v-range"></div>
-  <details id="v-about"><summary>Estimates, and how far to trust them</summary><p id="v-source"></p></details>
+<section id="vitals" class="glass only-key" hidden aria-label="Fossil finds at the date shown">
   <div id="v-fossils" hidden><h3>Fossil finds at this date</h3><div id="v-chips"></div><p id="v-caveat">Dots show where people have dug and rocks survive, not everywhere life lived. Paleobiology Database.</p></div>
 </section>
 
@@ -679,22 +653,21 @@
       <button id="zoom-in" aria-label="Zoom the clock in: fewer years" title="Zoom in (])"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6"/></svg></button>
     </div>
     <span id="span" aria-live="polite"></span>
-    <button id="list-btn" title="List the records shown now" aria-expanded="false" aria-controls="panel">List</button>
-    <button id="world-btn" title="Around the world: what was under way in each region at this date" aria-expanded="false" aria-controls="panel">World</button>
+    <button id="moment-btn" title="This moment: Earth, the planet-wide and what was under way in each region at this date (M)" aria-expanded="false" aria-controls="panel">This moment</button>
     <button id="speed" aria-label="Playback speed" title="Playback speed" aria-expanded="false" aria-controls="time-menu">1×</button>
-    <button id="more-btn" class="phone-only" aria-label="More: list the records shown, around the world, follow, playback speed" aria-expanded="false" aria-controls="time-menu"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.6" fill="currentColor"/><circle cx="8" cy="2" r="1.6" fill="currentColor"/><circle cx="14" cy="2" r="1.6" fill="currentColor"/></svg></button>
+    <button id="more-btn" class="phone-only" aria-label="More: this moment, follow, playback speed" aria-expanded="false" aria-controls="time-menu"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.6" fill="currentColor"/><circle cx="8" cy="2" r="1.6" fill="currentColor"/><circle cx="14" cy="2" r="1.6" fill="currentColor"/></svg></button>
     <button class="toggle" id="follow" aria-pressed="false">Follow</button>
     <button id="play" aria-label="Play through time"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
   </div>
   <div id="time-menu" class="glass" hidden>
-    <button id="m-list" class="phone-only">List the records shown now</button>
-    <button id="m-world" class="phone-only">Around the world at this date</button>
+    <button id="m-moment" class="phone-only">This moment: the world at this date</button>
     <button id="m-follow" class="phone-only" aria-pressed="false">Follow: keep turning the globe toward what is shown</button>
     <div class="m-speed"><span id="m-speed-label">Playback speed</span><div id="speeds" role="group" aria-labelledby="m-speed-label"></div></div>
   </div>
   <div id="jump" class="glass" hidden role="dialog" aria-label="Go to a year or an era">
     <form id="jump-form"><input id="jump-year" type="text" inputmode="text" autocomplete="off" placeholder="A year: 1066, 500 BCE, 66 Ma" aria-label="Go to a year"><button>Go</button></form>
     <div id="jump-eras"></div>
+    <button id="jump-moment">What was happening at this date<span>This moment ›</span></button>
   </div>
   <div id="eras" aria-hidden="true"></div>
   <div class="track" id="ruler" role="slider" tabindex="0" aria-label="Date. Drag to move through time; scroll or pinch to zoom the clock" aria-valuemin="0" aria-valuemax="1000">

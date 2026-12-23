@@ -6,7 +6,7 @@ import { $, esc, show } from './dom.js';
 import { DOMAINS } from './badges.js';
 import { NOW, fmtSpan, fmtYear } from './time.js';
 import { placed } from './pins.js';
-import { LIVE, deepTime, globe, goTo, openHere, playSequence, render, stopSequence } from './main.js';
+import { LIVE, deepTime, globe, goTo, openHere, openMoment, playSequence, render, stopSequence } from './main.js';
 import { flash, writeURL } from './url.js';
 import { back, closeDrawer, isTop, onClose, openCard, openOffset, registerCard, top } from './drawer.js';
 import { playTour, stopPlaying, tourNav, tourPlaying, tourStep } from './tours.js';
@@ -92,7 +92,9 @@ export function openRecord(id, opts = {}) {
   const t = top();
   if (t?.type === 'record' && t.id === id && !opts.reset) return t; // already open
   const replace = opts.replace ?? !!(state.tour && t?.type === 'record' && state.tour.stops.includes(t.id) && state.tour.stops.includes(id));
-  return openCard({ type: 'record', id }, { ...opts, replace });
+  // opened from a list, the card remembers the list, for "Next in this list"
+  const card = { type: 'record', id, ...(opts.list ? { list: opts.list, jump: !!opts.jump } : {}) };
+  return openCard(card, { ...opts, replace });
 }
 export const closePanel = closeDrawer;
 async function renderRecord(card, body) {
@@ -154,8 +156,8 @@ async function renderRecord(card, body) {
     }
     <div class="p-body">
       ${r.status === 'outline' ? '<div class="outline-note">A short record: a summary drawn from the sources below.</div>' : ''}
-      <div class="badges"><span class="badge conf-${esc(r.confidence)}">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' · provisional' : ''}</span><span class="badge">Importance ${esc(r.importance?.score)}/5</span>${r.wiki ? `<a class="badge wiki-badge" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(r.wiki.title.replace(/ /g, '_')))}" target="_blank" rel="noopener noreferrer" title="Open the Wikipedia article (further reading, not a source)">Wikipedia ↗</a>` : ''}<button class="badge p-share" id="p-share" title="Copy a link to this record">Copy link</button><button class="badge p-mine" id="p-mine" aria-pressed="${inMine(r.id)}" title="Collect records into your own tour, to play or share">${inMine(r.id) ? 'In my tour ✓' : 'Add to my tour'}</button>${r.where?.lat != null && (r.where.uncertainty_km ?? 0) < 5000 ? '<button class="badge p-here" id="p-here" title="Every record placed near here, in any era">Here through time</button>' : ''}</div>
-      ${(r.animation?.beats || []).length || (r.where?.geometry?.waypoints || []).length >= 2 || deepTime?.scenes[r.id] ? `<button class="play-seq" id="play-seq"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>${(r.animation?.beats || []).length ? `Play the sequence · ${r.animation.beats.length} beats` : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}</button>` : ''}
+      ${actions(r)}
+      <p class="p-status">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' (provisional)' : ''} · importance ${esc(r.importance?.score)} of 5 · ${(r.sources || []).length} source${(r.sources || []).length === 1 ? '' : 's'}</p>
       ${r.audience_note ? `<div class="warn">${esc(r.audience_note)}</div>` : ''}
       ${r.card ? `<p class="lede">${esc(r.card)}</p>` : ''}
       ${r.status === 'outline' ? `<section><h3>Summary</h3><div class="prose">${paras(r.summary)}</div></section>` : ''}
@@ -170,7 +172,8 @@ async function renderRecord(card, body) {
       <section><details><summary><h3>Sources (${(r.sources || []).length})</h3></summary><ol class="srcs">${(r.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> <span class="cls">${esc(s.class)}</span>${s.original_url ? ' <span class="cls">archived copy</span>' : ''}<br><span style="color:var(--muted)">${esc(s.publisher)}</span></li>`).join('')}</ol></details></section>
       ${r.wiki ? `<section class="wiki"><h3>On Wikipedia${r.wiki.quality ? ` <span class="wq">${r.wiki.quality === 'FA' ? 'Featured article' : 'Good article'}</span>` : ''}</h3><div class="wiki-body">Loading the article summary…</div></section>` : ''}
       ${r.visitor_note ? `<section><h3>Least certain</h3><div class="prose"><p style="font-size:13px;color:var(--soft)">${esc(r.visitor_note)}</p></div></section>` : ''}
-      <div class="meta-line">Drafted and reviewed by AI models, then checked against its sources by automated tools. <a href="about.html" target="_blank" rel="noopener">How this is made</a> · <a href="${esc(reportLink(r))}" target="_blank" rel="noopener noreferrer">Report a problem</a><br>${esc(r.id)} · version ${esc(r.record_version)} · updated ${esc(r.updated)}</div>
+      ${nextInList(card)}
+      <div class="meta-line">Drafted and reviewed by AI models, then checked against its sources by automated tools. <a href="about.html" target="_blank" rel="noopener">How this is made</a><br>${esc(r.id)} · version ${esc(r.record_version)} · updated ${esc(r.updated)}</div>
     </div>`;
   if (first) body.scrollTop = 0;
   else body.scrollTop = card.scroll || 0;
@@ -182,19 +185,7 @@ async function renderRecord(card, body) {
     hero.onerror = gone;
     if (hero.complete && !hero.naturalWidth) gone();
   }
-  panel.querySelector('#p-share').onclick = shareRecord;
-  panel.querySelector('#p-mine').onclick = e => {
-    const b = e.currentTarget,
-      was = inMine(r.id);
-    if (!was && mineFull()) return flash('My tour holds 20 stops: take one out first.');
-    const now = toggleMine(r.id);
-    b.setAttribute('aria-pressed', now);
-    b.textContent = now ? 'In my tour ✓' : 'Add to my tour';
-  };
-  panel.querySelector('#p-here')?.addEventListener('click', () => {
-    const q = placed({ lat: r.where.lat, lon: r.where.lon });
-    openHere(q.lat, q.lon, Math.min(600, Math.max(150, (r.where.uncertainty_km || 0) * 2)));
-  });
+  wireActions(panel, r, card);
   panel.querySelector('#tour-prev')?.addEventListener('click', () => tourStep(-1));
   panel.querySelector('#tour-next')?.addEventListener('click', () => tourStep(1));
   panel.querySelector('#tour-play')?.addEventListener('click', () => (tourPlaying() ? stopPlaying() : playTour()));
@@ -205,14 +196,97 @@ async function renderRecord(card, body) {
     panel.querySelector('.tour-line')?.remove();
     writeURL(false);
   });
-  const playBtn = panel.querySelector('#play-seq');
-  if (playBtn) playBtn.onclick = () => playSequence(r);
   panel.querySelectorAll('.rel button:not([disabled])').forEach(b => {
     b.onclick = () => goTo(b.dataset.id);
   });
   if (r.wiki) wikiSummary(id, r.wiki);
   if (!pin && first) frameRecord(r.where?.lat, r.where?.lon, r.where?.uncertainty_km);
   if (!first && pin) frameRecord(pin.lat, pin.lon, pin.unc);
+}
+// ---------- the record's four actions: Play (when it has a sequence), This place, This moment and Save, with a ⋯ menu
+// for Copy link, Wikipedia and Report a problem
+const ICON = {
+  play: '<path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor"/>',
+  place: '<path d="M8 14.5s-4.5-4.6-4.5-8a4.5 4.5 0 0 1 9 0c0 3.4-4.5 8-4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/>',
+  moment: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>',
+  save: '<path d="M4 2h8v12l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  saved: '<path d="M4 2h8v12l-4-3-4 3z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
+  more: '<circle cx="3" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="13" cy="8" r="1.4" fill="currentColor"/>',
+};
+const icon = k => `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${ICON[k]}</svg>`;
+const hasSequence = r => (r.animation?.beats || []).length || (r.where?.geometry?.waypoints || []).length >= 2 || deepTime?.scenes[r.id];
+const pinnedAt = r => r.where?.lat != null && (r.where.uncertainty_km ?? 0) < 5000;
+// a short name for the place: the first part of its modern name ("Yorktown, Virginia, USA" is "Yorktown")
+const placeName = r =>
+  (r.where?.modern_name || r.where?.historical_name || '')
+    .replace(/\s*\(.*$/, '')
+    .split(/,|;| via /)[0]
+    .trim()
+    .slice(0, 48);
+function actions(r) {
+  const seq = hasSequence(r),
+    saved = inMine(r.id),
+    wiki = r.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(r.wiki.title.replace(/ /g, '_'))}` : '';
+  return `<div class="p-acts">
+    ${seq ? `<button id="play-seq" class="p-act" title="${(r.animation?.beats || []).length ? `Play the sequence, ${r.animation.beats.length} steps` : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}">${icon('play')}<span>Play</span></button>` : ''}
+    ${pinnedAt(r) ? `<button id="p-here" class="p-act" title="Every record near ${esc(placeName(r) || 'here')}, in any era">${icon('place')}<span>This place</span></button>` : ''}
+    <button id="p-moment" class="p-act" title="What else was happening around the world in ${esc(fmtYear(r.when?.start?.year))}">${icon('moment')}<span>This moment</span></button>
+    <button id="p-mine" class="p-act" aria-pressed="${saved}" title="Save it to your own list, to play or share">${icon(saved ? 'saved' : 'save')}<span>${saved ? 'Saved' : 'Save'}</span></button>
+    <div class="p-more-wrap"><button id="p-more" class="p-act p-more" aria-label="More: copy link, Wikipedia, report a problem" aria-expanded="false" aria-controls="p-menu">${icon('more')}</button>
+      <div id="p-menu" class="p-menu glass" hidden>
+        <button id="p-share">Copy link</button>
+        ${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener noreferrer">Wikipedia ↗<small>Further reading, not a source</small></a>` : ''}
+        <a href="${esc(reportLink(r))}" target="_blank" rel="noopener noreferrer">Report a problem ↗</a>
+      </div></div>
+  </div>`;
+}
+function wireActions(panel, r, card) {
+  panel.querySelector('#play-seq')?.addEventListener('click', () => playSequence(r));
+  panel.querySelector('#p-here')?.addEventListener('click', () => {
+    const q = placed({ lat: r.where.lat, lon: r.where.lon });
+    openHere(q.lat, q.lon, Math.min(600, Math.max(150, (r.where.uncertainty_km || 0) * 2)), placeName(r));
+  });
+  panel.querySelector('#p-moment').onclick = () => {
+    const y = r.when?.start?.year;
+    if (y != null) state.t = Math.min(NOW, Math.max(-4.54e9, y));
+    render();
+    openMoment();
+  };
+  panel.querySelector('#p-mine').onclick = e => {
+    const b = e.currentTarget,
+      was = inMine(r.id);
+    if (!was && mineFull()) return flash('Saved holds 20 records: take one out first.');
+    const now = toggleMine(r.id);
+    b.setAttribute('aria-pressed', now);
+    b.innerHTML = `${icon(now ? 'saved' : 'save')}<span>${now ? 'Saved' : 'Save'}</span>`;
+  };
+  const more = panel.querySelector('#p-more'),
+    menu = panel.querySelector('#p-menu'),
+    setMenu = open => {
+      show(menu, open);
+      more.setAttribute('aria-expanded', open);
+      if (open) menu.querySelector('button, a').focus({ preventScroll: true });
+    };
+  more.onclick = () => setMenu(menu.hidden);
+  menu.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault(); // one Escape closes the menu, not the record
+    setMenu(false);
+    more.focus({ preventScroll: true });
+  });
+  panel.addEventListener('pointerdown', e => {
+    if (!menu.hidden && !e.target.closest('.p-more-wrap')) setMenu(false);
+  });
+  panel.querySelector('#p-share').onclick = shareRecord;
+  const nxt = panel.querySelector('#p-next');
+  if (nxt) nxt.onclick = () => (card.jump ? goTo : openRecord)(nxt.dataset.id, { list: card.list, jump: card.jump, replace: true });
+}
+// opened from a list, the record ends with the next one in it
+function nextInList(card) {
+  const i = card.list?.indexOf(card.id) ?? -1,
+    id = i >= 0 ? card.list[i + 1] : null,
+    p = id && state.pins.find(x => x.id === id);
+  return p ? `<button id="p-next" class="p-next" data-id="${esc(id)}"><small>Next in this list</small><span>${esc(p.title)} ›</span></button>` : '';
 }
 // The linked Wikipedia article's lead, fetched live (always current, nothing stored); shown as further reading
 export const wikiCache = new Map();

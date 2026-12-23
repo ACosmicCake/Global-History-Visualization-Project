@@ -33,11 +33,11 @@ import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCac
 import { loadTours, startTour, tourPlaying } from './tours.js';
 import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
-import { renderVitals } from './vitals.js';
+import { curveRange, renderVitals, setCurve, vitalAt, vitalText, vitals } from './vitals.js';
 import { initCue } from './cue.js';
 import { gameMarks, gameTick, startGame } from './game.js';
 import { renderChip } from './mytour.js';
-import { back, drawerOpen, openCard, registerCard, setSheet, sheetStep, top } from './drawer.js';
+import { back, drawerOpen, openCard, registerCard, repaint, setSheet, sheetStep, top } from './drawer.js';
 const { THREE, Globe } = window;
 
 export const GLOBE_R = 100;
@@ -247,29 +247,21 @@ let lastFrame = performance.now(),
   tierKey = '';
 const tier = () => `${minImportance()}|${Math.round(Math.log2(zoomK()) * 3)}`;
 // ---------- planet-wide records: no single place, so no pin. A faint ring at the globe's edge says "something
-// planet-wide is happening now", and one small pill in the left column names how many; clicking it opens a short list.
+// planet-wide is happening now"; This moment lists them.
 let planetList = [],
-  planetKey = '';
+  ringOn = false,
+  shownNow = []; // the records on the globe at the last render, for This moment
 function renderPlanet(planet) {
   planetList = [...planet].sort((a, b) => b.importance - a.importance || a.start - b.start);
-  const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing && !state.game;
-  const key = planetList.map(p => p.id).join('|');
-  if (key !== planetKey) {
-    planetKey = key;
-    const top = planetList[0];
-    $('#planet').innerHTML = `<button class="pw-pill" aria-controls="panel" title="Records about the whole planet at this time">
-        <span class="pw-dot"></span><span class="pw-lab">Planet-wide</span><span class="pw-n">${planetList.length}</span>${planetList.length === 1 ? `<span class="pw-one">${esc(top.title)}</span>` : ''}</button>`;
-    $('#planet .pw-pill').onclick = () => (planetList.length === 1 ? openRecord(planetList[0].id) : openCard({ type: 'list', kind: 'planet' }));
-  }
-  show($('#planet'), on);
-  show($('#planet-ring'), on);
+  ringOn = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing && !state.game;
+  show($('#planet-ring'), ringOn);
   placePlanetOrbit();
 }
 const _o = new THREE.Vector3();
 function placePlanetOrbit() {
   // per frame: the ring on the globe's edge (cheap: one style write)
-  const box = $('#planet');
-  if (box.hidden) return;
+  if (!ringOn) return;
+  const ring = $('#planet-ring');
   const cam = globe.camera(),
     el = globe.renderer().domElement,
     W = el.clientWidth || innerWidth,
@@ -279,8 +271,7 @@ function placePlanetOrbit() {
     cy = ((1 - _o.y) * H) / 2,
     d = cam.position.length();
   const r = ((Math.tan(Math.asin(Math.min(0.999, GLOBE_R / d))) / Math.tan((cam.fov * Math.PI) / 180 / 2)) * H) / 2; // the globe's radius in px
-  const ring = $('#planet-ring'),
-    fits = r * 2 < Math.min(W, H) * 1.05;
+  const fits = r * 2 < Math.min(W, H) * 1.05;
   ring.hidden = !fits;
   if (fits) ring.style.cssText = `left:${cx - r - 3}px;top:${cy - r - 3}px;width:${r * 2 + 6}px;height:${r * 2 + 6}px`;
 }
@@ -598,43 +589,25 @@ const PERIODS = [
   ],
 ];
 const periodAt = ma => PERIODS.find(([a, b]) => ma <= a && ma > b) || null;
-function renderPeriod([a, b, name, text]) {
+// the period at the date, as a line of background for This moment
+function periodNote([a, b, name, text]) {
   const span =
     a >= 1000
       ? `${(a / 1000).toFixed(2)}–${(b / 1000).toFixed(2)} billion years ago`
       : b < 1
         ? `${a} million – ${Math.round(b * 1000)} thousand years ago`
         : `${a}–${b} million years ago`;
-  $('#empty-text').innerHTML =
-    `<b>${esc(name)}</b><small>${esc(span)}</small>${esc(text)}<em>Background sketch, not a sourced record: the general scientific picture, simplified.</em>`;
-  renderNearest();
+  return `<div class="m-period"><b>${esc(name)}</b><small>${esc(span)}</small><p>${esc(text)}</p><em>Background sketch, not a sourced record: the general scientific picture, simplified.</em></div>`;
 }
-// the nearest records either side of the window, so a gap is one click away from something real
-function renderNearest() {
+// the nearest records either side of what is shown, so a gap is one tap away from something real
+function nearest() {
   const win = windowNow(),
     mi = minImportance(),
     cand = state.pins.filter(p => p.lat != null && inLevel(p) && domainOn(p) && rankOf(p) >= mi);
-  const before = cand.filter(p => p.until < win.from).sort((x, y) => y.until - x.until)[0],
-    after = cand.filter(p => p.start > win.to).sort((x, y) => x.start - y.start)[0];
-  $('#empty-near').replaceChildren(
-    ...[
-      [before, '←'],
-      [after, '→'],
-    ]
-      .filter(([p]) => p)
-      .map(([p, arrow]) => {
-        const b2 = document.createElement('button');
-        b2.textContent = arrow === '←' ? `← ${p.title}` : `${p.title} →`;
-        b2.title = `Go to ${fmtYear(p.start)}`;
-        b2.onclick = () => {
-          // a long record can begin before the scale in view: go to where it enters the scale, not off its left end
-          const from = LEVELS[state.level].key === 'event' ? -Infinity : range().from;
-          state.t = Math.min(Math.max(p.start, from), NOW);
-          render();
-        };
-        return b2;
-      }),
-  );
+  return [
+    cand.filter(p => p.until < win.from).sort((x, y) => y.until - x.until)[0],
+    cand.filter(p => p.start > win.to).sort((x, y) => x.start - y.start)[0],
+  ];
 }
 // past the plate model's reach: what the Earth was like, as an artist's impression (no continents are reconstructed)
 function eonNote(ma) {
@@ -758,24 +731,8 @@ export function render() {
                 : '';
   $('#notice').textContent = notice;
   show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && !$('#seqbar').hidden)); // on a phone it would cover what a sequence is showing
-  const anyInLevel = state.pins.some(p => inLevel(p) && domainOn(p) && p.until >= from && p.start <= to),
-    anyPublished = anyInLevel || state.pins.some(p => inLevel(p) && p.until >= from && p.start <= to);
-  show($('#empty'), state.pins.length > 0 && pins.length === 0 && $('#seqbar').hidden && !state.game);
-  const period = state.t < -11700 && periodAt(-state.t / 1e6);
-  $('#empty').classList.toggle('period', !!period);
-  if (period && pins.length === 0) renderPeriod(period);
-  else {
-    $('#empty-text').textContent =
-      !anyInLevel && anyPublished
-        ? 'Your filters are hiding every record here. Turn on an importance level or a domain, or choose another region or kind, to see them.'
-        : wholeNow() || !anyInLevel
-          ? anyInLevel
-            ? 'Zoom in to see smaller events here.'
-            : `Nothing recorded near ${fmtYear(state.t)} at this zoom. Zoom the clock out to see more.`
-          : `Nothing recorded near ${fmtYear(state.t)} yet.`;
-    if (pins.length === 0) renderNearest();
-  }
-  show($('#empty-btn'), !period && to - from < NOW - EARTH - 1);
+  shownNow = pins;
+  if (top()?.type === 'list' && top().kind === 'moment') momentSoon();
   renderVitals();
   drawDensity();
   gameTick();
@@ -1005,25 +962,67 @@ addEventListener('keydown', e => {
 });
 
 state.arcs = [];
-// ---------- lists of pins, as cards in the drawer: a dense spot, everything shown now, around the world, planet-wide,
-// and what happened at one place through time. Each is worked out when it is drawn, so Back to a list shows it for
-// the date on the clock now. Rows: [{ label, pins }].
+// ---------- lists of pins, as cards in the drawer: a dense spot, This moment (everything at the date on the clock) and
+// This place (everything at one spot, through all of time). Each is worked out when it is drawn, so Back to a list
+// shows it for the date on the clock now. A record opened from a list ends with "Next in this list".
 const pinRows = pins =>
   `<ul class="rows">${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
+// eras for grouping a place's records, oldest first: the geological eras, then the usual divisions of human history
+const PLACE_ERAS = [
+  [-538.8e6, 'Before animals'],
+  [-251.9e6, 'Paleozoic'],
+  [-66e6, 'Mesozoic: the age of dinosaurs'],
+  [-3e5, 'Cenozoic: the age of mammals'],
+  [-3000, 'Prehistory'],
+  [500, 'The ancient world'],
+  [1500, 'The Middle Ages'],
+  [1800, 'The early modern world'],
+  [Infinity, 'The modern world'],
+];
+const placeEra = y => PLACE_ERAS.find(([to]) => y < to)[1];
+const nowTitle = () =>
+  state.t < -1e5
+    ? `Earth ${fmtYear(state.t)}`
+    : LEVELS[state.level].key === 'event'
+      ? `The world on ${fmtYear(state.t)}`
+      : `The world in ${fmtYear(Math.round(state.t))}`;
+// Earth's vital signs at the date; a row picks the sign the curve along the clock draws
+function vitalRows() {
+  if (!vitals) return '';
+  const ma = (1950 - state.t) / 1e6,
+    rows = Object.entries(vitals.series).filter(([k]) => k === 'temp' || k === 'co2' || k === 'sea' || (k === 'life' && state.t < -10000) || ((k === 'day' || k === 'moon') && state.t < -1e6));
+  return `<div class="m-vitals" role="group" aria-label="Earth at this date. Choose the sign drawn along the clock">${rows
+    .map(([k, s]) => `<button class="v-row" data-k="${k}" aria-pressed="${state.vitals && state.vitalCurve === k}" title="${esc(s.source)}"><span>${esc(s.label)}</span><b>${esc(vitalText(k, vitalAt(s, ma), ma))}</b></button>`)
+    .join('')}</div>`;
+}
 const LISTS = {
   // a dense spot: the records in its badge (kept on the card, since the clustering changes as the camera moves)
   cluster: c => ({ title: `${c.ids.length} records here`, pins: c.ids.map(id => state.pins.find(p => p.id === id)).filter(Boolean) }),
-  now: () => {
-    const pins = visiblePins()
-      .filter(p => !p.global)
-      .sort((a, b) => b.importance - a.importance || a.start - b.start);
-    return { title: `${pins.length} records shown now`, pins: pins.slice(0, 200) };
+  // This moment: Earth at the date, what is planet-wide, the main records by region, then all that is shown. It follows
+  // the clock as it moves.
+  moment: () => {
+    const placedNow = shownNow.filter(p => !p.global).sort((a, b) => b.importance - a.importance || a.start - b.start),
+      world = aroundTheWorld(state.t),
+      period = state.t < -11700 && periodAt(-state.t / 1e6),
+      groups = [];
+    if (planetList.length) groups.push({ label: 'Planet-wide', pins: planetList.slice(0, 8) });
+    for (const g of world) groups.push({ label: g.label, pins: g.pins });
+    let gap = '';
+    if (!placedNow.length) {
+      const near = nearest().filter(Boolean);
+      gap = `<p class="d-sub">Nothing is on the globe at this date${state.pins.some(p => !domainOn(p)) ? ' with these layers' : ''}.${near.length ? ' The nearest records:' : ''}</p>${near.length ? `<div class="m-near">${near.map(p => `<button data-id="${esc(p.id)}">${p.start < state.t ? '← ' : ''}${esc(p.title)}${p.start > state.t ? ' →' : ''}<small>${esc(p.display || fmtYear(p.start))}</small></button>`).join('')}</div>` : ''}`;
+    }
+    return {
+      title: nowTitle(),
+      label: 'This moment',
+      sub: `${placedNow.length} record${placedNow.length === 1 ? '' : 's'} on the globe${LEVELS[state.level].key === 'event' ? '' : `, within ${fmtSpan((windowNow().to - windowNow().from) / 2)}`}`,
+      head: vitalRows() + (vitals && state.vitals && curveRange ? `<p class="m-curve">${esc(curveRange)}</p>` : '') + (period ? periodNote(period) : '') + gap,
+      groups,
+      all: placedNow.slice(0, 200),
+      allCount: placedNow.length,
+    };
   },
-  world: () => {
-    const groups = aroundTheWorld(state.t);
-    return { title: `Around the world in ${fmtYear(Math.round(state.t))}`, groups: groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], jump: true };
-  },
-  planet: () => ({ title: 'Planet-wide now', pins: planetList }),
+  // This place: everything near one spot, in any era, oldest first and grouped by era. A choice moves the clock to it.
   here: c => {
     let near = recordsNear(c.lat, c.lon, c.km);
     const total = near.length,
@@ -1032,77 +1031,109 @@ const LISTS = {
     near.sort((a, b) => a.start - b.start || b.importance - a.importance);
     const groups = [];
     for (const p of near) {
-      const label = LEVELS[levelFor(p.start)].name;
+      const label = placeEra(p.start);
       if (groups[groups.length - 1]?.label !== label) groups.push({ label, pins: [] });
       groups[groups.length - 1].pins.push(p);
     }
     const where = `${Math.abs(c.lat).toFixed(1)}°${c.lat >= 0 ? 'N' : 'S'} ${Math.abs(c.lon).toFixed(1)}°${c.lon >= 0 ? 'E' : 'W'}`;
     return {
-      title: 'Here through time',
-      sub: `${total > MAX ? `The ${MAX} most important of ${total} records` : `${total} record${total === 1 ? '' : 's'}`} within ${c.km} km, oldest first`,
-      groups: groups.length ? groups : [{ label: `Nothing recorded within ${c.km} km of ${where} yet`, pins: [] }],
+      title: `${c.name || 'This place'} through time`,
+      label: c.name ? `${c.name} through time` : 'This place',
+      sub: `${total > MAX ? `The ${MAX} most important of ${total} records` : `${total} record${total === 1 ? '' : 's'}`} within ${c.km} km${c.name ? '' : ` of ${where}`}, oldest first`,
+      groups: groups.length ? groups : [{ label: `Nothing recorded within ${c.km} km yet`, pins: [] }],
       jump: true,
     };
   },
 };
-const LIST_BTN = { now: '#list-btn', world: '#world-btn' };
+// old links to the lists this replaced open This moment
+const MOMENT_KINDS = new Set(['moment', 'now', 'world', 'planet']);
 registerCard('list', {
   label: c => c.label || LISTS[c.kind](c).label || LISTS[c.kind](c).title,
   hash: c =>
     c.kind === 'here'
-      ? [['v', 'here'], ['at', `${+c.lat.toFixed(3)},${+c.lon.toFixed(3)},${c.km}`]]
+      ? [['v', 'here'], ['at', `${+c.lat.toFixed(3)},${+c.lon.toFixed(3)},${c.km}`], ...(c.name ? [['n', c.name]] : [])]
       : c.kind === 'cluster'
         ? [['v', 'cluster'], ['ids', c.ids.join(',')]]
         : [['v', c.kind]],
   fromHash: h => {
     const v = h.get('v');
     if (v === 'here') {
-      const [lat, lon, km] = (h.get('at') || '').split(',').map(Number);
-      return [lat, lon, km].every(Number.isFinite) ? { type: 'list', kind: 'here', lat, lon, km: Math.min(600, Math.max(10, km)) } : null;
+      const [lat, lon, km] = (h.get('at') || '').split(',').map(Number),
+        name = (h.get('n') || '').slice(0, 80);
+      return [lat, lon, km].every(Number.isFinite) ? { type: 'list', kind: 'here', lat, lon, km: Math.min(600, Math.max(10, km)), ...(name ? { name } : {}) } : null;
     }
     if (v === 'cluster') {
       const ids = (h.get('ids') || '').split(',').filter(id => state.pins.some(p => p.id === id));
       return ids.length ? { type: 'list', kind: 'cluster', ids } : null;
     }
-    return v === 'now' || v === 'world' || v === 'planet' ? { type: 'list', kind: v } : null;
+    return MOMENT_KINDS.has(v) ? { type: 'list', kind: 'moment' } : null;
   },
   render: (c, body) => {
     const L = LISTS[c.kind](c);
     c.label = L.label || L.title;
-    body.innerHTML = `<div class="d-list"><h2 class="d-title">${esc(L.title)}</h2>${L.sub ? `<p class="d-sub">${esc(L.sub)}</p>` : ''}${L.groups ? L.groups.map(g => `<h3>${esc(g.label)}</h3>${pinRows(g.pins)}`).join('') : pinRows(L.pins)}</div>`;
-    body.querySelectorAll('button[data-id]').forEach(b => {
-      b.onclick = () => (L.jump ? goTo(b.dataset.id) : openRecord(b.dataset.id));
+    momentKey = c.kind === 'moment' ? keyOfMoment() : '';
+    body.innerHTML = `<div class="d-list"><h2 class="d-title">${esc(L.title)}</h2>${L.sub ? `<p class="d-sub">${esc(L.sub)}</p>` : ''}${L.head || ''}${L.groups ? L.groups.map(g => `<h3>${esc(g.label)}</h3>${pinRows(g.pins)}`).join('') : pinRows(L.pins)}${
+      L.all?.length ? `<details class="m-all"${c.allOpen ? ' open' : ''}><summary>Everything on the globe (${L.allCount})</summary>${pinRows(L.all)}${L.allCount > L.all.length ? `<p class="d-sub">The ${L.all.length} most important are listed.</p>` : ''}</details>` : ''
+    }</div>`;
+    body.querySelectorAll('ul.rows').forEach(ul => {
+      const ids = [...ul.querySelectorAll('button[data-id]')].map(b => b.dataset.id);
+      ul.querySelectorAll('button[data-id]').forEach(b => {
+        b.onclick = () => (L.jump ? goTo(b.dataset.id, { list: ids, jump: true }) : openRecord(b.dataset.id, { list: ids }));
+      });
     });
+    body.querySelectorAll('.m-near button').forEach(b => {
+      b.onclick = () => goTo(b.dataset.id);
+    });
+    body.querySelectorAll('.m-vitals button').forEach(b => {
+      b.onclick = () => {
+        setCurve(b.dataset.k);
+        repaint(c);
+      };
+    });
+    const all = body.querySelector('.m-all');
+    if (all) all.ontoggle = () => (c.allOpen = all.open);
     if (c.kind === 'here') {
       here = { lat: c.lat, lon: c.lon, km: c.km };
       render();
     }
-    if (LIST_BTN[c.kind]) $(LIST_BTN[c.kind]).setAttribute('aria-expanded', 'true');
+    if (c.kind === 'moment') $('#moment-btn').setAttribute('aria-expanded', 'true');
   },
   leave: c => {
-    if (LIST_BTN[c.kind]) $(LIST_BTN[c.kind]).setAttribute('aria-expanded', 'false');
+    if (c.kind === 'moment') $('#moment-btn').setAttribute('aria-expanded', 'false');
     if (here) {
       here = null;
       render();
     }
   },
 });
+// This moment follows the clock: redrawn a few times a second at most, and only when what it says has changed
+let momentKey = '',
+  momentTimer = 0;
+const keyOfMoment = () => `${nowTitle()}|${shownNow.length}|${planetList.length}|${state.vitals}|${state.vitalCurve}|${curveRange}|${!!vitals}`;
+function momentSoon() {
+  if (momentTimer) return;
+  momentTimer = setTimeout(() => {
+    momentTimer = 0;
+    const c = top();
+    if (c?.type === 'list' && c.kind === 'moment' && keyOfMoment() !== momentKey) repaint(c);
+  }, 250);
+}
 // open a list; pressing its button again while it is on top closes it
 function openList(card) {
   const t = top();
   if (t?.type === 'list' && t.kind === card.kind && card.kind !== 'here' && card.kind !== 'cluster') return back();
   openCard({ type: 'list', ...card });
 }
+// the clock's button and M toggle it; a record's This moment and "go to" only open it
+export function openMoment(toggle = false) {
+  const t = top();
+  if (toggle || !(t?.type === 'list' && t.kind === 'moment')) openList({ kind: 'moment' });
+}
 function openCluster(c) {
   openList({ kind: 'cluster', ids: c.cluster.map(p => p.id) });
   globe.pointOfView({ lat: c.lat, lng: c.lon, altitude: Math.max(0.15, state.alt * 0.55) }, 800);
 }
-$('#list-btn').onclick = () => openList({ kind: 'now' });
-// Around the world: for the date shown, the top two records under way in each region
-export function openWorld() {
-  openList({ kind: 'world' });
-}
-$('#world-btn').onclick = openWorld;
+$('#moment-btn').onclick = () => openMoment(true);
 // ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
 // time" on a record, for every record placed near it in any era, oldest first, grouped by scale. A choice jumps the
 // time bar to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
@@ -1114,9 +1145,9 @@ export function recordsNear(lat, lon, km) {
     .filter(({ q }) => kmBetween(lat, lon, q.lat, q.lon) <= km)
     .map(({ p }) => p);
 }
-export function openHere(lat, lon, km = hereRadius(state.alt)) {
+export function openHere(lat, lon, km = hereRadius(state.alt), name) {
   if (state.film || state.game || lat == null) return; // in the game it would give the answer away
-  openList({ kind: 'here', lat, lon, km });
+  openList({ kind: 'here', lat, lon, km, ...(name ? { name } : {}) });
 }
 // the point on the globe under a screen position (x, y in CSS pixels from the canvas's corner), or null off the globe
 const _ray = new THREE.Raycaster(),
@@ -1375,18 +1406,17 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame, openCard, back, setLevel, setSpan }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, openMoment, startGame, openCard, back, setLevel, setSpan }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
 // themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
 const SHORTCUTS = [
   ['Space', 'Play or pause time'],
   ['← →', 'Step the date back or forward (hold Shift for bigger steps)'],
-  ['[ ]', 'Previous or next time scale'],
+  ['[ ]', 'Zoom the clock out or in'],
   ['+ −', 'Zoom the globe in or out'],
   ['/', 'Search'],
-  ['L', 'List the records shown now'],
-  ['W', 'Around the world at this date'],
+  ['M', 'This moment: the world at the date on the clock'],
   ['Esc', 'Close the open card, list or record'],
   ['?', 'Show these shortcuts'],
 ];
@@ -1434,8 +1464,9 @@ addEventListener('keydown', e => {
     '=': () => zoom(1 / 1.5),
     '-': () => zoom(1.5),
     '/': () => ($('#search-open').offsetParent ? $('#search-open').click() : $('#q').focus()),
-    l: () => $('#list-btn').click(),
-    w: () => openWorld(),
+    m: () => openMoment(true),
+    l: () => openMoment(true),
+    w: () => openMoment(true),
   }[k.length === 1 ? k.toLowerCase() : k];
   if (!act) return;
   e.preventDefault();
