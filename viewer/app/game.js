@@ -60,7 +60,7 @@ export function startGame(ids) {
     asked = ids ? ids.map(id => byId.get(id)).filter(Boolean) : pick(gamePool());
   if (!asked.length) return;
   closeWelcome();
-  if (state.selected) closePanel();
+  closePanel();
   if (timer) stopPlay();
   state.game = { asked, i: 0, guess: null, revealed: false, results: [] };
   document.body.classList.add('game');

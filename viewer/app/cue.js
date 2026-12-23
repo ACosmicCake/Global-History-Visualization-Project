@@ -23,7 +23,7 @@ function behindRegion() {
   return best;
 }
 const busy = () =>
-  state.selected || state.game || !$('#seqbar').hidden || document.body.classList.contains('film') || $('#welcome').open || !$('#legend').matches('.collapsed') && innerWidth <= 760;
+  state.selected || state.game || !$('#seqbar').hidden || document.body.classList.contains('film') || $('#welcome').open || (!$('#panel').hidden && innerWidth <= 760);
 const cue = $('#cue');
 let cueTo = null;
 function checkCue() {

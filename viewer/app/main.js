@@ -36,6 +36,7 @@ import { renderVitals } from './vitals.js';
 import { initCue } from './cue.js';
 import { gameMarks, gameTick, startGame } from './game.js';
 import { renderChip } from './mytour.js';
+import { back, drawerOpen, openCard, registerCard, setSheet, sheetStep, top } from './drawer.js';
 const { THREE, Globe } = window;
 
 export const GLOBE_R = 100;
@@ -247,50 +248,22 @@ const tier = () => `${minImportance()}|${Math.round(Math.log2(zoomK()) * 3)}`;
 // ---------- planet-wide records: no single place, so no pin. A faint ring at the globe's edge says "something
 // planet-wide is happening now", and one small pill in the left column names how many; clicking it opens a short list.
 let planetList = [],
-  planetOpen = false,
   planetKey = '';
 function renderPlanet(planet) {
   planetList = [...planet].sort((a, b) => b.importance - a.importance || a.start - b.start);
   const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing && !state.game;
-  if (!on) planetOpen = false;
-  const key = planetList.map(p => p.id).join('|') + planetOpen;
+  const key = planetList.map(p => p.id).join('|');
   if (key !== planetKey) {
     planetKey = key;
     const top = planetList[0];
-    $('#planet').innerHTML = `<button class="pw-pill" aria-expanded="${planetOpen}" title="Records about the whole planet at this time">
-        <span class="pw-dot"></span><span class="pw-lab">Planet-wide</span><span class="pw-n">${planetList.length}</span>${planetList.length === 1 ? `<span class="pw-one">${esc(top.title)}</span>` : ''}</button>
-      ${planetOpen ? `<ul class="pw-list" role="list">${planetList.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span class="t">${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>` : ''}`;
-    $('#planet .pw-pill').onclick = () => {
-      if (planetList.length === 1) return openRecord(planetList[0].id);
-      planetOpen = !planetOpen;
-      renderPlanet(planetList);
-    };
-    $('#planet')
-      .querySelectorAll('button[data-id]')
-      .forEach(b => {
-        b.onclick = () => {
-          planetOpen = false;
-          openRecord(b.dataset.id);
-        };
-      });
+    $('#planet').innerHTML = `<button class="pw-pill" aria-controls="panel" title="Records about the whole planet at this time">
+        <span class="pw-dot"></span><span class="pw-lab">Planet-wide</span><span class="pw-n">${planetList.length}</span>${planetList.length === 1 ? `<span class="pw-one">${esc(top.title)}</span>` : ''}</button>`;
+    $('#planet .pw-pill').onclick = () => (planetList.length === 1 ? openRecord(planetList[0].id) : openCard({ type: 'list', kind: 'planet' }));
   }
   show($('#planet'), on);
   show($('#planet-ring'), on);
   placePlanetOrbit();
 }
-addEventListener('pointerdown', e => {
-  if (planetOpen && !e.target.closest('#planet')) {
-    planetOpen = false;
-    renderPlanet(planetList);
-  }
-});
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && planetOpen) {
-    e.preventDefault(); // one Escape closes one thing: the open record stays (url.js)
-    planetOpen = false;
-    renderPlanet(planetList);
-  }
-});
 const _o = new THREE.Vector3();
 function placePlanetOrbit() {
   // per frame: the ring on the globe's edge (cheap: one style write)
@@ -956,17 +929,19 @@ for (const [id, key] of [
   };
 }
 
-// jump the time axis to a record's own level and date, then open it
-export async function goTo(id) {
-  await dataReady; // a jump requested before the records arrive waits for them
-  closePinList();
+// move the time axis to a record's own level and date
+export function jumpTo(id) {
   const p = state.pins.find(x => x.id === id);
-  if (p) {
-    const lvl = Math.max(scaleIndex(p), p.start < -1e6 ? 0 : p.start < SCALE_START.civilization ? 3 : p.start < SCALE_START.modern ? 4 : 5);
-    state.t = Math.min(Math.max(p.start, range(lvl).from ?? p.start), NOW);
-    setLevel(Math.min(lvl, 5), true);
-  }
-  openRecord(id);
+  if (!p) return;
+  const lvl = Math.max(scaleIndex(p), p.start < -1e6 ? 0 : p.start < SCALE_START.civilization ? 3 : p.start < SCALE_START.modern ? 4 : 5);
+  state.t = Math.min(Math.max(p.start, range(lvl).from ?? p.start), NOW);
+  setLevel(Math.min(lvl, 5), true);
+}
+// jump the time axis to a record's date, then open it in the drawer
+export async function goTo(id, opts) {
+  await dataReady; // a jump requested before the records arrive waits for them
+  jumpTo(id);
+  return openRecord(id, opts);
 }
 
 // ---------- authored sequences (spec 6.2): the time axis locks to each beat; the panel steps aside while playing
@@ -1001,7 +976,7 @@ export function playSequence(r, onDone) {
     onStart: n => {
       state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
       setSeqPauseButton();
-      show($('#panel'), false);
+      show($('#panel'), false); // the drawer steps aside while the sequence plays
       show($('#seqbar'), true);
       show($('#hint'), false);
       $('#seq-title').textContent = r.title;
@@ -1022,7 +997,7 @@ export function playSequence(r, onDone) {
     },
     onEnd: () => {
       show($('#seqbar'), false);
-      show($('#panel'), !!state.selected);
+      show($('#panel'), drawerOpen());
       render();
       onDone?.();
     },
@@ -1045,7 +1020,7 @@ export function stopSequence() {
   state.seqPaused = false;
   setSeqPauseButton();
   show($('#seqbar'), false);
-  show($('#panel'), !!state.selected);
+  show($('#panel'), drawerOpen());
   render();
 }
 $('#seq-stop').onclick = stopSequence;
@@ -1069,49 +1044,102 @@ addEventListener('keydown', e => {
 });
 
 state.arcs = [];
-// ---------- lists of pins: a dense spot opened, or everything shown now (for the keyboard and for crowded screens)
-// rows of pins, optionally under headings: [{ label, pins }]; `by` names the button that opened it (aria-expanded)
+// ---------- lists of pins, as cards in the drawer: a dense spot, everything shown now, around the world, planet-wide,
+// and what happened at one place through time. Each is worked out when it is drawn, so Back to a list shows it for
+// the date on the clock now. Rows: [{ label, pins }].
 const pinRows = pins =>
-  `<ul>${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
-let listBy = '#list-btn';
-function openPinList(title, pins, groups = null, by = '#list-btn') {
-  const box = $('#pinlist');
-  closePinList();
-  listBy = by;
-  box.innerHTML = `<h2>${esc(title)}<button aria-label="Close list">×</button></h2>${groups ? groups.map(g => `<h3>${esc(g.label)}</h3>${pinRows(g.pins)}`).join('') : pinRows(pins)}`;
-  box.querySelector('h2 button').onclick = closePinList;
-  box.querySelectorAll('button[data-id]').forEach(b => {
-    b.onclick = () => (groups ? goTo(b.dataset.id) : openRecord(b.dataset.id));
-  });
-  box.dataset.kind = groups ? 'world' : 'list';
-  show(box, true);
-  if (listBy) $(listBy).setAttribute('aria-expanded', 'true');
-  box.querySelector('button[data-id]')?.focus({ preventScroll: true });
-}
-function closePinList() {
-  show($('#pinlist'), false);
-  if (listBy) $(listBy).setAttribute('aria-expanded', 'false');
-  if (here) {
-    here = null;
-    render();
-  }
+  `<ul class="rows">${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
+const LISTS = {
+  // a dense spot: the records in its badge (kept on the card, since the clustering changes as the camera moves)
+  cluster: c => ({ title: `${c.ids.length} records here`, pins: c.ids.map(id => state.pins.find(p => p.id === id)).filter(Boolean) }),
+  now: () => {
+    const pins = visiblePins()
+      .filter(p => !p.global)
+      .sort((a, b) => b.importance - a.importance || a.start - b.start);
+    return { title: `${pins.length} records shown now`, pins: pins.slice(0, 200) };
+  },
+  world: () => {
+    const groups = aroundTheWorld(state.t);
+    return { title: `Around the world in ${fmtYear(Math.round(state.t))}`, groups: groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], jump: true };
+  },
+  planet: () => ({ title: 'Planet-wide now', pins: planetList }),
+  here: c => {
+    let near = recordsNear(c.lat, c.lon, c.km);
+    const total = near.length,
+      MAX = 80; // a crowded spot keeps its most important records
+    if (total > MAX) near = near.sort((a, b) => b.importance - a.importance || a.start - b.start).slice(0, MAX);
+    near.sort((a, b) => a.start - b.start || b.importance - a.importance);
+    const groups = [];
+    for (const p of near) {
+      const label = LEVELS[levelFor(p.start)].name;
+      if (groups[groups.length - 1]?.label !== label) groups.push({ label, pins: [] });
+      groups[groups.length - 1].pins.push(p);
+    }
+    const where = `${Math.abs(c.lat).toFixed(1)}°${c.lat >= 0 ? 'N' : 'S'} ${Math.abs(c.lon).toFixed(1)}°${c.lon >= 0 ? 'E' : 'W'}`;
+    return {
+      title: 'Here through time',
+      sub: `${total > MAX ? `The ${MAX} most important of ${total} records` : `${total} record${total === 1 ? '' : 's'}`} within ${c.km} km, oldest first`,
+      groups: groups.length ? groups : [{ label: `Nothing recorded within ${c.km} km of ${where} yet`, pins: [] }],
+      jump: true,
+    };
+  },
+};
+const LIST_BTN = { now: '#list-btn', world: '#world-btn' };
+registerCard('list', {
+  label: c => c.label || LISTS[c.kind](c).label || LISTS[c.kind](c).title,
+  hash: c =>
+    c.kind === 'here'
+      ? [['v', 'here'], ['at', `${+c.lat.toFixed(3)},${+c.lon.toFixed(3)},${c.km}`]]
+      : c.kind === 'cluster'
+        ? [['v', 'cluster'], ['ids', c.ids.join(',')]]
+        : [['v', c.kind]],
+  fromHash: h => {
+    const v = h.get('v');
+    if (v === 'here') {
+      const [lat, lon, km] = (h.get('at') || '').split(',').map(Number);
+      return [lat, lon, km].every(Number.isFinite) ? { type: 'list', kind: 'here', lat, lon, km: Math.min(600, Math.max(10, km)) } : null;
+    }
+    if (v === 'cluster') {
+      const ids = (h.get('ids') || '').split(',').filter(id => state.pins.some(p => p.id === id));
+      return ids.length ? { type: 'list', kind: 'cluster', ids } : null;
+    }
+    return v === 'now' || v === 'world' || v === 'planet' ? { type: 'list', kind: v } : null;
+  },
+  render: (c, body) => {
+    const L = LISTS[c.kind](c);
+    c.label = L.label || L.title;
+    body.innerHTML = `<div class="d-list"><h2 class="d-title">${esc(L.title)}</h2>${L.sub ? `<p class="d-sub">${esc(L.sub)}</p>` : ''}${L.groups ? L.groups.map(g => `<h3>${esc(g.label)}</h3>${pinRows(g.pins)}`).join('') : pinRows(L.pins)}</div>`;
+    body.querySelectorAll('button[data-id]').forEach(b => {
+      b.onclick = () => (L.jump ? goTo(b.dataset.id) : openRecord(b.dataset.id));
+    });
+    if (c.kind === 'here') {
+      here = { lat: c.lat, lon: c.lon, km: c.km };
+      render();
+    }
+    if (LIST_BTN[c.kind]) $(LIST_BTN[c.kind]).setAttribute('aria-expanded', 'true');
+  },
+  leave: c => {
+    if (LIST_BTN[c.kind]) $(LIST_BTN[c.kind]).setAttribute('aria-expanded', 'false');
+    if (here) {
+      here = null;
+      render();
+    }
+  },
+});
+// open a list; pressing its button again while it is on top closes it
+function openList(card) {
+  const t = top();
+  if (t?.type === 'list' && t.kind === card.kind && card.kind !== 'here' && card.kind !== 'cluster') return back();
+  openCard({ type: 'list', ...card });
 }
 function openCluster(c) {
-  openPinList(`${c.cluster.length} records here`, c.cluster);
+  openList({ kind: 'cluster', ids: c.cluster.map(p => p.id) });
   globe.pointOfView({ lat: c.lat, lng: c.lon, altitude: Math.max(0.15, state.alt * 0.55) }, 800);
 }
-$('#list-btn').onclick = () => {
-  if (!$('#pinlist').hidden && listBy === '#list-btn') return closePinList();
-  const pins = visiblePins()
-    .filter(p => !p.global)
-    .sort((a, b) => b.importance - a.importance || a.start - b.start);
-  openPinList(`${pins.length} records shown now`, pins.slice(0, 200));
-};
+$('#list-btn').onclick = () => openList({ kind: 'now' });
 // Around the world: for the date shown, the top two records under way in each region
 export function openWorld() {
-  if (!$('#pinlist').hidden && listBy === '#world-btn') return closePinList();
-  const groups = aroundTheWorld(state.t);
-  openPinList(`Around the world in ${fmtYear(Math.round(state.t))}`, null, groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], '#world-btn');
+  openList({ kind: 'world' });
 }
 $('#world-btn').onclick = openWorld;
 // ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
@@ -1127,27 +1155,7 @@ export function recordsNear(lat, lon, km) {
 }
 export function openHere(lat, lon, km = hereRadius(state.alt)) {
   if (state.film || state.game || lat == null) return; // in the game it would give the answer away
-  let near = recordsNear(lat, lon, km);
-  const total = near.length,
-    MAX = 80; // a crowded spot keeps its most important records
-  if (total > MAX) near = near.sort((a, b) => b.importance - a.importance || a.start - b.start).slice(0, MAX);
-  near.sort((a, b) => a.start - b.start || b.importance - a.importance);
-  const groups = [];
-  for (const p of near) {
-    const label = LEVELS[levelFor(p.start)].name;
-    if (groups[groups.length - 1]?.label !== label) groups.push({ label, pins: [] });
-    groups[groups.length - 1].pins.push(p);
-  }
-  const where = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? 'N' : 'S'} ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? 'E' : 'W'}`;
-  openPinList(
-    `Here through time · ${total > MAX ? `${MAX} of ${total}` : total} within ${km} km`,
-    null,
-    groups.length ? groups : [{ label: `Nothing recorded within ${km} km of ${where} yet`, pins: [] }],
-    null,
-  );
-  $('#pinlist').dataset.kind = 'here';
-  here = { lat, lon, km }; // after openPinList, whose closing of any earlier list clears the last spot
-  render();
+  openList({ kind: 'here', lat, lon, km });
 }
 // the point on the globe under a screen position (x, y in CSS pixels from the canvas's corner), or null off the globe
 const _ray = new THREE.Raycaster(),
@@ -1218,28 +1226,23 @@ for (const ev of ['touchend', 'touchcancel'])
     press = null;
     if (swallow && e.cancelable) e.preventDefault(); // nor the browser's click, on whatever list opened under the finger
   });
-// a click or tap anywhere outside the list closes it; a drag (turning the globe) does not.
-// The buttons that open it toggle it themselves, and the record panel it opens stays usable alongside it.
-let awayFrom = null;
-addEventListener(
-  'pointerdown',
-  e => {
-    awayFrom = $('#pinlist').hidden || e.target.closest('#pinlist, #list-btn, #world-btn, #panel') ? null : { x: e.clientX, y: e.clientY };
-  },
-  true,
-);
-addEventListener(
-  'pointerup',
-  e => {
-    if (awayFrom && Math.hypot(e.clientX - awayFrom.x, e.clientY - awayFrom.y) < 8) closePinList();
-    awayFrom = null;
-  },
-  true,
-);
+// On a phone, a tap on the globe (not a drag) lowers the drawer to its peek line, so the globe is free to explore
+// (a tap on a pin opens its record instead, which the card on top changing tells)
+let tapFrom = null;
+$('#globe').addEventListener('pointerdown', e => {
+  tapFrom = drawerOpen() && innerWidth <= 760 ? { x: e.clientX, y: e.clientY, card: top() } : null;
+});
+$('#globe').addEventListener('pointerup', e => {
+  const t = tapFrom;
+  tapFrom = null;
+  if (t && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 8)
+    setTimeout(() => {
+      if (top() === t.card && sheetStep > 0) setSheet(0);
+    }, 150);
+});
 addEventListener('keydown', e => {
-  if (e.key === 'Escape' && (!$('#pinlist').hidden || welcome.open)) {
+  if (e.key === 'Escape' && welcome.open) {
     e.preventDefault();
-    closePinList();
     closeWelcome();
   }
 });
@@ -1380,43 +1383,30 @@ async function applyTeasers() {
   }
   for (const p of state.pins) if (teasers[p.id] != null) p.summary = teasers[p.id];
 }
-// On a desktop the legend is a collapsible box, closed on a first visit, whose state is remembered; on a phone it is a sheet
-// from the bottom of the screen, opened by the Layers button and closed by its header, Escape or a touch on the globe.
-const phoneLayout = () => innerWidth <= 760;
-let collapsed = phoneLayout();
-try {
-  if (!phoneLayout()) collapsed = localStorage.getItem('atlas.legend.collapsed.desktop') !== '0'; // closed until opened once
-} catch {}
-function setLegend(c) {
-  collapsed = c;
-  $('#legend').classList.toggle('collapsed', c);
-  $('#legend-toggle').setAttribute('aria-expanded', String(!c));
-  $('#layers-btn').setAttribute('aria-expanded', String(!c));
-  $('#masthead').classList.toggle('sheet-open', !c && phoneLayout());
-  if (phoneLayout()) return;
-  try {
-    localStorage.setItem('atlas.legend.collapsed.desktop', c ? '1' : '0');
-  } catch {}
-}
-$('#legend-toggle').onclick = () => {
-  setLegend(!collapsed);
-  if (collapsed && phoneLayout()) $('#layers-btn').focus({ preventScroll: true });
-};
-$('#layers-btn').onclick = () => {
-  setLegend(!collapsed);
-  if (!collapsed) $('#legend-toggle').focus({ preventScroll: true });
-};
-$('#globe').addEventListener('pointerdown', () => {
-  if (!collapsed && phoneLayout()) setLegend(true);
+// ---------- the layers and filters, as a card in the drawer. Its controls are built once (buildLegend) and moved into
+// the drawer while the card is open, then back to their hidden home, so their state and handlers stay.
+const legendBody = $('#legend-body'),
+  legendHome = $('#legend');
+registerCard('layers', {
+  label: () => 'Layers',
+  hash: () => [['v', 'layers']],
+  fromHash: h => (h.get('v') === 'layers' ? { type: 'layers' } : null),
+  render: (c, body) => {
+    const box = document.createElement('div');
+    box.className = 'd-layers';
+    box.innerHTML = '<h2 class="d-title">Domains &amp; layers</h2>';
+    box.append(legendBody);
+    body.append(box);
+    for (const b of ['#layers-btn', '#legend-toggle']) $(b).setAttribute('aria-expanded', 'true');
+  },
+  leave: () => {
+    legendHome.append(legendBody);
+    for (const b of ['#layers-btn', '#legend-toggle']) $(b).setAttribute('aria-expanded', 'false');
+  },
 });
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !collapsed && phoneLayout()) {
-    e.preventDefault();
-    setLegend(true);
-    $('#layers-btn').focus({ preventScroll: true });
-  }
-});
-setLegend(collapsed);
+const openLayers = () => (top()?.type === 'layers' ? back() : openCard({ type: 'layers' }));
+$('#legend-toggle').onclick = openLayers;
+$('#layers-btn').onclick = openLayers;
 // first-visit hint: fades on the first real interaction with the globe
 const dismissHint = () => {
   $('#hint').classList.add('fade');
@@ -1424,7 +1414,7 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame, openCard, back }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
 // themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.

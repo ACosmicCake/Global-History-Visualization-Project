@@ -38,7 +38,7 @@ export function prefetchPaleo(el) {
 export async function startFilm() {
   if (!deepTime) return;
   closeWelcome();
-  if (state.selected) closePanel();
+  closePanel();
   if (timer) stopPlay();
   const f = deepTime.film,
     box = $('#film');

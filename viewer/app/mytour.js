@@ -1,16 +1,31 @@
 // My tour: a visitor's own tour. "Add to my tour" on a record collects it (kept in this browser, up to 20 stops); the
-// My tour chip opens the list, where stops can be reordered, named, played like any tour, and shared as a link that
+// My tour chip opens the list in the drawer, where stops can be reordered, named, played like any tour, and shared as a link that
 // carries the stops themselves (#tour=mine&stops=a,b,c&name=…), so it needs no server and opens on any device.
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
 import { badgeURL } from './badges.js';
 import { playTour, stopPlaying } from './tours.js';
 import { goTo } from './main.js';
+import { back, openCard, registerCard, top } from './drawer.js';
 
 const KEY = 'atlas.mytour',
   MAX = 20,
-  box = $('#mytour'),
+  box = document.createElement('div'),
   chip = $('#mine');
+box.id = 'mytour';
+const editing = () => top()?.type === 'mine';
+registerCard('mine', {
+  label: () => title(),
+  hash: () => [['v', 'mine']],
+  fromHash: h => (h.get('v') === 'mine' ? { type: 'mine' } : null),
+  render: (card, body) => {
+    drawEditor();
+    body.append(box);
+    chipState(true);
+  },
+  leave: () => chipState(false),
+});
+const chipState = on => chip.querySelector('button')?.setAttribute('aria-expanded', String(on));
 let mine = { name: '', stops: [] };
 try {
   const m = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -41,7 +56,7 @@ export function toggleMine(id) {
   else return false;
   save();
   renderChip();
-  if (!box.hidden) drawEditor();
+  if (editing()) drawEditor();
   return inMine(id);
 }
 export const mineFull = () => mine.stops.length >= MAX;
@@ -53,26 +68,21 @@ export function renderChip() {
     key = `${n}|${title()}|${on}`;
   if (key === chipKey) return; // render calls this every frame while the time bar moves
   chipKey = key;
-  chip.innerHTML = `<button class="pw-pill" aria-expanded="${!box.hidden}" aria-controls="mytour" title="Your own tour: reorder, play or share it"><span class="pw-dot"></span><span class="pw-lab">${esc(title())}</span><span class="pw-n">${n}</span></button>`;
-  chip.querySelector('button').onclick = () => (box.hidden ? openEditor() : closeEditor());
+  chip.innerHTML = `<button class="pw-pill"  aria-expanded="${editing()}" aria-controls="panel" title="Your own tour: reorder, play or share it"><span class="pw-dot"></span><span class="pw-lab">${esc(title())}</span><span class="pw-n">${n}</span></button>`;
+  chip.querySelector('button').onclick = () => (editing() ? back() : openEditor());
   show(chip, on);
   if (!on) closeEditor();
 }
 export function openEditor() {
-  drawEditor();
-  show(box, true);
-  chip.querySelector('button')?.setAttribute('aria-expanded', 'true');
-  box.querySelector('input')?.focus({ preventScroll: true });
+  openCard({ type: 'mine' });
 }
 export function closeEditor() {
-  if (box.hidden) return;
-  show(box, false);
-  chip.querySelector('button')?.setAttribute('aria-expanded', 'false');
+  if (editing()) back();
 }
 function drawEditor() {
   const byId = new Map(state.pins.map(p => [p.id, p])),
     rows = mine.stops.map(id => byId.get(id)).filter(Boolean);
-  box.innerHTML = `<h2>My tour<button class="mt-close" aria-label="Close my tour">×</button></h2>
+  box.innerHTML = `<h2 class="d-title">${esc(title())}</h2>
     <input class="mt-name" type="text" maxlength="60" placeholder="Name it (optional)" value="${esc(mine.name)}" aria-label="Tour name">
     <ol>${rows
       .map(
@@ -82,7 +92,6 @@ function drawEditor() {
       .join('')}</ol>
     <p class="mt-note">${rows.length < 2 ? 'Add one more record to play it: open a record and press Add to my tour.' : `${rows.length} stops. The link carries the stops themselves, so it works for anyone.`}</p>
     <div class="mt-actions"><button class="mt-sort" ${rows.length > 1 ? '' : 'disabled'}>Sort by date</button><button class="mt-clear">Clear</button><button class="mt-copy" ${rows.length > 1 ? '' : 'disabled'}>Copy link</button><button class="mt-play" ${rows.length > 1 ? '' : 'disabled'}>Play</button></div>`;
-  box.querySelector('.mt-close').onclick = closeEditor;
   box.querySelector('.mt-name').oninput = e => {
     mine.name = e.target.value;
     save();
@@ -144,16 +153,8 @@ function drawEditor() {
   box.querySelector('.mt-play').onclick = () => {
     const t = customTour(mine.stops, title());
     if (!t) return;
-    closeEditor();
     stopPlaying();
     state.tour = t;
     playTour();
   };
 }
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !box.hidden) {
-    e.preventDefault();
-    closeEditor();
-    chip.querySelector('button')?.focus({ preventScroll: true });
-  }
-});

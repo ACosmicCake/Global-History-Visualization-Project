@@ -42,7 +42,7 @@
   .glass { background: var(--glass); border: 1px solid var(--rule); border-radius: var(--r); backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%); }
 
   /* ---------- masthead */
-  #masthead { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: var(--gut); display: flex; flex-direction: column; gap: 10px; width: min(340px, calc(100vw - 32px)); z-index: 3; }
+  #masthead { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: var(--gut); display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 32px)); z-index: 3; }
   .brand { display: flex; align-items: baseline; gap: 10px; }
   .brand h1 { margin: 0; font: 600 24px/1 var(--f-display); letter-spacing: .01em; white-space: nowrap; }
   .brand .count { font: 500 11px var(--f-mono); color: var(--brass); letter-spacing: .04em; white-space: nowrap; }
@@ -51,18 +51,16 @@
   .search input { width: 100%; padding: 9px 12px 9px 34px; border-radius: 8px; border: 1px solid var(--rule); background: var(--glass); color: var(--text); font-size: 13px; }
   .search input::placeholder { color: var(--muted); }
   .search > svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: .6; }
-  #results { list-style: none; margin: 4px 0 0; padding: 4px; max-height: 280px; overflow-y: auto; }
-  #results li button { width: 100%; text-align: left; display: grid; grid-template-columns: 8px 1fr; gap: 2px 10px; align-items: center; padding: 7px 8px; border: 0; border-radius: 6px; background: transparent; }
-  #results li button:hover, #results li button:focus-visible { background: var(--brass-dim); }
-  #results .dot { width: 18px; height: 18px; flex: none; }
-  #results .t { font-size: 13px; }
-  #results .d { grid-column: 2; font: 11px var(--f-mono); color: var(--muted); display: flex; gap: 8px; justify-content: space-between; }
-  #results .imp { color: var(--brass); letter-spacing: 1px; font-size: 11px; white-space: nowrap; align-self: center; }
+  .results li button { grid-template-columns: 18px 1fr; }
+  .results .dot { width: 18px; height: 18px; flex: none; }
+  .results .d { display: flex; gap: 8px; justify-content: space-between; }
+  .results .imp { color: var(--brass); letter-spacing: 1px; font-size: 11px; white-space: nowrap; align-self: center; }
+  .results .none { padding: 8px; color: var(--muted); font-size: 13px; } .results .none a { color: var(--brass); }
 
   .brand-links { margin-left: auto; display: flex; gap: 6px; align-items: baseline; }
   #start { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--brass); font-size: 11px; font-weight: 500; white-space: nowrap; }
-  #results .goto .t { color: var(--brass); }
-  #results .goto { grid-template-columns: 1fr; }
+  .results .goto .t { color: var(--brass); }
+  .results .goto { grid-template-columns: 1fr; }
 
   /* ---------- welcome card, tours, lists of pins */
   #welcome { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto; padding: 20px 22px; margin: auto; color: var(--text); background: var(--glass-strong); }
@@ -143,15 +141,16 @@
   .tour-nav button svg { vertical-align: -1px; }
   .tour-line { margin: -4px 0 10px; font: italic 14px/1.45 var(--f-display); color: var(--soft); }
   .tour-line .tl-tag { font: 600 11px/1 var(--f-ui); font-style: normal; letter-spacing: .04em; text-transform: uppercase; color: var(--brass); margin-right: 4px; cursor: help; }
-  #pinlist { position: absolute; right: var(--gut); bottom: calc(var(--time-top, 176px) + 10px); width: min(340px, calc(100vw - 32px)); max-height: min(50vh, 420px); overflow-y: auto; padding: 10px; z-index: 5; background: var(--glass-strong); }
-  #pinlist h2 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 6px 4px; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  #pinlist h2 button { border: 0; background: transparent; color: var(--soft); font-size: 14px; }
-  #pinlist ul { list-style: none; margin: 0; padding: 0; }
-  #pinlist li button { display: grid; grid-template-columns: 20px 1fr; gap: 0 8px; width: 100%; align-items: center; text-align: left; padding: 5px 6px; border: 0; border-radius: 6px; background: transparent; font-size: 13px; }
-  #pinlist li button:hover, #pinlist li button:focus-visible { background: var(--brass-dim); }
-  #pinlist img { width: 20px; height: 20px; }
-  #pinlist .d { grid-column: 2; font: 11px var(--f-mono); color: var(--muted); }
-  #pinlist h3 { margin: 8px 0 2px 6px; font: 600 11px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
+  /* lists in the drawer: a dense spot, records shown now, around the world, here through time, search results */
+  .d-list, .d-layers { padding: 2px 14px 18px; }
+  .d-title { margin: 0 6px 8px; font: 600 20px/1.25 var(--f-display); text-wrap: balance; }
+  .d-sub { margin: -4px 6px 8px; font-size: 12px; color: var(--muted); }
+  .d-list h3 { margin: 12px 0 2px 6px; font: 600 11px var(--f-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--brass); }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li button { display: grid; grid-template-columns: 20px 1fr; gap: 1px 10px; width: 100%; align-items: center; text-align: left; padding: 7px 6px; border: 0; border-radius: 6px; background: transparent; font-size: 14px; }
+  .rows li button:hover, .rows li button:focus-visible { background: var(--brass-dim); }
+  .rows img { width: 20px; height: 20px; }
+  .rows .d { grid-column: 2; font: 11px var(--f-mono); color: var(--muted); }
   #list-btn, #world-btn { flex: none; height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; font-size: 11px; color: var(--soft); }
   .p-share, .p-here { cursor: pointer; background: transparent; }
   .p-where small { display: block; font-size: 12px; color: var(--muted); }
@@ -160,18 +159,18 @@
   .meta-line a { color: var(--brass); }
 
   /* ---------- legend / layers */
-  #legend { padding: 10px 12px; max-height: calc(100vh - var(--time-top, 176px) - 150px); overflow-y: auto; }
+  #legend { padding: 10px 12px; }
+  #legend > #legend-body { display: none; }   /* its controls live in the drawer's Layers card while it is open */
+  .d-layers #legend-body { margin-top: 0; }
   .legend-head { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; background: transparent; padding: 0; color: var(--muted); }
   .legend-head h2 { margin: 0 !important; }
   .legend-head svg { transition: transform .2s; }
-  #legend.collapsed .legend-head svg { transform: rotate(-90deg); }
-  #legend.collapsed #legend-body { display: none; }
   #legend-body { margin-top: 8px; }
-  #legend h2 { margin: 0 0 8px; font: 500 11px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  #legend ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
-  #legend li button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 3px 4px; border: 0; background: transparent; border-radius: 5px; font-size: 12px; color: var(--soft); text-align: left; }
-  #legend li button:hover { background: rgba(255,255,255,.05); }
-  #legend li button[aria-pressed="false"] { opacity: .35; }
+  #legend .legend-head h2 { margin: 0 0 8px; font: 500 11px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  #legend-body ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+  #legend-body li button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 3px 4px; border: 0; background: transparent; border-radius: 5px; font-size: 12px; color: var(--soft); text-align: left; }
+  #legend-body li button:hover { background: rgba(255,255,255,.05); }
+  #legend-body li button[aria-pressed="false"] { opacity: .35; }
   .imp-filter { margin: 10px 0 4px; }
   .imp-filter h3 { font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 4px; }
   #imp-levels { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
@@ -180,8 +179,8 @@
   #imp-levels button[aria-pressed="false"] { opacity: .35; }
   #imp-levels .dots { color: var(--brass); letter-spacing: 2px; font-size: 11px; }
   #imp-levels .n { font: 11px var(--f-mono); color: var(--muted); }
-  #legend .sw { width: 20px; height: 20px; flex: none; margin: -2px -2px -2px -4px; }
-  #legend .n { margin-left: auto; font: 11px var(--f-mono); color: var(--muted); }
+  #legend-body .sw { width: 20px; height: 20px; flex: none; margin: -2px -2px -2px -4px; }
+  #legend-body .n { margin-left: auto; font: 11px var(--f-mono); color: var(--muted); }
   .tg { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--rule); }
   .tg h3 { font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 4px; }
   .toggles { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -224,9 +223,7 @@
   #planet-ring { position: absolute; border-radius: 50%; pointer-events: none; z-index: 1; box-shadow: 0 0 0 1px rgba(217,179,106,.18), 0 0 18px rgba(217,179,106,.10); }
   #planet, #mine { display: flex; flex-direction: column; align-items: flex-start; }
   #mine { margin-top: 6px; }
-  #mytour { position: absolute; right: var(--gut); bottom: calc(var(--time-top, 176px) + 10px); width: min(360px, calc(100vw - 32px)); max-height: min(60vh, 520px); overflow-y: auto; padding: 10px 12px 12px; z-index: 5; background: var(--glass-strong); }
-  #mytour h2 { display: flex; justify-content: space-between; align-items: center; margin: 0 0 8px 2px; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  #mytour h2 button { border: 0; background: transparent; color: var(--soft); font-size: 14px; }
+  #mytour { padding: 2px 16px 18px; }
   #mytour .mt-name { width: 100%; box-sizing: border-box; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--rule-strong); background: rgba(255,255,255,.04); color: var(--text); font-size: 13px; }
   #mytour ol { list-style: none; margin: 8px 0; padding: 0; counter-reset: stop; }
   #mytour li { display: flex; align-items: center; gap: 4px; counter-increment: stop; }
@@ -242,7 +239,7 @@
   #mytour .mt-actions .mt-play { border-color: var(--brass); background: var(--brass-dim); color: var(--text); }
   #mytour .mt-actions button:disabled { opacity: .4; }
   #mytour .mt-clear { margin-right: auto; }
-  @media (max-width: 760px) { #mytour { right: 16px; } #mytour .mt-row button { width: 40px; height: 40px; } #mytour .mt-actions button { height: 40px; } }
+  @media (max-width: 760px) { #mytour .mt-row button { width: 40px; height: 40px; } #mytour .mt-actions button { height: 40px; } }
   .p-mine { cursor: pointer; background: transparent; } .p-mine[aria-pressed=true] { border-color: var(--brass); color: var(--brass); }
   #planet .pw-pill, #mine .pw-pill { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; padding: 4px 11px 4px 9px; border-radius: 999px; border: 1px solid rgba(217,179,106,.32);
     background: rgba(10,16,28,.62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--soft); font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
@@ -262,7 +259,7 @@
 
   /* ---------- Earth's vital signs: a quiet readout above the time bar; a row chooses the curve drawn along the bar */
   #vitals { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(var(--time-top, 176px) + 10px); width: 262px; padding: 9px 6px 8px; z-index: 3; }
-  #vitals[hidden], #panel:not([hidden]) ~ #vitals, #welcome[open] ~ #vitals, #pinlist:not([hidden]) ~ #vitals, #seqbar:not([hidden]) ~ #vitals { display: none; }
+  #vitals[hidden], #panel:not([hidden]) ~ #vitals, #welcome[open] ~ #vitals, #seqbar:not([hidden]) ~ #vitals { display: none; }
   #vitals h2 { margin: 0 8px 5px; font: 500 11px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   #v-rows { display: flex; flex-direction: column; gap: 1px; }
   #v-head { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
@@ -366,23 +363,29 @@
   #speeds button[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #1a1305; font-weight: 600; }
 
   /* ---------- record panel */
-  #panel { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); bottom: 178px; width: min(460px, calc(100vw - 32px)); z-index: 4; display: flex; flex-direction: column; overflow: hidden; background: var(--glass-strong); }
+  /* ---------- the drawer (app/drawer.js): every card opens here. A column on the left on a computer, under the search
+     and Layers; a sheet on the time console on a phone. */
+  #panel { position: absolute; top: var(--drawer-top, 160px); left: var(--gut); bottom: calc(var(--time-top, 176px) + 10px); width: min(380px, calc(100vw - 32px)); z-index: 4; display: flex; flex-direction: column; overflow: hidden; background: var(--glass-strong); }
   #panel[hidden] { display: none; }
-  .p-bar { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 6px; }
-  .p-scroll { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; }
+  body.drawer-open #hint, body.drawer-open #planet, body.drawer-open #mine { display: none !important; }
+  .d-bar { flex: none; display: flex; align-items: center; gap: 6px; padding: 8px 8px 4px 8px; }
+  .d-back { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 75%; height: 30px; padding: 0 10px; margin-right: auto; border: 0; border-radius: 999px; background: transparent; color: var(--brass); font-size: 13px; }
+  .d-back:hover { background: var(--brass-dim); }
+  .d-back span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .d-bar .p-close { margin-left: auto; }
+  .d-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; }
   .p-fig { order: -1; flex: none; }
-  .p-intro { padding: 14px 20px 0; flex: none; }
+  .p-intro { padding: 4px 20px 0; flex: none; }
   .p-hero { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; background: var(--deep); }
   .p-credit { font-size: 11px; color: var(--muted); padding: 4px 18px 0; }
   .p-credit a { color: var(--muted); }
   a.badge.wiki-badge { color: #9cc3ff; border-color: rgba(156,195,255,.4); text-decoration: none; }
   a.badge.wiki-badge:hover { background: rgba(156,195,255,.12); }
-  .p-close, .p-size { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule-strong); background: rgba(4,7,12,.65); display: grid; place-items: center; }
-  .p-size[disabled] { opacity: .35; cursor: default; }
+  .p-close, .d-size { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule-strong); background: rgba(4,7,12,.65); display: grid; place-items: center; }
+  .d-size[disabled] { opacity: .35; cursor: default; }
   .p-body { padding: 0 20px 22px; min-width: 0; flex: none; }
   .p-kicker { font: 500 11px var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
   .p-intro h2 { font: 600 24px/1.2 var(--f-display); margin: 6px 0 4px; text-wrap: balance; }
-  .p-intro .tour-nav { margin-right: 44px; }
   .p-when { font: 13px var(--f-mono); color: var(--soft); }
   .p-where { color: var(--muted); font-size: 12px; margin-top: 2px; }
   .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 0; }
@@ -479,17 +482,17 @@
     #masthead { width: calc(100vw - 32px); }
     .tagline { display: none; }
     .brand .count { display: none; }
-    #pinlist { right: 16px; }
-    /* the record as a sheet from the bottom, at one of three heights; title first, then the picture */
-    #panel { top: auto; bottom: 0; right: 0; left: 0; width: 100%; height: calc(var(--sheet, .62) * 100vh); height: var(--sheet-px, calc(var(--sheet, .62) * 100dvh));
-      border-radius: 16px 16px 0 0; z-index: 6; box-shadow: 0 -12px 40px rgba(0,0,0,.5); transition: height .25s ease; }
-    .p-bar { position: static; flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 8px 0 8px; }
-    .p-grip { order: -1; flex: 1; height: 40px; align-items: center; justify-content: center; border: 0; background: transparent; touch-action: none; cursor: grab; }
-    .p-grip i { width: 40px; height: 5px; border-radius: 3px; background: var(--rule-strong); }
-    .p-close, .p-size { width: 40px; height: 40px; align-items: center; justify-content: center; }
+    /* the drawer as a sheet standing on the time console, at one of three heights, so the date stays in view */
+    #panel { top: auto; left: 0; right: 0; width: 100%; bottom: calc(var(--time-top, 120px) - 4px);
+      height: calc(var(--sheet, .56) * (100vh - var(--time-top, 120px))); height: var(--sheet-px, calc(var(--sheet, .56) * (100dvh - var(--time-top, 120px))));
+      border-radius: 16px 16px 0 0; border-bottom: 0; z-index: 6; box-shadow: 0 -12px 40px rgba(0,0,0,.5); transition: height .25s ease; }
+    .d-bar { padding: 2px 8px 0 8px; }
+    .d-back { max-width: 45%; height: 40px; margin-right: 0; }
+    .d-grip { flex: 1; height: 40px; align-items: center; justify-content: center; border: 0; background: transparent; touch-action: none; cursor: grab; }
+    .d-grip i { width: 40px; height: 5px; border-radius: 3px; background: var(--rule-strong); }
+    .p-close, .d-size { width: 40px; height: 40px; align-items: center; justify-content: center; }
     .p-close { display: grid; }
-    .p-intro { padding-top: 2px; }
-    .p-intro .tour-nav { margin-right: 0; }
+    .p-intro { padding-top: 0; }
     .p-fig { order: 0; margin-top: 12px; }
     .p-hero { max-height: 28vh; }
     /* the time console in two rows, no taller than 120 px: the date with the scale's span, more and play; then the
@@ -546,11 +549,7 @@
     .search input { flex: 1; min-width: 0; height: 40px; font-size: 16px; }
     .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
     #search-close { flex: none; padding: 0; }
-    #results { position: absolute; top: 100%; left: 0; right: 0; max-height: min(280px, 50vh); z-index: 2; }
-    #masthead.sheet-open { z-index: 7; }
-    #legend { position: fixed; left: 0; right: 0; bottom: 0; max-height: 78vh; overflow-y: auto; padding: 14px 16px max(16px, env(safe-area-inset-bottom, 0px));
-      border-radius: 16px 16px 0 0; background: var(--glass-strong); box-shadow: 0 -12px 40px rgba(0,0,0,.5); }
-    #legend.collapsed { display: none; }
+    #legend { display: none; }
   }
   /* touch screens: every button is at least 40 px each way. The extinction marks on the time bar are left to the
      slider there (a tap on them moves the date); their records open from the keyboard, the lists and search. */
@@ -578,7 +577,7 @@
   <div>
     <div class="brand"><h1>Living Atlas</h1><span class="count" id="count">—</span><span class="brand-links">
       <button id="search-open" class="hbtn phone-only" aria-label="Search the atlas" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <button id="layers-btn" class="hbtn phone-only" aria-controls="legend" aria-expanded="false">Layers</button>
+      <button id="layers-btn" class="hbtn phone-only" aria-controls="panel" aria-expanded="false">Layers</button>
       <button id="start">Start here</button></span></div>
     <p class="tagline">Earth and human history, placed where and when it happened.</p>
   </div>
@@ -586,10 +585,9 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Search events, people, places" autocomplete="off" aria-label="Search the atlas">
     <button id="search-close" class="hbtn phone-only" aria-label="Close search"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    <ul id="results" class="glass" hidden></ul>
-  </div>
+      </div>
   <div id="legend" class="glass">
-    <button id="legend-toggle" class="legend-head" aria-expanded="true"><h2>Domains &amp; layers</h2><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button id="legend-toggle" class="legend-head" aria-expanded="false" aria-controls="panel"><h2>Domains &amp; layers</h2><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
     <div id="legend-body">
     <ul id="domains"></ul>
     <div class="imp-filter"><h3>Importance</h3><div id="imp-levels" role="group" aria-label="Show pins by importance"></div><p class="imp-key">Larger markers changed more. A gold ring means a full story.</p></div>
@@ -619,11 +617,18 @@
 <button id="cue" class="glass" hidden></button>
 <div id="hint" class="glass">Drag to rotate · scroll or pinch to zoom · click a pin to read its record<span class="desk-only"> · right-click a place for its history</span><span class="phone-only"> · hold a place for its history</span><span class="hint-keys"> · press ? for shortcuts</span></div>
 
-<section id="panel" class="glass" hidden aria-label="Record" tabindex="-1"></section>
+<section id="panel" class="glass" hidden aria-label="Drawer" tabindex="-1">
+  <div class="d-bar">
+    <button id="d-back" class="d-back" hidden><svg width="8" height="12" viewBox="0 0 8 12" aria-hidden="true"><path d="M6.5 1.5 2 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span id="d-back-label"></span></button>
+    <button id="d-grip" class="d-grip phone-only" role="slider" aria-label="Drawer height" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2"><i></i></button>
+    <button id="d-shorter" class="d-size phone-only" aria-label="Make the drawer shorter"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button id="d-taller" class="d-size phone-only" aria-label="Make the drawer taller"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button id="d-close" class="p-close" aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+  <div id="d-body" class="d-body"></div>
+</section>
 <dialog id="welcome" class="glass" aria-labelledby="welcome-title"></dialog>
 <dialog id="keys" class="glass" aria-label="Keyboard shortcuts"></dialog>
-<section id="pinlist" class="glass" hidden aria-label="Records"></section>
-<section id="mytour" class="glass" hidden aria-label="My tour"></section>
 <section id="game" class="glass" hidden aria-live="polite" aria-label="Where and when? game"></section>
 <section id="film" hidden tabindex="-1" aria-label="Film: A billion years of Earth">
   <div class="film-bars" aria-hidden="true"></div>
