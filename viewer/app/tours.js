@@ -2,8 +2,8 @@
 // its editorial line and title are read, plays its sequence if it has one (the sequence bar pauses and skips), and
 // moves on. Any drag of the globe, closing the record, or stopping a sequence ends the playing.
 import { state } from './state.js';
-import { $, esc } from './dom.js';
-import { closeWelcome, dataReady, globe, goTo, playSequence } from './main.js';
+import { $, esc, show } from './dom.js';
+import { closeWelcome, dataReady, globe, goTo, playSequence, render } from './main.js';
 
 // ---------- tours: the records' own text, plus at most one editorial line per stop (25 words or fewer, marked as such)
 export let tours = null;
@@ -19,13 +19,46 @@ export const loadTours = async () => {
 };
 const PLAY_ICON = '<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>',
   PAUSE_ICON = '<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg>';
+// the stop's editorial line, at the top of its record
 export function tourNav() {
   const t = state.tour;
-  if (!t) return '';
+  if (!t || t.stops[t.i] !== state.selected) return '';
   const line = t.lines?.[t.stops[t.i]];
-  return `<div class="tour-nav"><span>${esc(t.title)} · ${t.i + 1} of ${t.stops.length}</span><button id="tour-play" aria-label="${playing ? 'Pause the tour' : 'Play the tour'}" title="${playing ? 'Pause the tour' : 'Play the tour: each stop in turn, with its sequence'}">${playing ? PAUSE_ICON : PLAY_ICON}</button><button id="tour-prev" aria-label="Previous stop" ${t.i ? '' : 'disabled'}>‹</button><button id="tour-next" aria-label="Next stop" ${t.i < t.stops.length - 1 ? '' : 'disabled'}>›</button><button id="tour-end" aria-label="Leave the tour">×</button></div>${
-    line ? `<p class="tour-line"><span class="tl-tag" title="Written for this tour from the records' own text; it adds nothing they do not say">Tour note</span> ${esc(line)}</p>` : ''
-  }`;
+  return line ? `<p class="tour-line"><span class="tl-tag" title="Written for this tour from the records' own text; it adds nothing they do not say">Tour note</span> ${esc(line)}</p>` : '';
+}
+// the story player in a tour: its title, "3 of 9", a dot per stop, and ‹ pause › ✕ (main.js wires the buttons)
+export function tourBar() {
+  const t = state.tour,
+    bar = $('#seqbar');
+  if (window.Sequence?.playing) return; // the sequence has the player; the tour's bar comes back when it ends
+  if (!t) {
+    if (!bar.hidden) show(bar, false);
+    document.body.classList.remove('story-on');
+    return;
+  }
+  $('#seq-title').textContent = `${t.title} · ${t.i + 1} of ${t.stops.length}`;
+  $('#seq-dots').innerHTML = t.stops.map((_, j) => `<i class="${j <= t.i ? 'on' : ''} ${j === t.i ? 'now' : ''}"></i>`).join('');
+  $('#seq-caption').textContent = '';
+  $('#seq-num').textContent = '';
+  $('#seq-prev').disabled = t.i === 0;
+  $('#seq-next').disabled = t.i >= t.stops.length - 1;
+  $('#seq-prev').setAttribute('aria-label', 'Previous stop');
+  $('#seq-next').setAttribute('aria-label', 'Next stop');
+  $('#seq-stop').setAttribute('aria-label', 'Leave the tour');
+  const pause = $('#seq-pause');
+  pause.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
+  pause.setAttribute('aria-label', playing ? 'Pause the tour' : 'Play the tour');
+  pause.title = playing ? 'Pause the tour' : 'Play the tour: each stop in turn, with its sequence';
+  show(bar, true);
+  document.body.classList.add('story-on');
+}
+// ✕ in a tour: the tour ends, and the record it stopped on stays open
+export function leaveTour() {
+  stopPlaying();
+  state.tour = null;
+  $('#panel .tour-line')?.remove();
+  tourBar();
+  render();
 }
 export function tourStep(d) {
   const t = state.tour;
@@ -101,12 +134,7 @@ export function stopPlaying() {
   wake = null;
   refreshNav();
 }
-function refreshNav() {
-  const b = $('#panel #tour-play');
-  if (!b) return;
-  b.innerHTML = playing ? PAUSE_ICON : PLAY_ICON;
-  b.setAttribute('aria-label', playing ? 'Pause the tour' : 'Play the tour');
-}
+const refreshNav = () => tourBar();
 // any drag of the globe, or stopping a sequence from its bar, ends the playing
 let listening = false;
 function listen() {

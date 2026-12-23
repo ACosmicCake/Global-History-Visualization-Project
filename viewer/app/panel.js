@@ -9,7 +9,7 @@ import { placed } from './pins.js';
 import { LIVE, deepTime, globe, goTo, openHere, openMoment, playSequence, render, stopSequence } from './main.js';
 import { flash, writeURL } from './url.js';
 import { back, closeDrawer, isTop, onClose, openCard, openOffset, registerCard, top } from './drawer.js';
-import { playTour, stopPlaying, tourNav, tourPlaying, tourStep } from './tours.js';
+import { leaveTour, stopPlaying, tourBar, tourNav } from './tours.js';
 import { inMine, mineFull, toggleMine } from './mytour.js';
 
 // ---------- record panel (all record text is escaped: records are data written by agents)
@@ -77,10 +77,7 @@ registerCard('record', {
   },
 });
 // closing the drawer ends a tour (covering its stop with a list does not)
-onClose.push(() => {
-  stopPlaying();
-  state.tour = null;
-});
+onClose.push(leaveTour);
 // Open a record in the drawer. A tour moving between its own stops swaps the card rather than stacking them.
 export function openRecord(id, opts = {}) {
   // another record opened while a sequence plays (a pin, search, a link): the sequence stops rather than keep moving the
@@ -127,6 +124,7 @@ async function renderRecord(card, body) {
   if (state.tour) {
     const i = state.tour.stops.indexOf(id);
     if (i >= 0) state.tour.i = i;
+    tourBar();
   }
   const img = (r.media || []).find(m => m.type === 'image' || m.type === 'map');
   const paras = s =>
@@ -186,16 +184,7 @@ async function renderRecord(card, body) {
     if (hero.complete && !hero.naturalWidth) gone();
   }
   wireActions(panel, r, card);
-  panel.querySelector('#tour-prev')?.addEventListener('click', () => tourStep(-1));
-  panel.querySelector('#tour-next')?.addEventListener('click', () => tourStep(1));
-  panel.querySelector('#tour-play')?.addEventListener('click', () => (tourPlaying() ? stopPlaying() : playTour()));
-  panel.querySelector('#tour-end')?.addEventListener('click', () => {
-    stopPlaying();
-    state.tour = null;
-    panel.querySelector('.tour-nav').remove();
-    panel.querySelector('.tour-line')?.remove();
-    writeURL(false);
-  });
+  tourBar();
   panel.querySelectorAll('.rel button:not([disabled])').forEach(b => {
     b.onclick = () => goTo(b.dataset.id);
   });

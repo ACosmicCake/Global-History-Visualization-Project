@@ -1,5 +1,5 @@
-// My tour: a visitor's own tour. Save on a record collects it (kept in this browser, up to 20 stops); the
-// My tour chip opens the list in the drawer, where stops can be reordered, named, played like any tour, and shared as a link that
+// Saved: the visitor's own list of records, which plays as a tour. Save on a record collects it (kept in this browser,
+// up to 20); the Saved chip opens the list in the drawer, where stops can be reordered, named, played like any tour, and shared as a link that
 // carries the stops themselves (#tour=mine&stops=a,b,c&name=…), so it needs no server and opens on any device.
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
@@ -36,7 +36,7 @@ const save = () => {
     localStorage.setItem(KEY, JSON.stringify(mine));
   } catch {}
 };
-const title = () => mine.name.trim() || 'My tour';
+const title = () => mine.name.trim() || 'Saved';
 export const inMine = id => mine.stops.includes(id);
 // the tour object the tour player reads, for a list of record ids (unknown ids dropped)
 export function customTour(stops, name, r = null) {
@@ -60,7 +60,7 @@ export function toggleMine(id) {
   return inMine(id);
 }
 export const mineFull = () => mine.stops.length >= MAX;
-// the chip in the left column, under Planet-wide, once the tour has a stop
+// the chip in the left column, once a record is saved
 let chipKey = '';
 export function renderChip() {
   const n = mine.stops.length,
@@ -68,7 +68,7 @@ export function renderChip() {
     key = `${n}|${title()}|${on}`;
   if (key === chipKey) return; // render calls this every frame while the time bar moves
   chipKey = key;
-  chip.innerHTML = `<button class="pw-pill"  aria-expanded="${editing()}" aria-controls="panel" title="Your own tour: reorder, play or share it"><span class="pw-dot"></span><span class="pw-lab">${esc(title())}</span><span class="pw-n">${n}</span></button>`;
+  chip.innerHTML = `<button class="pw-pill"  aria-expanded="${editing()}" aria-controls="panel" title="Your saved records: reorder them, play them as a tour, or share them"><span class="pw-dot"></span><span class="pw-lab">${esc(title())}</span><span class="pw-n">${n}</span></button>`;
   chip.querySelector('button').onclick = () => (editing() ? back() : openEditor());
   show(chip, on);
   if (!on) closeEditor();
@@ -83,15 +83,15 @@ function drawEditor() {
   const byId = new Map(state.pins.map(p => [p.id, p])),
     rows = mine.stops.map(id => byId.get(id)).filter(Boolean);
   box.innerHTML = `<h2 class="d-title">${esc(title())}</h2>
-    <input class="mt-name" type="text" maxlength="60" placeholder="Name it (optional)" value="${esc(mine.name)}" aria-label="Tour name">
+    <input class="mt-name" type="text" maxlength="60" placeholder="Name it to share it as a tour (optional)" value="${esc(mine.name)}" aria-label="Name">
     <ol>${rows
       .map(
         (p, i) => `<li data-id="${esc(p.id)}"><button class="mt-go" title="Open this record"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button>
         <span class="mt-row"><button class="mt-up" aria-label="Move ${esc(p.title)} earlier" ${i ? '' : 'disabled'}>↑</button><button class="mt-down" aria-label="Move ${esc(p.title)} later" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button class="mt-del" aria-label="Take ${esc(p.title)} out">×</button></span></li>`,
       )
       .join('')}</ol>
-    <p class="mt-note">${rows.length < 2 ? 'Save one more record to play them as a tour: open a record and press Save.' : `${rows.length} stops. The link carries the stops themselves, so it works for anyone.`}</p>
-    <div class="mt-actions"><button class="mt-sort" ${rows.length > 1 ? '' : 'disabled'}>Sort by date</button><button class="mt-clear">Clear</button><button class="mt-copy" ${rows.length > 1 ? '' : 'disabled'}>Copy link</button><button class="mt-play" ${rows.length > 1 ? '' : 'disabled'}>Play</button></div>`;
+    <p class="mt-note">${rows.length < 2 ? 'Save one more record to play them as a tour: open a record and press Save.' : `${rows.length} records. The link carries them itself, so it works for anyone.`}</p>
+    <div class="mt-actions"><button class="mt-sort" ${rows.length > 1 ? '' : 'disabled'}>Sort by date</button><button class="mt-clear">Clear</button><button class="mt-copy" ${rows.length > 1 ? '' : 'disabled'}>Copy link</button><button class="mt-play" ${rows.length > 1 ? '' : 'disabled'}>Play as a tour</button></div>`;
   box.querySelector('.mt-name').oninput = e => {
     mine.name = e.target.value;
     save();

@@ -30,7 +30,7 @@ import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, 
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
 import { PAUSE, PLAY, closeJump, drawDensity, stopPlay, timer, zoomBy } from './timebar.js';
 import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
-import { loadTours, startTour, tourPlaying } from './tours.js';
+import { leaveTour, loadTours, playTour, startTour, stopPlaying, tourBar, tourPlaying, tourStep } from './tours.js';
 import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { curveRange, renderVitals, setCurve, vitalAt, vitalText, vitals } from './vitals.js';
@@ -730,7 +730,7 @@ export function render() {
                   : `The map shows today’s coastlines. ${state.t > -80000 ? 'Ice sheets: PaleoMIST 1.0 (Gowan et al. 2021).' : 'Sea level is drawn only for the last 800,000 years, and ice sheets for the last 80,000.'}`
                 : '';
   $('#notice').textContent = notice;
-  show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && !$('#seqbar').hidden)); // on a phone it would cover what a sequence is showing
+  show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && window.Sequence?.playing)); // on a phone it would cover what a sequence is showing
   shownNow = pins;
   if (top()?.type === 'list' && top().kind === 'moment') momentSoon();
   renderVitals();
@@ -897,10 +897,16 @@ export function playSequence(r, onDone) {
       show($('#panel'), false); // the drawer steps aside while the sequence plays
       show($('#seqbar'), true);
       show($('#hint'), false);
-      $('#seq-title').textContent = r.title;
+      $('#seq-title').textContent = state.tour ? `${state.tour.title} · ${state.tour.i + 1} of ${state.tour.stops.length} · ${r.title}` : r.title;
+      document.body.classList.add('story-on');
       $('#seq-caption').textContent = '';
       $('#seq-num').textContent = '';
       $('#seq-dots').innerHTML = Array.from({ length: n }, () => '<i></i>').join('');
+      for (const [id, label] of [['#seq-prev', 'Previous beat'], ['#seq-next', 'Next beat'], ['#seq-stop', 'Stop the sequence']]) {
+        $(id).disabled = false;
+        $(id).setAttribute('aria-label', label);
+      }
+      $('#seq-pause').title = '';
     },
     caption: (i, text, consequence, num) => {
       $('#seq-caption').textContent = text;
@@ -914,9 +920,7 @@ export function playSequence(r, onDone) {
         });
     },
     onEnd: () => {
-      show($('#seqbar'), false);
-      show($('#panel'), drawerOpen());
-      render();
+      afterSequence();
       onDone?.();
     },
   });
@@ -927,39 +931,55 @@ function setSeqPauseButton() {
     ? PLAY.replace('12" height="12"', '11" height="11"')
     : PAUSE.replace('12" height="12"', '11" height="11"');
 }
+// ---------- the story player: one bar above the clock for a record's sequence and for a tour (Saved plays as a
+// tour). While a sequence plays, ‹ › step its beats and the drawer steps aside; in a tour, ‹ › step its stops and
+// the drawer shows the stop. Pause and ✕ work the same in both.
+const seqOn = () => !!window.Sequence?.playing && !state.film;
 $('#seq-pause').onclick = () => {
-  state.seqPaused = !state.seqPaused;
-  window.Sequence.setPaused(state.seqPaused);
-  setSeqPauseButton();
+  if (seqOn()) {
+    state.seqPaused = !state.seqPaused;
+    window.Sequence.setPaused(state.seqPaused);
+    setSeqPauseButton();
+  } else if (state.tour) tourPlaying() ? stopPlaying() : playTour();
 };
-// stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
-export function stopSequence() {
-  window.Sequence.stop();
+// the sequence has ended or been stopped: the drawer comes back, and a tour's bar takes the player's place
+function afterSequence() {
   state.seqPaused = false;
   setSeqPauseButton();
   show($('#seqbar'), false);
   show($('#panel'), drawerOpen());
+  document.body.classList.remove('story-on');
   render();
+  tourBar();
 }
-$('#seq-stop').onclick = stopSequence;
-// skip back and forth: the buttons, the arrow keys, or a click on one of the beat dots
-$('#seq-prev').onclick = () => window.Sequence.step(-1);
-$('#seq-next').onclick = () => window.Sequence.step(1);
+// stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
+export function stopSequence() {
+  window.Sequence.stop();
+  afterSequence();
+}
+$('#seq-stop').onclick = () => (seqOn() ? stopSequence() : state.tour ? leaveTour() : null);
+// skip back and forth: the buttons, the arrow keys, or a click on one of the dots
+const playerStep = d => (seqOn() ? window.Sequence.step(d) : state.tour ? tourStep(d) : null);
+$('#seq-prev').onclick = () => playerStep(-1);
+$('#seq-next').onclick = () => playerStep(1);
 $('#seq-dots').onclick = e => {
   const dots = [...$('#seq-dots').children],
     i = dots.indexOf(e.target);
-  if (i >= 0) window.Sequence.goTo(i);
+  if (i < 0) return;
+  if (seqOn()) window.Sequence.goTo(i);
+  else if (state.tour) tourStep(i - state.tour.i);
 };
 addEventListener('keydown', e => {
-  if ($('#seqbar').hidden || !window.Sequence.playing || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
-  if (e.key === 'ArrowLeft') {
+  if ($('#seqbar').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
-    window.Sequence.step(-1);
-  } else if (e.key === 'ArrowRight') {
-    e.preventDefault();
-    window.Sequence.step(1);
+    playerStep(e.key === 'ArrowLeft' ? -1 : 1);
   }
 });
+// on a phone the drawer sits above the player, so both can be read
+new ResizeObserver(() =>
+  document.documentElement.style.setProperty('--story-h', $('#seqbar').hidden ? '0px' : `${Math.round($('#seqbar').getBoundingClientRect().height + 14)}px`),
+).observe($('#seqbar'));
 
 state.arcs = [];
 // ---------- lists of pins, as cards in the drawer: a dense spot, This moment (everything at the date on the clock) and

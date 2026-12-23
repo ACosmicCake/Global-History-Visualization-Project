@@ -248,8 +248,10 @@ async function run(name, opts, budget) {
     await page.click('#game .g-guess');
     const scored = await soon(() => document.querySelector('#game .g-score b') && window.atlas.globe.customLayerData().length === 1);
     check(hidden && scored, `a game round hides the pins, takes a guess and scores it (${await page.evaluate(() => document.querySelector('#game .g-score b')?.textContent)})`);
-    await page.click('#game .g-close');
-    // My tour: two records added from their panels play as a tour, and its link carries the stops
+    check(await page.evaluate(() => document.querySelector('#panel').dataset.card === 'game' && document.querySelector('#d-body #game') !== null), 'the game is a card in the drawer');
+    await page.click('#d-close');
+    check(await soon(() => !window.atlas.state.game && document.querySelector('#panel').hidden), 'closing the drawer leaves the game');
+    // Saved: two records saved from their cards play as a tour, and its link carries the stops
     for (const r of ['-0507-classical-athens', '-0489-battle-of-marathon']) {
       await page.evaluate(r => window.atlas.goTo(r), r);
       await page.waitForSelector('#p-mine', { state: 'attached', timeout: 30000 });
@@ -258,7 +260,7 @@ async function run(name, opts, budget) {
     await page.evaluate(() => document.querySelector('.p-close')?.click());
     await page.click('#mine .pw-pill');
     await page.click('#mytour .mt-play');
-    check(await soon(() => window.atlas.state.tour?.custom && window.atlas.state.tour.stops.length === 2 && location.hash.includes('tour=mine&stops=')), 'my tour of two records plays, and the address carries its stops');
+    check(await soon(() => window.atlas.state.tour?.custom && window.atlas.state.tour.stops.length === 2 && location.hash.includes('tour=mine&stops=')), 'two saved records play as a tour, and the address carries them');
     await page.evaluate(() => { document.querySelector('.p-close')?.click(); localStorage.removeItem('atlas.mytour'); });
   }
   // a tour plays itself: each stop opens with its tour note, its sequence plays, then the next stop, with no click
@@ -272,7 +274,11 @@ async function run(name, opts, budget) {
   }, null, { timeout: 180000, polling: 500 }).then(() => true, () => false);
   check(toured, `a played tour reaches its last stop on its own (${await page.evaluate(() => `${window.atlas.state.tour?.i + 1} of ${window.atlas.state.tour?.stops.length}`)})`);
   await page.evaluate(() => { delete window.atlas.state.tourPace; });
-  if (await page.isVisible('#seq-stop')) await page.click('#seq-stop');
+  // the story player shows the tour and where it is; ✕ leaves the tour and keeps the record it stopped on
+  const bar = await page.evaluate(() => ({ shown: !document.querySelector('#seqbar').hidden, title: document.querySelector('#seq-title').textContent, n: window.atlas.state.tour?.stops.length }));
+  check(bar.shown && bar.title.endsWith(`${bar.n} of ${bar.n}`), `the story player shows the tour and its stop (${bar.title})`);
+  await page.click('#seq-stop');
+  check(await soon(() => !window.atlas.state.tour && document.querySelector('#seqbar').hidden && document.querySelector('#panel').dataset.card === 'record' && !location.hash.includes('tour=')), '✕ on the player leaves the tour and keeps its last record open');
   if (await page.isVisible('#panel .p-close')) await page.click('#panel .p-close');
   if (phone) await page.click('#search-open');
   await page.fill('#q', 'world war 2');
