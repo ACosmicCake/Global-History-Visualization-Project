@@ -6,9 +6,10 @@ import { $, esc, show } from './dom.js';
 import { DOMAINS } from './badges.js';
 import { NOW, fmtSpan, fmtYear } from './time.js';
 import { placed } from './pins.js';
-import { LIVE, deepTime, globe, goTo, playSequence, render } from './main.js';
+import { LIVE, deepTime, globe, goTo, openHere, playSequence, render, stopSequence } from './main.js';
 import { flash, writeURL } from './url.js';
 import { playTour, stopPlaying, tourNav, tourPlaying, tourStep } from './tours.js';
+import { inMine, mineFull, toggleMine } from './mytour.js';
 
 // ---------- record panel (all record text is escaped: records are data written by agents)
 export const CONF_LABEL = { established: 'Established', probable: 'Probable', contested: 'Contested', legendary: 'Legendary' };
@@ -124,6 +125,12 @@ export function panelFromPin(p) {
 export async function openRecord(id) {
   const token = ++openToken,
     pin = state.pins.find(p => p.id === id);
+  // another record opened while a sequence plays (a pin, search, a link): the sequence stops rather than keep moving the
+  // date under the new record, and a tour waiting on it stops too (a tour moves on only once its sequence has ended)
+  if (window.Sequence?.playing && !state.film && window.Sequence.recordId !== id) {
+    stopPlaying();
+    stopSequence();
+  }
   if (document.activeElement && !$('#panel').contains(document.activeElement)) lastFocus = document.activeElement;
   if (pin) {
     panelFromPin(pin);
@@ -182,7 +189,7 @@ export async function openRecord(id) {
     }
     <div class="p-body">
       ${r.status === 'outline' ? '<div class="outline-note">A short record: a summary drawn from the sources below.</div>' : ''}
-      <div class="badges"><span class="badge conf-${esc(r.confidence)}">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' · provisional' : ''}</span><span class="badge">Importance ${esc(r.importance?.score)}/5</span>${r.wiki ? `<a class="badge wiki-badge" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(r.wiki.title.replace(/ /g, '_')))}" target="_blank" rel="noopener noreferrer" title="Open the Wikipedia article (further reading, not a source)">Wikipedia ↗</a>` : ''}<button class="badge p-share" id="p-share" title="Copy a link to this record">Copy link</button></div>
+      <div class="badges"><span class="badge conf-${esc(r.confidence)}">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' · provisional' : ''}</span><span class="badge">Importance ${esc(r.importance?.score)}/5</span>${r.wiki ? `<a class="badge wiki-badge" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(r.wiki.title.replace(/ /g, '_')))}" target="_blank" rel="noopener noreferrer" title="Open the Wikipedia article (further reading, not a source)">Wikipedia ↗</a>` : ''}<button class="badge p-share" id="p-share" title="Copy a link to this record">Copy link</button><button class="badge p-mine" id="p-mine" aria-pressed="${inMine(r.id)}" title="Collect records into your own tour, to play or share">${inMine(r.id) ? 'In my tour ✓' : 'Add to my tour'}</button>${r.where?.lat != null && (r.where.uncertainty_km ?? 0) < 5000 ? '<button class="badge p-here" id="p-here" title="Every record placed near here, in any era">Here through time</button>' : ''}</div>
       ${(r.animation?.beats || []).length || (r.where?.geometry?.waypoints || []).length >= 2 || deepTime?.scenes[r.id] ? `<button class="play-seq" id="play-seq"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>${(r.animation?.beats || []).length ? `Play the sequence · ${r.animation.beats.length} beats` : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}</button>` : ''}
       ${r.audience_note ? `<div class="warn">${esc(r.audience_note)}</div>` : ''}
       ${r.card ? `<p class="lede">${esc(r.card)}</p>` : ''}
@@ -213,6 +220,18 @@ export async function openRecord(id) {
     if (hero.complete && !hero.naturalWidth) gone();
   }
   panel.querySelector('#p-share').onclick = shareRecord;
+  panel.querySelector('#p-mine').onclick = e => {
+    const b = e.currentTarget,
+      was = inMine(r.id);
+    if (!was && mineFull()) return flash('My tour holds 20 stops: take one out first.');
+    const now = toggleMine(r.id);
+    b.setAttribute('aria-pressed', now);
+    b.textContent = now ? 'In my tour ✓' : 'Add to my tour';
+  };
+  panel.querySelector('#p-here')?.addEventListener('click', () => {
+    const q = placed({ lat: r.where.lat, lon: r.where.lon });
+    openHere(q.lat, q.lon, Math.min(600, Math.max(150, (r.where.uncertainty_km || 0) * 2)));
+  });
   panel.querySelector('#tour-prev')?.addEventListener('click', () => tourStep(-1));
   panel.querySelector('#tour-next')?.addEventListener('click', () => tourStep(1));
   panel.querySelector('#tour-play')?.addEventListener('click', () => (tourPlaying() ? stopPlaying() : playTour()));

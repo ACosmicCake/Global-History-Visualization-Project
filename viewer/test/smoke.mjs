@@ -88,6 +88,14 @@ async function run(name, opts, budget) {
   check(shown.title, 'the record title is on screen when the record opens');
   check(await soon(() => { const fig = document.querySelector('#panel .p-fig'), img = fig?.querySelector('img');
     return !fig || fig.hidden || !img || img.hidden || (img.complete && img.naturalWidth > 0); }), 'a picture that cannot load leaves no empty box');
+  // one Escape closes one thing: the speed menu over an open record closes, and the record stays (desktop: on a
+  // phone the record sheet covers the time console)
+  if (!(await page.isVisible('#search-open'))) {
+    await page.click('#speed');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(100);
+    check(await page.evaluate(() => document.querySelector('#time-menu').hidden && !document.querySelector('#panel').hidden), 'Escape closes the speed menu and leaves the record open');
+  }
   await page.waitForFunction(id => location.hash.includes(`r=${id}`), id, { timeout: 5000 }).catch(() => {});
   await page.goBack();
   check(await soon(() => document.querySelector('#panel').hidden && !window.atlas.state.selected), 'Back closes the record');
@@ -166,6 +174,42 @@ async function run(name, opts, budget) {
   const world = await page.evaluate(() => ({ title: document.querySelector('#pinlist h2')?.textContent, regions: document.querySelectorAll('#pinlist h3').length, rows: document.querySelectorAll('#pinlist button[data-id]').length }));
   check(world.title?.startsWith('Around the world in 1500') && world.regions >= 6 && world.rows <= world.regions * 2, `around the world at 1500 lists records from ${world.regions} regions`);
   await page.click('#pinlist h2 button');
+  // What happened here: right-click Rome (on a phone, a long-press does the same) lists records near it from more than
+  // one era, draws the circle searched, and a choice jumps to that record
+  if (!phone) {
+    await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 41.9, lng: 12.5, altitude: 1.2 }));
+    await page.waitForTimeout(600);
+    const vp = page.viewportSize();
+    await page.mouse.click(vp.width / 2, vp.height / 2, { button: 'right' });
+    const here = await soon(() => document.querySelector('#pinlist').dataset.kind === 'here' && !document.querySelector('#pinlist').hidden);
+    const info = await page.evaluate(() => ({ eras: document.querySelectorAll('#pinlist h3').length, rows: document.querySelectorAll('#pinlist button[data-id]').length, ring: window.atlas.globe.pathsData().some(x => x.ring) }));
+    check(here && info.eras >= 2 && info.rows >= 5 && info.ring, `right-click lists what happened at a spot through time (${info.rows} records in ${info.eras} eras)`);
+    const id = await page.getAttribute('#pinlist button[data-id]', 'data-id');
+    await page.click('#pinlist button[data-id]');
+    check(await soon(id => window.atlas.state.selected === id && document.querySelector('#pinlist').hidden && !window.atlas.globe.pathsData().some(x => x.ring && x.color.startsWith('rgba(217')), id), 'choosing one opens that record and clears the circle');
+    await page.evaluate(() => document.querySelector('.p-close')?.click());
+    // Where and when?: a round hides the pins, takes a click on the globe as the place and the time bar as the date, then
+    // shows the answer's pin and a score
+    await page.evaluate(() => window.atlas.startGame());
+    const hidden = await soon(() => !document.querySelector('#game').hidden && window.atlas.globe.customLayerData().length === 0);
+    await page.mouse.click(vp.width / 2, vp.height * 0.4);
+    await soon(() => !document.querySelector('#game .g-guess').disabled);
+    await page.click('#game .g-guess');
+    const scored = await soon(() => document.querySelector('#game .g-score b') && window.atlas.globe.customLayerData().length === 1);
+    check(hidden && scored, `a game round hides the pins, takes a guess and scores it (${await page.evaluate(() => document.querySelector('#game .g-score b')?.textContent)})`);
+    await page.click('#game .g-close');
+    // My tour: two records added from their panels play as a tour, and its link carries the stops
+    for (const r of ['-0507-classical-athens', '-0489-battle-of-marathon']) {
+      await page.evaluate(r => window.atlas.goTo(r), r);
+      await page.waitForSelector('#p-mine', { state: 'attached', timeout: 30000 });
+      await page.evaluate(() => document.querySelector('#p-mine').click());
+    }
+    await page.evaluate(() => document.querySelector('.p-close')?.click());
+    await page.click('#mine .pw-pill');
+    await page.click('#mytour .mt-play');
+    check(await soon(() => window.atlas.state.tour?.custom && window.atlas.state.tour.stops.length === 2 && location.hash.includes('tour=mine&stops=')), 'my tour of two records plays, and the address carries its stops');
+    await page.evaluate(() => { document.querySelector('.p-close')?.click(); localStorage.removeItem('atlas.mytour'); });
+  }
   // a tour plays itself: each stop opens with its tour note, its sequence plays, then the next stop, with no click
   // (here the holds are shortened and each sequence is skipped to its last beat)
   await page.evaluate(() => { window.atlas.state.tourPace = 0.05; window.atlas.startTour('space', 0, true); });
