@@ -1,7 +1,7 @@
 {
   "id": "-0220-qin-great-wall",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "event",
   "title": "Qin Great Wall",
@@ -244,49 +244,49 @@
     "beats": [
       {
         "span": "-0220",
-        "action": "region.fill { region: qin-empire-221bce, color: qin }",
+        "action": "region.fill { lat: 34.3368, lon: 108.7211, radius_km: 900 }",
         "caption": "221 BCE: Qin completes its conquest of the other states. The First Emperor puts Meng Tian in charge of the north.",
         "source": "src-shiji-88",
         "consequence": false
       },
       {
         "span": "-0214 / -0213",
-        "action": "front.move { from: yellow-river-south, to: yellow-river-north, label: 'Henan lands' }",
+        "action": "region.fill { lat: 39.81609, lon: 109.97763, radius_km: 250 }",
         "caption": "215–214 BCE: Meng Tian's 300,000 troops drive the Hu north and take the lands south of the Yellow River bend.",
         "source": "src-shiji-6",
         "consequence": false
       },
       {
         "span": "-0213 / -0209",
-        "action": "path.draw { layer: qin-walls, join: [qin-wall, zhao-wall, yan-wall], extend_to: [36.05701, 103.83987], reconstruction: true }",
+        "action": "arc { from: [39.81609, 109.97763], to: [36.05701, 103.83987] }",
         "caption": "Older Qin, Zhao and Yan walls are joined and extended west along the river toward Lanzhou. Route schematic; exact Qin lines are uncertain.",
         "source": "src-icomos-1987",
         "consequence": false
       },
       {
         "span": "-0212",
-        "action": "marker.pulse { layer: labour, label: 'banished officials sent to the wall' }",
+        "action": "pulse { lat: 39.81609, lon: 109.97763, radius_km: 60 }",
         "caption": "213 BCE: officials found to have judged unjustly are banished to build the long wall.",
         "source": "src-shiji-6",
         "consequence": false
       },
       {
         "span": "-0210",
-        "action": "flow.arc { to: [36.05701, 103.83987], volume: 30000, unit: households }",
+        "action": "arc { from: [34.3368, 108.7211], to: [36.05701, 103.83987] }",
         "caption": "211 BCE: 30,000 households are moved to the northern river lands and Yuzhong to hold the new frontier.",
         "source": "src-shiji-6",
         "consequence": true
       },
       {
         "span": "-0209",
-        "action": "marker.fade { label: 'Meng Tian' }",
+        "action": "pulse { lat: 39.81609, lon: 109.97763, radius_km: 40 }",
         "caption": "210 BCE: after the emperor's death a forged edict orders Meng Tian to die; he takes poison.",
         "source": "src-shiji-88",
         "consequence": false
       },
       {
         "span": "-0209 / -0205",
-        "action": "caption.only",
+        "action": "region.fill { lat: 39.81609, lon: 109.97763, radius_km: 500 }",
         "caption": "Han writers credit the wall with pushing the Xiongnu back over 700 li, and blame its cost for draining a newly united people.",
         "source": "src-shiji-6",
         "consequence": true
@@ -446,6 +446,20 @@
         "where.coordinate_sources",
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-xianyang",
+      "url": "https://nominatim.openstreetmap.org/search?q=Xianyang&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Xianyang, the Qin capital",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -588,9 +602,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: the wall's westward extension and the resettlement drawn as arcs, the empire and the frontier as areas, every beat at its own place. Xianyang from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:44.321Z"
 }

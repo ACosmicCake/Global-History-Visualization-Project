@@ -1,7 +1,7 @@
 {
   "id": "0476-fall-of-the-western-roman-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "process",
   "title": "Fall of the Western Roman Empire",
@@ -400,7 +400,7 @@
     "beats": [
       {
         "span": "376 / 377",
-        "action": "camera.fly { to: [43.22504, 27.585033], show: 'lower Danube and Marcianopolis' }",
+        "action": "pulse { lat: 43.22504, lon: 27.585033, radius_km: 60 }",
         "caption": "376: Gothic Tervingi fleeing the Huns are ferried across the Danube with Valens' permission. Starved and exploited, they rise in revolt near Marcianopolis.",
         "source": "src-ammianus-31",
         "consequence": false
@@ -408,48 +408,48 @@
       {
         "span": "378-08-10 / 378-08-10",
         "action": "pulse { at: [41.676459, 26.562891], label: 'Adrianople', note: 'city point; battlefield location approximate' }",
-        "caption": "9 August 378 (Julian): near Adrianople the Goths destroy the eastern field army. Valens is killed; by Ammianus' account barely a third of his men escape.",
+        "caption": "9 August 378: near Adrianople the Goths destroy the eastern field army. Valens is killed; barely a third of his men escape.",
         "source": "src-ammianus-31",
         "consequence": true
       },
       {
         "span": "395 / 402",
-        "action": "region.split { layer: polities, label: 'eastern and western courts' }",
+        "action": "arc { from: [41.0065926253, 28.9656351401], to: [44.415718, 12.196604] }",
         "caption": "395: after Theodosius I dies, his sons rule the East and the West separately. In 402 the western court withdraws from Milan to Ravenna.",
         "source": "src-dir-honorius",
         "consequence": false
       },
       {
         "span": "406-12-31 / 410",
-        "action": "arrow.path { from: 'middle Rhine', to: 'Gaul', label: 'Vandals, Alans, Suevi, Burgundians' }",
-        "caption": "On the last day of 406, Vandals, Alans, Suevi and Burgundians cross the Rhine into Gaul; Britain slips out of imperial control in the years that follow.",
+        "action": "arc { from: [49.9995, 8.2736], to: [46.6034, 1.8883] }",
+        "caption": "On the last day of 406 Vandals, Alans, Suevi and Burgundians cross the Rhine into Gaul; Britain slips from imperial control.",
         "source": "src-dir-honorius",
         "consequence": false
       },
       {
         "span": "410-08 / 410-08",
-        "action": "pulse { at: [41.88998, 12.49126], label: 'Rome, Salarian Gate' }",
+        "action": "pulse { lat: 41.88998, lon: 12.49126, radius_km: 10 }",
         "caption": "August 410: Alaric's Goths enter Rome through the Salarian Gate, burn houses near it and plunder the city.",
         "source": "src-procopius-vandal-1a",
         "consequence": false
       },
       {
         "span": "429 / 439",
-        "action": "region.fill { region: 'Roman North Africa', to_polity: 'Vandals', anchor: [36.853056, 10.323056] }",
+        "action": "region.fill { lat: 36.853056, lon: 10.323056, radius_km: 500 }",
         "caption": "By 439 the Vandals hold Carthage and nearly all Roman North Africa, cutting the western government off from some of its richest tax-paying land.",
         "source": "src-dir-valentinian3",
         "consequence": true
       },
       {
         "span": "451 / 451",
-        "action": "marker.pin { label: 'Catalaunian Plains (location uncertain)' }",
-        "caption": "451: a Roman and Visigothic army under Aetius and Theodorid halts Attila's Huns in Gaul.",
+        "action": "pulse { lat: 48.9566, lon: 4.3629, radius_km: 80 }",
+        "caption": "451: a Roman and Visigothic army under Aetius and Theodorid halts Attila's Huns in Gaul. The battlefield's location is uncertain.",
         "source": "src-jordanes-getica",
         "consequence": false
       },
       {
         "span": "455-03-17 / 455-06-08",
-        "action": "arrow.path { from: [36.853056, 10.323056], to: [41.88998, 12.49126], label: 'Vandal fleet' }",
+        "action": "arc { from: [36.853056, 10.323056], to: [41.88998, 12.49126] }",
         "caption": "455: Valentinian III and then Petronius Maximus are murdered. Gaiseric's Vandals sack Rome for about two weeks and carry the empress and princesses to Carthage.",
         "source": "src-dir-petmax",
         "consequence": false
@@ -463,14 +463,14 @@
       },
       {
         "span": "476-09-05 / 476-09-05",
-        "action": "camera.fly { to: [44.415718, 12.196604], show: 'Ravenna' }",
+        "action": "pulse { lat: 44.415718, lon: 12.196604, radius_km: 10 }",
         "caption": "September 476: Odoacer enters Ravenna and deposes the boy emperor Romulus Augustulus, sparing him with an income of 6,000 gold coins and exile in Campania.",
         "source": "src-excerpta-valesiana",
         "consequence": false
       },
       {
         "span": "476 / 493",
-        "action": "layer.polities { snap: 476, label: 'Kingdom of Odoacer; Eastern Roman Empire continues' }",
+        "action": "arc { from: [44.415718, 12.196604], to: [41.0065926253, 28.9656351401] }",
         "caption": "No emperor now resides in the West. Kings rule Italy, the regalia go to Zeno in Constantinople, and the eastern empire carries on.",
         "source": "src-jordanes-getica",
         "consequence": true
@@ -905,6 +905,20 @@
       "supports": [
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-fall-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Ch%C3%A2lons-en-Champagne&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Mainz, France and Châlons-en-Champagne",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -1050,9 +1064,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the split of the courts, the Rhine crossing, the Vandal fleet and the regalia sent to Constantinople drawn as arcs; every beat at its own place (the Catalaunian Plains shown near Châlons, location uncertain); captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-rome-fall",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:28:54.141Z"
 }

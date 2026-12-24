@@ -1,7 +1,7 @@
 {
   "id": "1945-08-09-nagasaki-bombing",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "author": "historian-agent:gemini-flash",
   "kind": "event",
@@ -204,42 +204,42 @@
     "beats": [
       {
         "span": "1945-08-09T03:47:00+09:00 / 1945-08-09T09:50:00+09:00",
-        "action": "path.trace { from: 'North Field, Tinian', via: 'Yakushima', to: 'Kokura', aircraft: 'B-29 Bockscar' }",
+        "action": "arc { from: [15.0119, 145.6292], to: [33.8868, 130.8822] }",
         "caption": "Major Charles Sweeney pilots Bockscar from Tinian toward Kokura, but heavy clouds and smoke obscure the primary target across three aborted bombing runs.",
         "source": "src-avalon-mp07",
         "consequence": false
       },
       {
         "span": "1945-08-09T10:53:00+09:00 / 1945-08-09T11:02:00+09:00",
-        "action": "camera.fly_to { at: [32.7733, 129.8632], zoom: local, heading: north }",
+        "action": "arc { from: [33.8868, 130.8822], to: [32.7733, 129.8632] }",
         "caption": "Diverting to secondary target Nagasaki with critical fuel reserves, the crew spots a visual opening in the clouds over the Urakami industrial valley.",
         "source": "src-avalon-mp07",
         "consequence": false
       },
       {
         "span": "1945-08-09T11:02:00+09:00 / +0s",
-        "action": "pulse.detonation { altitude_m: 503, yield_kt: 21, device: 'Fat Man plutonium implosion' }",
+        "action": "pulse { lat: 32.7733, lon: 129.8632, radius_km: 3 }",
         "caption": "At 11:02 a.m., Fat Man detonates 503 meters above Matsuyama-machi, unleashing extreme thermal flash, blast pressure, and ionizing radiation.",
         "source": "src-rerf-faq",
         "consequence": false
       },
       {
         "span": "+0s / +10m",
-        "action": "region.blast { radius_m: 1000, destruction: complete, epicenter: 'tennis court in Matsuyama-machi' }",
+        "action": "region.fill { lat: 32.7733, lon: 129.8632, radius_km: 1 }",
         "caption": "Within a one-kilometer radius, severe heat rays and overpressure pulverize structures and kill nearly all persons instantly, incinerating the Urakami Cathedral.",
         "source": "src-nagasaki-peace-photo",
         "consequence": true
       },
       {
         "span": "1945-08-09 / 1945-12-31",
-        "action": "numbers.counter { field: acute_deaths, range: [60000, 80000], unit: people }",
+        "action": "numbers.counter { lat: 32.7733, lon: 129.8632, range: [60000, 80000] }",
         "caption": "By the end of 1945, acute burns, trauma, and radiation poisoning kill an estimated 60,000 to 80,000 people in Nagasaki.",
         "source": "src-rerf-faq",
         "consequence": true
       },
       {
         "span": "1945-08-15",
-        "action": "event.broadcast { source: 'Emperor Hirohito', event: 'Jewel Voice Broadcast', impact: 'Potsdam Declaration accepted' }",
+        "action": "pulse { lat: 35.6838, lon: 139.7507, radius_km: 10 }",
         "caption": "Confronting devastation from the atomic bombings and the Soviet offensive, Emperor Hirohito announces Japan's surrender on August 15.",
         "source": "src-ndl-rescript",
         "consequence": true
@@ -430,6 +430,20 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-nagasaki-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Tinian%20Island%2C%20Northern%20Mariana%20Islands&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Tinian Island, Kokura and the Tokyo Imperial Palace",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -590,8 +604,14 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: Bockscar's flight from Tinian to Kokura and on to Nagasaki drawn as arcs, the destruction radius as an area, the surrender broadcast at the Imperial Palace. Places from OSM Nominatim."
     }
   ],
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:06:24.233Z"
 }
