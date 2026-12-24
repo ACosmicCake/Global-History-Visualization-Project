@@ -70,8 +70,8 @@ async function run(name, opts, budget) {
   await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 0, lng: -80, altitude: 1.6 }, 0));
   check(await soon(id => document.querySelector('.rows button')?.dataset.id !== id, listed), 'turning the globe changes the list');
   await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 28, lng: 25, altitude: 1.9 }, 0));
+  await soon(id => document.querySelector('.rows button')?.dataset.id === id, listed); // the list has followed the globe back
   // Any date lists all of history; This date returns
-  await page.waitForTimeout(500);
   const inView = () => page.evaluate(() => parseInt(document.querySelector('.b-head h2').textContent));
   const dated = await inView();
   await page.click('[data-any="1"]');
