@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "scale": "civilization",
   "author": "historian-agent:m-3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-cahokia-monks-mound",
   "title": "Monks Mound, Cahokia",
   "summary": "Monks Mound is the largest earthen mound in North America, the central platform of the Mississippian city of Cahokia in present-day Illinois. It rose in a series of stages mostly between about 950 and 1200 CE, reaching roughly 30 m in four terraces. Newer soil studies suggest it may have been built much faster than once thought.",
@@ -266,6 +266,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0950",
+        "action": "marker.pin { at: [38.6601, -90.0625], label: 'Cahokia' }",
+        "caption": "Near the Mississippi people begin to pile up a mound of earth.",
+        "source": "src-unesco-198",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "numbers.counter { value: 30, unit: 'metres high, in four terraces', lat: 38.66, lon: -90.06 }",
+        "caption": "No larger mound of earth stands in North America. It is the centre of the city of Cahokia.",
+        "source": "src-cahokia-mound38",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 38.66, lon: -90.06, radius_km: 20, label: 'Quicker than thought?' }",
+        "caption": "Newer studies of the soil suggest that it was built much faster.",
+        "source": "src-archcons-monks",
+        "consequence": true
+      }
+    ]
+  }
 }

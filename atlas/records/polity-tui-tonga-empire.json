@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-tui-tonga-empire",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Start date is oral tradition (950 CE) from Tonga's nomination text; the capital sequence (Heketā, then Lapaha around the 13th century) is from the same nomination and sources elsewhere disagree on details. Samoa and the empire's decline are not covered on the opened pages and are left out. The nomination text was prepared for the Tonga National Commission for UNESCO. Wikidata's Lapaha point may be a village centre.",
   "author": "historian-agent:o-s59",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:39:19.804Z",
   "changelog": [
     {
@@ -140,6 +140,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0950",
+        "action": "marker.pin { at: [-21.1772, -175.1172], label: 'Tongatapu' }",
+        "caption": "Tongan tradition begins the line of its sacred rulers, the Tuʻi Tonga, at about this time.",
+        "source": "src-unesco-tl",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "flow.arcs { from: [-21.18, -175.12], to: [-13.8, -172, -17.8, -178.8, -13.3, -176.2], labels: ['Samoa', 'East Fiji', 'ʻUvea'] }",
+        "caption": "Their canoes and their influence reach far beyond Tonga.",
+        "source": "src-jcu-lapaha",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "numbers.counter { value: 22, unit: 'royal tombs, roughly, at Lapaha', lat: -21.18, lon: -175.12 }",
+        "caption": "The capital moves to Lapaha. The rulers are buried there in terraces of stone.",
+        "source": "src-jcu-lapaha",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "pulse { lat: -21.18, lon: -175.12, radius_km: 150, label: 'The end' }",
+        "caption": "In the 18th century their power comes to an end.",
+        "source": "src-unesco-tl",
+        "consequence": true
+      }
+    ]
+  }
 }

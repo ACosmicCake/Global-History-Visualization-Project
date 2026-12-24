@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-mogao-caves",
@@ -128,9 +128,49 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:o-s36",
-  "updated": "2026-11-04",
-  "published_at": "2026-10-22T09:32:45.189Z"
+  "updated": "2026-12-24",
+  "published_at": "2026-10-22T09:32:45.189Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0366",
+        "action": "marker.pin { at: [40.1333, 94.8167], label: 'Mogao' }",
+        "caption": "Near the oasis of Dunhuang monks begin to cut caves into a cliff, tradition says in 366.",
+        "source": "src-unesco-mogao",
+        "consequence": false
+      },
+      {
+        "span": "0700",
+        "action": "numbers.counter { value: 492, unit: 'caves survive', lat: 40.13, lon: 94.82 }",
+        "caption": "For a thousand years new caves are cut and painted.",
+        "source": "src-getty-dunhuang",
+        "consequence": false
+      },
+      {
+        "span": "1350",
+        "action": "pulse { lat: 40.13, lon: 94.82, radius_km: 30, label: 'Quiet' }",
+        "caption": "In the 14th century the building stops.",
+        "source": "src-unesco-mogao",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "numbers.counter { value: 50000, unit: 'manuscripts and textiles, nearly', lat: 40.13, lon: 94.82 }",
+        "caption": "A walled-up library is discovered in one of the caves.",
+        "source": "src-getty-dunhuang",
+        "consequence": true
+      }
+    ]
+  }
 }

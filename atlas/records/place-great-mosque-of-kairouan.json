@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:m-18",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-great-mosque-of-kairouan",
   "title": "Great Mosque of Kairouan",
   "summary": "The Great Mosque of Kairouan in Tunisia was founded by Uqba ibn Nafi in 670 AD and given its final plan under the governor Ziadat Allah Ibn al-Aghlab in 836–841. Its square minaret, 31.5 m high, stands in the middle of the north portico of the courtyard and is attributed by most archaeologists to Ziyadat Allah I.",
@@ -209,6 +209,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0670",
+        "action": "marker.pin { at: [35.6815, 10.1042], label: 'Kairouan' }",
+        "caption": "Uqba ibn Nafi founds a mosque in the plain of Tunisia.",
+        "source": "src-pat-kairouan",
+        "consequence": false
+      },
+      {
+        "span": "0836",
+        "action": "pulse { lat: 35.68, lon: 10.1, radius_km: 20, label: 'The mosque of today' }",
+        "caption": "The governor Ziadat Allah gives it the plan that it still has.",
+        "source": "src-pat-kairouan",
+        "consequence": false
+      },
+      {
+        "span": "0841",
+        "action": "numbers.counter { value: 31.5, unit: 'metres: the minaret', lat: 35.68, lon: 10.1 }",
+        "caption": "A massive square tower rises over the courtyard.",
+        "source": "src-qantara-minaret",
+        "consequence": true
+      }
+    ]
+  }
 }

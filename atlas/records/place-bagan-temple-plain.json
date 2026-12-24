@@ -1,7 +1,7 @@
 {
   "id": "place-bagan-temple-plain",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Place pin only: no model. I found no heritage-body, museum or university page giving a height and plan size for one Bagan temple (Ananda or Shwesandaw), only encyclopedic or travel figures. Coordinates are the arithmetic mean of the seven UNESCO component points for property 1588, hence uncertainty_km 15; UNESCO gives no single site centre. Least sure: start year, a reign date standing for a multi-century process.",
   "author": "historian-agent:m-7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "aliases": [
     "Pagan"
   ],
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1044",
+        "action": "marker.pin { at: [21.1427, 94.9004], label: 'Bagan' }",
+        "caption": "King Anawrahta rules at a bend of the Ayeyarwady. He and his successors start to build.",
+        "source": "src-niu-pagan",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "numbers.counter { value: 2000, unit: 'temples, stupas and monasteries, and more', lat: 21.14, lon: 94.9 }",
+        "caption": "For two centuries the plain fills with shrines of the Buddha.",
+        "source": "src-unesco-1588",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "pulse { lat: 21.14, lon: 94.9, radius_km: 40, label: 'The peak is over' }",
+        "caption": "After the 13th century far fewer are built.",
+        "source": "src-unesco-1588",
+        "consequence": false
+      },
+      {
+        "span": "2019",
+        "action": "marker.pin { at: [21.1427, 94.9004], label: 'World Heritage' }",
+        "caption": "Bagan is added to the World Heritage list.",
+        "source": "src-unesco-1588",
+        "consequence": true
+      }
+    ]
+  }
 }

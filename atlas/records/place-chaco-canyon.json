@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-chaco-canyon",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "No model block written: the opened pages give Pueblo Bonito only in stories (four to five) and rooms (over 600), not a height in metres or plan dimensions. Pin is the GeoNames valley point, not Pueblo Bonito itself (36.0606, -107.9617).",
   "author": "historian-agent:o-s65",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -137,7 +137,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T12:13:02.291Z"
+  "published_at": "2026-10-22T12:13:02.291Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0850",
+        "action": "marker.pin { at: [36.0603, -107.967], label: 'Chaco Canyon' }",
+        "caption": "In a dry canyon of New Mexico Pueblo people build large houses of stone.",
+        "source": "src-nps-wh",
+        "consequence": false
+      },
+      {
+        "span": "1050",
+        "action": "numbers.counter { value: 600, unit: 'rooms in Pueblo Bonito, and more', lat: 36.06, lon: -107.97 }",
+        "caption": "The greatest of them stands four to five storeys high.",
+        "source": "src-nps-bonito",
+        "consequence": false
+      },
+      {
+        "span": "1100",
+        "action": "region.fill { lat: 36.1, lon: -108, radius_km: 150, label: '150 great houses' }",
+        "caption": "Roads link the canyon with over 150 great houses in the region.",
+        "source": "src-nps-wh",
+        "consequence": false
+      },
+      {
+        "span": "1150",
+        "action": "pulse { lat: 36.06, lon: -107.97, radius_km: 60, label: 'The end of building' }",
+        "caption": "After about 1150 Chaco is no longer the centre.",
+        "source": "src-nps-wh",
+        "consequence": true
+      }
+    ]
+  }
 }

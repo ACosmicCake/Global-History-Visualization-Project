@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-queen-seondeok",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Pin is Cheomseongdae (proxy for the Silla capital Gyeongju), not a birthplace or tomb. Exact construction year (one site says probably 633) not used; birth/death dates omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:28.747Z",
   "changelog": [
     {
@@ -133,6 +133,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0632",
+        "action": "marker.pin { at: [35.8353, 129.2192], label: 'Gyeongju' }",
+        "caption": "King Jinpyeong of Silla dies without a son. His daughter Seondeok takes the throne.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0632",
+        "action": "region.fill { lat: 36, lon: 128.7, radius_km: 120, label: 'Silla' }",
+        "caption": "She is the first queen to rule in Korea.",
+        "source": "src-ah",
+        "consequence": false
+      },
+      {
+        "span": "0640",
+        "action": "marker.pin { at: [35.8353, 129.2192], label: 'Cheomseongdae' }",
+        "caption": "In her time a tower for watching the stars is built in the capital. It still stands.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0647",
+        "action": "pulse { lat: 35.84, lon: 129.22, radius_km: 60, label: 'End of her reign' }",
+        "caption": "She rules for fifteen years.",
+        "source": "src-vk",
+        "consequence": true
+      }
+    ]
+  }
 }

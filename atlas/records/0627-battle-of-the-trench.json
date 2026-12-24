@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0627-battle-of-the-trench",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Month differs (March vs January 627) between sources; pin is Medina city centre as a proxy for the trench on its northern side. Attacker count of 10,000 is an estimate.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:32.419Z",
   "changelog": [
     {
@@ -136,6 +136,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0627",
+        "action": "numbers.counter { value: 10000, unit: 'men march on Medina', lat: 24.47, lon: 39.61 }",
+        "caption": "Mecca and allied tribes come to crush the Muslims.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "0627",
+        "action": "marker.pin { at: [24.4686, 39.6142], label: 'A trench' }",
+        "caption": "The people of Medina dig a trench, it is said on the advice of Salman the Persian.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "0627",
+        "action": "flow.arcs { from: [24.47, 39.61], to: [21.42, 39.83], labels: ['Back to Mecca'] }",
+        "caption": "The attackers cannot get across and go home. Mecca loses respect and trade.",
+        "source": "src-britannica",
+        "consequence": true
+      }
+    ]
+  }
 }
