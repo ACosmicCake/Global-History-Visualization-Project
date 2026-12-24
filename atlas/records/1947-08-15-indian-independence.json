@@ -1,7 +1,7 @@
 {
   "id": "1947-08-15-indian-independence",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "Independence and Partition of India",
@@ -243,7 +243,7 @@
     "beats": [
       {
         "span": "1947-07-18",
-        "action": "document.proclaim { legislation: 'Indian Independence Act 1947', authority: 'UK Parliament' }",
+        "action": "pulse { lat: 51.4994, lon: -0.1245, radius_km: 3 }",
         "caption": "The British Parliament enacts the Indian Independence Act, mandating the division of British India into two self-governing dominions.",
         "source": "src-uk-legislation-1947",
         "consequence": false
@@ -264,29 +264,29 @@
       },
       {
         "span": "1947-08-17",
-        "action": "boundary.reveal { name: 'Radcliffe Line', extent: 'Punjab and Bengal' }",
+        "action": "region.fill { lat: 31.6042, lon: 74.5724, radius_km: 250 }",
         "caption": "Two days after independence ceremonies, the Radcliffe Line awards are published, bifurcating Punjab and Bengal and leaving millions on the wrong side of new borders.",
         "source": "src-chester2002",
         "consequence": true
       },
       {
         "span": "1947-08-17 / 1947-12-31",
-        "action": "flow.arcs { from: 'West Punjab', to: 'East Punjab', volume: 15000000, label: 'mass displacement' }",
-        "caption": "Unprecedented communal violence and ethnic cleansing displace over ten million people, while train massacres and mass refugee columns engulf the borderlands.",
+        "action": "arc { from: [31.5657, 74.3142], to: [31.6357, 74.8787, 28.6172, 77.2081] }",
+        "caption": "Communal violence and ethnic cleansing uproot over ten million people; refugee columns and trains cross the new borders in both directions.",
         "source": "src-tna-partition",
         "consequence": true
       },
       {
         "span": "1947-08-15 / 1948-02-15",
-        "action": "region.absorb { count: 565, authority: 'States Ministry', lead: 'Vallabhbhai Patel' }",
+        "action": "region.fill { lat: 28.6172, lon: 77.2081, radius_km: 1500 }",
         "caption": "The lapse of British paramountcy forces hundreds of princely states to sign Instruments of Accession, integrating autonomous kingdoms into India and Pakistan.",
         "source": "src-nai-exhibitions",
         "consequence": true
       },
       {
         "span": "1947-08-15 / 1948-01-31",
-        "action": "numbers.counter { field: casualties, range: [200000, 2000000], unit: 'deaths' }",
-        "caption": "Partition violence kills an estimated 500,000 to one million people, forever fracturing South Asian geopolitics into an enduring cross-border rivalry.",
+        "action": "numbers.counter { lat: 31.6042, lon: 74.5724, range: [500000, 1000000] }",
+        "caption": "Partition violence kills an estimated 500,000 to one million people, leaving an enduring rivalry between India and Pakistan.",
         "source": "src-chester2002",
         "consequence": true
       }
@@ -459,6 +459,20 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-partition-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Lahore&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for the Palace of Westminster, Lahore and Amritsar",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -572,9 +586,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the Act at Westminster, the Radcliffe awards and the death toll on the Punjab boundary, the flight of refugees as arcs from Lahore to Amritsar and Delhi; the death counter now matches its caption (500,000 to one million; it read 200,000 to 2,000,000). Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T19:38:44.340Z"
 }

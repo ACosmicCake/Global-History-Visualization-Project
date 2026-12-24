@@ -1,7 +1,7 @@
 {
   "id": "1945-08-06-hiroshima-bombing",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "Atomic bombing of Hiroshima",
@@ -176,23 +176,48 @@
     "duration_s": 45,
     "beats": [
       {
+        "span": "1945-07-26",
+        "action": "pulse { lat: 52.4193, lon: 13.0703, radius_km: 3 }",
+        "caption": "26 July 1945: the Allies issue an ultimatum to Japan from Potsdam. In Truman's words, Japan's leaders 'promptly rejected' it.",
+        "source": "src-truman-statement"
+      },
+      {
+        "span": "1945-08-06T07:15:00+09:00 / 1945-08-06T08:14:00+09:00",
+        "action": "region.fill { lat: 34.3955, lon: 132.4536, radius_km: 60 }",
+        "caption": "About an hour before, Japanese radar detects American aircraft; the Hiroshima alert is lifted when only two or three planes approach.",
+        "source": "src-avalon-mp07"
+      },
+      {
         "span": "1945-08-06T08:15:17+09:00 / +0s",
-        "action": "pulse { radius_m: 1600, intensity: 1.0 }",
+        "action": "pulse { lat: 34.3955, lon: 132.4536, radius_km: 1.6 }",
         "caption": "At 8:15 a.m. local time, Little Boy detonates approximately 600 meters above Shima Hospital.",
         "source": "src-pcf-city-damage",
         "consequence": false
       },
       {
         "span": "+0s / +20m",
-        "action": "region.fill { extent_sq_mi: 4.4, type: 'firestorm' }",
+        "action": "region.fill { lat: 34.3955, lon: 132.4536, radius_km: 1.9 }",
         "caption": "Within twenty minutes, spontaneous fires coalesce into a violent firestorm covering 4.4 square miles.",
         "source": "src-avalon-mp03",
         "consequence": false
       },
       {
-        "span": "1945-08-06 / 1945-12-31",
-        "action": "numbers.counter { field: deaths, range: [90000, 166000] }",
-        "caption": "By the end of 1945, an estimated 90,000 to 166,000 people perish from blast, burns, and radiation; nine days later Japan surrenders.",
+        "span": "1945-08-07",
+        "action": "pulse { lat: 38.8976, lon: -77.0366, radius_km: 5 }",
+        "caption": "Sixteen hours later Truman announces that one bomb, more powerful than 20,000 tons of TNT, has been dropped on Hiroshima.",
+        "source": "src-truman-statement"
+      },
+      {
+        "span": "1945-08-09T11:02:00+09:00",
+        "action": "pulse { lat: 32.7733, lon: 129.8632, radius_km: 5 }",
+        "caption": "9 August: at 11:02 a second atomic bomb is released over Nagasaki.",
+        "source": "src-avalon-mp07",
+        "consequence": true
+      },
+      {
+        "span": "1945-12-31",
+        "action": "numbers.counter { lat: 34.3955, lon: 132.4536, range: [90000, 166000] }",
+        "caption": "By the end of 1945 an estimated 90,000 to 166,000 people in Hiroshima have died from blast, burns and radiation.",
         "source": "src-rerf-faq",
         "consequence": true
       }
@@ -366,6 +391,36 @@
         "where.coordinate_sources",
         "media"
       ]
+    },
+    {
+      "id": "src-avalon-mp07",
+      "url": "https://avalon.law.yale.edu/20th_century/mp07.asp",
+      "title": "The Atomic Bombings of Hiroshima and Nagasaki: Chapter 7 - The Attacks",
+      "publisher": "The Avalon Project at Yale Law School",
+      "author": "Manhattan Engineer District",
+      "date_published": "1946-06-30",
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-hiroshima-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Cecilienhof&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Schloss Cecilienhof (Potsdam), the White House and Nagasaki",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -519,9 +574,15 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: grew from three beats at one point to seven: the Potsdam ultimatum, the lifted air-raid alert, the detonation and firestorm, Truman's announcement, the Nagasaki bomb, and the deaths by the end of 1945. Places from OSM Nominatim; sources Truman Library and Avalon (Manhattan Engineer District report)."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:06:23.686Z"
 }

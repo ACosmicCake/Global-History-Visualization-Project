@@ -1,7 +1,7 @@
 {
   "id": "1941-the-holocaust",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "The Holocaust",
@@ -241,8 +241,15 @@
       },
       {
         "span": "1941-06-22 / 1943-12-31",
-        "action": "points.fade { sites: 1500, extent: 'occupied Soviet territories', label: 'Einsatzgruppen mass shootings' }",
+        "action": "region.fill { lat: 50.45, lon: 30.5241, radius_km: 900 }",
         "caption": "Mobile SS death squads and local collaborators shoot approximately two million Jews in mass open-air executions.",
+        "source": "src-ushmm-victims",
+        "consequence": false
+      },
+      {
+        "span": "1941-12-08 / 1944-11-28",
+        "action": "region.fill { lat: 51.2182, lon: 22.5547, radius_km: 320 }",
+        "caption": "Approximately 2.7 million Jews are murdered in industrial gas chambers at Chełmno, Bełżec, Sobibór, Treblinka, and Auschwitz.",
         "source": "src-ushmm-victims",
         "consequence": false
       },
@@ -251,13 +258,6 @@
         "action": "marker.pulse { at: [52.43292, 13.16553], label: 'Wannsee Conference, Berlin' }",
         "caption": "Reinhard Heydrich coordinates administrative plans to deport over eleven million targeted European Jews to the East.",
         "source": "src-avalon-wannsee",
-        "consequence": false
-      },
-      {
-        "span": "1941-12-08 / 1944-11-28",
-        "action": "flow.arcs { to: 'killing centres in occupied Poland', label: 'deportation trains' }",
-        "caption": "Approximately 2.7 million Jews are murdered in industrial gas chambers at Chełmno, Bełżec, Sobibór, Treblinka, and Auschwitz.",
-        "source": "src-ushmm-victims",
         "consequence": false
       },
       {
@@ -544,6 +544,20 @@
       "supports": [
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-holocaust-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Lublin&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Kyiv and Lublin",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -780,9 +794,15 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the mass shootings shown as an area over the occupied Soviet territories (centred on Kyiv), the killing centres as an area over occupied Poland (centred on Lublin), and the killing centres (from December 1941) before the Wannsee Conference in date order. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:06:22.724Z"
 }

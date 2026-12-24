@@ -1,7 +1,7 @@
 {
   "id": "1775-american-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "American Revolution and War of Independence",
@@ -335,7 +335,7 @@
       },
       {
         "span": "1778-02-06",
-        "action": "flow.arc { from: 'Paris', to: 'Thirteen states', label: 'French alliance', weight: schematic }",
+        "action": "arc { from: [48.8534, 2.3488], to: [39.9527, -75.1635] }",
         "caption": "France signs treaties of alliance and commerce with the United States, providing indispensable naval, troop, and monetary support.",
         "source": "src-histstate-alliance",
         "consequence": true
@@ -363,7 +363,7 @@
       },
       {
         "span": "1783-11-25",
-        "action": "flow.arc { from: 'New York', to: 'Nova Scotia', label: 'Evacuation of Black Loyalists' }",
+        "action": "arc { from: [40.7128, -74.006], to: [43.764, -65.3214] }",
         "caption": "British ships evacuate approximately 3,000 Black Loyalists recorded in the Book of Negroes from New York to Nova Scotia.",
         "source": "src-nara-book-of-negroes",
         "consequence": true
@@ -685,6 +685,20 @@
         "where.geometry",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-amrev-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Shelburne%2C%20Nova%20Scotia&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Philadelphia and Shelburne, Nova Scotia",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -876,9 +890,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the French alliance drawn as an arc from Paris to Philadelphia, the Black Loyalist evacuation as an arc from New York to Shelburne, Nova Scotia. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:45.926Z"
 }
