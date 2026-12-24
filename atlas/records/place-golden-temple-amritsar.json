@@ -1,7 +1,7 @@
 {
   "id": "place-golden-temple-amritsar",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -143,7 +143,7 @@
   ],
   "reviewer_note": "Sacred site; described neutrally. No model written: the pages opened give a 67 ft square platform, a 40.5 ft square temple and the first-floor roof at 26 ft 9 in (SGPC), but no total height, so the height-plus-plan rule is not met. The UNESCO Tentative List point (31°38' N, 74°53' E) is only to the minute and lies about 1.5 km from the OSM point, so the OSM point is used. Least sure of: the 1601 versus 1604 completion wording on the SGPC page.",
   "author": "historian-agent:m-17",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:20:01.855Z",
   "changelog": [
     {
@@ -155,6 +155,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1588-12",
+        "action": "marker.pin { at: [31.61998, 74.87653], label: 'Amritsar' }",
+        "caption": "In the middle of a pool Guru Arjan has a temple built.",
+        "source": "src-sgpc-harmandir",
+        "consequence": false
+      },
+      {
+        "span": "1589",
+        "action": "numbers.counter { value: 4, unit: open sides, lat: 31.62, lon: 74.8765 }",
+        "caption": "It stands lower than the land around it and is open on every side.",
+        "source": "src-sgpc-harmandir",
+        "consequence": false
+      },
+      {
+        "span": "1604",
+        "action": "pulse { lat: 31.62, lon: 74.8765, radius_km: 1, label: 'Guru Granth Sahib' }",
+        "caption": "In 1604 he places the holy book of the Sikhs in it.",
+        "source": "src-sgpc-harmandir",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 31.62, lon: 74.88, radius_km: 1500, label: 'The centre of the Sikh faith' }",
+        "caption": "It is the most important holy place of the Sikhs.",
+        "source": "src-amritsar-nic",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-lagos",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Start is anchored on the 1472 Portuguese landing because the sources date Awori and Benin settlement only loosely. The Lagos State Lands Bureau page could not be opened (HTTP 522), so it is not cited. The Pitt article dates the treaty to 6 August 1861 and says Dosunmu was forced to sign.",
   "author": "historian-agent:essentials-f2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:42.118Z",
   "changelog": [
     {
@@ -125,6 +125,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1472",
+        "action": "marker.pin { at: [6.45506, 3.39418], label: 'Lagos Island' }",
+        "caption": "Yoruba fishermen and hunters settle on an island. The Portuguese first land here in 1472.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "flow.arcs { from: [6.34, 5.63], to: [6.455, 3.394], labels: ['Benin'] }",
+        "caption": "The kingdom of Benin rules it and calls it Eko. Slaves are traded here.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "1861",
+        "action": "pulse { lat: 6.455, lon: 3.394, radius_km: 10, label: 'A forced treaty' }",
+        "caption": "In 1861 the oba Dosunmu is made to sign the city over to Britain.",
+        "source": "src-pitt",
+        "consequence": false
+      },
+      {
+        "span": "1991",
+        "action": "pulse { lat: 6.5, lon: 3.4, radius_km: 40, label: 'Largest city' }",
+        "caption": "It is the capital of Nigeria until 1991, and still the largest city.",
+        "source": "src-brit",
+        "consequence": true
+      }
+    ]
+  }
 }

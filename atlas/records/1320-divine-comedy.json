@@ -1,7 +1,7 @@
 {
   "id": "1320-divine-comedy",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "work",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Completion year of Paradiso (1320 per discovery lead) not confirmed; sources give 1308-1321. Stanford says Ravenna from 1319, Villanova 1318. Pin is Ravenna, a proxy.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:41:17.351Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1308",
+        "action": "pulse { lat: 43.77, lon: 11.26, radius_km: 300, label: 'In exile' }",
+        "caption": "Dante has been banished from Florence. About 1308 he begins an epic poem.",
+        "source": "src-sep",
+        "consequence": false
+      },
+      {
+        "span": "1315",
+        "action": "numbers.counter { value: 3, unit: parts, lat: 43.8, lon: 11.9 }",
+        "caption": "It leads through Hell and Purgatory to Paradise.",
+        "source": "src-villanova",
+        "consequence": false
+      },
+      {
+        "span": "1321",
+        "action": "marker.pin { at: [44.41344, 12.20121], label: 'Ravenna' }",
+        "caption": "In Ravenna he finishes the last part, Paradiso. He dies there in 1321.",
+        "source": "src-sep",
+        "consequence": true
+      }
+    ]
+  }
 }

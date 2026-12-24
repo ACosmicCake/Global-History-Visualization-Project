@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-jayavarman-vii",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Reign end differs (1218 vs c. 1220). The Guimet page does not name the Bayon; the Bayon attribution comes from the the second source. Pin is Angkor Thom (Wikidata, which is the archaeological site).",
   "author": "historian-agent:o-s96",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:46.118Z",
   "changelog": [
     {
@@ -140,6 +140,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1177",
+        "action": "flow.arcs { from: [13.9, 109.1], to: [13.443, 103.86], labels: ['Cham'] }",
+        "caption": "In a time of trouble the Cham besiege Angkor.",
+        "source": "src-cambmus",
+        "consequence": false
+      },
+      {
+        "span": "1181",
+        "action": "marker.pin { at: [13.4433, 103.85968], label: 'Angkor Thom' }",
+        "caption": "In 1181 Jayavarman VII becomes king of the Khmer.",
+        "source": "src-guimet",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "pulse { lat: 13.4413, lon: 103.8589, radius_km: 1, label: 'The Bayon' }",
+        "caption": "He makes Mahayana Buddhism the religion of the state. The Bayon temple is built and rebuilt under him.",
+        "source": "src-cambmus",
+        "consequence": false
+      },
+      {
+        "span": "1218",
+        "action": "pulse { lat: 13.44, lon: 103.86, radius_km: 500, label: 'The end of his reign' }",
+        "caption": "He rules until about 1218.",
+        "source": "src-guimet",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-angkor-wat",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -264,7 +264,7 @@
   },
   "reviewer_note": "Shape stepped_pyramid (three levels with a quincunx of towers). Least sure of the base size: 187 x 215 m is the outer gallery per Notre Dame and is printed in parentheses in the MIT record next to the 1025 x 802 m outer wall, so the MIT figure's meaning is ambiguous; I used Notre Dame for the pyramid-level plan and MIT for the enclosure. The 65 m height is in the MIT record and is repeated by the German Angkor Imagery Project, a non-institutional source (class other), which is the one spotcheck can read. The MIT figures (1025 x 802, 60 x 60, 65 m) sit in the page's embedded metadata JSON, which spotcheck strips; I confirmed them by reading the raw page. The 'intact' phase glosses over 16th-century changes and modern restoration, noted in the description only. UNESCO's points for property 668 are not at the temple, so coordinates come from OpenStreetMap.",
   "author": "historian-agent:m-1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:35:36.061Z",
   "changelog": [
     {
@@ -276,6 +276,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1113",
+        "action": "marker.pin { at: [13.41252, 103.86659], label: 'Angkor Wat' }",
+        "caption": "The Khmer king Suryavarman II begins his state temple at Angkor. It is for the god Vishnu.",
+        "source": "src-mit-angkor-wat",
+        "consequence": false
+      },
+      {
+        "span": "1140",
+        "action": "numbers.counter { value: 65, unit: metres high at the centre, lat: 13.4125, lon: 103.8666 }",
+        "caption": "Three levels rise like steps. Five towers stand on top.",
+        "source": "src-nd-angkor-wat",
+        "consequence": false
+      },
+      {
+        "span": "1150",
+        "action": "pulse { lat: 13.41, lon: 103.87, radius_km: 30, label: 'After his death' }",
+        "caption": "The temple is finished after the death of the king.",
+        "source": "src-gaip-angkor-wat",
+        "consequence": true
+      }
+    ]
+  }
 }

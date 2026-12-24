@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-dante-alighieri",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Treccani dates the death to the night of 13-14 September 1321; the Catholic Encyclopedia gives 14 September. Exact birth day unknown (May-June 1265). The Catholic Encyclopedia is a 1913 text. Treccani says Dante probably never returned to Florence after the 1301 embassy; the summary does not claim it.",
   "author": "historian-agent:essentials-a",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:22.298Z",
   "changelog": [
     {
@@ -145,6 +145,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1265",
+        "action": "marker.pin { at: [43.7698, 11.25564], label: 'Florence' }",
+        "caption": "Dante is born in Florence. Later he holds office in the city.",
+        "source": "src-treccani-dante",
+        "consequence": false
+      },
+      {
+        "span": "1302",
+        "action": "pulse { lat: 43.77, lon: 11.26, radius_km: 250, label: 'Exile' }",
+        "caption": "In 1302 he is condemned to exile.",
+        "source": "src-treccani-dante",
+        "consequence": false
+      },
+      {
+        "span": "1318",
+        "action": "marker.pin { at: [44.4134, 12.2012], label: 'Ravenna' }",
+        "caption": "Away from home he writes the Divine Comedy. From about 1318 he lives in Ravenna and finishes it there.",
+        "source": "src-catholic-dante",
+        "consequence": false
+      },
+      {
+        "span": "1321-09",
+        "action": "pulse { lat: 44.41, lon: 12.2, radius_km: 30, label: 'His death' }",
+        "caption": "He dies in Ravenna in September 1321.",
+        "source": "src-treccani-dante",
+        "consequence": true
+      }
+    ]
+  }
 }

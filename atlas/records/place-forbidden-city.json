@@ -1,7 +1,7 @@
 {
   "id": "place-forbidden-city",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -253,7 +253,7 @@
     "emphasis_label": "enlarged for visibility"
   },
   "author": "historian-agent:m-2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:34:35.534Z",
   "changelog": [
     {
@@ -265,6 +265,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1406",
+        "action": "marker.pin { at: [39.91589, 116.39067], label: 'Beijing' }",
+        "caption": "The Yongle Emperor has a palace built in Beijing.",
+        "source": "src-ebsco-fc",
+        "consequence": false
+      },
+      {
+        "span": "1420",
+        "action": "pulse { lat: 39.9159, lon: 116.3907, radius_km: 1, label: 'Hall of Supreme Harmony' }",
+        "caption": "It is ready in 1420. The largest building stands on a white terrace with three levels.",
+        "source": "src-chinadaily-hall",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "pulse { lat: 39.916, lon: 116.391, radius_km: 1500, label: 'Home of the emperors' }",
+        "caption": "The emperors of the Ming and the Qing rule from here.",
+        "source": "src-unesco439",
+        "consequence": false
+      },
+      {
+        "span": "1911",
+        "action": "pulse { lat: 39.916, lon: 116.391, radius_km: 5, label: 'The end of the empire' }",
+        "caption": "The palace serves the emperors until 1911.",
+        "source": "src-ebsco-fc",
+        "consequence": true
+      }
+    ]
+  }
 }

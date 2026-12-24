@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1600-battle-of-sekigahara",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Army sizes differ (EBSCO about 88,000 vs 80,000; NPS about 80,000 each, with about 30,000 deaths), so none is in the summary. Pin is the town centroid, not the exact battlefield.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -124,7 +124,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T18:09:28.229Z"
+  "published_at": "2026-10-22T18:09:28.229Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1600-10-21",
+        "action": "flow.arcs { from: [35.68, 139.75, 34.69, 135.53], to: [35.362, 136.468], labels: ['Two armies'] }",
+        "caption": "The army of the east under Tokugawa Ieyasu meets the army of the west under Ishida Mitsunari.",
+        "source": "src-ebsco-seki",
+        "consequence": false
+      },
+      {
+        "span": "1600-10-21",
+        "action": "marker.pin { at: [35.3624, 136.46803], label: 'Sekigahara' }",
+        "caption": "Around noon Kobayakawa Hideaki and others change sides. The western line breaks.",
+        "source": "src-nps-seki",
+        "consequence": false
+      },
+      {
+        "span": "1603",
+        "action": "marker.pin { at: [35.68, 139.75], label: 'Edo' }",
+        "caption": "Ieyasu becomes shogun. His family rules Japan until 1868.",
+        "source": "src-ebsco-seki",
+        "consequence": true
+      }
+    ]
+  }
 }

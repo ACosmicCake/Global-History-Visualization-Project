@@ -1,7 +1,7 @@
 {
   "id": "place-amsterdam",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "1275 is the first document naming the city, not the founding: the Archives date a settlement to after the 1170 flood and note earlier peatland activity.",
   "author": "historian-agent:essentials-f2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:39.820Z",
   "changelog": [
     {
@@ -112,6 +112,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1170",
+        "action": "marker.pin { at: [52.37308, 4.89245], label: 'Amstel' }",
+        "caption": "After a great flood in 1170 people settle at the mouth of the river Amstel.",
+        "source": "src-arch",
+        "consequence": false
+      },
+      {
+        "span": "1275-10-27",
+        "action": "pulse { lat: 52.373, lon: 4.892, radius_km: 3, label: 'Amstelledamme' }",
+        "caption": "In 1275 Count Floris V frees them from tolls. It is the first time that the name is written.",
+        "source": "src-arch",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "pulse { lat: 52.373, lon: 4.89, radius_km: 2, label: 'Ring of canals' }",
+        "caption": "From the late 16th century a new port city with rings of canals is built. Trade by sea pays for it.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

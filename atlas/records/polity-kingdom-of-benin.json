@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-kingdom-of-benin",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Least sure of the founding date (13th century versus c. 1100 on the same page). Looting figures are an estimate (\"3,000 to 5,000 objects\"). The slave-trade link is loose: the pages say Benin banned the sale of male slaves in 1516.",
   "author": "historian-agent:o-s34",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:04:56.425Z",
   "changelog": [
     {
@@ -139,6 +139,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1250",
+        "action": "marker.pin { at: [6.3381, 5.6256], label: 'Benin City' }",
+        "caption": "In the forest of what is now Nigeria a kingdom takes shape.",
+        "source": "src-whe-benin",
+        "consequence": false
+      },
+      {
+        "span": "1460",
+        "action": "region.fill { lat: 6.4, lon: 5.6, radius_km: 180, label: 'Kingdom of Benin' }",
+        "caption": "It is at its largest under the oba Ewuare.",
+        "source": "src-whe-benin",
+        "consequence": false
+      },
+      {
+        "span": "1486",
+        "action": "flow.arcs { from: [38.72, -9.14], to: [6.34, 5.63], labels: ['Portuguese traders'] }",
+        "caption": "From the late 15th century it trades with the Portuguese.",
+        "source": "src-whe-benin",
+        "consequence": false
+      },
+      {
+        "span": "1897",
+        "action": "numbers.counter { range: [3000, 5000], unit: objects taken, by estimate, lat: 6.34, lon: 5.63 }",
+        "caption": "In 1897 about 1,200 British soldiers conquer it and carry off its art.",
+        "source": "src-nms-benin",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-timbuktu",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "Least sure of the founding date (c. 1100 on one page, not given on the other; Mansa Musa's mosque building also differs across pages).",
   "author": "historian-agent:o-s34",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:04:55.804Z",
   "changelog": [
     {
@@ -146,7 +146,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "model": null
+  "model": null,
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1100",
+        "action": "marker.pin { at: [16.77348, -3.00742], label: 'Timbuktu' }",
+        "caption": "Tuareg herders found a camp near the bend of the Niger, at the edge of the Sahara.",
+        "source": "src-whe-timbuktu",
+        "consequence": false
+      },
+      {
+        "span": "1350",
+        "action": "flow.arcs { from: [22.65, -3.98, 11.4, -9], to: [16.77, -3.01], labels: ['Salt and gold'] }",
+        "caption": "It becomes a great market. Salt from the desert is traded for gold.",
+        "source": "src-whe-timbuktu",
+        "consequence": false
+      },
+      {
+        "span": "1468",
+        "action": "flow.arcs { from: [16.27, -0.05], to: [16.77, -3.01], labels: ['Songhai'] }",
+        "caption": "It belongs to Mali, and from the 1460s to Songhai. Scholars of Islam come to study.",
+        "source": "src-natgeo-timbuktu",
+        "consequence": false
+      },
+      {
+        "span": "1591",
+        "action": "flow.arcs { from: [31.63, -8], to: [16.77, -3.01], labels: ['Moroccan army'] }",
+        "caption": "Invaders from Morocco drive the scholars out in the 1500s.",
+        "source": "src-natgeo-timbuktu",
+        "consequence": true
+      }
+    ]
+  }
 }

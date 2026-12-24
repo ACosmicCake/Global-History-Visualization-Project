@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1543-vesalius-de-humani-corporis-fabrica",
@@ -107,7 +107,7 @@
   ],
   "reviewer_note": "Pin is the city of printing as both pages give it (Basel). The polity label is mine for the date and not taken from the sources; reviewer should confirm.",
   "author": "historian-agent:o-s46",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:24:07.266Z",
   "changelog": [
     {
@@ -119,6 +119,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1542-07",
+        "action": "pulse { lat: 45.41, lon: 11.88, radius_km: 300, label: 'Andreas Vesalius' }",
+        "caption": "At 27 Andreas Vesalius finishes a great book on the human body. It has taken him about two years.",
+        "source": "src-columbia",
+        "consequence": false
+      },
+      {
+        "span": "1543",
+        "action": "marker.pin { at: [47.55806, 7.58778], label: 'Basel' }",
+        "caption": "Joannes Oporinus prints it in Basel in 1543.",
+        "source": "src-nlm",
+        "consequence": false
+      },
+      {
+        "span": "1543",
+        "action": "numbers.counter { value: 7, unit: books in one work, lat: 47.56, lon: 7.59 }",
+        "caption": "It is called the starting point of modern anatomy.",
+        "source": "src-columbia",
+        "consequence": true
+      }
+    ]
+  }
 }

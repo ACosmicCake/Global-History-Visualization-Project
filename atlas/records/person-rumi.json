@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-rumi",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Birthplace is disputed between sources (Vakhsh vs Balkh), so the pin is Konya, where the family settled. Neither opened page names his place of death. Both sources are reference class; no scholarly source opened.",
   "author": "historian-agent:o-s65",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -125,7 +125,54 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T12:13:00.001Z"
+  "published_at": "2026-10-22T12:13:00.001Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1207",
+        "action": "marker.pin { at: [37.7, 68.8], label: 'Vakhsh' }",
+        "caption": "Rumi is born in 1207. One source names Vakhsh, another Balkh.",
+        "source": "src-enc-rumi",
+        "consequence": false
+      },
+      {
+        "span": "1229",
+        "action": "route.draw { points: [37.7, 68.8, 36.3, 59.5, 33.3, 44.4, 36.5, 37.5, 37.871, 32.485], labels: ['', '', '', '', 'Konya'] }",
+        "caption": "His family leaves for the west. By 1229 his father is teaching in Konya. The route shown is approximate.",
+        "source": "src-enc-rumi",
+        "consequence": false
+      },
+      {
+        "span": "1244",
+        "action": "marker.pin { at: [37.87135, 32.48464], label: 'Konya' }",
+        "caption": "In 1244 he meets Shams of Tabriz.",
+        "source": "src-whe-rumi",
+        "consequence": false
+      },
+      {
+        "span": "1262",
+        "action": "numbers.counter { value: 25000, unit: lines, about, lat: 37.87, lon: 32.48 }",
+        "caption": "About 1262 he begins his great poem, the Masnavi.",
+        "source": "src-whe-rumi",
+        "consequence": false
+      },
+      {
+        "span": "1273",
+        "action": "pulse { lat: 37.87, lon: 32.48, radius_km: 700, label: 'Mevlevi' }",
+        "caption": "He dies in 1273. From his poetry grows the Mevlevi order, known for its whirling dance.",
+        "source": "src-whe-rumi",
+        "consequence": true
+      }
+    ]
+  }
 }

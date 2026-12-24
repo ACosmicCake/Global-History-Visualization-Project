@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-shinran",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Death year differs between sources (1262 vs 1263). Pin is modern Kyoto city centre as a proxy for birth and death place; coordinates come from a GeoNames-derived aggregator.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:28:48.821Z",
   "changelog": [
     {
@@ -127,6 +127,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1173",
+        "action": "marker.pin { at: [35.0211, 135.7539], label: 'Kyoto' }",
+        "caption": "Shinran is born in Kyoto and becomes a Buddhist priest. His teacher is Honen.",
+        "source": "src-knm",
+        "consequence": false
+      },
+      {
+        "span": "1214",
+        "action": "flow.arcs { from: [35.02, 135.75], to: [36.2, 140], labels: ['Kanto'] }",
+        "caption": "For years he lives in the Kanto region. He teaches people to call on the Buddha in a short prayer, the nenbutsu.",
+        "source": "src-hongwanji",
+        "consequence": false
+      },
+      {
+        "span": "1235",
+        "action": "flow.arcs { from: [36.2, 140], to: [35.02, 135.75], labels: ['Back in Kyoto'] }",
+        "caption": "He returns to Kyoto and spends his last decades writing.",
+        "source": "src-hongwanji",
+        "consequence": false
+      },
+      {
+        "span": "1262",
+        "action": "pulse { lat: 35.5, lon: 137, radius_km: 700, label: 'Jodo Shinshu' }",
+        "caption": "He dies in 1262 or 1263. The school that he founded is called Jodo Shinshu.",
+        "source": "src-knm",
+        "consequence": true
+      }
+    ]
+  }
 }

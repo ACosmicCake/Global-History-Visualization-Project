@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1579-union-of-utrecht",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is Utrecht city centre (proxy for the Dom chapter house). Coordinates from a non-institutional site. Canon says six provinces; other accounts name different signatories.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:42.160Z",
   "changelog": [
     {
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1579-01-23",
+        "action": "marker.pin { at: [52.09288, 5.10448], label: 'Utrecht' }",
+        "caption": "Six provinces in the north of the Netherlands sign an agreement in the cathedral of Utrecht.",
+        "source": "src-canon",
+        "consequence": false
+      },
+      {
+        "span": "1579-01-23",
+        "action": "flow.arcs { from: [40.41, -3.7], to: [52.09, 5.1], labels: ['Philip II'] }",
+        "caption": "They will fight Spain together. None will make peace with Philip II alone.",
+        "source": "src-canon",
+        "consequence": false
+      },
+      {
+        "span": "1588",
+        "action": "pulse { lat: 52.5, lon: 5.5, radius_km: 150, label: 'Dutch Republic' }",
+        "caption": "It is later seen as the foundation of the Dutch Republic.",
+        "source": "src-rijks",
+        "consequence": true
+      }
+    ]
+  }
 }

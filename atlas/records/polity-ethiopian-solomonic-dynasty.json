@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s80",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "polity-ethiopian-solomonic-dynasty",
@@ -135,5 +140,40 @@
     }
   ],
   "reviewer_note": "Least sure of the pin and end: the dynasty had no single capital named on an opened page, so the pin is the centre of the Amhara Region (the source calls Amhara the geographic and political centre) with 200 km uncertainty; WHE does not say who ended the dynasty in 1974, so the end year is its \"takeover of 1974\". The Met essay was not readable (HTTP 429). The Solomonic descent is treated as a claim.",
-  "published_at": "2026-10-22T15:30:11.019Z"
+  "published_at": "2026-10-22T15:30:11.019Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1270",
+        "action": "marker.pin { at: [11.6608, 37.9578], label: 'Amhara' }",
+        "caption": "Yekuno Amlak, a noble of Amhara, drives out the last Zagwe king.",
+        "source": "src-countrystudies",
+        "consequence": false
+      },
+      {
+        "span": "1330",
+        "action": "flow.arcs { from: [31.78, 35.23], to: [11.66, 37.96], labels: ['Solomon and Sheba'] }",
+        "caption": "His family claims to descend from King Solomon and the Queen of Sheba. The Kebra Nagast tells the story.",
+        "source": "src-whe-solomonic",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 9.5, lon: 39.5, radius_km: 600, label: 'Seven centuries' }",
+        "caption": "The dynasty rules Ethiopia, with this claim, into the 20th century.",
+        "source": "src-whe-solomonic",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "marker.pin { at: [9.02, 38.75], label: 'Addis Ababa' }",
+        "caption": "In 1974 the last emperor is overthrown.",
+        "source": "src-countrystudies",
+        "consequence": true
+      }
+    ]
+  }
 }
