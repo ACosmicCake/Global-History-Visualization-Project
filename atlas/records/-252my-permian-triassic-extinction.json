@@ -1,7 +1,7 @@
 {
   "id": "-252my-permian-triassic-extinction",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "Permian–Triassic mass extinction",
@@ -245,28 +245,21 @@
     "beats": [
       {
         "span": "-252.24 Ma / -251.94 Ma",
-        "action": "region.fill { region: siberian-traps-lava-stage-1, anchor: [69.3535, 88.2027], reconstruction: true }",
-        "caption": "From about 252.24 million years ago, Siberian Traps lavas pour out; roughly two-thirds of the lava erupts over the next 300,000 years, with little effect on the carbon cycle.",
+        "action": "region.fill { lat: 69.3535, lon: 88.2027, radius_km: 900 }",
+        "caption": "From about 252.24 million years ago Siberian Traps lavas pour out; two-thirds erupt within 300,000 years, barely touching the carbon cycle.",
         "source": "src-burgess2015",
         "consequence": false
       },
       {
         "span": "-251.999 Ma / -251.941 Ma",
-        "action": "chart.curve { field: d13C_carbonate, site: meishan }",
-        "caption": "At Meishan, carbon isotopes begin to swing toward lighter values about 60,000 years before the die-off: a sign of light carbon entering the ocean and air.",
+        "action": "pulse { lat: 31.0798, lon: 119.7058, radius_km: 60 }",
+        "caption": "At Meishan, carbon isotopes start swinging lighter about 60,000 years before the die-off: light carbon is entering the ocean and air.",
         "source": "src-burgess2014",
         "consequence": false
       },
       {
-        "span": "-251.907 Ma / -251.483 Ma",
-        "action": "region.pulse { region: tunguska-basin-sills, area_km2: 1500000 }",
-        "caption": "Close to the extinction's onset, eruption gives way to sills spreading through Tunguska Basin sediments; their heat likely releases huge volumes of CO2 and methane.",
-        "source": "src-burgess2017",
-        "consequence": false
-      },
-      {
         "span": "-251.941 Ma / -251.880 Ma",
-        "action": "camera.fly { to: [31.0798, 119.7058], show: 'Meishan Beds 25-28', paleo_model: MERDITH2021 }",
+        "action": "pulse { lat: 31.0798, lon: 119.7058, radius_km: 40 }",
         "caption": "Between Beds 25 and 28 at Meishan, about 61,000 ± 48,000 years, the main extinction unfolds. Timing compressed for display.",
         "source": "src-burgess2014",
         "consequence": false
@@ -286,22 +279,29 @@
         "consequence": true
       },
       {
+        "span": "-251.907 Ma / -251.483 Ma",
+        "action": "region.fill { lat: 69.3535, lon: 88.2027, radius_km: 700 }",
+        "caption": "Close to the extinction's onset, eruption gives way to sills spreading through Tunguska Basin sediments; their heat likely releases huge volumes of CO2 and methane.",
+        "source": "src-burgess2017",
+        "consequence": false
+      },
+      {
         "span": "-251.902 Ma",
-        "action": "marker.pin { at: [31.0798, 119.7058], label: 'Base of Triassic, Bed 27c' }",
+        "action": "pulse { lat: 31.0798, lon: 119.7058, radius_km: 15 }",
         "caption": "251.902 ± 0.024 million years ago: the conodont Hindeodus parvus first appears, the agreed marker for the start of the Triassic and the Mesozoic.",
         "source": "src-ics-chart",
         "consequence": false
       },
       {
         "span": "-251.880 Ma",
-        "action": "numbers.counter { field: marine_species_loss, range: [81, 96], unit: percent }",
-        "caption": "By the end, an estimated 81% of marine species are gone by Stanley's 2016 count; older estimates said 90–96%. The Paleozoic world of the seas is over.",
+        "action": "numbers.counter { lat: 31.0798, lon: 119.7058, range: [81, 96], unit: percent }",
+        "caption": "By the end about 81% of marine species are gone, by Stanley 2016; older estimates said 90–96%. The Paleozoic seas are over.",
         "source": "src-stanley2016",
         "consequence": true
       },
       {
         "span": "-251.880 Ma / -251.4 Ma",
-        "action": "chart.curve { field: d13C_carbonate, label: 'carbon-cycle volatility >= 500 kyr' }",
+        "action": "region.fill { lat: 69.3535, lon: 88.2027, radius_km: 1100 }",
         "caption": "Carbon-cycle swings continue for at least half a million years, and Siberian magmatism keeps going long after the main die-off.",
         "source": "src-burgess2014",
         "consequence": true
@@ -793,9 +793,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence put in date order (the Tunguska sills after the onset at Meishan), every beat placed at Meishan or the Siberian Traps, captions within 25 words."
     }
   ],
   "author": "historian-agent:h-permian",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T14:46:27.921Z"
 }
