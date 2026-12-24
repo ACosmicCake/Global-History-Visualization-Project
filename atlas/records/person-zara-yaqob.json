@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-zara-yaqob",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Pin is a proxy (Aksum, where EBSCO says he revived the coronation tradition); no opened source places his capital. Debre Berhan not used because the opened pages do not date it.",
   "author": "historian-agent:o-s115",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:32:59.843Z",
   "changelog": [
     {
@@ -136,6 +136,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1434",
+        "action": "region.fill { lat: 11.5, lon: 39, radius_km: 350, label: 'Ethiopia' }",
+        "caption": "Zara Yaqob becomes emperor of Ethiopia.",
+        "source": "src-ebsco-zara",
+        "consequence": false
+      },
+      {
+        "span": "1436",
+        "action": "marker.pin { at: [14.1221, 38.7322], label: 'Aksum' }",
+        "caption": "He is crowned in Aksum, as emperors had been long ago.",
+        "source": "src-allethio-zara",
+        "consequence": false
+      },
+      {
+        "span": "1468",
+        "action": "numbers.counter { value: 34, unit: 'years on the throne', lat: 11.5, lon: 39 }",
+        "caption": "He is remembered as an emperor who was also a theologian. His son follows him.",
+        "source": "src-ebsco-zara",
+        "consequence": true
+      }
+    ]
+  }
 }

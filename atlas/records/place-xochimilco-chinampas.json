@@ -1,7 +1,7 @@
 {
   "id": "place-xochimilco-chinampas",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "UNESCO WHC 412 (Historic Centre of Mexico City and Xochimilco) could not be opened (403), so the inscription is not claimed here; FAO links to it. FAO lists GIAHS recognition in 2017. The origin date is unsettled; the pin is the borough centroid, not a chinampa zone.",
   "author": "historian-agent:o-s11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:45:04.402Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1300",
+        "action": "marker.pin { at: [19.2476, -99.0982], label: 'Xochimilco' }",
+        "caption": "In a shallow lake farmers build up garden beds from mud and branches.",
+        "source": "src-drclas",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "flow.arcs { from: [19.25, -99.1], to: [19.435, -99.131], labels: ['Tenochtitlan'] }",
+        "caption": "The gardens spread as the city of Tenochtitlan grows.",
+        "source": "src-drclas",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 19.25, lon: -99.1, radius_km: 15, label: 'Still farmed' }",
+        "caption": "Willows hold the banks, canals run between the beds, and people still grow food here in Mexico City.",
+        "source": "src-fao-giahs",
+        "consequence": true
+      }
+    ]
+  }
 }

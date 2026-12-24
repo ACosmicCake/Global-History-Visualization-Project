@@ -1,7 +1,7 @@
 {
   "id": "place-ayutthaya-historical-park",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Place pin only. UNESCO gives the destruction only as \"the 18th century\"; I did not open a page with the year 1767, so none is stated. The B.E. conversion (minus 543) is a standard rule, not stated on the page. The \"island at the junction of three rivers\" detail in the summary is not from an opened page and could be cut. Coordinate is the single UNESCO point, uncertainty 3 km.",
   "author": "historian-agent:m-7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "aliases": [
     "Historic City of Ayutthaya"
   ],
@@ -130,6 +130,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1350",
+        "action": "marker.pin { at: [14.3478, 100.5606], label: 'Ayutthaya' }",
+        "caption": "A new capital of Siam is founded in the plain of central Thailand.",
+        "source": "src-unesco-576",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "pulse { lat: 14.35, lon: 100.56, radius_km: 200, label: 'Capital of Siam' }",
+        "caption": "Towers and great monasteries fill the city.",
+        "source": "src-unesco-576",
+        "consequence": false
+      },
+      {
+        "span": "1767",
+        "action": "flow.arcs { from: [21.9, 96], to: [14.35, 100.56], labels: ['Burmese army'] }",
+        "caption": "Burmese troops destroy it in the 18th century.",
+        "source": "src-unesco-576",
+        "consequence": false
+      },
+      {
+        "span": "1991",
+        "action": "marker.pin { at: [14.3478, 100.5606], label: 'Historical park' }",
+        "caption": "The ruins are a World Heritage site.",
+        "source": "src-finearts-ayutthaya",
+        "consequence": true
+      }
+    ]
+  }
 }

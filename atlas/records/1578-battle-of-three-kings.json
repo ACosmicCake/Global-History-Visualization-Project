@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1578-battle-of-three-kings",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is the town of Ksar el-Kebir, a proxy for the battlefield nearby. Sources differ on how Sebastian died (Britannica: drowned; Stanford: killed in combat), so the summary says only 'died'.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:08.806Z",
   "changelog": [
     {
@@ -127,6 +127,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1578-06",
+        "action": "flow.arcs { from: [38.7, -9.14], to: [35.47, -6.03], labels: ['King Sebastian'] }",
+        "caption": "King Sebastian of Portugal lands in Morocco with an army. A deposed sultan is at his side.",
+        "source": "src-stanford",
+        "consequence": false
+      },
+      {
+        "span": "1578-08-04",
+        "action": "marker.pin { at: [35.0004, -5.9038], label: 'Ksar el-Kebir' }",
+        "caption": "The sultan ʿAbd al-Malik destroys his army.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "1578-08-04",
+        "action": "numbers.counter { value: 3, unit: 'kings die: Sebastian and both sultans', lat: 35.0, lon: -5.9 }",
+        "caption": "None of the three survives the day.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "1580",
+        "action": "flow.arcs { from: [40.42, -3.7], to: [38.7, -9.14], labels: ['Spain takes Portugal'] }",
+        "caption": "Sebastian has no heir. For sixty years Portugal is ruled from Spain.",
+        "source": "src-stanford",
+        "consequence": true
+      }
+    ]
+  }
 }

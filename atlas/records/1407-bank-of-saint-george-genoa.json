@@ -1,7 +1,7 @@
 {
   "id": "1407-bank-of-saint-george-genoa",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "organization",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Founding year agrees across two sources; operations to 1805 per Musei di Genova. Exact seat building not checked.",
   "author": "historian-agent:o-s111",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -127,7 +127,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:04:57.248Z"
+  "published_at": "2026-10-22T19:04:57.248Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1407",
+        "action": "marker.pin { at: [44.4072, 8.9339], label: 'Genoa' }",
+        "caption": "Genoa joins its public debts and the taxes that pay for them in one house, the Casa di San Giorgio.",
+        "source": "src-encyc-genoa",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "pulse { lat: 44.41, lon: 8.93, radius_km: 900, label: 'Bank and ruler' }",
+        "caption": "It takes deposits, lends to the state and even governs colonies overseas.",
+        "source": "src-encyc-genoa",
+        "consequence": false
+      },
+      {
+        "span": "1805",
+        "action": "numbers.counter { value: 398, unit: 'years of business', lat: 44.41, lon: 8.93 }",
+        "caption": "It closes in 1805.",
+        "source": "src-musei-genova",
+        "consequence": true
+      }
+    ]
+  }
 }

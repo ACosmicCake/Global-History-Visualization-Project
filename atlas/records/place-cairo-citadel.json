@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:m-18",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-cairo-citadel",
   "title": "Cairo Citadel and the Muhammad Ali Mosque",
   "summary": "Saladin began the Cairo Citadel in AD 1176; its walls took under seven years and the works were completed in 1207, and later rulers added buildings up to Muhammad Ali. His mosque inside the citadel was begun in 1830 and its walls, domes and minaret were finished by his death in 1848. Its central dome is 21 m across.",
@@ -229,6 +229,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1176",
+        "action": "marker.pin { at: [30.0291, 31.2598], label: 'Citadel of Cairo' }",
+        "caption": "Saladin starts a fortress on a hill above Cairo.",
+        "source": "src-mwnf-citadel",
+        "consequence": false
+      },
+      {
+        "span": "1207",
+        "action": "pulse { lat: 30.03, lon: 31.26, radius_km: 15, label: 'Finished' }",
+        "caption": "The works are completed. Later rulers add to it.",
+        "source": "src-mwnf-citadel",
+        "consequence": false
+      },
+      {
+        "span": "1848",
+        "action": "numbers.counter { value: 21, unit: 'metres across: the great dome', lat: 30.03, lon: 31.26 }",
+        "caption": "Muhammad Ali has a mosque built inside the walls. It is almost complete when he dies.",
+        "source": "src-mwnf-mosque",
+        "consequence": true
+      }
+    ]
+  }
 }

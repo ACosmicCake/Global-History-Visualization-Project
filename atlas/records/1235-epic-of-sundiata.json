@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s80",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "1235-epic-of-sundiata",
@@ -137,5 +142,33 @@
     }
   ],
   "reviewer_note": "Tradition, not a dated event: the date is the source's own \"c. 13th century\" and the id's 1235 is only a label. The pin is Nyagassola, where UNESCO says the epic is kept alive; the epic's own setting (Mande, Nyani) was not located on an opened page. Scope kept separate from the Kirina and Mali Empire records.",
-  "published_at": "2026-10-22T15:30:08.198Z"
+  "published_at": "2026-10-22T15:30:08.198Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1235",
+        "action": "region.fill { lat: 12.5, lon: -8.5, radius_km: 450, label: 'Mali' }",
+        "caption": "Sundiata founds the empire of Mali. Bards begin to sing of him.",
+        "source": "src-columbia",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "pulse { lat: 12.32, lon: -9.12, radius_km: 500, label: 'From griot to griot' }",
+        "caption": "Only professional singers, the griots, may perform the epic. They pass it on by word of mouth.",
+        "source": "src-columbia",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [12.3167, -9.1167], label: 'Nyagassola' }",
+        "caption": "A sacred balafon in a village in Guinea is still played for it.",
+        "source": "src-unesco-sosso",
+        "consequence": true
+      }
+    ]
+  }
 }

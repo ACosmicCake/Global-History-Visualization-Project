@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-askia-muhammad-i",
@@ -152,7 +152,7 @@
   ],
   "reviewer_note": "Sources disagree on the pilgrimage: EBSCO says he returned from Mecca in 1496, Encyclopedia.com dates it 1497-1498, so the summary gives no year. Reign start 1493 vs 1494. Link to Sonni Ali is thematic.",
   "author": "historian-agent:o-s115",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:32:55.826Z",
   "changelog": [
     {
@@ -164,6 +164,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1493",
+        "action": "marker.pin { at: [16.2788, -0.0412], label: 'Gao' }",
+        "caption": "Askia Muhammad takes power in Songhai.",
+        "source": "src-encyc-askia",
+        "consequence": false
+      },
+      {
+        "span": "1496",
+        "action": "flow.arcs { from: [16.28, -0.04], to: [21.42, 39.83], labels: ['Pilgrimage to Mecca'] }",
+        "caption": "He travels to Mecca. There he is given the title of Caliph of the Sudan.",
+        "source": "src-wh-songhai",
+        "consequence": false
+      },
+      {
+        "span": "1528",
+        "action": "marker.pin { at: [16.2788, -0.0412], label: 'Deposed' }",
+        "caption": "After more than thirty years he is removed from power.",
+        "source": "src-ebsco-askia",
+        "consequence": false
+      },
+      {
+        "span": "1538",
+        "action": "marker.pin { at: [16.2788, -0.0412], label: 'His death' }",
+        "caption": "He dies in Gao.",
+        "source": "src-ebsco-askia",
+        "consequence": true
+      }
+    ]
+  }
 }
