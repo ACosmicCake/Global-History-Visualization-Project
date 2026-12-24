@@ -54,7 +54,7 @@ const cellOf = (lon, lat) => Math.min(H - 1, Math.max(0, Math.floor(90 - lat))) 
 const shp = find('igneous_dates.shp'), pts = readShp(shp), age = readDbf(shp.replace(/\.shp$/i, '.dbf')).field('avg_age');
 const bins = Array.from({ length: W * H }, () => []);
 let used = 0;
-pts.forEach((p, i) => { const a = parseFloat(age(i)); if (!p || !Number.isFinite(a) || a <= 0 || a > 4100) return; bins[cellOf(p.x, p.y)].push(a); used++; });
+pts.forEach((p, i) => { const a = parseFloat(age(i)); if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(a) || a <= 0 || a > 4100) return; bins[cellOf(p.x, p.y)].push(a); used++; });
 console.log('igneous dates used', used, 'of', pts.length);
 const dated = new Float32Array(W * H).fill(-1);
 for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
