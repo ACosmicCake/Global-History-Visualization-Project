@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-julius-caesar",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Least sure of his exact birth year: whether 100 BCE (the consensus) or 102 BCE (proposed by Mommsen to reconcile the cursus honorum ages).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:31.822Z",
   "changelog": [
     {
@@ -148,6 +148,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0100 BCE",
+        "action": "marker.pin { at: [41.89193, 12.51133], label: 'Rome' }",
+        "caption": "Gaius Julius Caesar is born in Rome in July 100 BCE.",
+        "source": "src-suetonius-julius",
+        "consequence": false
+      },
+      {
+        "span": "0052 BCE",
+        "action": "flow.arcs { from: [41.89, 12.49], to: [47.54, 4.49], labels: ['Gaul'] }",
+        "caption": "As a general he conquers Gaul.",
+        "source": "src-livius-caesar",
+        "consequence": false
+      },
+      {
+        "span": "0048 BCE",
+        "action": "marker.pin { at: [39.3, 22.4], label: 'War with Pompey' }",
+        "caption": "He wins a civil war against Pompey.",
+        "source": "src-livius-caesar",
+        "consequence": false
+      },
+      {
+        "span": "0045 BCE",
+        "action": "pulse { lat: 41.89, lon: 12.49, radius_km: 300, label: 'Dictator' }",
+        "caption": "As dictator he reforms the calendar, the economy and the administration.",
+        "source": "src-suetonius-julius",
+        "consequence": false
+      },
+      {
+        "span": "0044-03-15 BCE",
+        "action": "marker.pin { at: [41.8955, 12.4767], label: 'The Ides of March' }",
+        "caption": "Senators stab him to death. Civil war returns, and out of it his heir Augustus builds the Roman Empire.",
+        "source": "src-livius-caesar",
+        "consequence": true
+      }
+    ]
+  }
 }

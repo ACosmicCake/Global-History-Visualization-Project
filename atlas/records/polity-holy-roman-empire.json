@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-holy-roman-empire",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "The pin is Regensburg, seat of the Perpetual Assembly from 1663, as a proxy for a large and shifting territory. Sources also trace the imperial office back to Charlemagne.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:40:20.951Z",
   "changelog": [
     {
@@ -132,6 +132,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0962",
+        "action": "marker.pin { at: [41.9022, 12.4539], label: 'Otto I crowned, Rome' }",
+        "caption": "The empire counts from the coronation of Otto I in 962.",
+        "source": "src-whe-hre",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "polity.show { names: [Holy Roman Empire], as_of: 1200, label: 'Holy Roman Empire', keep: 0 }",
+        "caption": "It is not one state. Many small and medium-sized territories belong to it, under an elected emperor.",
+        "source": "src-whe-hre",
+        "consequence": false
+      },
+      {
+        "span": "1517",
+        "action": "marker.pin { at: [51.866, 12.638], label: 'Wittenberg' }",
+        "caption": "The Protestant Reformation breaks out inside it in 1517.",
+        "source": "src-whe-hre",
+        "consequence": false
+      },
+      {
+        "span": "1663",
+        "action": "marker.pin { at: [49.0206, 12.0992], label: 'Regensburg' }",
+        "caption": "From 1663 its assembly sits permanently at Regensburg.",
+        "source": "src-unesco-regensburg",
+        "consequence": false
+      },
+      {
+        "span": "1806",
+        "action": "flow.arcs { from: [48.85, 2.35], to: [49.02, 12.1], labels: ['Napoleon'] }",
+        "caption": "In 1806, under pressure from Napoleon, it comes to an end.",
+        "source": "src-whe-hre",
+        "consequence": true
+      }
+    ]
+  }
 }

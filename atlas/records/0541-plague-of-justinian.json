@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s54",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0541-plague-of-justinian",
   "kind": "event",
   "title": "Plague of Justinian",
@@ -141,6 +141,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0541",
+        "action": "marker.pin { at: [31.0428, 32.5403], label: 'Pelusium' }",
+        "caption": "The historian Procopius says that the plague begins at Pelusium in Egypt.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0541",
+        "action": "flow.arcs { from: [31.04, 32.54], to: [31.2, 29.9, 31.8, 35.1], labels: ['Alexandria', 'Palestine'] }",
+        "caption": "It spreads to Alexandria and to Palestine.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0542",
+        "action": "flow.arcs { from: [31.04, 32.54], to: [41.01, 28.98], labels: ['Constantinople'] }",
+        "caption": "In 542 it reaches the capital, Constantinople.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0542",
+        "action": "numbers.counter { range: [5000, 10000], unit: deaths a day in the city, lat: 41.01, lon: 28.98 }",
+        "caption": "Procopius reports nearly 10,000 deaths a day. Modern historians think it was closer to 5,000.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0543",
+        "action": "polity.show { names: [Eastern Roman Empire], as_of: 543, label: 'Eastern Roman Empire', keep: 0 }",
+        "caption": "The highest estimates say that a quarter to half of the people in the empire died.",
+        "source": "src-pmc",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "-8350-common-millet-domestication-cishan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Dates are contested between sources; I show the wide range. The 2009 primary paper (Lu et al.) returned HTTP 403, so its 10,300/8,700 cal BP figures come from a search snippet and are not asserted beyond what Crawford's commentary shows; verify. Cishan pin from Wikidata, consistent with the Scientific Reports coordinates (36 34 N, 114 06 E).",
   "author": "historian-agent:o-s37",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:45:42.902Z",
   "changelog": [
     {
@@ -139,6 +139,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "8350 BCE",
+        "action": "marker.pin { at: [36.57559, 114.11799], label: 'Cishan' }",
+        "caption": "At Cishan in northern China people store grain in pits.",
+        "source": "src-scirep",
+        "consequence": false
+      },
+      {
+        "span": "8000 BCE",
+        "action": "pulse { lat: 36.58, lon: 114.12, radius_km: 90, label: 'Common millet' }",
+        "caption": "In 2009 a study dates remains of common millet in the pits to about 10,000 years ago.",
+        "source": "src-crawford",
+        "consequence": false
+      },
+      {
+        "span": "6000 BCE",
+        "action": "numbers.counter { range: [7500, 8000], unit: years old, by another study, lat: 36.58, lon: 114.12 }",
+        "caption": "The dates are disputed. Another paper gives the pits an age of 8,000 to 7,500 years.",
+        "source": "src-scirep",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s54",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "person-ibn-al-haytham",
   "kind": "person",
   "title": "Ibn al-Haytham (Alhazen)",
@@ -126,6 +126,46 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0965",
+        "action": "marker.pin { at: [30.51, 47.81], label: 'Basra' }",
+        "caption": "Ibn al-Haytham is born in about 965, possibly in Basra.",
+        "source": "src-mactutor",
+        "consequence": false
+      },
+      {
+        "span": "1010",
+        "action": "flow.arcs { from: [30.51, 47.81], to: [30.044, 31.236], labels: ['Cairo'] }",
+        "caption": "He works in Egypt under the caliph al-Hakim.",
+        "source": "src-mactutor",
+        "consequence": false
+      },
+      {
+        "span": "1021",
+        "action": "numbers.counter { value: 7, unit: books of Optics, lat: 30.04, lon: 31.24 }",
+        "caption": "He explains that we see because light comes from things into the eye.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "pulse { lat: 38, lon: 20, radius_km: 2300, label: 'Alhazen' }",
+        "caption": "In the West he becomes known as Alhazen.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

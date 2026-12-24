@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "polity-safavid-empire",
@@ -133,13 +133,60 @@
   ],
   "reviewer_note": "Sources end Safavid rule in 1722. Persia had a succession of capitals under the Safavids; the pin is Isfahan, one of them.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:34.658Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1300",
+        "action": "marker.pin { at: [38.25, 48.29], label: 'Ardabil' }",
+        "caption": "The Safavids begin around 1300 as a mystical order centred on Ardabil.",
+        "source": "src-iranica-safavids",
+        "consequence": false
+      },
+      {
+        "span": "1501",
+        "action": "marker.pin { at: [38.08, 46.29], label: 'Tabriz' }",
+        "caption": "In 1501 they begin to rule Persia and make Shi'ism the religion of the state.",
+        "source": "src-encyclopedia-safavid",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "polity.show { names: [Safavid Dynasty], as_of: 1600, label: 'Safavid Persia', keep: 0 }",
+        "caption": "Shah Abbas I encourages trade.",
+        "source": "src-encyclopedia-safavid",
+        "consequence": false
+      },
+      {
+        "span": "1610",
+        "action": "marker.pin { at: [32.6525, 51.6747], label: 'Isfahan' }",
+        "caption": "The dynasty sets the borders and the faith of modern Iran.",
+        "source": "src-iranica-safavids",
+        "consequence": false
+      },
+      {
+        "span": "1722",
+        "action": "flow.arcs { from: [31.6, 65.7], to: [32.65, 51.67], labels: ['Afghan invasion'] }",
+        "caption": "Revolts and an Afghan invasion force Shah Husayn from the throne.",
+        "source": "src-iranica-safavids",
+        "consequence": true
+      }
+    ]
+  }
 }

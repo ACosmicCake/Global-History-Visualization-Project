@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s40",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1917-balfour-declaration",
   "kind": "event",
   "title": "Balfour Declaration",
@@ -151,6 +151,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1917-11-02",
+        "action": "marker.pin { at: [51.5072, -0.1275], label: 'London' }",
+        "caption": "The British foreign secretary Arthur Balfour writes a letter to Lord Rothschild.",
+        "source": "src-avalon-balfour",
+        "consequence": false
+      },
+      {
+        "span": "1917-11-02",
+        "action": "marker.pin { at: [31.8, 35.1], label: 'Palestine' }",
+        "caption": "The government favours a national home for the Jewish people in Palestine. It does not promise a state.",
+        "source": "src-avalon-balfour",
+        "consequence": false
+      },
+      {
+        "span": "1917-11-02",
+        "action": "pulse { lat: 31.8, lon: 35.1, radius_km: 120, label: 'A condition' }",
+        "caption": "The civil and religious rights of the other communities must be protected.",
+        "source": "src-avalon-balfour",
+        "consequence": false
+      },
+      {
+        "span": "1920",
+        "action": "pulse { lat: 31.8, lon: 35.1, radius_km: 600, label: 'Two meanings' }",
+        "caption": "It gives the Zionist movement standing. For the Arabs of Palestine it comes to mean that Britain has given up on Arab independence.",
+        "source": "src-ebsco-balfour",
+        "consequence": true
+      }
+    ]
+  }
 }

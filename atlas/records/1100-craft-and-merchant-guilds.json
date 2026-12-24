@@ -1,7 +1,7 @@
 {
   "id": "1100-craft-and-merchant-guilds",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -159,6 +159,53 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1050",
+        "action": "pulse { lat: 48, lon: 8, radius_km: 900, label: 'Merchant guilds' }",
+        "caption": "From the early eleventh century wholesale traders in Europe form guilds.",
+        "source": "src-princeton-ogilvie",
+        "consequence": false
+      },
+      {
+        "span": "1100",
+        "action": "marker.pin { at: [51.20892, 3.22424], label: 'Craft guilds' }",
+        "caption": "Around 1100 artisans appear in written sources with guilds of their own.",
+        "source": "src-fordham-southampton",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "pulse { lat: 51.2, lon: 3.2, radius_km: 60, label: 'Apprentice to master' }",
+        "caption": "A member climbs from apprentice to journeyman to master. Everyone else is kept out.",
+        "source": "src-princeton-ogilvie",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "pulse { lat: 49, lon: 8, radius_km: 700, label: 'Power in the town' }",
+        "caption": "Guilds buy privileges from rulers. They join in festivals, worship and welfare, and in elections of councils.",
+        "source": "src-aea-ogilvie",
+        "consequence": false
+      },
+      {
+        "span": "1883",
+        "action": "pulse { lat: 48, lon: 12, radius_km: 900, label: 'The last ones go' }",
+        "caption": "The last guilds in Europe are abolished in 1883.",
+        "source": "src-aea-ogilvie",
+        "consequence": true
+      }
+    ]
+  }
 }

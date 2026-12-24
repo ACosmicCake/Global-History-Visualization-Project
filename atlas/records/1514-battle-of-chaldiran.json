@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s104",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "1514-battle-of-chaldiran",
   "kind": "event",
   "title": "Battle of Chaldiran",
@@ -126,6 +126,46 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1514-08",
+        "action": "flow.arcs { from: [41.01, 28.98], to: [39.089, 44.327], labels: ['Selim I'] }",
+        "caption": "Sultan Selim I leads the Ottoman army east against Shah Ismail I of Iran.",
+        "source": "src-ebsco-caldiran",
+        "consequence": false
+      },
+      {
+        "span": "1514-08-23",
+        "action": "marker.pin { at: [39.0889, 44.327], label: 'Chaldiran' }",
+        "caption": "On the plain of Chaldiran the Ottomans destroy the Safavid army.",
+        "source": "src-ebsco-caldiran",
+        "consequence": false
+      },
+      {
+        "span": "1514-09-05",
+        "action": "flow.arcs { from: [39.09, 44.33], to: [38.08, 46.29], labels: ['Tabriz'] }",
+        "caption": "They take Tabriz on 5 September but leave after about eight days.",
+        "source": "src-warhistory-chaldiran",
+        "consequence": false
+      },
+      {
+        "span": "1555",
+        "action": "flow.arcs { from: [38.08, 46.29], to: [36.27, 50], labels: ['Qazwin'] }",
+        "caption": "Later the Safavids move their capital from Tabriz to Qazwin.",
+        "source": "src-warhistory-chaldiran",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "-34my-opening-of-drake-passage",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure of the date, which is genuinely contested; the id says 34 Ma but no opened source gives 34 Ma as the opening date. Pin is a point mid-passage. Only two studies were read; a 2021 deep-opening study was a search lead, not opened. The Eagles PDF was read via pdftotext.",
   "author": "historian-agent:o-s63",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "perspectives": [
     {
       "holder": "Eagles, Livermore and Morris (2006)",
@@ -145,6 +145,39 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 49 million years ago",
+        "action": "sites.show { at: [-54, -69, -64, -59], labels: ['South America', 'Antarctica'], style: seat }",
+        "caption": "The tip of South America begins to pull away from Antarctica. The date is disputed.",
+        "source": "src-eagles2006",
+        "consequence": false
+      },
+      {
+        "span": "c. 41 million years ago",
+        "action": "pulse { lat: -58.6, lon: -62.9, radius_km: 600, label: 'Drake Passage' }",
+        "caption": "Two studies argue that a seaway is open by the mid to late Eocene.",
+        "source": "src-ufl2006",
+        "consequence": false
+      },
+      {
+        "span": "c. 34 million years ago",
+        "action": "flow.arcs { from: [-58, -90], to: [-57, -40], labels: ['Pacific meets Atlantic'] }",
+        "caption": "Pacific and Atlantic water can mix. The opening is linked to the ice sheet on Antarctica.",
+        "source": "src-ufl2006",
+        "consequence": true
+      }
+    ]
+  }
 }

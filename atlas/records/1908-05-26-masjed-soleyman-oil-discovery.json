@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -134,13 +134,53 @@
   "model": null,
   "reviewer_note": "Both detailed pages are by one author (Sorkhabi: AAPG 2018, GeoExpro 2008), so the day, time and depth rest on a single researcher; OGEL (a different publisher) confirms only May 1908. Encyclopaedia Iranica, BP and UNESCO pages returned 403 and were not opened. AAPG is a professional society, classed scholarly with doubt. The pin is the town centre, not the well.",
   "author": "historian-agent:o-s116",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:44:17.827Z"
+  "published_at": "2026-10-22T19:44:17.827Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1908-05",
+        "action": "marker.pin { at: [31.9461, 49.3013], label: 'Masjed Soleyman' }",
+        "caption": "Drillers led by George Reynolds search for oil in southwest Persia, for William Knox D'Arcy.",
+        "source": "src-aapg-masjed",
+        "consequence": false
+      },
+      {
+        "span": "1908-05-26",
+        "action": "numbers.counter { value: 1180, unit: feet down, lat: 31.95, lon: 49.3 }",
+        "caption": "At about 4 in the morning they strike oil.",
+        "source": "src-geoexpro-masjed",
+        "consequence": false
+      },
+      {
+        "span": "1908-05-26",
+        "action": "pulse { lat: 31.95, lon: 49.3, radius_km: 15, label: 'A gusher' }",
+        "caption": "It shoots more than 80 feet into the air.",
+        "source": "src-geoexpro-masjed",
+        "consequence": false
+      },
+      {
+        "span": "1909",
+        "action": "pulse { lat: 31, lon: 49.5, radius_km: 900, label: 'Oil in the Middle East' }",
+        "caption": "Well No. 1 has shown that there is oil here.",
+        "source": "src-ogel-masjed",
+        "consequence": true
+      }
+    ]
+  }
 }

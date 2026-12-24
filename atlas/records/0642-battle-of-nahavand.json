@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0642-battle-of-nahavand",
@@ -114,13 +114,46 @@
   ],
   "reviewer_note": "PROXY PIN at the modern city of Nahavand; sources do not locate the battlefield more precisely. Date uncertain (641 vs 642); EBSCO gives 642. Encyclopedia.com gives no consequences; the eastward advance is from EBSCO.",
   "author": "historian-agent:o-s109",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:01:02.464Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0642",
+        "action": "flow.arcs { from: [32.5, 44.4], to: [34.19, 48.37], labels: ['Arab army'] }",
+        "caption": "An Arab Muslim army climbs into the mountains of western Iran.",
+        "source": "src-enc-nahavand",
+        "consequence": false
+      },
+      {
+        "span": "0642",
+        "action": "marker.pin { at: [34.1897, 48.3716], label: 'Nahavand' }",
+        "caption": "At Nahavand, in 641 or 642, it defeats the Persian army decisively.",
+        "source": "src-enc-nahavand",
+        "consequence": false
+      },
+      {
+        "span": "0644",
+        "action": "flow.arcs { from: [34.19, 48.37], to: [32.65, 51.67, 34.8, 48.52, 35.6, 51.43, 36.27, 50], labels: ['Isfahan', 'Hamadan', 'Rayy', 'Qazvin'] }",
+        "caption": "The Arabs press on east and take one city after another.",
+        "source": "src-ebsco-islam-expands",
+        "consequence": true
+      }
+    ]
+  }
 }

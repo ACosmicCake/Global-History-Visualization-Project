@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1037-seljuk-empire",
@@ -153,13 +153,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: end date changed from 1194 (not on any opened page) to 1157, the end of Seljuk rule in eastern Persia per Iranica; the western sultanate and the Seljuks of Rum continued later. Nizamiyya, Levant and Nishapur/Rayy capital claims dropped as unsourced. Isfahan is a stand-in pin; the opened pages do not name it as capital.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:44.873Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1040",
+        "action": "marker.pin { at: [36.77, 61.0], label: 'Dandanqan' }",
+        "caption": "Under Toghril the Seljuks, a Turkic clan, crush the army of the Ghaznavids at Dandanqan.",
+        "source": "src-iranica-chronology",
+        "consequence": false
+      },
+      {
+        "span": "1055",
+        "action": "flow.arcs { from: [35.7, 51.4], to: [33.32, 44.37], labels: ['Baghdad'] }",
+        "caption": "By 1055 they hold Iran and Iraq. Toghril enters Baghdad as protector of the caliph.",
+        "source": "src-iranica-chronology",
+        "consequence": false
+      },
+      {
+        "span": "1071",
+        "action": "marker.pin { at: [39.146, 42.54], label: 'Manzikert' }",
+        "caption": "Alp Arslan defeats the Byzantines at Manzikert. Turkish rule in Anatolia will last.",
+        "source": "src-ebsco-seljuks",
+        "consequence": false
+      },
+      {
+        "span": "1090",
+        "action": "polity.show { names: [Great Seljuk Empire], as_of: 1090, label: 'Seljuk Empire', keep: 0 }",
+        "caption": "Under Malikshah their power is at its peak.",
+        "source": "src-ebsco-seljuks",
+        "consequence": false
+      },
+      {
+        "span": "1157",
+        "action": "marker.pin { at: [37.66, 62.19], label: 'Sultan Sanjar' }",
+        "caption": "Rule in eastern Persia ends with the death of Sultan Sanjar.",
+        "source": "src-iranica-chronology",
+        "consequence": true
+      }
+    ]
+  }
 }

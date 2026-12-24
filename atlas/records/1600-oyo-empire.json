@@ -1,7 +1,7 @@
 {
   "id": "1600-oyo-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -134,6 +134,53 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1600",
+        "action": "marker.pin { at: [8.97743, 4.31054], label: 'Oyo-Ile' }",
+        "caption": "From Oyo-Ile, on the savanna north of the tsetse fly, a kingdom begins to expand.",
+        "source": "src-akogun2026",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "pulse { lat: 8.9, lon: 4, radius_km: 300, label: 'Armored cavalry' }",
+        "caption": "Its strength is its armored cavalry.",
+        "source": "src-akogun2026",
+        "consequence": false
+      },
+      {
+        "span": "1775",
+        "action": "flow.arcs { from: [8.98, 4.31], to: [7.19, 1.99, 6.66, 2.15], labels: ['Dahomey', 'Allada'] }",
+        "caption": "By about 1775 it reaches from the Niger to the Atlantic. Dahomey and Allada are subject to it.",
+        "source": "src-akogun2026",
+        "consequence": false
+      },
+      {
+        "span": "1790",
+        "action": "flow.arcs { from: [8.98, 4.31], to: [6.4, 2.6], labels: ['Atlantic coast'] }",
+        "caption": "It grows dependent on the sale of enslaved people to the Atlantic trade.",
+        "source": "src-colonial-williamsburg",
+        "consequence": false
+      },
+      {
+        "span": "1835",
+        "action": "flow.arcs { from: [8.5, 4.55], to: [8.98, 4.31], labels: ['Fulani forces'] }",
+        "caption": "Rebellions weaken it. In 1835 its capital is abandoned and it falls to Fulani forces.",
+        "source": "src-akogun2026",
+        "consequence": true
+      }
+    ]
+  }
 }

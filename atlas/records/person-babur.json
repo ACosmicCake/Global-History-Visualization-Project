@@ -1,7 +1,7 @@
 {
   "id": "person-babur",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Only years confirmed; birth/death days and birthplace not on opened sources. Pin is Agra (death place) as proxy.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:16.497Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1504",
+        "action": "marker.pin { at: [34.53, 69.17], label: 'Kabul' }",
+        "caption": "Babur takes Kabul in 1504.",
+        "source": "src-si",
+        "consequence": false
+      },
+      {
+        "span": "1526",
+        "action": "flow.arcs { from: [34.53, 69.17], to: [28.65, 77.23], labels: ['Delhi'] }",
+        "caption": "He moves east, and in 1526 takes Delhi from the Lodi sultans. The Mughal dynasty begins.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1528",
+        "action": "pulse { lat: 27.18, lon: 78.02, radius_km: 60, label: 'The Baburnama' }",
+        "caption": "He writes his memoirs in Chagatai Turkish.",
+        "source": "src-si",
+        "consequence": false
+      },
+      {
+        "span": "1530",
+        "action": "flow.arcs { from: [27.18, 78.02], to: [34.5, 69.16], labels: ['Garden in Kabul'] }",
+        "caption": "He dies in Agra in 1530. Later his body is moved to a garden in Kabul.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

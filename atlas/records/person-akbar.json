@@ -1,7 +1,7 @@
 {
   "id": "person-akbar",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -124,7 +124,7 @@
   "reviewer_note": "Pin is the birthplace Umarkot (Encyclopedia.com; EBSCO says only the kingdom of Sind), not the seat of his rule. Encyclopedia.com has two entries on one page: one gives accession in 1556, the other says he was crowned at fourteen; EBSCO says thirteen. The summary uses the year only. No Hamzanama link: that outline was skipped. EBSCO also reports the 1568 Chitor massacre of thirty thousand prisoners; it is omitted from the summary.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:14.990Z",
   "changelog": [
     {
@@ -136,6 +136,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1542",
+        "action": "marker.pin { at: [25.361389, 69.736111], label: 'Umerkot' }",
+        "caption": "Akbar is born in Sind.",
+        "source": "src-enc-akbar",
+        "consequence": false
+      },
+      {
+        "span": "1556",
+        "action": "marker.pin { at: [28.65, 77.23], label: 'Emperor, 1556' }",
+        "caption": "He is proclaimed emperor in 1556 and takes full control in 1562.",
+        "source": "src-ebsco-akbar",
+        "consequence": false
+      },
+      {
+        "span": "1573",
+        "action": "sites.show { at: [24.89, 74.65, 23.02, 72.57], labels: ['Chitor, 1568', 'Gujarat, 1573'] }",
+        "caption": "He captures Chitor and defeats Gujarat.",
+        "source": "src-enc-akbar",
+        "consequence": false
+      },
+      {
+        "span": "1575",
+        "action": "marker.pin { at: [27.094, 77.66], label: 'Fatehpur Sikri' }",
+        "caption": "For years he holds court in his new palace city, Fatehpur Sikri.",
+        "source": "src-enc-akbar",
+        "consequence": false
+      },
+      {
+        "span": "1605",
+        "action": "polity.show { names: [Mughal Empire], as_of: 1605, label: 'Mughal Empire', keep: 0 }",
+        "caption": "He marries Rajput princesses. Historians read this as tolerance, or as a sign that the Rajputs had submitted.",
+        "source": "src-enc-akbar",
+        "consequence": true
+      }
+    ]
+  }
 }

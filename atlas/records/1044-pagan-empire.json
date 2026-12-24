@@ -1,7 +1,7 @@
 {
   "id": "1044-pagan-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -137,13 +137,53 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from NIU SEAsite and UNESCO; unrelated Khmer and Song links dropped; Mongol link kept as related. UNESCO syndication XML could not be opened; coordinates from Wikidata.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:39.056Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1044",
+        "action": "marker.pin { at: [21.172222, 94.860278], label: 'Pagan' }",
+        "caption": "Anawrahta becomes king of Pagan, on a bend of the Irrawaddy.",
+        "source": "src-niu-pagan",
+        "consequence": false
+      },
+      {
+        "span": "1057",
+        "action": "flow.arcs { from: [16.93, 97.37], to: [21.17, 94.86], labels: ['Texts from Thaton'] }",
+        "caption": "He conquers the Pyu and the Mon. With Buddhist texts from Thaton he makes Theravada the religion of the state.",
+        "source": "src-niu-pagan",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "numbers.counter { value: 3595, unit: monuments recorded today, lat: 21.17, lon: 94.86 }",
+        "caption": "Kings build thousands of temples, stupas and monasteries.",
+        "source": "src-unesco-1588",
+        "consequence": false
+      },
+      {
+        "span": "1287",
+        "action": "flow.arcs { from: [25.5, 98.5], to: [21.17, 94.86], labels: ['Mongols'] }",
+        "caption": "As the Mongols threaten, King Narathihapati flees the capital.",
+        "source": "src-niu-pagan",
+        "consequence": true
+      }
+    ]
+  }
 }

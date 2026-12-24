@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s75",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "1400-rise-of-the-swahili-coast",
   "kind": "process",
   "title": "Flourishing of the Swahili Coast city-states",
@@ -153,6 +153,46 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1100",
+        "action": "route.draw { points: [2.04, 45.34, -2.27, 40.9, -4.05, 39.67, -6.16, 39.2, -8.96, 39.52], labels: ['', '', '', '', 'Kilwa'] }",
+        "caption": "Trading cities flourish along the coast of East Africa. Kilwa is one of them.",
+        "source": "src-whe-swahili",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "marker.pin { at: [-8.9578, 39.5228], label: 'Kilwa Kisiwani' }",
+        "caption": "Kilwa is at its peak in the 13th and 14th centuries. It trades in gold and ivory.",
+        "source": "src-unesco-144",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "flow.arcs { from: [-8.96, 39.52], to: [15, 48, 29.5, 51, 21, 71, 25, 118.6], labels: ['Arabia', 'Persia', 'India', 'China'] }",
+        "caption": "The cities deal with Arabs, Persians, Indians and Chinese, and with partners inland.",
+        "source": "src-whe-swahili",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "pulse { lat: -6, lon: 39.7, radius_km: 700, label: 'About 1500' }",
+        "caption": "Their great age lasts until about 1500.",
+        "source": "src-whe-swahili",
+        "consequence": true
+      }
+    ]
+  }
 }

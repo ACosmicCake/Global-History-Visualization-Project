@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-martin-luther",
@@ -143,13 +143,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: all claims checked on SEP, WHE and UNESCO pages; summary reworded. Pin at the Lutherhaus, Wittenberg, where he lived and taught; born and died in Eisleben.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:46.873Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1512",
+        "action": "marker.pin { at: [51.86402, 12.65244], label: 'Wittenberg' }",
+        "caption": "Martin Luther is a monk, a priest and a professor at Wittenberg.",
+        "source": "src-whe-luther",
+        "consequence": false
+      },
+      {
+        "span": "1517-10-31",
+        "action": "pulse { lat: 51.866, lon: 12.638, radius_km: 5, label: 'Ninety-Five Theses' }",
+        "caption": "He attacks the teaching of the Church on indulgences in his Ninety-Five Theses.",
+        "source": "src-sep-luther",
+        "consequence": false
+      },
+      {
+        "span": "1521",
+        "action": "marker.pin { at: [49.63, 8.36], label: 'Diet of Worms' }",
+        "caption": "The pope excommunicates him in 1521. At Worms he stands up to the emperor.",
+        "source": "src-whe-luther",
+        "consequence": false
+      },
+      {
+        "span": "1534",
+        "action": "pulse { lat: 51, lon: 10.5, radius_km: 350, label: 'Bible in German' }",
+        "caption": "He publishes a complete German Bible in 1534.",
+        "source": "src-unesco-luther",
+        "consequence": false
+      },
+      {
+        "span": "1546",
+        "action": "pulse { lat: 52, lon: 12, radius_km: 1500, label: 'Protestant churches' }",
+        "caption": "He taught that faith alone saves. Protestant churches still bear his mark.",
+        "source": "src-sep-luther",
+        "consequence": true
+      }
+    ]
+  }
 }

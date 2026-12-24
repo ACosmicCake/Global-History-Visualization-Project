@@ -1,7 +1,7 @@
 {
   "id": "-234my-carnian-pluvial-event",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Least sure of the pin: the episode is global, so the Dolomites point (Roghi et al.'s best age-constrained section) is a reference locality, hence the 5000 km uncertainty. Lu et al. note that the cause-effect chain with Wrangellia is not fully resolved and a local volcanic source is possible for their basin.",
   "author": "historian-agent:o-s90",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:05:25.469Z",
   "changelog": [
     {
@@ -144,6 +144,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 234 million years ago",
+        "action": "pulse { lat: 60, lon: -140, radius_km: 900, label: 'Wrangellia eruptions' }",
+        "caption": "Huge eruptions in Wrangellia, now part of northwestern North America, send carbon dioxide into the air.",
+        "source": "src-lu",
+        "consequence": false
+      },
+      {
+        "span": "c. 233 million years ago",
+        "action": "marker.pin { at: [46.613, 12.163], label: 'Dolomites, Italy' }",
+        "caption": "The world grows warmer and wetter. Rocks in the Dolomites record the change, with the oldest fossil amber.",
+        "source": "src-roghi",
+        "consequence": false
+      },
+      {
+        "span": "c. 232 million years ago",
+        "action": "pulse { lat: 46.6, lon: 12.2, radius_km: 3000, label: 'Dinosaurs and conifers' }",
+        "caption": "The episode is linked to the spread of dinosaurs and conifers.",
+        "source": "src-roghi",
+        "consequence": true
+      }
+    ]
+  }
 }

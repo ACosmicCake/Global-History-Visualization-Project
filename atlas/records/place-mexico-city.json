@@ -1,7 +1,7 @@
 {
   "id": "place-mexico-city",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -146,13 +146,60 @@
   ],
   "reviewer_note": "Least sure: 'continuity to today' rests on INAH and World History Encyclopedia; independent Mexico's retention of the capital was not confirmed on an opened page and is not claimed.",
   "author": "historian-agent:o-s32",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:44:25.301Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1519",
+        "action": "marker.pin { at: [19.4351, -99.1314], label: 'Tenochtitlan' }",
+        "caption": "The Mexica capital stands on an island in Lake Texcoco.",
+        "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1521",
+        "action": "pulse { lat: 19.43, lon: -99.13, radius_km: 15, label: 'Destroyed' }",
+        "caption": "The Spanish destroy the city and drain the lake.",
+        "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1550",
+        "action": "marker.pin { at: [19.4326, -99.1332], label: 'Mexico City' }",
+        "caption": "On its ruins rises Mexico City, laid out as a grid. It is the capital of New Spain.",
+        "source": "src-inah",
+        "consequence": false
+      },
+      {
+        "span": "1978",
+        "action": "marker.pin { at: [19.4346, -99.1319], label: 'Templo Mayor' }",
+        "caption": "From the late 1970s archaeologists dig out the main Mexica temple in the middle of the city.",
+        "source": "src-whe-tm",
+        "consequence": false
+      },
+      {
+        "span": "1987",
+        "action": "pulse { lat: 19.43, lon: -99.13, radius_km: 6, label: 'World Heritage' }",
+        "caption": "The historic centre becomes a World Heritage Site in 1987.",
+        "source": "src-inah",
+        "consequence": true
+      }
+    ]
+  }
 }

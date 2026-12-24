@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-john-locke",
@@ -143,13 +143,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from SEP and IEP (exile date from SEP: he was in Holland by September 1683). Wrington pin is his birthplace (Wikidata).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:47.128Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1632",
+        "action": "marker.pin { at: [51.3617, -2.7606], label: 'Wrington' }",
+        "caption": "John Locke is born at Wrington in the southwest of England.",
+        "source": "src-sep-locke",
+        "consequence": false
+      },
+      {
+        "span": "1660",
+        "action": "marker.pin { at: [51.75, -1.256], label: 'Oxford' }",
+        "caption": "He becomes a scholar at Oxford and a physician.",
+        "source": "src-iep-locke",
+        "consequence": false
+      },
+      {
+        "span": "1683",
+        "action": "flow.arcs { from: [51.51, -0.13], to: [52.37, 4.9], labels: ['Exile in Holland'] }",
+        "caption": "In 1683 he flees to Holland. He returns in 1689, after the Glorious Revolution.",
+        "source": "src-sep-locke",
+        "consequence": false
+      },
+      {
+        "span": "1689",
+        "action": "marker.pin { at: [51.51, -0.13], label: 'Two great books' }",
+        "caption": "That year he publishes an essay which says that all ideas come from experience, and the Two Treatises.",
+        "source": "src-iep-locke",
+        "consequence": false
+      },
+      {
+        "span": "1789",
+        "action": "flow.arcs { from: [51.51, -0.13], to: [39.95, -75.15, 48.85, 2.35], labels: ['American Revolution', 'French Revolution'] }",
+        "caption": "His ideas on limited government are used in the American and French revolutions.",
+        "source": "src-iep-locke",
+        "consequence": true
+      }
+    ]
+  }
 }

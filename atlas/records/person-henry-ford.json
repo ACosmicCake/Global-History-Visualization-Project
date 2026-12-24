@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-henry-ford",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "Pinned at Dearborn city centre (the birthplace farm is within about 8 km). Least sure of: the exact date of the moving line, which the museum page gives only as 1913; other sources say 7 October or 1 December 1913.",
   "author": "historian-agent:essentials-c",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:24.521Z",
   "changelog": [
     {
@@ -146,6 +146,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1863-07-30",
+        "action": "marker.pin { at: [42.3222599, -83.1763145], label: 'Dearborn' }",
+        "caption": "Henry Ford is born on a farm in what is now Dearborn, Michigan.",
+        "source": "src-thf-ford",
+        "consequence": false
+      },
+      {
+        "span": "1903",
+        "action": "marker.pin { at: [42.33, -83.05], label: 'Ford Motor Company' }",
+        "caption": "He founds the Ford Motor Company in 1903. The Model T follows in 1908.",
+        "source": "src-thf-ford",
+        "consequence": false
+      },
+      {
+        "span": "1913",
+        "action": "marker.pin { at: [42.4106, -83.0997], label: 'Moving assembly line' }",
+        "caption": "In 1913 the company brings in a moving assembly line.",
+        "source": "src-dhs-ford",
+        "consequence": false
+      },
+      {
+        "span": "1914",
+        "action": "numbers.counter { value: 5, unit: dollars a day, lat: 42.41, lon: -83.1 }",
+        "caption": "He nearly doubles wages in January 1914.",
+        "source": "src-dhs-ford",
+        "consequence": false
+      },
+      {
+        "span": "1947",
+        "action": "pulse { lat: 42.3, lon: -83.2, radius_km: 2500, label: 'The age of the car' }",
+        "caption": "He dies on 7 April 1947.",
+        "source": "src-thf-ford",
+        "consequence": true
+      }
+    ]
+  }
 }

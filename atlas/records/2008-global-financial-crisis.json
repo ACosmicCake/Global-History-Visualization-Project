@@ -1,7 +1,7 @@
 {
   "id": "2008-global-financial-crisis",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "The Federal Reserve dates describe the US recession; the global crisis has no single agreed span. The IMF statement dates from December 2008, during the crisis. The pin is New York City as a proxy.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:51:22.926Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2007-12",
+        "action": "pulse { lat: 39, lon: -97, radius_km: 1900, label: 'US housing market' }",
+        "caption": "The crisis grows from the housing market of the United States. A recession begins in December 2007.",
+        "source": "src-fed",
+        "consequence": false
+      },
+      {
+        "span": "2008-09-15",
+        "action": "marker.pin { at: [40.7601, -73.983], label: 'Lehman Brothers' }",
+        "caption": "The bank Lehman Brothers collapses in mid-September 2008. The crisis grows much worse.",
+        "source": "src-fed",
+        "consequence": false
+      },
+      {
+        "span": "2008-10",
+        "action": "pulse { lat: 40.7, lon: -74, radius_km: 5500, label: 'Every corner of the economy' }",
+        "caption": "It reaches all corners of the world economy.",
+        "source": "src-imf",
+        "consequence": false
+      },
+      {
+        "span": "2009-06",
+        "action": "pulse { lat: 39, lon: -97, radius_km: 2500, label: 'The Great Recession' }",
+        "caption": "The recession ends in June 2009. No American downturn since the Second World War had lasted so long.",
+        "source": "src-fed",
+        "consequence": true
+      }
+    ]
+  }
 }

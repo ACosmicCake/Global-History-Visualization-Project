@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "polity-tokugawa-shogunate",
@@ -146,13 +146,60 @@
   ],
   "reviewer_note": "Sources give 1867 or 1868 for the end. The pin is Tokyo, formerly Edo.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:33.634Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1600",
+        "action": "marker.pin { at: [35.367, 136.467], label: 'Victory, 1600' }",
+        "caption": "Tokugawa Ieyasu leads a coalition of lords to victory. Long civil wars end.",
+        "source": "src-whe-edoperiod",
+        "consequence": false
+      },
+      {
+        "span": "1603",
+        "action": "marker.pin { at: [35.6894, 139.6917], label: 'Edo' }",
+        "caption": "From 1603 his family rules Japan from Edo, now Tokyo.",
+        "source": "src-afe-japan",
+        "consequence": false
+      },
+      {
+        "span": "1640",
+        "action": "flow.arcs { from: [34.4, 132.5, 38.3, 140.9, 32.8, 130.7], to: [35.69, 139.69], labels: ['Lords must live in Edo'] }",
+        "caption": "Lords must spend every other year in the capital. Contact with foreign countries is restricted.",
+        "source": "src-whe-edoperiod",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "polity.show { names: [Tokugawa Shogunate], as_of: 1750, label: 'Tokugawa Japan', keep: 0 }",
+        "caption": "Two and a half centuries of peace let a lively city culture grow.",
+        "source": "src-afe-japan",
+        "consequence": false
+      },
+      {
+        "span": "1868",
+        "action": "marker.pin { at: [35.0116, 135.768], label: 'Emperor Meiji' }",
+        "caption": "A coup in the name of the young Emperor Meiji ends it.",
+        "source": "src-encyclopedia-tokugawa",
+        "consequence": true
+      }
+    ]
+  }
 }

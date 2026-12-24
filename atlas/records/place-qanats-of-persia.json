@@ -1,7 +1,7 @@
 {
   "id": "place-qanats-of-persia",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -154,13 +154,53 @@
   ],
   "reviewer_note": "The record covers the eleven-qanat property but the pin and model are ONE structure, the Qasabeh qanat, using the ICOMOS figures for its Qasabeh branch (over 13 km, 222 wells, 200 m mother well). Other pages give 33 km, 427 or 472 wells and 320 m for the combined Qasabeh and Doolab-e system, so they were kept out of the model. Shape wall with linear true is a stand-in: a qanat is underground, so \"height\" is recorded as depth of the mother well and should not be extruded upward. Dates conflict (700-500 BCE vs 3-4 centuries BCE). Pin is an OSM attraction node and could be the town-end rather than the mother well. Qasabeh qanat figures (not modelled: an underground channel): length 13000 m (src-icomos-qanat); height 200 m (src-icomos-qanat).",
   "author": "historian-agent:m-13",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:17:28.742Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0500 BCE",
+        "action": "marker.pin { at: [34.3303715, 58.6835762], label: 'Qasabeh qanat, Gonabad' }",
+        "caption": "Diggers at Gonabad cut a tunnel into the hillside to reach water. Its age is uncertain.",
+        "source": "src-icomos-qanat",
+        "consequence": false
+      },
+      {
+        "span": "0400 BCE",
+        "action": "numbers.counter { value: 200, unit: metres deep, the mother well, lat: 34.33, lon: 58.68 }",
+        "caption": "The tunnel runs for more than 13 km and has 222 wells. Gravity alone moves the water.",
+        "source": "src-icomos-qanat",
+        "consequence": false
+      },
+      {
+        "span": "0300 BCE",
+        "action": "region.fill { lat: 32.5, lon: 55, radius_km: 600, label: 'Arid Iran' }",
+        "caption": "Channels like this carry water from the heads of valleys across the dry plains.",
+        "source": "src-unesco-qanat",
+        "consequence": false
+      },
+      {
+        "span": "2016",
+        "action": "numbers.counter { value: 11, unit: qanats on the World Heritage List, lat: 32.5, lon: 55 }",
+        "caption": "Eleven of them become a World Heritage property.",
+        "source": "src-unesco-qanat",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-kievan-rus",
@@ -157,7 +157,7 @@
   ],
   "reviewer_note": "Sources give 862 as the traditional start and 1240 or 1242 as the end. How Rus' relates to later states is politically sensitive, so the summary lists modern countries by territory only.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:28.622Z",
   "changelog": [
     {
@@ -169,6 +169,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0862",
+        "action": "pulse { lat: 58.52, lon: 31.28, radius_km: 150, label: 'Rurik dynasty' }",
+        "caption": "By tradition the Rurik dynasty begins in 862.",
+        "source": "src-worldhistory-kievan-rus",
+        "consequence": false
+      },
+      {
+        "span": "0988",
+        "action": "marker.pin { at: [50.45466, 30.5238], label: 'Kyiv' }",
+        "caption": "Vladimir the Great is baptized, and he brings Christianity to the region.",
+        "source": "src-worldhistory-kievan-rus",
+        "consequence": false
+      },
+      {
+        "span": "1050",
+        "action": "polity.show { names: [\"Kievan Rus'\"], as_of: 1050, label: Kievan Rus, keep: 0 }",
+        "caption": "The federation covers parts of what are now Ukraine, Belarus and Russia. It trades with the Baltic.",
+        "source": "src-encyclopedia-kievan-rus",
+        "consequence": false
+      },
+      {
+        "span": "1240",
+        "action": "flow.arcs { from: [48, 46], to: [54.63, 39.74, 50.45, 30.52], labels: ['Mongols', 'Kyiv, 1240'] }",
+        "caption": "Between 1237 and 1240 the Mongols destroy it. Its pieces go separate ways.",
+        "source": "src-worldhistory-kievan-rus",
+        "consequence": true
+      }
+    ]
+  }
 }

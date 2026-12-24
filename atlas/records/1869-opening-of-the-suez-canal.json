@@ -1,7 +1,7 @@
 {
   "id": "1869-opening-of-the-suez-canal",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Least sure of: exact coordinate pin for the multi-point opening ceremonies, which spanned Port Said, Lake Timsah (Ismailia), and Suez; coordinates represent the canal midpoint near Ismailia from Wikidata Q899.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:26:27.578Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1859",
+        "action": "marker.pin { at: [31.26, 32.31], label: 'Port Said' }",
+        "caption": "Ferdinand de Lesseps begins to have a canal dug across the Isthmus of Suez.",
+        "source": "src-smithsonian-suez",
+        "consequence": false
+      },
+      {
+        "span": "1869-11-17",
+        "action": "route.draw { points: [31.26, 32.31, 30.59, 32.27, 29.97, 32.55], labels: ['Mediterranean', 'Ismailia', 'Red Sea'] }",
+        "caption": "After ten years it opens on 17 November 1869. It is cut at sea level, from the Mediterranean to the Red Sea.",
+        "source": "src-rmg-suez",
+        "consequence": false
+      },
+      {
+        "span": "1869",
+        "action": "route.draw { points: [51.5, 0, 43, -10, 14, -18, -34.4, 18.4, -10, 55, 18.94, 72.83], labels: ['London', '', '', 'Cape of Good Hope', '', 'Bombay'], color: ice }",
+        "caption": "Until now ships from Europe to Asia have had to go around Africa.",
+        "source": "src-rmg-suez",
+        "consequence": false
+      },
+      {
+        "span": "1870",
+        "action": "route.draw { points: [51.5, 0, 36, -6, 36, 14, 30.6, 32.3, 12.6, 43.3, 18.94, 72.83], labels: ['London', '', '', 'Suez', '', 'Bombay'] }",
+        "caption": "The new way is far shorter. It changes trade and politics.",
+        "source": "src-smithsonian-suez",
+        "consequence": true
+      }
+    ]
+  }
 }

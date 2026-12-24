@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s54",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1980-eradication-of-smallpox",
   "kind": "event",
   "title": "Eradication of smallpox",
@@ -145,6 +145,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1977",
+        "action": "marker.pin { at: [1.72, 44.77], label: 'Somalia' }",
+        "caption": "The last known natural case of smallpox occurs in Somalia.",
+        "source": "src-cdc",
+        "consequence": false
+      },
+      {
+        "span": "1979-12",
+        "action": "marker.pin { at: [46.2018, 6.1466], label: 'Geneva' }",
+        "caption": "A commission certifies in Geneva that the disease is gone.",
+        "source": "src-who",
+        "consequence": false
+      },
+      {
+        "span": "1980-05",
+        "action": "pulse { lat: 46.2, lon: 6.15, radius_km: 3000, label: 'World free of smallpox' }",
+        "caption": "In May 1980 the World Health Assembly makes it official.",
+        "source": "src-cdc",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 20, lon: 20, radius_km: 5500, label: 'The only one' }",
+        "caption": "No other infectious disease of people has ever been wiped out.",
+        "source": "src-who",
+        "consequence": true
+      }
+    ]
+  }
 }

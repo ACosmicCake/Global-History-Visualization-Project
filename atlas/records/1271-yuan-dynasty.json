@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1271-yuan-dynasty",
@@ -143,13 +143,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: summary rewritten to WHE and Columbia AFE pages; trans-Eurasian network and maritime-trade claims reworded or dropped (AFE maritime line is about the Song). Dynasty dated 1271 (WHE); AFE dates Yuan rule in China 1279-1368. Uncertainty widened for a pin standing for all of China.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:42.327Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1271",
+        "action": "marker.pin { at: [39.9075, 116.39723], label: 'Dadu' }",
+        "caption": "Kublai Khan founds the Yuan dynasty and rules from Dadu, now Beijing.",
+        "source": "src-whe-yuan",
+        "consequence": false
+      },
+      {
+        "span": "1279",
+        "action": "flow.arcs { from: [39.9, 116.4], to: [22.2, 113], labels: ['Southern Song defeated'] }",
+        "caption": "In 1279 he defeats the Southern Song. China is united again for the first time since the 9th century.",
+        "source": "src-whe-yuan",
+        "consequence": false
+      },
+      {
+        "span": "1281",
+        "action": "flow.arcs { from: [35.2, 128.6], to: [33.6, 130.4], labels: ['Japan'] }",
+        "caption": "He sends armies against Japan and other neighbours.",
+        "source": "src-whe-yuan",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "polity.show { names: [Yuan Dynasty], as_of: 1300, label: 'Yuan dynasty', keep: 0 }",
+        "caption": "The Yuan favour merchants and paper money, and extend canals and roads.",
+        "source": "src-whe-yuan",
+        "consequence": false
+      },
+      {
+        "span": "1368",
+        "action": "flow.arcs { from: [32.06, 118.8], to: [39.9, 116.4], labels: ['Ming army'] }",
+        "caption": "Heavy taxes, floods and famine lead to risings. In 1368 they bring in the Ming.",
+        "source": "src-whe-yuan",
+        "consequence": true
+      }
+    ]
+  }
 }

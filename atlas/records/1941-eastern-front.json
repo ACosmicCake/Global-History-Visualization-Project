@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1941-eastern-front",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Pin is a proxy at Moscow with 1000 km uncertainty; the front has no single location. Start and end dates from USHMM; no source gave an alternative end.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:50:00.417Z",
   "changelog": [
     {
@@ -143,6 +143,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1941-06-22",
+        "action": "flow.arcs { from: [52.2, 21], to: [59.94, 30.31, 55.75, 37.62, 50.45, 30.52], labels: ['Leningrad', 'Moscow', 'Kyiv'] }",
+        "caption": "Nazi Germany and its allies invade the Soviet Union.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1941-12",
+        "action": "marker.pin { at: [55.752, 37.6178], label: 'Moscow' }",
+        "caption": "The German advance stalls before Moscow.",
+        "source": "src-nww2",
+        "consequence": false
+      },
+      {
+        "span": "1943",
+        "action": "flow.arcs { from: [51.7, 36.2, 48.7, 44.5], to: [52.52, 13.4], labels: ['Soviet advance'] }",
+        "caption": "Soviet forces push back, year after year.",
+        "source": "src-nww2",
+        "consequence": false
+      },
+      {
+        "span": "1945-05",
+        "action": "marker.pin { at: [52.52, 13.4], label: 'Berlin' }",
+        "caption": "In spring 1945 they take Berlin. German forces in the east surrender on 9 May.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1945-05-09",
+        "action": "pulse { lat: 52, lon: 32, radius_km: 1500, label: 'Largest and deadliest' }",
+        "caption": "It was the largest and deadliest theatre of the war.",
+        "source": "src-nww2",
+        "consequence": true
+      }
+    ]
+  }
 }

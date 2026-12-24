@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s52",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-roman-republic",
   "kind": "polity",
   "title": "Roman Republic",
@@ -146,6 +146,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0509 BCE",
+        "action": "marker.pin { at: [41.8925, 12.4853], label: 'Rome' }",
+        "caption": "The Romans drive out their king. Two consuls, elected each year, now lead the state with a Senate.",
+        "source": "src-whe-republic",
+        "consequence": false
+      },
+      {
+        "span": "0264 BCE",
+        "action": "polity.show { names: [Roman Republic], as_of: -264, label: 'Roman Republic', keep: 0 }",
+        "caption": "Rome spreads across Italy.",
+        "source": "src-whe-republic",
+        "consequence": false
+      },
+      {
+        "span": "0146 BCE",
+        "action": "flow.arcs { from: [41.89, 12.49], to: [36.85, 10.32, 37.91, 22.88], labels: ['Carthage', 'Greece'] }",
+        "caption": "The Punic and Macedonian Wars carry its power overseas.",
+        "source": "src-whe-republic",
+        "consequence": false
+      },
+      {
+        "span": "0049 BCE",
+        "action": "marker.pin { at: [44.09, 12.4], label: 'Rubicon' }",
+        "caption": "Julius Caesar crosses the Rubicon with his army. Civil wars follow.",
+        "source": "src-whe-republic",
+        "consequence": false
+      },
+      {
+        "span": "0027 BCE",
+        "action": "polity.show { names: [Roman Empire], as_of: -27, label: 'Roman Empire', keep: 0 }",
+        "caption": "Octavian receives the name Augustus, and the Republic is over.",
+        "source": "src-whe-republic",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0499-greco-persian-wars",
   "kind": "event",
   "title": "Greco-Persian Wars",
@@ -171,6 +171,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0499 BCE",
+        "action": "marker.pin { at: [38.49, 28.04], label: 'Sardis' }",
+        "caption": "Greek cities in Ionia rebel against Persia, and Sardis is attacked.",
+        "source": "src-whe-persianwars",
+        "consequence": false
+      },
+      {
+        "span": "0490 BCE",
+        "action": "flow.arcs { from: [38.42, 27.14], to: [38.15, 23.96], labels: ['Marathon'] }",
+        "caption": "Darius sends an army over the sea. The Greeks beat it at Marathon.",
+        "source": "src-whe-persianwars",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "route.draw { points: [40.2, 26.4, 40.9, 24.5, 39.4, 22.5, 38.8, 22.54, 37.95, 23.55], labels: ['Hellespont', '', '', 'Thermopylae', 'Salamis'] }",
+        "caption": "Ten years later Xerxes comes by land and sea. Battles follow at Thermopylae and Salamis.",
+        "source": "src-whe-persianwars",
+        "consequence": false
+      },
+      {
+        "span": "0479 BCE",
+        "action": "marker.pin { at: [38.22, 23.27], label: 'Plataea' }",
+        "caption": "At Plataea the Greeks win.",
+        "source": "src-whe-persianwars",
+        "consequence": false
+      },
+      {
+        "span": "0449 BCE",
+        "action": "marker.pin { at: [37.39, 25.27], label: 'Delian League' }",
+        "caption": "They form the Delian League against new attacks. Peace comes around 449 BCE.",
+        "source": "src-whe-persianwars",
+        "consequence": true
+      }
+    ]
+  }
 }

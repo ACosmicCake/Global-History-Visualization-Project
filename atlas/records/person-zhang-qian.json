@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-zhang-qian",
@@ -161,7 +161,7 @@
   ],
   "reviewer_note": "Least sure of life dates: sources disagree on birth (164 vs 195 BCE) and return (125 vs 126 BCE). The pin is Chang'an, the departure point, not a single place of activity.",
   "author": "historian-agent:o-s5",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:43:29.828Z",
   "changelog": [
     {
@@ -173,6 +173,53 @@
       "date": "2026-10-22",
       "version": 2,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0138 BCE",
+        "action": "marker.pin { at: [34.25833, 108.92861], label: 'Chang'an' }",
+        "caption": "Emperor Wu of Han sends Zhang Qian west, to win the Yuezhi as allies against the Xiongnu.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "0137 BCE",
+        "action": "pulse { lat: 39.5, lon: 100, radius_km: 400, label: 'Held by the Xiongnu' }",
+        "caption": "The Xiongnu catch him and hold him for about ten years.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "0128 BCE",
+        "action": "route.draw { points: [34.26, 108.93, 38.9, 100.4, 39.47, 75.99, 40.4, 71.8, 36.7, 66.9], labels: [\"Chang'an\", '', '', '', 'Central Asia'] }",
+        "caption": "He gets away and goes on to the lands of Central Asia.",
+        "source": "src-stfx",
+        "consequence": false
+      },
+      {
+        "span": "0126 BCE",
+        "action": "flow.arcs { from: [36.7, 66.9], to: [34.26, 108.93], labels: ['Home with news'] }",
+        "caption": "He comes home in 126 or 125 BCE with reports of lands farther west.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "0114 BCE",
+        "action": "route.draw { points: [34.26, 108.93, 38.9, 100.4, 40.14, 94.66, 41.7, 82.9, 39.65, 66.96], labels: [\"Chang'an\", '', '', '', 'West'] }",
+        "caption": "UNESCO links his mission with the Silk Roads.",
+        "source": "src-unesco-1442",
+        "consequence": true
+      }
+    ]
+  }
 }

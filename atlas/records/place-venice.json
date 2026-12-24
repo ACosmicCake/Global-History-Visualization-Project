@@ -1,7 +1,7 @@
 {
   "id": "place-venice",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -112,13 +112,60 @@
   ],
   "reviewer_note": "The 5th-century date is UNESCO's rounded statement; the traditional day (25 March 421) is not on the pages I opened, so I left it out. The archived Britannica copy gives the 1797 fall but not the Republic's start.",
   "author": "historian-agent:essentials-f2",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:47.404Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0450",
+        "action": "sites.show { at: [45.4983, 12.4178, 45.535, 12.64, 45.37, 12.337], labels: ['Torcello', 'Jesolo', 'Malamocco'] }",
+        "caption": "People flee from raiders to sandy islands in a lagoon.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "0950",
+        "action": "marker.pin { at: [45.4371908, 12.3345898], label: 'Venice' }",
+        "caption": "The city that grows on 118 small islands becomes a great sea power in the 10th century.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "pulse { lat: 45.44, lon: 12.33, radius_km: 600, label: 'A sea power' }",
+        "caption": "Venice is a republic, and its power rests on the sea.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "1797",
+        "action": "pulse { lat: 45.44, lon: 12.33, radius_km: 60, label: 'The republic falls' }",
+        "caption": "The republic falls in 1797.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "1987",
+        "action": "pulse { lat: 45.43, lon: 12.33, radius_km: 15, label: 'World Heritage' }",
+        "caption": "The city and its lagoon become a World Heritage Site.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

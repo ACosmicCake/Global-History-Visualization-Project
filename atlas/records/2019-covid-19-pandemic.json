@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "2019-covid-19-pandemic",
   "kind": "event",
   "title": "COVID-19 pandemic",
@@ -187,6 +187,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2019-12-31",
+        "action": "marker.pin { at: [30.5833, 114.2667], label: 'Wuhan' }",
+        "caption": "Health authorities in Wuhan report a group of pneumonia cases.",
+        "source": "src-who-timeline",
+        "consequence": false
+      },
+      {
+        "span": "2020-01-30",
+        "action": "marker.pin { at: [46.2324, 6.1342], label: 'WHO, Geneva' }",
+        "caption": "The World Health Organization declares an international emergency.",
+        "source": "src-who-timeline",
+        "consequence": false
+      },
+      {
+        "span": "2020-03-11",
+        "action": "pulse { lat: 30.6, lon: 114.3, radius_km: 5500, label: 'Pandemic' }",
+        "caption": "On 11 March it calls COVID-19 a pandemic.",
+        "source": "src-who-timeline",
+        "consequence": false
+      },
+      {
+        "span": "2021-12",
+        "action": "numbers.counter { range: [13.3, 16.6], unit: million more deaths than expected, lat: 20, lon: 60 }",
+        "caption": "WHO estimates about 14.9 million extra deaths in 2020 and 2021, far more than were reported.",
+        "source": "src-who-excess",
+        "consequence": true
+      }
+    ]
+  }
 }

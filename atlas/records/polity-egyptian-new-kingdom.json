@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-egyptian-new-kingdom",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Start dates vary between about 1570 and 1550 BCE by chronology. The pin is Luxor, ancient Thebes.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:27.564Z",
   "changelog": [
     {
@@ -148,6 +148,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1570 BCE",
+        "action": "marker.pin { at: [25.6989, 32.6421], label: 'Thebes' }",
+        "caption": "After a time of division Egypt is united again. Thebes is the capital.",
+        "source": "src-worldhistory-new-kingdom",
+        "consequence": false
+      },
+      {
+        "span": "1450 BCE",
+        "action": "polity.show { names: [New Kingdom of Egypt], as_of: -1450, label: 'New Kingdom of Egypt', keep: 0 }",
+        "caption": "It is the age of empire.",
+        "source": "src-worldhistory-new-kingdom",
+        "consequence": false
+      },
+      {
+        "span": "1300 BCE",
+        "action": "marker.pin { at: [25.7188, 32.6573], label: 'Karnak' }",
+        "caption": "Every ruler adds to the temple of Amun at Karnak.",
+        "source": "src-worldhistory-new-kingdom",
+        "consequence": false
+      },
+      {
+        "span": "1200 BCE",
+        "action": "marker.pin { at: [25.7402, 32.6014], label: 'Valley of the Kings' }",
+        "caption": "Kings are buried across the river, in the Valley of the Kings.",
+        "source": "src-unesco-thebes",
+        "consequence": false
+      },
+      {
+        "span": "1069 BCE",
+        "action": "pulse { lat: 27, lon: 31, radius_km: 500, label: 'Power breaks down' }",
+        "caption": "Central government breaks down, and the era ends.",
+        "source": "src-worldhistory-new-kingdom",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1206-delhi-sultanate",
@@ -133,13 +133,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: Mongol-defence and five-dynasty claims dropped (not on the opened pages); summary rewritten to src-whe-tughlaq and src-unesco-qutb. WHE gives 1206 as when Iltutmish styled himself sultan; other accounts date the start to Qutb-ud-din Aibak in 1206. Sources are thin (a dynasty page and a monument page): a fuller overview source should be added at expansion.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:43.860Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1206",
+        "action": "marker.pin { at: [28.65195, 77.23149], label: 'Delhi' }",
+        "caption": "A line of Muslim dynasties begins to rule northern India from Delhi.",
+        "source": "src-whe-tughlaq",
+        "consequence": false
+      },
+      {
+        "span": "1311",
+        "action": "flow.arcs { from: [28.65, 77.23], to: [17.98, 79.6, 9.92, 78.12], labels: ['Deccan', 'Far south'] }",
+        "caption": "Under the Khaljis its reach extends into southern India.",
+        "source": "src-whe-tughlaq",
+        "consequence": false
+      },
+      {
+        "span": "1330",
+        "action": "polity.show { names: [Tughlaq Dynasty], as_of: 1330, label: 'Delhi Sultanate', keep: 0 }",
+        "caption": "Trade by land and sea grows, and so do the towns.",
+        "source": "src-whe-tughlaq",
+        "consequence": false
+      },
+      {
+        "span": "1368",
+        "action": "marker.pin { at: [28.5245, 77.1855], label: 'Qutb Minar' }",
+        "caption": "Hindu and Muslim ways of building blend, as at the Qutb Minar.",
+        "source": "src-unesco-qutb",
+        "consequence": false
+      },
+      {
+        "span": "1526",
+        "action": "marker.pin { at: [29.39, 76.97], label: 'Panipat, 1526' }",
+        "caption": "Babur defeats Ibrahim Lodi, the last sultan.",
+        "source": "src-whe-tughlaq",
+        "consequence": true
+      }
+    ]
+  }
 }

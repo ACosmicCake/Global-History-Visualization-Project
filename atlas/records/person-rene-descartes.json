@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-rene-descartes",
@@ -138,13 +138,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: \"death in Stockholm\" softened to the Swedish court, as SEP and IEP give it; summary rewritten from both. Pin at his birthplace, now the town of Descartes (Wikidata).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:47.981Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1596",
+        "action": "marker.pin { at: [46.9736, 0.6978], label: 'La Haye, Touraine' }",
+        "caption": "René Descartes is born at La Haye in Touraine.",
+        "source": "src-sep-descartes",
+        "consequence": false
+      },
+      {
+        "span": "1637",
+        "action": "pulse { lat: 52.2, lon: 4.9, radius_km: 100, label: 'Discourse on the Method' }",
+        "caption": "He lives mostly in the Netherlands. His Discourse on the Method appears in 1637.",
+        "source": "src-sep-descartes",
+        "consequence": false
+      },
+      {
+        "span": "1637",
+        "action": "pulse { lat: 52.2, lon: 4.9, radius_km: 300, label: 'I think, therefore I am' }",
+        "caption": "He doubts everything he can and starts again from one certain point. His techniques make analytic geometry possible.",
+        "source": "src-iep-descartes",
+        "consequence": false
+      },
+      {
+        "span": "1641",
+        "action": "pulse { lat: 50, lon: 5, radius_km: 800, label: 'Mind and body' }",
+        "caption": "In the Meditations he argues that mind and body are different substances.",
+        "source": "src-sep-descartes",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "flow.arcs { from: [52.37, 4.9], to: [59.33, 18.07], labels: ['Court of Queen Christina'] }",
+        "caption": "He dies in Sweden, at the court of Queen Christina.",
+        "source": "src-iep-descartes",
+        "consequence": true
+      }
+    ]
+  }
 }

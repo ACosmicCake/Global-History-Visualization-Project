@@ -1,7 +1,7 @@
 {
   "id": "person-ibn-sina",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -129,13 +129,60 @@
   ],
   "reviewer_note": "Least sure of the birth year (964, the 970s, or 980) and the village name (Afshana in the Stanford entry, Kharmaithen in MacTutor). Pin is Bukhara city with 30 km uncertainty.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:26.620Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0980",
+        "action": "marker.pin { at: [39.7747, 64.4286], label: 'Near Bukhara' }",
+        "caption": "Ibn Sina is born near Bukhara in the 970s or in 980.",
+        "source": "src-sep-ibn-sina",
+        "consequence": false
+      },
+      {
+        "span": "1015",
+        "action": "flow.arcs { from: [39.77, 64.43], to: [34.8, 48.52, 32.65, 51.67], labels: ['Hamadan', 'Isfahan'] }",
+        "caption": "He becomes a physician and philosopher at the courts of Hamadan and Isfahan.",
+        "source": "src-mactutor-avicenna",
+        "consequence": false
+      },
+      {
+        "span": "1025",
+        "action": "pulse { lat: 34.8, lon: 48.5, radius_km: 120, label: 'Canon of Medicine' }",
+        "caption": "He writes the Canon of Medicine and The Cure, an encyclopedia of philosophy.",
+        "source": "src-sep-ibn-sina",
+        "consequence": false
+      },
+      {
+        "span": "1037",
+        "action": "marker.pin { at: [34.8, 48.515], label: 'Hamadan' }",
+        "caption": "He dies in Hamadan in 1037.",
+        "source": "src-mactutor-avicenna",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "pulse { lat: 46, lon: 6, radius_km: 1300, label: 'Taught in Europe' }",
+        "caption": "Until the 17th century universities in Europe teach medicine from the Latin Canon.",
+        "source": "src-sep-ibn-sina",
+        "consequence": true
+      }
+    ]
+  }
 }

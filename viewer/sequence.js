@@ -538,7 +538,7 @@
     // high enough that all of it fits above the caption, and between the sides of a narrow screen
     const t = Math.tan(ctx.globe.camera().fov * Math.PI / 360), fit = span < 1.2 ? Math.max(tall / (t * 0.5), wide / (t * 0.8 * innerWidth / innerHeight)) : 2.4;
     const narrow = clamp(0.75 * innerHeight / innerWidth, 1, 1.5), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
-    return { lat: g.lat, lng: g.lng, alt: alt == null ? clamp(fit, 0.3, 2.4) : clamp(alt * narrow, 0.1, 2.4) };
+    return { lat: g.lat, lng: g.lng, alt: alt == null ? clamp(fit, pts.length > 1 ? 0.14 : 0.3, 2.4) : clamp(alt * narrow, 0.1, 2.4) };
   }
   // borders shown for one time do not stay on the map once the story has moved far past it (or when a beat says keep: 0)
   const REALM_YEARS = 150;

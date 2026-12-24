@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "polity-joseon-dynasty",
@@ -132,13 +132,60 @@
   ],
   "reviewer_note": "Sources end the dynasty in 1897 with the Korean Empire or in 1910 with Japanese annexation; this record uses 1897. The pin is Seoul, the capital.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:34.155Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1392",
+        "action": "marker.pin { at: [37.56, 126.99], label: 'Hanyang' }",
+        "caption": "General Yi Seong-gye overthrows the Goryeo. As King Taejo he moves the capital to Hanyang, now Seoul.",
+        "source": "src-whe-early-joseon",
+        "consequence": false
+      },
+      {
+        "span": "1443",
+        "action": "pulse { lat: 37.58, lon: 126.98, radius_km: 40, label: 'Hangul' }",
+        "caption": "King Sejong creates an alphabet for Korean, Hangul.",
+        "source": "src-whe-early-joseon",
+        "consequence": false
+      },
+      {
+        "span": "1592",
+        "action": "flow.arcs { from: [33.6, 130, 41.8, 123.45], to: [37.56, 126.99], labels: ['Invasions'] }",
+        "caption": "Invasions from Japan and China break long periods of peace.",
+        "source": "src-asiasociety-korea",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "polity.show { names: [Joseon], as_of: 1700, label: 'Joseon', keep: 0 }",
+        "caption": "Neo-Confucian ways and other lasting traditions of Korea come from this time.",
+        "source": "src-asiasociety-korea",
+        "consequence": false
+      },
+      {
+        "span": "1897",
+        "action": "pulse { lat: 37.56, lon: 126.99, radius_km: 400, label: '1897' }",
+        "caption": "The dynasty rules until 1897.",
+        "source": "src-asiasociety-korea",
+        "consequence": true
+      }
+    ]
+  }
 }
