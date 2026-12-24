@@ -1,7 +1,7 @@
 {
   "id": "1894-yersin-plague-bacillus",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Day date rests on the Institut Pasteur chronology alone; Victorian Web gives only 1894. Pin is Hong Kong city, a proxy. Priority with Kitasato is not addressed.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:41:07.972Z",
   "changelog": [
     {
@@ -130,6 +130,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "June 1894",
+        "action": "pulse { lat: 22.28, lon: 114.17, radius_km: 15, label: 'Plague in Hong Kong' }",
+        "caption": "Plague has broken out in Hong Kong. The doctor Alexandre Yersin is sent there.",
+        "source": "src-pasteur",
+        "consequence": false
+      },
+      {
+        "span": "20 June 1894",
+        "action": "marker.pin { at: [22.2783, 114.1747], label: 'The germ is found' }",
+        "caption": "He finds the germ that causes plague.",
+        "source": "src-pasteur",
+        "consequence": false
+      },
+      {
+        "span": "June 1894",
+        "action": "pulse { lat: 22.28, lon: 114.17, radius_km: 5, label: 'A second researcher' }",
+        "caption": "The Japanese Kitasato is working on it in the city at the same time.",
+        "source": "src-victorian",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [22.2783, 114.1747], label: 'Yersinia pestis' }",
+        "caption": "The germ now bears Yersin’s name.",
+        "source": "src-victorian",
+        "consequence": true
+      }
+    ]
+  }
 }

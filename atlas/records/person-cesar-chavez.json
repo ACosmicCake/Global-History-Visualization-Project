@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-cesar-chavez",
@@ -144,7 +144,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Delano city centre (strike site and where he settled), not his birthplace (near Yuma) or grave (La Paz, Keene). Coordinates from TopoZone, a map site.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:28:50.346Z",
   "changelog": [
     {
@@ -156,6 +156,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1927",
+        "action": "marker.pin { at: [32.6927, -114.6277], label: 'Yuma' }",
+        "caption": "Cesar Chavez is born in Arizona. His family moves from farm to farm to find work.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "1962",
+        "action": "pulse { lat: 36, lon: -119.5, radius_km: 150, label: 'A union for farm workers' }",
+        "caption": "He founds a union for the farm workers of California.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1965",
+        "action": "marker.pin { at: [35.7688, -119.2471], label: 'Delano' }",
+        "caption": "Workers in the grape fields go on strike. His union joins them.",
+        "source": "src-ufw",
+        "consequence": false
+      },
+      {
+        "span": "April 1993",
+        "action": "pulse { lat: 32.69, lon: -114.63, radius_km: 40, label: 'Death' }",
+        "caption": "He dies near the place where he was born.",
+        "source": "src-nps",
+        "consequence": true
+      }
+    ]
+  }
 }

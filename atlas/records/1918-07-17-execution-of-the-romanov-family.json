@@ -1,7 +1,7 @@
 {
   "id": "1918-07-17-execution-of-the-romanov-family",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Moscow Times piece cites no scholarly sources and does not state the total killed (servants omitted); the summary therefore claims only the family. Hoover says five children. Coordinates are Wikidata's Ipatiev House. Does not say who ordered the killing.",
   "author": "historian-agent:o-s43",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:16:58.204Z",
   "changelog": [
     {
@@ -135,6 +135,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "17 July 1918",
+        "action": "marker.pin { at: [56.8444, 60.609], label: 'Ipatiev House' }",
+        "caption": "In a house in Yekaterinburg the last tsar and his family are prisoners. At night they are led to the cellar.",
+        "source": "src-hoover-romanov",
+        "consequence": false
+      },
+      {
+        "span": "17 July 1918",
+        "action": "numbers.counter { value: 5, unit: 'children, killed with their parents', lat: 56.84, lon: 60.61 }",
+        "caption": "Yakov Yurovsky and his men shoot them all.",
+        "source": "src-hoover-romanov",
+        "consequence": false
+      },
+      {
+        "span": "18 July 1918",
+        "action": "pulse { lat: 56.94, lon: 60.47, radius_km: 12, label: 'Hidden' }",
+        "caption": "The bodies are thrown into an old mine. Later they are buried.",
+        "source": "src-moscowtimes-romanov",
+        "consequence": false
+      },
+      {
+        "span": "1998",
+        "action": "marker.pin { at: [59.95, 30.3164], label: 'Saint Petersburg' }",
+        "caption": "Eighty years later bones of the family get a solemn burial.",
+        "source": "src-moscowtimes-romanov",
+        "consequence": true
+      }
+    ]
+  }
 }

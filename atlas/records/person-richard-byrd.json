@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-richard-byrd",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Little America I base, not Byrd's birthplace; birth/death dates not sourced. Gazetteer coordinates (78°40'S 164°03'W) converted from degrees-minutes; spotcheck tool could not fetch the gazetteer text.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -149,7 +149,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T21:10:39.613Z"
+  "published_at": "2026-10-22T21:10:39.613Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1928",
+        "action": "marker.pin { at: [-78.667, -164.05], label: 'Little America' }",
+        "caption": "Richard Byrd sets up a base on the ice of Antarctica.",
+        "source": "src-osu",
+        "consequence": false
+      },
+      {
+        "span": "29 Nov 1929",
+        "action": "flow.arcs { from: [-78.667, -164.05], to: [-90, 0], labels: ['To the South Pole'] }",
+        "caption": "With three others he flies to the South Pole and back. Nobody has done this before.",
+        "source": "src-polarjournal",
+        "consequence": false
+      },
+      {
+        "span": "1956",
+        "action": "numbers.counter { value: 4, unit: 'more expeditions to Antarctica', lat: -78.67, lon: -164.05 }",
+        "caption": "He comes back again and again.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "11 March 1957",
+        "action": "pulse { lat: -78.67, lon: -164.05, radius_km: 200, label: 'Death' }",
+        "caption": "He dies.",
+        "source": "src-britannica",
+        "consequence": true
+      }
+    ]
+  }
 }

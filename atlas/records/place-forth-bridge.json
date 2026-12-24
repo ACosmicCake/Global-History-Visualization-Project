@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-forth-bridge",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Length differs by source: UNESCO says 2,529 m, Historic Environment Scotland 8,094 feet (not 2,467 m as in the lead), so no length is stated. Coordinates are UNESCO's DMS (N56 0 4, W3 23 20) converted to decimal.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:40.503Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1882",
+        "action": "marker.pin { at: [56.0011, -3.3889], label: 'Firth of Forth' }",
+        "caption": "In Scotland the building of a railway bridge over a wide bay begins.",
+        "source": "src-hes",
+        "consequence": false
+      },
+      {
+        "span": "4 March 1890",
+        "action": "numbers.counter { value: 541, unit: 'metres, the longest spans in the world', lat: 56.0, lon: -3.39 }",
+        "caption": "The bridge opens.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 56.0, lon: -3.39, radius_km: 4, label: 'Trains still cross it' }",
+        "caption": "Trains still use it. Since 2015 it is a World Heritage Site.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

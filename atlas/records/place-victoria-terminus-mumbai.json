@@ -1,7 +1,7 @@
 {
   "id": "place-victoria-terminus-mumbai",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Sources differ: UNESCO says 10 years from 1878, Incredible India says completed 1887; 1888 opening not verified. Coordinates are UNESCO DMS converted to decimal; maps page was seen via search text only.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:30.045Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1878",
+        "action": "marker.pin { at: [18.9401, 72.8362], label: 'Bombay' }",
+        "caption": "In Bombay a huge railway station is begun. F. W. Stevens has designed it.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1887",
+        "action": "pulse { lat: 18.94, lon: 72.84, radius_km: 2, label: 'Finished' }",
+        "caption": "After about ten years it is ready. It mixes European and Indian forms.",
+        "source": "src-incredible",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 3, unit: 'million travellers a day, more than', lat: 18.94, lon: 72.84 }",
+        "caption": "It is still one of the busiest places in the city.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

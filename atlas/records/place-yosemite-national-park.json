@@ -1,7 +1,7 @@
 {
   "id": "place-yosemite-national-park",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -94,7 +94,7 @@
   ],
   "reviewer_note": "Sources differ on dates: UNESCO gives 1890 for national park designation, while Recreation.gov says first protected in 1864. I used 1890, matching the Wikidata inception lead and the UNESCO text. (Drafted by the Wikipedia pipeline from UNESCO, recreation.gov; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:36.244Z",
   "changelog": [
     {
@@ -106,6 +106,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1850",
+        "action": "pulse { lat: 37.74, lon: -119.55, radius_km: 35, label: 'Shaped by ice' }",
+        "caption": "Long ago glaciers shaped the granite of these mountains.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1890",
+        "action": "marker.pin { at: [37.7425, -119.5375], label: 'National park' }",
+        "caption": "Congress makes Yosemite a national park.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1984",
+        "action": "pulse { lat: 37.74, lon: -119.54, radius_km: 35, label: 'World Heritage' }",
+        "caption": "It becomes a World Heritage Site.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

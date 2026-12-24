@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1876-battle-of-little-bighorn",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Pin is the national monument's GPS point (a proxy for the whole battlefield, which spans several ridges). Casualty figures not included.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:23.927Z",
   "changelog": [
     {
@@ -125,6 +125,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "June 1876",
+        "action": "pulse { lat: 45.56, lon: -107.43, radius_km: 40, label: 'Camp on the river' }",
+        "caption": "Lakota, Northern Cheyenne and Arapaho are camped by the Little Bighorn River.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "25 June 1876",
+        "action": "marker.pin { at: [45.5658, -107.4273], label: 'Custer attacks' }",
+        "caption": "Custer attacks with soldiers of the 7th Cavalry.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "26 June 1876",
+        "action": "pulse { lat: 45.57, lon: -107.43, radius_km: 5, label: 'Custer’s men are killed' }",
+        "caption": "He and all the men with him are killed.",
+        "source": "src-nara",
+        "consequence": false
+      },
+      {
+        "span": "1877",
+        "action": "pulse { lat: 45.5, lon: -105, radius_km: 450, label: 'The army hits back' }",
+        "caption": "The army now fights even harder. Within a year most of the warriors have to give up.",
+        "source": "src-nps",
+        "consequence": true
+      }
+    ]
+  }
 }
