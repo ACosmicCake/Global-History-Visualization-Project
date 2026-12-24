@@ -1,0 +1,8 @@
+- **id**: `-1750-written-law-codes`
+- **gate**: `PASS -1750-written-law-codes` (0 errors, 0 warnings); `audit.mjs`: `no issues`
+- **status**: `needs_review`
+- **sources_opened**: 10 (`src-louvre-urukagina`, `src-nih-urukagina`, `src-guyton-1999`, `src-louvre-hammurabi`, `src-avalon-hamcode`, `src-avalon-twelve`, `src-columbia-manu`, `src-chinaknowledge-tang`, `src-geonames`, `src-osm`)
+- **confidence**: `established`
+- **least_sure_of**: Exact start year for Urukagina's reforms (Louvre gives Early Dynastic IIIb c. 2500–2340 BCE; c. 2400 BCE is conventional) and the precise composition date of the *Laws of Manu*; other legal traditions (such as Hittite or Eshnunna laws) were omitted for scope.
+- **could_not_source / tool_issues**: `worldhistory.org` (connection closed), `whc.unesco.org` (403), and `cdli.ox.ac.uk` (Anubis bot check) failed to fetch, so they were replaced with Louvre, PubMed Central, Avalon Project, ChinaKnowledge.de, GeoNames, and OSM Nominatim.
+- **prompt_injection**: None observed.

@@ -1,0 +1,8 @@
+- **ID**: `-2200-domestication-of-the-horse`
+- **Gate result**: `PASS` (`gate.mjs` clean with no errors or warnings; `audit.mjs` clean with no `✗` lines, only 2 `?` notes for pre-2200 BCE background beats).
+- **Status**: `needs_review`
+- **Sources opened**: 7 (`src-nature-librado2021`, `src-cnrs-horses2021`, `src-scinews-librado2024`, `src-cnrs-botai2018`, `src-exeter-botai2009`, `src-geonames-volgograd`, `src-osm-nominatim`).
+- **Confidence**: `probable`
+- **Least sure of**: Exact boundary between the c. 2700 BCE DOM2 breeding bottleneck and c. 2200–2000 BCE intensive dispersal; Volgograd is a stand-in pin for the lower Volga-Don region.
+- **Could not source directly**: Direct full text of Librado et al. (2024) on Nature (HTTP 503) and PMC (bot-gated) and Gaunitz et al. (2018) on Science/MPG (HTTP 403); worked around via Sci.News (2024) and CNRS (2018) press releases.
+- **Prompt-injection text in sources**: None observed.

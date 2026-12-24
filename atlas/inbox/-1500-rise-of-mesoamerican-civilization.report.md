@@ -1,0 +1,7 @@
+- **Record:** `-1500-rise-of-mesoamerican-civilization` (`status: needs_review`)
+- **Gate & Audit:** `gate.mjs` printed `PASS -1500-rise-of-mesoamerican-civilization`; `audit.mjs` printed `no issues`; all `numbers` passed `spotcheck.mjs`.
+- **Sources opened:** 9 (`src-flannery2005`, `src-powis2011`, `src-sprajc2023`, `src-inomata2019`, `src-encyclopedia-sanlorenzo`, `src-doaks-olmec`, `src-unesco-415`, `src-wd-sanlorenzo`, `src-osm`). World History Encyclopedia (HTTP 403) and Met Museum TOAH (HTTP 429) failed to fetch and were replaced with PMC scholarly papers and UNESCO.
+- **Confidence:** `contested` (due to the "mother culture" vs. "sister cultures" debate).
+- **Least sure of:** Exact start bound (1500 BCE San Lorenzo occupation vs. 1800–1900 BCE cacao use) and balancing Gulf Coast Olmec priority against concurrent highland and Maya lowland developments.
+- **Could not source:** Exact coordinates for Paso de la Amada and San José Mogote via OSM Nominatim; omitted from `where.geometry.regions`.
+- **Prompt injection:** None observed in fetched pages.
