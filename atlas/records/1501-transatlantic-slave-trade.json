@@ -1,7 +1,7 @@
 {
   "id": "1501-transatlantic-slave-trade",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "process",
   "title": "Transatlantic slave trade",
@@ -252,43 +252,43 @@
     "beats": [
       {
         "span": "1501 / 1600",
-        "action": "flow.arcs { from: [Senegambia, West Central Africa], to: [Spanish Americas, Brazil], weight: 277505, flags: [Spain, Portugal] }",
+        "action": "arc { from: [13.5, -16.5], to: [18, -72, -12.97, -38.5] }",
         "caption": "In the first century the database estimates about 278,000 people embarked, on Spanish and Portuguese ships.",
         "source": "src-sv-estimates",
         "consequence": false
       },
       {
         "span": "1601 / 1650",
-        "action": "flow.arcs { from: West Central Africa, to: Brazil, weight: 667894, running_total: 945399 }",
+        "action": "arc { from: [-8, 13], to: [-12.97, -38.5] }",
         "caption": "Portuguese and Brazilian ships dominate: about 668,000 more people embarked in fifty years, bringing the running total near 945,000.",
         "source": "src-sv-estimates",
         "consequence": false
       },
       {
         "span": "1651 / 1700",
-        "action": "flow.arcs { from: West Africa, to: Caribbean, weight: 1207740, flags: [Britain, Netherlands, France] }",
+        "action": "arc { from: [5, -1.5], to: [18, -72] }",
         "caption": "British, Dutch and French ships join the trade; about 1.2 million embarked in fifty years.",
         "source": "src-sv-estimates",
         "consequence": false
       },
       {
         "span": "1701 / 1800",
-        "action": "flow.arcs { from: all regions, to: all regions, weight: 6494619, peak: 1776-1800 }",
+        "action": "arc { from: [6, 2.5], to: [-12.97, -38.5, 18, -72, 32.8, -79.9] }",
         "caption": "The century of greatest scale: about 6.5 million embarked, over half of the whole trade, some 2 million of them in 1776-1800 alone.",
         "source": "src-sv-estimates",
         "consequence": false
       },
       {
         "span": "1801 / 1850",
-        "action": "flow.arcs { from: West Central Africa, to: [Brazil, Cuba], weight: 3647970, flag_end: Britain }",
+        "action": "arc { from: [-8, 13], to: [-12.97, -38.5, 23.1353, -82.359] }",
         "caption": "British-flag voyages are recorded to 1825 and none after, yet about 3.6 million more embark, chiefly under Portuguese, Brazilian and Spanish flags.",
         "source": "src-sv-estimates",
         "consequence": true
       },
       {
         "span": "1851 / 1867",
-        "action": "flow.arcs { to: Cuba, weight: 225609 }",
-        "caption": "The trade dwindles to Cuba and the last crossing arrives in 1867. In all about 12.5 million were embarked and about 2 million died before landing; slavery in Cuba lasts until 1888.",
+        "action": "arc { from: [-8, 13], to: [23.1353, -82.359] }",
+        "caption": "The trade dwindles to Cuba; the last crossing arrives in 1867. About 12.5 million were embarked, and about 2 million died at sea.",
         "source": "src-wfae2010",
         "consequence": true
       }
@@ -411,6 +411,20 @@
       "supports": [
         "why_it_matters",
         "audience_note"
+      ]
+    },
+    {
+      "id": "src-osm-havana",
+      "url": "https://nominatim.openstreetmap.org/search?q=Havana&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Havana, Cuba",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
@@ -545,9 +559,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence redrawn as arcs from the embarkation regions to the landing regions, century by century; Havana from OSM Nominatim. Closing caption within 25 words."
     }
   ],
   "author": "historian-agent:h-slavetrade",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:35:49.949Z"
 }

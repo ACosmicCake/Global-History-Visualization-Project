@@ -1,7 +1,7 @@
 {
   "id": "-300ka-rise-of-homo-sapiens",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "process",
   "title": "Emergence of Homo sapiens in Africa",
@@ -254,60 +254,60 @@
     "duration_s": 120,
     "beats": [
       {
+        "consequence": false,
         "span": "-340 ka / -320 ka",
-        "action": "layer.climate { field: sahara_extent, state: green_sahara_episode, reconstruction: true }",
+        "action": "region.fill { lat: 22.25, lon: 9.8, radius_km: 1800 }",
         "caption": "Model view: around 330,000 years ago a humid episode shrinks the Sahara, opening a corridor between north and sub-Saharan Africa.",
-        "source": "src-richter2017",
-        "consequence": false
+        "source": "src-richter2017"
       },
       {
-        "span": "-349 ka / -281 ka",
-        "action": "camera.fly { to: [31.869167, -8.874444], label: 'Jebel Irhoud, Morocco' }",
-        "caption": "Jebel Irhoud, Morocco. Burnt flint tools from the layer holding the fossils date to 315,000 ± 34,000 years ago.",
-        "source": "src-richter2017",
-        "consequence": false
+        "consequence": false,
+        "span": "315,000 years ago",
+        "action": "pulse { lat: 31.869167, lon: -8.874444, radius_km: 30 }",
+        "caption": "Jebel Irhoud, Morocco: burnt flint tools from the layer holding the fossils date to 315,000 ± 34,000 years ago.",
+        "source": "src-richter2017"
       },
       {
+        "consequence": false,
         "span": "-315 ka",
-        "action": "media.show { item: 'Homo sapiens from Jebel Irhoud', reconstruction: true }",
-        "caption": "Reconstruction from scans: a face within the range of living people, set on a long, low braincase. The face came first; the globular brain shape came later.",
-        "source": "src-hublin2017",
-        "consequence": false
+        "action": "pulse { lat: 31.869167, lon: -8.874444, radius_km: 8 }",
+        "caption": "Scans show a face within the range of living people on a long, low braincase: the face came first, the globular brain later.",
+        "source": "src-hublin2017"
       },
       {
+        "consequence": false,
         "span": "-300 ka / -275 ka",
-        "action": "marker.cluster { sites: ['Jebel Irhoud', 'Olorgesailie', 'Gademotta', 'Kapthurin', 'Florisbad'], label: 'early Middle Stone Age' }",
-        "caption": "By about 300,000 years ago, Middle Stone Age toolkits with Levallois flakes and points appear in north, east and southern Africa.",
-        "source": "src-scerri2018",
-        "consequence": false
+        "action": "region.fill { lat: 5.4, lon: 35.95, radius_km: 3200 }",
+        "caption": "By about 300,000 years ago Middle Stone Age toolkits with Levallois flakes and points appear in north, east and southern Africa.",
+        "source": "src-scerri2018"
       },
       {
+        "consequence": false,
         "span": "-294 ka / -224 ka",
-        "action": "marker.pin { at: [-28.7682, 26.0695], label: 'Florisbad (date disputed)', style: uncertain }",
-        "caption": "Florisbad, South Africa: a partial skull linked to a tooth dated to 259,000 ± 35,000 years. Whether skull and tooth belong together is disputed.",
-        "source": "src-bergerhawks2020",
-        "consequence": false
+        "action": "pulse { lat: -28.7682, lon: 26.0695, radius_km: 20 }",
+        "caption": "Florisbad, South Africa: a partial skull linked to a tooth dated 259,000 ± 35,000 years. Whether they belong together is disputed.",
+        "source": "src-bergerhawks2020"
       },
       {
+        "consequence": false,
         "span": "-255 ka / -211 ka",
-        "action": "marker.pin { at: [5.4, 35.95], label: 'Omo I, at least 233 ka' }",
-        "caption": "Omo Kibish, Ethiopia: ash from a Shala volcano eruption more than 400 km away shows Omo I, a fully modern skull, is at least 233,000 years old.",
-        "source": "src-vidal2022",
-        "consequence": false
+        "action": "pulse { lat: 5.4, lon: 35.95, radius_km: 20 }",
+        "caption": "Omo Kibish, Ethiopia: ash from a volcano over 400 km away shows Omo I, a fully modern skull, is at least 233,000 years old.",
+        "source": "src-vidal2022"
       },
       {
-        "span": "-350 ka / -120 ka",
-        "action": "chart.bar { field: genetic_divergence, ranges: [[350000, 260000], [135000, 120000]], labels: ['Schlebusch 2017', 'Ragsdale 2023'] }",
-        "caption": "Genomes disagree on when living populations first split: 350,000–260,000 years ago in one model, 135,000–120,000 in a model of linked stem populations.",
-        "source": "src-ragsdale2023",
-        "consequence": false
-      },
-      {
+        "consequence": true,
         "span": "-233 ka / present",
-        "action": "region.fill { region: africa, then: global_spread, label: 'Homo sapiens' }",
-        "caption": "From these African populations came every living human. Long before any exit from Africa, the species had already spread within it.",
-        "source": "src-mpi-eva-2017",
-        "consequence": true
+        "action": "region.fill { lat: 5.4, lon: 35.95, radius_km: 4500 }",
+        "caption": "From these African populations came every living human. Long before any exit from Africa, the species had spread within it.",
+        "source": "src-mpi-eva-2017"
+      },
+      {
+        "consequence": false,
+        "span": "2017 / 2023",
+        "action": "pulse { lat: 5.4, lon: 35.95, radius_km: 2500 }",
+        "caption": "Genomes still disagree on when living populations first split: 350,000–260,000 years ago in one model, 135,000–120,000 in another.",
+        "source": "src-ragsdale2023"
       }
     ]
   },
@@ -586,6 +586,20 @@
       "supports": [
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-sahara",
+      "url": "https://nominatim.openstreetmap.org/search?q=Sahara&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search result for the Sahara",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "probable",
@@ -774,9 +788,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence rewritten to the animation checklist: date order (the genome-model beat moved to the end and dated to the studies), every beat at its own place, captions within 25 words."
     }
   ],
   "author": "historian-agent:h-sapiens",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:25:20.335Z"
 }

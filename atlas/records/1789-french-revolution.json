@@ -1,7 +1,7 @@
 {
   "id": "1789-french-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "French Revolution",
@@ -244,64 +244,64 @@
       },
       {
         "span": "17 June 1789 / 20 June 1789",
-        "action": "marker.pulse { at: [48.8044, 2.1203], label: 'National Assembly; Tennis Court Oath' }",
-        "caption": "The Third Estate declares itself the National Assembly on 17 June and swears on 20 June not to disperse until France has a constitution; the sovereignty of the monarch is now disputed.",
+        "action": "pulse { lat: 48.8044, lon: 2.1203, radius_km: 10 }",
+        "caption": "The Third Estate declares itself the National Assembly on 17 June and swears on 20 June not to part without a constitution.",
         "source": "src-fordham-crib",
         "consequence": true
       },
       {
         "span": "14 July 1789",
-        "action": "marker.pulse { at: [48.8531, 2.3692], label: 'Bastille' }",
+        "action": "pulse { lat: 48.8531, lon: 2.3692, radius_km: 5 }",
         "caption": "On 14 July Parisians take the Bastille, held by 114 defenders; seven prisoners are inside. The governor is killed by the crowd.",
         "source": "src-whe-bastille",
         "consequence": false
       },
       {
         "span": "4 August 1789 / 26 August 1789",
-        "action": "document.show { title: 'Declaration of the Rights of Man and of the Citizen' }",
-        "caption": "The Assembly ends feudal privilege on 4 August and on 26 August adopts a Declaration asserting equal rights and national sovereignty, which France's constitution still invokes.",
+        "action": "pulse { lat: 48.8044, lon: 2.1203, radius_km: 25 }",
+        "caption": "In August the Assembly ends feudal privilege and adopts a Declaration of equal rights and national sovereignty, still part of French constitutional law.",
         "source": "src-avalon-declaration",
         "consequence": true
       },
       {
         "span": "20 April 1792 / 21 September 1792",
-        "action": "region.fill { region: France, label: 'war, 10 August 1792, Republic' }",
+        "action": "region.fill { lat: 48.8531, lon: 2.3692, radius_km: 450 }",
         "caption": "War with Austria begins in April 1792, the monarchy is overthrown on 10 August and the Convention declares a republic on 21 September.",
         "source": "src-fordham-crib",
         "consequence": false
       },
       {
         "span": "21 January 1793",
-        "action": "marker.pulse { label: 'Execution of Louis XVI, Paris' }",
+        "action": "pulse { lat: 48.8531, lon: 2.3692, radius_km: 8 }",
         "caption": "Louis XVI is guillotined in January 1793, which historians such as Tackett see as the start of a killing phase of the Revolution.",
         "source": "src-lrb-jacobson",
         "consequence": false
       },
       {
         "span": "September 1793 / 27 July 1794",
-        "action": "numbers.counter { field: terror_death_sentences, range: [16594, 16594], total_range: [30000, 50000] }",
-        "caption": "From September 1793 to Thermidor Year II, about 17,000 death sentences are passed and a total near 40,000 deaths is likely, on top of the far larger toll of the Vendee war.",
+        "action": "numbers.counter { lat: 48.8531, lon: 2.3692, range: [16594, 16594] }",
+        "caption": "From September 1793 to July 1794 about 17,000 death sentences are passed; around 40,000 die, besides the far larger toll in the Vendée.",
         "source": "src-lrb-jacobson",
         "consequence": true
       },
       {
         "span": "4 February 1794",
-        "action": "flow.arcs { from: 'Paris (Convention)', to: 'French Caribbean colonies', label: 'decree abolishing slavery', weight: schematic }",
+        "action": "arc { from: [48.8531, 2.3692], to: [19.7595, -72.2008, 16.2529, -61.5687] }",
         "caption": "Pressed by the Saint-Domingue insurrection, the Convention abolishes slavery in the colonies on 4 February 1794; Napoleon will restore it in 1802.",
         "source": "src-popkin-handout",
         "consequence": true
       },
       {
         "span": "27 July 1794",
-        "action": "marker.pulse { at: [48.8531, 2.3692], label: '9 Thermidor Year II' }",
+        "action": "pulse { lat: 48.8531, lon: 2.3692, radius_km: 8 }",
         "caption": "On 9 Thermidor Year II (27 July 1794) colleagues overthrow Robespierre; he is guillotined the next day and the Terror is wound down.",
         "source": "src-whe-terror",
         "consequence": false
       },
       {
         "span": "9 November 1799 / 10 November 1799",
-        "action": "marker.pulse { label: 'Saint-Cloud: coup of 18-19 Brumaire' }",
-        "caption": "On 18-19 Brumaire Year VIII (9-10 November 1799) Sieyes and Bonaparte end the Directory, and Bonaparte becomes the leading consul of the new Consulate.",
+        "action": "pulse { lat: 48.8437, lon: 2.2193, radius_km: 8 }",
+        "caption": "On 9–10 November 1799 (18–19 Brumaire) Sieyès and Bonaparte end the Directory at Saint-Cloud; Bonaparte becomes First Consul.",
         "source": "src-schoolhistory-brumaire",
         "consequence": true
       }
@@ -563,6 +563,20 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-osm-fr-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Saint-Cloud&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Saint-Cloud, Cap-Haïtien and Guadeloupe",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -706,9 +720,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: every beat placed (Versailles, Paris, Saint-Cloud), the abolition decree drawn as arcs to Saint-Domingue and Guadeloupe, captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-frrev",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:39:33.698Z"
 }

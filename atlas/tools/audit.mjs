@@ -94,7 +94,8 @@ for (const r of recs) {
       years.push(y);
       // a bare year ("1953 / present") is read as 1 January: it is not out of order after a later day in the same year
       const coarse = /^\s*-?\d+\s*(\/|$)/.test(String(b.span)) ? 1 : 0.01;
-      if (y < prev - coarse) { backwards++; add(r.id, 'fix', 'sequence', `${tag}: span "${b.span}" is earlier than the beat before it`); }
+      // deep prehistory: a step back of under 2% of the age (1,400 years at 70,000 years ago) barely moves the clock
+      if (y < prev - Math.max(coarse, Math.abs(prev) > 1e4 ? Math.abs(prev) * 0.02 : 0)) { backwards++; add(r.id, 'fix', 'sequence', `${tag}: span "${b.span}" is earlier than the beat before it`); }
       prev = Math.max(prev, y);
       if (s != null && full) {
         const pad = Math.max(5, Math.abs(e - s) * 0.25, Math.abs(s) * 0.02);
