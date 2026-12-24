@@ -1,7 +1,7 @@
 {
   "id": "-0507-classical-athens",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "period",
   "title": "Classical Athens (508/507–322 BCE)",
@@ -383,28 +383,28 @@
       },
       {
         "span": "-477 / -453",
-        "action": "flow.arcs { from: league-members, to: [37.403267, 25.267639], then_to: [37.9717, 23.7256] }",
+        "action": "arc { from: [37.403267, 25.267639], to: [37.9717, 23.7256] }",
         "caption": "478 BCE: about 140 cities join the Delian League. In 454 BCE its treasury moves from Delos to Athens, putting allied money in Athenian hands.",
         "source": "src-fhw-hegemony",
         "consequence": true
       },
       {
         "span": "-446 / -431",
-        "action": "model.phase { place: place-acropolis-of-athens, phase: parthenon-construction }",
+        "action": "pulse { lat: 37.97172, lon: 23.72564, radius_km: 1 }",
         "caption": "447–438 BCE: the Parthenon rises on the Acropolis; its pedimental sculpture is finished in 432 BCE.",
         "source": "src-ysma-parthenon",
         "consequence": false
       },
       {
         "span": "-430 / -403",
-        "action": "region.pulse { region: attica, label: 'Peloponnesian War 431–404 BCE; plague from 430 BCE' }",
+        "action": "region.fill { lat: 37.9717, lon: 23.7256, radius_km: 60 }",
         "caption": "431–404 BCE: war with Sparta. Plague breaks out in Athens in the second summer of the war, and the war ends in Athenian defeat.",
         "source": "src-thuc-2-47",
         "consequence": false
       },
       {
         "span": "-403 / -402",
-        "action": "numbers.counter { field: thirty_executions, range: [1500, 1500], label: 'at least' }",
+        "action": "numbers.counter { lat: 37.97453, lon: 23.72329, range: [1500, 1500] }",
         "caption": "404/403 BCE: the Spartan-backed Thirty execute not less than fifteen hundred people before democracy is restored.",
         "source": "src-athpol-35",
         "consequence": true
@@ -418,7 +418,7 @@
       },
       {
         "span": "-386 / -334",
-        "action": "marker.pin { label: 'Academy c. 387 BCE; Lyceum 335/334 BCE' }",
+        "action": "pulse { lat: 37.9914, lon: 23.7084, radius_km: 2 }",
         "caption": "Plato opens the Academy around 387 BCE; Aristotle founds the Lyceum in 335/334 BCE.",
         "source": "src-fhw-plato",
         "consequence": false
@@ -994,6 +994,20 @@
       "supports": [
         "where.modern_name"
       ]
+    },
+    {
+      "id": "src-osm-academy",
+      "url": "https://nominatim.openstreetmap.org/search?q=Plato's%20Academy%2C%20Athens&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for the archaeological site of Plato's Academy, Athens",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -1253,9 +1267,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the Delian League treasury's move drawn as an arc from Delos to Athens, the Parthenon beat on the Acropolis, the war as an area over Attica, the Academy at its own site (OSM Nominatim)."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:44.823Z"
 }

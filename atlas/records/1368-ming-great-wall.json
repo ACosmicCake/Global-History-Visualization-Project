@@ -1,7 +1,7 @@
 {
   "id": "1368-ming-great-wall",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "event",
   "title": "Ming Great Wall",
@@ -262,7 +262,7 @@
     "beats": [
       {
         "span": "1368 / 1435",
-        "action": "marker.cluster { layer: ming-forts, count: 453, highlight: [[39.8, 98.225], [39.96769, 119.79256]] }",
+        "action": "numbers.counter { lat: 39.8, lon: 98.225, range: [453, 453], unit: forts }",
         "caption": "1368–1435: the early Ming hold the north with 453 forts and passes, among them Jiayuguan (1372) and Shanhaiguan (1381), but no continuous wall.",
         "source": "src-yang2024",
         "consequence": false
@@ -282,13 +282,6 @@
         "consequence": true
       },
       {
-        "span": "1550",
-        "action": "front.arrow { from: [40.68963, 117.15832], to: Beijing, label: 'Altan Khan' }",
-        "caption": "Autumn 1550: Altan Khan's cavalry slips through the wall near Gubeikou and plunders the Beijing region for three days and nights.",
-        "source": "src-mingshi-327",
-        "consequence": false
-      },
-      {
         "span": "1522 / 1566",
         "action": "path.highlight { district: jizhou, year: 1551, mode: rebuild }",
         "caption": "The Jiajing surge adds about 1,340 km of new wall and rebuilds 3,780 km, including the whole Jizhou line in 1551.",
@@ -296,8 +289,15 @@
         "consequence": true
       },
       {
+        "span": "1550",
+        "action": "arc { from: [40.68963, 117.15832], to: [39.9057, 116.3913] }",
+        "caption": "Autumn 1550: Altan Khan's cavalry slips through the wall near Gubeikou and plunders the Beijing region for three days and nights.",
+        "source": "src-mingshi-327",
+        "consequence": false
+      },
+      {
         "span": "1568 / 1571",
-        "action": "model.add { element: hollow-watchtower, district: jizhou, count: 1200 }",
+        "action": "region.fill { lat: 40.43204, lon: 116.57054, radius_km: 150 }",
         "caption": "Qi Jiguang lines the Jizhou wall with hollow brick towers, about 1,200 of them, each for 100 men; they are finished in autumn 1571.",
         "source": "src-mingshi-212",
         "consequence": false
@@ -588,6 +588,20 @@
         "where.coordinate_sources",
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-beijing",
+      "url": "https://nominatim.openstreetmap.org/search?q=Beijing&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Beijing",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -789,9 +803,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: the early forts as a count at Jiayuguan, Altan Khan's raid as an arc from Gubeikou to Beijing (OSM Nominatim), the Jiajing surge before the 1550 raid in date order, Qi Jiguang's towers over the Jizhou line."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:44.575Z"
 }

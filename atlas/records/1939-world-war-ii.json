@@ -1,7 +1,7 @@
 {
   "id": "1939-world-war-ii",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "author": "historian-agent:gemini-flash",
   "kind": "event",
@@ -332,14 +332,14 @@
       },
       {
         "span": "1941-06-22 / 1941-12-05",
-        "action": "flow.arrows { from: 'Axis frontier', to: 'Soviet Union', label: 'Operation Barbarossa' }",
+        "action": "arc { from: [52.0938, 23.6852], to: [59.9607, 30.1587, 55.7558, 37.6173, 50.45, 30.5241] }",
         "caption": "Nazi Germany invades the Soviet Union on 22 June 1941, expanding racial warfare and opening the devastating Eastern Front.",
         "source": "src-ushmm-wwii-europe",
         "consequence": false
       },
       {
         "span": "1941-06-22 / 1945-05-08",
-        "action": "layer.atrocity { policy: 'Holocaust', sites: 'killing_centers_and_ghettos' }",
+        "action": "region.fill { lat: 50.0389, lon: 19.1713, radius_km: 900 }",
         "caption": "Concurrently with military expansion, the Nazi regime systematically murders six million European Jews and millions of others.",
         "source": "src-ushmm-victims",
         "consequence": true
@@ -353,7 +353,7 @@
       },
       {
         "span": "1944-06-06 / 1944-08-25",
-        "action": "flow.amphibious { from: 'Southern England', to: [49.3697, -0.8711], label: 'D-Day Invasion' }",
+        "action": "arc { from: [50.8, -1.0906], to: [49.3697, -0.8711] }",
         "caption": "Allied armies land in Normandy on 6 June 1944, breaching the Atlantic Wall and beginning the liberation of Western Europe.",
         "source": "src-archives-surrender-germany",
         "consequence": false
@@ -552,6 +552,20 @@
         "where.coordinate_sources",
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-ww2-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Brest%2C%20Belarus&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Brest, Leningrad, Moscow, Kyiv, Auschwitz-Birkenau and Portsmouth",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -734,8 +748,14 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: Barbarossa drawn as arcs from Brest towards Leningrad, Moscow and Kyiv, the Holocaust as an area centred on Auschwitz-Birkenau, D-Day as an arc from Portsmouth. Places from OSM Nominatim."
     }
   ],
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T02:44:34.478Z"
 }
