@@ -1,7 +1,7 @@
 {
   "id": "-66my-chicxulub-impact",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "Chicxulub impact and the Cretaceous–Paleogene mass extinction",
@@ -222,28 +222,28 @@
       },
       {
         "span": "+0s / +10m",
-        "action": "region.fill { shape: circle, radius_m: 90000, label: \"crater ~180 km\" }",
+        "action": "region.fill { lat: 21.29, lon: -89.53, radius_km: 90 }",
         "caption": "Within minutes a crater about 180 km across forms, its centre rebounding into a ring of peaks.",
         "source": "src-gulick2019",
         "consequence": false
       },
       {
         "span": "+10m / +1d",
-        "action": "overlay.wave { origin: crater, extent: gulf_of_mexico, label: tsunami }",
+        "action": "region.fill { lat: 21.29, lon: -89.53, radius_km: 1500 }",
         "caption": "Seawater floods back within the hour; tsunamis and enormous earthquakes strike the Gulf coasts within a day.",
         "source": "src-schulte2010",
         "consequence": false
       },
       {
         "span": "+1d / +10y",
-        "action": "layer.climate { effect: darkness_cooling, extent: global }",
+        "action": "region.fill { lat: 21.29, lon: -89.53, radius_km: 15000 }",
         "caption": "Time compressed: soot, dust and 100–500 Gt of sulfur darken and cool the whole planet, and photosynthesis collapses.",
         "source": "src-schulte2010",
         "consequence": true
       },
       {
         "span": "+0y / +32000y",
-        "action": "numbers.counter { field: species_extinct_pct, range: [60, 60], prefix: \">\" }",
+        "action": "numbers.counter { lat: 21.29, lon: -89.53, range: [60, 60], unit: '% of species' }",
         "caption": "Time compressed: more than 60% of species vanish, including the non-avian dinosaurs, ammonites and pterosaurs; the age of mammals begins.",
         "source": "src-renne2013",
         "consequence": true
@@ -558,9 +558,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: each beat widens from the crater (180 km across) to the Gulf of Mexico (tsunamis) to the whole planet (darkness and cooling), instead of four pulses at the pin."
     }
   ],
   "author": "historian-agent:coordinator",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T14:41:52.664Z"
 }

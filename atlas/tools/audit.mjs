@@ -52,7 +52,7 @@ for (const r of recs) {
   const lat = r.where?.lat, lon = r.where?.lon;
   if (!(Number.isFinite(lat) && Number.isFinite(lon))) add(r.id, 'fix', 'where', 'no home coordinates');
   else if (Math.abs(lat) > 90 || Math.abs(lon) > 180) add(r.id, 'fix', 'where', `coordinates out of range (${lat}, ${lon})`);
-  else if (lat === 0 && lon === 0) add(r.id, 'fix', 'where', 'home pin is 0,0');
+  else if (lat === 0 && lon === 0 && r.where?.geometry?.type !== 'global') add(r.id, 'fix', 'where', 'home pin is 0,0');
   for (const x of r.related || []) {
     if (!byId.has(x.id)) add(r.id, 'fix', 'links', `links to unknown record ${x.id}`);
     else if (x.id === r.id) add(r.id, 'fix', 'links', 'links to itself');
@@ -114,8 +114,12 @@ for (const r of recs) {
     else if (/^scene\.|^scrub|impact\.sequence/.test(name)) at = 'scene:' + name;
     else if (wp.length) at = 'waypoint?';
     else if (regions.length) at = 'region' + (i % regions.length);
+    // an area of 3,000 km or more round the home pin is a whole-region or whole-planet beat, not a pin pulse
+    else if (/region|fill|area|front/.test(name) && (+params.radius_km || (+params.radius_m || 0) / 1000) >= 3000) at = 'global:' + (params.radius_km || params.radius_m);
     else { at = 'home'; atHome++; }
-    places.add(at);
+    // the same pin at a very different scale (crater, then gulf, then planet) still moves the camera: count it as a new view
+    const rad = +params.radius_km || (+params.radius_m || 0) / 1000;
+    places.add(at + (rad ? '@' + Math.round(Math.log10(rad)) : ''));
     if (Number.isFinite(params.lat) && (Math.abs(params.lat) > 90 || Math.abs(params.lon) > 180)) add(r.id, 'fix', 'sequence', `${tag}: coordinates out of range`);
     const cw = words(b.caption);
     if (!cw) add(r.id, 'fix', 'sequence', `${tag}: no caption`);
