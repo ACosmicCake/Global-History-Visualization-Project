@@ -1,7 +1,7 @@
 {
   "id": "1787-abolition-of-slavery",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "movement",
   "title": "Abolition of slavery and the slave trade",
@@ -310,21 +310,21 @@
       },
       {
         "span": "1807-03-25",
-        "action": "flow.restrict { ocean: 'Atlantic', label: 'British abolition of the slave trade' }",
+        "action": "pulse { lat: 51.4994, lon: -0.1245, radius_km: 5 }",
         "caption": "The British Parliament passes the Slave Trade Act, making the shipment of enslaved Africans aboard British vessels illegal.",
         "source": "src-anti-slavery-2005",
         "consequence": true
       },
       {
         "span": "1833-08-28 / 1838-08-01",
-        "action": "region.fill { region: 'British Caribbean, Mauritius, Cape', label: 'Slavery Abolition Act enacted' }",
+        "action": "region.fill { lat: 18.1851, lon: -77.3948, radius_km: 1500 }",
         "caption": "Parliament passes the 1833 Abolition Act, granting £20 million to enslavers while holding over 800,000 people in forced apprenticeship until 1838.",
         "source": "src-national-archives-1833",
         "consequence": true
       },
       {
         "span": "1865-01-31 / 1865-12-06",
-        "action": "region.fill { region: 'United States', label: '13th Amendment ratified' }",
+        "action": "region.fill { lat: 38.8951, lon: -77.0364, radius_km: 2000 }",
         "caption": "Following the Civil War, the United States ratifies the 13th Amendment on 6 December 1865, abolishing slavery and involuntary servitude.",
         "source": "src-archives-gov-13th",
         "consequence": true
@@ -531,6 +531,20 @@
         "when.as_recorded",
         "animation"
       ]
+    },
+    {
+      "id": "src-osm-abolition-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Jamaica&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for the Palace of Westminster and Jamaica",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -665,9 +679,15 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the 1807 Act at Westminster, the 1833 Act over the British Caribbean (centred on Jamaica), the 13th Amendment over the United States, instead of at region pins picked by turn. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T02:11:38.808Z"
 }

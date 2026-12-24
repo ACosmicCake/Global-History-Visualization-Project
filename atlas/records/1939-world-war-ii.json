@@ -1,7 +1,7 @@
 {
   "id": "1939-world-war-ii",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "author": "historian-agent:gemini-flash",
   "kind": "event",
@@ -325,7 +325,7 @@
       },
       {
         "span": "1939-09-01 / 1939-10-06",
-        "action": "region.fill { region: 'Poland', color: 'axis_invasion' }",
+        "action": "region.fill { lat: 52.2334, lon: 21.0711, radius_km: 350 }",
         "caption": "Germany invades Poland on 1 September 1939, prompting Britain and France to declare war two days later.",
         "source": "src-ushmm-key-dates",
         "consequence": false
@@ -566,6 +566,20 @@
       "supports": [
         "animation"
       ]
+    },
+    {
+      "id": "src-osm-warsaw",
+      "url": "https://nominatim.openstreetmap.org/search?q=Warsaw&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Warsaw",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -754,6 +768,12 @@
       "version": 2,
       "change": "corrected",
       "note": "Sequence: Barbarossa drawn as arcs from Brest towards Leningrad, Moscow and Kyiv, the Holocaust as an area centred on Auschwitz-Birkenau, D-Day as an arc from Portsmouth. Places from OSM Nominatim."
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: the invasion of Poland shown over Poland (centred on Warsaw, OSM Nominatim) instead of at a region pin picked by turn."
     }
   ],
   "updated": "2026-12-24",

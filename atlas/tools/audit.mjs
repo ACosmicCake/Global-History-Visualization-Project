@@ -83,7 +83,7 @@ for (const r of recs) {
     if (ef !== 'pulse') rich.add(ef);
     const ownPlace = Number.isFinite(params.lat) && Number.isFinite(params.lon) || isPt(params.at) || isPt(params.anchor);
     if (ef === 'pulse' && !PLAIN.test(name)) add(r.id, full && !ownPlace && !site ? 'fix' : 'check', 'sequence', `${tag}: "${name}" is drawn as a plain pulse${ownPlace ? '' : ' with no place of its own'}`);
-    if (full && !site && (ef === 'pulse' || ef === 'region') && PLAIN.test(name) && !ownPlace && !isPt(params.to) && !wp.length && regions.length)
+    if (full && !site && (ef === 'region' || (ef === 'pulse' && PLAIN.test(name))) && !ownPlace && !isPt(params.to) && !wp.length && regions.length)
       add(r.id, 'fix', 'sequence', `${tag}: no place of its own, so the player puts it at region ${(i % regions.length) + 1} by turn, not where it happened`);
     if (/path|trace|route|march|voyage|migrat/.test(name) && ef === 'pulse' && wp.length < 2) add(r.id, 'fix', 'sequence', `${tag}: ${name} but the record has fewer than 2 waypoints, so it plays as a pulse`);
     if (ef === 'path' && Number.isFinite(params.stop) && (params.stop < 0 || params.stop >= wp.length)) add(r.id, 'fix', 'sequence', `${tag}: path.trace stop ${params.stop} is past the route's last stop (${wp.length - 1}; route-shape "via" points are not counted)`);
@@ -96,7 +96,7 @@ for (const r of recs) {
     else {
       years.push(y);
       // a bare year ("1953 / present") is read as 1 January: it is not out of order after a later day in the same year
-      const coarse = /^\s*-?\d+\s*(\/|$)/.test(String(b.span)) ? 1 : 0.01;
+      const coarse = /^\s*-?\d+\s*(\/|$)/.test(String(b.span)) ? 1 : /^\s*-?\d+-\d\d\s*(\/|$)/.test(String(b.span)) ? 1 / 12 : 0.01;
       // deep prehistory: a step back of under 2% of the age (1,400 years at 70,000 years ago) barely moves the clock
       if (y < prev - Math.max(coarse, Math.abs(prev) > 1e4 ? Math.abs(prev) * 0.02 : 0)) { backwards++; add(r.id, 'fix', 'sequence', `${tag}: span "${b.span}" is earlier than the beat before it`); }
       prev = Math.max(prev, y);
@@ -113,13 +113,15 @@ for (const r of recs) {
     else if (scene && i === (scene.beat || 0)) at = 'scene';
     else if (/^scene\.|^scrub|impact\.sequence/.test(name)) at = 'scene:' + name;
     else if (wp.length) at = 'waypoint?';
+    // a counter keeps the camera where it is and only writes a number, so it has no place to get wrong
+    else if (/numbers|counter/.test(name)) at = null;
     else if (regions.length) at = 'region' + (i % regions.length);
     // an area of 3,000 km or more round the home pin is a whole-region or whole-planet beat, not a pin pulse
     else if (/region|fill|area|front/.test(name) && (+params.radius_km || (+params.radius_m || 0) / 1000) >= 3000) at = 'global:' + (params.radius_km || params.radius_m);
     else { at = 'home'; atHome++; }
     // the same pin at a very different scale (crater, then gulf, then planet) still moves the camera: count it as a new view
     const rad = +params.radius_km || (+params.radius_m || 0) / 1000;
-    places.add(at + (rad ? '@' + Math.round(Math.log10(rad)) : ''));
+    if (at) places.add(at + (rad ? '@' + Math.round(Math.log10(rad)) : ''));
     if (Number.isFinite(params.lat) && (Math.abs(params.lat) > 90 || Math.abs(params.lon) > 180)) add(r.id, 'fix', 'sequence', `${tag}: coordinates out of range`);
     const cw = words(b.caption);
     if (!cw) add(r.id, 'fix', 'sequence', `${tag}: no caption`);
@@ -136,8 +138,10 @@ for (const r of recs) {
   if (full) {
     if (beats.length < 5) add(r.id, 'check', 'sequence', `only ${beats.length} beats (a full record should tell the event in 5-12)`);
     if (beats.length > 14) add(r.id, 'check', 'sequence', `${beats.length} beats: too long to watch (aim for 5-12)`);
-    if (atHome >= 2 && !site) add(r.id, 'fix', 'sequence', `${atHome} beats have no place of their own and all pulse at the home pin`);
-    if (places.size <= 1 && beats.length >= 3 && !site) add(r.id, 'fix', 'sequence', 'every beat plays at the same place');
+    // a record placed on the whole globe (no site survives, as for LUCA) can only be shown planet-wide: a check, not a fix
+    const globe = r.where?.geometry?.type === 'global';
+    if (atHome >= 2 && !site) add(r.id, globe ? 'check' : 'fix', 'sequence', `${atHome} beats have no place of their own and all pulse at the home pin`);
+    if (places.size <= 1 && beats.length >= 3 && !site) add(r.id, globe ? 'check' : 'fix', 'sequence', 'every beat plays at the same place');
     // do the beats reach across the event, or stop early?
     if (s != null && e != null && e - s > 0 && years.length >= 2) {
       const lo = Math.min(...years), hi = Math.max(...years), cover = (Math.min(hi, e) - Math.max(lo, s)) / (e - s);
