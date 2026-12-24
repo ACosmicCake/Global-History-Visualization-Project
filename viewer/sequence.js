@@ -450,7 +450,7 @@
   //   flow.arcs { from: [lat, lon, lat, lon], to: [lat, lon], labels: [A] }   or gathering from several places to one
   //   route.draw { points: [lat, lon, lat, lon, lat, lon], labels: [A, B, C] } one journey, in order
   //   chart.bars { labels: [A, B], values: [3, 10], unit: million }          figures compared, beside the caption
-  // Any of them takes alt (camera height in globe radii). polity.show with keep: 0 first clears the borders already shown.
+  // Any of them takes alt (camera height in globe radii). keep: 0 first clears the borders already shown; borders also go once the story is 150 years away from them.
   const STORY = /^(polity\.show|sites\.show|flow\.arcs|route\.draw|chart\.bars)$/;
   const pairs = a => { const out = []; for (let i = 0; Array.isArray(a) && i + 1 < a.length; i += 2) if (Number.isFinite(a[i]) && Number.isFinite(a[i + 1])) out.push({ lat: a[i], lon: a[i + 1] }); return out; };
   const REALM_COLORS = ['#e8b84f', '#5fb3d4', '#d9705a', '#8fc27a', '#b48ad6', '#e39a5b'];
@@ -519,6 +519,13 @@
     const span = Math.max(...dirs.map(d => d.angleTo(c))), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
     return { lat: g.lat, lng: g.lng, alt: clamp((alt ?? span * 2.3) * narrow, alt == null ? 0.3 : 0.1, 2.4) };
   }
+  // borders shown for one time do not stay on the map once the story has moved far past it (or when a beat says keep: 0)
+  const REALM_YEARS = 150;
+  function dropOldRealms(name, params, year) {
+    if (name === 'polity.show' || !realms.length) return;   // polity.show looks after its own
+    const kept = params.keep === 0 ? [] : realms.filter(r => !Number.isFinite(year) || Math.abs(year - r.year) <= REALM_YEARS);
+    if (kept.length !== realms.length) { realms = kept; paintRealms(); }
+  }
   // the picture builds up, but the newest beat leads: older arrows and points fade back
   function recede() {
     for (const g of layer?.children || []) if (g.userData.area) for (const o of g.children) o.material.opacity *= 0.45;
@@ -533,7 +540,7 @@
       const names = [].concat(params.names || []).map(String), got = await window.Borders?.shapesAt(names, params.as_of ?? Math.floor(year)) || [];
       if (id !== run) return;
       if (params.keep === 0) realms = [];
-      const before = realms.filter(r => names.includes(r.name)), fresh = got.map(s => ({ ...s, k: 0, color: params.color || before.find(b => b.name === s.name)?.color }));
+      const before = realms.filter(r => names.includes(r.name)), fresh = got.map(s => ({ ...s, year, k: 0, color: params.color || before.find(b => b.name === s.name)?.color }));
       for (const f of fresh) { f.color = f.color || REALM_COLORS.find(c => !realms.some(r => r.color === c)) || REALM_COLORS[0]; realms.push(f); }
       const swap = k => { fresh.forEach(f => { f.k = k; }); before.forEach(b => { b.k = 1 - k; }); if (k >= 1) realms = realms.filter(r => !before.includes(r)); paintRealms(); };
       const pts = fresh.flatMap(f => f.rings.filter(r => r.length >= Math.max(...f.rings.map(x => x.length)) * 0.3).flatMap(r => r.filter((_, i) => i % 5 === 0).map(([lon, lat]) => ({ lat, lon }))));
@@ -629,6 +636,7 @@
         beatNo = j; recede();
         const { name, params } = parseAction(beats[j].action), raw = placeOf(j, params), at = ride(raw), sc = sceneFor(j, name, params);
         if (sc) { if (sc.type === 'plates') ctx.setTime(-sc.to_ma * 1e6); after(name, params); continue; }
+        dropOldRealms(name, params, spanYear(beats[j].span));
         if (STORY.test(name)) { if (name !== 'chart.bars') await story(ctx, id, name, params, spanYear(beats[j].span) ?? startYear, home, 0, true); if (id !== run) return; after(name, params); continue; }
         if (isPath(name, params)) { trace = trace || traceLine(ctx, wpAll, color); trace.draw(pathEnd(params)); }
         if (params.label && located(params)) tag(ctx, raw.lat, raw.lng, params.label);
@@ -674,6 +682,7 @@
         else if (deep) { if (y !== was) await glideTime(ctx, y, ms(1000)); if (id !== run) return; }   // the land moves first, so the beat lands where its place then lay
         else glideTime(ctx, y, 800);
       }
+      dropOldRealms(name, params, y);
       if (STORY.test(name)) { await story(ctx, id, name, params, y ?? startYear, home, hold, false); after(name, params); return; }
       const sc = held;
       if (sc) {
