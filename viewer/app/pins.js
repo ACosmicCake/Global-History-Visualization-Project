@@ -182,7 +182,7 @@ export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (
 export let pinsSeen = { shown: 0, facing: 0, inView: 0, x: 0, y: 0, z: 0, behind: new Map() };
 // The screen's controls, as boxes the label placer treats as taken, so no name draws under the header, a panel or
 // the time console. Measured at most five times a second, not every frame.
-const CHROME = ['#find', '#topics', '#filters', '#notice', '#layers-btn', '#panel', '#time', '#cue', '#seqbar'];
+const CHROME = ['#find', '#topics', '#filters', '#notice', '#layers-btn', '#panel', '#time', '#cue', '#p-extra'];
 let chrome = [],
   chromeAt = -1e9;
 function chromeRects(now) {

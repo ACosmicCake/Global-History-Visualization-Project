@@ -22,5 +22,5 @@ export const state = {
   impOff: new Set(),
   regions: new Set(), // regions chosen in the legend; none chosen shows every region
   kinds: new Set(), // kinds chosen (person, place, event…); none chosen shows every kind
-  seqPaused: false,
+  seqPaused: false, // the film stands still
 };

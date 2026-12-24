@@ -6,6 +6,7 @@ import { closePanel } from './panel.js';
 import { PAUSE, PLAY, stopPlay, timer } from './strip.js';
 import { placed } from './pins.js';
 import { deepTime, globe, render, sizeGlobe, updateSky } from './main.js';
+import { note } from './drawer.js';
 import { vitalAt, vitalText, vitals } from './vitals.js';
 
 // ---------- the film: the last billion years, played like a record's sequence, each caption drawn from the record it names
@@ -16,13 +17,20 @@ export const filmDate = ma => {
   if (y < 200) return 'Today';
   return `${(Math.round(y / (y >= 100000 ? 10000 : y >= 10000 ? 1000 : 100)) * (y >= 100000 ? 10000 : y >= 10000 ? 1000 : 100)).toLocaleString('en-US')} years ago`;
 };
+// like a story, the film returns to the date and view it was started from
+let from = null;
 export function endFilm() {
+  if (!state.film) return;
   state.film = false;
+  document.body.dataset.player = 0;
   document.body.classList.remove('film');
   show($('#film'), false);
   sizeGlobe();
   globe.controls().enabled = true;
   state.seqPaused = false;
+  state.t = from.t;
+  state.moved = true;
+  globe.pointOfView(from.pov, 0);
   updateSky();
   render();
 }
@@ -37,7 +45,10 @@ export async function startFilm() {
   if (timer) stopPlay();
   const f = deepTime.film,
     box = $('#film');
+  from = { t: state.t, pov: globe.pointOfView() };
   state.film = true;
+  document.body.dataset.player = 1;
+  note(true); // so Back closes it
   document.body.classList.add('film');
   globe.controls().enabled = false;
   show(box, true);
@@ -115,7 +126,7 @@ export async function startFilm() {
         }
       },
     },
-    onEnd: endFilm,
+    onEnd: leaveFilm,
   });
 }
 export const closeFilm = () => {
@@ -123,7 +134,9 @@ export const closeFilm = () => {
   $('#film-fade').classList.remove('on');
   endFilm();
 };
-$('#film-close').onclick = closeFilm;
+// ✕, Escape and its own end go through the browser's Back, as a story's do (player.js)
+const leaveFilm = () => (history.state?.p === 1 ? history.back() : closeFilm());
+$('#film-close').onclick = leaveFilm;
 $('#film-pause').onclick = () => {
   state.seqPaused = !state.seqPaused;
   window.Sequence.setPaused(state.seqPaused);
@@ -136,7 +149,7 @@ addEventListener('keydown', e => {
   if (!state.film) return;
   if (e.key === 'Escape') {
     e.preventDefault();
-    closeFilm();
+    leaveFilm();
   } else if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') {
     e.preventDefault();
     $('#film-pause').click();

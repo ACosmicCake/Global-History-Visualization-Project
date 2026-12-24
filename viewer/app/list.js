@@ -3,14 +3,14 @@
 // typing in the search field turns the same list into results from all of history; "at this place" lists one spot
 // through time. Tours and Saved are its other two tabs. Everything else opens over it, with "Back to the list".
 import { $, esc, show } from './dom.js';
-import { AGES, NOW, ageAt, windowAt } from './ages.js';
+import { AGES, ageAt, windowAt } from './ages.js';
 import { domainOn, fmtYear, inWindow } from './time.js';
 import { state } from './state.js';
 import { DOMAINS, badgeURL } from './badges.js';
 import { find, fold, parseDate, readIndex } from './find.js';
 import { placed } from './pins.js';
 import { dataReady, deepTime, drawHere, globe, goTo, openKeys, render } from './main.js';
-import { back, drawerOpen, openArea, openBase, openCard, phone, registerCard, setBase, setSheet, sheetStep, stack, top } from './drawer.js';
+import { closeDrawer, drawerOpen, openArea, openBase, openCard, phone, registerCard, setBase, setSheet, sheetStep, stack, top } from './drawer.js';
 import { queueURL } from './url.js';
 import { moveTo } from './strip.js';
 import { loadTours, startTour } from './tours.js';
@@ -24,7 +24,7 @@ const { THREE } = window;
 // ---------- rows
 const plain = t => t.replace(/\s*\([^)]*\)\s*$/, '');
 export const row = p =>
-  `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span class="t">${esc(plain(p.title))}</span>${p.steps ? `<span class="n" title="A full story in ${p.steps} steps">▶ ${p.steps} steps</span>` : ''}<span class="d">${esc(p.display || '')}</span></button></li>`;
+  `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span class="t">${esc(plain(p.title))}</span>${p.steps && !p.outline ? `<span class="n" title="A full story in ${p.steps} steps">▶ ${p.steps} steps</span>` : ''}<span class="d">${esc(p.display || '')}</span></button></li>`;
 export const rows = pins => `<ul class="rows">${pins.map(row).join('')}</ul>`;
 const group = (title, pins) => (pins.length ? `<h3>${esc(title)}</h3>${rows(pins)}` : '');
 
@@ -351,7 +351,7 @@ $('#topics').onclick = e => {
   if (!k) state.topics.clear();
   else if (!state.topics.delete(k)) state.topics.add(k);
   for (const b of e.currentTarget.children) b.setAttribute('aria-pressed', b.dataset.k ? state.topics.has(b.dataset.k) : !state.topics.size);
-  if (drawerOpen() && !state.game) back();
+  if (drawerOpen() && !state.game) closeDrawer(); // back to the list, now of that topic
   render();
   listNow();
 };

@@ -4,7 +4,7 @@
 import { state } from './state.js';
 import { esc } from './dom.js';
 import { badgeURL } from './badges.js';
-import { playTour, stopPlaying } from './tours.js';
+import { openTour } from './tours.js';
 import { goTo } from './main.js';
 
 const KEY = 'atlas.mytour',
@@ -30,11 +30,11 @@ const save = () => {
 const title = () => mine.name.trim() || 'Saved';
 export const inMine = id => mine.stops.includes(id);
 // the tour object the tour player reads, for a list of record ids (unknown ids dropped)
-export function customTour(stops, name, r = null) {
+export function customTour(stops, name) {
   const known = new Set(state.pins.map(p => p.id)),
     ok = stops.filter(id => known.has(id));
   if (!ok.length) return null;
-  return { id: 'mine', custom: true, title: String(name || '').trim() || 'A shared tour', stops: ok, lines: {}, i: Math.max(0, ok.indexOf(r)) };
+  return { id: 'mine', custom: true, title: String(name || '').trim() || 'A shared tour', stops: ok, lines: {} };
 }
 export function shareLink(stops = mine.stops, name = title()) {
   const h = new URLSearchParams({ tour: 'mine', stops: stops.join(','), name, r: stops[0] });
@@ -125,9 +125,6 @@ function drawEditor() {
   };
   box.querySelector('.mt-play').onclick = () => {
     const t = customTour(mine.stops, title());
-    if (!t) return;
-    stopPlaying();
-    state.tour = t;
-    playTour();
+    if (t) openTour(t, 0, true);
   };
 }

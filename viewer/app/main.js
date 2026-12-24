@@ -10,11 +10,12 @@ import { drawTopics, listNow, listSoon, openPlace } from './list.js';
 import { earthSoon } from './earth.js';
 import { NOW, clampT, windowAt } from './ages.js';
 import { domainOn, fmtYear, inWindow, minImportance } from './time.js';
-import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
+import { baseColor, colorOf, haloTexture, pinTexture, standsOut } from './badges.js';
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
-import { PAUSE, PLAY, drawStrip, stepAge, stepBy, stopPlay, timer } from './strip.js';
-import { fetchSoon, kmBetween, openRecord, recordCache, reframe } from './panel.js';
-import { leaveTour, playTour, startTour, stopPlaying, tourBar, tourPlaying, tourStep } from './tours.js';
+import { drawStrip, stepAge, stepBy, stopPlay, timer } from './strip.js';
+import { fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
+import { initTours, startTour } from './tours.js';
+import { player } from './player.js';
 import { startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { checkCurve } from './vitals.js';
@@ -641,156 +642,6 @@ export async function goTo(id, opts) {
   return openRecord(id, opts);
 }
 
-// ---------- authored sequences (spec 6.2): the date follows each beat; the panel steps aside while playing
-// a small copy of a Wikimedia Commons file, whatever its format; any other picture as it is
-const thumbOf = (url, px) => {
-  const name = url.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/)?.[1];
-  return name ? `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=${px}` : url;
-};
-// onDone runs when the sequence reaches its end (not when it is stopped): a playing tour moves on from there
-export function playSequence(r, onDone) {
-  const pin = state.pins.find(p => p.id === r.id);
-  window.Sequence.play(r, {
-    globe,
-    color: pin ? baseColor(pin) : '#d9b36a',
-    scene: deepTime?.scenes[r.id],
-    getTime: () => state.t,
-    ride: ({ lat, lng }) => {
-      const q = placed({ lat, lon: lng });
-      return { lat: q.lat, lng: q.lon };
-    },
-    // deep time: resolves once the plate model is in, so places ride their plates from the first frame
-    ready: () => (state.t < -2e6 ? window.Space?.loadPaleo?.() : null),
-    schematic: () => {
-      $('#seq-title').textContent = `${r.title} · schematic animation`;
-    },
-    setTime: y => {
-      state.t = Math.min(y, NOW);
-      render();
-    },
-    onStart: n => {
-      state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
-      setSeqPauseButton();
-      readAt = $('#d-body').scrollTop;
-      show($('#panel'), false); // the drawer steps aside while the sequence plays
-      show($('#seqbar'), true);
-      $('#seq-title').textContent = state.tour ? `${state.tour.title} · ${state.tour.i + 1} of ${state.tour.stops.length} · ${r.title}` : r.title;
-      document.body.classList.add('story-on');
-      $('#seq-caption').textContent = '';
-      $('#seq-num').textContent = '';
-      $('#seq-chart').replaceChildren();
-      $('#seq-img').hidden = true;
-      $('#seq-dots').innerHTML = Array.from({ length: n }, () => '<i></i>').join('');
-      for (const [id, label] of [['#seq-prev', 'Previous beat'], ['#seq-next', 'Next beat'], ['#seq-stop', 'Stop the sequence']]) {
-        $(id).disabled = false;
-        $(id).setAttribute('aria-label', label);
-      }
-      $('#seq-pause').title = '';
-    },
-    caption: (i, text, consequence, num) => {
-      $('#seq-caption').textContent = text;
-      $('#seq-num').textContent = num || '';
-      $('#seq-dots')
-        .querySelectorAll('i')
-        .forEach((d, j) => {
-          d.classList.toggle('on', j <= i);
-          d.classList.toggle('now', j === i);
-          if (j === i) d.classList.toggle('cons', !!consequence);
-        });
-    },
-    // figures compared, as bars beside the caption; null clears them
-    chart: (rows, unit) => {
-      const box = $('#seq-chart'),
-        max = Math.max(...(rows || []).map(r => r[1]), 0);
-      box.replaceChildren(
-        ...(max ? rows : []).map(([label, v]) => {
-          const row = document.createElement('div'),
-            name = document.createElement('span'),
-            bar = document.createElement('i'),
-            num = document.createElement('b');
-          name.textContent = label;
-          bar.style.setProperty('--w', `${(100 * v) / max}%`);
-          num.textContent = `${v.toLocaleString('en-US')}${unit ? (/^(%|percent)$/.test(unit) ? '%' : ` ${unit}`) : ''}`;
-          row.append(name, bar, num);
-          return row;
-        }),
-      );
-    },
-    // a picture from the record's own media, shown with a beat
-    image: m => {
-      const img = $('#seq-img');
-      img.hidden = true;
-      if (!m?.file_url) return img.removeAttribute('src');
-      img.onload = () => (img.hidden = false);
-      img.alt = m.title || '';
-      img.title = [m.title, m.credit, m.license].filter(Boolean).join(' · ');
-      img.src = thumbOf(m.file_url, 330);
-    },
-    onEnd: () => {
-      afterSequence();
-      onDone?.();
-    },
-  });
-}
-function setSeqPauseButton() {
-  $('#seq-pause').setAttribute('aria-label', state.seqPaused ? 'Resume sequence' : 'Pause sequence');
-  $('#seq-pause').innerHTML = state.seqPaused
-    ? PLAY.replace('12" height="12"', '11" height="11"')
-    : PAUSE.replace('12" height="12"', '11" height="11"');
-}
-// ---------- the story player: one bar above the strip for a record's sequence and for a tour (Saved plays as a
-// tour). While a sequence plays, ‹ › step its beats and the drawer steps aside; in a tour, ‹ › step its stops and
-// the drawer shows the stop. Pause and ✕ work the same in both.
-let readAt = 0; // how far down the record was read when its sequence began
-const seqOn = () => !!window.Sequence?.playing && !state.film;
-$('#seq-pause').onclick = () => {
-  if (seqOn()) {
-    state.seqPaused = !state.seqPaused;
-    window.Sequence.setPaused(state.seqPaused);
-    setSeqPauseButton();
-  } else if (state.tour) tourPlaying() ? stopPlaying() : playTour();
-};
-// the sequence has ended or been stopped: the drawer comes back, and a tour's bar takes the player's place
-function afterSequence() {
-  state.seqPaused = false;
-  setSeqPauseButton();
-  show($('#seqbar'), false);
-  show($('#panel'), true);
-  $('#d-body').scrollTop = readAt; // a hidden drawer forgets how far it was read
-  document.body.classList.remove('story-on');
-  render();
-  tourBar();
-  reframe(); // the story moved the globe: back to the entry's place
-}
-// stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
-export function stopSequence() {
-  window.Sequence.stop();
-  afterSequence();
-}
-$('#seq-stop').onclick = () => (seqOn() ? stopSequence() : state.tour ? leaveTour() : null);
-// skip back and forth: the buttons, the arrow keys, or a click on one of the dots
-const playerStep = d => (seqOn() ? window.Sequence.step(d) : state.tour ? tourStep(d) : null);
-$('#seq-prev').onclick = () => playerStep(-1);
-$('#seq-next').onclick = () => playerStep(1);
-$('#seq-dots').onclick = e => {
-  const dots = [...$('#seq-dots').children],
-    i = dots.indexOf(e.target);
-  if (i < 0) return;
-  if (seqOn()) window.Sequence.goTo(i);
-  else if (state.tour) tourStep(i - state.tour.i);
-};
-addEventListener('keydown', e => {
-  if ($('#seqbar').hidden || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    e.preventDefault();
-    playerStep(e.key === 'ArrowLeft' ? -1 : 1);
-  }
-});
-// on a phone the drawer sits above the player, so both can be read
-new ResizeObserver(() =>
-  document.documentElement.style.setProperty('--story-h', $('#seqbar').hidden ? '0px' : `${Math.round($('#seqbar').getBoundingClientRect().height + 14)}px`),
-).observe($('#seqbar'));
-
 state.arcs = [];
 // ---------- a crowded spot: a tap comes closer until its entries stand apart; where they share one place, it lists them
 function openCluster(c) {
@@ -928,6 +779,8 @@ function wantTeasers(e) {
   dataReady.then(applyTeasers);
 }
 for (const ev of ['pointermove', 'pointerdown', 'keydown', 'wheel']) addEventListener(ev, wantTeasers, { passive: true });
+// for a tour, whose cards say what each stop is
+export const loadTeasers = () => ((teasersWanted = true), dataReady.then(applyTeasers));
 async function applyTeasers() {
   if (!teasers || (LIVE && teasersSig !== lastSig)) {
     const sig = lastSig; // one request at a time, shared by every caller
@@ -971,7 +824,7 @@ registerCard('layers', {
 });
 const openLayers = () => (top()?.type === 'layers' ? back() : openCard({ type: 'layers' }));
 $('#layers-btn').onclick = openLayers;
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openPlace, startGame, openCard, back, goToAge, render }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, openPlace, startGame, openCard, back, goToAge, render }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
 // themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
@@ -998,25 +851,25 @@ const onControl = el => el?.closest?.('button, a[href], summary, [role="button"]
 const zoom = f => globe.pointOfView({ altitude: Math.min(6, Math.max(0.12, state.alt * f)) }, 300);
 addEventListener('keydown', e => {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-  const el = document.activeElement,
-    busy = state.film || !$('#seqbar').hidden; // they have keys of their own
+  const el = document.activeElement;
   if (typing(el) || keysCard.open) return;
   const k = e.key;
   if (k === '?') {
     e.preventDefault();
     return openKeys();
   }
-  if (busy) return;
+  if (state.film) return; // it has keys of its own
   if (k === ' ') {
     if (onControl(el) || e.repeat) return;
     e.preventDefault();
     return $('#play').click();
   }
   if (k === 'ArrowLeft' || k === 'ArrowRight') {
-    if (onControl(el)) return;
+    if (onControl(el) || player()) return;
     e.preventDefault();
     return stepBy((k === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 100 : 10));
   }
+  if (player()) return; // the arrow keys step through it, and the strip is not there to move
   const act = {
     '[': () => stepAge(-1),
     ']': () => stepAge(1),
@@ -1030,6 +883,7 @@ addEventListener('keydown', e => {
   act();
 });
 initCue();
+initTours();
 restoreStack([]); // the list
 render();
 // Live refresh only against the local server, where records are being published; the static site's data changes

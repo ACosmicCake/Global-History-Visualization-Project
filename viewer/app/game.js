@@ -95,6 +95,7 @@ export function endGame(close = true) {
   state.arcs = [];
   document.body.classList.remove('game');
   if (close && top()?.type === 'game') closeDrawer();
+  if (phone()) setSheet(1);
   render();
 }
 // the pins the globe shows during a game: none while guessing (they would give the answer away), the answer once shown

@@ -260,25 +260,26 @@ async function run(name, opts, budget) {
     await page.click('[data-tab="saved"]');
     await page.click('#mytour .mt-play');
     check(await soon(() => window.atlas.state.tour?.custom && window.atlas.state.tour.stops.length === 2 && location.hash.includes('tour=mine&stops=')), 'two saved records play as a tour, and the address carries them');
-    await page.evaluate(() => { document.querySelector('#d-close').click(); localStorage.removeItem('atlas.mytour'); });
+    await page.click('#p-close');
+    await soon(() => document.body.dataset.player === '0');
+    await page.evaluate(() => { localStorage.removeItem('atlas.mytour'); });
   }
-  // a tour plays itself: each stop opens with its tour note, its sequence plays, then the next stop, with no click
-  // (here the holds are shortened and each sequence is skipped to its last beat)
-  await page.evaluate(() => { window.atlas.state.tourPace = 0.05; window.atlas.startTour('space', 0, true); });
-  check(await soon(() => /^Tour note/.test(document.querySelector('#panel .tour-line')?.textContent || '')), 'a tour stop shows its editorial line, marked as a tour note');
-  const toured = await page.waitForFunction(() => {
-    const s = window.atlas.state;
-    if (window.Sequence.playing && window.__skipped !== window.Sequence.recordId) { window.__skipped = window.Sequence.recordId; window.Sequence.goTo(999); }   // once per sequence
-    return s.tour && s.tour.i === s.tour.stops.length - 1 && !window.atlas.tourPlaying() && s.openRec?.id === s.tour.stops.at(-1);
-  }, null, { timeout: 180000, polling: 500 }).then(() => true, () => false);
-  check(toured, `a played tour reaches its last stop on its own (${await page.evaluate(() => `${window.atlas.state.tour?.i + 1} of ${window.atlas.state.tour?.stops.length}`)})`);
+  // a tour plays itself in the player: a card a stop, each with its tour note, moving on with no click (here faster)
+  const player = () => page.evaluate(() => ({ on: document.body.dataset.player, step: document.querySelector('#step-n').textContent, cards: document.querySelectorAll('.step').length, button: document.querySelector('#play').getAttribute('aria-label') }));
+  await page.click('[data-tab="tours"]');
+  await at(1500);
+  await page.evaluate(() => { window.atlas.state.tourPace = 0.2; window.atlas.startTour('space', 0, true); });
+  check(await soon(() => /Tour note/.test(document.querySelector('.step[aria-current="true"]')?.textContent || '') && document.querySelector('#panel').dataset.card === 'record'), 'a tour shows a card for its stop, marked as a tour note, and opens the entry');
+  check(await page.waitForFunction(() => { const [, a, b] = document.querySelector('#step-n').textContent.match(/^Stop (\d+) of (\d+)$/) || []; return a && a === b && document.querySelector('#play').getAttribute('aria-label') === 'Play' && window.atlas.state.openRec?.id === window.atlas.state.tour.stops.at(-1); }, null, { timeout: 90000 }).then(() => true, () => false), `a played tour reaches its last stop on its own (${(await player()).step})`);
   await page.evaluate(() => { delete window.atlas.state.tourPace; });
-  // the story player shows the tour and where it is; ✕ leaves the tour and keeps the record it stopped on
-  const bar = await page.evaluate(() => ({ shown: !document.querySelector('#seqbar').hidden, title: document.querySelector('#seq-title').textContent, n: window.atlas.state.tour?.stops.length }));
-  check(bar.shown && bar.title.endsWith(`${bar.n} of ${bar.n}`), `the story player shows the tour and its stop (${bar.title})`);
-  await page.click('#seq-stop');
-  check(await soon(() => !window.atlas.state.tour && document.querySelector('#seqbar').hidden && document.querySelector('#panel').dataset.card === 'record' && !location.hash.includes('tour=')), '✕ on the player leaves the tour and keeps its last record open');
-  await page.evaluate(() => document.querySelector('#d-close').click());
+  // an entry's own story plays over the tour, and closing it returns to the stop; closing the tour returns to the list,
+  // the date and the tab it was started from
+  await page.click('.step[aria-current="true"] .s-more');
+  check(await soon(() => window.Sequence.playing && /^Step 1 of/.test(document.querySelector('#step-n').textContent)), 'a stop’s own story plays over the tour');
+  await page.click('#p-close');
+  check(await soon(() => !window.Sequence.playing && document.body.dataset.player === '1' && /^Stop/.test(document.querySelector('#step-n').textContent)), 'closing it returns to the tour');
+  await page.click('#p-close');
+  check(await soon(() => document.body.dataset.player === '0' && document.querySelector('#panel').dataset.card === 'browse' && document.querySelector('[data-tab="tours"]').getAttribute('aria-selected') === 'true' && window.atlas.state.t === 1500 && !location.hash.includes('tour=')), 'closing the tour returns to Tours, at the date it was started from');
   await page.fill('#q', 'world war 2');
   check(await soon(() => / for “world war 2”$/.test(document.querySelector('.b-head h2')?.textContent || '') && document.querySelectorAll('#d-body .rows button[data-id]').length > 0), 'searching "world war 2" returns a result');
   await page.press('#q', 'Enter');
@@ -288,13 +289,38 @@ async function run(name, opts, budget) {
   check(await soon(() => document.querySelector('#panel').dataset.card === 'browse' && document.querySelectorAll('#d-body .rows button').length > 0 && document.querySelector('#q').value === 'world war 2'), 'back from a search result returns to the results, still typed in the field');
   await page.click('#search-clear');
   check(await soon(() => document.querySelector('#q').value === '' && / in view$/.test(document.querySelector('.b-head h2')?.textContent || '')), 'clearing the search brings back the list of what is in view');
-  // stopping a story returns to the place in the record where it was started
+  // a story: its steps are cards in the strip's place; closing it, by ✕ or by Back, returns to the date, the view and
+  // the place in the entry where it was started
+  await at(-499);
   await page.evaluate(() => window.atlas.goTo('-0507-classical-athens'));
   await page.waitForSelector('#play-seq', { state: 'attached', timeout: 30000 });
-  await page.evaluate(() => { document.querySelector('#d-body').scrollTop = 400; document.querySelector('#play-seq').click(); });
+  await page.waitForTimeout(1500);
+  const was = await page.evaluate(() => { document.querySelector('#d-body').scrollTop = 400; const v = window.atlas.globe.pointOfView(); document.querySelector('#play-seq').click(); return v; });
   await soon(() => window.Sequence.playing);
-  await page.click('#seq-stop');
-  check(await soon(() => !document.querySelector('#panel').hidden && document.querySelector('#d-body').scrollTop === 400), 'stopping a story returns to where the record was being read');
+  const told = await player();
+  check(told.cards >= 5 && told.step === `Step 1 of ${told.cards}` && told.button === 'Pause', `a story opens as cards (${told.step})`);
+  await page.click('#p-next');
+  await page.click('#p-next');
+  const third = await player();
+  check(/^Step [34] /.test(third.step) && third.button === 'Play', `› moves on a step and waits there (${third.step})`);
+  await page.waitForTimeout(1200);
+  const row = await page.locator('#steps').boundingBox(), on = { x: row.x + row.width / 2, y: row.y + 50 };
+  if (phone) await (await ctx.newCDPSession(page)).send('Input.synthesizeScrollGesture', { ...on, xDistance: -240, yDistance: 0, speed: 900 });
+  else { await page.mouse.move(on.x, on.y); await page.mouse.wheel(470, 0); }
+  const n = +third.step.match(/\d+/)[0] + 1;
+  check(await soon(n => document.querySelector('#step-n').textContent.startsWith(`Step ${n} `) && window.Sequence.beat === n - 1, n), `swiping the cards goes to the next step (${(await player()).step})`);
+  const home = async how => { check(await soon(v => { const g = window.atlas.globe.pointOfView(); return document.body.dataset.player === '0' && !window.Sequence.playing && window.atlas.state.t === -499 && document.querySelector('#panel').dataset.card === 'record' && document.querySelector('#d-body').scrollTop === 400 && Math.abs(g.lat - v.lat) < 1 && Math.abs(g.altitude - v.altitude) < 0.05; }, was), `${how} a story returns to where it was started`); };
+  await page.click('#p-close');
+  await home('closing');
+  await page.evaluate(() => document.querySelector('#play-seq').click());
+  await soon(() => window.Sequence.playing);
+  await page.goBack();
+  await home('Back from');
+  // opening something else while a story plays puts the player away
+  await page.evaluate(() => document.querySelector('#play-seq').click());
+  await soon(() => window.Sequence.playing);
+  await page.evaluate(() => window.atlas.goTo('place-rome'));
+  check(await soon(() => !window.Sequence.playing && document.body.dataset.player === '0' && window.atlas.state.selected === 'place-rome'), 'opening another entry ends the story');
   await page.click('#d-back');
 
   await page.goto(`${BASE}#t=1945&l=modern&r=${id}`);

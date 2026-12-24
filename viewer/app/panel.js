@@ -6,10 +6,10 @@ import { $, esc, show } from './dom.js';
 import { DOMAINS } from './badges.js';
 import { NOW, fmtSpan } from './time.js';
 import { placed } from './pins.js';
-import { LIVE, deepTime, globe, goTo, playSequence, render, stopSequence } from './main.js';
+import { LIVE, deepTime, globe, goTo, render } from './main.js';
+import { playStory } from './story.js';
 import { flash } from './url.js';
-import { back, closeDrawer, isTop, onClose, openCard, registerCard, top } from './drawer.js';
-import { leaveTour, stopPlaying, tourBar, tourNav } from './tours.js';
+import { back, closeDrawer, isTop, openCard, registerCard, top } from './drawer.js';
 import { inMine, mineFull, toggleMine } from './mytour.js';
 import { near, openPlace, rows } from './list.js';
 
@@ -38,13 +38,10 @@ export function fetchSoon(id) {
   if (id) hoverFetch = setTimeout(() => fetchRecord(id).catch(() => {}), 100);
 }
 // turn the globe to the entry's place; main.js keeps what the globe looks at in the open part of the screen
-let framed = null;
 export function frameRecord(lat, lon, unc) {
-  framed = lat == null ? null : [lat, lon, unc];
   if (lat == null || (unc ?? 0) >= 5000) return;
   globe.pointOfView({ lat: Math.max(-80, Math.min(80, lat)), lng: lon, altitude: Math.min(state.alt, 1.5) }, 1100);
 }
-export const reframe = () => framed && top()?.type === 'record' && frameRecord(...framed);
 function introFromPin(p) {
   return `<div class="p-intro"><div class="p-kicker">${esc((DOMAINS[p.domains?.[0]] || [p.kind])[0])} · ${esc(p.kind)}</div><h2>${esc(p.title)}</h2><div class="p-when">${esc(p.display)}</div></div>
     <div class="p-body"><div class="prose">${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</div></div>`;
@@ -58,27 +55,17 @@ registerCard('record', {
   // covered by another card, or closed: the pin stops standing out and its arcs go
   leave: () => {
     openToken++;
-    framed = null;
     state.selected = null;
     state.openRec = null;
     state.arcs = [];
     render();
   },
 });
-// closing the drawer ends a tour (covering its stop with a list does not)
-onClose.push(leaveTour);
-// Open a record in the drawer. A tour moving between its own stops swaps the card rather than stacking them.
+// open a record in the drawer
 export function openRecord(id, opts = {}) {
-  // another record opened while a sequence plays (a pin, search, a link): the sequence stops rather than keep moving the
-  // date under the new record, and a tour waiting on it stops too (a tour moves on only once its sequence has ended)
-  if (window.Sequence?.playing && !state.film && window.Sequence.recordId !== id) {
-    stopPlaying();
-    stopSequence();
-  }
   const t = top();
   if (t?.type === 'record' && t.id === id && !opts.reset) return t; // already open
-  const replace = opts.replace ?? !!(state.tour && t?.type === 'record' && state.tour.stops.includes(t.id) && state.tour.stops.includes(id));
-  return openCard({ type: 'record', id }, { ...opts, replace });
+  return openCard({ type: 'record', id }, opts);
 }
 export const closePanel = closeDrawer;
 async function renderRecord(card, body) {
@@ -108,11 +95,6 @@ async function renderRecord(card, body) {
   state.arcs = causalArcs(r);
   render();
   document.title = `${r.title} · Living Atlas`;
-  if (state.tour) {
-    const i = state.tour.stops.indexOf(id);
-    if (i >= 0) state.tour.i = i;
-    tourBar();
-  }
   const img = (r.media || []).find(m => m.type === 'image' || m.type === 'map');
   const paras = s =>
     esc(s)
@@ -127,7 +109,6 @@ async function renderRecord(card, body) {
   const panel = body;
   panel.innerHTML = `
     <div class="p-intro">
-      ${tourNav()}
       <div class="p-kicker">${esc((DOMAINS[r.domains?.[0]] || [r.kind])[0])} · ${esc(r.kind)}</div>
       <h2>${esc(r.title)}</h2>
       <div class="p-when">${esc(r.when?.display)}</div>
@@ -172,7 +153,6 @@ async function renderRecord(card, body) {
     if (hero.complete && !hero.naturalWidth) gone();
   }
   wireActions(panel, r);
-  tourBar();
   panel.querySelectorAll('.rel button:not([disabled]), .rows button').forEach(b => {
     b.onclick = () => goTo(b.dataset.id);
   });
@@ -189,7 +169,7 @@ const ICON = {
   more: '<circle cx="3" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="13" cy="8" r="1.4" fill="currentColor"/>',
 };
 const icon = k => `<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">${ICON[k]}</svg>`;
-const hasSequence = r => (r.animation?.beats || []).length || (r.where?.geometry?.waypoints || []).length >= 2 || deepTime?.scenes[r.id];
+export const hasStory = r => (r.animation?.beats || []).length || (r.where?.geometry?.waypoints || []).length >= 2 || deepTime?.scenes[r.id];
 const pinnedAt = r => r.where?.lat != null && (r.where.uncertainty_km ?? 0) < 5000;
 // a short name for the place: the first part of its modern name ("Yorktown, Virginia, USA" is "Yorktown")
 const placeName = r =>
@@ -199,7 +179,7 @@ const placeName = r =>
     .trim()
     .slice(0, 48);
 function actions(r) {
-  const seq = hasSequence(r),
+  const seq = hasStory(r),
     steps = (r.animation?.beats || []).length,
     saved = inMine(r.id),
     wiki = r.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(r.wiki.title.replace(/ /g, '_'))}` : '';
@@ -215,7 +195,7 @@ function actions(r) {
   </div>`;
 }
 function wireActions(panel, r) {
-  panel.querySelector('#play-seq')?.addEventListener('click', () => playSequence(r));
+  panel.querySelector('#play-seq')?.addEventListener('click', () => playStory(r));
   panel.querySelector('#p-here')?.addEventListener('click', () => {
     const q = placed({ lat: r.where.lat, lon: r.where.lon });
     openPlace(q.lat, q.lon, placeKm(r), placeName(r));

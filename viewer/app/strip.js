@@ -12,6 +12,7 @@ import { parseDate } from './find.js';
 import { setFollow } from './cue.js';
 import { loadPaleo } from './film.js';
 import { noteMoved, setAny } from './list.js';
+import { player, togglePlayer } from './player.js';
 
 const tape = $('#tape'),
   roll = $('#roll'),
@@ -357,6 +358,7 @@ export function stopPlay() {
   $('#play').setAttribute('aria-label', 'Play through time');
 }
 $('#play').onclick = () => {
+  if (player()) return togglePlayer();
   if (timer) return stopPlay();
   cancelAnimationFrame(glide);
   if (state.t >= presentT() - 0.01) state.t = AGES[AGES.length - 1].from; // at today already: play the last age again

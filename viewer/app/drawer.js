@@ -39,8 +39,8 @@ export const cardHash = () => {
 };
 
 // Open a card over the list. `replace` swaps the card on top instead (a tour moving to its next stop), and `reset`
-// clears the cards over the list first (the game).
-export function openCard(card, { replace = false, reset = false } = {}) {
+// clears the cards over the list first (the game). `entry: false` adds no history entry of its own (a tour's stops).
+export function openCard(card, { replace = false, reset = false, entry = true } = {}) {
   if (document.activeElement && !panel.contains(document.activeElement)) lastFocus = document.activeElement;
   const was = top();
   if (was) {
@@ -52,7 +52,7 @@ export function openCard(card, { replace = false, reset = false } = {}) {
   else stack.push(card);
   if (stack.length > 30) stack.splice(1, stack.length - 30);
   paint();
-  record(!replace || !was);
+  record(entry && !replace);
   return card;
 }
 // swap the list itself: another tab, a search, a place. Whatever was open over it closes.
@@ -74,17 +74,18 @@ export function back() {
   } else closeDrawer();
 }
 // close everything over the list
-export function closeDrawer() {
+export function closeDrawer(quiet = false) {
   if (!drawerOpen()) return;
   leave(top());
   for (const f of onClose) f();
   stack.length = 1;
   paint();
-  record(true);
+  record(quiet !== true);
   if (lastFocus?.isConnected && lastFocus.id !== 'q') lastFocus.focus({ preventScroll: true });
 }
 // show a stack as it was (from a history entry, or rebuilt from a link): no new history entry
 export function restoreStack(cards) {
+  if (stack.length && cards.length === stack.length && cards.every((c, i) => c === stack[i])) return; // it is what shows (a story closed over it)
   const was = top();
   if (was) leave(was);
   stack.length = 0;
@@ -115,19 +116,21 @@ export function cardFromHash(h) {
 function leave(card) {
   types.get(card.type)?.leave?.(card);
 }
-// write the history entry for what is open now, with its copy of the stack
+// write the history entry for what is open now, with its copy of the stack, and how many players (player.js) are open
 function record(push) {
   const s = ++serial;
   snapshots.set(s, stack.slice());
-  writeURL(push, { s });
+  writeURL(push, { s, p: +document.body.dataset.player || 0 });
 }
+// a history entry for the same cards (a story starting over them)
+export const note = record;
 
 // draw the card on top: the bar, then the card's own body
 function paint() {
   const card = top(),
     over = drawerOpen(),
     def = types.get(card.type);
-  show(panel, !window.Sequence?.playing);
+  show(panel, true);
   show($('.d-bar'), over);
   show($('#d-close'), stack.length > 2); // two steps from the list, ✕ goes straight back to it
   if (over) $('#d-back-label').textContent = `Back to ${labelOf(stack[stack.length - 2])}`;
@@ -217,14 +220,12 @@ addEventListener('resize', () => setSheet(sheetStep));
 // the height of the globe's part of the screen: all of it above the strip of time
 export const stageH = () => document.documentElement.clientHeight - (cssPx('--time-top') || 160);
 // the part of the screen left to the globe: right of the column on a computer, above the sheet on a phone (a sheet
-// drawn right up is reading, so the globe keeps its place), under the topics and above a story's bar
+// drawn right up is reading, so the globe keeps its place), under the topics
 export function openArea() {
   const W = innerWidth,
     H = stageH(),
     small = phone(),
-    top = $('#topics').getBoundingClientRect().bottom || 0,
-    bar = $('#seqbar').hidden ? H : $('#seqbar').getBoundingClientRect().top;
-  if (panel.hidden) return { left: 0, top, right: W, bottom: bar };
-  return small ? { left: 0, top, right: W, bottom: Math.min(bar, H - heights()[Math.min(1, sheetStep)]) } : { left: panel.getBoundingClientRect().right, top, right: W, bottom: bar };
+    top = $('#topics').getBoundingClientRect().bottom || 0;
+  return small ? { left: 0, top, right: W, bottom: H - heights()[Math.min(1, sheetStep)] } : { left: panel.getBoundingClientRect().right, top, right: W, bottom: H };
 }
 setSheet(1);
