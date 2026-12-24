@@ -12,8 +12,11 @@ test('fmtYear: deep time in Ga, Ma and ka', () => {
   assert.equal(time.fmtYear(-4.54e9, true), '4.54 Ga');
   assert.equal(time.fmtYear(-6.6e7), '66.0 million years ago');
   assert.equal(time.fmtYear(-2.5e8, true), '250 Ma');
-  assert.equal(time.fmtYear(-70000, true), '70 ka');
-  assert.equal(time.fmtYear(-70000), '70,000 years ago');
+  assert.equal(time.fmtYear(-68000, true), '70 ka');
+  assert.equal(time.fmtYear(-68000), '70,000 years ago');
+  assert.equal(time.fmtYear(-21000), '23,000 years ago');   // 21,000 BCE
+  assert.equal(time.fmtYear(-300000), '300,000 years ago');
+  assert.equal(time.fmtYear(-11999), '12,000 BCE');
 });
 
 test('fmtYear: astronomical years become BCE, one off (year 0 is 1 BCE)', () => {
