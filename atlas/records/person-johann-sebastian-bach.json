@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-johann-sebastian-bach",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Least sure of the death place: neither page states it; the summary only says he was buried in Leipzig. A search lead gave 31 March 1685 as an alternative birth date, which I did not verify.",
   "author": "historian-agent:o-s42",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:07:06.560Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1685-03-21",
+        "action": "marker.pin { at: [50.976, 10.32], label: 'Eisenach' }",
+        "caption": "Johann Sebastian Bach is born in Eisenach.",
+        "source": "src-bacharchiv",
+        "consequence": false
+      },
+      {
+        "span": "1717",
+        "action": "route.draw { points: [50.976, 10.32, 50.98, 11.33, 51.75, 11.97, 51.34, 12.373], labels: ['Eisenach', 'Weimar', 'Köthen', 'Leipzig'] }",
+        "caption": "He serves at the courts of Weimar and Köthen.",
+        "source": "src-bacharchiv",
+        "consequence": false
+      },
+      {
+        "span": "1723-06",
+        "action": "marker.pin { at: [51.34063, 12.37473], label: 'Leipzig' }",
+        "caption": "In 1723 he becomes cantor of St Thomas’s Church in Leipzig. He stays for the rest of his life.",
+        "source": "src-notenspur-bach",
+        "consequence": false
+      },
+      {
+        "span": "1750-07-28",
+        "action": "pulse { lat: 51.34, lon: 12.37, radius_km: 40, label: 'His death' }",
+        "caption": "He dies on 28 July 1750 and is buried in Leipzig.",
+        "source": "src-notenspur-bach",
+        "consequence": true
+      }
+    ]
+  }
 }

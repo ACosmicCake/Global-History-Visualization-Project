@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-ernest-rutherford",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Nuclear Museum says born in Nelson, New Zealand; Science History Institute says only a farm in New Zealand. Nobel Foundation page returned 403 and was not used. Pin is a city centroid; Cambridge (Cavendish) is the alternative.",
   "author": "historian-agent:o-s78",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:09:18.790Z",
   "changelog": [
     {
@@ -136,6 +136,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1871",
+        "action": "pulse { lat: -41.3, lon: 173, radius_km: 500, label: 'New Zealand' }",
+        "caption": "Ernest Rutherford is born in New Zealand.",
+        "source": "src-ahf-rutherford",
+        "consequence": false
+      },
+      {
+        "span": "1907",
+        "action": "marker.pin { at: [53.44246, -2.23245], label: 'Manchester' }",
+        "caption": "From 1907 he is a professor in Manchester. In 1908 he wins the Nobel Prize in Chemistry.",
+        "source": "src-sciencehistory-rutherford",
+        "consequence": false
+      },
+      {
+        "span": "1911",
+        "action": "pulse { lat: 53.4425, lon: -2.2325, radius_km: 3, label: 'The nucleus' }",
+        "caption": "An experiment by Geiger and Marsden leads him to a new model: the atom has a tiny nucleus at its centre.",
+        "source": "src-sciencehistory-rutherford",
+        "consequence": false
+      },
+      {
+        "span": "1919",
+        "action": "marker.pin { at: [52.2, 0.12], label: 'Cambridge' }",
+        "caption": "In 1919 he goes to Cambridge. He dies there in 1937.",
+        "source": "src-ahf-rutherford",
+        "consequence": true
+      }
+    ]
+  }
 }

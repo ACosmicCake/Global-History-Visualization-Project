@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-menelik-ii",
@@ -156,7 +156,7 @@
   ],
   "reviewer_note": "Coronation date (3 Nov 1889) from LOC blog differs from Wikidata's 10 Mar 1889 start date; both cited. Addis Ababa founding 1886 from World History Edu and Wikidata inception. Pin is Addis Ababa, his capital. Review: birth name and exact birth/death days removed (only Wikidata gave them).",
   "author": "historian-agent:oss-nvidia-nemotron-3-ultra-550b-a55b-free",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:23:08.112Z",
   "changelog": [
     {
@@ -168,6 +168,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1844",
+        "action": "pulse { lat: 9.6, lon: 39.5, radius_km: 120, label: 'Shewa' }",
+        "caption": "Menelik is born in 1844. He becomes king of Shewa.",
+        "source": "src-eph",
+        "consequence": false
+      },
+      {
+        "span": "1886",
+        "action": "marker.pin { at: [9.03583, 38.7525], label: 'Addis Ababa' }",
+        "caption": "In 1886 he founds Addis Ababa. In 1889 he becomes emperor of Ethiopia.",
+        "source": "src-eph",
+        "consequence": false
+      },
+      {
+        "span": "1896",
+        "action": "marker.pin { at: [14.16, 38.9], label: 'Adwa' }",
+        "caption": "In 1896 he beats an Italian army at Adwa. Ethiopia remains independent while Europe divides Africa.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1913",
+        "action": "flow.arcs { from: [9.04, 38.75], to: [7, 37, 6, 41, 8, 35], labels: ['', 'To the south', ''] }",
+        "caption": "His empire grows to the south. He dies in 1913.",
+        "source": "src-whe",
+        "consequence": true
+      }
+    ]
+  }
 }

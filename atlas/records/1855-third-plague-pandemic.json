@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1855-third-plague-pandemic",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Pin is a proxy at Hong Kong, not the Yunnan origin. Start year 1855 is hedged ('probably') by PMC. jmvh.org publisher name not stated on page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:20.697Z",
   "changelog": [
     {
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1855",
+        "action": "marker.pin { at: [25, 102], label: 'Yunnan' }",
+        "caption": "In Yunnan in China plague passes from rodents to people.",
+        "source": "src-pmc",
+        "consequence": false
+      },
+      {
+        "span": "1894",
+        "action": "route.draw { points: [25, 102, 23.8, 106.6, 23.13, 113.26, 22.28, 114.17], labels: ['Yunnan', '', 'Canton', 'Hong Kong'] }",
+        "caption": "Along the trade routes it reaches Canton and Hong Kong in 1894.",
+        "source": "src-pmc",
+        "consequence": false
+      },
+      {
+        "span": "1896",
+        "action": "flow.arcs { from: [22.28, 114.17], to: [18.94, 72.83], labels: ['Bombay'] }",
+        "caption": "By 1896 it is in Bombay.",
+        "source": "src-jmvh",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "flow.arcs { from: [22.28, 114.17, 18.94, 72.83], to: [-33.87, 151.2, 37.77, -122.4, -33.9, 18.4, -34.6, -58.4, 55.86, -4.25], labels: ['', '', '', '', 'Every continent'] }",
+        "caption": "Rats on steamships carry it to ports on every continent.",
+        "source": "src-jmvh",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-mary-wollstonecraft",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Link to the French Revolution is thematic (she travelled to France in December 1792 per the Stanford Encyclopedia). Pin is a city centroid. Exact death day is not on the opened pages.",
   "author": "historian-agent:o-s81",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:47:58.911Z",
   "changelog": [
     {
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1759-04-27",
+        "action": "marker.pin { at: [51.5195, -0.075], label: 'Spitalfields' }",
+        "caption": "Mary Wollstonecraft is born in London.",
+        "source": "src-sep-wollstonecraft",
+        "consequence": false
+      },
+      {
+        "span": "1792",
+        "action": "pulse { lat: 51.51, lon: -0.1, radius_km: 10, label: 'Rights of Woman' }",
+        "caption": "In 1790 she defends the rights of men. In 1792 A Vindication of the Rights of Woman follows.",
+        "source": "src-sep-wollstonecraft",
+        "consequence": false
+      },
+      {
+        "span": "1792-12",
+        "action": "flow.arcs { from: [51.51, -0.13], to: [48.85, 2.35], labels: ['France'] }",
+        "caption": "In December 1792 she travels to France, in the middle of the Revolution.",
+        "source": "src-nd-wollstonecraft",
+        "consequence": false
+      },
+      {
+        "span": "1797",
+        "action": "pulse { lat: 51.51, lon: -0.13, radius_km: 40, label: 'Her death' }",
+        "caption": "She dies in 1797 after the birth of a child.",
+        "source": "src-sep-wollstonecraft",
+        "consequence": true
+      }
+    ]
+  }
 }

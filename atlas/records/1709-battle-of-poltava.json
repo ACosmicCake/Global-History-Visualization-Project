@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1709-battle-of-poltava",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is Poltava city centre (GeoNames), a proxy; battlefield lies north/west of town. Old/New Style dates both given by Britannica; EoU gives 8 July only.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:38.517Z",
   "changelog": [
     {
@@ -127,6 +127,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1709",
+        "action": "flow.arcs { from: [59.33, 18.07], to: [49.59, 34.55], labels: ['Charles XII'] }",
+        "caption": "In the Great Northern War the Swedish king Charles XII has led his army deep into Ukraine.",
+        "source": "src-eou",
+        "consequence": false
+      },
+      {
+        "span": "1709-07-08",
+        "action": "marker.pin { at: [49.5892, 34.5537], label: 'Poltava' }",
+        "caption": "Near Poltava Peter I of Russia defeats him.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "1709-07",
+        "action": "flow.arcs { from: [49.59, 34.55], to: [46.8, 29.5], labels: ['Ottoman lands'] }",
+        "caption": "Charles escapes with about 1,500 men.",
+        "source": "src-eou",
+        "consequence": false
+      },
+      {
+        "span": "1710",
+        "action": "pulse { lat: 57, lon: 30, radius_km: 1300, label: 'Russia rises' }",
+        "caption": "Sweden is no longer a great power. Russia now leads in eastern Europe.",
+        "source": "src-britannica",
+        "consequence": true
+      }
+    ]
+  }
 }

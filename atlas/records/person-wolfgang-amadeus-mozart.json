@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-wolfgang-amadeus-mozart",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Least sure of the death place: the pages read do not state it, so the summary omits it. The pin is Vienna for the 1781-1791 residence, not Salzburg where he was born.",
   "author": "historian-agent:o-s42",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:07:06.886Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1756-01-27",
+        "action": "marker.pin { at: [47.8, 13.043], label: 'Salzburg' }",
+        "caption": "Mozart is born in Salzburg.",
+        "source": "src-mozarteum",
+        "consequence": false
+      },
+      {
+        "span": "1781",
+        "action": "flow.arcs { from: [47.8, 13.04], to: [48.208, 16.373], labels: ['Vienna'] }",
+        "caption": "From 1781 he lives in Vienna. Here he writes the works he is best remembered for.",
+        "source": "src-kcl-mozart",
+        "consequence": false
+      },
+      {
+        "span": "1782",
+        "action": "marker.pin { at: [48.2085, 16.3735], label: 'St Stephen’s Cathedral' }",
+        "caption": "In 1782 he marries Constanze Weber.",
+        "source": "src-kcl-mozart",
+        "consequence": false
+      },
+      {
+        "span": "1791-12-05",
+        "action": "numbers.counter { value: 35, unit: years old, lat: 48.21, lon: 16.37 }",
+        "caption": "He dies on 5 December 1791.",
+        "source": "src-mozarteum",
+        "consequence": true
+      }
+    ]
+  }
 }

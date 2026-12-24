@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s85",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1854-john-snow-broad-street-cholera",
   "kind": "event",
   "title": "John Snow and the Broad Street cholera outbreak",
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1854-08-31",
+        "action": "marker.pin { at: [51.51361, -0.13583], label: 'Broad Street' }",
+        "caption": "Cholera breaks out in Soho in London.",
+        "source": "src-londonmuseum-snow",
+        "consequence": false
+      },
+      {
+        "span": "1854-09-10",
+        "action": "numbers.counter { value: 500, unit: people dead in ten days, about, lat: 51.5136, lon: -0.1358 }",
+        "caption": "The doctor John Snow marks on a map where the dead have lived.",
+        "source": "src-londonmuseum-snow",
+        "consequence": false
+      },
+      {
+        "span": "1854-09",
+        "action": "pulse { lat: 51.51361, lon: -0.13583, radius_km: 0.3, label: 'The pump' }",
+        "caption": "The trail leads to one water pump.",
+        "source": "src-healthfoundation-snow",
+        "consequence": false
+      },
+      {
+        "span": "1854-09",
+        "action": "pulse { lat: 51.5136, lon: -0.1358, radius_km: 1, label: 'The handle comes off' }",
+        "caption": "The handle is taken off the pump, and the outbreak dies down.",
+        "source": "src-londonmuseum-snow",
+        "consequence": true
+      }
+    ]
+  }
 }

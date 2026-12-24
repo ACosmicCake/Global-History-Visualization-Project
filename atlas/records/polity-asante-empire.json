@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-asante-empire",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "Founding date varies by page (1670, about 1680, 1701 for the Denkyira defeat). Pin is Kumasi as capital. Sources are reference-level; a scholarly check is advisable.",
   "author": "historian-agent:o-s39",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:55:19.636Z",
   "changelog": [
     {
@@ -152,6 +152,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1680",
+        "action": "marker.pin { at: [6.7, -1.625], label: 'Kumasi' }",
+        "caption": "Under Osei Tutu the Asante state is founded around Kumasi.",
+        "source": "src-encycl-asante",
+        "consequence": false
+      },
+      {
+        "span": "1701",
+        "action": "flow.arcs { from: [6.7, -1.62], to: [5.95, -1.8], labels: ['Denkyira'] }",
+        "caption": "In 1701 it defeats Denkyira, its strong neighbour.",
+        "source": "src-acona-asante",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "flow.arcs { from: [6.7, -1.62], to: [5.1, -1.24, 5.08, -1.35], labels: ['Gold and captives', ''] }",
+        "caption": "It sells gold and enslaved people to European traders and buys guns.",
+        "source": "src-acona-asante",
+        "consequence": false
+      },
+      {
+        "span": "1902",
+        "action": "pulse { lat: 6.7, lon: -1.62, radius_km: 200, label: 'British colony' }",
+        "caption": "From 1824 it fights Britain again and again. In 1902 it becomes a British colony.",
+        "source": "src-encycl-asante",
+        "consequence": true
+      }
+    ]
+  }
 }
