@@ -73,6 +73,7 @@ for (const r of recs) {
   const wp = (r.where?.geometry?.waypoints || []).filter(w => !w.via), regions = r.where?.geometry?.regions || [];
   const s = yearOf(r.when?.start), e = yearOf(r.when?.end) ?? s;
   const scene = deep.scenes?.[r.id];
+  const site = r.kind === 'place';   // a monument's beats all happen at the monument; its model phases wait for the 3D models
   const places = new Set(), years = [], rich = new Set();
   let atHome = 0, unparsed = 0, prev = -Infinity, backwards = 0; let lastStop = -1;
   beats.forEach((b, i) => {
@@ -81,8 +82,8 @@ for (const r of recs) {
     const ef = effect(name, params, wp.length, scene && i === (scene.beat || 0));
     if (ef !== 'pulse') rich.add(ef);
     const ownPlace = Number.isFinite(params.lat) && Number.isFinite(params.lon) || isPt(params.at) || isPt(params.anchor);
-    if (ef === 'pulse' && !PLAIN.test(name)) add(r.id, full && !ownPlace ? 'fix' : 'check', 'sequence', `${tag}: "${name}" is drawn as a plain pulse${ownPlace ? '' : ' with no place of its own'}`);
-    if (full && (ef === 'pulse' || ef === 'region') && PLAIN.test(name) && !ownPlace && !isPt(params.to) && !wp.length && regions.length)
+    if (ef === 'pulse' && !PLAIN.test(name)) add(r.id, full && !ownPlace && !site ? 'fix' : 'check', 'sequence', `${tag}: "${name}" is drawn as a plain pulse${ownPlace ? '' : ' with no place of its own'}`);
+    if (full && !site && (ef === 'pulse' || ef === 'region') && PLAIN.test(name) && !ownPlace && !isPt(params.to) && !wp.length && regions.length)
       add(r.id, 'fix', 'sequence', `${tag}: no place of its own, so the player puts it at region ${(i % regions.length) + 1} by turn, not where it happened`);
     if (/path|trace|route|march|voyage|migrat/.test(name) && ef === 'pulse' && wp.length < 2) add(r.id, 'fix', 'sequence', `${tag}: ${name} but the record has fewer than 2 waypoints, so it plays as a pulse`);
     if (ef === 'path' && Number.isFinite(params.stop) && (params.stop < 0 || params.stop >= wp.length)) add(r.id, 'fix', 'sequence', `${tag}: path.trace stop ${params.stop} is past the route's last stop (${wp.length - 1}; route-shape "via" points are not counted)`);
@@ -131,8 +132,8 @@ for (const r of recs) {
   if (full) {
     if (beats.length < 5) add(r.id, 'check', 'sequence', `only ${beats.length} beats (a full record should tell the event in 5-12)`);
     if (beats.length > 14) add(r.id, 'check', 'sequence', `${beats.length} beats: too long to watch (aim for 5-12)`);
-    if (atHome >= 2) add(r.id, 'fix', 'sequence', `${atHome} beats have no place of their own and all pulse at the home pin`);
-    if (places.size <= 1 && beats.length >= 3) add(r.id, 'fix', 'sequence', 'every beat plays at the same place');
+    if (atHome >= 2 && !site) add(r.id, 'fix', 'sequence', `${atHome} beats have no place of their own and all pulse at the home pin`);
+    if (places.size <= 1 && beats.length >= 3 && !site) add(r.id, 'fix', 'sequence', 'every beat plays at the same place');
     // do the beats reach across the event, or stop early?
     if (s != null && e != null && e - s > 0 && years.length >= 2) {
       const lo = Math.min(...years), hi = Math.max(...years), cover = (Math.min(hi, e) - Math.max(lo, s)) / (e - s);

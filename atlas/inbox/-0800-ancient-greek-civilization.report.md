@@ -1,0 +1,7 @@
+- **Id**: `-0800-ancient-greek-civilization`
+- **Gate / Audit**: `PASS` (0 errors, 0 warnings); `audit.mjs` printed `no issues`.
+- **Status / Confidence**: `needs_review` / `established`
+- **Sources opened**: 10 (OpenStax World History 6.2 and 6.3, Stanford Encyclopedia of Philosophy, Internet Encyclopedia of Philosophy, Aristotle *Politics* Book I via MIT Classics, UNESCO World Heritage entries 404, 393, and 517, GeoNames, OpenStreetMap Nominatim). Replaced `worldhistory.org` from the outline because it returned HTTP 403.
+- **Least sure of**: Periodization boundaries (800 vs. 700 BCE; 500 vs. 480 BCE for Classical; 323 BCE vs. Hellenistic continuation) and using Athens as the reference pin for a multi-polis civilization.
+- **Could not source**: Exact polis-wide enslaved and female population totals from fetchable open-access sources (discussed qualitatively instead).
+- **Prompt-injection attempts**: None observed.

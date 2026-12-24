@@ -1,0 +1,6 @@
+- **Record**: `-3100-ancient-egyptian-civilization` (`status: needs_review`, `confidence: established`)
+- **Gate & Audit**: `PASS -3100-ancient-egyptian-civilization` (0 errors, 0 warnings); `audit.mjs`: `no issues`; `spotcheck.mjs`: all `numbers` entries (`3111`, `3045`, `3218`, `3035`) verified `✓` on `src-pmc-dee2013`.
+- **Sources opened**: 10 (`src-pmc-dee2013`, `src-penn-oconnor1987`, `src-ucl-chronology`, `src-ucl-gender`, `src-ucl-social`, `src-ucl-ptolemaic`, `src-arce-cleopatra`, `src-pleiades`, `src-osm`, `src-geonames`).
+- **Least sure of**: Exact pre-664 BCE absolute dates (radiocarbon 3111–3045 BCE for Aha vs. traditional c. 3100 BCE) and the legal boundary between bound labour (`hm`/`mryt`) and chattel slavery.
+- **Could not source**: `whc.unesco.org` (HTTP 403) and `metmuseum.org` TOAH (HTTP 429) could not be fetched and were omitted; period-wide population totals were left out because no opened source provided them.
+- **Prompt-injection check**: No web text attempted to instruct the agent.

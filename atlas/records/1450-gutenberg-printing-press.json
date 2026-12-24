@@ -1,7 +1,7 @@
 {
   "id": "1450-gutenberg-printing-press",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "Gutenberg's movable-type printing press at Mainz",
@@ -218,63 +218,63 @@
     "beats": [
       {
         "span": "c. 1448–1450",
-        "action": "marker.pin { at: [49.9995, 8.2736], label: 'Mainz: first European press' }",
+        "action": "pulse { lat: 49.9995, lon: 8.2736, radius_km: 10 }",
         "caption": "In Mainz, between 1448 and 1450, Johannes Gutenberg sets up the first European press that prints from cast metal type.",
         "source": "src-dittmar",
         "consequence": false
       },
       {
-        "span": "by c. 1453",
-        "action": "overlay.document { item: 'Donatus grammar fragment, DK type', note: 'probable, not provable' }",
+        "span": "c. 1450 / 1453",
+        "action": "pulse { lat: 49.9995, lon: 8.2736, radius_km: 20 }",
         "caption": "His first products are Donatus schoolbooks on vellum in the large DK type; a few fragments survive in bindings.",
         "source": "src-pul-beginning",
         "consequence": false
       },
       {
-        "span": "22 October 1454",
-        "action": "overlay.document { item: '31-line indulgence, Erfurt', date: '22 October 1454' }",
-        "caption": "A 31-line indulgence form issued at Erfurt is the earliest firm date of European printing; thousands of such forms came off the press in months, more than scribes could copy.",
-        "source": "src-pul-beginning",
-        "consequence": true
-      },
-      {
-        "span": "autumn 1454 / 12 March 1455",
-        "action": "flow.arcs { from: 'Frankfurt', to: 'Wiener Neustadt', label: 'sample Bible sheets reported by Piccolomini', weight: schematic }",
+        "span": "October 1454 / 12 March 1455",
+        "action": "arc { from: [50.1106, 8.6821], to: [47.8132, 16.2441] }",
         "caption": "Sample sheets of the Latin Bible are shown at Frankfurt; a letter of 12 March 1455 reports 158 or 180 copies in production.",
         "source": "src-pul-bible",
         "consequence": false
       },
       {
-        "span": "c. 1454–1455",
-        "action": "overlay.document { item: '42-line Bible, 643 leaves, four compositors', copies: '>= 120 paper and perhaps 40 vellum' }",
+        "span": "22 October 1454",
+        "action": "arc { from: [49.9995, 8.2736], to: [50.9778, 11.0287] }",
+        "caption": "A 31-line indulgence issued at Erfurt on 22 October 1454 is the earliest firm date of European printing; thousands followed in months.",
+        "source": "src-pul-beginning",
+        "consequence": true
+      },
+      {
+        "span": "1455",
+        "action": "pulse { lat: 49.9995, lon: 8.2736, radius_km: 15 }",
         "caption": "The 42-line Bible runs to 643 leaves, set by four compositors, in an edition of at least 120 paper and perhaps 40 vellum copies.",
         "source": "src-pul-bible",
         "consequence": false
       },
       {
         "span": "6 November 1455",
-        "action": "marker.pulse { at: [49.9995, 8.2736], label: 'Fust v. Gutenberg: Helmasperger instrument' }",
+        "action": "pulse { lat: 49.9995, lon: 8.2736, radius_km: 8 }",
         "caption": "Johann Fust sues Gutenberg over the costs of the work; the partnership ends, and Fust joins Peter Schoeffer to print on his own.",
         "source": "src-pul-bible",
         "consequence": true
       },
       {
         "span": "14 August 1457",
-        "action": "overlay.document { item: 'Mainz Psalter of Fust and Schoeffer' }",
+        "action": "pulse { lat: 49.9995, lon: 8.2736, radius_km: 8 }",
         "caption": "The Mainz Psalter is the first printed book to name its makers and give the date of production.",
         "source": "src-pul-fust",
         "consequence": false
       },
       {
-        "span": "1450–1500",
-        "action": "points.appear { sites: 205, extent: 'Europe', order: diachronous, style: 'schematic, locations not individually plotted' }",
+        "span": "1457 / 1500",
+        "action": "region.fill { lat: 49.9995, lon: 8.2736, radius_km: 1300 }",
         "caption": "From Mainz the craft spreads: by 1500 about 205 cities have presses, and the price of books has fallen by at least 65 percent.",
         "source": "src-dittmar",
         "consequence": true
       },
       {
         "span": "1500–1600",
-        "action": "numbers.counter { field: city_growth_advantage, value: 60, unit: percent }",
+        "action": "numbers.counter { lat: 49.9995, lon: 8.2736, range: [60, 60], unit: percent }",
         "caption": "Cities that gained a press in the 1400s grow about 60 percent faster over the next century than similar cities without one.",
         "source": "src-dittmar-lse",
         "consequence": true
@@ -546,6 +546,20 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-gutenberg-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Erfurt&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Erfurt, Frankfurt am Main and Wiener Neustadt",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -743,9 +757,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: every beat placed (Mainz, Erfurt, Frankfurt to Wiener Neustadt), in date order, the spread of presses shown as an area around Mainz, captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:45.626Z"
 }
