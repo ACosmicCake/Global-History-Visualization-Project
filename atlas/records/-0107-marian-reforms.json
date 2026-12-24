@@ -1,7 +1,7 @@
 {
   "id": "-0107-marian-reforms",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -84,28 +84,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "107 BCE",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "During the Jugurthine War, consul Gaius Marius opens legionary enlistment to propertyless citizens (capite censi).",
+        "span": "0107 BCE",
+        "action": "marker.pin { at: [41.8919, 12.5113], label: 'Rome' }",
+        "caption": "The consul Gaius Marius needs soldiers for a war in Africa. He takes men who own nothing.",
         "source": "src-enc-marius",
         "consequence": false
       },
       {
-        "span": "104 BCE",
-        "action": "region.fill { radius_km: 50 }",
-        "caption": "For the Cimbric War, Marius reorganizes legionary training and makes the cohort the chief tactical unit.",
+        "span": "0104 BCE",
+        "action": "flow.arcs { from: [47, 8, 46.5, 12], to: [43.6, 7], labels: ['Cimbri and Teutons'] }",
+        "caption": "Then the Cimbri and Teutons threaten Rome. He changes training and equipment. The cohort becomes the main unit.",
         "source": "src-enc-marius",
         "consequence": false
       },
       {
-        "span": "88 BCE",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "Reliance on commanders for veteran land grants shifts legions' loyalty from the Republic to generals like Sulla.",
+        "span": "0100 BCE",
+        "action": "numbers.counter { value: 5, unit: more years as consul in a row, lat: 41.89, lon: 12.51 }",
+        "caption": "Soldiers now hope for land from their general, and are loyal to him.",
+        "source": "src-unrv-recruitment",
+        "consequence": false
+      },
+      {
+        "span": "0088 BCE",
+        "action": "flow.arcs { from: [40.9, 14.5], to: [41.89, 12.51], labels: ['Sulla'] }",
+        "caption": "In 88 BCE Sulla is the first who leads his army against Rome itself.",
         "source": "src-wou-white",
         "consequence": true
       }
@@ -187,6 +194,11 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

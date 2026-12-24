@@ -1,7 +1,7 @@
 {
   "id": "1418-lam-son-uprising",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure of the start year: the museum says 1418, EBSCO says 1417. The pin is a proxy at the Lam Kinh monument in Lam Sơn; the museum names the commune but gives no coordinates. The museum page is in Vietnamese and was read in the original.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:52.782Z",
   "changelog": [
     {
@@ -134,23 +134,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1418",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "From 1418 the landowner Lê Lợi led a ten-year armed resistance, centred on his home district of Lam Sơn in Thanh Hóa, against Ming occupation of Vietnam.",
-        "source": "src-nmh"
+        "action": "marker.pin { at: [19.9298, 105.4071], label: 'Lam Sơn' }",
+        "caption": "Ming China occupies Vietnam. The landowner Lê Lợi begins to fight back in his home district.",
+        "source": "src-nmh",
+        "consequence": false
       },
       {
-        "span": "1427",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "His early campaigns often failed, but by 1425 he was winning repeatedly, and in 1428 he proclaimed himself emperor and began the Lê dynasty.",
+        "span": "1420",
+        "action": "pulse { lat: 19.93, lon: 105.41, radius_km: 120, label: 'Hard years' }",
+        "caption": "At first he often loses.",
+        "source": "src-ebsco-le",
+        "consequence": false
+      },
+      {
+        "span": "1425",
+        "action": "pulse { lat: 19, lon: 105.3, radius_km: 250, label: 'Victories' }",
+        "caption": "By 1425 he wins again and again.",
+        "source": "src-ebsco-le",
+        "consequence": false
+      },
+      {
+        "span": "1428",
+        "action": "pulse { lat: 20, lon: 105.8, radius_km: 500, label: 'Lê dynasty' }",
+        "caption": "In 1428 he makes himself emperor and founds the Lê dynasty.",
         "source": "src-nmh",
         "consequence": true
       }

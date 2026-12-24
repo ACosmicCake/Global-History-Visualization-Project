@@ -1,7 +1,7 @@
 {
   "id": "0950-medieval-climate-anomaly",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "period",
@@ -129,28 +129,28 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 24,
     "beats": [
       {
-        "span": "950 to 1250",
-        "action": "region.fill { radius_km: 8000 }",
-        "caption": "Reconstructions show multi-decade warm periods in some regions during the Medieval Climate Anomaly, from 950 to 1250.",
+        "span": "0950",
+        "action": "pulse { lat: 55, lon: -20, radius_km: 3000, label: 'Warmer in some places' }",
+        "caption": "In several regions the climate is warm for decades at a time.",
         "source": "src-ipcc-mca",
         "consequence": false
       },
       {
-        "span": "950 to 1250",
-        "action": "pulse { radius_km: 8000 }",
-        "caption": "Peak warmth was not simultaneous: the warm intervals were less synchronous across seasons and regions than modern warming.",
+        "span": "1100",
+        "action": "pulse { lat: 47, lon: -33, radius_km: 4500, label: 'Not all at once' }",
+        "caption": "The warm times do not come everywhere together, as they do today.",
         "source": "src-ipcc-mca",
         "consequence": false
       },
       {
-        "span": "about 950 to 1300",
-        "action": "region.fill { radius_km: 8000 }",
-        "caption": "Proxy records and reconstructions differ widely, so researchers still ask where and when it was warm.",
+        "span": "1250",
+        "action": "pulse { lat: 47, lon: -33, radius_km: 5500, label: 'When and where?' }",
+        "caption": "Trees, ice and other traces tell different stories. Researchers still ask where and when it was warm.",
         "source": "src-pages-mca",
         "consequence": true
       }
@@ -158,12 +158,17 @@
   },
   "reviewer_note": "Least sure: no location. The point is a North Atlantic map anchor only, with 20000 km uncertainty, and the pages opened do not name a region; geometry is global. The span has two published endings (1250 and 1300). The IPCC chapter was read from its PDF text (pdftotext). PAGES text had mojibake in \"C.E.\" so spotcheck should use the digits.",
   "author": "historian-agent:o-s91",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T17:11:07.071Z"

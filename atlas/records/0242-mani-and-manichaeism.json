@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s99",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0242-mani-and-manichaeism",
   "kind": "movement",
   "title": "Mani and the rise of Manichaeism",
@@ -134,24 +134,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "242",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Mani, born in 216 in Persian Babylonia, had revelations from age 12 and at 24 received a calling as an apostle of light.",
-        "source": "src-gedsh-mani"
+        "span": "0216",
+        "action": "marker.pin { at: [32.5425, 44.42111], label: 'Babylonia' }",
+        "caption": "Mani is born in Persian Babylonia. At 12 he has visions, and at 24 he is called to be a prophet.",
+        "source": "src-uw-mani",
+        "consequence": false
       },
       {
-        "span": "276",
-        "action": "pulse { radius_km: 320 }",
-        "caption": "He left his community, preached in Persia, travelled to northern India in the early 240s and returned after Shapur I took the throne, who let him teach.",
+        "span": "0242",
+        "action": "flow.arcs { from: [32.54, 44.42], to: [25, 67], labels: ['India'] }",
+        "caption": "He travels to India. The new Persian king, Shapur I, then lets him teach.",
         "source": "src-gedsh-mani",
+        "consequence": false
+      },
+      {
+        "span": "0276",
+        "action": "pulse { lat: 32.5, lon: 46, radius_km: 300, label: 'Killed' }",
+        "caption": "Under Bahram I he is put to death in 276.",
+        "source": "src-gedsh-mani",
+        "consequence": false
+      },
+      {
+        "span": "0700",
+        "action": "flow.arcs { from: [32.54, 44.42], to: [36.85, 10.32, 24.9, 118.6], labels: ['North Africa', 'China Sea'] }",
+        "caption": "His teaching spreads from North Africa to the China Sea.",
+        "source": "src-uw-mani",
         "consequence": true
       }
     ],

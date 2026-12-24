@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1250-mamluk-seizure-of-power-in-egypt",
@@ -145,7 +145,7 @@
   ],
   "reviewer_note": "Least sure of the pin: the sources place Turan Shah's claim to the sultanate in Cairo but I did not open one naming where he was killed. Dates differ on Aybak's accession (1250 in the Cambridge excerpt, 1252 in the EBSCO table). No Ayn Jalut record exists yet to link.",
   "author": "historian-agent:o-s95",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:41:08.796Z",
   "changelog": [
     {
@@ -157,23 +157,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1250-05-02",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In May 1250, after the Ayyubid heir Turan Shah tried to replace his father's mamluk officers with his own men, those officers assassinated him.",
-        "source": "src-cup-mamluks"
+        "action": "marker.pin { at: [30.04444, 31.23583], label: 'Egypt' }",
+        "caption": "The new sultan Turan Shah wants to replace the slave soldiers of his father, the mamluks. They kill him.",
+        "source": "src-cup-mamluks",
+        "consequence": false
       },
       {
-        "span": "1250",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "They first backed his father's widow Shajar al-Durr, and the officer Aybak was then acclaimed sultan.",
+        "span": "1250-05",
+        "action": "pulse { lat: 30.044, lon: 31.236, radius_km: 20, label: 'Shajar al-Durr' }",
+        "caption": "First they support Shajar al-Durr, the widow of his father.",
+        "source": "src-encyc-mamluk",
+        "consequence": false
+      },
+      {
+        "span": "1250-08",
+        "action": "pulse { lat: 30.04, lon: 31.24, radius_km: 100, label: 'Aybak' }",
+        "caption": "Then the officer Aybak becomes sultan.",
+        "source": "src-encyc-mamluk",
+        "consequence": false
+      },
+      {
+        "span": "1517",
+        "action": "pulse { lat: 29, lon: 33, radius_km: 900, label: 'Until 1517' }",
+        "caption": "Mamluks rule Egypt until 1517.",
         "source": "src-cup-mamluks",
         "consequence": true
       }

@@ -1,7 +1,7 @@
 {
   "id": "1204-sack-of-constantinople",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Neither opened page gives a death toll, so none is stated; search results offered only unreliable figures. Fordham supplies the diversion of the crusade, the desecration of Hagia Sophia and the Catholic-Orthodox break; World History Encyclopedia supplies the dates, partition and 1261.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:48.692Z",
   "changelog": [
     {
@@ -137,23 +137,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1204",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After the Fourth Crusade was diverted from Egypt, crusaders broke into Constantinople on 12 April 1204.",
-        "source": "src-whe-1204"
+        "span": "1203",
+        "action": "flow.arcs { from: [45.44, 12.34], to: [41.012, 28.976], labels: ['Fourth Crusade'] }",
+        "caption": "A crusade was meant to go to Egypt. It turns against Constantinople instead.",
+        "source": "src-whe-1204",
+        "consequence": false
       },
       {
-        "span": "1204",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The empire was partitioned, Baldwin of Flanders became Latin emperor, and the Empire of Nicaea retook the city in 1261.",
+        "span": "1204-04-12",
+        "action": "marker.pin { at: [41.01224, 28.97602], label: 'Constantinople' }",
+        "caption": "On 12 April 1204 the crusaders break into the city.",
+        "source": "src-fordham-1204",
+        "consequence": false
+      },
+      {
+        "span": "1204-04-15",
+        "action": "numbers.counter { value: 3, unit: days of looting, lat: 41.01, lon: 28.98 }",
+        "caption": "People are raped and killed, churches are robbed. Treasures are melted down or carried off.",
+        "source": "src-whe-1204",
+        "consequence": false
+      },
+      {
+        "span": "1261",
+        "action": "flow.arcs { from: [40.43, 29.72], to: [41.01, 28.98], labels: ['Nicaea'] }",
+        "caption": "Baldwin of Flanders becomes emperor. Only in 1261 do the Byzantines of Nicaea win the city back.",
         "source": "src-whe-1204",
         "consequence": true
       }

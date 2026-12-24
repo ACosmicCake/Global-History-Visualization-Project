@@ -1,7 +1,7 @@
 {
   "id": "0375-hunnic-advance-into-europe",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -127,20 +127,28 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "375",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Nomadic Huns advancing from the east attack the Alans and overrun the Greuthungi Gothic kingdom north of the Black Sea.",
-        "source": "src-ammianus-31"
+        "span": "0375",
+        "action": "flow.arcs { from: [47.5, 46], to: [47.3, 40], labels: ['Huns'] }",
+        "caption": "From the east the Huns ride over the Don. They attack the Alans.",
+        "source": "src-ammianus-31",
+        "consequence": false
       },
       {
-        "span": "376",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Fleeing the Hunnic onslaught, displaced Gothic tribes march toward the Danube frontier seeking refuge in the Roman Empire.",
+        "span": "0375",
+        "action": "marker.pin { at: [48.46664, 35.04066], label: 'Kingdom of Ermanaric' }",
+        "caption": "Then they fall on the Goths north of the Black Sea. The old king Ermanaric takes his own life.",
+        "source": "src-ammianus-31",
+        "consequence": false
+      },
+      {
+        "span": "0376",
+        "action": "flow.arcs { from: [48, 33], to: [44.12, 27.26], labels: ['Goths flee'] }",
+        "caption": "Thousands of Goths flee west to the Danube, the border of the Roman Empire.",
         "source": "src-whe-ostrogoth",
         "consequence": true
       }
@@ -148,7 +156,7 @@
   },
   "reviewer_note": "Dating follows modern consensus linking Ermanaric's death and the fall of the Greuthungi realm to c. 375 CE, based on Ammianus Marcellinus Book 31. Coordinates use Dnipro on the lower Dnieper as an honest regional proxy with a 250 km uncertainty radius for the Pontic steppe.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:54:25.195Z",
   "changelog": [
     {
@@ -160,6 +168,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "0406-rhine-crossing",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -134,28 +134,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "406-12-31",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "Vandals, Alans, and Suevi cross the Rhine frontier near Mainz, defeating allied Frankish defenders.",
-        "source": "src-dir-honorius"
+        "span": "0406-12-31",
+        "action": "flow.arcs { from: [50.5, 12], to: [49.982, 8.28], labels: ['Vandals, Alans, Suevi'] }",
+        "caption": "On the last day of 406 Vandals, Alans and Suevi cross the Rhine.",
+        "source": "src-dir-honorius",
+        "consequence": false
       },
       {
-        "span": "407",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "The invaders overrun the Gallic provinces unchecked, permanently shattering the Western Roman border defenses along the Rhine.",
+        "span": "0406-12-31",
+        "action": "marker.pin { at: [49.98185, 8.28008], label: 'Mainz' }",
+        "caption": "Near Mainz Frankish allies of Rome try to stop them, and fail.",
         "source": "src-livius-germania",
+        "consequence": false
+      },
+      {
+        "span": "0407",
+        "action": "flow.arcs { from: [49.98, 8.28], to: [49.26, 4.03, 48.85, 2.35, 43.6, 1.44], labels: ['', '', 'Through Gaul'] }",
+        "caption": "They move through Gaul and plunder its cities.",
+        "source": "src-livius-germania",
+        "consequence": false
+      },
+      {
+        "span": "0409",
+        "action": "flow.arcs { from: [43.6, 1.44], to: [41.65, -0.88], labels: ['Hispania'] }",
+        "caption": "In 409 they cross the Pyrenees into Spain.",
+        "source": "src-dir-honorius",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Dating follows Prosper of Aquitaine's chronicle placing the crossing on the day before the Kalends of January in the consulship of Arcadius and Probus (31 December 406). Mainz (Mogontiacum) is used as the focal crossing point recorded in classical accounts including Jerome.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:54:25.754Z",
   "changelog": [
     {
@@ -167,6 +182,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

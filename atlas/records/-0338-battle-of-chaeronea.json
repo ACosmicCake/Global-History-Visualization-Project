@@ -1,7 +1,7 @@
 {
   "id": "-0338-battle-of-chaeronea",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Both sources give August 338 BC, so the year is -337 astronomically; Wikidata's month matches. Sources differ in interpretation of the tactics (feigned retreat versus plain phalanx fight), which the summary leaves out. Exact site coordinates are not given, so the uncertainty is approximate. (Drafted by the Wikipedia pipeline from Wikipedia, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:58:21.369Z",
   "changelog": [
     {
@@ -113,24 +113,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-337",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In August 338 BC, near Chaeronea in Boeotia, Philip II of Macedon defeated an alliance of Greek city-states led by Athens and Thebes.",
-        "source": "src-wp"
+        "span": "0338 BCE",
+        "action": "flow.arcs { from: [40.76, 22.53], to: [38.495, 22.848], labels: ['Philip II'] }",
+        "caption": "Philip II of Macedon marches south. Athens and Thebes lead an alliance against him.",
+        "source": "src-wp",
+        "consequence": false
       },
       {
-        "span": "-337",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Philip then imposed a settlement, the League of Corinth, and Macedonian dominance in Greece began.",
+        "span": "0338 BCE",
+        "action": "marker.pin { at: [38.495, 22.8475], label: 'Chaeronea' }",
+        "caption": "At Chaeronea their line breaks and they flee.",
         "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "0337 BCE",
+        "action": "marker.pin { at: [37.906, 22.88], label: 'Corinth' }",
+        "caption": "Philip makes the Greek cities join a league under his lead.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

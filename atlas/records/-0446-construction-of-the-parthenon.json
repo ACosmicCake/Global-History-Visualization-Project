@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s49",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0446-construction-of-the-parthenon",
   "kind": "event",
   "title": "Construction of the Parthenon",
@@ -167,24 +167,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-446",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Athens began building the Parthenon on the Acropolis in 447 BCE under Pericles, with Iktinos and Kallikrates as architects and Phidias overseeing the sculpture.",
-        "source": "src-whe-parthenon"
+        "span": "0447 BCE",
+        "action": "marker.pin { at: [37.9715, 23.72662], label: 'Acropolis' }",
+        "caption": "Under Pericles Athens begins to build the Parthenon. Iktinos and Kallikrates are the architects.",
+        "source": "src-whe-parthenon",
+        "consequence": false
       },
       {
-        "span": "-431",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The building period is given as 447–438 BCE, with decoration finished in 432 BCE.",
+        "span": "0445 BCE",
+        "action": "flow.arcs { from: [37.4, 25.27, 39.1, 26.55, 36.4, 28.2, 40.8, 24.7], to: [37.97, 23.73], labels: ['Money of the league'] }",
+        "caption": "Money from the allies in the Delian League pays for it.",
         "source": "src-whe-parthenon",
+        "consequence": false
+      },
+      {
+        "span": "0438 BCE",
+        "action": "numbers.counter { value: 9, unit: years for the building, lat: 37.97, lon: 23.73 }",
+        "caption": "In 438 BCE the building stands.",
+        "source": "src-livius-athens",
+        "consequence": false
+      },
+      {
+        "span": "0432 BCE",
+        "action": "pulse { lat: 37.9715, lon: 23.7266, radius_km: 1, label: 'Phidias' }",
+        "caption": "Under Phidias sculptors decorate it until 432 BCE.",
+        "source": "src-ebsco-parthenon",
         "consequence": true
       }
     ],

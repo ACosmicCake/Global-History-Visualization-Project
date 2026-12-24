@@ -1,7 +1,7 @@
 {
   "id": "-129ka-eemian-interglacial",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "period",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Least sure of the pin: the Eemian was global, and NEEM is only the Eemian ice-core site named by the University of Copenhagen, so uncertainty is 5000 km. The id says 129 ka but the opened pages give 130,000-115,000 and 128,000-116,000 years. The temperature and sea-level figures come from the 2013 University of Washington news report. The phrase \"interglacial before the present one\" is my reading of \"last interglacial period\" in the Muhs title.",
   "author": "historian-agent:o-s67",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:35:45.509Z",
   "changelog": [
     {
@@ -126,23 +126,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-130000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Eemian was the interglacial before the present one, lasting from about 130,000 to 115,000 years ago.",
-        "source": "src-muhs2002"
+        "span": "c. 130,000 years ago",
+        "action": "pulse { lat: 60, lon: -20, radius_km: 4500, label: 'Warm again' }",
+        "caption": "An ice age ends. The last warm period before our own begins.",
+        "source": "src-muhs2002",
+        "consequence": false
       },
       {
-        "span": "-115000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Dating of corals on stable coastlines shows sea level at least as high as today from about 128,000 to 116,000 years ago.",
+        "span": "c. 126,000 years ago",
+        "action": "marker.pin { at: [77.45, -51.06], label: 'NEEM' }",
+        "caption": "A core of ice shows that northern Greenland was then about 8 degrees warmer than now.",
+        "source": "src-neem",
+        "consequence": false
+      },
+      {
+        "span": "c. 122,000 years ago",
+        "action": "numbers.counter { range: [4, 8], unit: metres of higher sea, about, lat: 25, lon: -80 }",
+        "caption": "Corals on old shores show how high the sea stood.",
+        "source": "src-uw2013",
+        "consequence": false
+      },
+      {
+        "span": "c. 115,000 years ago",
+        "action": "pulse { lat: 65, lon: -70, radius_km: 2200, label: 'The cold returns' }",
+        "caption": "About 115,000 years ago it ends.",
         "source": "src-muhs2002",
         "consequence": true
       }

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s99",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0500-chinese-cast-iron-blast-furnace",
   "kind": "process",
   "title": "Cast iron smelting in ancient China",
@@ -126,23 +126,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-499",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Chinese ironworkers were casting iron by the 5th century BC or earlier, and cast iron was used widely in farming, warfare and crafts.",
-        "source": "src-pku-castiron"
+        "span": "0500 BCE",
+        "action": "marker.pin { at: [34.46031, 113.02803], label: 'Dengfeng' }",
+        "caption": "In China workers melt iron until it is liquid and pour it into moulds.",
+        "source": "src-pku-castiron",
+        "consequence": false
       },
       {
-        "span": "-400",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "A forced air blast, furnace design and the bronze-casting tradition lay behind the shift from bloomery iron to cast iron.",
+        "span": "0450 BCE",
+        "action": "pulse { lat: 34.5, lon: 113, radius_km: 250, label: 'Strong blast of air' }",
+        "caption": "It takes a furnace with a strong blast of air. Long practice with bronze helps.",
+        "source": "src-cam-castiron",
+        "consequence": false
+      },
+      {
+        "span": "0300 BCE",
+        "action": "region.fill { lat: 35, lon: 112, radius_km: 700, label: 'Tools and weapons' }",
+        "caption": "Farmers, soldiers and craftsmen use cast iron everywhere.",
         "source": "src-pku-castiron",
         "consequence": true
       }

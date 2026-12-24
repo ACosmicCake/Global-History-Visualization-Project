@@ -1,7 +1,7 @@
 {
   "id": "1219-mongol-invasion-of-khwarezmia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -181,7 +181,7 @@
   ],
   "reviewer_note": "Attributed casualty claims (Iranica): Herat 1,600,000 (Sayfi) to 2,400,000 (Juzjani); Marv over 1,300,000 (Jovayni); Nishapur 1,747,000 (Sayfi); Iranica says these cannot be taken literally. No path animation: dates for Otrar, Samarkand, Urgench and Merv were not confirmed on opened pages. Iranica dates the Otrar caravan killing to 1218, so 1219 is the invasion, not the pretext. Samarkand fall date not confirmed; not claimed.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:25.090Z",
   "changelog": [
     {
@@ -193,24 +193,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
+        "span": "1218",
+        "action": "marker.pin { at: [42.85148, 68.30297], label: 'Otrar' }",
+        "caption": "The governor of Otrar kills merchants who came under the protection of the Mongols.",
+        "source": "src-iranica-otrar",
+        "consequence": false
+      },
+      {
         "span": "1219",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After the governor of Otrar killed a Mongol-sponsored merchant caravan, Chinggis Khan invaded the Khwarazmian empire in 1219.",
-        "source": "src-iranica-cengiz"
+        "action": "flow.arcs { from: [47.2, 102.8], to: [42.85, 68.3], labels: ['Chinggis Khan'] }",
+        "caption": "In 1219 Chinggis Khan invades.",
+        "source": "src-iranica-cengiz",
+        "consequence": false
+      },
+      {
+        "span": "1220",
+        "action": "route.draw { points: [42.85, 68.3, 39.77, 64.43, 39.65, 66.98, 36.6, 61.8, 36.2, 58.8], labels: ['Otrar', 'Bukhara', 'Samarkand', '', 'Khorasan'] }",
+        "caption": "Bukhara falls in February 1220, then Samarkand. His son Tolui lays waste to Khorasan.",
+        "source": "src-iranica-bukhara3",
+        "consequence": false
       },
       {
         "span": "1221",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Bukhara fell on 10 February 1220, Samarkand followed, and Tolui devastated Khorasan; the empire was overthrown.",
-        "source": "src-iranica-cengiz",
+        "action": "pulse { lat: 39, lon: 62, radius_km: 900, label: 'An empire destroyed' }",
+        "caption": "The empire is gone. Old writers speak of millions of dead, but these numbers cannot be trusted.",
+        "source": "src-iranica-mongols",
         "consequence": true
       }
     ],

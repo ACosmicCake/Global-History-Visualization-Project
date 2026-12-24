@@ -1,7 +1,7 @@
 {
   "id": "0410-sack-of-rome-by-alaric",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -82,21 +82,28 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 24,
     "beats": [
       {
-        "span": "410-08",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "In August 410, Alaric's Visigoths enter Rome through the Salarian Gate and plunder it for three days.",
+        "span": "0410-08-24",
+        "action": "marker.pin { at: [41.8902, 12.4922], label: 'Rome' }",
+        "caption": "After a long siege the Visigoths under Alaric enter Rome through the Salarian Gate.",
         "source": "src-procopius-vandal-1a",
         "consequence": false
       },
       {
-        "span": "410",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "The fall of the ancient capital shocks the Mediterranean world and inspires Augustine's City of God.",
+        "span": "0410-08-27",
+        "action": "numbers.counter { value: 3, unit: days of plunder, lat: 41.89, lon: 12.49 }",
+        "caption": "No foreign enemy has taken the city for eight centuries.",
+        "source": "src-whe-sack-410",
+        "consequence": false
+      },
+      {
+        "span": "0411",
+        "action": "pulse { lat: 38, lon: 14, radius_km: 2000, label: 'Shock' }",
+        "caption": "The Roman world is shaken. Augustine writes his City of God.",
         "source": "src-dir-honorius",
         "consequence": true
       }
@@ -171,7 +178,7 @@
   ],
   "reviewer_note": "Least sure of the disputed accounts of entry at the Salarian Gate, whether opened by Gothic sympathizers or treason from within as debated between Procopius and later chroniclers.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:33.505Z",
   "changelog": [
     {
@@ -183,6 +190,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

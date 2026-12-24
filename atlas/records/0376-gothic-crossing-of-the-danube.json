@@ -1,7 +1,7 @@
 {
   "id": "0376-gothic-crossing-of-the-danube",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -81,22 +81,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "376",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "In 376, thousands of Gothic refugees cross the lower Danube into Roman Thrace with imperial permission.",
+        "span": "0376",
+        "action": "marker.pin { at: [44.1171, 27.26056], label: 'Durostorum' }",
+        "caption": "Goths who flee from the Huns stand on the Danube. They ask Rome to let them in.",
         "source": "src-ut-gothic-online",
         "consequence": false
       },
       {
-        "span": "377",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Roman mistreatment and food extortion trigger open Gothic revolt across Thrace.",
+        "span": "0376",
+        "action": "flow.arcs { from: [45.2, 27.5], to: [43.3, 26.5], labels: ['Thrace'] }",
+        "caption": "The emperor agrees, and thousands cross into Thrace.",
+        "source": "src-ut-gothic-online",
+        "consequence": false
+      },
+      {
+        "span": "0377",
+        "action": "pulse { lat: 43, lon: 26.5, radius_km: 200, label: 'Hunger and revolt' }",
+        "caption": "Roman officers cheat them and let them go hungry. The Goths take up arms.",
         "source": "src-dir-valens",
+        "consequence": false
+      },
+      {
+        "span": "0378",
+        "action": "marker.pin { at: [41.677, 26.556], label: 'Adrianople' }",
+        "caption": "A year later they destroy a Roman army at Adrianople.",
+        "source": "src-ammianus-31",
         "consequence": true
       }
     ]
@@ -170,7 +184,7 @@
   ],
   "reviewer_note": "Least sure of the exact stretch of the lower Danube where Fritigern's crossing was concentrated; Durostorum (Silistra) is the principal fortress and crossing hub cited, but crossings occurred at several points.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:32.948Z",
   "changelog": [
     {
@@ -182,6 +196,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }
