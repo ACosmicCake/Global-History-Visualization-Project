@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "id": "1909-haber-bosch-ammonia-synthesis",
   "kind": "event",
-  "title": "Haber-Bosch ammonia synthesis",
-  "summary": "In 1909 Fritz Haber, with the help of Robert Le Rossignol, produced ammonia from hydrogen and nitrogen at the Technische Hochschule in Karlsruhe. At BASF, Carl Bosch scaled up the laboratory process, and the Nobel Prize site records that the Oppau nitrogen works opened in 1913 to supply fertilizers. The Science History Institute notes that Germany, whose nitrate supply was cut off by Britain in the First World War, relied on such nitrogen for agriculture and explosives.",
+  "title": "Haber-Bosch process",
+  "summary": "In 1909 Fritz Haber made ammonia from hydrogen and the nitrogen of the air at Karlsruhe. Carl Bosch turned the experiment into an industry, and in 1913 the first works opened at Oppau. It made fertilizer without limit, and explosives too. About half of humanity now eats food grown with nitrogen fixed this way.",
   "when": {
     "start": {
       "year": 1909
@@ -47,8 +46,12 @@
     },
     "uncertainty_km": 10,
     "coordinate_sources": [
-      "src-geonames-karlsruhe"
-    ]
+      "src-geonames-karlsruhe",
+      "src-oppau-geo"
+    ],
+    "historical_geography_source": "src-nobel-bosch-1931",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "europe"
@@ -63,15 +66,28 @@
     "justification": "The Nobel Prize site says Carl Bosch's methods provided practically every country with nitrogen fertilizers, and the Science History Institute links the process to agricultural fertilizer and explosives."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions chemical warfare, an industrial disaster and a suicide.",
   "related": [
     {
       "id": "1914-world-war-i",
       "type": "related",
-      "because": "The Haber-Bosch process supplied Germany with synthetic ammonia for nitric acid and munitions after the British naval blockade cut off Chilean saltpetre imports."
+      "because": "The process supplied Germany with ammonia for explosives after the blockade cut off Chilean nitrate."
     },
     {
-      "id": "1760-industrial-revolution",
+      "id": "1879-war-of-the-pacific",
+      "type": "related"
+    },
+    {
+      "id": "1960-global-green-revolution",
+      "type": "caused",
+      "because": "The new wheat and rice needed cheap nitrogen that only this process could supply."
+    },
+    {
+      "id": "1800-world-population-growth",
+      "type": "related"
+    },
+    {
+      "id": "1925-06-17-geneva-gas-protocol",
       "type": "related"
     },
     {
@@ -79,30 +95,105 @@
       "type": "related"
     },
     {
-      "id": "1900-planck-quantum-theory",
-      "type": "contemporary"
-    },
-    {
-      "id": "person-albert-einstein",
-      "type": "contemporary"
+      "id": "1760-industrial-revolution",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 115,
     "beats": [
       {
+        "span": "1851",
+        "action": "flow.arcs { from: [-13.651419, -76.400938], to: [51.50853, -0.12574], labels: ['Guano to England'] }",
+        "caption": "Hungry fields need nitrogen. Ships carry seabird droppings from Peru, over 200,000 tons to England in one year.",
+        "source": "src-sciencehistory-dirty-business",
+        "consequence": false
+      },
+      {
+        "span": "1883",
+        "action": "flow.arcs { from: [-23.646389, -70.398056], to: [51.50853, -0.12574, 53.55, 9.99], labels: ['', Germany] }",
+        "caption": "Chile wins the desert nitrate fields in war, and becomes the chief supplier of fertilizer and of the raw stuff of explosives.",
+        "source": "src-sciencehistory-dirty-business",
+        "consequence": false
+      },
+      {
         "span": "1909",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "In Karlsruhe, Fritz Haber and Robert Le Rossignol synthesize ammonia directly from nitrogen and hydrogen in a high-pressure laboratory device.",
-        "source": "src-sciencehistory-dirty-business"
+        "action": "marker.pin { at: [49.00937, 8.40444], label: 'Karlsruhe' }",
+        "caption": "In Karlsruhe Fritz Haber and Robert Le Rossignol make ammonia out of hydrogen and the nitrogen in the air.",
+        "source": "src-sciencehistory-dirty-business",
+        "consequence": false
+      },
+      {
+        "span": "1910",
+        "action": "numbers.counter { range: [150, 200], unit: atmospheres of pressure at about 500 °C, lat: 49.00937, lon: 8.40444, alt: 0.4 }",
+        "caption": "The trick is great heat, crushing pressure and a catalyst. The first factory reactors burst, until Carl Bosch gives them a new lining.",
+        "source": "src-basf-pdf",
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1913",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Carl Bosch and BASF open the Oppau ammonia works, launching industrial nitrogen fixation and modern synthetic fertilizer manufacture.",
+        "action": "flow.arcs { from: [49.00937, 8.40444], to: [49.5186, 8.3992], labels: ['Oppau works'], alt: 0.15 }",
+        "caption": "The Oppau works open on the Rhine, and air becomes fertilizer.",
         "source": "src-nobel-bosch-1931",
+        "consequence": false
+      },
+      {
+        "span": "1914",
+        "action": "polity.show { names: [German Empire], as_of: 1915, keep: 0 }",
+        "caption": "War comes, and the British navy cuts Germany off from Chile. The new ammonia now goes into shells as well as soil.",
+        "source": "src-sciencehistory-dirty-business",
+        "consequence": false
+      },
+      {
+        "span": "1915-04-22",
+        "action": "marker.pin { at: [50.8513, 2.8857], label: Ypres }",
+        "caption": "Haber turns to weapons. At Ypres he organises the first chlorine attack of the war. Days later his wife, the chemist Clara Immerwahr, takes her own life.",
+        "source": "src-immerwahr",
+        "consequence": false
+      },
+      {
+        "span": "1921-09-21",
+        "action": "pulse { lat: 49.5186, lon: 8.3992, radius_km: 60, label: 'Oppau explosion', keep: 0 }",
+        "caption": "A silo of fertilizer explodes at Oppau. More than 500 people die, and a thousand buildings are gone.",
+        "source": "src-basf-oppau",
+        "consequence": false
+      },
+      {
+        "span": "1933",
+        "action": "flow.arcs { from: [52.52437, 13.41053], to: [52.2053, 0.1218, 47.5584, 7.5733], labels: [Cambridge, Basel] }",
+        "caption": "Nazi race laws force out most of Haber’s staff, and he resigns. He dies in exile within a year.",
+        "source": "src-nobel-haber",
+        "consequence": false
+      },
+      {
+        "span": "1970",
+        "action": "flow.arcs { from: [49.5186, 8.3992], to: [39, -95, 23, -102, 30.9, 75.4, 34, 112, -10, -52], labels: ['', Mexico, Punjab, China, Brazil] }",
+        "caption": "The process spreads across the world. New wheat and rice drink up its nitrogen, and output grows eightfold in twenty years.",
+        "source": "src-e360",
+        "consequence": false
+      },
+      {
+        "span": "2008",
+        "action": "numbers.counter { value: 48, unit: per cent of humanity fed by it, prefix: about, lat: 25, lon: 80, alt: 1.6 }",
+        "caption": "Nearly half the people on Earth now live on food grown with nitrogen taken from the air.",
+        "source": "src-owid",
+        "consequence": false
+      },
+      {
+        "span": "2008",
+        "action": "region.fill { lat: 28.6, lon: -91, radius_km: 230, label: 'Gulf dead zone' }",
+        "caption": "Most of it never reaches a plate. It runs down rivers and starves the sea of oxygen, here off the Mississippi and in some 400 other places.",
+        "source": "src-e360",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "chart.bars { labels: ['Fertilizer', 'Plastics, explosives and other uses'], values: [70, 30], unit: per cent of ammonia, lat: 30, lon: 60, alt: 1.8 }",
+        "caption": "The reaction Haber found still feeds the world, and takes about 2 per cent of its energy to do it.",
+        "source": "src-iea",
         "consequence": true
       }
     ]
@@ -140,7 +231,8 @@
         "summary",
         "where",
         "animation"
-      ]
+      ],
+      "author": null
     },
     {
       "id": "src-geonames-karlsruhe",
@@ -153,18 +245,303 @@
       "supports": [
         "where",
         "where.coordinate_sources"
+      ],
+      "author": null,
+      "date_published": "n.d."
+    },
+    {
+      "id": "src-owid",
+      "url": "https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed",
+      "title": "How many people does synthetic fertilizer feed?",
+      "publisher": "Our World in Data",
+      "author": "Hannah Ritchie",
+      "date_published": "2017-11-07",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nobel-haber",
+      "url": "https://www.nobelprize.org/prizes/chemistry/1918/haber/biographical/",
+      "title": "Fritz Haber – Biographical",
+      "publisher": "Nobel Prize Outreach",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-immerwahr",
+      "url": "https://www.sciencehistory.org/distillations/magazine/casualty-of-war",
+      "title": "Casualty of War",
+      "publisher": "Science History Institute (Distillations)",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-basf-oppau",
+      "url": "https://www.basf.com/global/en/who-we-are/history/Oppau1921.html",
+      "title": "100th anniversary of the Oppau explosion",
+      "publisher": "BASF",
+      "author": null,
+      "date_published": "2021",
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iea",
+      "url": "https://www.iea.org/reports/ammonia-technology-roadmap/executive-summary",
+      "title": "Ammonia Technology Roadmap: Executive Summary",
+      "publisher": "International Energy Agency",
+      "author": null,
+      "date_published": "2021",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-smithsonian",
+      "url": "https://www.smithsonianmag.com/history/fritz-habers-experiments-in-life-and-death-114161301/",
+      "title": "Fritz Haber’s Experiments in Life and Death",
+      "publisher": "Smithsonian Magazine",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-basf-pdf",
+      "url": "https://basf.com/global/documents/en/news-and-media/science-around-us/fertilizer-out-of-thin-air/BASF_Science_around_us_Ammonia_synthesis.pdf",
+      "title": "Fertilizer out of thin air (Science around us)",
+      "publisher": "BASF",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-e360",
+      "url": "https://e360.yale.edu/features/the_nitrogen_fix_breaking_a_costly_addiction",
+      "title": "The Nitrogen Fix: Breaking a Costly Addiction",
+      "publisher": "Yale Environment 360",
+      "author": "Fred Pearce",
+      "date_published": "2009-11-05",
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-oppau-geo",
+      "url": "https://bamwor.com/en/countries/germany/cities/oppau",
+      "title": "Oppau, Germany",
+      "publisher": "Bamwor",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-04: removed 'half the world's population' and 'massive global population growth', neither stated on an opened page. Karlsruhe is on the Nobel Bosch biography; the 1909 Haber and Le Rossignol detail on the Science History Institute article. The British naval blockade of Chilean nitrates in the First World War is on the Science History Institute article.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "reviewer_note": "Least sure of the share of people fed, which rests on models of harvests without fertilizer, and of the deaths at Ypres, for which sources differ widely, so no figure is given. The pull of the process on Germany’s ability to keep fighting is a common judgement, not a measured fact.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:35.920Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "The air is full of nitrogen, but crops cannot use it in that form. Fritz Haber and Carl Bosch found out how to turn it into ammonia by the ton. Their process freed farming from guano and desert salts, kept Germany fighting in the First World War, and today feeds about half the people alive. It also pollutes rivers and seas.",
+  "what": "Crops need nitrogen, and in the 19th century farmers in Europe began to buy it from the other side of the world. Seabird droppings, guano, had piled up to 150 feet deep in places on Peru’s Chincha Islands, and England imported over 200,000 tons in 1851. After that came sodium nitrate from the Atacama Desert. Chile won most of the nitrate fields in the war of 1879 to 1883 and became the main supplier to the world’s farms and gunpowder makers.\n\nStores run out, and in the 1890s the chemist William Crookes warned of a coming food crisis. In 1909 Fritz Haber, with Robert Le Rossignol, combined hydrogen and nitrogen into ammonia at the technical college in Karlsruhe. The company BASF, which paid for the work, gave Carl Bosch the task of making it on a large scale. Alwin Mittasch found a cheap, efficient catalyst. The works at Oppau on the Rhine opened in 1913.\n\nA year later Germany was at war, and the British navy cut off Chilean nitrate. Synthetic ammonia filled the gap for farms and for explosives. Haber went further and organised the chlorine attack at Ypres in April 1915. His wife, the chemist Clara Immerwahr, killed herself days afterwards. No letter survives to say why. Haber received the Nobel Prize in Chemistry for 1918.\n\nOn 21 September 1921 a silo of fertilizer at Oppau blew up and killed more than 500 people. The works were making ammonia again within 11 weeks. After the war the process spread around the world. World output of nitrogen fertilizer rose about eightfold between the 1960s and the 1980s. In 1933 Nazi race laws forced out most of his staff. Haber resigned, left Germany and died in Basel the next January.",
+  "how": "Plants take up nitrogen mainly as nitrate or ammonia, so the endless supply in the air is no use to them until it has been changed. Haber showed that hydrogen and nitrogen will join into ammonia at about 500 °C and some 150 to 200 atmospheres of pressure, if they pass over the right catalyst.\n\nWhat worked on a laboratory bench was hard to build. The first reactors burst. Hot hydrogen under pressure pulled the carbon out of the steel and left it soft and brittle. Bosch lined the vessels with a thin layer of soft iron and drilled holes through the outer wall, so that the hydrogen that got through could escape. The nitrogen cost nothing. The hydrogen came at first from steam passed over glowing coke, and today comes mostly from natural gas.\n\nThe same molecule leads two ways. Ammonia can be made into fertilizer, or into nitric acid and from there into explosives. That is why the works mattered as much to generals as to farmers.\n\nFrom the 1960s the green revolution brought new crop varieties to poorer countries along with heavy doses of cheap nitrogen, and harvests grew. Much of the nitrogen never reaches a plate, though. One count found that of 80 million tons spread each year only 17 million ended up in food. The rest seeps into water and air, where it feeds algae that use up the oxygen of coastal seas.",
+  "why_it_matters": "Few inventions have changed the number of people on Earth so directly. Studies estimate that about 40 to 48 per cent of the world’s population in the first decade of this century was fed by nitrogen from this process, and that harvests would be about half as large without it. It also joined farming to fossil fuel: making ammonia takes about 2 per cent of the world’s final energy and gives off some 450 million tonnes of carbon dioxide a year. Fertilizer that washes off the land has helped to create more than 400 dead zones in the sea. The story of Haber himself, who fed millions and pioneered gas warfare, is often used to ask what scientists owe to the world. Without the process, Germany would probably have run short of explosives early in the First World War, and the great rise in population of the 20th century could hardly have been fed.",
+  "who": [
+    {
+      "name": "Fritz Haber",
+      "role": "chemist who first made ammonia this way",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Robert Le Rossignol",
+      "role": "his colleague in the experiment of 1909",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Carl Bosch",
+      "role": "engineer and chemist who built the industrial process",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Alwin Mittasch",
+      "role": "found the cheap catalyst",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Clara Immerwahr",
+      "role": "chemist, married to Haber",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "BASF",
+      "role": "company that paid for the work and ran the plant",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Vaclav Smil, historian of energy and food",
+      "account": "Without nitrogen fertilizer harvests would be about half their present size, so some 40 per cent of the people alive in 2000 depended on it.",
+      "sources": [
+        "src-owid"
+      ]
+    },
+    {
+      "holder": "Fred Pearce, environment writer",
+      "account": "Farming is hooked on nitrogen it mostly wastes, and the waste is choking rivers and seas.",
+      "sources": [
+        "src-e360"
+      ]
+    },
+    {
+      "holder": "Smithsonian Magazine on Haber",
+      "account": "He personified the extremes of invention in the 20th century, as the man behind both cheap fertilizer and gas warfare.",
+      "sources": [
+        "src-smithsonian"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "share_fed",
+      "label": "Share of the world fed by synthetic nitrogen",
+      "low": 40,
+      "high": 48,
+      "unit": "per cent",
+      "estimate": true,
+      "as_of": "2000–2008",
+      "source": "src-owid",
+      "note": "Smil gives 40 and Erisman 44 per cent for 2000; Erisman gives 48 per cent for 2008."
+    },
+    {
+      "field": "energy",
+      "label": "Share of the world’s final energy used to make ammonia",
+      "low": 2,
+      "high": 2,
+      "unit": "per cent (about)",
+      "estimate": true,
+      "as_of": "about 2020",
+      "source": "src-iea",
+      "note": "8.6 exajoules a year, of which about 40 per cent is raw material."
+    },
+    {
+      "field": "oppau_deaths",
+      "label": "People killed in the Oppau explosion",
+      "low": 500,
+      "high": 500,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "21 September 1921",
+      "source": "src-basf-oppau",
+      "note": "BASF says more than 500 and gives no exact count."
+    },
+    {
+      "field": "dead_zones",
+      "label": "Dead zones counted in the sea",
+      "low": 400,
+      "high": 400,
+      "unit": "zones (more than 400)",
+      "estimate": true,
+      "as_of": "2008",
+      "source": "src-e360",
+      "note": "The source says more than 400."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "High-pressure steel reactor for making ammonia, built by BASF in 1921, now in Karlsruhe (photograph, 2009)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Ammoniak_Reaktor_BASF.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ammoniak_Reaktor_BASF.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Drahkrub / Own work, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Haber process",
+      "language": "en",
+      "transliteration": null,
+      "period": "modern"
+    },
+    {
+      "name": "Haber-Bosch-Verfahren",
+      "language": "de",
+      "transliteration": null,
+      "period": "modern"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "science"
+  ],
+  "parent_reconciliation": null,
+  "provisional": false
 }

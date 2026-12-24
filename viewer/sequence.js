@@ -188,6 +188,8 @@
     if (filmOn) return;
     const now = performance.now(), t = reduced ? 0 : Math.max(ms ?? flightTime(ctx, lat, lng), landing + 80 - now);
     landing = now + t; ctx.globe.pointOfView({ lat, lng, altitude }, t);
+    // arrows drawn for a view from much higher up would cross this one as thick beams
+    for (const g of marks) if (g.userData.alt > altitude * 2.2) g.visible = false;
   };
   // a counter keeps the decimals its record gives (13.8, not 14)
   const decimals = n => Math.min(3, (String(n).split('.')[1] || '').length);
@@ -571,7 +573,7 @@
     const many = pairs(params.from), from = many[0] || { lat: home.lat, lon: home.lng }, gather = name === 'flow.arcs' && many.length > 1, to = pairs(params.at || params.points || params.to);
     if (!to.length) return done ? null : wait(dur);
     const g = pinTo(null), view = frameOf(ctx, name === 'flow.arcs' ? [from, ...many, ...to] : to, params.alt), size = clamp(view.alt * 0.9, 0.35, 1.3);   // drawn finer the closer the camera
-    marks.push(g);
+    marks.push(g); g.userData.alt = view.alt;
     const arcs = name === 'flow.arcs', route = name === 'route.draw', legs = gather ? many.map(p => leg(ctx, p, to[0], color, g, 0.16, size)) : arcs ? to.map(p => leg(ctx, from, p, color, g, 0.16, size)) : route ? to.slice(1).map((p, i) => leg(ctx, to[i], p, color, g, 0.05, size)) : [];
     if (arcs) (gather ? many : [from]).forEach(p => dot(ctx, p, color, g, size));
     const n = to.length, reached = new Set(), reach = i => { if (reached.has(i)) return; reached.add(i); dot(ctx, to[i], color, g, size); tag(ctx, to[i].lat, to[i].lon, labels[i]); };
