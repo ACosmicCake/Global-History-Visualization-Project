@@ -1,7 +1,7 @@
 {
   "id": "-2499-indus-script",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Least sure of the pin and span: the script is spread over a region of about a million square kilometres, so the Mohenjo-daro pin carries a 600 km uncertainty, and the dates come from one museum object plus a general chapter. Sign-count estimates range from about 400 to hundreds more depending on counting method.",
   "author": "historian-agent:o-s6",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:55:51.541Z",
   "changelog": [
     {
@@ -145,23 +145,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-2499",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Indus or Harappan script is a set of about 400 mostly pictographic signs, used on stamp seals, tablets and other objects of the Indus civilization in the…",
-        "source": "src-penn"
+        "span": "2499 BCE",
+        "action": "marker.pin { at: [27.329, 68.139], label: 'Mohenjo-daro' }",
+        "caption": "In the cities of the Indus people press small seals with signs into clay.",
+        "source": "src-penn",
+        "consequence": false
       },
       {
-        "span": "-1999",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Inscriptions are very short, no bilingual text has been found, and the language is unknown, so the script remains undeciphered despite many proposed readings.",
+        "span": "2400 BCE",
+        "action": "numbers.counter { value: 400, unit: signs, about, lat: 28, lon: 70 }",
+        "caption": "The signs are mostly little pictures. The texts are very short.",
+        "source": "src-penn",
+        "consequence": false
+      },
+      {
+        "span": "2000 BCE",
+        "action": "region.fill { lat: 28.5, lon: 71, radius_km: 650, label: 'Indus civilization' }",
+        "caption": "The language is unknown, and no text in two languages has been found.",
+        "source": "src-penn",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 28, lon: 70, radius_km: 900, label: 'Still unread' }",
+        "caption": "Many people have tried to read the script. No one has succeeded.",
         "source": "src-penn",
         "consequence": true
       }

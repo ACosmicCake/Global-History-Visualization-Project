@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1813-battle-of-leipzig",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Pin is the Leipzig city point from Nomisma, a proxy; the battlefield spread around the city. Casualty figure is a minimum ('at least 90,000') from Deutschlandmuseum.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:19.030Z",
   "changelog": [
     {
@@ -125,23 +125,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1813",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Battle of the Nations at Leipzig, fought 16–19 October 1813, set France and its Confederation of the Rhine allies against the armies of Austria, Prussia and Russia…",
-        "source": "src-dm"
+        "span": "1813-10-16",
+        "action": "flow.arcs { from: [52.52, 13.4, 50.08, 14.43, 52.2, 21, 53.5, 12.5], to: [51.333, 12.383], labels: ['Coalition armies'] }",
+        "caption": "Austria, Prussia, Russia and Sweden close in on Napoleon at Leipzig.",
+        "source": "src-dm",
+        "consequence": false
       },
       {
-        "span": "1813",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The coalition won; at least 90,000 soldiers were killed or wounded, French forces retreated behind the Rhine, and the Confederation of the Rhine collapsed.",
+        "span": "1813-10-18",
+        "action": "numbers.counter { value: 90000, unit: killed or wounded, at least, lat: 51.33, lon: 12.38 }",
+        "caption": "They fight for four days, from 16 to 19 October.",
+        "source": "src-dm",
+        "consequence": false
+      },
+      {
+        "span": "1813-11",
+        "action": "flow.arcs { from: [51.33, 12.38], to: [50, 8.27], labels: ['Behind the Rhine'] }",
+        "caption": "Napoleon loses. His army goes back over the Rhine, and his alliance of German states falls apart.",
         "source": "src-dm",
         "consequence": true
       }

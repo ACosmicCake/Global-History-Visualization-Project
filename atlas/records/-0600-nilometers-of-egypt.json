@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0600-nilometers-of-egypt",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Least sure of the date: the id suggests c. 600 BCE, but the opened sources give a Middle Kingdom attribution (EBSCO, unverified) and a third-century BCE example; I dated from their wording. The pin at Elephantine follows EBSCO's list of oldest finds; the place of the earliest nilometer is uncertain.",
   "author": "historian-agent:o-s95",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:41:13.935Z",
   "changelog": [
     {
@@ -128,23 +128,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-1970",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Nilometers were wells, staircases or rock-cut gauges used to measure the Nile's annual flood, which signalled the harvest and helped set taxes.",
-        "source": "src-ebsco-energy"
+        "span": "1950 BCE",
+        "action": "marker.pin { at: [24.09, 32.89], label: 'Elephantine' }",
+        "caption": "The Nile floods every year, and Egyptians measure how high it comes. One source credits the first gauge to King Sesostris I.",
+        "source": "src-ebsco-energy",
+        "consequence": false
       },
       {
-        "span": "-1926",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "EBSCO credits Sesostris I, who ruled 1971-1926 BCE, with the first, and National Geographic dates one at Thmuis to the third century BCE; fewer than two dozen are…",
+        "span": "0250 BCE",
+        "action": "marker.pin { at: [30.94, 31.51], label: 'Thmuis' }",
+        "caption": "Some gauges are wells, some are stairs, some are marks cut in rock. One at Thmuis dates from the third century BCE.",
+        "source": "src-ebsco-energy",
+        "consequence": false
+      },
+      {
+        "span": "0100 BCE",
+        "action": "route.draw { points: [24.09, 32.89, 25.7, 32.64, 27.2, 31.1, 30.04, 31.24, 30.94, 31.51], labels: ['', '', 'The Nile', '', ''] }",
+        "caption": "The height of the flood tells what the harvest will be, and what taxes the farmers can pay.",
         "source": "src-ebsco-energy",
         "consequence": true
       }

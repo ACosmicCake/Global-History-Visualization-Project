@@ -1,7 +1,7 @@
 {
   "id": "1914-06-28-assassination-of-archduke-franz-ferdinand",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Pin is the Latin Bridge, which the museum page names as the area of the fatal shots; the exact street corner is not stated on the opened pages. Least sure of the polity name for the place, which the opened pages do not give.",
   "author": "historian-agent:o-s50",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:40:16.379Z",
   "changelog": [
     {
@@ -135,23 +135,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1914-06-28",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 28 June 1914 Archduke Franz Ferdinand, the Austro-Hungarian heir apparent, and his wife Sophie, Duchess of Hohenberg, were assassinated in Sarajevo after an earlier attempt on the…",
-        "source": "src-hgm"
+        "action": "marker.pin { at: [43.8576, 18.4289], label: 'Sarajevo' }",
+        "caption": "Franz Ferdinand, heir to Austria-Hungary, visits Sarajevo with his wife Sophie. A first attack fails.",
+        "source": "src-hgm",
+        "consequence": false
       },
       {
-        "span": "1914",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The killing triggered a diplomatic crisis, an ultimatum to Serbia, and ultimately the First World War.",
+        "span": "1914-06-28",
+        "action": "pulse { lat: 43.858, lon: 18.429, radius_km: 3, label: 'Gavrilo Princip' }",
+        "caption": "Then Gavrilo Princip shoots them both.",
+        "source": "src-hgm",
+        "consequence": false
+      },
+      {
+        "span": "1914-07",
+        "action": "flow.arcs { from: [48.21, 16.37], to: [44.8, 20.46], labels: ['Ultimatum'] }",
+        "caption": "Austria-Hungary sends Serbia an ultimatum.",
+        "source": "src-hgm",
+        "consequence": false
+      },
+      {
+        "span": "1914-08",
+        "action": "pulse { lat: 48, lon: 15, radius_km: 1700, label: 'World war' }",
+        "caption": "The crisis grows into the First World War.",
         "source": "src-hgm",
         "consequence": true
       }

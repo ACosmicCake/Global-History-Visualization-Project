@@ -1,7 +1,7 @@
 {
   "id": "1798-napoleons-egyptian-expedition",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -132,22 +132,37 @@
   ],
   "reviewer_note": "Least sure of: whether to anchor the pin at Cairo (headquarters of Bonaparte and the Institut d'Égypte) or Alexandria (landing and surrender site). Coordinates are modern central Cairo from Wikidata.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1798",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1798 General Napoleon Bonaparte led a French military expedition to Egypt to secure French influence in the eastern Mediterranean and disrupt British access to India.",
-        "source": "src-nam-egypt"
+        "action": "route.draw { points: [43.12, 5.93, 35.9, 14.5, 31.2, 29.9, 30.044, 31.236], labels: ['France', '', 'Egypt', 'Cairo'] }",
+        "caption": "Napoleon Bonaparte takes a French army to Egypt. He wants to cut Britain off from India.",
+        "source": "src-nam-egypt",
+        "consequence": false
+      },
+      {
+        "span": "1799",
+        "action": "marker.pin { at: [31.4, 30.42], label: 'Rosetta Stone' }",
+        "caption": "Scholars travel with the army. The French find a stone with one text in three scripts.",
+        "source": "src-nam-egypt",
+        "consequence": false
       },
       {
         "span": "1801",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Although French forces evacuated in 1801 following British and Ottoman victories, the expedition's accompanying commission of scholars and scientists founded the Institut d'Égypte and discovered the Rosetta Stone…",
+        "action": "pulse { lat: 30.5, lon: 31, radius_km: 400, label: 'The French leave' }",
+        "caption": "After British and Ottoman victories the French army leaves in 1801.",
+        "source": "src-nam-egypt",
+        "consequence": false
+      },
+      {
+        "span": "1822",
+        "action": "pulse { lat: 27, lon: 31, radius_km: 700, label: 'Hieroglyphs' }",
+        "caption": "The stone becomes the key to hieroglyphs, and the study of ancient Egypt begins.",
         "source": "src-nam-egypt",
         "consequence": true
       }
@@ -165,6 +180,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

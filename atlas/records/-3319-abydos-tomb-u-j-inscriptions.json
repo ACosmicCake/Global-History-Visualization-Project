@@ -1,7 +1,7 @@
 {
   "id": "-3319-abydos-tomb-u-j-inscriptions",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Dates conflict by about 200 years across sources (3320 vs 3300 vs 3100 BCE); no source opened here gives the radiocarbon calibration directly. Coordinates are the Umm el-Qa'ab necropolis, not the tomb itself.",
   "author": "historian-agent:o-s4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:40:33.664Z",
   "changelog": [
     {
@@ -140,23 +140,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-3319",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Tomb U-j, a large multi-chambered burial in Cemetery U at Umm el-Qa'ab, Abydos, held about 150 perforated bone and ivory tags carrying incised signs, plus jars with ink…",
-        "source": "src-piquette"
+        "span": "3319 BCE",
+        "action": "marker.pin { at: [26.1749, 31.9079], label: 'Tomb U-j, Abydos' }",
+        "caption": "A ruler is buried at Abydos in a tomb with many rooms.",
+        "source": "src-piquette",
+        "consequence": false
       },
       {
-        "span": "-3149",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "German Archaeological Institute excavators under Günter Dreyer published them in 1998; they are among the earliest known Egyptian writing, shortly before the First Dynasty.",
+        "span": "3300 BCE",
+        "action": "numbers.counter { value: 150, unit: tags of bone and ivory, about, lat: 26.17, lon: 31.91 }",
+        "caption": "Small tags with a hole and jars with ink marks lie in the tomb. The tags carry signs.",
+        "source": "src-piquette",
+        "consequence": false
+      },
+      {
+        "span": "1998",
+        "action": "pulse { lat: 26.17, lon: 31.91, radius_km: 300, label: 'Among the first writing in Egypt' }",
+        "caption": "German archaeologists publish them in 1998. They are older than the First Dynasty.",
         "source": "src-piquette",
         "consequence": true
       }

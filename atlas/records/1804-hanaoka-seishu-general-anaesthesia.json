@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s85",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1804-hanaoka-seishu-general-anaesthesia",
   "kind": "event",
   "title": "Hanaoka Seishu operates for breast cancer under general anaesthesia",
@@ -171,23 +171,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1804-10-13",
-        "action": "pulse { radius_km: 45 }",
-        "caption": "On 13 October 1804 the Japanese surgeon Hanaoka Seishu operated on a 60-year-old woman, Kan Aiya, for breast cancer after giving her tsusensan, a herbal compound he had…",
-        "source": "src-facs-hanaoka"
+        "span": "1804",
+        "action": "marker.pin { at: [34.226, 135.1675], label: 'Hanaoka Seishu' }",
+        "caption": "For almost 20 years the Japanese surgeon Hanaoka Seishu has worked on a drink made of herbs that brings sleep.",
+        "source": "src-facs-hanaoka",
+        "consequence": false
       },
       {
-        "span": "1804",
-        "action": "pulse { radius_km: 72 }",
-        "caption": "One review calls it the world's first successful breast cancer surgery under general anaesthesia, 38 years before C.",
+        "span": "1804-10-13",
+        "action": "pulse { lat: 34.23, lon: 135.17, radius_km: 20, label: 'The operation' }",
+        "caption": "On 13 October he gives it to Kan Aiya, who is 60, and operates on her breast cancer.",
+        "source": "src-facs-hanaoka",
+        "consequence": false
+      },
+      {
+        "span": "1842",
+        "action": "marker.pin { at: [34.12, -83.57], label: 'Ether' }",
+        "caption": "This is 38 years before C. W. Long tries ether.",
         "source": "src-facs-hanaoka",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "1870-franco-prussian-war",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Pin is a proxy (Paris), not a battlefield. Britannica read via page metadata; the French-language Chemins de memoire list gives the 10 May treaty, Alsace/northern Lorraine cession and indemnity.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:38.824Z",
   "changelog": [
     {
@@ -147,23 +147,43 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1870",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "War in which a coalition of German states led by Prussia defeated France.",
-        "source": "src-brit"
+        "span": "1870-07-19",
+        "action": "flow.arcs { from: [48.85, 2.35], to: [52.52, 13.4], labels: ['France declares war'] }",
+        "caption": "France declares war on Prussia. Other German states join the Prussian side.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "1870-09",
+        "action": "flow.arcs { from: [52.52, 13.4], to: [48.85, 2.35], labels: ['German armies'] }",
+        "caption": "The German armies defeat France.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "1871-05-10",
+        "action": "sites.show { at: [48.58, 7.75, 49.12, 6.18], labels: ['Alsace', 'Lorraine'] }",
+        "caption": "By the Treaty of Frankfurt France gives up Alsace and part of Lorraine, and must pay.",
+        "source": "src-brit",
+        "consequence": false
       },
       {
         "span": "1871",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "France declared war on 19 July 1870, and the Treaty of Frankfurt of 10 May 1871 ended it, with France ceding Alsace and the northern part of Lorraine…",
+        "action": "polity.show { names: [German Empire], as_of: 1872, label: 'Germany', keep: 0 }",
+        "caption": "Germany is united. France no longer dominates the continent.",
         "source": "src-brit",
         "consequence": true
       }

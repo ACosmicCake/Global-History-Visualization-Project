@@ -1,7 +1,7 @@
 {
   "id": "1788-french-fiscal-crisis",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Least sure of the pin: it marks Versailles, where the Estates-General met, not where the crisis arose. The sources give no total debt figure. The EBSCO page names Calonne, Necker and Turgot as failed reformers; Brienne is not covered on an opened page.",
   "author": "historian-agent:o-s45",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:27:46.048Z",
   "changelog": [
     {
@@ -133,23 +133,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1787",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "France's royal finances were in deficit: for 1788 expenses were estimated at 629 million livres against revenue of 503 million.",
-        "source": "src-ebsco-fiscal"
+        "action": "marker.pin { at: [48.805, 2.135], label: 'Versailles' }",
+        "caption": "The finance minister Calonne asks an assembly of notables for reforms. They refuse.",
+        "source": "src-ebsco-fiscal",
+        "consequence": false
       },
       {
-        "span": "1789",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "After the Assembly of Notables of 1787 rejected the finance minister Calonne's reforms and the parlements refused new taxes, the king agreed in 1788 to convene the Estates-General…",
+        "span": "1788",
+        "action": "chart.bars { labels: ['Expenses', 'Revenue'], values: [629, 503], unit: million livres, lat: 48.8, lon: 2.1 }",
+        "caption": "For 1788 the king expects to spend far more than he takes in.",
+        "source": "src-ebsco-fiscal",
+        "consequence": false
+      },
+      {
+        "span": "1788-08",
+        "action": "pulse { lat: 47, lon: 2.5, radius_km: 500, label: 'No new taxes' }",
+        "caption": "The high courts refuse new taxes. The king agrees to call the Estates-General.",
+        "source": "src-ebsco-fiscal",
+        "consequence": false
+      },
+      {
+        "span": "1789-05-05",
+        "action": "marker.pin { at: [48.8, 2.13], label: 'Estates-General' }",
+        "caption": "It meets at Versailles on 5 May 1789, for the first time since 1614.",
         "source": "src-ebsco-fiscal",
         "consequence": true
       }

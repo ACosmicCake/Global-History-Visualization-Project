@@ -1,7 +1,7 @@
 {
   "id": "-62my-north-atlantic-igneous-province",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Least sure of the pin: the Wikidata point for the Antrim Mountains stands in for a province that spans from Greenland to Scotland, so uncertainty is 2500 km. The id says 62 Ma; the opened pages give 63 to 55 Ma overall. The BGS page that would have listed the 59 and 55 Ma pulses returned a maintenance page and was not used.",
   "author": "historian-agent:o-s90",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:05:26.659Z",
   "changelog": [
     {
@@ -143,23 +143,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-63000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The North Atlantic Igneous Province is the Paleogene volcanic province of the northern North Atlantic, with magmatism normally dated to 63 to 55 Ma and traditionally tied to…",
-        "source": "src-ganerod"
+        "span": "c. 62.6 million years ago",
+        "action": "marker.pin { at: [55.1, -6.2], label: 'Antrim' }",
+        "caption": "Lava floods the land where Northern Ireland is today.",
+        "source": "src-ganerod",
+        "consequence": false
       },
       {
-        "span": "-55000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Whether a plume or rifting drove it is still contested.",
+        "span": "c. 60 million years ago",
+        "action": "sites.show { at: [55.1, -6.2, 57, -6.3, 70, -25, 62, -7], labels: ['Ireland', 'Scotland', 'Greenland', 'Faroes'], style: seat }",
+        "caption": "Volcanoes erupt around the northern North Atlantic from 63 to 55 million years ago.",
+        "source": "src-ganerod",
+        "consequence": false
+      },
+      {
+        "span": "c. 55 million years ago",
+        "action": "pulse { lat: 64, lon: -18, radius_km: 1400, label: 'Hot plume or rift?' }",
+        "caption": "Many link it to the hot spot now under Iceland. Whether a plume or the parting plates caused it is still debated.",
         "source": "src-ganerod",
         "consequence": true
       }

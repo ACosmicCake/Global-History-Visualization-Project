@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s108",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-9my-lake-tanganyika-formation",
   "kind": "process",
   "title": "Formation of Lake Tanganyika",
@@ -148,23 +148,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-12000000",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Lake Tanganyika lies in the western branch of the East African Rift.",
-        "source": "src-osti"
+        "span": "c. 12 million years ago",
+        "action": "marker.pin { at: [-6.1, 29.5], label: 'Central basin' }",
+        "caption": "Africa begins to split along a rift. Between 12 and 9 million years ago the central basin sinks.",
+        "source": "src-osti",
+        "consequence": false
       },
       {
-        "span": "-9000000",
-        "action": "pulse { radius_km: 320 }",
-        "caption": "A 1993 reflection-seismic and radiocarbon study estimated that the basins of central Lake Tanganyika began forming between 9 and 12 Ma, the northern basin at about 7 to…",
+        "span": "c. 7.5 million years ago",
+        "action": "marker.pin { at: [-4, 29.3], label: 'Northern basin' }",
+        "caption": "The northern basin follows, about 8 to 7 million years ago.",
+        "source": "src-osti",
+        "consequence": false
+      },
+      {
+        "span": "c. 5.5 million years ago",
+        "action": "pulse { lat: -6, lon: 29.6, radius_km: 350, label: 'One lake' }",
+        "caption": "A later study says that the basins join into one lake about 6 to 5 million years ago.",
+        "source": "src-osti",
+        "consequence": false
+      },
+      {
+        "span": "c. 3 million years ago",
+        "action": "marker.pin { at: [-8, 30.8], label: 'Southern basin' }",
+        "caption": "The southern basin is the youngest, at about 4 to 2 million years.",
         "source": "src-osti",
         "consequence": true
       }

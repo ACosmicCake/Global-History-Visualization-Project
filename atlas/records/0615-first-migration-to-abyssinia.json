@@ -1,7 +1,7 @@
 {
   "id": "0615-first-migration-to-abyssinia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Least sure of the year (613 vs 615 in tradition) and of the pin: the event spans Mecca, the Red Sea crossing and Aksum; the pin is the destination city, not a precise site. Identity of the Najashi (Ashama; modern proposals Armah or Ella Tsaham) is not settled. Source base is late Muslim tradition.",
   "author": "historian-agent:o-s2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:29:30.600Z",
   "changelog": [
     {
@@ -138,23 +138,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "615",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Around 615 CE a small group of early Muslims left Mecca, on Muhammad's advice, to escape pressure from the Quraysh and found refuge under the Christian ruler of…",
-        "source": "src-magnusson"
+        "span": "0615",
+        "action": "marker.pin { at: [21.42, 39.83], label: 'Mecca' }",
+        "caption": "In Mecca the Quraysh put pressure on the first Muslims.",
+        "source": "src-magnusson",
+        "consequence": false
       },
       {
-        "span": "615",
-        "action": "pulse { radius_km: 160 }",
-        "caption": "Later Muslim accounts remember it as the first hijra, and some emigrants stayed for years.",
+        "span": "0615",
+        "action": "route.draw { points: [21.42, 39.83, 21.48, 39.18, 15.6, 39.5, 14.12, 38.72], labels: ['Mecca', '', '', 'Aksum'] }",
+        "caption": "On the advice of Muhammad a small group crosses the Red Sea to Aksum.",
+        "source": "src-magnusson",
+        "consequence": false
+      },
+      {
+        "span": "0616",
+        "action": "pulse { lat: 14.12, lon: 38.72, radius_km: 250, label: 'Under a Christian king' }",
+        "caption": "The Christian ruler gives them refuge. Some stay for years.",
+        "source": "src-magnusson",
+        "consequence": false
+      },
+      {
+        "span": "0622",
+        "action": "pulse { lat: 18, lon: 39.5, radius_km: 700, label: 'The first hijra' }",
+        "caption": "Muslims later remember it as the first hijra.",
         "source": "src-magnusson",
         "consequence": true
       }

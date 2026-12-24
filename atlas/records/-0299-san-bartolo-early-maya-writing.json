@@ -1,7 +1,7 @@
 {
   "id": "-0299-san-bartolo-early-maya-writing",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "The claim depends on what counts as writing; the Mesoweb report notes the glyphs may relate to the Isthmian script and only a few signs are readable. The nearby murals are later (about 100 BCE) and are not the dated writing.",
   "author": "historian-agent:o-s11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:44:58.796Z",
   "changelog": [
     {
@@ -135,23 +135,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-299",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "At San Bartolo in the Petén of Guatemala, a block bearing ten glyphs was found in 2005 by Boris Beltrán.",
-        "source": "src-mesoweb"
+        "span": "0250 BCE",
+        "action": "marker.pin { at: [17.55167, -89.40889], label: 'San Bartolo' }",
+        "caption": "At San Bartolo in the forest of Guatemala someone writes a column of signs.",
+        "source": "src-mesoweb",
+        "consequence": false
       },
       {
-        "span": "-199",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Radiocarbon dates on associated charcoal place it in the third century BCE, making it the earliest known Maya writing and showing that Maya literacy began earlier than once…",
+        "span": "2005",
+        "action": "numbers.counter { value: 10, unit: signs on the block, lat: 17.55, lon: -89.41 }",
+        "caption": "Boris Beltrán finds the block in 2005.",
+        "source": "src-mesoweb",
+        "consequence": false
+      },
+      {
+        "span": "2005",
+        "action": "pulse { lat: 17.5, lon: -89.5, radius_km: 300, label: 'Earlier than thought' }",
+        "caption": "Charcoal found with it dates it to the third century BCE. No older Maya writing is known.",
         "source": "src-mesoweb",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1899-second-boer-war",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Least sure of the pin: a city centroid stands for a war across several territories. Camp death figures differ between sources and are left out of the summary.",
   "author": "historian-agent:o-s95",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:41:09.680Z",
   "changelog": [
     {
@@ -141,23 +141,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1899",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The Second Boer War (1899-1902) pitted the British Empire against the South African Republic (Transvaal) and the Orange Free State, after disputes over gold, Uitlander voting rights and…",
-        "source": "src-saho-sa-war"
+        "span": "1899-10",
+        "action": "sites.show { at: [-25.75, 28.19, -29.12, 26.21], labels: ['Transvaal', 'Orange Free State'], style: seat }",
+        "caption": "Britain and two Boer republics go to war, after quarrels over gold and the right to vote.",
+        "source": "src-saho-sa-war",
+        "consequence": false
       },
       {
-        "span": "1902",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "The Treaty of Vereeniging ended it on 31 May 1902.",
+        "span": "1900",
+        "action": "marker.pin { at: [-25.7464, 28.1881], label: 'Pretoria' }",
+        "caption": "From the middle of 1900 the Boers fight as guerrillas.",
+        "source": "src-saho-sa-war",
+        "consequence": false
+      },
+      {
+        "span": "1901",
+        "action": "region.fill { lat: -27.5, lon: 27.5, radius_km: 350, label: 'Scorched earth' }",
+        "caption": "Britain burns farms and holds civilians in concentration camps.",
+        "source": "src-saho-sa-war",
+        "consequence": false
+      },
+      {
+        "span": "1902-05-31",
+        "action": "marker.pin { at: [-26.67, 27.93], label: 'Vereeniging' }",
+        "caption": "The Treaty of Vereeniging ends the war.",
         "source": "src-saho-sa-war",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1410-battle-of-grunwald",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Pin is GeoNames' Stębark (Tannenberg) village centre, a proxy; Wikipedia says 2014–2017 excavations put the actual site south of Grunwald village. Casualty numbers omitted as sources vary.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:34.090Z",
   "changelog": [
     {
@@ -148,23 +148,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1410",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 15 July 1410 the allied armies of the Kingdom of Poland and the Grand Duchy of Lithuania, under Władysław II Jagiełło and Vytautas, decisively beat the Teutonic…",
-        "source": "src-wiki"
+        "span": "1410-07",
+        "action": "flow.arcs { from: [50.06, 19.94, 54.69, 25.28], to: [53.496, 20.136], labels: ['Poland and Lithuania'] }",
+        "caption": "Poland and Lithuania join forces against the Teutonic Order.",
+        "source": "src-wiki",
+        "consequence": false
       },
       {
-        "span": "1410",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It was one of the largest medieval European battles and began the Order's decline.",
+        "span": "1410-07-15",
+        "action": "marker.pin { at: [53.4963, 20.1361], label: 'Grunwald' }",
+        "caption": "On 15 July they win one of the largest battles of medieval Europe. The Grand Master falls.",
+        "source": "src-wiki",
+        "consequence": false
+      },
+      {
+        "span": "1411",
+        "action": "pulse { lat: 54.04, lon: 19.03, radius_km: 250, label: 'The Order declines' }",
+        "caption": "The decline of the Order begins.",
         "source": "src-wiki",
         "consequence": true
       }

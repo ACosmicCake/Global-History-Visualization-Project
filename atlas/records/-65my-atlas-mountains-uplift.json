@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s99",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-65my-atlas-mountains-uplift",
   "kind": "process",
   "title": "Uplift of the Atlas Mountains",
@@ -144,23 +144,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-47800000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The High and Middle Atlas of Morocco are intraplate mountain belts formed by Cenozoic inversion of Jurassic rifts under compression from the Europe-Africa plate boundary.",
-        "source": "src-teson2010"
+        "span": "c. 48 million years ago",
+        "action": "flow.arcs { from: [42, -3], to: [31.5, -6], labels: ['Plates press'] }",
+        "caption": "Europe and Africa press together. Old rifts in Morocco close, and the High Atlas begins to rise.",
+        "source": "src-teson2010",
+        "consequence": false
+      },
+      {
+        "span": "c. 15 million years ago",
+        "action": "pulse { lat: 31.8, lon: -6, radius_km: 350, label: 'Lift from below' }",
+        "caption": "From about 15 million years ago the mantle pushes the land up as well.",
+        "source": "src-teson2010",
+        "consequence": false
       },
       {
         "span": "2025",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Orogeny in the High Atlas began in the Middle Eocene (Lutetian), thrusting has continued from the Oligocene to recent times, and mantle-related uplift that began about 15 Ma…",
+        "action": "marker.pin { at: [31.0619, -7.9161], label: 'High Atlas' }",
+        "caption": "Much of the height has come in the last five million years. The mountains still move.",
         "source": "src-teson2010",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1637-shimabara-rebellion",
@@ -141,7 +141,7 @@
   ],
   "reviewer_note": "Dates disagree across the three sources (see uncertainty note); the 37,000 figure is the National Diet Library and EBSCO count of rebels, and EBSCO says the massacre of all of them is \"said to have been\". Pin is the OSM memorial node at the castle remains.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -152,24 +152,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T18:09:23.399Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1637",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1637–1638 peasants and Christians on the Shimabara Peninsula and the Amakusa Islands rose against their lords and held Hara Castle against a shogunate army of more than…",
-        "source": "src-worldhistory-shimabara"
+        "action": "sites.show { at: [32.78, 130.36, 32.46, 130.19], labels: ['Shimabara', 'Amakusa'] }",
+        "caption": "Peasants and Christians rise against their lords.",
+        "source": "src-worldhistory-shimabara",
+        "consequence": false
       },
       {
         "span": "1638",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The castle fell in April 1638 and the sources report that nearly all of the roughly 37,000 participants were killed.",
+        "action": "marker.pin { at: [32.6292, 130.2547], label: 'Hara Castle' }",
+        "caption": "They hold Hara Castle against an army of more than 100,000 men.",
+        "source": "src-worldhistory-shimabara",
+        "consequence": false
+      },
+      {
+        "span": "1638-04",
+        "action": "numbers.counter { value: 37000, unit: people in the castle, roughly, lat: 32.63, lon: 130.25 }",
+        "caption": "It falls in April 1638. Nearly all of them are killed.",
+        "source": "src-worldhistory-shimabara",
+        "consequence": false
+      },
+      {
+        "span": "1639",
+        "action": "pulse { lat: 35, lon: 136, radius_km: 900, label: 'Japan closes further' }",
+        "caption": "The shogunate acts more harshly against Christians and limits foreign trade.",
         "source": "src-worldhistory-shimabara",
         "consequence": true
       }

@@ -1,7 +1,7 @@
 {
   "id": "1121-battle-of-didgori",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "The pin is the Didgori mountain from Wikidata; the sources say the valley lies near Manglisi, about 40 km west of Tbilisi (Travel Guide Georgia). Army figures are contested; only the attributed coalition range is given, and the Georgian Encyclopedia gives no Georgian figure.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:47.362Z",
   "changelog": [
     {
@@ -127,23 +127,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1121",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 12 August 1121 King David IV of Georgia defeated a larger Muslim coalition in the Didgori valley, near Manglisi west of Tbilisi, partly by sending 200 horsemen…",
-        "source": "src-georgianenc-didgori"
+        "span": "1121-08-12",
+        "action": "marker.pin { at: [41.7606, 44.5069], label: 'Didgori' }",
+        "caption": "King David IV of Georgia faces a much larger Muslim coalition in the Didgori valley.",
+        "source": "src-georgianenc-didgori",
+        "consequence": false
       },
       {
-        "span": "1121",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Tbilisi was freed in 1122 and became David's capital.",
+        "span": "1121-08-12",
+        "action": "numbers.counter { value: 200, unit: horsemen join the enemy as a trick, lat: 41.76, lon: 44.51 }",
+        "caption": "They ride into the enemy ranks and then strike. The Georgians win.",
+        "source": "src-georgianenc-didgori",
+        "consequence": false
+      },
+      {
+        "span": "1122",
+        "action": "marker.pin { at: [41.6934, 44.8015], label: 'Tbilisi' }",
+        "caption": "Tbilisi is freed in 1122 and becomes his capital.",
         "source": "src-georgianenc-didgori",
         "consequence": true
       }

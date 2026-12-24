@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1901-federation-of-australia",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "The 60,000 crowd figure is Centennial Parklands only; the Australian Parliament pages reportedly give other figures (not opened). Parliament House APH, peo.gov.au and Museums of History NSW returned 403 and were not used. Queen Victoria proclamation date (17 September 1900) is on the Senate page but left out of the summary. Coordinates are the OSM park centre, not the Federation Pavilion.",
   "author": "historian-agent:o-s64",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:16:05.953Z",
   "changelog": [
     {
@@ -131,23 +131,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1901",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 1 January 1901 the six colonies of New South Wales, Victoria, South Australia, Queensland, Tasmania and Western Australia were united as the Commonwealth of Australia at a…",
-        "source": "src-cpl"
+        "span": "1900",
+        "action": "sites.show { at: [-33.87, 151.21, -37.81, 144.96, -34.93, 138.6, -27.47, 153.03, -42.88, 147.33, -31.95, 115.86], labels: ['New South Wales', 'Victoria', 'South Australia', 'Queensland', 'Tasmania', 'Western Australia'], style: seat }",
+        "caption": "There are six British colonies in Australia.",
+        "source": "src-cpl",
+        "consequence": false
       },
       {
-        "span": "1901",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Lord Hopetoun, the first Governor-General, took his oath and swore in the first ministers under Edmund Barton.",
+        "span": "1901-01-01",
+        "action": "marker.pin { at: [-33.8978, 151.2339], label: 'Centennial Park, Sydney' }",
+        "caption": "On the first day of 1901 they become one country. About 60,000 people come to the ceremony in Sydney.",
+        "source": "src-cpl",
+        "consequence": false
+      },
+      {
+        "span": "1901-01-01",
+        "action": "pulse { lat: -25, lon: 134, radius_km: 1900, label: 'Commonwealth of Australia' }",
+        "caption": "Lord Hopetoun takes office as Governor-General. Edmund Barton leads the first government.",
         "source": "src-cpl",
         "consequence": true
       }
