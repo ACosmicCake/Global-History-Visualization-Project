@@ -1,7 +1,7 @@
 {
   "id": "person-franklin-d-roosevelt",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -142,13 +142,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: the Miller Center main page held only fast facts, so its Life in Brief essay (Leuchtenburg) was added; the four-terms and United Nations claims were not on the opened pages and were dropped, as was the causal UN link. Hyde Park pin from Wikidata.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:04.662Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1882-01-30",
+        "action": "marker.pin { at: [41.767222, -73.935556], label: 'Hyde Park' }",
+        "caption": "Franklin D. Roosevelt is born at Hyde Park, New York.",
+        "source": "src-nps-hofr",
+        "consequence": false
+      },
+      {
+        "span": "1921",
+        "action": "pulse { lat: 41.77, lon: -73.94, radius_km: 150, label: 'Polio' }",
+        "caption": "In 1921 polio paralyses his legs. He still becomes governor of New York.",
+        "source": "src-millercenter-fdr-life",
+        "consequence": false
+      },
+      {
+        "span": "1933",
+        "action": "marker.pin { at: [38.8977, -77.0365], label: 'White House' }",
+        "caption": "He becomes president in 1933. His New Deal reforms banking, protects unions and creates Social Security.",
+        "source": "src-millercenter-fdr",
+        "consequence": false
+      },
+      {
+        "span": "1941-12-07",
+        "action": "marker.pin { at: [21.36, -157.95], label: 'Pearl Harbor' }",
+        "caption": "He sends massive aid to Britain. After Pearl Harbor he leads the country into the war.",
+        "source": "src-millercenter-fdr",
+        "consequence": false
+      },
+      {
+        "span": "1945-04-12",
+        "action": "pulse { lat: 38.9, lon: -77.04, radius_km: 900, label: 'Dies in office' }",
+        "caption": "He dies in April 1945, weeks before Germany surrenders.",
+        "source": "src-millercenter-fdr",
+        "consequence": true
+      }
+    ]
+  }
 }

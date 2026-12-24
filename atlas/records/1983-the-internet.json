@@ -1,7 +1,7 @@
 {
   "id": "1983-the-internet",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -129,13 +129,53 @@
     }
   ],
   "reviewer_note": "The birthdate is a matter of choice: 1969 for ARPANET, 1983 for TCP/IP. The pin at Arlington, Virginia is a stand-in, since the network has no single place.",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:59.302Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1969",
+        "action": "sites.show { at: [34.07, -118.44, 37.45, -122.17, 34.41, -119.85, 40.76, -111.85], labels: ['UCLA', 'SRI', 'Santa Barbara', 'Utah'] }",
+        "caption": "The ARPANET links computers by packet switching.",
+        "source": "src-isoc-history",
+        "consequence": false
+      },
+      {
+        "span": "1983-01-01",
+        "action": "marker.pin { at: [38.87862, -77.10096], label: 'Arlington, Virginia' }",
+        "caption": "On 1 January 1983 every computer on it must change at once to a new set of rules, TCP/IP.",
+        "source": "src-isoc-history",
+        "consequence": false
+      },
+      {
+        "span": "1983",
+        "action": "pulse { lat: 38.9, lon: -77.1, radius_km: 1500, label: 'A network of networks' }",
+        "caption": "The Internet begins as a small experiment, a network of networks owned by the United States government.",
+        "source": "src-chm-net",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "flow.arcs { from: [38.88, -77.1], to: [51.5, -0.13, 35.68, 139.7, -23.55, -46.63, 28.61, 77.21, -1.29, 36.82, -33.87, 151.2], labels: [Europe, Japan, Brazil, India, Kenya, Australia] }",
+        "caption": "Commercial and worldwide growth comes later.",
+        "source": "src-chm-net",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1960-global-green-revolution",
@@ -133,13 +133,53 @@
   ],
   "reviewer_note": "These sources praise Borlaug and do not cover the environmental and social costs that critics raise. Dates mark what his lecture reports. The pin in Mexico is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T22:15:07.241Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1950",
+        "action": "marker.pin { at: [19.5136, -98.8815], label: 'Wheat research, Mexico' }",
+        "caption": "In Mexico two decades of research produce short wheat plants with large harvests.",
+        "source": "src-nobel-borlaug",
+        "consequence": false
+      },
+      {
+        "span": "1967",
+        "action": "flow.arcs { from: [19.51, -98.88], to: [28.6, 77.2, 31.5, 73.1, 14.6, 121], labels: ['India', 'Pakistan', 'Philippines'] }",
+        "caption": "In the late 1960s high-yielding cereals spread across Asia.",
+        "source": "src-nobel-borlaug",
+        "consequence": false
+      },
+      {
+        "span": "1970",
+        "action": "marker.pin { at: [59.91, 10.75], label: 'Nobel Peace Prize, Oslo' }",
+        "caption": "Norman Borlaug receives the Nobel Peace Prize. He reports tremendous progress in only three years.",
+        "source": "src-nobel-borlaug",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 24, lon: 75, radius_km: 2200, label: 'Food for millions' }",
+        "caption": "The FAO calls him the father of the Green Revolution, which saved millions from starvation.",
+        "source": "src-fao-borlaug",
+        "consequence": true
+      }
+    ]
+  }
 }

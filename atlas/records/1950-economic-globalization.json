@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1950-economic-globalization",
@@ -135,13 +135,53 @@
   ],
   "reviewer_note": "There is no agreed start date, and earlier waves of global trade have their own records. IMF also warns of risks from volatile capital and poverty. The pin at Geneva, where the WTO is based, is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T22:15:06.150Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1947-10-30",
+        "action": "marker.pin { at: [46.2022, 6.1457], label: 'Geneva' }",
+        "caption": "Twenty-three countries sign the General Agreement on Tariffs and Trade.",
+        "source": "src-wto-gatt-history",
+        "consequence": false
+      },
+      {
+        "span": "1947-10-30",
+        "action": "numbers.counter { value: 45000, unit: tariff concessions, lat: 46.2, lon: 6.15 }",
+        "caption": "They cut or fix 45,000 tariffs, which cover about a fifth of world trade.",
+        "source": "src-wto-gatt-history",
+        "consequence": false
+      },
+      {
+        "span": "1995",
+        "action": "marker.pin { at: [46.2239, 6.1494], label: 'World Trade Organization' }",
+        "caption": "In 1995 the World Trade Organization replaces the agreement.",
+        "source": "src-wto-gatt-history",
+        "consequence": false
+      },
+      {
+        "span": "2000",
+        "action": "numbers.counter { value: 5, unit: times the income per person of 1900, almost, lat: 30, lon: 0 }",
+        "caption": "World income per person grows almost five-fold in the 20th century, fastest when trade expands after 1950.",
+        "source": "src-imf-globalization",
+        "consequence": true
+      }
+    ]
+  }
 }

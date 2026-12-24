@@ -1,7 +1,7 @@
 {
   "id": "1880-electrification",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -142,13 +142,53 @@
     }
   ],
   "reviewer_note": "These sources are mostly about Britain and the United States, and electrification came much later in many countries. The end date is that census. The pin at New York is a stand-in.",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:08.791Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1879",
+        "action": "marker.pin { at: [40.5633, -74.3397], label: 'Menlo Park' }",
+        "caption": "Thomas Edison builds small power stations and lighting systems at Menlo Park.",
+        "source": "src-nwu-mokyr-electrification",
+        "consequence": false
+      },
+      {
+        "span": "1880",
+        "action": "sites.show { at: [54.97, -1.61, 40.5633, -74.3397], labels: ['Swan', 'Edison'] }",
+        "caption": "The modern light bulb comes from Joseph Swan in England and Edison in the United States.",
+        "source": "src-nwu-mokyr-electrification",
+        "consequence": false
+      },
+      {
+        "span": "1895",
+        "action": "pulse { lat: 40.7, lon: -74, radius_km: 900, label: 'Alternating current' }",
+        "caption": "Alternating current wins, because direct current cannot be sent far at a reasonable cost.",
+        "source": "src-nwu-mokyr-electrification",
+        "consequence": false
+      },
+      {
+        "span": "1940",
+        "action": "numbers.counter { value: 78.7, unit: per cent of homes with electric light, lat: 39.5, lon: -98 }",
+        "caption": "By 1940 the census of the United States finds electric light in 78.7 per cent of occupied homes.",
+        "source": "src-census-electricity",
+        "consequence": true
+      }
+    ]
+  }
 }

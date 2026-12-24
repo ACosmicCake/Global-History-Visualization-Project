@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-isaac-newton",
@@ -137,13 +137,60 @@
   ],
   "reviewer_note": "The two sources differ on the death day (MacTutor 31 March 1727 New Style, SEP 20 March 1727 Old Style: the same day). SEP does not name the place of death; MacTutor gives London. Birth year 1643 is the Gregorian conversion of Christmas Day 1642. Part_of link to the scientific revolution is thematic.",
   "author": "historian-agent:essentials-a",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:25.623Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1642-12",
+        "action": "marker.pin { at: [52.809, -0.631], label: 'Woolsthorpe' }",
+        "caption": "Isaac Newton is born at Woolsthorpe in Lincolnshire.",
+        "source": "src-mactutor-newton",
+        "consequence": false
+      },
+      {
+        "span": "1661",
+        "action": "flow.arcs { from: [52.81, -0.63], to: [52.2069, 0.1151], labels: ['Cambridge'] }",
+        "caption": "He enters Trinity College, Cambridge.",
+        "source": "src-mactutor-newton",
+        "consequence": false
+      },
+      {
+        "span": "1669",
+        "action": "marker.pin { at: [52.2068904, 0.1151126], label: 'Trinity College' }",
+        "caption": "He becomes Lucasian Professor of Mathematics.",
+        "source": "src-mactutor-newton",
+        "consequence": false
+      },
+      {
+        "span": "1687",
+        "action": "flow.arcs { from: [52.21, 0.12], to: [51.51, -0.13], labels: ['The Principia'] }",
+        "caption": "Edmond Halley urges him to write down his results. They appear in 1687 as the Principia.",
+        "source": "src-sep-newton",
+        "consequence": false
+      },
+      {
+        "span": "1727",
+        "action": "marker.pin { at: [51.51, -0.13], label: 'London' }",
+        "caption": "He dies in London in 1727.",
+        "source": "src-mactutor-newton",
+        "consequence": true
+      }
+    ]
+  }
 }

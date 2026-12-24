@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1500-african-diaspora",
@@ -145,13 +145,60 @@
   ],
   "reviewer_note": "The diaspora continues today, and the end date marks Brazil's abolition in 1888. Other routes across the Sahara and Indian Ocean are not covered. The pin marks Valongo Wharf.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:19.263Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1550",
+        "action": "flow.arcs { from: [6.35, 2.09, -8.84, 13.23, 14.67, -17.4], to: [-12.97, -38.5], labels: ['Brazil'] }",
+        "caption": "European diseases kill many Indigenous people. Plantation owners bring enslaved Africans across the Atlantic instead.",
+        "source": "src-encyclopedia-diaspora",
+        "consequence": false
+      },
+      {
+        "span": "1590",
+        "action": "pulse { lat: -10, lon: -37, radius_km: 700, label: 'Brazil' }",
+        "caption": "By the late 16th century plantations worked by enslaved people have reached Brazil.",
+        "source": "src-encyclopedia-diaspora",
+        "consequence": false
+      },
+      {
+        "span": "1811",
+        "action": "marker.pin { at: [-22.897111, -43.187394], label: 'Valongo Wharf, Rio' }",
+        "caption": "In Rio de Janeiro a stone wharf is built from 1811 for ships that carry enslaved Africans.",
+        "source": "src-unesco-valongo",
+        "consequence": false
+      },
+      {
+        "span": "1831",
+        "action": "numbers.counter { value: 900000, unit: Africans landed at Valongo, lat: -22.9, lon: -43.19 }",
+        "caption": "UNESCO estimates that 900,000 Africans arrive in South America through this one wharf.",
+        "source": "src-unesco-valongo",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: -5, lon: -45, radius_km: 3300, label: 'African diaspora' }",
+        "caption": "Their descendants live across the Americas today.",
+        "source": "src-encyclopedia-diaspora",
+        "consequence": true
+      }
+    ]
+  }
 }

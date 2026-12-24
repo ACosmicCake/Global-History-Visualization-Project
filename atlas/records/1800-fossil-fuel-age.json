@@ -1,7 +1,7 @@
 {
   "id": "1800-fossil-fuel-age",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -129,13 +129,53 @@
     }
   ],
   "reviewer_note": "There is no agreed start date; 1800 is where the energy data begins. The pin at Coalbrookdale in England is a stand-in, not a place the sources name.",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:57.060Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1800",
+        "action": "marker.pin { at: [52.63821, -2.49174], label: 'Coalbrookdale' }",
+        "caption": "World energy data begin in 1800. Energy sources change slowly.",
+        "source": "src-owid-energy",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "sites.show { at: [53, -1.5, 51.5, 7.2, 40.4, -80], labels: ['Britain', 'Germany', 'United States'] }",
+        "caption": "Over the next two centuries people burn coal, then oil and gas as well.",
+        "source": "src-owid-energy",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 75, unit: per cent of greenhouse gases, about, from energy, lat: 30, lon: 0 }",
+        "caption": "Energy, mainly the burning of fossil fuels, causes about three quarters of greenhouse gas emissions.",
+        "source": "src-owid-energy",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 50, unit: per cent more carbon dioxide than before industry, lat: 19.54, lon: -155.58 }",
+        "caption": "The air now holds 50 per cent more carbon dioxide than before the Industrial Revolution.",
+        "source": "src-noaa-co2",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1950-human-caused-biodiversity-loss",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -136,13 +136,53 @@
     }
   ],
   "reviewer_note": "Whether this counts as a sixth mass extinction yet is debated. The start date follows the 100-year window of that study. The pin at Bonn, seat of IPBES, is a stand-in.",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:09.565Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1920",
+        "action": "pulse { lat: 0, lon: 20, radius_km: 4500, label: 'Vertebrates vanish' }",
+        "caption": "Over a century vertebrate species disappear from every part of the world.",
+        "source": "src-pmc-ceballos2015",
+        "consequence": false
+      },
+      {
+        "span": "2015",
+        "action": "numbers.counter { value: 100, unit: times faster than normal, up to, lat: 0, lon: 20 }",
+        "caption": "In 2015 a study finds losses up to 100 times faster than the normal rate, even with cautious assumptions.",
+        "source": "src-pmc-ceballos2015",
+        "consequence": false
+      },
+      {
+        "span": "2019",
+        "action": "numbers.counter { value: 1000000, unit: species threatened, about, lat: 50.74, lon: 7.1 }",
+        "caption": "A global assessment finds about 1 million animal and plant species at risk of extinction.",
+        "source": "src-ipbes-global-assessment",
+        "consequence": false
+      },
+      {
+        "span": "2019",
+        "action": "pulse { lat: -8, lon: -58, radius_km: 1500, label: 'Land use comes first' }",
+        "caption": "It ranks the causes: use of land and sea, exploitation, climate change, pollution and invasive species.",
+        "source": "src-ipbes-global-assessment",
+        "consequence": true
+      }
+    ]
+  }
 }
