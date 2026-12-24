@@ -33,7 +33,9 @@ export function framesAt(years, y) {
 }
 
 // a city's dot in pixels across: ten times the people make it a little over twice as wide
-export const cityPx = n => Math.min(34, Math.max(3, 14 * (n / 1e6) ** 0.36));
+export const cityPx = n => Math.min(22, Math.max(2.5, 10 * (n / 1e6) ** 0.34));
+// how many cities show from a height: the largest from afar, and more as the camera comes in
+export const cityLimit = (alt, small) => Math.round((small ? 60 : 140) / Math.min(1, alt / 1.5) ** 2);
 
 // a number of people in words, rounded to what an estimate can bear
 export function fmtPeople(n) {

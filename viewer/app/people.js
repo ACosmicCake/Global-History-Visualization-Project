@@ -4,9 +4,9 @@
 import { $, esc } from './dom.js';
 import { state } from './state.js';
 import { fmtYear } from './time.js';
-import { GLOBE_R, globe, hoverId } from './main.js';
-import { cityAt, cityPx, fmtPeople, framesAt } from './people-data.js';
-import { labelTexture } from './pins.js';
+import { GLOBE_R, globe } from './main.js';
+import { cityAt, cityLimit, cityPx, fmtPeople, framesAt } from './people-data.js';
+import { labelTexture, pinBoxes } from './pins.js';
 import { openPlace } from './list.js';
 const { THREE } = window;
 
@@ -62,7 +62,7 @@ function buildGlow() {
         void main(){ float v = mix(texture2D(a, vUv).r, texture2D(b, vUv).r, f);
           vec3 c = mix(vec3(0.80, 0.22, 0.10), vec3(1.0, 0.58, 0.18), smoothstep(0.25, 0.55, v));
           c = mix(c, vec3(1.0, 0.93, 0.68), smoothstep(0.55, 0.9, v));
-          gl_FragColor = vec4(c, smoothstep(0.1, 0.65, v) * 0.72 * dim); }`,
+          gl_FragColor = vec4(c, smoothstep(0.12, 0.88, v) * 0.7 * dim); }`,
     }),
   );
   glow.rotation.y = -Math.PI / 2; // the same turn globe.gl gives its own sphere
@@ -71,6 +71,8 @@ function buildGlow() {
   glow.raycast = () => {};
   globe.scene().add(glow);
 }
+
+export const glowOn = () => !!glow?.visible;
 
 // ---------- the cities
 let dots = null,
@@ -108,21 +110,31 @@ function buildDots() {
   dots.raycast = () => {};
   globe.scene().add(dots);
 }
-let now = []; // the cities at the date, largest first: { i, name, lat, lon, n, a }
+let now = []; // the cities at the date, largest first: { i, name, lat, lon, n, a }, a being how firmly it shows
+let shown = 0; // how many of them are drawn at this height
 export const citiesNow = () => now;
 let sized = null;
 function sizeDots(y) {
   if (y === sized) return;
   sized = y;
   now = [];
-  const look = dots.geometry.attributes.look;
   data.cities.forEach(([name, lat, lon, est], i) => {
     const c = cityAt(est, y);
-    look.setXY(i, c ? cityPx(c.n) : 0, c ? c.a : 0);
     if (c) now.push({ i, name, lat, lon, ...c });
   });
-  look.needsUpdate = true;
   now.sort((a, b) => b.n - a.n);
+  shown = 0;
+}
+// the largest as dots, the last of them faint, so a city comes and goes softly as others outgrow it
+function drawDots() {
+  const limit = cityLimit(state.alt, innerWidth <= 760),
+    old = shown;
+  if (old && Math.abs(limit / old - 1) < 0.04) return;
+  shown = limit;
+  const look = dots.geometry.attributes.look;
+  look.array.fill(0);
+  now.slice(0, limit).forEach((c, rank) => look.setXY(c.i, cityPx(c.n), c.a * Math.min(1, (limit - rank) / (limit * 0.25))));
+  look.needsUpdate = true;
 }
 
 // called whenever the date or a layer changes
@@ -169,7 +181,7 @@ function nameOf(c) {
   }
   return names.get(c.i);
 }
-let onScreen = []; // the dots in front of the camera, for the pointer: [city, x, y, radius]
+export let onScreen = []; // the dots in front of the camera, for the pointer: [city, x, y, radius]
 export function placeCities(taken, badges, k, W, H, cam) {
   if (!group.parent) globe.scene().add(group);
   for (const s of group.children) s.visible = false;
@@ -178,12 +190,13 @@ export function placeCities(taken, badges, k, W, H, cam) {
     dim = telling ? 0.35 : 1;
   if (glow) glow.material.uniforms.dim.value = dim;
   if (!dots?.visible) return;
+  drawDots();
   dots.material.uniforms.px.value = globe.renderer().getPixelRatio();
   dots.material.uniforms.dim.value = dim;
   const cd = cam.position.length(),
     horizon = GLOBE_R / cd;
   let left = telling ? 0 : W <= 760 ? 5 : 12;
-  for (const c of now) {
+  for (const c of now.slice(0, shown)) {
     _v.copy(spots[c.i]);
     const facing = _v.dot(cam.position) / (_v.length() * cd);
     if (facing < horizon + 0.03) continue;
@@ -212,11 +225,13 @@ export function placeCities(taken, badges, k, W, H, cam) {
 const box = $('#globe'),
   tip = $('#city-tip');
 const cityUnder = e => {
-  if (hoverId) return null; // a pin is in front
   const r = globe.renderer().domElement.getBoundingClientRect(),
     x = e.clientX - r.left,
     y = e.clientY - r.top,
+    // a pin is in front of a city. (The globe's own idea of what is hovered goes stale once a finger lifts.)
+    pinned = pinBoxes.some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d),
     reach = e.pointerType === 'touch' ? 14 : 5;
+  if (pinned) return null;
   let best = null,
     near = Infinity;
   for (const [c, cx, cy, cr] of onScreen) {
@@ -235,11 +250,11 @@ box.addEventListener('pointermove', e => {
 });
 box.addEventListener('pointerleave', () => (tip.hidden = true));
 let down = null;
-box.addEventListener('pointerdown', e => (down = e.button ? null : { x: e.clientX, y: e.clientY, at: performance.now() }));
+box.addEventListener('pointerdown', e => (down = e.button ? null : { x: e.clientX, y: e.clientY, at: e.timeStamp }));
 box.addEventListener('pointerup', e => {
   const d = down;
   down = null;
-  if (!d || state.game || window.Sequence?.playing || performance.now() - d.at > 500 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return;
+  if (!d || state.game || window.Sequence?.playing || e.timeStamp - d.at > 500 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) return;
   const c = cityUnder(e);
   if (!c) return;
   tip.hidden = true;

@@ -14,6 +14,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './lib.mjs';
+import { tidy } from './people-tidy.mjs';
 
 const [nc, reader, chandler, ancient, modern] = process.argv.slice(2);
 if (!modern) { console.error('usage: build-people.mjs <population.nc> <folder with h5wasm> <chandler.csv> <modelskiAncient.csv> <modelskiModern.csv>'); process.exit(1); }
@@ -63,7 +64,6 @@ for (const c of [...readCities(chandler), ...readCities(ancient), ...readCities(
   same.est.push(...c.est.filter(([y]) => y < first || y > last));
 }
 for (const c of cities) c.est.sort((a, b) => a[0] - b[0]);
-cities.sort((a, b) => fold(a.name) < fold(b.name) ? -1 : 1);
 
 // ---------- the maps
 const { default: h5wasm } = await import(pathToFileURL(path.join(path.resolve(reader), 'node_modules', 'h5wasm', 'dist', 'node', 'hdf5_hl.js')));
@@ -133,7 +133,7 @@ const r2 = v => +v.toFixed(2);
 fs.writeFileSync(path.join(VIEWER, 'paleo', 'people.json'), JSON.stringify({
   source: 'Maps: HYDE 3.3 (Klein Goldewijk, Utrecht University), CC BY 4.0. Cities: Chandler and Modelski, digitised by Reba, Reitsma and Seto 2016, CC BY 4.0.',
   maps: made,
-  cities: cities.map(c => [c.name, r2(c.lat), r2(c.lon), c.est.flatMap(([y, n]) => [y, Math.round(n)])]),
+  cities: tidy(cities.map(c => [c.name, r2(c.lat), r2(c.lon), c.est.flatMap(([y, n]) => [y, Math.round(n)])])),
 }));
 const vitalsFile = path.join(VIEWER, 'paleo', 'vitals.json'), vitals = JSON.parse(fs.readFileSync(vitalsFile, 'utf8'));
 vitals.series.people = { label: 'People', unit: '', digits: 0, points: points.map(([y, n]) => [+((1950 - y) / 1e6).toFixed(6), +n.toPrecision(3)]).sort((a, b) => a[0] - b[0]), source: 'Everyone alive, summed from the maps of HYDE 3.3 (Klein Goldewijk, Utrecht University). A reconstruction: before about 1700 it rests on few counts, and other estimates differ widely.' };

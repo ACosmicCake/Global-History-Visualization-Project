@@ -183,7 +183,9 @@ export function placePinSprites() {
   window.Borders?.placeLabels(placed, state.alt, k, W, H, cam); // polity names take what space is left
   pinsSeen = seen;
   labelBoxes = shown;
+  pinBoxes = badges;
 }
+export let pinBoxes = []; // where the pins themselves are on the screen this frame, as boxes
 export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (read by the smoke test)
 // how many of the shown pins face the camera, how many of those are on the screen, the importance-weighted centre of them all, and the regions of those
 // out of view; measured each frame by placePinSprites
