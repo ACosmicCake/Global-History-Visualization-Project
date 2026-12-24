@@ -1,7 +1,7 @@
 {
   "id": "1740-batavia-massacre",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Least sure of the death toll: the China Project says more than 10,000 Chinese died, while the Harvard abstract gives no figure, so the toll appears only as a popular estimate. The Leiden University Press page could not be opened and is not cited. The pin is the old walled city, not a street-level site.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:53.163Z",
   "changelog": [
     {
@@ -139,6 +139,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "Oct 1740",
+        "action": "pulse { lat: -6.25, lon: 106.8, radius_km: 35, label: 'Revolt outside the city' }",
+        "caption": "Chinese farm workers around Batavia rise against the Dutch company.",
+        "source": "src-harvard",
+        "consequence": false
+      },
+      {
+        "span": "9 Oct 1740",
+        "action": "marker.pin { at: [-6.1348, 106.8132], label: 'Batavia' }",
+        "caption": "In the city people begin to murder the Chinese. The killing goes on for days.",
+        "source": "src-harvard",
+        "consequence": false
+      },
+      {
+        "span": "11 Oct 1740",
+        "action": "pulse { lat: -6.13, lon: 106.81, radius_km: 3, label: 'The city burns' }",
+        "caption": "About a third of the city burns. Some say more than 10,000 Chinese are killed.",
+        "source": "src-chinaproject",
+        "consequence": true
+      }
+    ]
+  }
 }

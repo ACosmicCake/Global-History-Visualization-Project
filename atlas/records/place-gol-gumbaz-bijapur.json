@@ -1,7 +1,7 @@
 {
   "id": "place-gol-gumbaz-bijapur",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Model omitted at outline tier because Archnet returned HTTP 429; construction date 1659 CE and dome description are confirmed directly from the Archaeological Survey of India (ASI).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:37:45.466Z",
   "changelog": [
     {
@@ -149,6 +149,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -205,5 +210,33 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1659",
+        "action": "marker.pin { at: [16.8296, 75.736], label: 'Bijapur' }",
+        "caption": "The tomb of Sultan Muhammad Adil Shah is finished.",
+        "source": "src-asi-gol-gumbaz",
+        "consequence": false
+      },
+      {
+        "span": "1659",
+        "action": "numbers.counter { value: 38, unit: 'metres, width of the dome, about', lat: 16.83, lon: 75.74 }",
+        "caption": "No pillar stands under the huge dome.",
+        "source": "src-asi-gol-gumbaz",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 16.83, lon: 75.74, radius_km: 3, label: 'Whispers travel' }",
+        "caption": "In the round gallery a whisper can be heard far away.",
+        "source": "src-unesco-5887",
+        "consequence": true
+      }
+    ]
   }
 }

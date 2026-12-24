@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
@@ -145,9 +145,49 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:o-s47",
-  "updated": "2026-11-04",
-  "published_at": "2026-10-22T10:28:53.537Z"
+  "updated": "2026-12-24",
+  "published_at": "2026-10-22T10:28:53.537Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1748",
+        "action": "marker.pin { at: [44.0172, 1.355], label: 'Montauban' }",
+        "caption": "Marie Gouze is born, the daughter of a butcher.",
+        "source": "src-encycl-gouges",
+        "consequence": false
+      },
+      {
+        "span": "1789",
+        "action": "flow.arcs { from: [44.0172, 1.355], to: [48.8566, 2.3522], labels: ['To Paris'] }",
+        "caption": "In Paris she calls herself Olympe de Gouges. A great theatre plays her work against slavery.",
+        "source": "src-encycl-gouges",
+        "consequence": false
+      },
+      {
+        "span": "1791",
+        "action": "pulse { lat: 48.86, lon: 2.35, radius_km: 5, label: 'Rights of Woman' }",
+        "caption": "The revolution has declared the rights of man. She writes a declaration of the rights of woman.",
+        "source": "src-chnm",
+        "consequence": false
+      },
+      {
+        "span": "3 Nov 1793",
+        "action": "marker.pin { at: [48.8656, 2.3212], label: 'Executed' }",
+        "caption": "She is executed in Paris.",
+        "source": "src-chnm",
+        "consequence": true
+      }
+    ]
+  }
 }

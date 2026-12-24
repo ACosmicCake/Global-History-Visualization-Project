@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-vilcabamba",
   "kind": "polity",
   "title": "Neo-Inca state of Vilcabamba",
@@ -126,6 +126,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1537",
+        "action": "flow.arcs { from: [-13.52, -71.98], to: [-12.9028, -73.2058], labels: ['Manco Inca withdraws'] }",
+        "caption": "After the Spanish conquest Manco Inca goes into the mountains northwest of Cusco.",
+        "source": "src-encyclopedia",
+        "consequence": false
+      },
+      {
+        "span": "1550",
+        "action": "pulse { lat: -12.9, lon: -73.2, radius_km: 60, label: 'The last Inca state' }",
+        "caption": "For decades a small Inca state holds out there.",
+        "source": "src-heritagedaily",
+        "consequence": false
+      },
+      {
+        "span": "1572",
+        "action": "flow.arcs { from: [-13.52, -71.98], to: [-12.9028, -73.2058], labels: ['Spanish troops'] }",
+        "caption": "Spanish soldiers take Vilcabamba.",
+        "source": "src-encyclopedia",
+        "consequence": false
+      },
+      {
+        "span": "1572",
+        "action": "marker.pin { at: [-13.517, -71.979], label: 'Túpac Amaru' }",
+        "caption": "The last ruler, Túpac Amaru, is executed in Cusco.",
+        "source": "src-heritagedaily",
+        "consequence": true
+      }
+    ]
+  }
 }

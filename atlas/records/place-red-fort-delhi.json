@@ -1,7 +1,7 @@
 {
   "id": "place-red-fort-delhi",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -198,7 +198,7 @@
   ],
   "reviewer_note": "Shape block, the closest available form to a walled enclosure; all three measurements describe the fort walls and the area they enclose (ICOMOS). Incredible India gives a different wall scale (turrets 108 ft city side, 59 ft river side) and no completion date; the ICOMOS figure is used. The ASI page could not be read.",
   "author": "historian-agent:m-16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:56:06.686Z",
   "changelog": [
     {
@@ -215,6 +215,39 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "April 1639",
+        "action": "flow.arcs { from: [27.18, 78.01], to: [28.6561, 77.2408], labels: ['From Agra to Delhi'] }",
+        "caption": "Shah Jahan moves his capital to Delhi. The building of a palace fort begins.",
+        "source": "src-incredibleindia-redfort",
+        "consequence": false
+      },
+      {
+        "span": "1648",
+        "action": "numbers.counter { value: 23, unit: 'metres, height of the walls, up to', lat: 28.66, lon: 77.24 }",
+        "caption": "The fort is finished. Its walls are of red sandstone.",
+        "source": "src-icomos-redfort",
+        "consequence": false
+      },
+      {
+        "span": "1648",
+        "action": "pulse { lat: 28.66, lon: 77.24, radius_km: 4, label: 'Shahjahanabad' }",
+        "caption": "It belongs to the new city that bears his name.",
+        "source": "src-icomos-redfort",
+        "consequence": true
+      }
+    ]
+  }
 }

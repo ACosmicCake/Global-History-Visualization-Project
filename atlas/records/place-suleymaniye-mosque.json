@@ -1,7 +1,7 @@
 {
   "id": "place-suleymaniye-mosque",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Outline only; no model written. The only metre figures opened are in Anadolu Agency (journalism): dome 26.50 m across and 53 m high; the brief wants UNESCO, heritage-body, museum, university or scholarly pages for the pair, and the Loyola page gives the dome only in cubits (36) with no height. Sources seen only in search snippets gave 26.2, 27.25 and 27.5 m for the diameter and 49-53 m for the height, so the dome diameter is disputed. The MIT Dome record was not reachable.",
   "author": "historian-agent:m-10",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:01:28.799Z",
   "changelog": [
     {
@@ -144,6 +144,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1550",
+        "action": "marker.pin { at: [41.0162, 28.964], label: 'Istanbul' }",
+        "caption": "The architect Sinan begins a mosque for Sultan Suleiman.",
+        "source": "src-aa-suley",
+        "consequence": false
+      },
+      {
+        "span": "15 Oct 1557",
+        "action": "pulse { lat: 41.02, lon: 28.96, radius_km: 3, label: 'It opens' }",
+        "caption": "After seven years it is opened.",
+        "source": "src-aa-suley",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 53, unit: 'metres, height of the dome', lat: 41.02, lon: 28.96 }",
+        "caption": "Its dome is 26.5 m wide.",
+        "source": "src-aa-suley",
+        "consequence": true
+      }
+    ]
+  }
 }

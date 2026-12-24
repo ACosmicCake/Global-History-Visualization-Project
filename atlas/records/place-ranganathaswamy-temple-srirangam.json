@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -199,7 +199,7 @@
   },
   "reviewer_note": "Shape stepped_pyramid with 13 tiers, per the brief; the model is the Rajagopuram only, not the temple, whose own date is not given. Height 72 m is Guinness 'at least'; Live History India says 73 m. The plan is the OSM outline named Srirangam Rajagopuram (52.8 m x 31.1 m). The first phase starts at the king's accession and runs to 1986 as 'construction' though the sources describe no work in between. No UNESCO or government page was opened.",
   "author": "historian-agent:m-24",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:55:36.109Z",
   "changelog": [
     {
@@ -211,6 +211,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1530",
+        "action": "marker.pin { at: [10.8582, 78.6897], label: 'Srirangam' }",
+        "caption": "At a very old temple King Achyuta Deva Raya begins a huge gate tower.",
+        "source": "src-lhi-srirangam",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "pulse { lat: 10.86, lon: 78.69, radius_km: 3, label: 'Left unfinished' }",
+        "caption": "For more than four hundred years the tower is not finished.",
+        "source": "src-lhi-srirangam",
+        "consequence": false
+      },
+      {
+        "span": "1987",
+        "action": "numbers.counter { value: 72, unit: 'metres high', lat: 10.86, lon: 78.69 }",
+        "caption": "Now it is complete, with 13 storeys.",
+        "source": "src-guinness-srirangam",
+        "consequence": true
+      }
+    ]
+  }
 }

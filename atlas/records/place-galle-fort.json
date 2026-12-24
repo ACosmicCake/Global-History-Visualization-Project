@@ -1,7 +1,7 @@
 {
   "id": "place-galle-fort",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -126,7 +126,7 @@
   "reviewer_note": "The capture year differs: the CCF says the Dutch captured Galle in 1640, while Encyclopedia.com has 1640 as temporary and 1644 as final; both are stated. The Rijksmuseum label supports only that Galle was among the VOC's most important towns in Sri Lanka. A CCF page gives walls up to 12 m high and 10 m wide with fourteen bastions, but no UNESCO or scholarly page was opened, so no model block is written.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:18.599Z",
   "changelog": [
     {
@@ -138,6 +138,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1588",
+        "action": "marker.pin { at: [6.0275, 80.2171], label: 'Santa Cruz' }",
+        "caption": "The Portuguese build a small fort on the coast of Sri Lanka.",
+        "source": "src-ccf-galle",
+        "consequence": false
+      },
+      {
+        "span": "1640",
+        "action": "pulse { lat: 6.03, lon: 80.22, radius_km: 8, label: 'The Dutch take it' }",
+        "caption": "The Dutch East India Company takes Galle.",
+        "source": "src-ccf-galle",
+        "consequence": false
+      },
+      {
+        "span": "1729",
+        "action": "numbers.counter { value: 14, unit: 'bastions', lat: 6.03, lon: 80.22 }",
+        "caption": "Their great walls are finished. They still surround the old town.",
+        "source": "src-ccf-galle",
+        "consequence": true
+      }
+    ]
+  }
 }

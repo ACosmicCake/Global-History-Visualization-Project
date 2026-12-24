@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-fasil-ghebbi",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "No model added: none of the pages opened gives a height or plan dimension for Fasilides' castle (only the 900 m wall length). The 'late 18th century' end is Zamani's wording for the capital's decline, and the compound continued in use later.",
   "author": "historian-agent:o-s39",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:55:17.999Z",
   "changelog": [
     {
@@ -133,6 +133,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1636",
+        "action": "marker.pin { at: [12.6081, 37.4697], label: 'Gondar' }",
+        "caption": "Emperor Fasilides makes Gondar the fixed capital of Ethiopia.",
+        "source": "src-ahe-gondar",
+        "consequence": false
+      },
+      {
+        "span": "1640",
+        "action": "numbers.counter { value: 900, unit: 'metres of wall, about', lat: 12.61, lon: 37.47 }",
+        "caption": "He builds a castle. Later rulers add palaces and churches inside the wall.",
+        "source": "src-zamani-fasil",
+        "consequence": false
+      },
+      {
+        "span": "1790",
+        "action": "pulse { lat: 12.61, lon: 37.47, radius_km: 8, label: 'Its power fades' }",
+        "caption": "At the end of the 18th century Gondar loses its importance.",
+        "source": "src-ahe-gondar",
+        "consequence": true
+      }
+    ]
+  }
 }
