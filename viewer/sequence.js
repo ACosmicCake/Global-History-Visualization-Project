@@ -45,6 +45,9 @@
     }
     const cen = low.match(/(\d{1,2})(?:st|nd|rd|th)\s+century\s*(bce|b\.?c\.?)?/);
     if (cen) return cen[2] ? 1 - (+cen[1] * 100 - 50) : +cen[1] * 100 - 50; // middle of the century
+    // an astronomical year after a word ("c. -1699", "after -2502", "end of Troy VIh (c. -1299 / -1249)"), not just at the start
+    const neg = low.match(/(?:^|[\s(~])(-\d{1,7})(?![\d.,])/);
+    if (neg && !/(bce|b\.?\s?c\.?)(?![a-z])/.test(low)) return +neg[1];
     const bc = low.match(/(\d{1,7})\s*(bce|b\.?\s?c\.?)(?![a-z])/);
     const ad = low.match(/\b(?:ad|a\.d\.)\s*(\d{1,4})\b|\b(\d{1,4})(?:\s*[-–]\s*\d{1,4})?\s*(?:ce|a\.?d\.?)(?![a-z])|\b(\d{3,4})\b/);
     let y = bc ? 1 - +bc[1] : ad ? +(ad[1] || ad[2] || ad[3]) : null;
