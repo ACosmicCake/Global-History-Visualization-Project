@@ -1,7 +1,7 @@
 {
   "id": "1856-second-opium-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "Both sources agree on 1856–1860; the Convention of Peking in October 1860 is the formal end. Sources give no exact start day beyond 'October 1856'. Also called the Arrow War or Second China War. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, National Army Museum; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:46.918Z",
   "changelog": [
     {
@@ -112,24 +112,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1856",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Britain and France fought Qing China to gain greater commercial access, beginning after the seizure of the British-registered 'Arrow' in October 1856.",
-        "source": "src-ref1"
+        "span": "1856-10",
+        "action": "marker.pin { at: [23.13, 113.26], label: 'Canton' }",
+        "caption": "Chinese officials seize the ship Arrow, which is registered with the British. Britain and France go to war.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1860",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The Convention of Peking ended the war, opening China further to Western trade and ceding Kowloon to Britain.",
+        "span": "1858",
+        "action": "marker.pin { at: [38.98, 117.7], label: 'Taku Forts' }",
+        "caption": "They want more trade. They take Canton and the forts at Taku.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1860-10",
+        "action": "flow.arcs { from: [38.98, 117.7], to: [39.904, 116.408], labels: ['Beijing'] }",
+        "caption": "In 1860 they enter Beijing.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1860-10-24",
+        "action": "marker.pin { at: [22.32, 114.17], label: 'Kowloon' }",
+        "caption": "China must open further to trade and give Kowloon to Britain.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

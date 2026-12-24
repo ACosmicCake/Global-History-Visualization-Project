@@ -1,7 +1,7 @@
 {
   "id": "0378-battle-of-adrianople",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -77,21 +77,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "378-08-09",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "On 9 August 378, Gothic cavalry charges Roman lines outside Adrianople, crushing Valens' army.",
+        "span": "0378-08-09",
+        "action": "flow.arcs { from: [41.01, 28.98], to: [41.677, 26.556], labels: ['Emperor Valens'] }",
+        "caption": "The emperor Valens marches against the rebel Goths of Fritigern.",
         "source": "src-ammianus-31",
         "consequence": false
       },
       {
-        "span": "378-08-09",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "Emperor Valens and two-thirds of the eastern field army perish, shattering Roman military dominance in Thrace.",
+        "span": "0378-08-09",
+        "action": "marker.pin { at: [41.67719, 26.55597], label: 'Adrianople' }",
+        "caption": "Their horsemen break into the Roman lines.",
+        "source": "src-ammianus-31",
+        "consequence": false
+      },
+      {
+        "span": "0378-08-09",
+        "action": "pulse { lat: 41.68, lon: 26.56, radius_km: 40, label: 'Two-thirds of the army' }",
+        "caption": "About two-thirds of the Roman army are killed. Valens dies too.",
+        "source": "src-dir-valens",
+        "consequence": false
+      },
+      {
+        "span": "0379",
+        "action": "pulse { lat: 43, lon: 26, radius_km: 600, label: 'A weaker border' }",
+        "caption": "Rome never fully regains its strength on this border.",
         "source": "src-dir-valens",
         "consequence": true
       }
@@ -150,7 +164,7 @@
   ],
   "reviewer_note": "Least sure of the exact tactical coordinates of the battlefield ridge outside Edirne, recorded by Ammianus as roughly eight Roman miles from the city.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:33.226Z",
   "changelog": [
     {
@@ -162,6 +176,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "1830-belgian-revolution",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "End year 1831 rests only on Rijksmuseum page (read via fetch; spotcheck tool returned 404 for it). Pin is a Brussels city proxy.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:20:25.724Z",
   "changelog": [
     {
@@ -133,24 +133,44 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1830",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "A revolt against King William I of the United Kingdom of the Netherlands began in Brussels in August 1830, after an opera performance sparked protests.",
-        "source": "src-rijks"
+        "span": "1830-08",
+        "action": "marker.pin { at: [50.8505, 4.3488], label: 'Brussels' }",
+        "caption": "After an opera people pour into the streets. They are angry with King William I of the Netherlands.",
+        "source": "src-rijks",
+        "consequence": false
       },
       {
-        "span": "1831",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Dutch forces invaded in August 1831 but were halted when a French army arrived, and the Belgians created their own state.",
+        "span": "1830-10-04",
+        "action": "pulse { lat: 50.6, lon: 4.6, radius_km: 150, label: 'Independent' }",
+        "caption": "On 4 October a new government declares Belgium independent.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1831-08",
+        "action": "flow.arcs { from: [52.08, 4.31], to: [50.88, 4.7], labels: ['Dutch army'] }",
+        "caption": "In August 1831 the Dutch invade.",
         "source": "src-rijks",
+        "consequence": false
+      },
+      {
+        "span": "1831-08",
+        "action": "flow.arcs { from: [48.86, 2.35], to: [50.85, 4.35], labels: ['French army'] }",
+        "caption": "A French army comes, and they stop. Belgium remains its own country.",
+        "source": "src-ebsco",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2010-revolution-of-dignity",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Independence Square centre from a coordinate aggregator (50.4500, 30.5212), not an institutional source. The museum counts 108 victims; other tallies differ.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:20:29.326Z",
   "changelog": [
     {
@@ -138,6 +138,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2013-11-21",
+        "action": "marker.pin { at: [50.45, 30.5212], label: 'Maidan' }",
+        "caption": "President Yanukovych will not sign an agreement with the EU. People gather on Independence Square in Kyiv.",
+        "source": "src-ieu",
+        "consequence": false
+      },
+      {
+        "span": "2014-01",
+        "action": "pulse { lat: 50.45, lon: 30.52, radius_km: 20, label: 'Against his rule' }",
+        "caption": "The protest grows into a movement against his rule.",
+        "source": "src-ieu",
+        "consequence": false
+      },
+      {
+        "span": "2014-02-20",
+        "action": "numbers.counter { value: 108, unit: people dead, by the official count, lat: 50.45, lon: 30.52 }",
+        "caption": "Most of them are shot on 20 February 2014.",
+        "source": "src-maidan-museum",
+        "consequence": false
+      },
+      {
+        "span": "2014-02-22",
+        "action": "pulse { lat: 50.45, lon: 30.52, radius_km: 500, label: 'He flees' }",
+        "caption": "Then Yanukovych flees from the capital.",
+        "source": "src-ieu",
+        "consequence": true
+      }
+    ]
+  }
 }

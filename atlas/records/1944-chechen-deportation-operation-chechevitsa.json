@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "audience_note": "Describes forced mass deportation with deaths in transit, killings of people unable to travel, and destroyed villages. Death tolls are contested, and some sources call the event genocide.",
   "id": "1944-chechen-deportation-operation-chechevitsa",
   "kind": "event",
@@ -134,6 +134,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1944-02-23",
+        "action": "marker.pin { at: [43.31195, 45.68895], label: 'Chechnya and Ingushetia' }",
+        "caption": "Soviet police and soldiers round up the Chechens and the Ingush.",
+        "source": "src-nhc",
+        "consequence": false
+      },
+      {
+        "span": "1944-02-25",
+        "action": "numbers.counter { value: 500000, unit: people, roughly, lat: 43.31, lon: 45.69 }",
+        "caption": "They are put into freight trains.",
+        "source": "src-nhc",
+        "consequence": false
+      },
+      {
+        "span": "1944-03",
+        "action": "flow.arcs { from: [43.31, 45.69], to: [49.8, 73.1, 42.87, 74.6], labels: ['Kazakhstan', 'Kyrgyzstan'] }",
+        "caption": "The trains go to Central Asia. Many thousands die on the way and in exile.",
+        "source": "src-ehistory",
+        "consequence": false
+      },
+      {
+        "span": "1944-03-09",
+        "action": "pulse { lat: 43.3, lon: 45.5, radius_km: 120, label: 'Wiped off the map' }",
+        "caption": "Their republic is abolished. They are accused of helping Germany.",
+        "source": "src-nhc",
+        "consequence": true
+      }
+    ]
+  }
 }

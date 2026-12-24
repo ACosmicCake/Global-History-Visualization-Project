@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s14",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "-3299-clay-token-envelopes",
   "kind": "event",
   "title": "Clay tokens and sealed envelopes (bullae) of the Late Uruk period",
@@ -192,26 +192,28 @@
   ],
   "reviewer_note": "Dates differ: Schmandt-Besserat and the BnF say c. 3300 BC; the Louvre catalogue gives a wider range and uses \"Proto-urbain\", not \"Late Uruk\". The \"envelope as step to writing\" reading is Schmandt-Besserat's theory and is debated; I did not open critiques. Pin is modern Shush beside the Susa ruins.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-3299",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Around 3300 BCE tokens for grain and flocks were enclosed in a hollow clay envelope at Susa.",
-        "source": "src-ut-tokens"
+        "span": "3300 BCE",
+        "action": "marker.pin { at: [32.19417, 48.24361], label: 'Susa' }",
+        "caption": "At Susa clerks close small clay tokens in a hollow ball of clay. The tokens stand for grain and animals.",
+        "source": "src-ut-tokens",
+        "consequence": false
       },
       {
-        "span": "-3299",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Their shapes were pressed into the outer surface so the contents could be checked without breaking the envelope.",
-        "source": "src-ut-writing"
+        "span": "3250 BCE",
+        "action": "pulse { lat: 32.19, lon: 48.24, radius_km: 15, label: 'Marks on the outside' }",
+        "caption": "They press the tokens into the outside first. So the contents can be checked without breaking the ball.",
+        "source": "src-ut-writing",
+        "consequence": false
       },
       {
-        "span": "-3099",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Schmandt-Besserat argues the flattened impressions became signs on solid clay tablets, an early step toward writing.",
+        "span": "3100 BCE",
+        "action": "flow.arcs { from: [32.19, 48.24], to: [31.32, 45.64], labels: ['Uruk'] }",
+        "caption": "Later such marks stand on flat tablets, with no tokens inside. Many scholars see here a step to writing.",
         "source": "src-ut-writing",
         "consequence": true
       }
@@ -223,6 +225,11 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

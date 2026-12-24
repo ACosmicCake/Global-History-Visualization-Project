@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1235-battle-of-kirina",
@@ -122,22 +122,30 @@
   ],
   "reviewer_note": "Tradition: details come from griot oral tradition. Least sure of the location: no opened page places the battle, so the pin is the village named Kirina near Bamako (GeoNames), which may not be the site.",
   "author": "historian-agent:o-s34",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1235",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "In 1235 Sundiata Keita and his allies defeated Sumanguru of the Sosso at Kirina, according to oral tradition.",
-        "source": "src-whe-sundiata"
+        "action": "marker.pin { at: [12.3056, -8.1492], label: 'Kirina' }",
+        "caption": "Sundiata Keita and his allies meet Sumanguru, king of the Sosso.",
+        "source": "src-whe-sundiata",
+        "consequence": false
+      },
+      {
+        "span": "1235",
+        "action": "pulse { lat: 12.31, lon: -8.15, radius_km: 60, label: 'He is never seen again' }",
+        "caption": "Sumanguru loses and flees. Most of what we know comes from griots, who keep the old stories.",
+        "source": "src-whe-sundiata",
+        "consequence": false
       },
       {
         "span": "1240",
-        "action": "region.fill { radius_km: 100 }",
-        "caption": "Around 1240 Sundiata founded the kingdom of Mali and made Niani his capital.",
+        "action": "region.fill { lat: 12.5, lon: -8, radius_km: 420, label: 'Mali Empire' }",
+        "caption": "About 1240 Sundiata founds the Mali Empire.",
         "source": "src-encyc-sunjata",
         "consequence": true
       }
@@ -154,6 +162,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

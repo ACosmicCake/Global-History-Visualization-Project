@@ -1,7 +1,7 @@
 {
   "id": "-0479-battle-of-plataea",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "Sources disagree on the month: Wikipedia says August 479 BC, Britannica says July 479 BCE. Wikidata gives 27 August; I used year-level month precision. Start_year -478 is wrong for 479 BC under astronomical numbering; 479 BC is -478, which is correct, while the atlas id uses -0479 as a lookup key only. Troop numbers and losses vary across sources and are omitted. (Drafted by the Wikipedia pipeline from Wikipedia, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:44:38.911Z",
   "changelog": [
     {
@@ -112,24 +112,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-478",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Final land battle of the second Persian invasion of Greece, fought near Plataea in Boeotia.",
-        "source": "src-wp"
+        "span": "0479 BCE",
+        "action": "flow.arcs { from: [37.07, 22.43, 37.97, 23.73], to: [38.24, 23.318], labels: ['Greek allies'] }",
+        "caption": "A Persian army under Mardonius is still in Greece. Sparta leads the Greeks against it.",
+        "source": "src-wp",
+        "consequence": false
       },
       {
-        "span": "-478",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Mardonius was killed and much of the Persian army was destroyed, ending the invasion; the Persians never invaded Greece again.",
+        "span": "0479 BCE",
+        "action": "pulse { lat: 38.24, lon: 23.32, radius_km: 12, label: 'Stalemate' }",
+        "caption": "For days neither side attacks. Then the Greeks fall back and lose their order.",
         "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "0479 BCE",
+        "action": "marker.pin { at: [38.24, 23.318], label: 'Plataea' }",
+        "caption": "The Persians strike, and the Greeks win. Mardonius is killed.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "0478 BCE",
+        "action": "pulse { lat: 38.5, lon: 24, radius_km: 700, label: 'Never again' }",
+        "caption": "Persia never invades Greece again.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

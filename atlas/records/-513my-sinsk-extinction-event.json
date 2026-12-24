@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s24",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "-513my-sinsk-extinction-event",
   "kind": "event",
   "title": "Sinsk extinction event",
@@ -164,24 +164,37 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-514000000",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "5 million years ago, early in Cambrian Stage 4, marine life suffered a sharp extinction named after the Sinsk Formation of the Siberian Platform.",
-        "source": "src-rspb"
+        "span": "c. 513.5 million years ago",
+        "action": "marker.pin { at: [61.1306, 126.8361], label: 'Sinsk' }",
+        "caption": "In the Cambrian sea over Siberia many animals suddenly disappear.",
+        "source": "src-rspb",
+        "consequence": false
       },
       {
-        "span": "-512000000",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Reef-building archaeocyath sponges and many small shelly animals were hit hardest, while brachiopods and trilobites fared better.",
-        "source": "src-rspb",
+        "span": "c. 513.4 million years ago",
+        "action": "pulse { lat: 61, lon: 127, radius_km: 2500, label: 'Reef builders' }",
+        "caption": "Sponges that built the first animal reefs are hit hardest. Trilobites do better.",
+        "source": "src-sciadv",
+        "consequence": false
+      },
+      {
+        "span": "c. 513 million years ago",
+        "action": "numbers.counter { range: [45, 60], unit: per cent lost, or more, by different studies, lat: 61, lon: 127 }",
+        "caption": "What caused it is debated.",
+        "source": "src-app",
         "consequence": true
       }
     ],

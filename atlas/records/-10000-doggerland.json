@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-10000-doggerland",
@@ -130,26 +130,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-6200",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "About 8,150 years ago a submarine landslide off Norway set off the Storegga tsunami, which crossed the North Sea.",
-        "source": "src-past"
+        "span": "8000 BCE",
+        "action": "region.fill { lat: 54.8, lon: 2.6, radius_km: 230, label: 'Doggerland' }",
+        "caption": "Where the North Sea is today there is land. Britain is joined to Europe.",
+        "source": "src-past",
+        "consequence": false
       },
       {
-        "span": "-6200",
-        "action": "region.fill { radius_km: 200 }",
-        "caption": "A tsunami deposit at the head of a buried river system in the southern North Sea shows the wave reached Doggerland.",
-        "source": "src-gla"
+        "span": "6200 BCE",
+        "action": "flow.arcs { from: [64.5, 4], to: [55.8, -2.2, 55.01, 2.4], labels: ['Storegga wave', ''] }",
+        "caption": "Off Norway the sea floor slides away and sets off a huge wave.",
+        "source": "src-past",
+        "consequence": false
       },
       {
-        "span": "-6200",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The wave's effects there were temporary and local, softened by woodland and terrain; rising seas went on to cut Britain off from Europe.",
+        "span": "6190 BCE",
+        "action": "marker.pin { at: [55.012, 2.404], label: 'Dogger Bank' }",
+        "caption": "It reaches Doggerland, but woods and hills soften it. The damage is local.",
+        "source": "src-gla",
+        "consequence": false
+      },
+      {
+        "span": "6000 BCE",
+        "action": "pulse { lat: 54, lon: 2.5, radius_km: 450, label: 'The sea rises' }",
+        "caption": "What drowns the land is the slowly rising sea. Britain becomes an island.",
         "source": "src-gla",
         "consequence": true
       }
@@ -157,7 +166,7 @@
   },
   "reviewer_note": "Least sure of the id-implied date of 10,000 BCE: the sources date only the Storegga tsunami (about 8,150 years ago) and the mid-Holocene inundation, so the record dates to the tsunami. Whether the tsunami emptied Doggerland is debated.",
   "author": "historian-agent:deep-c",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T06:41:23.975Z",
   "changelog": [
     {
@@ -169,6 +178,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

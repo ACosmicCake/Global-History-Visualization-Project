@@ -1,7 +1,7 @@
 {
   "id": "1948-marshall-plan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -102,7 +102,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: summary confirmed on the State Department Office of the Historian page (Harvard speech of 5 June 1947, applied solely to Western Europe, over $12 billion) and the Marshall Foundation (bill passed Congress March 1948). Pin is Harvard, where the plan was announced, a placeholder for aid that covered Western Europe. End year 1948 because the 1952 end is not confirmed on a page opened.",
   "author": "historian-agent:haiku-h",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:27.653Z",
   "changelog": [
     {
@@ -114,6 +114,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1947-06",
+        "action": "marker.pin { at: [42.3751, -71.10561], label: 'Harvard' }",
+        "caption": "In a speech at Harvard Secretary of State George Marshall calls for a plan to rebuild Europe.",
+        "source": "src-state-marshall",
+        "consequence": false
+      },
+      {
+        "span": "1948-03",
+        "action": "marker.pin { at: [38.89, -77.01], label: 'Congress' }",
+        "caption": "Congress passes it in March 1948.",
+        "source": "src-state-marshall",
+        "consequence": false
+      },
+      {
+        "span": "1948-06",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [51.5, -0.13, 48.85, 2.35, 50.94, 6.96, 41.9, 12.5], labels: ['', '', '', 'Western Europe'] }",
+        "caption": "The money goes to Western Europe only.",
+        "source": "src-state-marshall",
+        "consequence": false
+      },
+      {
+        "span": "1951",
+        "action": "numbers.counter { value: 12, unit: billion dollars, over, lat: 48.5, lon: 6 }",
+        "caption": "So much is paid in the end.",
+        "source": "src-marshallfoundation-plan",
+        "consequence": true
+      }
+    ]
+  }
 }

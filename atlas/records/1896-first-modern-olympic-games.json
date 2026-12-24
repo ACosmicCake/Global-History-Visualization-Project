@@ -1,7 +1,7 @@
 {
   "id": "1896-first-modern-olympic-games",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -148,29 +148,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
+        "span": "1894",
+        "action": "marker.pin { at: [48.85, 2.34], label: 'Paris' }",
+        "caption": "A congress in Paris decides to bring back the Olympic Games.",
+        "source": "src-origins",
+        "consequence": false
+      },
+      {
         "span": "1896-04-06",
-        "action": "pulse { radius_km: 3 }",
-        "caption": "King George I opened the first modern Olympic Games in the Panathenaic Stadium on 6 April 1896.",
+        "action": "marker.pin { at: [37.96833, 23.74111], label: 'Athens' }",
+        "caption": "On 6 April 1896 King George I opens them in the old marble stadium of Athens.",
         "source": "src-wiki",
         "consequence": false
       },
       {
+        "span": "1896-04-10",
+        "action": "marker.pin { at: [38.153, 23.962], label: 'Marathon' }",
+        "caption": "Spyridon Louis of Greece wins the marathon race.",
+        "source": "src-ocsi",
+        "consequence": false
+      },
+      {
         "span": "1896-04-15",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "The Games close on 15 April 1896.",
-        "source": "src-origins",
+        "action": "numbers.counter { value: 241, unit: athletes from 14 nations, by one count, lat: 37.97, lon: 23.74 }",
+        "caption": "The Games close on 15 April.",
+        "source": "src-wiki",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Coordinator review 2026-11-02: removed the unsupported four-yearly cycle claim and 'seven venues'. Replaced a GeoNames search page, LatLong.net and the stadium's front page; coordinates now from Wikidata P625.",
   "author": "historian-agent:oss-xiaomi-mimo-v2.6-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-11-02",
@@ -181,6 +195,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-11-02T16:56:08.806Z"

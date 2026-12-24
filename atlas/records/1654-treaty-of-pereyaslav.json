@@ -1,7 +1,7 @@
 {
   "id": "1654-treaty-of-pereyaslav",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Both sources agree on 18 January 1654 (Britannica adds the Old Style date). The treaty's terms are disputed because the original documents were lost. The student source is a weak, opinionated secondary source, and I used only its basic facts. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, personal.psu.edu; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:49:54.554Z",
   "changelog": [
     {
@@ -113,24 +113,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1654",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "On 18 January 1654 a Cossack council at Pereyaslav submitted Ukraine to the Russian tsar Alexis, and his emissaries accepted.",
-        "source": "src-ref1"
+        "span": "1654-01-18",
+        "action": "marker.pin { at: [50.065, 31.445], label: 'Pereyaslav' }",
+        "caption": "A council of Cossacks places Ukraine under the tsar of Russia, Alexis.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
         "span": "1654",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Ukraine became a protectorate of the tsar.",
+        "action": "flow.arcs { from: [50.07, 31.45], to: [55.75, 37.62], labels: ['Protectorate of the tsar'] }",
+        "caption": "The envoys of the tsar accept.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1660",
+        "action": "flow.arcs { from: [52.23, 21.01, 55.75, 37.62], to: [50, 31], labels: ['Poland and Russia at war'] }",
+        "caption": "Russia and Poland fight a war over it until 1667.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 49.5, lon: 31.5, radius_km: 500, label: 'What did they agree?' }",
+        "caption": "The text is lost. Historians still argue about what it meant.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

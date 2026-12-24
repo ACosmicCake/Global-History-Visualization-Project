@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1949-semipalatinsk-first-soviet-nuclear-test",
@@ -142,35 +142,42 @@
   ],
   "reviewer_note": "Least sure: the pin is the centre of the test site, not the RDS-1 ground zero, hence 30 km; the first-test location within the 18,000 km2 site was not read. Test counts differ slightly between pages (456 total in both, but 116 versus 111 atmospheric), so only the total is used. Yield 22 kilotons is from the KAS timeline.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1949-08-29",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "The Soviet Union detonates its first nuclear device, RDS-1, at the Semipalatinsk test site; the estimated yield is 22 kilotons.",
-        "source": "src-kas",
+        "action": "marker.pin { at: [50.02775, 78.99556], label: 'Semipalatinsk' }",
+        "caption": "On the steppe of Kazakhstan the Soviet Union explodes its first atomic bomb.",
+        "source": "src-bulletin",
         "consequence": false
       },
       {
-        "span": "1949-1989",
-        "action": "numbers.counter { range: [1, 456] }",
-        "caption": "Testing continues at the site for four decades, ending on 19 October 1989 after 456 tests, 340 of them underground.",
+        "span": "1949-08-29",
+        "action": "numbers.counter { value: 22, unit: kilotons, estimated, lat: 50.03, lon: 79 }",
+        "caption": "Governments in the West are taken by surprise.",
+        "source": "src-bulletin",
+        "consequence": false
+      },
+      {
+        "span": "1989",
+        "action": "numbers.counter { value: 456, unit: tests up to 1989, lat: 50.03, lon: 79 }",
+        "caption": "The site is used for forty years.",
         "source": "src-bulletin",
         "consequence": false
       },
       {
         "span": "2009",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Decades on, cancer rates in eastern Kazakhstan remain 25–30 percent higher than elsewhere in the country, according to the 2009 article.",
+        "action": "pulse { lat: 50, lon: 79.5, radius_km: 350, label: 'Cancer' }",
+        "caption": "Cancer is still more common in the east of Kazakhstan than in the rest of the country.",
         "source": "src-bulletin",
         "consequence": true
       }
     ]
   },
   "author": "historian-agent:o-s61",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -181,6 +188,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T11:56:53.050Z"

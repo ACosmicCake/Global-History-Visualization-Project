@@ -1,11 +1,11 @@
 {
   "id": "person-fidel-castro",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "kind": "person",
   "title": "Fidel Castro",
   "summary": "Fidel Castro was a Cuban revolutionary leader and statesman who ousted Fulgencio Batista in 1959, governing Cuba for nearly half a century as prime minister and president. He converted the island into a one-party socialist state closely aligned with the Soviet Union, withstanding decades of United States economic embargoes, CIA assassination plots, and the 1961 Bay of Pigs invasion. His rule oversaw major expansions in universal healthcare and literacy alongside strict suppression of political dissent.",
@@ -155,6 +155,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1926-08-13",
+        "action": "pulse { lat: 20.7, lon: -75.8, radius_km: 120, label: 'Fidel Castro' }",
+        "caption": "Fidel Castro is born in Cuba.",
+        "source": "src-history-fidel-castro",
+        "consequence": false
+      },
+      {
+        "span": "1959-01",
+        "action": "marker.pin { at: [23.13302, -82.38304], label: 'Havana' }",
+        "caption": "In 1959 his revolution drives out Fulgencio Batista. He will rule for almost half a century.",
+        "source": "src-harvard-castro-2016",
+        "consequence": false
+      },
+      {
+        "span": "1961-04",
+        "action": "marker.pin { at: [22.07, -81.03], label: 'Bay of Pigs' }",
+        "caption": "In 1961 he survives an invasion at the Bay of Pigs. Cuba becomes an ally of the Soviet Union.",
+        "source": "src-history-fidel-castro",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "pulse { lat: 21.8, lon: -79.5, radius_km: 550, label: 'Two sides' }",
+        "caption": "Health care and schools improve for all. People who speak against him are silenced.",
+        "source": "src-harvard-castro-2016",
+        "consequence": false
+      },
+      {
+        "span": "2016-11-25",
+        "action": "numbers.counter { value: 90, unit: years old, lat: 23.13, lon: -82.38 }",
+        "caption": "He dies on 25 November 2016.",
+        "source": "src-harvard-castro-2016",
+        "consequence": true
+      }
+    ]
+  }
 }

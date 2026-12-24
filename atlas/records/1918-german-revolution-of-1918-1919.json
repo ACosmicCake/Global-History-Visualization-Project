@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "1918-german-revolution-of-1918-1919",
@@ -142,7 +142,7 @@
   ],
   "reviewer_note": "Pin is Berlin as a proxy; coordinates come from aggregator sites, not an institution. Kiel mutiny date not confirmed on an opened non-Wikipedia page, so it is omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:58:34.079Z",
   "changelog": [
     {
@@ -159,6 +159,46 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1918-11-03",
+        "action": "pulse { lat: 54, lon: 10, radius_km: 250, label: 'Mutiny in the navy' }",
+        "caption": "Germany is losing the war. Sailors refuse to obey.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1918-11-07",
+        "action": "pulse { lat: 51, lon: 10.5, radius_km: 450, label: 'Councils' }",
+        "caption": "Workers and soldiers form councils all over the country.",
+        "source": "src-1914",
+        "consequence": false
+      },
+      {
+        "span": "1918-11-09",
+        "action": "marker.pin { at: [52.5244, 13.4105], label: 'Berlin' }",
+        "caption": "On 9 November the end of the Kaiser’s rule is announced and a republic is proclaimed. Friedrich Ebert takes over.",
+        "source": "src-timeok",
+        "consequence": false
+      },
+      {
+        "span": "1919-08-11",
+        "action": "marker.pin { at: [50.98, 11.33], label: 'Weimar' }",
+        "caption": "On 11 August 1919 the Weimar Constitution comes into force.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

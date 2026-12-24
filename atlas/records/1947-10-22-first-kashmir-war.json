@@ -1,7 +1,7 @@
 {
   "id": "1947-10-22-first-kashmir-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -151,28 +151,37 @@
   ],
   "reviewer_note": "Least sure of the start date: the record ID says 22 October but no opened page gave that day, so the date is month-level. Accession and ceasefire dates are disputed between sources. The pin is the Kashmir Valley, not a battle site.",
   "author": "historian-agent:o-s20",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1947-10",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Tribal militias from Pakistan entered Kashmir, and the Maharaja turned to India for help in exchange for accession.",
-        "source": "src-jstor"
+        "span": "1947-10-22",
+        "action": "flow.arcs { from: [34, 71.6], to: [34.36, 73.47, 34.09, 74.81], labels: ['', 'Kashmir'] }",
+        "caption": "Armed tribesmen from Pakistan enter the princely state of Jammu and Kashmir.",
+        "source": "src-jstor",
+        "consequence": false
+      },
+      {
+        "span": "1947-10-26",
+        "action": "marker.pin { at: [32.73, 74.86], label: 'Hari Singh' }",
+        "caption": "The maharaja Hari Singh asks India for help. In return he joins his state to India.",
+        "source": "src-frus",
+        "consequence": false
       },
       {
         "span": "1947-10-27",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Mountbatten accepted the accession and Indian troops were flown into Srinagar, where they repelled the invaders.",
-        "source": "src-nam"
+        "action": "flow.arcs { from: [28.61, 77.21], to: [34.091, 74.806], labels: ['Srinagar'] }",
+        "caption": "Indian troops fly to Srinagar and drive the attackers back.",
+        "source": "src-nam",
+        "consequence": false
       },
       {
-        "span": "1949-01-24",
-        "action": "region.fill { radius_km: 250 }",
-        "caption": "The first UN military observers arrived to supervise the India-Pakistan ceasefire in Jammu and Kashmir.",
+        "span": "1949-01",
+        "action": "pulse { lat: 34, lon: 75, radius_km: 250, label: 'Ceasefire' }",
+        "caption": "By January 1949 there is a ceasefire. Observers of the United Nations watch over it.",
         "source": "src-unpk",
         "consequence": true
       }
@@ -189,6 +198,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

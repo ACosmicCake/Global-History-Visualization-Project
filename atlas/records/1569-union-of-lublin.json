@@ -1,7 +1,7 @@
 {
   "id": "1569-union-of-lublin",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -99,7 +99,7 @@
   ],
   "reviewer_note": "Sources give only the year 1569 (Wikidata suggests July) and do not name Lublin as a place beyond the title; location is inferred from the name. Historians disagree on whether it ended Lithuanian statehood or created a federation.</br> (Drafted by the Wikipedia pipeline from zurnalai.vu.lt, ruf.rice.edu; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:20:27.723Z",
   "changelog": [
     {
@@ -111,24 +111,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1569",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "In 1569 the Polish-Lithuanian union became a real parliamentary one, joining the two states under a common ruler and parliament.",
-        "source": "src-ref1"
+        "action": "flow.arcs { from: [50.06, 19.94, 54.69, 25.28], to: [51.25, 22.567], labels: ['Poland and Lithuania'] }",
+        "caption": "Poland and Lithuania have long shared a ruler. Lithuania needs help against Moscow.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
         "span": "1569",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "The union created a regional power, the strongest in Eastern and Central Europe until the mid-seventeenth century.",
+        "action": "marker.pin { at: [51.25, 22.56667], label: 'Lublin' }",
+        "caption": "At Lublin they become one state with one ruler and one parliament.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "region.fill { lat: 52.5, lon: 25, radius_km: 550, label: 'Polish-Lithuanian Commonwealth' }",
+        "caption": "Until the middle of the 17th century it is the strongest power in the region.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

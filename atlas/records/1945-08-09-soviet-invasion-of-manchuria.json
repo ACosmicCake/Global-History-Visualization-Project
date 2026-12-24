@@ -1,7 +1,7 @@
 {
   "id": "1945-08-09-soviet-invasion-of-manchuria",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -132,29 +132,38 @@
   ],
   "reviewer_note": "Least sure of the pin (a regional centre, not a battle site) and the troop figures. No sourced dated waypoints, so no path animation.",
   "author": "historian-agent:o-s20",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1945-08-08",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "The Soviet Union declared war on Japan, honoring its Yalta pledge to enter the war three months after Germany's surrender.",
-        "source": "src-nww2"
+        "action": "marker.pin { at: [55.75, 37.62], label: 'Moscow' }",
+        "caption": "The Soviet Union declares war on Japan, as it promised at Yalta.",
+        "source": "src-nww2",
+        "consequence": false
       },
       {
         "span": "1945-08-09",
-        "action": "region.fill { radius_km: 500 }",
-        "caption": "About 1.5 million Soviet troops under Vasilevsky invaded Manchuria the next day.",
-        "source": "src-nww2"
+        "action": "flow.arcs { from: [50, 113.5, 48.5, 135, 44, 132], to: [43.88, 125.32], labels: ['1.5 million soldiers'] }",
+        "caption": "The next day about 1.5 million soldiers under Marshal Vasilevsky enter Manchuria from several sides.",
+        "source": "src-nww2",
+        "consequence": false
       },
       {
-        "span": "1945-08",
-        "action": "numbers.counter { range: [1600000, 1700000] }",
-        "caption": "Roughly 1.6 to 1.7 million Japanese troops surrendered in the weeks after the invasion began.",
-        "source": "src-nww2",
+        "span": "1945-08-15",
+        "action": "marker.pin { at: [43.88, 125.3228], label: 'Kwantung Army' }",
+        "caption": "The Japanese Kwantung Army collapses.",
+        "source": "src-csis",
+        "consequence": false
+      },
+      {
+        "span": "1945-08-25",
+        "action": "sites.show { at: [47, 142.7, 41.8, 129.8, 45, 148], labels: ['Sakhalin', 'Northern Korea', 'Kurils'] }",
+        "caption": "Soviet troops also land on islands and in Korea. Some 1.6 million Japanese surrender.",
+        "source": "src-csis",
         "consequence": true
       }
     ]
@@ -175,6 +184,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

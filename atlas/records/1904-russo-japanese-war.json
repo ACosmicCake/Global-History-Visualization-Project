@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1904-russo-japanese-war",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Port Arthur, where fighting opened; the war spanned Manchuria, Korea and seas. Sources give only years for the start; exact start date not confirmed on an opened page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:49:59.738Z",
   "changelog": [
     {
@@ -148,23 +148,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1904",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "War between Russia and Japan, 1904–1905, after years of dispute over control of Manchuria.",
-        "source": "src-histstate"
+        "span": "1904-02",
+        "action": "marker.pin { at: [38.85095, 121.2568], label: 'Port Arthur' }",
+        "caption": "Russia and Japan both want Manchuria. Japan attacks the Russian fleet at Port Arthur.",
+        "source": "src-histstate",
+        "consequence": false
       },
       {
-        "span": "1905",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It opened with a Japanese attack on the Russian fleet at Port Arthur and included the costly battle of Mukden.",
+        "span": "1905-03",
+        "action": "marker.pin { at: [41.8, 123.43], label: 'Mukden' }",
+        "caption": "At Mukden both sides lose very many soldiers.",
+        "source": "src-histstate",
+        "consequence": false
+      },
+      {
+        "span": "1905-09-05",
+        "action": "marker.pin { at: [43.08, -70.75], label: 'Portsmouth' }",
+        "caption": "With the help of the United States they make peace in Portsmouth.",
+        "source": "src-trc",
+        "consequence": false
+      },
+      {
+        "span": "1905-09",
+        "action": "sites.show { at: [37.5, 127, 47, 142.7], labels: ['Korea', 'Southern Sakhalin'] }",
+        "caption": "Japan gains control of Korea and the south of Sakhalin.",
         "source": "src-histstate",
         "consequence": true
       }

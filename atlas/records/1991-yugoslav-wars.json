@@ -1,7 +1,7 @@
 {
   "id": "1991-yugoslav-wars",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "The 100,000 deaths and two million displaced are the tribunal's figures for the Bosnian war, not all the wars. The end date includes Macedonia in 2001. The pin is Sarajevo as a proxy.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:50:22.876Z",
   "changelog": [
     {
@@ -145,23 +145,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The wars that broke up Yugoslavia began after Slovenia and Croatia declared independence on 25 June 1991.",
-        "source": "src-icty"
+        "span": "1991-06-25",
+        "action": "sites.show { at: [46.06, 14.51, 45.81, 15.98], labels: ['Slovenia', 'Croatia'] }",
+        "caption": "Two republics leave Yugoslavia. War begins.",
+        "source": "src-icty",
+        "consequence": false
+      },
+      {
+        "span": "1992",
+        "action": "marker.pin { at: [43.84864, 18.35644], label: 'Bosnia and Herzegovina' }",
+        "caption": "In Bosnia more than 100,000 people are killed. Two million must flee.",
+        "source": "src-icty",
+        "consequence": false
+      },
+      {
+        "span": "1995-07",
+        "action": "marker.pin { at: [44.1, 19.3], label: 'Srebrenica' }",
+        "caption": "At Srebrenica Serb forces murder more than 8,000 Muslim men and boys. It is genocide.",
+        "source": "src-icty",
+        "consequence": false
       },
       {
         "span": "2001",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The war in Bosnia and Herzegovina was the deadliest: more than 100,000 people were killed and two million forced to flee.",
+        "action": "sites.show { at: [42.66, 21.17, 42, 21.43], labels: ['Kosovo', 'Macedonia'] }",
+        "caption": "Then there is war in Kosovo, and in 2001 fighting in Macedonia.",
         "source": "src-icty",
         "consequence": true
       }

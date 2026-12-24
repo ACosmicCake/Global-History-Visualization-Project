@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1896-philippine-revolution",
@@ -158,27 +158,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1896-08-29",
-        "action": "pulse { radius_km: 15 }",
-        "caption": "After a friar was tipped off about the Katipunan, Bonifacio proclaimed revolution and attacked Spanish military installations on 29 August 1896.",
-        "source": "src-loc-study-1896"
+        "span": "1896-08",
+        "action": "marker.pin { at: [14.6506, 121.0014], label: 'Balintawak' }",
+        "caption": "A friar learns of the Katipunan, a secret society against Spain. Its leader Andres Bonifacio calls for revolution.",
+        "source": "src-loc-study-katipunan",
+        "consequence": false
       },
       {
         "span": "1896-11",
-        "action": "region.fill { radius_km: 40 }",
-        "caption": "Between August and November 1896 rebels commanded by Aguinaldo defeated colonial troops in Cavite, which became the centre of the revolution.",
-        "source": "src-loc-study-1896"
+        "action": "marker.pin { at: [14.43, 120.9], label: 'Cavite' }",
+        "caption": "In Cavite rebels under Emilio Aguinaldo beat the colonial troops.",
+        "source": "src-loc-study-1896",
+        "consequence": false
       },
       {
         "span": "1896-12-30",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "Rizal was executed on 30 December 1896; the Library of Congress study says his death filled the rebels with new determination.",
+        "action": "marker.pin { at: [14.58, 120.98], label: 'José Rizal' }",
+        "caption": "On 30 December Spain has the writer José Rizal shot. It makes the rebels more determined.",
         "source": "src-loc-study-1896",
+        "consequence": false
+      },
+      {
+        "span": "1898",
+        "action": "pulse { lat: 13, lon: 122, radius_km: 900, label: 'Until 1898' }",
+        "caption": "The revolution lasts until 1898.",
+        "source": "src-loc-guide-ph",
         "consequence": true
       }
     ]
@@ -186,7 +195,7 @@
   "reviewer_note": "Date and place of the first cry are disputed in the sources (23 vs 26 August; Pugad Lawin vs Balintawak); the pin uses the Balintawak barangay as a central point. Least sure: end of revolution (1898 from LoC guide span only).",
   "audience_note": null,
   "author": "historian-agent:o-s60",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:36:54.791Z",
   "changelog": [
     {
@@ -198,6 +207,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

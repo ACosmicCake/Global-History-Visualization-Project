@@ -1,7 +1,7 @@
 {
   "id": "-2500-urban-sewers-and-water-supply",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -158,23 +158,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-2599",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Cities of the Indus civilization, which flourished between about 2600 and 1900 BCE, built some of the earliest planned urban water and drainage systems.",
-        "source": "src-unesco-138"
+        "span": "2500 BCE",
+        "action": "marker.pin { at: [27.32917, 68.13889], label: 'Mohenjo-daro' }",
+        "caption": "In the cities of the Indus every street has a drain of baked brick, with a cover.",
+        "source": "src-harappa-drains",
+        "consequence": false
       },
       {
-        "span": "-1899",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "UNESCO credits Mohenjo-daro with considerable influence on later urbanization in South Asia.",
+        "span": "2400 BCE",
+        "action": "pulse { lat: 27.329, lon: 68.139, radius_km: 2, label: 'From house to street' }",
+        "caption": "Water from houses runs through chutes into the drains. Traps catch the dirt.",
+        "source": "src-harappa-mohenjo",
+        "consequence": false
+      },
+      {
+        "span": "2300 BCE",
+        "action": "marker.pin { at: [23.89, 70.21], label: 'Dholavira' }",
+        "caption": "At Dholavira drains lead the rain into a row of reservoirs.",
+        "source": "src-unesco-1645",
+        "consequence": false
+      },
+      {
+        "span": "1900 BCE",
+        "action": "pulse { lat: 27, lon: 70, radius_km: 900, label: 'An example for later cities' }",
+        "caption": "The Indus cities decline about 1900 BCE. UNESCO sees their influence in later towns of South Asia.",
         "source": "src-unesco-138",
         "consequence": true
       }

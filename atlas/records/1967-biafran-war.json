@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1967-biafran-war",
@@ -145,7 +145,7 @@
   ],
   "reviewer_note": "Least sure of death counts: Encyclopedia.com says about three million Biafrans lost their lives (about one million from malnutrition) while History.com says about one million died of malnutrition; neither figure is in the summary. Pin is a regional centroid from Wikidata.",
   "author": "historian-agent:o-s95",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:41:10.204Z",
   "changelog": [
     {
@@ -157,23 +157,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1967",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "After a coup, anti-Igbo killings and failed talks, Nigeria's Eastern Region declared itself the Republic of Biafra on 30 May 1967, and the federal government went to war.",
-        "source": "src-ebsco-biafra"
+        "span": "1967-05-30",
+        "action": "marker.pin { at: [6.45, 7.5], label: 'Enugu' }",
+        "caption": "Many Igbo have been killed in Nigeria. The Eastern Region declares itself independent as Biafra.",
+        "source": "src-history-biafra",
+        "consequence": false
       },
       {
-        "span": "1970",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "A blockade cut Biafra off and caused severe famine.",
+        "span": "1968",
+        "action": "region.fill { lat: 5.7, lon: 7.4, radius_km: 130, label: 'Biafra' }",
+        "caption": "Nigeria goes to war and lets no food in. People starve.",
+        "source": "src-encyc-biafra",
+        "consequence": false
+      },
+      {
+        "span": "1970-01",
+        "action": "pulse { lat: 6, lon: 7.5, radius_km: 350, label: 'Surrender' }",
+        "caption": "In January 1970 Biafra gives up. How many civilians died is uncertain.",
         "source": "src-ebsco-biafra",
         "consequence": true
       }

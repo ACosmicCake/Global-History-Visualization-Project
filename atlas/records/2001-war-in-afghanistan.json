@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Describes a war with large military and civilian death tolls; casualty figures are estimates and categories are disputed. Neutral summary of contested events.",
   "author": "historian-agent:o-s52",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "2001-war-in-afghanistan",
   "kind": "event",
   "title": "War in Afghanistan (2001–2021)",
@@ -154,24 +154,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "2001",
-        "action": "pulse { radius_km: 350 }",
-        "caption": "US-led operations in Afghanistan began on 7 October 2001, after the 11 September attacks, against the Taliban regime.",
-        "source": "src-bush-afghanistan"
+        "span": "2001-10-07",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [34.527, 69.185], labels: ['US-led attack'] }",
+        "caption": "After the attacks of 11 September the United States and its allies strike the Taliban in Afghanistan.",
+        "source": "src-bush-afghanistan",
+        "consequence": false
       },
       {
-        "span": "2021",
-        "action": "pulse { radius_km: 560 }",
-        "caption": "The United States ended combat operations in 2014, and the last US forces left on 30 August 2021.",
-        "source": "src-bush-afghanistan",
+        "span": "2014",
+        "action": "pulse { lat: 33.8, lon: 66, radius_km: 600, label: 'Combat mission ends' }",
+        "caption": "In 2014 the United States ends its combat operations.",
+        "source": "src-cow-deaths",
+        "consequence": false
+      },
+      {
+        "span": "2021-08-30",
+        "action": "marker.pin { at: [34.52695, 69.18506], label: 'Kabul' }",
+        "caption": "On 30 August 2021 the last US soldiers leave.",
+        "source": "src-cow-deaths",
+        "consequence": false
+      },
+      {
+        "span": "2021-08-30",
+        "action": "numbers.counter { value: 176000, unit: people killed directly by the war, about, lat: 33.8, lon: 66 }",
+        "caption": "This is the estimate of the Costs of War project at Brown University.",
+        "source": "src-cow-deaths",
         "consequence": true
       }
     ],

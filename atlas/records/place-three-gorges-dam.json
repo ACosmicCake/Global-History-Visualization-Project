@@ -1,7 +1,7 @@
 {
   "id": "place-three-gorges-dam",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -188,7 +188,7 @@
   },
   "reviewer_note": "Shape wall with model.linear true as instructed. Least sure of: start year (USGS 1992 vs WorldAtlas 1994), height (181 m USGS vs 607 ft WorldAtlas) and whether 2,335 m is the crest length; neither page says crest. WorldAtlas is class other; USGS is the only government source. Not found: crest width.",
   "author": "historian-agent:m-11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:15:36.671Z",
   "changelog": [
     {
@@ -200,6 +200,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1994",
+        "action": "marker.pin { at: [30.82618, 111.00757], label: 'Three Gorges' }",
+        "caption": "On the Yangtze in Hubei China builds a dam. Sources give 1992 or 1994 as the start.",
+        "source": "src-worldatlas-3g",
+        "consequence": false
+      },
+      {
+        "span": "2003-06",
+        "action": "pulse { lat: 30.9, lon: 110.3, radius_km: 120, label: 'The lake fills' }",
+        "caption": "In June 2003 the lake behind it begins to fill.",
+        "source": "src-usgs-3g",
+        "consequence": false
+      },
+      {
+        "span": "2006",
+        "action": "chart.bars { labels: ['Length', 'Height'], values: [2335, 181], unit: metres, lat: 30.83, lon: 111.0 }",
+        "caption": "In 2006 the wall stands.",
+        "source": "src-usgs-3g",
+        "consequence": false
+      },
+      {
+        "span": "2012",
+        "action": "pulse { lat: 30.83, lon: 111, radius_km: 700, label: 'Largest in the world' }",
+        "caption": "In 2012 it becomes the largest hydroelectric power plant in the world.",
+        "source": "src-usgs-3g",
+        "consequence": true
+      }
+    ]
+  }
 }

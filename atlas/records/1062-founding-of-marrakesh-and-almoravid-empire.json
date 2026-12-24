@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1062-founding-of-marrakesh-and-almoravid-empire",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "Least sure of the date and the founder: 1062 vs 1070-72 is unresolved among opened sources; the Encyclopedia.com Yusuf ibn Tashfin entry credits the foundation to him without a year. Pin is the modern city.",
   "author": "historian-agent:o-s95",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:41:09.255Z",
   "changelog": [
     {
@@ -152,24 +152,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1062",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Marrakesh in Morocco was founded as the capital of the Almoravids, who ruled northwestern Africa and parts of southern Spain from 1056 to 1147.",
-        "source": "src-ebsco-almoravid"
+        "action": "marker.pin { at: [31.62947, -7.98108], label: 'Marrakesh' }",
+        "caption": "The Almoravids found Marrakesh as their capital. UNESCO puts it later, in 1070 to 1072.",
+        "source": "src-ebsco-almoravid",
+        "consequence": false
       },
       {
-        "span": "1072",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Almohads took the city in 1147 and made it their capital.",
+        "span": "1090",
+        "action": "flow.arcs { from: [31.63, -7.98], to: [37.39, -5.99], labels: ['Southern Spain'] }",
+        "caption": "They rule northwest Africa and part of southern Spain.",
         "source": "src-ebsco-almoravid",
+        "consequence": false
+      },
+      {
+        "span": "1147",
+        "action": "pulse { lat: 31.63, lon: -7.98, radius_km: 250, label: 'Almohads' }",
+        "caption": "In 1147 the Almohads take the city and make it their own capital.",
+        "source": "src-unesco-marrakesh",
         "consequence": true
       }
     ],

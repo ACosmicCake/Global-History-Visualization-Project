@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "1985-schengen-agreement",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is the village of Schengen (coordinates from a non-institutional site, village centre, not the signing ship). Sources do not name the ship; omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:58:34.725Z",
   "changelog": [
     {
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1985-06-14",
+        "action": "marker.pin { at: [49.47095, 6.36505], label: 'Schengen' }",
+        "caption": "In a village in Luxembourg five countries sign an agreement.",
+        "source": "src-consilium",
+        "consequence": false
+      },
+      {
+        "span": "1985-06-14",
+        "action": "sites.show { at: [50.85, 4.35, 48.85, 2.35, 50.73, 7.1, 49.61, 6.13, 52.37, 4.9], labels: ['Belgium', 'France', 'West Germany', 'Luxembourg', 'Netherlands'], style: seat }",
+        "caption": "Step by step they will stop checking people at the borders between them.",
+        "source": "src-consilium",
+        "consequence": false
+      },
+      {
+        "span": "1990",
+        "action": "pulse { lat: 50, lon: 6, radius_km: 400, label: 'The details' }",
+        "caption": "A second agreement in 1990 settles the details.",
+        "source": "src-ukparl",
+        "consequence": false
+      },
+      {
+        "span": "1997",
+        "action": "pulse { lat: 50, lon: 10, radius_km: 1500, label: 'EU law' }",
+        "caption": "With the Treaty of Amsterdam of 1997 it becomes part of EU law.",
+        "source": "src-ukparl",
+        "consequence": true
+      }
+    ]
+  }
 }

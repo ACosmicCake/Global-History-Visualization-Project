@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s9",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1950-05-01-chinese-marriage-law",
   "kind": "event",
   "title": "Marriage Law of the People's Republic of China, 1950",
@@ -112,27 +112,29 @@
   ],
   "reviewer_note": "Pin is Beijing as national capital; the law applied countrywide and the sources do not name the signing place. Law text and Council meeting dates were not opened.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 24,
     "beats": [
       {
         "span": "1950-05-01",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The new Marriage Law was promulgated, setting free choice of partners, monogamy and equal rights, with marriages and divorces to be registered.",
-        "source": "src-posters"
+        "action": "marker.pin { at: [39.904, 116.4075], label: 'Beijing' }",
+        "caption": "China gets its first new marriage law. Men and women may choose freely, and have equal rights.",
+        "source": "src-posters",
+        "consequence": false
       },
       {
-        "span": "1950",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "It outlawed arranged marriage, concubinage and bigamy, in what the publisher calls a dramatic state effort to change family life.",
-        "source": "src-ucpress"
+        "span": "1950-05-01",
+        "action": "pulse { lat: 33, lon: 110, radius_km: 1500, label: 'No more arranged marriages' }",
+        "caption": "Arranged marriage, child marriage and concubines are forbidden.",
+        "source": "src-posters",
+        "consequence": false
       },
       {
         "span": "1955",
-        "action": "pulse { radius_km: 120 }",
-        "caption": "Annual campaigns ran to 1955, by when over 90 percent of marriages were registered, but implementation brought disputes, divorces and violence.",
-        "source": "src-posters",
+        "action": "numbers.counter { value: 90, unit: per cent of marriages registered, over, lat: 33, lon: 110 }",
+        "caption": "Every year there are campaigns for it. There are also quarrels, divorces and violence.",
+        "source": "src-ucpress",
         "consequence": true
       }
     ]
@@ -148,6 +150,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

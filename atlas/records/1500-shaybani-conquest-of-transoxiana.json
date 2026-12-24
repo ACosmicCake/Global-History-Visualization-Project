@@ -1,7 +1,7 @@
 {
   "id": "1500-shaybani-conquest-of-transoxiana",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Samarkand capture date: Britannica says by 1500; History of War (opened, not cited) says Babur retook it in 1500 and it fell finally in 1501. Pin is Samarkand as proxy for Transoxiana.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:14.551Z",
   "changelog": [
     {
@@ -150,24 +150,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1500",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Muhammad Shaybani Khan, an Uzbek ruler descended from Genghis Khan, had by 1500 made himself master of Samarkand and the Syr Darya and Amu Darya basins.",
-        "source": "src-britannica"
+        "action": "flow.arcs { from: [43.3, 68.3], to: [39.655, 66.964], labels: ['Uzbeks'] }",
+        "caption": "The Uzbek ruler Muhammad Shaybani Khan makes himself master of Samarkand.",
+        "source": "src-britannica",
+        "consequence": false
       },
       {
         "span": "1507",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He was killed by the Safavid shah Ismail I in 1510.",
-        "source": "src-britannica",
+        "action": "flow.arcs { from: [39.65, 66.96], to: [34.35, 62.2], labels: ['Herat'] }",
+        "caption": "In 1507 he takes Herat and ends the rule of the Timurids there.",
+        "source": "src-iranica",
+        "consequence": false
+      },
+      {
+        "span": "1510",
+        "action": "flow.arcs { from: [35.7, 51.4], to: [37, 62], labels: ['Ismail I'] }",
+        "caption": "In 1510 the Safavid shah Ismail I defeats and kills him.",
+        "source": "src-met",
         "consequence": true
       }
     ],

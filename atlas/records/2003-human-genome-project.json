@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2003-human-genome-project",
@@ -157,34 +157,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 26,
+    "duration_s": 24,
     "beats": [
       {
-        "span": "1990-10-01",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "The Human Genome Project officially begins as an international effort led in the US by NIH and the Department of Energy.",
-        "source": "src-nhgri-history"
+        "span": "1990-10",
+        "action": "marker.pin { at: [38.98067, -77.10026], label: 'Bethesda' }",
+        "caption": "Scientists from several countries set out to read all of human DNA.",
+        "source": "src-nhgri-hgp",
+        "consequence": false
       },
       {
         "span": "2000-06-26",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "The international consortium announces a working draft of the human genome sequence.",
-        "source": "src-nhgri-timeline"
+        "action": "pulse { lat: 39, lon: -77.1, radius_km: 3000, label: 'First draft' }",
+        "caption": "On 26 June 2000 they announce a first draft.",
+        "source": "src-nhgri-timeline",
+        "consequence": false
       },
       {
         "span": "2003-04-14",
-        "action": "pulse { radius_km: 120 }",
-        "caption": "Completion is announced, more than two years ahead of schedule, finishing the project's sequencing goal.",
-        "source": "src-nhgri-timeline",
+        "action": "pulse { lat: 39, lon: -77.1, radius_km: 6000, label: 'Finished' }",
+        "caption": "On 14 April 2003 the work is finished, more than two years early.",
+        "source": "src-nhgri-history",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Pinned at Bethesda as the US NIH lead; the project was international and several non-US centres did much of the sequencing, which I did not source. The 2003 completion covered the gene-containing sequence, not every base.",
   "author": "historian-agent:essentials-c",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:12.870Z",
   "changelog": [
     {
@@ -196,6 +198,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1950-10-19-chinese-intervention-in-korea",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -127,23 +127,38 @@
   ],
   "reviewer_note": "Least sure of the exact crossing date: Chen Jian describes units crossing from 17 October and a 19 October deadline. The army.mil page gives only a timeline entry for 19 October, and the pin is a border stretch, not one crossing point.",
   "author": "historian-agent:o-s20",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1950-10-19",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "On the evening Mao set as the deadline, Chinese People's Volunteers began crossing the Yalu River into North Korea.",
-        "source": "src-chen"
+        "span": "1950-10",
+        "action": "flow.arcs { from: [37.57, 126.98], to: [39.03, 125.75, 40, 125.5], labels: ['', 'UN forces'] }",
+        "caption": "In Korea the forces of the United Nations push north.",
+        "source": "src-armymil",
+        "consequence": false
       },
       {
-        "span": "1950-10",
-        "action": "region.fill { radius_km: 300 }",
-        "caption": "Chinese forces went on to defeat outnumbered United Nations units and inflict heavy casualties, widening the war.",
+        "span": "1950-10-19",
+        "action": "flow.arcs { from: [40.3, 124], to: [39.7, 125.3], labels: ['Chinese volunteers'] }",
+        "caption": "On the evening of 19 October Chinese troops cross the river Yalu. Mao Zedong has set the hour.",
+        "source": "src-chen",
+        "consequence": false
+      },
+      {
+        "span": "1950-10-19",
+        "action": "marker.pin { at: [40.1167, 124.3833], label: 'Yalu' }",
+        "caption": "The advance of the United Nations is stopped.",
         "source": "src-armymil",
+        "consequence": false
+      },
+      {
+        "span": "1951",
+        "action": "pulse { lat: 38.5, lon: 127, radius_km: 400, label: 'A longer war' }",
+        "caption": "A limited war becomes a much longer one.",
+        "source": "src-chen",
         "consequence": true
       }
     ]
@@ -159,6 +174,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1943-bengal-famine",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Least sure of the pin and the range: the famine covered the whole province, so Kolkata stands for Bengal (300 km). Opened pages give only 3 million (HHR 'estimated', Al Jazeera 'up to three million', PMC 'cited maximum'); no lower estimate was on an opened page, so no lower bound is stated.",
   "author": "historian-agent:o-s48",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:41:24.373Z",
   "changelog": [
     {
@@ -145,24 +145,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1943",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "A famine in the Bengal province of British India, 1943–1944, killed an estimated three million people, the cited maximum, with the estimates questioned.",
-        "source": "src-hhr"
+        "action": "marker.pin { at: [22.56263, 88.36304], label: 'Calcutta' }",
+        "caption": "In Bengal, under British rule, people starve in the middle of the war.",
+        "source": "src-hhr",
+        "consequence": false
+      },
+      {
+        "span": "1943-11",
+        "action": "pulse { lat: 23.5, lon: 89.5, radius_km: 350, label: 'Help comes late' }",
+        "caption": "The colonial government tries to keep it quiet. Only in November 1943 does relief begin.",
+        "source": "src-hhr",
+        "consequence": false
       },
       {
         "span": "1944",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "The Online Atlas on the History of Humanitarianism ties it to wartime disruption and colonial attempts to silence the crisis; relief began only in November 1943.",
-        "source": "src-hhr",
+        "action": "numbers.counter { value: 3, unit: million dead, at most, by estimate, lat: 23.5, lon: 89.5 }",
+        "caption": "The number is uncertain.",
+        "source": "src-pmc",
+        "consequence": false
+      },
+      {
+        "span": "2019",
+        "action": "pulse { lat: 23.5, lon: 89.5, radius_km: 500, label: 'Not a drought' }",
+        "caption": "In 2019 a study finds that no drought was the cause.",
+        "source": "src-aljazeera",
         "consequence": true
       }
     ],

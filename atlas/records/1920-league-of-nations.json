@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1920-league-of-nations",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "The date marks when the League began, not when it moved to Geneva. The pin is the city of Geneva, its headquarters. The sources opened do not call it the first organization of its kind, so the summary does not either.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:46:37.377Z",
   "changelog": [
     {
@@ -145,23 +145,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1920-01-10",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The League of Nations came into being on 10 January 1920, when the Treaty of Versailles took effect.",
-        "source": "src-uk-national-archives-league"
+        "span": "1918",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [48.8, 2.12], labels: ['Fourteen Points'] }",
+        "caption": "President Woodrow Wilson proposes a league of all nations to prevent new wars.",
+        "source": "src-state-league",
+        "consequence": false
       },
       {
-        "span": "1920",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Headquartered in Geneva, it was created after the First World War as a forum for resolving international disputes, drawing on theories of collective security.",
+        "span": "1920-01-10",
+        "action": "marker.pin { at: [46.2, 6.15], label: 'Geneva' }",
+        "caption": "On 10 January 1920 the League of Nations begins its work. Its seat is in Geneva.",
+        "source": "src-uk-national-archives-league",
+        "consequence": false
+      },
+      {
+        "span": "1920-03",
+        "action": "pulse { lat: 39, lon: -97, radius_km: 2000, label: 'Without the United States' }",
+        "caption": "The United States never joins.",
+        "source": "src-state-league",
+        "consequence": false
+      },
+      {
+        "span": "1930",
+        "action": "pulse { lat: 46.2, lon: 6.15, radius_km: 4000, label: 'Arbitration and sanctions' }",
+        "caption": "It is to settle quarrels between states, and to punish those who break the peace.",
         "source": "src-uk-national-archives-league",
         "consequence": true
       }

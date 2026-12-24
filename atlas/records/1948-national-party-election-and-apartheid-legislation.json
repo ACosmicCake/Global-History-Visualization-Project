@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1948-national-party-election-and-apartheid-legislation",
@@ -149,7 +149,7 @@
   ],
   "reviewer_note": "No page I opened gave the exact election day (a day figure would be background knowledge), so the date stays at May 1948. The pin is a nominal national centroid.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:44:09.079Z",
   "changelog": [
     {
@@ -161,6 +161,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1948-05",
+        "action": "chart.bars { labels: ['National Party', 'United Party'], values: [79, 71], unit: seats, May 1948, lat: -29, lon: 24 }",
+        "caption": "The National Party of Daniel Malan promises apartheid. It wins more seats, though not more votes.",
+        "source": "src-conv-ap",
+        "consequence": false
+      },
+      {
+        "span": "1949",
+        "action": "pulse { lat: -29, lon: 24, radius_km: 700, label: 'Marriage ban' }",
+        "caption": "In 1949 marriages between white and other people are banned.",
+        "source": "src-hist-ap",
+        "consequence": false
+      },
+      {
+        "span": "1950",
+        "action": "region.fill { lat: -29, lon: 24.5, radius_km: 700, label: 'Apartheid' }",
+        "caption": "In 1950 everyone is registered by race, and people are told where they may live.",
+        "source": "src-hist-ap",
+        "consequence": true
+      }
+    ]
+  }
 }

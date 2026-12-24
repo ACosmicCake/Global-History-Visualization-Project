@@ -1,7 +1,7 @@
 {
   "id": "1916-great-migration-of-african-americans",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "movement",
@@ -201,36 +201,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1916",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Wartime enlistment and a decline in European immigration leave industrial jobs open, drawing Black workers out of the rural South.",
+        "action": "flow.arcs { from: [32.3, -90.2, 33.5, -86.8, 33.7, -84.4], to: [41.88, -87.63, 42.33, -83.05, 40.44, -80, 40.71, -74], labels: ['Chicago', 'Detroit', 'Pittsburgh', 'New York'] }",
+        "caption": "Black Americans leave the rural South. The factories of the North need workers in the war.",
+        "source": "src-hist-gm",
+        "consequence": false
+      },
+      {
+        "span": "1930",
+        "action": "pulse { lat: 32.5, lon: -87, radius_km: 700, label: 'Why they go' }",
+        "caption": "They also flee from poverty, violence and the Jim Crow laws.",
         "source": "src-nara-gm",
         "consequence": false
       },
       {
-        "span": "1910-1940",
-        "action": "numbers.counter { range: [0, 2000000] }",
-        "caption": "An estimated 2 million Black people leave the South between the two world wars, including New York, Chicago, Detroit and Pittsburgh.",
-        "source": "src-nara-gm",
+        "span": "1940",
+        "action": "numbers.counter { value: 2, unit: million leave between the wars, about, lat: 36, lon: -85 }",
+        "caption": "New York, Chicago, Detroit and Pittsburgh grow.",
+        "source": "src-hist-gm",
         "consequence": false
       },
       {
-        "span": "1910-1970",
-        "action": "numbers.counter { range: [0, 6000000] }",
-        "caption": "Approximately six million Black people leave the South; restrictive covenants and redlining then help create segregated neighborhoods.",
-        "source": "src-nara-gm",
+        "span": "1970",
+        "action": "numbers.counter { value: 6, unit: million in all, over, lat: 38, lon: -88 }",
+        "caption": "In the cities too they are kept in separate districts.",
+        "source": "src-hist-gm",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Least sure: the point is Chicago as a stand-in for a continental movement (regions list shows four named cities); sources differ on start (1910 vs 1916). Origin states are not named on opened pages.",
   "author": "historian-agent:o-s55",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:13:37.010Z",
   "changelog": [
     {
@@ -242,6 +249,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

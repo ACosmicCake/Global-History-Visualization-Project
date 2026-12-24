@@ -1,7 +1,7 @@
 {
   "id": "1885-congo-free-state",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "period",
@@ -137,7 +137,7 @@
   ],
   "reviewer_note": "Population loss in the colony is an estimate and is debated, so the summary gives no figure. The pin is Boma, as a proxy for the Congo basin.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:31.964Z",
   "changelog": [
     {
@@ -149,23 +149,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1885",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "From 1885 to 1908 the Congo Free State was the private possession of King Leopold II of Belgium.",
-        "source": "src-state-congo"
+        "action": "marker.pin { at: [-5.8016, 13.069], label: 'Boma' }",
+        "caption": "King Leopold II of Belgium makes a huge part of Central Africa his private property.",
+        "source": "src-state-congo",
+        "consequence": false
+      },
+      {
+        "span": "1895",
+        "action": "flow.arcs { from: [-5.8, 13.07], to: [51.22, 4.4], labels: ['Ivory and rubber'] }",
+        "caption": "He wants ivory, and then rubber.",
+        "source": "src-state-congo",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: -2, lon: 22, radius_km: 900, label: 'Terror' }",
+        "caption": "Soldiers hold women until their men bring rubber. People are whipped to death. Hands are cut off.",
+        "source": "src-encycl-congo",
+        "consequence": false
       },
       {
         "span": "1908",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Morel, among others, helped expose it, and an international movement forced Leopold to give up the territory to Belgium in 1908.",
+        "action": "pulse { lat: -4, lon: 20, radius_km: 1200, label: 'The king must give it up' }",
+        "caption": "E. D. Morel and others tell the world. In 1908 Leopold has to hand the Congo over to Belgium.",
         "source": "src-state-congo",
         "consequence": true
       }

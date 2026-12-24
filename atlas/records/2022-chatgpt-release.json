@@ -1,7 +1,7 @@
 {
   "id": "2022-chatgpt-release",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Release date confirmed by OpenAI's own post, HISTORY.com and a PLOS One study. The user figures and the record claim are attributed as HISTORY.com attributes them (Altman, UBS). The release was a web deployment, so the pin is only a proxy at OpenAI's headquarters from Wikidata. Removed in review: 'at that time' and the closing clause on public engagement, which no cited page states; the geocords address pin, a disallowed coordinate source whose page never mentions OpenAI.",
   "author": "historian-agent:oss-nvidia-nemotron-3-ultra-550b-a55b-free",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-02T14:06:50.886Z",
   "changelog": [
     {
@@ -147,6 +147,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2022-11-30",
+        "action": "marker.pin { at: [37.76222, -122.41472], label: 'San Francisco' }",
+        "caption": "OpenAI puts a chatbot online, free for all to try. It is called ChatGPT.",
+        "source": "src-openai",
+        "consequence": false
+      },
+      {
+        "span": "2022-12-05",
+        "action": "numbers.counter { value: 1, unit: million users in five days, lat: 37.76, lon: -122.41 }",
+        "caption": "The number comes from the head of the company, Sam Altman.",
+        "source": "src-history",
+        "consequence": false
+      },
+      {
+        "span": "2023-01",
+        "action": "numbers.counter { value: 100, unit: million users a month, by estimate, lat: 37.76, lon: -122.41 }",
+        "caption": "The bank UBS says that no app for consumers has ever grown so fast.",
+        "source": "src-history",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1956-suez-crisis",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -112,30 +112,37 @@
   ],
   "reviewer_note": "Pin is Port Said, where Anglo-French troops landed; the crisis spans the Canal and Sinai. Ceasefire: State Dept says 6 November acceptance, UN says it took effect midnight GMT 7/8 November. \"First large UN emergency force\" in the importance text is not claimed in the summary. UN page gives nationalization only as about 26 July.",
   "author": "historian-agent:o-s73",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1956-07-26",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Nasser announces nationalization of the Suez Canal Company.",
+        "action": "route.draw { points: [31.26, 32.31, 30.6, 32.3, 30.2, 32.5, 29.95, 32.56], labels: ['Port Said', '', 'Suez Canal', ''] }",
+        "caption": "The Egyptian president Nasser takes over the company that runs the Suez Canal.",
+        "source": "src-histstate",
+        "consequence": false
+      },
+      {
+        "span": "1956-10-29",
+        "action": "flow.arcs { from: [31, 34.5], to: [30, 33], labels: ['Israel'] }",
+        "caption": "On 29 October Israel invades the Sinai.",
         "source": "src-histstate",
         "consequence": false
       },
       {
         "span": "1956-10-31",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Britain and France bomb Egypt and land troops near Port Said after Israel's 29 October attack.",
-        "source": "src-un",
+        "action": "flow.arcs { from: [34.9, 33.6], to: [31.263, 32.306], labels: ['Britain and France'] }",
+        "caption": "Britain and France bomb Egypt and send troops to Port Said.",
+        "source": "src-histstate",
         "consequence": false
       },
       {
         "span": "1956-12-22",
-        "action": "region.fill { radius_km: 100 }",
-        "caption": "The Anglo-French withdrawal from Port Said is completed and a UN force takes over the area.",
+        "action": "marker.pin { at: [31.26324, 32.30551], label: 'Port Said' }",
+        "caption": "The United Nations gets a ceasefire. By 22 December the British and French are gone.",
         "source": "src-un",
         "consequence": true
       }
@@ -152,6 +159,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

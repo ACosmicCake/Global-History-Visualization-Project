@@ -1,7 +1,7 @@
 {
   "id": "1942-fall-of-singapore",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Least sure that one pin represents a campaign: it marks the surrender site only. Prisoner numbers are not on opened pages and are not stated. \"Largest British capitulation\" in the importance line is an unsourced characterisation to be checked on expansion. No animation: other waypoint coordinates were not sourced.",
   "author": "historian-agent:o-s27",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -139,7 +139,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T07:49:31.330Z"
+  "published_at": "2026-10-22T07:49:31.330Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1941-12-08",
+        "action": "route.draw { points: [15, 109, 9, 104, 6.2, 102.3, 3.15, 101.7, 1.46, 103.76], labels: ['', '', 'Landing', '', ''] }",
+        "caption": "On 8 December 1941 Japanese troops land in the north of Malaya. They move south.",
+        "source": "src-nlb",
+        "consequence": false
+      },
+      {
+        "span": "1942-02-08",
+        "action": "pulse { lat: 1.42, lon: 103.68, radius_km: 8, label: 'Landing on the island' }",
+        "caption": "On 8 February they cross to the northwest coast of Singapore.",
+        "source": "src-sg101",
+        "consequence": false
+      },
+      {
+        "span": "1942-02-15",
+        "action": "marker.pin { at: [1.35278, 103.76889], label: 'Ford Motor Factory' }",
+        "caption": "On 15 February General Percival signs the surrender of the British to General Yamashita.",
+        "source": "src-nlb",
+        "consequence": false
+      },
+      {
+        "span": "1942-02-16",
+        "action": "pulse { lat: 1.35, lon: 103.82, radius_km: 60, label: 'Occupied' }",
+        "caption": "Japan occupies the island.",
+        "source": "src-sg101",
+        "consequence": true
+      }
+    ]
+  }
 }

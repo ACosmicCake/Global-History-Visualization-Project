@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1941-battle-of-moscow",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Start date differs: Britannica 30 Sep 1941, World History Encyclopedia says Typhoon launched 2 Oct; both are reference works, no university/museum source. Pin is Moscow centre proxy.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:21.762Z",
   "changelog": [
     {
@@ -136,23 +136,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1941",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Climax of Operation Barbarossa, in which German Army Group Centre drove on Moscow under Operation Typhoon in autumn 1941.",
-        "source": "src-brit"
+        "span": "1941-09-30",
+        "action": "flow.arcs { from: [53.9, 27.57], to: [55.752, 37.616], labels: ['Operation Typhoon'] }",
+        "caption": "The German Army Group Centre drives on Moscow. The attack is called Typhoon.",
+        "source": "src-brit",
+        "consequence": false
       },
       {
-        "span": "1942",
-        "action": "pulse { radius_km: 320 }",
-        "caption": "Red Army counterattacks under Zhukov began in December 1941 and pushed the Axis forces back, ending Germany's intention to take the Soviet capital.",
+        "span": "1941-12-05",
+        "action": "flow.arcs { from: [56.2, 39.5], to: [55.8, 35.5], labels: ['Counterattack'] }",
+        "caption": "In December the Red Army under Zhukov strikes back.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1942-01-07",
+        "action": "pulse { lat: 55.75, lon: 36, radius_km: 250, label: 'Pushed back' }",
+        "caption": "The Germans are pushed back. They will not take the Soviet capital.",
         "source": "src-brit",
         "consequence": true
       }

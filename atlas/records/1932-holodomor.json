@@ -1,7 +1,7 @@
 {
   "id": "1932-holodomor",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -137,7 +137,7 @@
   ],
   "reviewer_note": "Death estimates vary widely (about 3.5–7 million in the UMN guide; about 4 million in the Lords Library and IEU; NPS memorial page says 7–10 million, not cited). Pin is Kyiv as a proxy for all Ukraine. Lords Library page could not be re-checked by spotcheck (HTTP 403).",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:23.469Z",
   "changelog": [
     {
@@ -149,6 +149,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1932",
+        "action": "region.fill { lat: 49, lon: 32, radius_km: 480, label: 'Ukraine' }",
+        "caption": "The Soviet state takes over the farms and demands more grain than people can give.",
+        "source": "src-umn",
+        "consequence": false
+      },
+      {
+        "span": "1933",
+        "action": "pulse { lat: 49, lon: 32, radius_km: 500, label: 'Famine' }",
+        "caption": "Millions starve, most of them in the villages.",
+        "source": "src-ieu",
+        "consequence": false
+      },
+      {
+        "span": "1933-12",
+        "action": "numbers.counter { range: [3.5, 7], unit: million dead, by estimate, lat: 49, lon: 32 }",
+        "caption": "The most careful studies come to about 3.9 million. Russia disputes that it was done on purpose.",
+        "source": "src-lords",
+        "consequence": true
+      }
+    ]
+  }
 }

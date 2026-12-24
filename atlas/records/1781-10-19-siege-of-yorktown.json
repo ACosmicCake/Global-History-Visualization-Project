@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1781-10-19-siege-of-yorktown",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "The Hatch handbook counts the siege from 28 September for the allied advance but also cites Washington's own start of 30 September; I used the Trust's 28 September. I read only the first 100,000 characters of the handbook.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:44:06.927Z",
   "changelog": [
     {
@@ -143,23 +143,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1781-09-28",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "From 28 September to 19 October 1781, George Washington's American troops and Rochambeau's French allies besieged Lord Cornwallis's British army at Yorktown, Virginia.",
-        "source": "src-abt-york"
+        "action": "flow.arcs { from: [41, -73.9], to: [37.231, -76.5], labels: ['Washington and Rochambeau'] }",
+        "caption": "American and French troops surround the British army of Lord Cornwallis in Virginia.",
+        "source": "src-nps-york",
+        "consequence": false
       },
       {
-        "span": "1781",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The surrender virtually ended the fighting of the American Revolution and led to the peace negotiations that produced the 1783 Treaty of Paris.",
+        "span": "1781-10-19",
+        "action": "marker.pin { at: [37.2308, -76.5025], label: 'Yorktown' }",
+        "caption": "After three weeks Cornwallis surrenders.",
+        "source": "src-nps-york",
+        "consequence": false
+      },
+      {
+        "span": "1783",
+        "action": "flow.arcs { from: [38.9, -77], to: [48.86, 2.35], labels: ['Treaty of Paris'] }",
+        "caption": "The fighting is almost over. In 1783 a treaty is signed in Paris.",
         "source": "src-abt-york",
         "consequence": true
       }

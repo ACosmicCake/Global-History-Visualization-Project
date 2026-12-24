@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1896-battle-of-adwa",
@@ -127,23 +127,38 @@
   ],
   "reviewer_note": "Least sure of the site: GeoNames Adwa town is used as the pin and the battlefield lay nearby. Casualty counts differ across sources and are left out.",
   "author": "historian-agent:o-s34",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1896-03-01",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "On 1 March 1896 Menelik II's army overpowered the Italian force under Baratieri near Adwa.",
-        "source": "src-history-adwa"
+        "span": "1889",
+        "action": "pulse { lat: 11, lon: 39.5, radius_km: 400, label: 'Two texts, two meanings' }",
+        "caption": "Italy and Ethiopia sign a treaty. In Italian it makes Ethiopia a protectorate. In Amharic it does not.",
+        "source": "src-ebsco-adwa",
+        "consequence": false
       },
       {
-        "span": "1896",
-        "action": "region.fill { radius_km: 300 }",
-        "caption": "Italy recognised Ethiopian independence, as did other European powers, and Crispi's government in Rome fell.",
+        "span": "1896-03-01",
+        "action": "flow.arcs { from: [9.04, 38.75, 15.33, 38.93], to: [14.16, 38.9], labels: ['Menelik II and Baratieri'] }",
+        "caption": "It comes to war. The emperor Menelik II leads his army north.",
         "source": "src-history-adwa",
+        "consequence": false
+      },
+      {
+        "span": "1896-03-01",
+        "action": "marker.pin { at: [14.1635, 38.8992], label: 'Adwa' }",
+        "caption": "At Adwa he beats the Italians.",
+        "source": "src-history-adwa",
+        "consequence": false
+      },
+      {
+        "span": "1896-10",
+        "action": "flow.arcs { from: [9.04, 38.75], to: [41.9, 12.5], labels: ['Ethiopia stays free'] }",
+        "caption": "In Rome the government falls. Italy and other powers accept that Ethiopia is independent.",
+        "source": "src-ebsco-adwa",
         "consequence": true
       }
     ]
@@ -159,6 +174,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

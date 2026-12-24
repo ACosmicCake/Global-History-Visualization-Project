@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "-0052-battle-of-alesia",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Pin is the village of Alise-Sainte-Reine (GeoNames, proxy for Mont-Auxois), not the battlefield centre. Only the year (52 BC) is sourced; army and casualty figures are not given.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:58:25.879Z",
   "changelog": [
     {
@@ -133,24 +133,44 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-51",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 52 BCE Julius Caesar's army besieged the Gallic leader Vercingetorix and his allies at Alesia, building a double line of fortifications.",
-        "source": "src-man"
+        "span": "0052 BCE",
+        "action": "marker.pin { at: [47.5367, 4.49], label: 'Alesia' }",
+        "caption": "Vercingetorix leads the Gauls against Rome. Julius Caesar shuts him in at Alesia.",
+        "source": "src-alesia",
+        "consequence": false
       },
       {
-        "span": "-51",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "A Gallic relief army failed to break the Roman lines and Vercingetorix surrendered, ending his war to free Gaul from Rome.",
+        "span": "0052 BCE",
+        "action": "numbers.counter { value: 2, unit: lines of walls around the hill, lat: 47.54, lon: 4.49 }",
+        "caption": "One faces in, the other faces out.",
         "source": "src-man",
+        "consequence": false
+      },
+      {
+        "span": "0052 BCE",
+        "action": "flow.arcs { from: [46.9, 4.03, 45.8, 3.1, 48.1, -1.7], to: [47.54, 4.49], labels: ['Gauls come to help'] }",
+        "caption": "A Gallic army comes to help, but it cannot break through.",
+        "source": "src-man",
+        "consequence": false
+      },
+      {
+        "span": "0051 BCE",
+        "action": "pulse { lat: 47, lon: 2.5, radius_km: 550, label: 'Gaul is Roman' }",
+        "caption": "Vercingetorix gives himself up. Rome holds Gaul.",
+        "source": "src-alesia",
         "consequence": true
       }
     ],

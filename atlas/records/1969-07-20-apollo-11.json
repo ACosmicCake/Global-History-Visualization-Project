@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1969-07-20-apollo-11",
@@ -151,7 +151,7 @@
   ],
   "reviewer_note": "The event happened on the Moon, so per the schema the pin is the Earth launch pad and the lunar site is a region with body set to Moon. Wikidata gives slightly different lunar coordinates (0.6875 N, 23.4333 E) from NASA's. The Kennedy 1961 goal is from the NASA mission page.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:44:08.020Z",
   "changelog": [
     {
@@ -163,24 +163,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1969-07-20",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "m.",
-        "source": "src-nasm-a11"
+        "span": "1961",
+        "action": "marker.pin { at: [38.89, -77.01], label: 'Kennedy sets the goal' }",
+        "caption": "In 1961 President Kennedy sets a goal: a man is to land on the Moon and come back.",
+        "source": "src-nasa-a11",
+        "consequence": false
       },
       {
-        "span": "1969",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Armstrong became the first person to walk on the Moon, and Aldrin joined him about 20 minutes later.",
+        "span": "1969-07-16",
+        "action": "marker.pin { at: [28.60839, -80.60433], label: 'Launch Complex 39A' }",
+        "caption": "From Florida Neil Armstrong, Edwin Aldrin and Michael Collins fly to the Moon.",
+        "source": "src-nasa-a11",
+        "consequence": false
+      },
+      {
+        "span": "1969-07-20",
+        "action": "pulse { lat: 28.6, lon: -80.6, radius_km: 6500, label: 'The Eagle has landed' }",
+        "caption": "On 20 July the lunar module Eagle lands in the Sea of Tranquility. Collins stays in orbit.",
         "source": "src-nasm-a11",
+        "consequence": false
+      },
+      {
+        "span": "1969-07-20",
+        "action": "numbers.counter { value: 20, unit: minutes later Aldrin follows, about, lat: 28.6, lon: -80.6 }",
+        "caption": "Armstrong is the first person to walk on the Moon.",
+        "source": "src-alsj-a11",
         "consequence": true
       }
     ],

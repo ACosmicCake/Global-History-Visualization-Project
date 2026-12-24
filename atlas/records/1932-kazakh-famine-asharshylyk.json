@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1932-kazakh-famine-asharshylyk",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Death toll shown as a range from RFE/RL (at least 1 million; Omarbekov 2.3 million Kazakhs) and the Wilson Center page (more than 1.5 million, citing Cameron). The Kozybayev commission figure of 1.75 million was only in a search snippet and is not used. Pin is a country centroid, not a site; the id year 1932 follows the queue id.",
   "author": "historian-agent:o-s13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -146,7 +146,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T04:53:22.844Z"
+  "published_at": "2026-10-22T04:53:22.844Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1930",
+        "action": "region.fill { lat: 48, lon: 67, radius_km: 900, label: 'Kazakhstan' }",
+        "caption": "The Soviet state takes grain and animals and forces herders to settle.",
+        "source": "src-wilson",
+        "consequence": false
+      },
+      {
+        "span": "1932",
+        "action": "pulse { lat: 48, lon: 68, radius_km: 700, label: 'Asharshylyk' }",
+        "caption": "Without their herds people starve.",
+        "source": "src-saktaganova",
+        "consequence": false
+      },
+      {
+        "span": "1933",
+        "action": "numbers.counter { range: [1, 2.3], unit: million Kazakhs dead, by estimate, lat: 48, lon: 68 }",
+        "caption": "By one account a quarter of the people of the republic die.",
+        "source": "src-rferl",
+        "consequence": true
+      }
+    ]
+  }
 }

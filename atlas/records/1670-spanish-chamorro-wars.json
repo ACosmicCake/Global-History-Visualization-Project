@@ -1,7 +1,7 @@
 {
   "id": "1670-spanish-chamorro-wars",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "The id year 1670 is only a lookup key; the sources date the conflict from 1668 (mission arrival) to 1695, and they differ on the end. I could not confirm a start date for open fighting. Guampedia and the Smithsonian page differ on population figures, so none are stated. The Smithsonian URL slug shows a different article title than its content; the page text was read and matches the claims. Wikipedia-based summaries were not used.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:53.969Z",
   "changelog": [
     {
@@ -150,24 +150,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1668",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After Jesuit missionaries led by Diego Luis de San Vitores arrived in 1668 and pressed Christianity on the CHamoru people, conflict broke out.",
-        "source": "src-guampedia-tr"
+        "action": "marker.pin { at: [13.48333, 144.75], label: 'Hagåtña' }",
+        "caption": "Spanish Jesuits come to Guam. Diego Luis de San Vitores presses the CHamoru people to become Christians.",
+        "source": "src-guampedia-tr",
+        "consequence": false
+      },
+      {
+        "span": "1672",
+        "action": "pulse { lat: 13.51, lon: 144.8, radius_km: 15, label: 'San Vitores killed' }",
+        "caption": "In 1672 he is killed. Now soldiers run the mission.",
+        "source": "src-guampedia-tr",
+        "consequence": false
+      },
+      {
+        "span": "1684",
+        "action": "pulse { lat: 13.45, lon: 144.77, radius_km: 40, label: 'War' }",
+        "caption": "For more than twenty years there is fighting. The Spanish kill hundreds of people.",
+        "source": "src-guampedia-ag",
+        "consequence": false
       },
       {
         "span": "1695",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "San Vitores was killed in 1672, the military took over the mission, and fighting continued until about 1695.",
-        "source": "src-guampedia-tr",
+        "action": "pulse { lat: 15, lon: 145.5, radius_km: 250, label: 'Few are left' }",
+        "caption": "It ends about 1695. The population has fallen sharply.",
+        "source": "src-smithsonian",
         "consequence": true
       }
     ],

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s62",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1939-battle-of-the-atlantic",
   "kind": "event",
   "title": "Battle of the Atlantic",
@@ -143,29 +143,43 @@
   ],
   "reviewer_note": "Least sure: loss figures differ by source (Canadian War Museum: more than 3,000 Allied ships; Battle of the Atlantic Story: 3,500+ ships), so only the Canadian War Museum figure is used. The point is the middle of the North Atlantic, not a single site. D-Day link is only thematic.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1939-09-16",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The first convoy sails from Halifax for the United Kingdom, starting the escorted crossings that the campaign was fought over.",
+        "span": "1939-09",
+        "action": "flow.arcs { from: [44.65, -63.57], to: [53.41, -2.99], labels: ['Convoy from Halifax'] }",
+        "caption": "Ships with goods for Britain cross the Atlantic in groups, with warships to guard them.",
         "source": "src-vac-atlantic",
+        "consequence": false
+      },
+      {
+        "span": "1941",
+        "action": "pulse { lat: 50, lon: -33, radius_km: 1300, label: 'U-boats' }",
+        "caption": "German submarines hunt them.",
+        "source": "src-cwm-atlantic",
         "consequence": false
       },
       {
         "span": "1943-03",
-        "action": "numbers.counter { range: [0, 108] }",
-        "caption": "In March 1943, at the height of the battle, 108 Allied ships are sunk and 16 U-boats destroyed.",
-        "source": "src-vac-atlantic",
+        "action": "numbers.counter { value: 108, unit: Allied ships sunk in one month, lat: 50, lon: -33 }",
+        "caption": "In March 1943 the losses are terrible.",
+        "source": "src-bota",
         "consequence": false
       },
       {
         "span": "1943-05",
-        "action": "region.fill { radius_km: 1500 }",
-        "caption": "Strong convoy defence in May 1943 forces Germany to change U-boat strategy in the North Atlantic, the turning point of the battle.",
-        "source": "src-vac-atlantic",
+        "action": "pulse { lat: 50, lon: -33, radius_km: 900, label: 'The turning point' }",
+        "caption": "In May 1943 the convoys fight back so well that Germany must change its plans.",
+        "source": "src-cwm-atlantic",
+        "consequence": false
+      },
+      {
+        "span": "1945-05-08",
+        "action": "numbers.counter { value: 3000, unit: Allied ships lost in the war, over, lat: 47, lon: -33 }",
+        "caption": "The battle lasts until the last day of the war in Europe.",
+        "source": "src-cwm-atlantic",
         "consequence": true
       }
     ]
@@ -181,6 +195,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

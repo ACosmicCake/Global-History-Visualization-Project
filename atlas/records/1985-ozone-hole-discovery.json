@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s28",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1985-ozone-hole-discovery",
   "kind": "event",
   "title": "Discovery of the ozone hole",
@@ -69,28 +69,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1984",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Data from Halley show the ozone layer there only about two-thirds as thick as in earlier decades.",
+        "action": "marker.pin { at: [-75.57349, -25.46696], label: 'Halley' }",
+        "caption": "At a British station in Antarctica scientists measure the ozone high above. There is less every spring.",
+        "source": "src-nature-blog",
+        "consequence": false
+      },
+      {
+        "span": "1984",
+        "action": "pulse { lat: -80, lon: 0, radius_km: 2500, label: 'A third is gone' }",
+        "caption": "By 1984 the layer is only about two-thirds as thick as before.",
         "source": "src-ukri",
         "consequence": false
       },
       {
         "span": "1985-05-16",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Farman, Gardiner and Shanklin publish the Halley record in Nature, reporting a yearly springtime drop.",
+        "action": "pulse { lat: 52.2, lon: 0.12, radius_km: 300, label: 'Farman, Gardiner, Shanklin' }",
+        "caption": "In May 1985 Joe Farman, Brian Gardiner and Jonathan Shanklin report it in Nature.",
         "source": "src-nature-blog",
         "consequence": false
       },
       {
         "span": "1987",
-        "action": "region.fill { radius_km: 1000 }",
-        "caption": "The Montreal Protocol aims to freeze production and consumption of ozone-depleting substances at then-current rates.",
+        "action": "marker.pin { at: [45.5, -73.57], label: 'Montreal' }",
+        "caption": "In the Montreal Protocol states agree to limit the gases that destroy it.",
         "source": "src-ukri",
         "consequence": true
       }
@@ -155,6 +162,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "-574my-shuram-excursion",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -142,31 +142,51 @@
   ],
   "reviewer_note": "Least sure of the date: the id says 574 Ma but no opened page does; I used the bracketing ages in Husson et al. (younger than Gaskiers at 580 Ma, older than 551 Ma), while Le Guerroué argues for tens of millions of years. The pin is Oman (Wikidata country point) because the Shuram Formation named it, with 5000 km uncertainty because the excursion is recorded on four continents; no opened page gives coordinates for a type section.",
   "author": "historian-agent:o-s90",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:05:24.430Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-580000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Shuram excursion is the most negative carbon-isotope swing in Earth history, recorded in Ediacaran carbonate rocks in Oman, South Australia, south China and the southwestern United States.",
-        "source": "src-husson"
+        "span": "c. 574 million years ago",
+        "action": "marker.pin { at: [21, 57], label: 'Oman' }",
+        "caption": "Limestone in Oman holds far less heavy carbon than usual. The layers there gave the event its name.",
+        "source": "src-leguerroue",
+        "consequence": false
       },
       {
-        "span": "-551000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It is placed after the roughly 580 Ma Gaskiers glaciation and before about 551 Ma, and whether it records the ocean or later rock alteration is still debated.",
+        "span": "c. 570 million years ago",
+        "action": "sites.show { at: [21, 57, -31.5, 138.6, 28, 110, 36, -116.5], labels: ['Oman', 'South Australia', 'South China', 'Southwestern US'], style: seat }",
+        "caption": "Rocks in other parts of the world show the same.",
         "source": "src-husson",
+        "consequence": false
+      },
+      {
+        "span": "c. 567 million years ago",
+        "action": "numbers.counter { value: 17, unit: per mil, about, in South Australia, lat: -31.5, lon: 138.6 }",
+        "caption": "No larger swing of this kind is known in the history of the Earth.",
+        "source": "src-husson",
+        "consequence": false
+      },
+      {
+        "span": "c. 560 million years ago",
+        "action": "pulse { lat: 0, lon: 60, radius_km: 6500, label: 'Sea or rock?' }",
+        "caption": "Did the ocean change, or did the rocks change later? This is still debated.",
+        "source": "src-leguerroue",
         "consequence": true
       }
     ],

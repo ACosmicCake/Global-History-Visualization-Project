@@ -1,7 +1,7 @@
 {
   "id": "1946-first-indochina-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "Sources give the start as 1946 without a day; the Wikidata 19 December 1946 date is not confirmed in them. The end is given through the Geneva Conference, with the Dien Bien Phu defeat on 7 May 1954. Place is described only as Indochina, so the uncertainty is approximate. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, mtholyoke.edu; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:52:32.562Z",
   "changelog": [
     {
@@ -112,24 +112,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1946",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "A war between France and the Viet Minh led by Ho Chi Minh, beginning in 1946 and lasting eight years.",
-        "source": "src-ref1"
+        "action": "marker.pin { at: [21.03333, 105.85], label: 'Hanoi' }",
+        "caption": "France wants its colony back. The Viet Minh under Ho Chi Minh fight against it.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1954",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It ended after the Viet Minh defeated the French at Dien Bien Phu in May 1954 and the Geneva Conference settled it.",
+        "span": "1950",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [10.78, 106.7], labels: ['US money'] }",
+        "caption": "The United States pays more and more of the cost for France.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1954-05-07",
+        "action": "marker.pin { at: [21.392, 103.016], label: 'Dien Bien Phu' }",
+        "caption": "In May 1954 the French lose their fortress at Dien Bien Phu.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1954-07",
+        "action": "marker.pin { at: [46.2, 6.15], label: 'Geneva' }",
+        "caption": "After eight years a conference in Geneva ends the war.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

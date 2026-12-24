@@ -1,7 +1,7 @@
 {
   "id": "1886-berne-convention-for-the-protection-of-literary-and-artistic",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Sources do not name Switzerland explicitly; place is inferred from Bern. The 9 September date comes from the UN treaty title, while Britannica gives only the year 1886. The UN page mainly covers the 1967 Stockholm revision.} (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, treaties.un.org; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:45:51.814Z",
   "changelog": [
     {
@@ -118,23 +118,36 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1886",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "An international copyright agreement adopted at a conference in Bern in 1886, dated 9 September 1886 in the UN treaty title.",
-        "source": "src-ref1"
+        "span": "1886-09-09",
+        "action": "marker.pin { at: [46.94798, 7.44743], label: 'Bern' }",
+        "caption": "Countries meet in Bern to protect the work of writers and artists.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1886",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Its core rule gives automatic protection to works first published in other member countries.",
+        "span": "1886-09-09",
+        "action": "pulse { lat: 46.95, lon: 7.45, radius_km: 2500, label: 'Protected abroad' }",
+        "caption": "A work first published in one member country is automatically protected in the others.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1971",
+        "action": "marker.pin { at: [48.86, 2.35], label: 'Paris' }",
+        "caption": "The agreement is revised several times, in Paris in 1971 among others.",
         "source": "src-ref1",
         "consequence": true
       }
