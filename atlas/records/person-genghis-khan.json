@@ -1,14 +1,13 @@
 {
   "id": "person-genghis-khan",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "record_version": 2,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-24",
   "kind": "person",
   "title": "Genghis Khan",
-  "summary": "Genghis Khan, born Temujin, probably in 1167 in northeastern Mongolia, founded the Mongol Empire, the most extensive land empire known to history. His supremacy was recognized at an assembly of princes and notables in 1206, after which the great Mongol conquests began. He died in late summer 1227 during his last campaign, against the Hsi Hsia, leaving the military foundation of an empire that kept expanding for half a century.",
+  "summary": "Genghis Khan, born Temujin about 1162 or 1167 in northeastern Mongolia, rose from an abandoned childhood to unite the steppe peoples, who proclaimed him khan in 1206. He turned them into an army that broke northern China’s Jin state and destroyed the Khwarazmian empire, at terrible cost to its cities. He died in 1227 on campaign against the Xi Xia. His heirs built the largest land empire in history.",
   "when": {
     "start": {
       "year": 1162
@@ -54,17 +53,23 @@
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-wd-burkhan"
-    ]
+      "src-wd-burkhan",
+      "src-osm-nominatim"
+    ],
+    "historical_geography_source": "src-dunnell2023",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "eastern_asia",
-    "central_asia"
+    "central_asia",
+    "western_asia"
   ],
   "domains": [
     "people",
     "civilizations_empires",
-    "wars_conflict"
+    "wars_conflict",
+    "atrocity_injustice"
   ],
   "scale": "civilization",
   "importance": {
@@ -72,19 +77,45 @@
     "justification": "Founder of the Mongol Empire, which grew into the largest contiguous land empire in world history and transformed Eurasian trade, demographics, and polities."
   },
   "confidence": "established",
-  "audience_note": "The Mongol conquests caused large-scale destruction and casualties across Central Asia, Iran, China, and eastern Europe.",
+  "audience_note": "Describes conquest and the mass killing of civilians.",
   "related": [
     {
       "id": "1206-founding-of-the-mongol-empire",
-      "type": "related"
+      "type": "caused",
+      "because": "His victories over the other tribes led to the assembly that made him khan."
     },
     {
       "id": "1219-mongol-invasion-of-khwarezmia",
-      "type": "related",
-      "because": "Genghis Khan ordered the invasion of Khwarezmia following the killing of his envoys and merchants at Otrar."
+      "type": "caused",
+      "because": "He ordered the invasion after his envoys and merchants were killed at Otrar."
+    },
+    {
+      "id": "1206-mongol-conquests",
+      "type": "caused",
+      "because": "The army and state he created carried out the conquests under him and his heirs."
+    },
+    {
+      "id": "1204-mongol-adoption-of-uyghur-script",
+      "type": "related"
+    },
+    {
+      "id": "1223-battle-of-the-kalka-river",
+      "type": "related"
     },
     {
       "id": "person-sorghaghtani-beki",
+      "type": "related"
+    },
+    {
+      "id": "1271-yuan-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "1256-ilkhanate",
+      "type": "related"
+    },
+    {
+      "id": "place-merv",
       "type": "related"
     }
   ],
@@ -135,15 +166,358 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-dunnell2023",
+      "url": "https://api.pageplace.de/preview/DT0400.9781009301985_A49234927/preview-9781009301985_A49234927.pdf",
+      "title": "The Rise of Chinggis Khan and the United Empire, 1206–1260 (in The Cambridge History of the Mongol Empire, Vol. I)",
+      "publisher": "Cambridge University Press",
+      "author": "Ruth W. Dunnell (ed. Michal Biran and Hodong Kim)",
+      "date_published": "2023",
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "when",
+        "when.as_recorded",
+        "where.historical_name",
+        "historical_geography_source",
+        "who",
+        "how",
+        "why_it_matters",
+        "numbers.mingghans",
+        "numbers.noyan_appointments",
+        "numbers.keshig_size",
+        "numbers.hoelun_otchigin_grant",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-nominatim",
+      "url": "https://nominatim.openstreetmap.org/search?q=Burkhan+Khaldun+Mongolia&format=json",
+      "title": "OpenStreetMap Nominatim entry for Burkhan Khaldun, Khentii, Mongolia",
+      "publisher": "OpenStreetMap / Nominatim",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-04",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-afe-mongol-conquests",
+      "url": "https://afe.easia.columbia.edu/mongols/conquests/conquests.htm",
+      "title": "The Mongol Conquests",
+      "publisher": "Asia for Educators, Columbia University",
+      "author": "Asia for Educators",
+      "date_published": "n.d.",
+      "accessed": "2026-11-08",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "when.as_recorded",
+        "summary"
+      ]
     }
   ],
-  "reviewer_note": "Birth year differs by source: 1162 or 1167. His exact birthplace is unknown; the pin at Burkhan Khaldun in northeastern Mongolia is a stand-in.",
+  "reviewer_note": "Least sure of the year and place of his birth, the cause of his death and the site of his grave. No number of dead is given because the medieval figures are not reliable. The routes on the map join known places and are schematic.",
   "published_at": "2026-11-04T21:56:52.786Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "A boy whose clan left his family to starve became master of the steppe by making and breaking alliances. In 1206 he remade the tribes into units of tens, hundreds and thousands loyal to him. Within twenty years his horse archers had burned Beijing and sacked Bukhara and Samarkand. Persians remembered a destroyer; Mongolians honour the father of their nation.",
+  "what": "Temujin was born in northeastern Mongolia in 1162 or, by another reckoning, about 1167. His father Yesugei, a minor chieftain, was murdered by the Tatars when he was about nine, and his father’s followers left the family to fend for itself. He was captured by a rival clan leader, escaped, and attached himself to Toghril, khan of the Kereyits, who had been his father’s sworn brother.\n\nFrom that shelter he built a following of his own. He crushed the Tatars in 1202, broke with the Kereyits in 1203 and by the end of 1204 had shattered the resistance led by the Naiman. In the spring of 1206 an assembly near the head of the Onon river raised a white standard with nine tails and proclaimed him Chinggis Khan, the name Europeans turned into Genghis.\n\nHe then led his people outward. The Tangut state of Xi Xia was attacked in 1209 and the Jin empire of northern China in 1211; Beijing fell in 1215 and burned for a month. In 1218 the Qara Khitai lands to the west were overrun. That year a caravan he had sponsored was put to death at Otrar, on the edge of the Khwarazmian empire, and its ruler executed a Mongol ambassador. The invasion that followed in 1219 took Bukhara on 10 February 1220 and then Samarkand, while his youngest son Tolui devastated Khorasan. The Khwarazmian shah died a fugitive on an island in the Caspian.\n\nGenghis Khan went home to Mongolia in 1223. He died in late summer 1227, during a last campaign against Xi Xia. The cause is not known. He was buried in secret, by tradition near the mountain Burkhan Khaldun, and the site was kept secret. His son Ogedei followed him as Great Khan in 1229.",
+  "how": "His first weapon was organisation. In 1206 he divided the people into ninety-five units of a thousand under eighty-eight commanders, each split into hundreds and tens, and mixed the men of defeated tribes among them. That weakened the old loyalties and left one: to him. A guard of ten thousand, drawn partly from his commanders’ sons, served as household, school and hostage-house together. Almost every grown man served, as a mounted archer.\n\nHe used alliances and discarded them. Toghril, who had sheltered him, and Jamuqa, his own sworn brother, both ended as enemies. He was also quick to learn from those he conquered. The Mongols, who had no writing, took a script from the Uighurs; Uighurs and Khitans supplied experienced officials; and engineers gave the cavalry a siege train that could take walled cities. Couriers changing horses at regular stations carried orders over great distances, and people of every religion were allowed to worship.\n\nTerror was part of the method. Cities that resisted were made examples of, and news of the slaughter went ahead of the army. Medieval writers claimed millions of dead in single cities such as Nishapur and Herat. Historians do not take these numbers literally, but they do not doubt the ruin. In Persia the neglect of irrigation channels may have done more lasting harm than the sack of the towns.",
+  "why_it_matters": "Before 1206 the steppe peoples were rivals whom their neighbours played off against one another. Genghis Khan made them one nation, and Mongolians still honour him as its father. The empire his heirs built became the largest continuous land empire there has been, reaching from Korea to Hungary, and it brought East and West into closer contact through trade, embassies and travellers. For Persia and Central Asia the balance was dark: cities emptied, farmland lost, a legacy one leading historian calls hardly positive. Some achievements long credited to him, such as a great written code of law, are now doubted. Had he been killed in captivity as a boy, or beaten in the wars of 1203 and 1204, the tribes might have stayed divided, and the states of northern China and Khwarazm would have met other fates.",
+  "who": [
+    {
+      "name": "Genghis Khan (Temujin)",
+      "role": "founder of the Mongol Empire",
+      "type": "person",
+      "record_id": "person-genghis-khan"
+    },
+    {
+      "name": "Yesugei",
+      "role": "his father, a minor chieftain, murdered by the Tatars",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Toghril (Ong Khan)",
+      "role": "khan of the Kereyits; protector, then enemy",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jamuqa",
+      "role": "sworn brother and later rival",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Tolui",
+      "role": "youngest son; devastated Khorasan",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ogedei",
+      "role": "son and successor as Great Khan from 1229",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "People of the conquered cities",
+      "role": "killed, enslaved or displaced in numbers that cannot be known",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "David Morgan (Encyclopaedia Iranica), from the side of Persia",
+      "account": "The legacy was hardly positive: massacre, ruined cities and decayed irrigation. Yet the empire was not only destructive, and it used the skills of Uighurs and Khitans.",
+      "sources": [
+        "src-iranica-cengiz"
+      ]
+    },
+    {
+      "holder": "Mongolians today",
+      "account": "He is the father of the Mongolian people, and ceremonies in his honour are held in Ulaanbaatar.",
+      "sources": [
+        "src-whe-genghis"
+      ]
+    },
+    {
+      "holder": "Asia for Educators, Columbia University",
+      "account": "The Mongol conquests brought destruction but also linked East and West through trade and travel.",
+      "sources": [
+        "src-afe-mongol-conquests"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "birth_year",
+      "label": "Year of birth",
+      "low": 1162,
+      "high": 1167,
+      "unit": "CE",
+      "estimate": true,
+      "as_of": "birth",
+      "source": "src-iranica-cengiz",
+      "note": "1162 in many accounts, 1167 in the Encyclopaedia Iranica."
+    },
+    {
+      "field": "army_units",
+      "label": "Units of a thousand in 1206",
+      "low": 95,
+      "high": 95,
+      "unit": "units",
+      "estimate": false,
+      "as_of": "1206",
+      "source": "src-dunnell2023",
+      "note": "One figure, from the Secret History; paper strength, not a head count."
+    },
+    {
+      "field": "guard",
+      "label": "Imperial guard",
+      "low": 10000,
+      "high": 10000,
+      "unit": "men",
+      "estimate": true,
+      "as_of": "1206",
+      "source": "src-dunnell2023",
+      "note": "A round establishment figure."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Portrait of Genghis Khan (Taizu), 14th-century Yuan Emperor Album, National Palace Museum",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/YuanEmperorAlbumGenghisPortrait.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:YuanEmperorAlbumGenghisPortrait.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown authorUnknown author / Digitized by National Palace Museum; file is directly from Shuge",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Temüjin proclaimed as Genghis Khan in 1206 (c. 1430–1434 Herat manuscript of Rashīd al-Dīn's Jāmiʿ al-tawārīkh, BnF Supplément Persan 1113)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Tem%C3%BCjin_proclaimed_as_Genghis_Khan_in_1206_Jami%27_al-tawarikh_manuscript.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tem%C3%BCjin_proclaimed_as_Genghis_Khan_in_1206_Jami%27_al-tawarikh_manuscript.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Sayf al-Vâhidî. Hérât. Afghanistan / Bibliothèque nationale de France. Département des Manuscrits. Division orientale. Cote: Supplément Persan 1113. Ancienne cote: Catalogue Blochet: 254. Ğāmi‛ al-tavārīḫ. Rašīd al-Dīn Fazl-ullāh Hamadānī [c.1430-1434]. Supplément persan 1113, fol. 44v and [1].",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Panorama of the Onon River near Dadal, Khentii Province, Mongolia (modern photograph, 2007)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/90/OnonRiver.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:OnonRiver.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Chinneeb / Own work",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Chinggis Khan",
+      "language": "mn",
+      "transliteration": "Chinggis Khaan",
+      "period": "from 1206"
+    },
+    {
+      "name": "Temujin",
+      "language": "mn",
+      "transliteration": "Temüjin",
+      "period": "before 1206"
+    },
+    {
+      "name": "Taizu of Yuan",
+      "language": "zh",
+      "transliteration": null,
+      "period": "posthumous"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "people",
+    "war"
+  ],
+  "parent_reconciliation": null,
+  "provisional": false,
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 135,
+    "beats": [
+      {
+        "span": "1167",
+        "action": "marker.pin { at: [48.8422, 108.7883], label: 'Born near the Onon' }",
+        "caption": "Temujin is born in northeastern Mongolia, in 1162 or 1167. When he is about nine his father is murdered and the clan abandons the family.",
+        "source": "src-iranica-cengiz",
+        "consequence": false,
+        "media": 2
+      },
+      {
+        "span": "1190",
+        "action": "flow.arcs { from: [48.8422, 108.7883], to: [47.8, 106.9], labels: ['Under Toghril’s protection'], alt: 0.12 }",
+        "caption": "He escapes captivity and joins his father’s sworn brother Toghril, khan of the Kereyits.",
+        "source": "src-whe-genghis",
+        "consequence": false
+      },
+      {
+        "span": "1202",
+        "action": "pulse { lat: 48, lon: 115, radius_km: 260, label: 'Tatars defeated' }",
+        "caption": "He destroys the Tatars, who had killed his father.",
+        "source": "src-dunnell2023",
+        "consequence": false
+      },
+      {
+        "span": "1204",
+        "action": "region.fill { lat: 47.8, lon: 104, radius_km: 850, label: 'Steppe united' }",
+        "caption": "He turns on Toghril, then breaks the Naiman in the west. No rival is left on the steppe.",
+        "source": "src-dunnell2023",
+        "consequence": false
+      },
+      {
+        "span": "1206",
+        "action": "polity.show { names: [Mongol Empire], as_of: 1206, label: 'Great Mongol Nation', keep: 0 }",
+        "caption": "An assembly on the Onon raises a nine-tailed white standard and names him Chinggis Khan.",
+        "source": "src-dunnell2023",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "1206",
+        "action": "numbers.counter { value: 95, unit: units of a thousand, lat: 48.8422, lon: 108.7883 }",
+        "caption": "He mixes the tribes in units of ten, a hundred and a thousand. Loyalty now runs to him alone.",
+        "source": "src-dunnell2023",
+        "consequence": false
+      },
+      {
+        "span": "1209",
+        "action": "flow.arcs { from: [48.8422, 108.7883], to: [38.4872, 106.2309], labels: ['Xi Xia'] }",
+        "caption": "The first war abroad is against the Tangut state of Xi Xia.",
+        "source": "src-whe-genghis",
+        "consequence": false
+      },
+      {
+        "span": "1211 / 1215",
+        "action": "flow.arcs { from: [48.8422, 108.7883], to: [39.9057, 116.3913], labels: ['Beijing burns, 1215'] }",
+        "caption": "Two armies invade the Jin empire. After four years of war Beijing falls and burns for a month.",
+        "source": "src-whe-genghis",
+        "consequence": false
+      },
+      {
+        "span": "1218",
+        "action": "polity.show { names: [Mongol Empire, Khwarezmid Empire], as_of: 1218, keep: 0 }",
+        "caption": "The Mongols overrun the lands that lay between them and the Khwarazmian empire. At Otrar a Mongol caravan is put to death, and an envoy is killed.",
+        "source": "src-iranica-cengiz",
+        "consequence": false
+      },
+      {
+        "span": "1219 / 1220",
+        "action": "route.draw { points: [47.2, 102.8, 46.5, 85, 42.8515, 68.303, 39.7747, 64.4286, 39.6542, 66.9597], labels: ['', '', Otrar, Bukhara, Samarkand] }",
+        "caption": "He strikes back in force. Bukhara falls in February 1220, then Samarkand, and both are sacked.",
+        "source": "src-iranica-cengiz",
+        "consequence": false
+      },
+      {
+        "span": "1221",
+        "action": "flow.arcs { from: [39.6542, 66.9597], to: [37.6628, 62.1925, 36.21, 58.8, 34.35, 62.2], labels: [Merv, Nishapur, Herat], alt: 0.2 }",
+        "caption": "His son Tolui lays Khorasan waste. Chroniclers write of millions killed; the true number is unknown.",
+        "source": "src-iranica-cengiz",
+        "consequence": false
+      },
+      {
+        "span": "1223",
+        "action": "flow.arcs { from: [39.6542, 66.9597], to: [47.2, 102.8], labels: ['Return to Mongolia'] }",
+        "caption": "With the Khwarazmian empire destroyed, he goes home.",
+        "source": "src-iranica-cengiz",
+        "consequence": false
+      },
+      {
+        "span": "1227",
+        "action": "pulse { lat: 38.4872, lon: 106.2309, radius_km: 200, label: 'Dies on campaign' }",
+        "caption": "He dies in late summer during a last war against Xi Xia. The cause is uncertain.",
+        "source": "src-iranica-cengiz",
+        "consequence": false
+      },
+      {
+        "span": "1227",
+        "action": "marker.pin { at: [48.762, 109.01], label: 'Burkhan Khaldun' }",
+        "caption": "He is buried in secret, by tradition near a sacred mountain. The site was kept secret.",
+        "source": "src-whe-genghis",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1279",
+        "action": "polity.show { names: [Mongol Empire], as_of: 1279, label: 'His heirs’ empire', keep: 0 }",
+        "caption": "Half a century on, his heirs rule the largest continuous land empire in history, from Korea to Hungary.",
+        "source": "src-dunnell2023",
+        "consequence": true
+      }
+    ]
+  }
 }
