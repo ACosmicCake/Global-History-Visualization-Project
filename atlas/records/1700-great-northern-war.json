@@ -1,7 +1,7 @@
 {
   "id": "1700-great-northern-war",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,31 +100,51 @@
   ],
   "reviewer_note": "Sources differ on the Narva battle date: Britannica gives November 30, 1700, World History Encyclopedia says November 20, 1700. Britannica titles the war Second Northern War. The summary avoids stating the Narva date. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, World History Encyclopedia; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:45.125Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1700",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "A conflict in which Russia, Denmark-Norway and Saxony-Poland challenged Swedish supremacy in the Baltic.",
-        "source": "src-ref1"
+        "action": "polity.show { names: [Swedish Empire], as_of: 1700, label: 'Swedish Empire', keep: 0 }",
+        "caption": "Sweden is master of the Baltic. Russia, Denmark-Norway and Saxony-Poland join forces against it.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1700-11",
+        "action": "marker.pin { at: [59.38, 28.2], label: 'Narva, 1700' }",
+        "caption": "King Charles XII of Sweden beats the Russians at Narva.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1709",
+        "action": "marker.pin { at: [49.63, 34.55], label: 'Poltava, 1709' }",
+        "caption": "Nine years later, deep in Ukraine, Russia destroys his army at Poltava.",
+        "source": "src-ref2",
+        "consequence": false
       },
       {
         "span": "1721",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The Treaty of Nystad (1721) gave Russia Ingria, Estonia and Livonia, ending Swedish influence and establishing Russia as a major regional power.",
-        "source": "src-ref1",
+        "action": "polity.show { names: [Russian Empire], as_of: 1721, label: 'Russian Empire', keep: 0 }",
+        "caption": "At Nystad in 1721 Russia gains Ingria, Estonia and Livonia. It is now the great power of the north.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

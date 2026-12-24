@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1618-thirty-years-war",
@@ -143,7 +143,7 @@
   ],
   "reviewer_note": "The death toll is an estimate from one source. The pin is Prague, where the war began, as a proxy.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:45:21.692Z",
   "changelog": [
     {
@@ -155,23 +155,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1618",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Thirty Years' War began in May 1618 with the Bohemian Revolt after the Second Defenestration of Prague.",
-        "source": "src-loc-westphalia"
+        "span": "1618-05",
+        "action": "marker.pin { at: [50.08804, 14.42076], label: 'Prague, May 1618' }",
+        "caption": "Protestant nobles throw the emperor’s officials out of a window of Prague Castle. Bohemia is in revolt.",
+        "source": "src-whe-thirty-years",
+        "consequence": false
       },
       {
-        "span": "1648",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Battle, famine and disease killed approximately 8 million people.",
+        "span": "1630",
+        "action": "flow.arcs { from: [55.68, 12.57, 59.33, 18.07, 48.86, 2.35], to: [50.5, 10.5], labels: ['Denmark, Sweden and France join in'] }",
+        "caption": "What began as a quarrel over religion in the empire draws in one power after another.",
+        "source": "src-whe-thirty-years",
+        "consequence": false
+      },
+      {
+        "span": "1640",
+        "action": "numbers.counter { value: 8000000, prefix: about, unit: dead, lat: 50.5, lon: 10.5, alt: 0.7 }",
+        "caption": "Battle, hunger and disease kill people all over the German lands.",
+        "source": "src-whe-thirty-years",
+        "consequence": false
+      },
+      {
+        "span": "1648-10-24",
+        "action": "sites.show { at: [51.96, 7.63, 52.28, 8.05], labels: [Münster, Osnabrück], alt: 0.12 }",
+        "caption": "The Peace of Westphalia ends it.",
         "source": "src-loc-westphalia",
         "consequence": true
       }

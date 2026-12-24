@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1609-galileo-telescope-observations",
@@ -122,26 +122,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1609-08-21",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "Galileo showed an eight-power telescope from the bell tower of San Marco, Venice.",
-        "source": "src-imss-galileo"
+        "action": "marker.pin { at: [45.434, 12.339], label: 'Venice, 21 August 1609' }",
+        "caption": "On the bell tower of San Marco Galileo shows a telescope that makes things eight times larger.",
+        "source": "src-imss-galileo",
+        "consequence": false
       },
       {
         "span": "1609-11-30",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "By his own account he first observed the Moon on this date, with a better telescope.",
-        "source": "src-hao-galileo"
+        "action": "marker.pin { at: [45.4, 11.88], label: 'Padua, 30 November' }",
+        "caption": "With a stronger one, about twenty times, he looks at the Moon.",
+        "source": "src-hao-galileo",
+        "consequence": false
       },
       {
         "span": "1610-01",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "In January 1610 he discovered four moons of Jupiter, which he named the Medicean Planets.",
+        "action": "numbers.counter { value: 4, unit: moons around Jupiter, lat: 45.4, lon: 11.88 }",
+        "caption": "In January he sees small stars that move with Jupiter. They are moons, and they do not circle the Earth.",
+        "source": "src-imss-galileo",
+        "consequence": false
+      },
+      {
+        "span": "1610-03",
+        "action": "flow.arcs { from: [45.4, 11.88], to: [43.77, 11.26], labels: ['The Medicean Planets'] }",
+        "caption": "He names them after the Medici, the rulers of Florence.",
         "source": "src-imss-galileo",
         "consequence": true
       }
@@ -149,7 +158,7 @@
   },
   "reviewer_note": "Least sure of the Padua pin: the sources say he held the Padua chair but not explicitly that observing took place there. Wikidata is the only coordinate source. Harriot observed the Moon in July 1609, earlier than Galileo.",
   "author": "historian-agent:space-a",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T06:26:36.169Z",
   "changelog": [
     {
@@ -161,6 +170,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

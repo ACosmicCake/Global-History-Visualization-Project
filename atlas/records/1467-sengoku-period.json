@@ -1,7 +1,7 @@
 {
   "id": "1467-sengoku-period",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "period",
@@ -115,28 +115,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1467–1477",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Onin War (1467–1477) devastates Kyoto and destroys the Ashikaga shogunate's effective national authority.",
+        "span": "1467",
+        "action": "pulse { lat: 35.02107, lon: 135.75385, radius_km: 40, label: 'Onin War' }",
+        "caption": "A quarrel over who will be shogun leads to ten years of war that ruin Kyoto.",
         "source": "src-colorado-medieval",
         "consequence": false
       },
       {
-        "span": "1467–1573",
-        "action": "region.fill { radius_km: 600 }",
-        "caption": "Rival daimyo domains fight across Japan; Portuguese firearms arrive in 1543, spurring larger defensive castles.",
+        "span": "1500",
+        "action": "region.fill { lat: 35.5, lon: 136.5, radius_km: 550, label: 'Rival lords' }",
+        "caption": "Nobody rules Japan as a whole. The daimyo, lords of the provinces, fight one another for a century.",
         "source": "src-afe-1450",
         "consequence": false
       },
       {
+        "span": "1543",
+        "action": "marker.pin { at: [30.37, 130.95], label: 'Tanegashima, 1543' }",
+        "caption": "The Portuguese bring guns. Lords answer with larger castles.",
+        "source": "src-afe-1450",
+        "consequence": false
+      },
+      {
+        "span": "1582",
+        "action": "marker.pin { at: [35.15, 136.13], label: 'Nobunaga and Hideyoshi' }",
+        "caption": "Oda Nobunaga and then Toyotomi Hideyoshi force the country together.",
+        "source": "src-nps-sengoku",
+        "consequence": false
+      },
+      {
         "span": "1600",
-        "action": "pulse { radius_km: 600 }",
-        "caption": "Following campaigns by Nobunaga and Hideyoshi, Tokugawa Ieyasu wins at Sekigahara in 1600, ending the Sengoku wars.",
+        "action": "marker.pin { at: [35.37, 136.46], label: 'Sekigahara, 1600' }",
+        "caption": "Tokugawa Ieyasu wins the last great battle. More than 250 years of Tokugawa rule follow.",
         "source": "src-nps-sengoku",
         "consequence": true
       }
@@ -239,6 +253,11 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

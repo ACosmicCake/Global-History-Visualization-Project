@@ -1,7 +1,7 @@
 {
   "id": "1694-central-banking",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -163,24 +163,44 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1694",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1693 William III needed money for wars against France, and lenders were wary after Charles II had defaulted to the goldsmiths.",
-        "source": "src-boe-why-founded"
+        "span": "1693",
+        "action": "pulse { lat: 50.5, lon: 3.5, radius_km: 250, label: 'War with France' }",
+        "caption": "King William III needs money for his war, but lenders have been cheated by an earlier king.",
+        "source": "src-boe-history",
+        "consequence": false
       },
       {
-        "span": "1694",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Not founded as a central bank, it grew into one.",
+        "span": "1694-06",
+        "action": "numbers.counter { value: 1200000, prefix: £, unit: lent at 8 per cent, lat: 51.5142, lon: -0.0889 }",
+        "caption": "William Paterson proposes that the public lend it. In eleven days 1,268 people put up the whole sum.",
         "source": "src-boe-why-founded",
+        "consequence": false
+      },
+      {
+        "span": "1694-07-27",
+        "action": "marker.pin { at: [51.5142, -0.0889], label: 'Bank of England' }",
+        "caption": "In return they become a bank by royal charter, and the banker of the government.",
+        "source": "src-boe-history",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "pulse { lat: 51.5142, lon: -0.0889, radius_km: 300, label: 'Bank of the banks' }",
+        "caption": "Nobody set out to found a central bank. It grew into one.",
+        "source": "src-lse-goodhart",
         "consequence": true
       }
     ],

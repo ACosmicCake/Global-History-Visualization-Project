@@ -1,7 +1,7 @@
 {
   "id": "1700-british-agricultural-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -159,23 +159,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1700",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Between the 16th and 19th centuries British farming was transformed by enclosure of open fields and commons, new rotations, more fertilisers and selective livestock breeding.",
-        "source": "src-munro-agrarrev"
+        "action": "numbers.counter { value: 20, unit: per cent of farmland left empty each year, lat: 52.7, lon: -1 }",
+        "caption": "In 1700 a fifth of England’s fields must rest every year.",
+        "source": "src-munro-agrarrev",
+        "consequence": false
+      },
+      {
+        "span": "1730",
+        "action": "marker.pin { at: [52.7939, 0.8004], label: 'Townshend’s estate, Norfolk' }",
+        "caption": "Charles Townshend, called Turnip Townshend, makes a new rotation popular: wheat, turnips, barley, clover. No field lies idle.",
+        "source": "src-enc-agrev",
+        "consequence": false
+      },
+      {
+        "span": "1780",
+        "action": "region.fill { lat: 52.5, lon: -1.2, radius_km: 250, label: 'Enclosure' }",
+        "caption": "Open fields and commons are fenced in. Farmers use more manure and breed better animals.",
+        "source": "src-enc-agrev",
+        "consequence": false
       },
       {
         "span": "1850",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Fallow fell from 20 percent of English arable land in 1700 to 4 percent by 1871.",
+        "action": "chart.bars { labels: ['1750', '1850'], values: [46, 22], unit: per cent of people working on farms, lat: 52.5, lon: -1.2 }",
+        "caption": "Fewer hands feed more mouths, and the others are free for other work.",
         "source": "src-munro-agrarrev",
         "consequence": true
       }

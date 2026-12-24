@@ -1,7 +1,7 @@
 {
   "id": "1300-insurance",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -83,28 +83,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1343 / 1347",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Genoese notaries recorded the earliest known marine insurance contracts for voyages in 1343 and 1347.",
+        "span": "1343",
+        "action": "route.draw { points: [43.7, 10.3, 38.12, 13.36], labels: [Pisa, Sicily] }",
+        "caption": "A contract drawn up in Genoa covers a cargo from Pisa to Sicily. It is the oldest one known.",
         "source": "src-hbs-reinert",
         "consequence": false
       },
       {
-        "span": "1390 / 1401",
-        "action": "region.fill { radius_km: 350 }",
-        "caption": "By the late 14th century a real insurance market emerges; Francesco Datini relies on some 490 insurers for 128 policies.",
+        "span": "1347",
+        "action": "route.draw { points: [44.40478, 8.94439, 39.57, 2.65], labels: [Genoa, Mallorca] }",
+        "caption": "Four years later comes a voyage from Genoa to Mallorca. One man takes on the risk of another, for a fee.",
         "source": "src-hbs-reinert",
-        "consequence": true
+        "consequence": false
       },
       {
-        "span": "1411 / 1666",
-        "action": "pulse { radius_km: 600 }",
-        "caption": "Venice regulated insurance in 1411, and Italian merchants carried marine policies to London before 1666 fire coverage.",
+        "span": "1395",
+        "action": "numbers.counter { value: 490, prefix: about, unit: insurers behind one merchant, lat: 43.88, lon: 11.1 }",
+        "caption": "Francesco Datini of Tuscany spreads 128 policies among them. A real market has formed.",
+        "source": "src-hbs-reinert",
+        "consequence": false
+      },
+      {
+        "span": "1411",
+        "action": "marker.pin { at: [45.4372, 12.3346], label: 'Venice, 1411' }",
+        "caption": "Venice begins to regulate the business.",
+        "source": "src-siu-uhls",
+        "consequence": false
+      },
+      {
+        "span": "1666",
+        "action": "flow.arcs { from: [44.4, 8.94], to: [51.51, -0.09], labels: ['London'] }",
+        "caption": "Italian merchants take it to London, which goes on to insure houses against fire after 1666.",
         "source": "src-siu-uhls",
         "consequence": true
       }
@@ -170,6 +184,11 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

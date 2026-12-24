@@ -1,7 +1,7 @@
 {
   "id": "1757-battle-of-plassey",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -117,31 +117,51 @@
   ],
   "reviewer_note": "Figures differ and are left out of the summary: Nawab's army about 50,000 (both); Company about 3,000 (NAM) versus roughly 2,100 plus sailors (WHE); Company dead 22 killed and 50 wounded (NAM) versus about 50 fatalities (WHE); Nawab over 500 casualties. 'Secret deal' with Mir Jafar: WHE says he promised not to fight; the bribe detail was not read on an opened page. Pin is the village of Palashi, not the exact field.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:27.225Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1757",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 23 June 1757 Robert Clive's East India Company force defeated the Nawab of Bengal, Siraj ud-Daulah, near Plassey on the Bhagirathi.",
-        "source": "src-nam-plassey"
+        "span": "1757-06-13",
+        "action": "route.draw { points: [22.57, 88.36, 23.78977, 88.25828], labels: [Calcutta, Plassey], alt: 0.12 }",
+        "caption": "Robert Clive leads the troops of the East India Company north against the ruler of Bengal.",
+        "source": "src-nam-plassey",
+        "consequence": false
       },
       {
-        "span": "1757",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Mir Jafar became nawab as a Company-dependent ruler, a step towards British rule in India.",
+        "span": "1757-06-23",
+        "action": "marker.pin { at: [23.78977, 88.25828], label: 'Plassey, 23 June 1757' }",
+        "caption": "Siraj ud-Daulah, the Nawab, has a far larger army.",
         "source": "src-nam-plassey",
+        "consequence": false
+      },
+      {
+        "span": "1757-06-24",
+        "action": "pulse { lat: 23.78977, lon: 88.25828, radius_km: 40, label: 'A secret deal' }",
+        "caption": "His general Mir Jafar has made a secret deal with Clive. He holds back his cavalry, and the Nawab loses.",
+        "source": "src-whe-plassey",
+        "consequence": false
+      },
+      {
+        "span": "1758",
+        "action": "region.fill { lat: 24, lon: 88.5, radius_km: 300, label: 'Bengal' }",
+        "caption": "Mir Jafar becomes Nawab, but he depends on the Company. It is a step toward British rule in India.",
+        "source": "src-whe-plassey",
         "consequence": true
       }
     ],

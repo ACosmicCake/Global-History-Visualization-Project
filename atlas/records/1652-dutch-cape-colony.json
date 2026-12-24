@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1652-dutch-cape-colony",
@@ -123,31 +123,51 @@
   ],
   "reviewer_note": "Landing day: SAHO gives 6 April in its article but 8 April on its Castle of Good Hope page; the university paper gives only the year. Pin is the Cape Town centre as a proxy.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:11.606Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1652",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1652 the Dutch East India Company sent three ships under Jan van Riebeeck to Table Bay to set up a supply station for ships bound for the…",
-        "source": "src-saho-arrival"
+        "span": "1651-12",
+        "action": "route.draw { points: [52.96, 4.76, 14.9, -23.5, -33.9277, 18.4171], labels: [Netherlands, '', 'Table Bay'] }",
+        "caption": "The Dutch East India Company sends three ships under Jan van Riebeeck to the Cape.",
+        "source": "src-saho-arrival",
+        "consequence": false
       },
       {
-        "span": "1652",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It became the first permanent European settlement in southern Africa and later grew into a full colony.",
-        "source": "src-saho-arrival",
+        "span": "1652-04-06",
+        "action": "marker.pin { at: [-33.9277, 18.4171], label: 'Table Bay, 6 April 1652' }",
+        "caption": "They are to set up a place where ships can take on fresh food and water.",
+        "source": "src-saho-capetown",
+        "consequence": false
+      },
+      {
+        "span": "1660",
+        "action": "flow.arcs { from: [-33.9277, 18.4171], to: [-6.13, 106.81], labels: ['On to the East'] }",
+        "caption": "Ships stop here on their way to Asia.",
+        "source": "src-saho-capetown",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "region.fill { lat: -33.2, lon: 20, radius_km: 330, label: 'Cape Colony' }",
+        "caption": "The station grows into a colony, the first lasting European settlement in southern Africa.",
+        "source": "src-hawaii",
         "consequence": true
       }
     ],

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s28",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "1280-polynesian-settlement-of-new-zealand",
   "kind": "movement",
   "title": "Polynesian settlement of New Zealand",
@@ -120,24 +120,37 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
+        "span": "1270",
+        "action": "flow.arcs { from: [-21.2, -159.8], to: [-38, 177.5], labels: ['Voyagers from Polynesia'] }",
+        "caption": "Polynesian sailors cross the open ocean to the south. Rats travel in their canoes.",
+        "source": "src-anu-wilmshurst",
+        "consequence": false
+      },
+      {
         "span": "1280",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Radiocarbon dates on Pacific rat bones and rat-gnawed seeds show the rat reached both main islands of New Zealand around AD 1280, a millennium later than earlier estimates.",
-        "source": "src-anu-wilmshurst"
+        "action": "sites.show { at: [-38.5, 176.5, -43.5, 171.5], labels: ['North Island', 'South Island'] }",
+        "caption": "Bones of those rats, and seeds with the marks of their teeth, date from about 1280 on both main islands.",
+        "source": "src-anu-wilmshurst",
+        "consequence": false
       },
       {
         "span": "1300",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Because the rat travelled with voyagers, this marks the first human arrival, making it the point at which human history in New Zealand begins.",
-        "source": "src-anu-wilmshurst",
+        "action": "numbers.counter { value: 1000, prefix: about, unit: years later than was once thought, lat: -41.2, lon: 174, alt: 0.6 }",
+        "caption": "Where the rat is, people are. The human history of New Zealand begins here.",
+        "source": "src-sciencedaily",
         "consequence": true
       }
     ],

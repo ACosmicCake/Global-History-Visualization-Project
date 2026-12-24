@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1443-hangul-invention",
@@ -158,7 +158,7 @@
   ],
   "reviewer_note": "Creation 1443 vs promulgation 1446 is a source disagreement (KCC NY says 1443 promulgation). Pin is a proxy at the royal palace; no source opened says where in the capital the work was done. Letter counts (28 original, 24 used) are from the Korea Herald; Korea.net counts 14 consonants plus 10 vowels.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -169,25 +169,38 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T18:09:25.769Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1443",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1443 King Sejong and his scholars created the Korean alphabet, later called Hangul, and in 1446 it was promulgated in the book Hunminjeongeum, \"the proper sounds for…",
-        "source": "src-korea-net-hangeul"
+        "action": "marker.pin { at: [37.579754, 126.9766818], label: 'King Sejong’s court' }",
+        "caption": "King Sejong and his scholars make an alphabet for Korean.",
+        "source": "src-sejongcenter",
+        "consequence": false
       },
       {
         "span": "1446",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It originally had 28 letters, of which 24 are used today.",
+        "action": "numbers.counter { value: 28, unit: letters, lat: 37.58, lon: 126.98 }",
+        "caption": "In 1446 it is announced in a book whose title means “the proper sounds for instructing the people”.",
         "source": "src-korea-net-hangeul",
+        "consequence": false
+      },
+      {
+        "span": "1997",
+        "action": "pulse { lat: 37.58, lon: 126.98, radius_km: 400, label: 'Hangul today' }",
+        "caption": "Of the 28 letters 24 are still in use. In 1997 the book joins UNESCO’s Memory of the World.",
+        "source": "src-kcc-hangeul",
         "consequence": true
       }
     ],

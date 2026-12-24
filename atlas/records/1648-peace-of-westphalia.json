@@ -1,7 +1,7 @@
 {
   "id": "1648-peace-of-westphalia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: summary cut back to what the Yale Avalon treaty text and the Library of Congress blog state ('sovereign equality' and 'diplomatic congresses' removed). Pin is Münster; Osnabrück is the other treaty city.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T01:44:54.845Z",
   "changelog": [
     {
@@ -144,24 +144,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1648",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Peace of Westphalia was concluded on 24 October 1648.",
-        "source": "src-yale-avalon"
+        "span": "1640",
+        "action": "region.fill { lat: 50.5, lon: 10.5, radius_km: 430, label: 'Thirty Years’ War' }",
+        "caption": "War has ruined the Holy Roman Empire for three decades.",
+        "source": "src-loc-westphalia",
+        "consequence": false
       },
       {
-        "span": "1648",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It comprised the peace treaties of Osnabrück, between the Holy Roman Empire and Sweden, and of Münster, between the Empire and France, which formally ended the Thirty Years…",
+        "span": "1648-10-24",
+        "action": "sites.show { at: [51.96236, 7.62571, 52.28, 8.05], labels: ['Münster: with France', 'Osnabrück: with Sweden'], alt: 0.12 }",
+        "caption": "Peace is made in two towns, with France in one and with Sweden in the other.",
         "source": "src-yale-avalon",
+        "consequence": false
+      },
+      {
+        "span": "1649",
+        "action": "pulse { lat: 51, lon: 9, radius_km: 1400, label: 'A system of sovereign states' }",
+        "caption": "It is seen as a milestone for international law and for an order built on sovereign states.",
+        "source": "src-loc-westphalia",
         "consequence": true
       }
     ],

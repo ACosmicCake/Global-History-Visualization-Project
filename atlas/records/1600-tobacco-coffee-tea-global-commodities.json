@@ -1,7 +1,7 @@
 {
   "id": "1600-tobacco-coffee-tea-global-commodities",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -84,21 +84,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1612",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Commercial tobacco cultivation begins in Virginia, establishing the first major Atlantic cash crop export to England.",
+        "action": "marker.pin { at: [37.2092, -76.7775], label: 'Tobacco in Virginia' }",
+        "caption": "John Rolfe grows a Spanish kind of tobacco at Jamestown.",
         "source": "src-nps-tobacco",
         "consequence": false
       },
       {
-        "span": "1652",
-        "action": "pulse { radius_km: 600 }",
-        "caption": "The emergence of coffeehouses and retail tea transforms urban European sociability and spurs maritime commodity imports.",
+        "span": "1616",
+        "action": "flow.arcs { from: [37.2092, -76.7775], to: [51.51, -0.09], labels: ['Tobacco to England'] }",
+        "caption": "By 1616 the colony is shipping it to England. It saves the settlement.",
+        "source": "src-nps-tobacco",
+        "consequence": false
+      },
+      {
+        "span": "1699",
+        "action": "flow.arcs { from: [13.32, 43.25], to: [-6.2, 106.8], labels: ['Coffee to Java'] }",
+        "caption": "Yemen has had coffee to itself. At the end of the 1600s the Dutch begin to grow it on Java.",
+        "source": "src-lse-commodities",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "sites.show { at: [14.6, -61, 19, -72.5, -22.5, -43.7], labels: [Martinique, 'Saint-Domingue', Brazil] }",
+        "caption": "From there it spreads to the Caribbean and Latin America, on plantations worked by enslaved people.",
+        "source": "src-lse-commodities",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "pulse { lat: 40, lon: -80, radius_km: 900, label: 'A drink for everyone' }",
+        "caption": "Once a luxury in North America, coffee is an everyday drink by the middle of the 19th century.",
         "source": "src-lse-commodities",
         "consequence": true
       }
@@ -159,13 +180,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: thin record. The LSE paper (Topik and McDonald) is mainly about coffee in America, and NPS covers Virginia tobacco; London coffeehouse, working-class and \"consumer capitalism\" claims were not on the opened pages and were dropped, as was the causal Industrial Revolution link. End moved to the mid-19th century; pin moved to Jamestown as a stand-in. Tea is covered only in passing.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:09.099Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }
