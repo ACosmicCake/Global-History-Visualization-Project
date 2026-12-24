@@ -515,8 +515,9 @@
   function frameOf(ctx, pts, alt) {
     const dirs = pts.map(p => anchor(ctx, p.lat, p.lon, 0).normalize()), c = dirs.reduce((s, d) => s.add(d), new THREE.Vector3());
     if (c.lengthSq() < 1e-6) c.copy(dirs[0]); c.normalize();
+    const narrow = clamp(0.75 * innerHeight / innerWidth, 1, 1.5);   // a tall, narrow screen needs more height
     const span = Math.max(...dirs.map(d => d.angleTo(c))), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
-    return { lat: g.lat, lng: g.lng, alt: alt ?? clamp(span * 2.3 * clamp(0.75 * innerHeight / innerWidth, 1, 1.5), 0.3, 2.3) };
+    return { lat: g.lat, lng: g.lng, alt: clamp((alt ?? span * 2.3) * narrow, alt == null ? 0.3 : 0.1, 2.4) };
   }
   // the picture builds up, but the newest beat leads: older arrows and points fade back
   function recede() {
