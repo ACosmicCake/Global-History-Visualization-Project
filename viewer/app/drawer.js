@@ -1,4 +1,4 @@
-// The drawer: the one place where everything you read opens. A record, a list, search results, the layers and My tour
+// The drawer: the one place where everything you read opens. A record, a list, search results, the layers and Saved
 // are cards stacked one on another; the bar shows ‹ and the name of the card beneath, and the browser's Back does the
 // same. On a computer the drawer is a column on the left; on a phone it is a sheet with three heights that sits on the
 // time console, so the date stays in view.
@@ -39,7 +39,7 @@ export const cardHash = () => {
 };
 
 // Open a card on top of the stack. `replace` swaps the card on top instead (a tour moving to its next stop, a search
-// being typed), and `reset` clears the stack first (the welcome's choices).
+// being typed), and `reset` clears the stack first (the game).
 export function openCard(card, { replace = false, reset = false } = {}) {
   if (document.activeElement && !panel.contains(document.activeElement)) lastFocus = document.activeElement;
   const was = top();
@@ -205,11 +205,12 @@ grip.onpointerup = grip.onpointercancel = e => {
   setSheet(best);
 };
 // the height the sheet can take: the screen above the time console
-const room = () => document.documentElement.clientHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--time-top')) || 120);
+const cssPx = k => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k)) || 0;
+const room = () => document.documentElement.clientHeight - (cssPx('--time-top') || 120) - cssPx('--story-h');
 setSheet(sheetStep);
 // on a computer the column starts under the search and Layers, however tall the header wraps
 new ResizeObserver(() => {
-  const under = ['#legend', '#masthead .search'].map(q => $(q)).find(el => el?.offsetParent);
+  const under = ['#filters', '#legend', '#masthead .search'].map(q => $(q)).find(el => el?.offsetParent);
   if (under) document.documentElement.style.setProperty('--drawer-top', `${Math.round(under.getBoundingClientRect().bottom + 10)}px`);
 }).observe($('#masthead'));
 

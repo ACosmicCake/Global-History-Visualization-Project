@@ -1,5 +1,5 @@
-// Where and when?: a game of five rounds. Each round names a record; the player clicks the globe where it happened and
-// sets the time bar to when, then sees the answer, how far off they were, and a score (up to 1,000: half for the
+// Where and when?: a game of five rounds. Each round names a record; the player taps the globe where it happened and
+// drags the clock to when, then sees the answer, how far off they were, and a score (up to 1,000: half for the
 // place, half for the date). Only well-placed, well-dated records of human history are asked, so a guess can be fair.
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
@@ -9,10 +9,24 @@ import { DOMAINS } from './badges.js';
 import { closePanel, kmBetween } from './panel.js';
 import { stopPlay, timer } from './timebar.js';
 import { closeWelcome, globe, globeAt, render, setLevel } from './main.js';
+import { closeDrawer, openCard, phone, registerCard, setSheet, top } from './drawer.js';
 
 const ROUNDS = 5,
   BEST = 'atlas.game.best';
 const box = $('#game');
+// the game is a card in the drawer, at its lowest height on a phone while you guess so the globe stays free; closing
+// the card or Back leaves the game. It has no link of its own, which would give the answers away.
+registerCard('game', {
+  label: () => 'Where and when?',
+  hash: () => [],
+  fromHash: () => null,
+  render: (card, body) => {
+    body.append(box);
+    show(box, true);
+    draw();
+  },
+  leave: () => endGame(),
+});
 // a title that names its own year or era ("Geneva Conventions of 1949") would give the date away
 const GIVES_DATE = /\b\d{3,4}s?\b|\b(BCE?|CE|AD)\b|\bcentury\b/i;
 // the records a fair question can be made from: important, pinned within 300 km, dated to within a century, and from
@@ -64,6 +78,7 @@ export function startGame(ids) {
   if (timer) stopPlay();
   state.game = { asked, i: 0, guess: null, revealed: false, results: [] };
   document.body.classList.add('game');
+  openCard({ type: 'game' }, { reset: true });
   newRound();
 }
 function newRound() {
@@ -81,7 +96,7 @@ export function endGame() {
   state.game = null;
   state.arcs = [];
   document.body.classList.remove('game');
-  show(box, false);
+  if (top()?.type === 'game') closeDrawer();
   render();
 }
 // the pins the globe shows during a game: none while guessing (they would give the answer away), the answer once shown
@@ -134,7 +149,7 @@ function draw() {
   const g = state.game;
   if (!g) return;
   const p = g.asked[g.i],
-    head = `<div class="g-head"><span>Where and when?${g.done ? '' : ` · ${g.i + 1} of ${g.asked.length}`}</span><button class="g-close" aria-label="Leave the game">×</button></div>`;
+    head = `<div class="g-head"><span>Where and when?${g.done ? '' : ` · ${g.i + 1} of ${g.asked.length}`}</span></div>`;
   if (g.done) {
     const total = g.results.reduce((a, r) => a + r.total, 0);
     box.innerHTML = `${head}<h2 tabindex="-1">${total.toLocaleString('en')} <small>of ${(g.asked.length * 1000).toLocaleString('en')}</small></h2>
@@ -150,12 +165,12 @@ function draw() {
       <div class="g-actions"><a href="r/${esc(p.id)}.html" target="_blank" rel="noopener">Read the record ↗</a><button class="g-next">${g.i < g.asked.length - 1 ? 'Next' : 'See your score'}</button></div>`;
   } else {
     box.innerHTML = `${head}<div class="p-kicker">${esc((DOMAINS[p.domains?.[0]] || [p.kind])[0])} · ${esc(p.kind)}</div><h2 tabindex="-1">${esc(p.title)}</h2>
-      <p class="g-note">Pick the place on the globe, then move the time bar to when it happened.</p>
+      <p class="g-note">Tap the globe where it happened, then drag the clock to when.</p>
       <dl class="g-now"><dt>Place</dt><dd class="g-place">${g.guess ? ll(g.guess.lat, g.guess.lon) : 'not chosen yet'}</dd><dt>Date</dt><dd class="g-year">${esc(fmtYear(Math.round(state.t)))}</dd></dl>
       <div class="g-actions"><button class="g-guess" ${g.guess ? '' : 'disabled'}>Guess</button></div>`;
   }
-  show(box, true);
-  box.querySelector('.g-close').onclick = endGame;
+  if (top()?.type !== 'game') return; // drawn when its card is
+  if (phone()) setSheet(g.revealed || g.done ? 1 : 0);
   box.querySelector('.g-guess')?.addEventListener('click', guess);
   box.querySelector('.g-next')?.addEventListener('click', next);
   box.querySelector('.g-again')?.addEventListener('click', () => startGame());

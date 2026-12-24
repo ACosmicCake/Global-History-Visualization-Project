@@ -23,7 +23,7 @@ function behindRegion() {
   return best;
 }
 const busy = () =>
-  state.selected || state.game || !$('#seqbar').hidden || document.body.classList.contains('film') || $('#welcome').open || (!$('#panel').hidden && innerWidth <= 760);
+  state.selected || state.game || !$('#seqbar').hidden || document.body.classList.contains('film') || (!$('#panel').hidden && innerWidth <= 760);
 const cue = $('#cue');
 let cueTo = null;
 function checkCue() {
@@ -34,7 +34,6 @@ function checkCue() {
     const text = `Most of this is in ${REGION_LABELS[region] || region}`;
     if (cue.firstChild?.textContent !== text) cue.innerHTML = `<span>${text}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6M6.5 3L9.5 6l-3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
     cueTo = centre();
-    show($('#hint'), false); // the first-visit hint gives way: they share the spot above the time bar
   }
   show(cue, !!want && !!cueTo);
 }

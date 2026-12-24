@@ -1,6 +1,6 @@
 // Earth's vital signs: temperature, CO2, sea level, day length, Moon distance and known genera at the date shown
 // (paleo/vitals.json), as a panel and as a curve on the time bar.
-import { $, esc, show } from './dom.js';
+import { $, show } from './dom.js';
 import { state } from './state.js';
 import { drawDensity } from './timebar.js';
 import { render, renderFossilKey } from './main.js';
@@ -13,23 +13,6 @@ fetch('paleo/vitals.json')
   .then(r => r.json())
   .then(d => {
     vitals = d;
-    $('#v-rows').innerHTML = Object.entries(d.series)
-      .map(
-        ([k, s]) =>
-          `<button class="v-row" data-k="${k}" title="${esc(s.source)}"><span>${esc(s.label).replace(/ (.+)/, '<i> $1</i>')}</span><b></b></button>`,
-      )
-      .join('');
-    $('#v-rows')
-      .querySelectorAll('button')
-      .forEach(b => {
-        b.onclick = () => {
-          if (compact()) return setVitalsOpen(true); // the one-line chip opens the full readout
-          state.vitalCurve = b.dataset.k;
-          showVitalSource();
-          drawDensity();
-        };
-      });
-    showVitalSource();
     render();
   })
   .catch(err => console.error('vitals', err));
@@ -40,39 +23,27 @@ new ResizeObserver(() =>
     `${Math.round(document.documentElement.clientHeight - $('#time').getBoundingClientRect().top)}px`,
   ),
 ).observe($('#time'));
-// Vital signs are on by default on a desktop and off on a phone, and the visitor's choice is remembered. On a desktop
-// they start as a one-line chip showing the sign drawn on the time bar; a click opens the full readout.
+// The readout of Earth's vital signs is in This moment; the curve along the ruler is on unless the visitor turned it
+// off in Layers (remembered). A row of the readout chooses which sign the curve draws.
 const store = (k, v) => {
   try {
     if (v === undefined) return localStorage.getItem(k);
     localStorage.setItem(k, v);
   } catch {}
 };
-state.vitals = (store('atlas.vitals') ?? (innerWidth <= 760 ? '0' : '1')) === '1';
+state.vitals = (store('atlas.vitals') ?? '1') === '1';
 $('#vitals-toggle').setAttribute('aria-pressed', state.vitals);
 $('#vitals-toggle').addEventListener('click', () => store('atlas.vitals', state.vitals ? '1' : '0'));
-const wide = matchMedia('(min-width: 901px)');
-let vitalsOpen = store('atlas.vitals.open') === '1';
-const compact = () => wide.matches && !vitalsOpen;
-export function setVitalsOpen(open) {
-  vitalsOpen = open;
-  store('atlas.vitals.open', open ? '1' : '0');
-  $('#vitals').classList.toggle('compact', !open);
-  $('#v-head').setAttribute('aria-expanded', open);
-  render();
-}
-$('#vitals').classList.toggle('compact', !vitalsOpen);
-$('#v-head').setAttribute('aria-expanded', vitalsOpen);
-$('#v-head').onclick = () => setVitalsOpen(!vitalsOpen);
 // rows that say nothing at the date step out: known genera after 10,000 BCE, and day length and the Moon's distance
-// outside the Deep time and Life scales, where neither changes enough to show
-const rowShown = k => (k === 'life' ? state.t < -10000 : k === 'day' || k === 'moon' ? state.level <= 1 : true);
-export function showVitalSource() {
-  $('#v-rows')
-    .querySelectorAll('button')
-    .forEach(b => b.setAttribute('aria-pressed', b.dataset.k === state.vitalCurve));
-  $('#v-source').textContent = `${vitals.series[state.vitalCurve].source} ${vitals.note}`;
+// after a million years ago, where neither changes enough to show
+export const rowShown = k => (k === 'life' ? state.t < -10000 : k === 'day' || k === 'moon' ? state.t < -1e6 : true);
+export function setCurve(k) {
+  state.vitalCurve = k;
+  if (!state.vitals) $('#vitals-toggle').click(); // choosing a curve shows it
+  drawDensity();
 }
+// what the curve along the ruler spans, said in This moment
+export let curveRange = '';
 export function vitalAt(s, ma) {
   const p = s.points;
   if (ma > p[p.length - 1][0]) return null;
@@ -101,24 +72,12 @@ export function vitalNumber(k, v, ma) {
 }
 export const vitalMeasured = (k, ma) => (k === 'temp' ? ma <= 1e-4 : k === 'co2' ? ma <= 9e-6 : ma <= 1e-4);
 export const vitalText = (k, v, ma) => (v == null ? '—' : `${vitalMeasured(k, ma) ? '' : '≈ '}${vitalNumber(k, v, ma)}`);
+// the fossil key stays on the globe in deep time; the readout itself is in This moment
 export function renderVitals() {
-  const key = renderFossilKey();
-  show($('#vitals'), (!!vitals && state.vitals) || key);
-  $('#vitals').classList.toggle('only-key', !state.vitals);
-  if (!vitals || !state.vitals) return;
-  const ma = (1950 - state.t) / 1e6;
-  if (!rowShown(state.vitalCurve)) {
+  show($('#vitals'), renderFossilKey());
+  if (vitals && !rowShown(state.vitalCurve)) {
     state.vitalCurve = 'temp';
-    showVitalSource();
     drawDensity();
-  }
-  for (const b of $('#v-rows').children) {
-    const k = b.dataset.k;
-    b.hidden = !rowShown(k);
-    if (b.hidden) continue;
-    const text = vitalText(k, vitalAt(vitals.series[k], ma), ma),
-      el = b.lastElementChild;
-    if (el.textContent !== text) el.textContent = text;
   }
 }
 // the chosen sign along the time bar, scaled to what it does on this scale; the panel says what that range is
@@ -129,10 +88,7 @@ export function drawVitalCurve(g, w, h, from, to) {
   const n = Math.max(2, Math.ceil(w / 2)),
     ys = Array.from({ length: n }, (_, i) => vitalAt(s, (1950 - (from + ((to - from) * i) / (n - 1))) / 1e6)),
     known = ys.filter(v => v != null);
-  const say = text => {
-    const r = $('#v-range');
-    if (r.textContent !== text) r.textContent = text;
-  };
+  const say = text => (curveRange = text);
   if (!known.length) {
     say(`${s.label}: no estimate this far back.`);
     return;
@@ -144,7 +100,7 @@ export function drawVitalCurve(g, w, h, from, to) {
     span = hi + pad - y0,
     Y = v => h - 3 - ((v - y0) / span) * (h - 6);
   const age = Math.max(0, (1950 - from) / 1e6);
-  say(`On the time bar: ${s.label}, ${vitalNumber(k, lo, age)} to ${vitalNumber(k, hi, age)} at this scale`);
+  say(`Along the clock: ${s.label}, ${vitalNumber(k, lo, age)} to ${vitalNumber(k, hi, age)} on this ruler`);
   g.beginPath();
   let pen = false;
   ys.forEach((v, i) => {
