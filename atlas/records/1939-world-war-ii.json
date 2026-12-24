@@ -325,21 +325,21 @@
       },
       {
         "span": "1939-09-01 / 1939-10-06",
-        "action": "region.fill { region: 'Poland', color: 'axis_invasion' }",
+        "action": "polity.show { names: [Nazi Germany], as_of: 1939, label: 'Nazi Germany' }",
         "caption": "Germany invades Poland on 1 September 1939, prompting Britain and France to declare war two days later.",
         "source": "src-ushmm-key-dates",
         "consequence": false
       },
       {
         "span": "1941-06-22 / 1941-12-05",
-        "action": "flow.arrows { from: 'Axis frontier', to: 'Soviet Union', label: 'Operation Barbarossa' }",
+        "action": "flow.arcs { from: [52.23, 21.01], to: [59.94, 30.31, 55.75, 37.62, 50.45, 30.52], labels: [Leningrad, Moscow, Kyiv] }",
         "caption": "Nazi Germany invades the Soviet Union on 22 June 1941, expanding racial warfare and opening the devastating Eastern Front.",
         "source": "src-ushmm-wwii-europe",
         "consequence": false
       },
       {
         "span": "1941-06-22 / 1945-05-08",
-        "action": "layer.atrocity { policy: 'Holocaust', sites: 'killing_centers_and_ghettos' }",
+        "action": "sites.show { at: [50.0371, 19.1752, 52.66202, 22.02176], labels: ['Auschwitz-Birkenau', Treblinka] }",
         "caption": "Concurrently with military expansion, the Nazi regime systematically murders six million European Jews and millions of others.",
         "source": "src-ushmm-victims",
         "consequence": true
@@ -353,10 +353,11 @@
       },
       {
         "span": "1944-06-06 / 1944-08-25",
-        "action": "flow.amphibious { from: 'Southern England', to: [49.3697, -0.8711], label: 'D-Day Invasion' }",
+        "action": "flow.arcs { from: [50.8, -1.1], to: [49.3697, -0.8711], labels: ['Normandy, 6 June 1944'], alt: 0.35 }",
         "caption": "Allied armies land in Normandy on 6 June 1944, breaching the Atlantic Wall and beginning the liberation of Western Europe.",
         "source": "src-archives-surrender-germany",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1945-05-07 / 1945-05-08",
@@ -367,7 +368,7 @@
       },
       {
         "span": "1945-08-06 / 1945-08-09",
-        "action": "marker.pulse { at: [34.3955, 132.4536], label: 'Atomic strikes: Hiroshima and Nagasaki' }",
+        "action": "sites.show { at: [34.3955, 132.4536, 32.7737, 129.8632], labels: [Hiroshima, Nagasaki], alt: 0.5 }",
         "caption": "The United States detonates atomic bombs over Hiroshima and Nagasaki, while the Soviet Union invades Japanese-held Manchuria.",
         "source": "src-ushmm-key-dates",
         "consequence": false
@@ -377,11 +378,12 @@
         "action": "marker.pin { at: [35.35, 139.75], label: 'USS Missouri, Tokyo Bay' }",
         "caption": "Japanese envoys sign the unconditional surrender aboard USS Missouri in Tokyo Bay on 2 September 1945, formally ending World War II.",
         "source": "src-archives-surrender-japan",
-        "consequence": true
+        "consequence": true,
+        "media": 4
       },
       {
         "span": "1945-09-02 / 1949-12-31",
-        "action": "numbers.counter { field: worldwide_total_deaths, range: [70000000, 85000000], unit: 'people' }",
+        "action": "numbers.counter { range: [70000000, 85000000], unit: deaths }",
         "caption": "World War II leaves an estimated 70 to 85 million dead worldwide, precipitating global decolonization and the Cold War order.",
         "source": "src-nps-eise-wwii",
         "consequence": true
@@ -736,6 +738,6 @@
       "change": "new"
     }
   ],
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T02:44:34.478Z"
 }

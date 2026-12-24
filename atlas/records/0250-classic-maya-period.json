@@ -332,7 +332,7 @@
     "beats": [
       {
         "span": "250 / 900",
-        "action": "period.sweep { region: maya-lowlands, anchor: [17.21667, -89.61667] }",
+        "action": "polity.show { names: [Mayan City-States], as_of: 300, label: 'Classic Maya kingdoms' }",
         "caption": "c. 250–900 CE: the Classic period of the Maya lowlands, the era of dated royal monuments. Its boundaries are conventions that vary by author.",
         "source": "src-ltrr-slideset",
         "consequence": false
@@ -349,18 +349,20 @@
         "action": "marker.pulse { at: [17.21667, -89.61667], label: 'Sihyaj K'ahk' arrives' }",
         "caption": "January 378: Sihyaj K'ahk', tied to Teotihuacan in central Mexico, arrives at Tikal the day its king dies; a new king takes the throne in 379.",
         "source": "src-stuart-strangers",
-        "consequence": true
+        "consequence": true,
+        "media": 1
       },
       {
         "span": "427",
-        "action": "arc { from: [17.21667, -89.61667], to: [14.838, -89.142], label: 'Yax K'uk' Mo' to Copán' }",
+        "action": "flow.arcs { from: [17.21667, -89.61667], to: [14.838, -89.142], labels: [\"Copán: Yax K'uk' Mo'\"], alt: 0.3 }",
         "caption": "427 CE: Yax K'uk' Mo', coming from the Tikal region, founds the dynasty that will give Copán 16 rulers.",
         "source": "src-unesco-copan",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "440 / 660",
-        "action": "layer.climate { field: rainfall, anomaly: wet, record: yok-balum }",
+        "action": "region.fill { lat: 17.5, lon: -90, radius_km: 280, label: 'Wet centuries' }",
         "caption": "440–660 CE: unusually wet centuries. Populations grow and the number of political centres multiplies.",
         "source": "src-kennett2012",
         "consequence": true
@@ -377,14 +379,16 @@
         "action": "marker.pin { at: [17.48333, -92.05], label: 'Palenque: Lady Yohl Ik'nal, Pakal' }",
         "caption": "At Palenque, Kaan attacks in 599 and 611; Lady Yohl Ik'nal rules 583–604, and K'inich Janaab Pakal reigns 615–683.",
         "source": "src-skidmore2010",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "695-08-06",
-        "action": "arc { from: [17.21667, -89.61667], to: [18.105612, -89.810328], style: conflict }",
+        "action": "flow.arcs { from: [17.21667, -89.61667], to: [18.105612, -89.810328], labels: ['Calakmul defeated'], color: '#d9705a', alt: 0.25 }",
         "caption": "6 August 695 (GMT 584283): Tikal's Jasaw Chan K'awiil defeats Calakmul, commemorated on a sapodilla-wood lintel in Temple I.",
         "source": "src-kennett2013",
-        "consequence": false
+        "consequence": false,
+        "media": 4
       },
       {
         "span": "650 / 800",
@@ -395,21 +399,21 @@
       },
       {
         "span": "800 / 1000",
-        "action": "layer.climate { field: rainfall, anomaly: drought, reduction_pct: [41, 54] }",
+        "action": "region.fill { lat: 17.5, lon: -90, radius_km: 280, label: 'Drought' }",
         "caption": "Terminal Classic, c. 800–1000 CE: droughts cut annual rainfall by an estimated 41–54%, as the southern kingdoms fragment.",
         "source": "src-evans2018",
         "consequence": true
       },
       {
         "span": "909",
-        "action": "marker.pin { label: 'last Long Count date, Toniná' }",
+        "action": "marker.pin { at: [16.9, -92.01], label: 'Toniná: last Long Count date' }",
         "caption": "909 CE: the last known Long Count date is carved at Toniná. The age of dated divine kingship is over.",
         "source": "src-zorich2012",
         "consequence": true
       },
       {
         "span": "1000 / 2000",
-        "action": "region.fade { region: central-maya-lowlands, population_change_pct: -90 }",
+        "action": "region.fill { lat: 17.4, lon: -89.8, radius_km: 160, label: 'Central lowlands empty' }",
         "caption": "Population in the central lowlands falls by close to 90%, and forest reclaims the cities for more than a thousand years.",
         "source": "src-turner-sabloff2012",
         "consequence": true
@@ -908,6 +912,6 @@
     }
   ],
   "author": "historian-agent:h-maya",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:33:31.593Z"
 }

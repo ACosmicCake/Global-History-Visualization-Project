@@ -298,45 +298,48 @@
     "beats": [
       {
         "span": "-0499 / -0299",
-        "action": "region.fill { region: warring-states-walls, color_by: state, reconstruction: true }",
+        "action": "sites.show { at: [36.3, 118, 36.6, 107.5, 40.9, 111, 41.9, 118.5], labels: ['Qi wall', 'Qin wall', 'Zhao wall', 'Yan wall'] }",
         "caption": "From about 500 BCE, Qi builds a rammed-earth wall in Shandong; by about 300 BCE Qin, Zhao and Yan have walls facing the northern steppe.",
         "source": "src-icomos-1987",
         "consequence": false
       },
       {
         "span": "-0214 / -0209",
-        "action": "path.draw { layer: qin-walls, from: Lintao, to: Liaodong, join: [qin, zhao, yan] }",
+        "action": "route.draw { points: [35.4, 103.85, 38.5, 106.3, 40.8, 107.4, 41.1, 111.5, 41.6, 116, 42.1, 120.5, 41.3, 123.8], labels: [Lintao, '', '', '', '', '', Liaodong], alt: 0.55 }",
         "caption": "After unifying China, Qin sends Meng Tian north with 300,000 men; his wall from Lintao to Liaodong is said to run more than 10,000 li.",
         "source": "src-shiji-88",
         "consequence": false
       },
       {
         "span": "-0131 / -0115",
-        "action": "path.draw { layer: han-walls, to: [40.35361, 93.86389], label: 'Yumen Pass' }",
+        "action": "route.draw { points: [36.05, 103.84, 38.0, 102.6, 39.8, 98.225, 40.35361, 93.86389], labels: ['', '', '', 'Yumen Pass'], color: '#d9705a', alt: 0.5 }",
         "caption": "The Han push the line west through Gansu. Reeds inside the wall there were cut between 132 and 116 BCE.",
         "source": "src-patalano2022",
-        "consequence": false
+        "consequence": false,
+        "media": 4
       },
       {
         "span": "0423",
-        "action": "path.draw { layer: northern-wei-wall, length_km: 1000 }",
+        "action": "region.fill { lat: 41.3, lon: 113, radius_km: 400, label: 'Northern Wei wall' }",
         "caption": "The Northern Wei add about 1,000 km of wall in 423; under the Tang, wall-building largely stops.",
         "source": "src-icomos-1987",
         "consequence": false
       },
       {
         "span": "1368 / 1435",
-        "action": "marker.cluster { layer: ming-forts, count: 453 }",
+        "action": "sites.show { at: [39.8, 98.225, 40.36007, 116.00778, 39.96769, 119.79256], labels: [Jiayuguan, 'Juyong Pass', Shanhaiguan] }",
         "caption": "The early Ming defend the frontier with forts and passes, 453 of them, rather than a continuous wall.",
         "source": "src-yang2024",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "1437 / 1566",
-        "action": "path.draw { layer: ming-wall, by_phase: true, length_km: 8581.89 }",
+        "action": "path.trace { }",
         "caption": "Continuous Ming wall begins in Liaodong in 1437; after two building surges it reaches about 8,580 km by 1566.",
         "source": "src-yang2024",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1550",
@@ -347,7 +350,7 @@
       },
       {
         "span": "1569 / 1571",
-        "action": "model.add { element: hollow-watchtowers, district: Jizhou, count: 1200 }",
+        "action": "region.fill { lat: 40.3, lon: 117.8, radius_km: 120, label: '1,200 watchtowers' }",
         "caption": "In response, Qi Jiguang lines the Jizhou wall with hollow brick towers, about 1,200 of them, finished in 1571.",
         "source": "src-mingshi-212",
         "consequence": true
@@ -357,18 +360,19 @@
         "action": "marker.pulse { at: [39.96769, 119.79256], label: 'Shanhaiguan' }",
         "caption": "1644: Wu Sangui opens Shanhaiguan to the Qing army and the Ming fall. No large-scale wall-building follows.",
         "source": "src-xinhua-shanhaiguan-2025",
-        "consequence": true
+        "consequence": true,
+        "media": 2
       },
       {
         "span": "1987 / 2012",
-        "action": "layer.survey { dataset: sach-2012-identification, total_km: 21196.18 }",
+        "action": "numbers.counter { value: 21196.18, unit: km }",
         "caption": "UNESCO inscribes the wall in 1987. In 2012 China's survey maps 21,196.18 km of walls and trenches from all periods.",
         "source": "src-sach-2017",
         "consequence": true
       },
       {
         "span": "2003 / 2009",
-        "action": "camera.orbit { altitude_km: 400, note: 'monument emphasis off: true scale' }",
+        "action": "pulse { lat: 40.36007, lon: 116.00778, radius_km: 60 }",
         "caption": "From orbit the wall is hard or impossible to see without strong lenses, and no human structure can be seen from the Moon.",
         "source": "src-nasa-2009",
         "consequence": false
@@ -1232,6 +1236,6 @@
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:44.060Z"
 }

@@ -245,14 +245,14 @@
     "beats": [
       {
         "span": "c. 7500 BCE / c. 3300 BCE",
-        "action": "layer.points { set: clay-tokens, region: fertile-crescent, label: 'tokens (Schmandt-Besserat)' }",
+        "action": "region.fill { lat: 34.5, lon: 40, radius_km: 600, label: 'Clay tokens' }",
         "caption": "Clay counting tokens appear across the Fertile Crescent from about 7500 BCE; by about 3300 BCE some are sealed in clay envelopes impressed with their shapes.",
         "source": "src-dsb2013",
         "consequence": false
       },
       {
         "span": "c. 3350 BCE / c. 3100 BCE",
-        "action": "region.pulse { at: [31.3234, 45.6394], area_km2: 2.5, label: 'Uruk, Late Uruk period' }",
+        "action": "region.fill { lat: 31.3234, lon: 45.6394, radius_km: 60, label: Uruk }",
         "caption": "Late Uruk period: Uruk grows to about 2.5 km² and perhaps 20,000–50,000 people, and its temple institutions need to track goods and labour.",
         "source": "src-visible-language",
         "consequence": false
@@ -266,7 +266,7 @@
       },
       {
         "span": "3377 BCE / 3238 BCE",
-        "action": "chart.range { field: naqada_iiia_start, range: '3377-3238 BCE (95%)' }",
+        "action": "sites.show { at: [31.3234, 45.6394, 26.17592, 31.90745], labels: ['Uruk', 'Abydos: 3377–3238 BCE'], alt: 0.7 }",
         "caption": "Radiocarbon modelling places the start of Naqada IIIA, when Egyptian writing first appears, at 3377–3238 BCE, remarkably close to the first cuneiform.",
         "source": "src-dee2013",
         "consequence": false
@@ -276,14 +276,16 @@
         "action": "marker.pin { at: [31.3234, 45.6394], label: 'Uruk IV tablets', show: media.proto-cuneiform }",
         "caption": "Uruk IV, conventionally about 3200 BCE: short administrative tablets with pictographic signs drawn by a pointed stylus. Exact dating is impossible because they lay in rubbish fill.",
         "source": "src-visible-language",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "c. 3100 BCE",
-        "action": "flow.arcs { from: [31.3234, 45.6394], to: ['Jemdet Nasr', 'Khafajah', 'Tell Uqair', 'proto-Elamite Iran (possible)'], label: 'spread of proto-cuneiform' }",
+        "action": "flow.arcs { from: [31.3234, 45.6394], to: [33.05, 44.78, 33.35, 44.59, 32.19417, 48.24361], labels: ['Jemdet Nasr', Khafajah, 'Proto-Elamite (possible)'], alt: 0.3 }",
         "caption": "Within about a century the script spreads across Babylonia and may inspire proto-Elamite writing in Iran: writing becomes a shared regional technology.",
         "source": "src-visible-language",
-        "consequence": true
+        "consequence": true,
+        "media": 1
       },
       {
         "span": "c. 1220 BCE / c. 1050 BCE",
@@ -293,8 +295,8 @@
         "consequence": false
       },
       {
-        "span": "1300 BCE / 1046 BCE",
-        "action": "region.fill { at: [36.1409, 114.30343], area_ha: 414, label: 'Yin Xu (World Heritage property)' }",
+        "span": "-1190",
+        "action": "region.fill { lat: 36.1409, lon: 114.30343, radius_km: 60, label: 'Yin, the Shang capital' }",
         "caption": "Pits in the palace area of Yin, the late Shang capital, held the inscribed oracle bones, the earliest known mature writing in China.",
         "source": "src-unesco-yinxu",
         "consequence": false
@@ -314,8 +316,8 @@
         "consequence": false
       },
       {
-        "span": "c. 1220 BCE / present",
-        "action": "layer.highlight { records: [-3300-invention-of-writing], text: 'four pristine systems; one still in use' }",
+        "span": "2000",
+        "action": "sites.show { at: [31.3234, 45.6394, 26.17592, 31.90745, 36.1409, 114.30343, 17.548333, -89.403888], labels: [Mesopotamia, Egypt, China, Mesoamerica], alt: 2.2 }",
         "caption": "Of the four independent inventions, only the Chinese script is still written today; the others survive through the scripts they inspired and the records they left.",
         "source": "src-visible-language",
         "consequence": true
@@ -737,6 +739,6 @@
     }
   ],
   "author": "historian-agent:h-writing",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:37:55.403Z"
 }

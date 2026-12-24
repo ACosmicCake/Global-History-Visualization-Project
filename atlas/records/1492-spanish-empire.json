@@ -218,17 +218,18 @@
     "beats": [
       {
         "span": "1492",
-        "action": "region.fill { lat: 18.7786, lon: -70.5428, radius_km: 1200 }",
+        "action": "route.draw { points: [36.9964, -8.949, 28.1, -17.2, 24, -45, 18.7786, -70.5428], labels: ['', '', '', Hispaniola] }",
         "caption": "Columbus arrives in the Americas, and Spanish claims there begin.",
         "source": "src-pmc-jones2021",
         "consequence": false
       },
       {
         "span": "1494-06-07",
-        "action": "pulse { lat: 41.5009, lon: -5.0005, radius_km: 10 }",
+        "action": "marker.pin { at: [41.5009, -5.0005], label: Tordesillas }",
         "caption": "At Tordesillas, Spain and Portugal divide new lands along a line 370 leagues west of the Cape Verde Islands.",
         "source": "src-avalon-tordesillas",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1503 / 1524",
@@ -239,49 +240,53 @@
       },
       {
         "span": "16th century",
-        "action": "region.fill { lat: 19.3208, lon: -99.1515, radius_km: 2500 }",
+        "action": "polity.show { names: [Spanish Empire], as_of: 1600 }",
         "caption": "Viceroyalties of New Spain and Peru rule the conquered Americas.",
         "source": "src-pmc-council",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "1550 / 1800",
-        "action": "numbers.counter { range: [136000, 136000], lat: -19.5893, lon: -65.7535 }",
+        "action": "numbers.counter { value: 136000, prefix: about, unit: tonnes of silver, lat: -19.5893, lon: -65.7535 }",
         "caption": "Latin American mines produce about 136,000 tonnes of silver, 80% of the world's output.",
         "source": "src-pmc-robins2012",
-        "consequence": true
+        "consequence": true,
+        "media": 4
       },
       {
         "span": "1564 / 1572",
-        "action": "pulse { lat: -12.7873, lon: -74.9731, radius_km: 20 }",
+        "action": "flow.arcs { from: [-12.7873, -74.9731], to: [-19.5893, -65.7535], labels: ['Mercury to Potosí'] }",
         "caption": "Mercury from Huancavelica lets Potosí refine silver by amalgamation, using forced mita labour.",
         "source": "src-pmc-robins2012",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "1650",
-        "action": "pulse { lat: -19.5893, lon: -65.7535, radius_km: 20 }",
+        "action": "numbers.counter { value: 160000, unit: people in Potosí, lat: -19.5893, lon: -65.7535 }",
         "caption": "Potosí, with 160,000 people, is the largest city in the world.",
         "source": "src-pmc-robins2012",
         "consequence": false
       },
       {
         "span": "1770 / 1834",
-        "action": "pulse { lat: 36.5425, lon: -121.9198, radius_km: 150 }",
+        "action": "chart.bars { labels: ['Before the decline', 'By 1834'], values: [43000, 7800], unit: people }",
         "caption": "In California's missions, Indigenous numbers fall from about 43,000 to 7,800.",
         "source": "src-pmc-jones2021",
         "consequence": true
       },
       {
         "span": "1898-12-10",
-        "action": "pulse { lat: 48.8589, lon: 2.32, radius_km: 20 }",
+        "action": "sites.show { at: [18.4655, -66.1057, 13.4443, 144.7937, 14.5995, 120.9842, 23.1353, -82.359], labels: [Puerto Rico, Guam, Philippines, Cuba], alt: 2.3 }",
         "caption": "The Treaty of Paris cedes Puerto Rico, Guam and the Philippines; Spain gives up Cuba.",
         "source": "src-avalon-paris",
-        "consequence": true
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "1976-02-26",
-        "action": "pulse { lat: 24.1797, lon: -13.7668, radius_km: 300 }",
+        "action": "marker.pin { at: [24.1797, -13.7668], label: 'Western Sahara' }",
         "caption": "Spain ends its presence in Western Sahara.",
         "source": "src-un-western-sahara",
         "consequence": false
@@ -761,5 +766,5 @@
   "parent_reconciliation": "Child records (1492-spanish-colonization-of-the-americas, 1545-silver-of-potosi, 1545-global-silver-trade) cover regional phases and silver output; numbers here are scoped to Latin America (1550–1800) and Potosí/Huancavelica emissions.",
   "changelog": [],
   "author": "historian-agent:gemini-4-hydrogen-medium",
-  "updated": "2026-12-01"
+  "updated": "2026-12-24"
 }

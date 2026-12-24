@@ -324,14 +324,14 @@
       },
       {
         "span": "1946-07-01 / 1948-06-30",
-        "action": "numbers.counter { field: pla_strength, range: [1200000, 2800000] }",
+        "action": "chart.bars { labels: ['PLA, June 1946', 'PLA, June 1948'], values: [1.2, 2.8], unit: million men }",
         "caption": "By Mao's own count the PLA grows from about 1.2 million men in June 1946 to about 2.8 million in June 1948 while Nationalist numbers fall.",
         "source": "src-mao-momentous",
         "consequence": false
       },
       {
         "span": "1948-09-12 / 1948-11-02",
-        "action": "region.morph { name: \"Manchuria\", to: \"PLA-held\" }",
+        "action": "region.fill { lat: 43.8845, lon: 125.3182, radius_km: 450, label: Manchuria }",
         "caption": "Manchuria falls to the PLA; Shenyang is taken on 2 November 1948. In besieged Changchun at least 160,000 civilians are reported dead.",
         "source": "src-mao-momentous",
         "consequence": false
@@ -341,7 +341,8 @@
         "action": "pulse { at: [34.2665, 117.181], radius_km: 150 }",
         "caption": "The Huaihai campaign around Xuzhou: by PLA count, about 555,000 Nationalist troops are destroyed or go over.",
         "source": "src-mao-huaihai",
-        "consequence": false
+        "consequence": false,
+        "media": 4
       },
       {
         "span": "1949-01-14 / 1949-01-31",
@@ -352,21 +353,23 @@
       },
       {
         "span": "1949-04-21 / 1949-05-27",
-        "action": "path.trace { via: [\"Yangtze\", \"Nanjing 23 Apr\", \"Shanghai 27 May\"] }",
+        "action": "flow.arcs { from: [34.2665, 117.181], to: [32.0438, 118.7789, 31.2304, 121.4737], labels: ['Nanjing, 23 April', 'Shanghai, 27 May'], alt: 0.4 }",
         "caption": "On 21 April the PLA crosses the Yangtze on a front of over 500 km; Nanjing falls on 23 April and Shanghai on 27 May.",
         "source": "src-mao-order",
-        "consequence": true
+        "consequence": true,
+        "media": 3
       },
       {
         "span": "1949-10-01T07:00:00Z",
         "action": "pulse { at: [39.9074, 116.3913], radius_km: 1, intensity: 1.0 }",
         "caption": "1 October 1949, 3 p.m. Beijing time: about 300,000 people gather at Tiananmen as Mao Zedong announces the People's Republic of China.",
         "source": "src-ourchinastory",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1949-12-09 / 1949-12-10",
-        "action": "path.trace { from: [30.6599, 104.0633], to: [25.0375, 121.5637], label: \"Chengdu to Taipei\" }",
+        "action": "flow.arcs { from: [30.6599, 104.0633], to: [25.0375, 121.5637], labels: ['Government moves to Taipei'] }",
         "caption": "On 9-10 December 1949 the Nationalist government and Chiang Kai-shek relocate to Taipei; about 1.2 million mainlanders move to Taiwan in 1949.",
         "source": "src-taipei-times",
         "consequence": true
@@ -865,6 +868,6 @@
     }
   ],
   "author": "historian-agent:h-chinarev",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:56:37.163Z"
 }

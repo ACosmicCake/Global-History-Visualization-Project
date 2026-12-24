@@ -271,17 +271,17 @@
     "duration_s": 150,
     "beats": [
       {
-        "span": "-752",
-        "action": "marker.pin { at: [41.88998, 12.49126], label: 'Rome founded (legend)', style: legend }",
-        "caption": "Roman tradition: Romulus founds Rome in 753 BCE. This is legend, not a dated event.",
-        "source": "src-unesco-91",
-        "consequence": false
-      },
-      {
         "span": "-0950 / -0700",
         "action": "marker.pulse { at: [41.88998, 12.49126], label: 'Iron Age huts on the Palatine' }",
         "caption": "Archaeology instead finds a cluster of wattle-and-daub huts on the Palatine, dated from the 10th to the 8th century BCE.",
         "source": "src-met-republic",
+        "consequence": false
+      },
+      {
+        "span": "-752",
+        "action": "marker.pin { at: [41.88998, 12.49126], label: 'Rome founded (legend)', style: legend }",
+        "caption": "Roman tradition: Romulus founds Rome in 753 BCE. This is legend, not a dated event.",
+        "source": "src-unesco-91",
         "consequence": false
       },
       {
@@ -293,66 +293,67 @@
       },
       {
         "span": "-0508 / -0264",
-        "action": "region.fill { region: peninsular-italy, label: 'Italy subject to Rome', polygon: null, note: 'extent schematic; no dated polygon' }",
+        "action": "polity.show { names: [Roman Republic], as_of: -264, label: 'Italy subject to Rome' }",
         "caption": "Rome subdues the Latins, Etruscans, Samnites and Italian Celts and drives out Pyrrhus, making most of Italy its subjects. Extent shown schematically.",
         "source": "src-polybius",
         "consequence": false
       },
       {
         "span": "-263 / -240",
-        "action": "camera.fly { to: [37.5925, 14.0465], label: 'First Punic War, Sicily (Pleiades 462492)' }",
+        "action": "polity.show { names: [Roman Republic, Carthage], as_of: -264, alt: 0.55 }",
         "caption": "264 BCE: Rome crosses to Sicily, starting the first of three wars with Carthage (264–241 BCE).",
         "source": "src-ebsco-punic",
         "consequence": false
       },
       {
         "span": "-217 / -200",
-        "action": "path.trace { from: 'Iberia', via: 'Alps', to: 'Italy', label: 'Hannibal 218 BCE', reconstruction: true }",
+        "action": "route.draw { points: [39.6793, -0.2786, 45.2, 7.0, 41.2966, 16.1513, 36.1121, 9.2859], labels: [Saguntum, 'The Alps', 'Cannae, 216 BCE', 'Zama, 202 BCE'] }",
         "caption": "218–201 BCE: Hannibal crosses the Alps and wins at Cannae in 216, but Scipio defeats him at Zama in 202. Ten years compressed for display.",
         "source": "src-whe-punic",
         "consequence": false
       },
       {
         "span": "-166",
-        "action": "numbers.counter { field: epirus_enslaved, value: 150000, at: [39.7758, 20.6476], anchor: 'Molossis (Pleiades 531003)' }",
+        "action": "numbers.counter { value: 150000, prefix: about, unit: enslaved, lat: 39.7758, lon: 20.6476 }",
         "caption": "167 BCE: after defeating Macedon, Roman troops sack Epirus; ancient writers say 150,000 people were enslaved.",
         "source": "src-antoniadis2022",
         "consequence": true
       },
       {
         "span": "-145",
-        "action": "marker.burn { at: [36.85306, 10.32306], label: 'Carthage razed (Pleiades 314921)' }",
+        "action": "marker.burn { at: [36.85306, 10.32306], label: 'Carthage razed' }",
         "caption": "146 BCE: after six days of street fighting about 50,000 survivors surrender and Carthage is razed; its land becomes the Roman province of Africa.",
         "source": "src-appian-130",
         "consequence": true
       },
       {
         "span": "-132 / -87",
-        "action": "label.sequence { items: ['133 Tiberius Gracchus killed', '121 Gaius Gracchus killed', '91–88 Social War'] }",
+        "action": "pulse { lat: 41.88998, lon: 12.49126, radius_km: 60 }",
         "caption": "From the killing of Tiberius Gracchus in 133 BCE, political murder and civil war become part of Roman politics.",
         "source": "src-velleius",
         "consequence": true
       },
       {
         "span": "-59",
-        "action": "region.fill { polygon: awmc:roman_empire_bce_60, area_km2: 1330000 }",
+        "action": "polity.show { names: [Roman Republic], as_of: -60, label: 'Rome, 60 BCE', keep: 0 }",
         "caption": "Around 60 BCE Roman provinces ring the Mediterranean, about 1.3 million km² on the AWMC map.",
         "source": "src-awmc",
         "consequence": false
       },
       {
         "span": "-43-03-15",
-        "action": "marker.pin { at: [41.88998, 12.49126], label: 'Caesar assassinated in the Hall of Pompey (city-level pin)' }",
+        "action": "marker.pin { at: [41.88998, 12.49126], label: 'Caesar assassinated in the Hall of Pompey' }",
         "caption": "15 March 44 BCE: Julius Caesar, dictator for life, is stabbed 23 times at a senate meeting.",
         "source": "src-suetonius",
         "consequence": false
       },
       {
         "span": "-26-01-16",
-        "action": "label.show { at: [41.88998, 12.49126], text: 'Augustus' }",
+        "action": "polity.show { names: [Roman Empire], as_of: -26, label: 'Roman Empire, 27 BCE', keep: 0 }",
         "caption": "January 27 BCE: the senate names Octavian Augustus. The Republic's forms survive, but one man now rules the Roman world.",
         "source": "src-rg-34",
-        "consequence": true
+        "consequence": true,
+        "media": 1
       }
     ]
   },
@@ -921,6 +922,6 @@
     }
   ],
   "author": "historian-agent:h-rome-rise",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:32:21.898Z"
 }

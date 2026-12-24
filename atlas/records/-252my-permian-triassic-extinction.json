@@ -245,24 +245,26 @@
     "beats": [
       {
         "span": "-252.24 Ma / -251.94 Ma",
-        "action": "region.fill { region: siberian-traps-lava-stage-1, anchor: [69.3535, 88.2027], reconstruction: true }",
+        "action": "scene.eruption { at: [69.3535, 88.2027], km: 900 }",
         "caption": "From about 252.24 million years ago, Siberian Traps lavas pour out; roughly two-thirds of the lava erupts over the next 300,000 years, with little effect on the carbon cycle.",
         "source": "src-burgess2015",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "-251.999 Ma / -251.941 Ma",
-        "action": "chart.curve { field: d13C_carbonate, site: meishan }",
+        "action": "marker.pin { at: [31.0798, 119.7058], label: Meishan }",
         "caption": "At Meishan, carbon isotopes begin to swing toward lighter values about 60,000 years before the die-off: a sign of light carbon entering the ocean and air.",
         "source": "src-burgess2014",
         "consequence": false
       },
       {
         "span": "-251.907 Ma / -251.483 Ma",
-        "action": "region.pulse { region: tunguska-basin-sills, area_km2: 1500000 }",
+        "action": "region.fill { lat: 62, lon: 100, radius_km: 690, label: 'Tunguska Basin sills' }",
         "caption": "Close to the extinction's onset, eruption gives way to sills spreading through Tunguska Basin sediments; their heat likely releases huge volumes of CO2 and methane.",
         "source": "src-burgess2017",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "-251.941 Ma / -251.880 Ma",
@@ -279,7 +281,7 @@
         "consequence": true
       },
       {
-        "span": "second extinction pulse (within -251.941 / -251.880 Ma)",
+        "span": "-251.90 Ma",
         "action": "layer.ocean { field: ph, event: abrupt_drop }",
         "caption": "A second, faster carbon pulse acidifies the ocean abruptly, removing heavily calcified marine organisms.",
         "source": "src-clarkson2015",
@@ -301,10 +303,11 @@
       },
       {
         "span": "-251.880 Ma / -251.4 Ma",
-        "action": "chart.curve { field: d13C_carbonate, label: 'carbon-cycle volatility >= 500 kyr' }",
+        "action": "pulse { lat: 31.0798, lon: 119.7058, radius_km: 60 }",
         "caption": "Carbon-cycle swings continue for at least half a million years, and Siberian magmatism keeps going long after the main die-off.",
         "source": "src-burgess2014",
-        "consequence": true
+        "consequence": true,
+        "media": 3
       }
     ]
   },
@@ -796,6 +799,6 @@
     }
   ],
   "author": "historian-agent:h-permian",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T14:46:27.921Z"
 }

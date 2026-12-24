@@ -314,63 +314,67 @@
     "beats": [
       {
         "span": "26,100 cal BP / 23,900 cal BP",
-        "action": "region.highlight { region: northeast-asia, label: 'ancestral Native Americans separate from East Asians', reconstruction: true }",
+        "action": "region.fill { lat: 62, lon: 150, radius_km: 1000, label: 'Northeast Asia (schematic)' }",
         "caption": "Somewhere in northeast Asia, roughly 26,000 to 24,000 years ago, the ancestors of Native Americans split from other East Asian populations.",
         "source": "src-potter2018",
         "consequence": false
       },
       {
         "span": "26,500 cal BP / 19,000 cal BP",
-        "action": "layer.ice { sheets: [laurentide, cordilleran], state: coalesced, sea_level: lowered }",
+        "action": "sites.show { at: [57, -90, 54, -125, 65.94199, -168.87909], labels: ['Laurentide ice', 'Cordilleran ice', Beringia] }",
         "caption": "Last Glacial Maximum: sea level falls and exposes Beringia, while the Laurentide and Cordilleran ice sheets merge and close the routes south.",
         "source": "src-lesnek2018",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "c. 24,000 / 16,000 cal BP",
-        "action": "region.pulse { region: beringia, anchor: [65.94199, -168.87909], label: 'Beringian standstill (location uncertain)' }",
+        "action": "region.fill { lat: 65.94199, lon: -168.87909, radius_km: 700, label: 'Beringian standstill?' }",
         "caption": "Isolated, the founding population pauses long enough for its own mitochondrial founder lineages to form. Where it waited is uncertain; Beringia is the usual candidate.",
         "source": "src-tamm2007",
         "consequence": false
       },
       {
         "span": "22,860 cal BP / 21,130 cal BP",
-        "action": "camera.fly { to: [32.875, -106.325], show: 'White Sands footprint horizons TH-2 to TH-6' }",
+        "action": "marker.pin { at: [32.875, -106.325], label: 'White Sands footprints' }",
         "caption": "On the muddy shore of Lake Otero, New Mexico, teenagers, children and adults leave footprints beside mammoth and ground-sloth tracks: dated about 23,000 to 21,000 years ago.",
         "source": "src-bennett2021",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
-        "span": "annotation (2022–2023 research)",
-        "action": "chart.compare { series: [ruppia_seed_ages, conifer_pollen_ages, osl_min_21500] }",
+        "span": "-19500",
+        "action": "pulse { lat: 32.875, lon: -106.325, radius_km: 60 }",
         "caption": "Critics argue the aquatic seeds could read thousands of years too old; land-plant pollen from the same layers and luminescence ages back the original dates. Debate continues.",
         "source": "src-usgs-news-2023",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "17,000 cal BP",
-        "action": "path.trace { route: north-pacific-coast, via: [55.6319444, -132.9075], reconstruction: true }",
+        "action": "route.draw { points: [65.94199, -168.87909, 58.5, -153, 55.6319444, -132.9075, 47, -124.5, 34, -120.5], labels: [Beringia, '', 'Ice-free by 17,000 years ago', '', ''] }",
         "caption": "Ice retreats from southeastern Alaska's coast by about 17,000 years ago, opening a coastal path with rich marine and land resources.",
         "source": "src-lesnek2018",
         "consequence": true
       },
       {
         "span": "15,600 cal BP / 12,600 cal BP",
-        "action": "path.trace { route: ice-free-corridor, reconstruction: true, style: dashed }",
+        "action": "route.draw { points: [65, -145, 60, -122, 55, -116, 49, -112.5], labels: ['', '', 'Ice-free corridor', ''], color: '#5fb3d4' }",
         "caption": "Inland, the ice-free corridor opens between about 15,600 and 14,800 years ago; when it could first support people is disputed.",
         "source": "src-potter2018",
         "consequence": false
       },
       {
         "span": "14,500 cal BP",
-        "action": "camera.fly { to: [-41.50472, -73.20444], show: 'Monte Verde II', label: 'date contested since 2026' }",
+        "action": "marker.pin { at: [-41.50472, -73.20444], label: 'Monte Verde (date contested)' }",
         "caption": "Monte Verde, southern Chile: a camp with a tent-like dwelling, hearths and wild potatoes, dated about 14,500 years ago. A 2026 study argues it is far younger; its excavators reject that.",
         "source": "src-dillehay2015",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "13,050 cal BP / 12,750 cal BP",
-        "action": "region.fill { layer: clovis-and-fishtail-sites, continents: [north_america, south_america] }",
+        "action": "sites.show { at: [40, -100, -30, -62], labels: ['Clovis tools', 'Fishtail points'] }",
         "caption": "Clovis tools spread across North America and Fishtail points across South America. Clovis ends as the last North American mammoths and mastodons disappear.",
         "source": "src-waters2020",
         "consequence": true
@@ -1045,6 +1049,6 @@
     }
   ],
   "author": "historian-agent:h-americas",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:32:48.521Z"
 }

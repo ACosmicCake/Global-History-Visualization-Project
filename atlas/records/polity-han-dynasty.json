@@ -359,42 +359,43 @@
       },
       {
         "span": "-201",
-        "action": "region.fill { source: chgis-v6-pref-pgn, snapshot: -201, label: 'Han empire' }",
+        "action": "polity.show { names: [Han Dynasty], as_of: -200, label: 'Han empire' }",
         "caption": "202 BCE: Liu Bang takes the imperial title. Chang'an becomes the capital of a reunited empire.",
         "source": "src-hanshu-1b",
         "consequence": false
       },
       {
         "span": "-142 / -107",
-        "action": "region.morph { from: 'Han empire 143 BCE', to: 'Han empire 108 BCE' }",
+        "action": "polity.show { names: [Han Dynasty, Xiongnu], as_of: -108 }",
         "caption": "Under Emperor Wu (141–87 BCE) the empire expands into the far south, northern Vietnam and Korea while fighting the Xiongnu.",
         "source": "src-met-toah",
         "consequence": false
       },
       {
-        "span": "departure within -139 / -133 (Jianyuan era), return about 13 years later",
-        "action": "path.trace { from: [34.3044, 108.8572], via: ['Ferghana', 'Sogdiana', 'Bactria'], label: 'Zhang Qian' }",
+        "span": "-138",
+        "action": "route.draw { points: [34.3044, 108.8572, 40.4, 71.8, 39.65, 66.96, 36.76, 66.9], labels: [\"Chang'an\", Ferghana, Sogdiana, Bactria] }",
         "caption": "Zhang Qian sets out west with over a hundred men; held by the Xiongnu for over ten years, he returns about thirteen years later with one companion.",
         "source": "src-uw-hirth",
         "consequence": false
       },
       {
         "span": "-100",
-        "action": "flow.arc { from: [34.3044, 108.8572], to: 'Ferghana', goods: ['silk', 'gold'], return: ['horses', 'wine', 'grapes', 'alfalfa'] }",
+        "action": "flow.arcs { from: [34.3044, 108.8572], to: [40.4, 71.8], labels: ['Silk west, horses east'] }",
         "caption": "After Ferghana is conquered in 101 BCE, the Han controls the routes around the Taklamakan; silk goes west, cavalry horses and new crops come east.",
         "source": "src-met-toah",
         "consequence": true
       },
       {
         "span": "2",
-        "action": "numbers.counter { field: registered_population, value: 59594978, households: 12233062 }",
+        "action": "numbers.counter { value: 59594978, unit: people }",
         "caption": "2 CE: the register counts 59,594,978 people in 12,233,062 households across 103 commanderies and kingdoms.",
         "source": "src-hanshu-28b",
-        "consequence": false
+        "consequence": false,
+        "media": 4
       },
       {
         "span": "9 / 23",
-        "action": "region.hatch { label: 'Xin dynasty of Wang Mang' }",
+        "action": "polity.show { names: [Xin Dynasty], as_of: 15, label: 'Xin dynasty of Wang Mang', keep: 0 }",
         "caption": "9 CE: the regent Wang Mang drops the Han name and founds Xin. He is killed when rebels storm Chang'an in 23 CE.",
         "source": "src-hanshu-99b",
         "consequence": false
@@ -415,14 +416,14 @@
       },
       {
         "span": "184",
-        "action": "region.pulse { label: 'Yellow Turban rising', intensity: 1.0 }",
+        "action": "polity.show { names: [Han Dynasty], as_of: 184, keep: 0 }",
         "caption": "184 CE: Zhang Jue's Yellow Turbans rise on a single day; after this, real power passes from the throne to generals.",
         "source": "src-houhanshu-8",
         "consequence": true
       },
       {
         "span": "220",
-        "action": "region.split { into: ['Wei', 'Shu-Han', 'Wu'] }",
+        "action": "sites.show { at: [34.7311, 112.6214, 30.66, 104.06, 32.06, 118.8], labels: ['Wei', 'Shu-Han', 'Wu'] }",
         "caption": "220 CE: the last Han emperor abdicates to Cao Pi of Wei, and the empire divides into three rival kingdoms.",
         "source": "src-houhanshu-9",
         "consequence": true
@@ -1049,6 +1050,6 @@
     }
   ],
   "author": "historian-agent:h-han",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:32:48.286Z"
 }

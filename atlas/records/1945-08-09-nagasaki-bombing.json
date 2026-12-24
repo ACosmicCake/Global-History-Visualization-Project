@@ -204,10 +204,11 @@
     "beats": [
       {
         "span": "1945-08-09T03:47:00+09:00 / 1945-08-09T09:50:00+09:00",
-        "action": "path.trace { from: 'North Field, Tinian', via: 'Yakushima', to: 'Kokura', aircraft: 'B-29 Bockscar' }",
+        "action": "route.draw { points: [15.07, 145.63, 30.35, 130.5, 33.88, 130.88, 32.7733, 129.8632], labels: [Tinian, Yakushima, 'Kokura: clouded over', Nagasaki] }",
         "caption": "Major Charles Sweeney pilots Bockscar from Tinian toward Kokura, but heavy clouds and smoke obscure the primary target across three aborted bombing runs.",
         "source": "src-avalon-mp07",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "1945-08-09T10:53:00+09:00 / 1945-08-09T11:02:00+09:00",
@@ -218,17 +219,19 @@
       },
       {
         "span": "1945-08-09T11:02:00+09:00 / +0s",
-        "action": "pulse.detonation { altitude_m: 503, yield_kt: 21, device: 'Fat Man plutonium implosion' }",
+        "action": "pulse { radius_km: 2, alt: 0.18 }",
         "caption": "At 11:02 a.m., Fat Man detonates 503 meters above Matsuyama-machi, unleashing extreme thermal flash, blast pressure, and ionizing radiation.",
         "source": "src-rerf-faq",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "+0s / +10m",
-        "action": "region.blast { radius_m: 1000, destruction: complete, epicenter: 'tennis court in Matsuyama-machi' }",
+        "action": "region.fill { lat: 32.7733, lon: 129.8632, radius_km: 1, label: 'One kilometre' }",
         "caption": "Within a one-kilometer radius, severe heat rays and overpressure pulverize structures and kill nearly all persons instantly, incinerating the Urakami Cathedral.",
         "source": "src-nagasaki-peace-photo",
-        "consequence": true
+        "consequence": true,
+        "media": 1
       },
       {
         "span": "1945-08-09 / 1945-12-31",
@@ -239,7 +242,7 @@
       },
       {
         "span": "1945-08-15",
-        "action": "event.broadcast { source: 'Emperor Hirohito', event: 'Jewel Voice Broadcast', impact: 'Potsdam Declaration accepted' }",
+        "action": "marker.pin { at: [35.685, 139.753], label: 'Tokyo: surrender announced' }",
         "caption": "Confronting devastation from the atomic bombings and the Soviet offensive, Emperor Hirohito announces Japan's surrender on August 15.",
         "source": "src-ndl-rescript",
         "consequence": true
@@ -592,6 +595,6 @@
       "change": "corrected"
     }
   ],
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:06:24.233Z"
 }

@@ -361,7 +361,7 @@
   ],
   "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: Tricycle is a Buddhist magazine (class journalism) and carries most of the Korea, Japan, Tibet and Southeast Asia dates; a scholarly source for those would strengthen the record. Spread to Korea, Japan and Southeast Asia has separate records. spotcheck: SEP writes Kumarajiva's dates with an HTML dash entity (334&ndash;413), confirmed on the page. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-12-01",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:16.985Z",
   "changelog": [
     {
@@ -377,24 +377,25 @@
     "beats": [
       {
         "span": "3rd century BCE",
-        "action": "region.fill { lat: 22.3511, lon: 78.6677, radius_km: 1200 }",
+        "action": "polity.show { names: [Maurya Empire], as_of: -260, label: \"Ashoka's empire\" }",
         "caption": "Under the Mauryan emperor Ashoka, missions carry the Buddha's teachings through the Indian subcontinent.",
         "source": "src-tricycle-global",
         "consequence": false
       },
       {
         "span": "3rd century BCE",
-        "action": "pulse { lat: 7.5555, lon: 80.7138, radius_km: 150 }",
+        "action": "flow.arcs { from: [23.4876, 77.7361], to: [7.5555, 80.7138], labels: ['Sri Lanka'] }",
         "caption": "By tradition Ashoka's son Mahinda converts Sri Lanka's king; Buddhism takes root on the island.",
         "source": "src-tricycle-global",
         "consequence": false
       },
       {
         "span": "3rd century BCE / 2nd century CE",
-        "action": "pulse { lat: 33.7464, lon: 72.8394, radius_km: 60 }",
+        "action": "marker.pin { at: [33.7464, 72.8394], label: 'Taxila, Gandhara' }",
         "caption": "Taxila in Gandhara becomes a centre of Buddhist learning, drawing pilgrims from Central Asia and China.",
         "source": "src-unesco-139",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1st century BCE",
@@ -405,56 +406,58 @@
       },
       {
         "span": "2nd century CE",
-        "action": "region.fill { lat: 40.0373, lon: 94.8042, radius_km: 1500 }",
+        "action": "route.draw { points: [33.7464, 72.8394, 39.47, 75.99, 40.0373, 94.8042, 34.68, 112.6], labels: [Taxila, '', Dunhuang, China] }",
         "caption": "Monks and merchants carry Buddhism along the Silk Roads into Central Asia and China, where scriptures are first translated.",
         "source": "src-penn-waugh2010",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "4th century CE",
-        "action": "pulse { lat: 36.6384, lon: 127.6961, radius_km: 250 }",
+        "action": "flow.arcs { from: [34.261, 108.9423], to: [36.6384, 127.6961], labels: [Korea] }",
         "caption": "Buddhism reaches Korea from China.",
         "source": "src-tricycle-global",
         "consequence": false
       },
       {
         "span": "366",
-        "action": "pulse { lat: 40.0373, lon: 94.8042, radius_km: 40 }",
+        "action": "marker.pin { at: [40.0373, 94.8042], label: 'Mogao Caves' }",
         "caption": "Cave temples follow the trade routes; at Dunhuang the Mogao Caves are begun in 366.",
         "source": "src-unesco-440",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "413",
-        "action": "pulse { lat: 34.261, lon: 108.9423, radius_km: 60 }",
+        "action": "marker.pin { at: [34.261, 108.9423], label: \"Kumarajiva, Chang'an\" }",
         "caption": "Before his death in 413, the Central Asian monk Kumarajiva settles in Chang'an and becomes one of its most influential translators.",
         "source": "src-tricycle-global",
         "consequence": false
       },
       {
         "span": "6th century CE",
-        "action": "pulse { lat: 34.6845, lon: 135.8048, radius_km: 200 }",
+        "action": "flow.arcs { from: [36.6384, 127.6961], to: [34.6845, 135.8048], labels: [Japan], alt: 0.6 }",
         "caption": "Buddhism reaches Japan in the mid-6th century, where Prince Shotoku builds early temples.",
         "source": "src-tricycle-global",
         "consequence": false
       },
       {
         "span": "8th century CE",
-        "action": "pulse { lat: 29.3266, lon: 91.5024, radius_km: 60 }",
+        "action": "marker.pin { at: [29.3266, 91.5024], label: 'Samye monastery, Tibet' }",
         "caption": "Tibet's first Buddhist monastery, Samye, is founded.",
         "source": "src-tricycle-global",
         "consequence": false
       },
       {
         "span": "11th century CE / 13th century CE",
-        "action": "region.fill { lat: 17.175, lon: 96, radius_km: 900 }",
+        "action": "sites.show { at: [21.17, 94.86, 17.02, 99.7, 13.41, 103.87, 17.97, 102.6], labels: [Myanmar, Thailand, Cambodia, Laos] }",
         "caption": "Theravada becomes the dominant tradition of Myanmar, Thailand, Cambodia and Laos.",
         "source": "src-tricycle-global",
         "consequence": true
       },
       {
         "span": "2020",
-        "action": "numbers.counter { range: [324000000, 324000000], lat: 40.0373, lon: 94.8042 }",
+        "action": "numbers.counter { value: 324000000, prefix: about, unit: Buddhists }",
         "caption": "Today about 324 million people, 4.1 percent of humanity, are Buddhists.",
         "source": "src-pew-landscape",
         "consequence": true
