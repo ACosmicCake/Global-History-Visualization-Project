@@ -9,13 +9,28 @@ import { execFileSync } from 'node:child_process';
 import { load } from './lib.mjs';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';
+// some hosts (PubMed Central, Nominatim) answer a browser-like agent with a bot check but serve an honest one
+const UA_HONEST = 'LivingAtlas-verify/1.0 (educational history atlas)';
+// a bot check or an error page is not the source: count it as unreachable, not as a missing number
+const CHALLENGE = /please wait while your request is being verified|one moment, please|checking your browser|enable javascript and cookies|access denied|error establishing a database connection|mysqli_real_connect/i;
 const cache = new Map();
 
 async function pageText(url) {
   if (cache.has(url)) return cache.get(url);
   let text = null;
+  for (const agent of [UA, UA_HONEST]) {
+    text = await fetchText(url, agent);
+    if (text && text.length > 1500 && !CHALLENGE.test(text.slice(0, 3000))) break;
+    text = null;
+  }
+  cache.set(url, text);
+  return text;
+}
+
+async function fetchText(url, agent) {
+  let text = null;
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(45000) });
+    const res = await fetch(url, { headers: { 'User-Agent': agent }, redirect: 'follow', signal: AbortSignal.timeout(45000) });
     if (res.ok) {
       const buf = Buffer.from(await res.arrayBuffer());
       if (buf.subarray(0, 4).toString() === '%PDF') {
@@ -27,7 +42,6 @@ async function pageText(url) {
       text = text.replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/[   ]/g, ' ').replace(/\s+/g, ' ');
     }
   } catch {}
-  cache.set(url, text);
   return text;
 }
 
@@ -43,6 +57,15 @@ function forms(n) {
   for (const [d, w] of [[1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand'], [100, 'hundred']])
     if (n % d === 0 && n / d <= 20 && n / d >= 1) { out.add(`${W[n / d]} ${w}`); out.add(`${W[n / d]}-${w}`); }
   if (Number.isInteger(n) && n <= 20 && n >= 2) out.add(W[n]);
+  // "twenty-four thousand", "three hundred and seventy"
+  const T = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const say = k => k <= 20 ? W[k] : k < 100 ? T[Math.floor(k / 10)] + (k % 10 ? '-' + W[k % 10] : '') : null;
+  for (const [d, w] of [[1e6, 'million'], [1e3, 'thousand']]) if (n % d === 0 && n / d > 20 && n / d < 100) out.add(`${say(n / d)} ${w}`);
+  if (Number.isInteger(n) && n > 20 && n < 1000) {
+    const h = Math.floor(n / 100), rest = n % 100, tail = rest ? say(rest) : '';
+    if (n < 100) out.add(say(n));
+    else { out.add(`${W[h]} hundred${tail ? ' and ' + tail : ''}`); if (tail) out.add(`${W[h]} hundred ${tail}`); }
+  }
   return [...out].map(f => f.toLowerCase());
 }
 const has = (text, n) => { const t = text.toLowerCase(); return forms(n).some(f => t.includes(f)); };
@@ -54,7 +77,13 @@ for (const id of process.argv.slice(2)) {
   for (const n of r.numbers || []) {
     const s = src[n.source]; const text = s && await pageText(s.url);
     if (!text) { console.log(`  ? numbers.${n.field}: ${n.source} unreachable (${s?.url})`); skip++; continue; }
-    const missing = [...new Set([n.low, n.high])].filter(v => typeof v === 'number' && !has(text, v));
+    let missing = [...new Set([n.low, n.high])].filter(v => typeof v === 'number' && !has(text, v));
+    // a range written on the page as "a ± b" (18.2 ± 1.9 kPa recorded as 16.3 to 20.1)
+    if (missing.length && typeof n.low === 'number' && typeof n.high === 'number' && n.high > n.low) {
+      const mid = +((n.low + n.high) / 2).toFixed(6), half = +((n.high - n.low) / 2).toFixed(6);
+      const t = text.toLowerCase();
+      if (forms(mid).some(m => forms(half).some(h => t.includes(`${m} ± ${h}`) || t.includes(`${m}±${h}`) || t.includes(`${m} +/- ${h}`)))) missing = [];
+    }
     if (missing.length) { console.log(`  ✗ numbers.${n.field}: ${missing.join(', ')} ${n.unit} not on ${n.source}`); bad++; } else ok++;
   }
   for (const a of r.when?.as_recorded || []) {
