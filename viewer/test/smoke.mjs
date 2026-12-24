@@ -293,10 +293,20 @@ async function run(name, opts, budget) {
   if (phone) await page.click('#search-open');
   await page.fill('#q', 'world war 2');
   check(await soon(() => document.querySelector('#panel').dataset.card === 'search' && document.querySelectorAll('#d-body .results button[data-id]').length > 0), 'searching "world war 2" returns a result');
-  await page.click('#d-body .results button[data-id]');
-  await soon(() => document.querySelector('#panel').dataset.card === 'record');
+  await page.press('#q', 'Enter');
+  await page.waitForTimeout(600);
+  check(await page.evaluate(() => document.querySelector('#panel').dataset.card === 'record' && !document.querySelector('#panel').hidden && window.atlas.state.selected === '1939-world-war-ii'), 'Enter opens the best match, World War II, and it stays open');
   await page.click('#d-back');
   check(await soon(() => document.querySelector('#panel').dataset.card === 'search' && document.querySelector('#q').value === 'world war 2'), 'back from a search result returns to the results, still typed in the field');
+  await page.click('#d-close');
+  check(await soon(() => document.querySelector('#q').value === '' && !document.querySelector('#masthead').classList.contains('searching')), 'closing the results empties the field and brings the header back');
+  // stopping a story returns to the place in the record where it was started
+  await page.evaluate(() => window.atlas.goTo('-0507-classical-athens'));
+  await page.waitForSelector('#play-seq', { state: 'attached', timeout: 30000 });
+  await page.evaluate(() => { document.querySelector('#d-body').scrollTop = 400; document.querySelector('#play-seq').click(); });
+  await soon(() => window.Sequence.playing);
+  await page.click('#seq-stop');
+  check(await soon(() => !document.querySelector('#panel').hidden && document.querySelector('#d-body').scrollTop === 400), 'stopping a story returns to where the record was being read');
   await page.click('#d-close');
 
   await page.goto(`${BASE}#t=1945&l=modern&r=${id}`);
@@ -322,8 +332,9 @@ async function run(name, opts, budget) {
 }
 
 try {
-  await run('desktop 1440×900', { viewport: { width: 1440, height: 900 } });
-  await run('phone (iPhone 13)', { ...devices['iPhone 13'] }, BUDGET.firstLoadPhone);
+  const only = process.argv[3]; // "desktop" or "phone" runs just that one, so the two can run side by side
+  if (only !== 'phone') await run('desktop 1440×900', { viewport: { width: 1440, height: 900 } });
+  if (only !== 'desktop') await run('phone (iPhone 13)', { ...devices['iPhone 13'] }, BUDGET.firstLoadPhone);
 } finally { await browser.close(); server.close(); }
 if (fails.length) { console.error(`\n${fails.length} smoke check(s) failed`); process.exit(1); }
 console.log('\nsmoke test passed');

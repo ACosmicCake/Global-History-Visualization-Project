@@ -1,6 +1,7 @@
 // Search: titles, aliases and other names (spec 11.6), then places and summaries, and dates ("1945", "500 BCE").
 // The index of other names and summaries (api/search.json) loads the first time someone searches.
-import { NOW, fmtYear } from './time.js';
+import { fmtYear } from './time.js';
+import { find, fold, parseDate, readIndex } from './find.js';
 import { $, esc } from './dom.js';
 import { state } from './state.js';
 import { goTo, levelFor, setLevel } from './main.js';
@@ -9,13 +10,7 @@ import { back, closeDrawer, onClose, openCard, registerCard, stack, top } from '
 import { queueURL } from './url.js';
 
 // ---------- search: titles, aliases and other names (spec 11.6), then places and summaries, and dates ("1945", "500 BCE")
-export const fold = t =>
-  String(t ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-export const STOP = new Set(['the', 'of', 'and', 'in', 'a', 'an', 'on', 'to']);
-export let searchIndex = null,
+let searchIndex = null,
   searchLoading = null;
 export function loadSearch() {
   // other names and summaries are a separate file, fetched the first time someone searches
@@ -24,42 +19,13 @@ export function loadSearch() {
     fetch('api/search.json')
       .then(r => r.json())
       .then(rows => {
-        searchIndex = new Map(
-          rows.map(([id, names, text]) => [id, { names: fold(names).split('\n').filter(Boolean), text: ` ${fold(text)}` }]),
-        );
+        searchIndex = readIndex(rows);
         if (searching()) fillResults(top().q);
       })
       .catch(() => {
         searchLoading = null;
       });
   return searchLoading;
-}
-export const foldedPins = new Map();
-export function foldedPin(p) {
-  if (!foldedPins.has(p.id)) foldedPins.set(p.id, { title: fold(p.title), aliases: (p.aliases || []).map(fold) });
-  return foldedPins.get(p.id);
-}
-export function searchScore(p, q, words) {
-  const f = foldedPin(p),
-    x = searchIndex?.get(p.id),
-    names = [...f.aliases, ...(x?.names || [])];
-  if (f.title.startsWith(q)) return 7;
-  if (` ${f.title}`.includes(` ${q}`)) return 6;
-  if (f.title.includes(q)) return 5;
-  if (names.some(n => n.startsWith(q))) return 4;
-  if (names.some(n => n.includes(q))) return 3;
-  if (!words.length) return 0;
-  if (words.every(w => f.title.includes(w) || names.some(n => n.includes(w)))) return 2;
-  return q.length >= 3 && x && words.every(w => x.text.includes(` ${w}`)) ? 1 : 0;
-}
-export function parseDate(q) {
-  let m;
-  if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ga|billion(?: years(?: ago)?)?)$/))) return -m[1] * 1e9;
-  if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ma|mya|million(?: years(?: ago)?)?)$/))) return -m[1] * 1e6;
-  if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ka|thousand(?: years(?: ago)?)?)$/))) return (m[1] < 100 ? 2000 : 0) - m[1] * 1e3; // 23 ka is 21,000 BCE
-  if ((m = q.match(/^(\d{1,5})\s*(bce|bc)$/))) return 1 - +m[1];
-  if ((m = q.match(/^(?:(?:ad|ce)\s*)?(\d{1,4})(?:\s*(?:ad|ce))?$/))) return +m[1] <= NOW ? +m[1] : null;
-  return null;
 }
 // The results are a card in the drawer. Typing changes that card rather than stacking a new one each letter; choosing
 // a result opens it on top, so Back returns to the results.
@@ -91,21 +57,10 @@ export function renderSearch() {
   } else openCard({ type: 'search', q: raw });
 }
 function fillResults(raw) {
-  const q = fold(raw).trim().replace(/\s+/g, ' '),
+  const year = parseDate(fold(raw).trim().replace(/\s+/g, ' ')),
     list = box();
   if (!list) return;
-  const asRoman = q.replace(/\b2\b/g, 'ii').replace(/\b1\b/g, 'i'); // "world war 2"
-  const words = q.split(' ').filter(w => !STOP.has(w)),
-    wordsR = asRoman.split(' ').filter(w => !STOP.has(w)),
-    year = parseDate(q);
-  const hits = state.pins
-    .map(p => {
-      let score = Math.max(searchScore(p, q, words), asRoman !== q ? searchScore(p, asRoman, wordsR) : 0);
-      if (!score && year != null && p.start <= year && p.end >= year && p.end - p.start <= 50) score = 1.5; // what was under way that year
-      return { p, score };
-    })
-    .filter(h => h.score)
-    .sort((x, y) => y.score - x.score || y.p.importance - x.p.importance || x.p.start - y.p.start);
+  const hits = find(state.pins, raw, searchIndex);
   const dateRow =
     year != null ? `<li><button class="goto" data-year="${year}"><span class="t">Go to ${esc(fmtYear(year))} →</span></button></li>` : '';
   list.innerHTML =
@@ -114,7 +69,7 @@ function fillResults(raw) {
       ? hits
           .slice(0, 30)
           .map(
-            ({ p }) =>
+            p =>
               `<li><button data-id="${esc(p.id)}"><img class="dot" alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span class="t">${esc(p.title)}</span><span class="d">${esc(p.display)}<span class="imp" title="Importance ${p.importance} of 5">${'●'.repeat(p.importance)}</span></span></button></li>`,
           )
           .join('')
@@ -157,20 +112,28 @@ $('#q').onkeydown = e => {
     e.target.value = '';
     if (searching()) back();
   }
-  if (e.key === 'Enter') box()?.querySelector('button')?.click();
+  if (e.key === 'Enter') {
+    e.preventDefault(); // opening a record moves focus to the drawer's ✕, which would take this same key press as a click
+    box()?.querySelector('button')?.click();
+  }
   if (e.key === 'ArrowDown') {
     e.preventDefault();
     box()?.querySelector('button')?.focus();
   }
 };
 // the field empties once the results are left behind (the drawer closed, or Back past them)
-const leftBehind = () => {
-  if (stack.some(c => c.type === 'search') || document.activeElement === $('#q')) return;
+const leftBehind = closed => {
+  if (stack.some(c => c.type === 'search') || (document.activeElement === $('#q') && !closed)) return;
   $('#q').value = '';
   if ($('#masthead').classList.contains('searching')) setSearching(false, false);
 };
-document.addEventListener('drawer', leftBehind);
-onClose.push(() => setTimeout(leftBehind));
+document.addEventListener('drawer', () => leftBehind(false));
+// closing the drawer hands focus back to the field: that is not typing, so the field still empties and the phone's
+// header comes back; a query cut down to one letter closes the results too, and there the typing goes on
+onClose.push(() => {
+  const typingOn = $('#q').value.length > 0 && fold($('#q').value.trim()).length < 2;
+  setTimeout(() => leftBehind(!typingOn));
+});
 // On a phone the search box is a button in the one-row header until it is opened; it then takes the row, and closes
 // again once a result is chosen, or when it is left empty
 export function setSearching(on, focus = true) {

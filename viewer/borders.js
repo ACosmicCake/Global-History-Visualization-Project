@@ -40,6 +40,13 @@ window.Borders = (() => {
   const shape = g => { const raw = data.geoms[g]; if (!decoded.has(raw)) decoded.set(raw, raw.map(decode)); return decoded.get(raw); };
   const hue = name => { let h = 0; for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360; return h; };
 
+  // a ring's area in square degrees, narrowed by its latitude; SMALL is about the size of Crete
+  const SMALL = 0.9, sizes = new WeakMap();
+  const size = r => {
+    if (!sizes.has(r)) { let a = 0; for (let i = 0; i < r.length - 1; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; sizes.set(r, Math.abs(a / 2) * Math.cos(r[0][1] * Math.PI / 180)); }
+    return sizes.get(r);
+  };
+
   function labelSprite(name) {
     if (labels.has(name)) return labels.get(name);
     const c = document.createElement('canvas'), g = c.getContext('2d'), font = `italic 500 ${LABEL_PX * LABEL_RES}px Spectral, Georgia, serif`;
@@ -62,11 +69,12 @@ window.Borders = (() => {
     const seg = [];
     labelGroup.clear();
     for (const [name, , , area, g] of active) {
-      const rings = shape(g);
+      const rings = shape(g), main = rings.reduce((m, r) => (size(r) > size(m) ? r : m), rings[0]);
       ctx.beginPath();
       for (const r of rings) {
         r.forEach(([lon, lat], i) => { const x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
         ctx.closePath();
+        if (r !== main && size(r) < SMALL) continue; // small islands are tinted but not outlined, or every one would be ringed close in
         for (let i = 0; i < r.length - 1; i++) { // long straight borders are split so they follow the curve of the globe
           const [a, b] = r[i], [c, d] = r[i + 1], steps = Math.min(40, Math.ceil(Math.hypot(c - a, d - b) / 2));
           for (let k = 0; k < steps; k++) seg.push(...xyz(b + (d - b) * k / steps, a + (c - a) * k / steps), ...xyz(b + (d - b) * (k + 1) / steps, a + (c - a) * (k + 1) / steps));
@@ -102,6 +110,8 @@ window.Borders = (() => {
   // per frame: name the largest polities facing the camera, in the space the pin names left free
   function placeLabels(taken, alt, k, W, H, cam) {
     if (!labelGroup || !labelGroup.children.length) return;
+    lineMat.opacity = window.Sequence?.playing ? 0.18 : 0.5;   // a story's own marks come first
+
     const min = alt > 1.6 ? 8e5 : alt > 0.8 ? 2e5 : 40000, camPos = cam.position, cd = camPos.length(), horizon = R / cd;
     const list = [...labelGroup.children].sort((a, b) => b.userData.area - a.userData.area);
     for (const s of list) {

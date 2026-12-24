@@ -179,7 +179,8 @@ async function renderRecord(card, body) {
   // a picture that fails to load leaves no empty box: it and its credit step out
   const hero = panel.querySelector('.p-hero:not(.wiki-hero)');
   if (hero) {
-    const gone = () => show(panel.querySelector('.p-fig'), false);
+    const fig = panel.querySelector('.p-fig'),
+      gone = () => show(fig, false); // it can fail after the record has closed
     hero.onerror = gone;
     if (hero.complete && !hero.naturalWidth) gone();
   }
