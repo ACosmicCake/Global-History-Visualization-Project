@@ -1,7 +1,7 @@
 {
   "id": "1950-korean-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "event",
   "title": "Korean War",
@@ -270,81 +270,81 @@
     "duration_s": 150,
     "beats": [
       {
-        "span": "1945 / 25 June 1950",
-        "action": "line.draw { feature: '38th parallel', label: 'Division of Korea', polities: ['DPRK (north, Soviet-backed)', 'ROK (south, US-backed)'] }",
-        "caption": "At the end of the Second World War the United States and the Soviet Union agree to split Korea at the 38th parallel. Each backs a rival government, and by 1950 neither Korean state accepts the line as a border.",
-        "source": "src-state",
-        "consequence": false
+        "consequence": false,
+        "span": "1945 / 1950",
+        "action": "arc { from: [38.0, 124.9], to: [38.0, 128.6] }",
+        "caption": "In 1945 the United States and the Soviet Union split Korea at the 38th parallel. By 1950 each backs a rival Korean state.",
+        "source": "src-state"
       },
       {
-        "span": "1950-06-25T04:40 local / +3h",
-        "action": "arrows.advance { from: 'north of 38th parallel', to: 'south', label: 'Korean People\\'s Army attack', depth_km: '3-5 in first three hours' }",
-        "caption": "Before dawn on 25 June 1950 the Korean People's Army attacks along the parallel, after a Soviet-advised plan approved in outline by Stalin in April. Its units advance 3 to 5 kilometres in the first three hours.",
-        "source": "src-cwihp",
-        "consequence": false
+        "consequence": false,
+        "span": "1950-06-25",
+        "action": "arc { from: [38.3, 126.9], to: [37.5667, 126.9783] }",
+        "caption": "Before dawn on 25 June 1950 the Korean People's Army attacks across the parallel, under a plan Stalin approved in April.",
+        "source": "src-cwihp"
       },
       {
-        "span": "1950-06-25 / 1950-07-07",
-        "action": "timeline.markers { events: ['UNSC 82 (25 Jun)', 'UNSC 83 (27 Jun)', 'UNSC 84 (7 Jul)'] }",
-        "caption": "The Security Council calls for a halt on 25 June, recommends help for South Korea on 27 June, and on 7 July creates a unified command under the United States. A UN force enters the war.",
-        "source": "src-unscr",
-        "consequence": true
+        "consequence": true,
+        "span": "1950-06-27 / 1950-07-07",
+        "action": "pulse { lat: 37.5667, lon: 126.9783, radius_km: 60 }",
+        "caption": "The UN Security Council recommends aid to South Korea on 27 June, and on 7 July creates a US-led unified command.",
+        "source": "src-unscr"
       },
       {
-        "span": "1950-08 / 1950-09-15",
-        "action": "front.hold { region: 'Pusan Perimeter', extent: 'about 75 miles north to south' }",
-        "caption": "By August the Korean People's Army has pushed UN and South Korean troops into a perimeter around Busan in the south-east. Most of the peninsula is under northern control.",
-        "source": "src-nhhc",
-        "consequence": false
-      },
-      {
-        "span": "1950-09-15 / 1950-09-28",
-        "action": "arrow.amphibious { to: 'Inchon', then: 'Seoul', ships: 230, men: 70000 }",
-        "caption": "On 15 September about 70,000 men land from 230 ships at Inchon. UN forces retake Seoul by 28 September, cut the northern supply line and force the northern army to retreat.",
-        "source": "src-nhhc",
-        "consequence": true
-      },
-      {
-        "span": "1950-10-07 / 1950-10-19",
-        "action": "front.advance { to: 'Yalu River' } + arrow.cross { from: 'Dandong, China', label: 'Chinese People\\'s Volunteers' }",
-        "caption": "The UN approves crossing the 38th parallel on 7 October, and UN forces advance north. On 19 October Chinese People's Volunteers enter Korea. China's leaders had hoped to hold the north behind a line from Pyongyang to Wonsan.",
-        "source": "src-kim2016",
-        "consequence": true
-      },
-      {
-        "span": "1950-06 / 1951-12",
-        "action": "flow.arcs { from: 'front line', to: 'south and sea', label: 'refugees', weight: schematic, total: 'about 3 million refugees' } + region.hatch { region: 'North Korea', label: 'aerial bombing' }",
-        "caption": "Seoul changes hands four times. About 3 million civilians become refugees, and the United States drops 635,000 tons of bombs, including 32,557 tons of napalm, mostly on the north. Aggregate figures for the whole war.",
-        "source": "src-yuh",
-        "consequence": true
-      },
-      {
+        "consequence": false,
         "span": "1950-07 / 1950-09",
-        "action": "points.pulse { sites: ['Nogeun-ri', 'Busan', 'Masan', 'Jinju'], style: 'massacre', schematic: true }",
-        "caption": "In July 1950 US troops kill refugees at Nogeun-ri, with 250 to 300 dead by the memorial account. South Korean forces execute thousands of prisoners and Bodo League members at Busan, Masan and Jinju.",
-        "source": "src-hanley",
-        "consequence": true
+        "action": "pulse { lat: 36.215, lon: 127.8859, radius_km: 25 }",
+        "caption": "In July US troops kill refugees at Nogeun-ri. South Korean forces execute thousands of prisoners and Bodo League members.",
+        "source": "src-hanley"
       },
       {
+        "consequence": false,
+        "span": "1950-08 / 1950-09-15",
+        "action": "region.fill { lat: 35.55, lon: 128.75, radius_km: 70 }",
+        "caption": "By August UN and South Korean troops hold only a perimeter around Busan; most of the peninsula is under northern control.",
+        "source": "src-nhhc"
+      },
+      {
+        "consequence": true,
+        "span": "1950-09-15 / 1950-09-28",
+        "action": "arc { from: [37.4565, 126.7052], to: [37.5667, 126.9783] }",
+        "caption": "About 70,000 men land from 230 ships at Inchon on 15 September. UN forces retake Seoul by 28 September.",
+        "source": "src-nhhc"
+      },
+      {
+        "consequence": true,
+        "span": "1950-10-07 / 1950-10-19",
+        "action": "arc { from: [40.126, 124.388], to: [39.0197, 125.7526] }",
+        "caption": "UN forces cross the parallel in October and drive north. On 19 October Chinese People's Volunteers enter Korea.",
+        "source": "src-kim2016"
+      },
+      {
+        "consequence": false,
         "span": "1951-04 / 1951-08",
-        "action": "front.stabilise { near: '38th parallel' }",
-        "caption": "After failed offensives in April and May 1951, the Chinese and North Korean armies dig in. By August the war becomes a stalemate, and talks begin in July 1951.",
-        "source": "src-cwihp",
-        "consequence": false
+        "action": "region.fill { lat: 37.9559, lon: 126.677, radius_km: 90 }",
+        "caption": "After failed offensives in spring 1951 the armies dig in near the parallel. Truce talks begin in July 1951.",
+        "source": "src-cwihp"
       },
       {
-        "span": "1953-07-27T10:00 / 1953-07-27T22:00",
-        "action": "line.draw { feature: 'Military Demarcation Line', buffer_km: 4, label: 'Demilitarized Zone' }",
-        "caption": "The armistice is signed at 10:00 on 27 July 1953 and takes effect at 22:00. Both sides pull back 2 km from the line, creating a 4 km-wide demilitarised zone that still divides the peninsula.",
-        "source": "src-armistice",
-        "consequence": true
+        "consequence": true,
+        "span": "1953-07-27",
+        "action": "pulse { lat: 37.9559, lon: 126.677, radius_km: 20 }",
+        "caption": "The armistice is signed at Panmunjom on 27 July 1953. A 4 km-wide demilitarised zone still divides the peninsula.",
+        "source": "src-armistice"
       },
       {
+        "consequence": true,
+        "span": "1953 / whole-war totals",
+        "action": "region.fill { lat: 39.0197, lon: 125.7526, radius_km: 200 }",
+        "caption": "Over the war about 3 million civilians become refugees, and US bombing, 635,000 tons, falls mostly on the north.",
+        "source": "src-yuh"
+      },
+      {
+        "consequence": true,
         "span": "1953 / present",
-        "action": "numbers.counter { field: 'separated_families_registered', value: 130000, note: 'no peace treaty signed' }",
-        "caption": "No peace treaty follows. About 130,000 people are registered in South Korea as members of separated families, and the war remains formally unended.",
-        "source": "src-yuh",
-        "consequence": true
+        "action": "numbers.counter { lat: 37.5667, lon: 126.9783, range: [130000, 130000] }",
+        "caption": "No peace treaty follows. About 130,000 people in South Korea are registered as members of separated families.",
+        "source": "src-yuh"
       }
     ]
   },
@@ -582,7 +582,7 @@
     {
       "id": "src-osm",
       "url": "https://nominatim.openstreetmap.org/search?q=Panmunjom&format=json&limit=2",
-      "title": "OpenStreetMap Nominatim search results for Panmunjom, Incheon, Seoul, Busan, Dandong and Nogeun-ri",
+      "title": "OpenStreetMap Nominatim search results for Panmunjom, Incheon, Seoul, Busan, Dandong, Nogeun-ri and Pyongyang",
       "publisher": "OpenStreetMap Foundation",
       "author": "OpenStreetMap contributors",
       "date_published": "2026-10-21",
@@ -913,9 +913,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence rewritten to the animation checklist: every beat at its own place, in date order, arcs for the attack, the Inchon landing and the Chinese entry, captions within 25 words. Pyongyang from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-korea",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:56:37.487Z"
 }

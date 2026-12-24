@@ -475,6 +475,16 @@
       if (name === 'layer.ocean') return { type: 'dim', color: params.field === 'ph' ? '#7a8f2a' : '#a83a1e', level: 0.32 };
       return null;
     };
+    // arcs: "arc { from: [lat, lon], to: [lat, lon, lat, lon, ...] }" (also flow.*, arrow.*, spread): one great-circle arc
+    // from the first point to each point in "to", drawn as the beat plays; a beat with lat/lon and no "from" starts there
+    const arcsOf = (name, params) => {
+      if (!/arc|arrow|flow|spread/.test(name) || !Array.isArray(params.to) || params.to.length < 2 || params.to.length % 2) return null;
+      const to = params.to; if (!to.every(Number.isFinite)) return null;
+      const from = isPt(params.from) ? params.from : Number.isFinite(params.lat) && Number.isFinite(params.lon) ? [params.lat, params.lon] : null;
+      if (!from) return null;
+      const out = []; for (let k = 0; k < to.length; k += 2) out.push([{ lat: from[0], lon: from[1] }, { lat: to[k], lon: to[k + 1] }]);
+      return out;
+    };
     const after = (name, params) => { wpIndex = isPath(name, params) ? wp.length - 1 : wp.length ? Math.min(wp.length - 1, wpIndex + 1) : wpIndex; };
     // jumping (back, or ahead by several beats): redraw the scene as it stood when beat t began, with routes and
     // filled regions from earlier beats already complete and passing pulses left out
@@ -484,7 +494,9 @@
       for (let j = 0; j < t; j++) {
         const { name, params } = parseAction(beats[j].action), raw = placeOf(j, params), at = ride(raw), sc = sceneFor(j, name, params);
         if (sc) { if (sc.type === 'plates') ctx.setTime(-sc.to_ma * 1e6); after(name, params); continue; }
-        if (isPath(name, params)) { trace = trace || traceLine(ctx, wpAll, color); trace.draw(pathEnd(params)); }
+        const arcs = arcsOf(name, params);
+        if (arcs) arcs.forEach(p => { const t = traceLine(ctx, p, color); t.draw(t.count); });
+        else if (isPath(name, params)) { trace = trace || traceLine(ctx, wpAll, color); trace.draw(pathEnd(params)); }
         else if (/region|fill|area|front/.test(name)) surfaceRing(ctx, at.lat, at.lng, params.radius_km || (params.radius_m ? params.radius_m / 1000 : 200), color, true, pinTo(raw));
         after(name, params);
       }
@@ -534,6 +546,14 @@
         after(name, params); return;
       }
       const raw = placeOf(i, params), at = ride(raw);
+      const arcs = arcsOf(name, params);
+      if (arcs) {
+        const v = routeView(ctx, [arcs[0][0], ...arcs.map(p => p[1])]);
+        fly(ctx, v.lat, v.lng, v.overview);
+        const lines = arcs.map(p => traceLine(ctx, p, color));
+        await tween(per, k => { const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; lines.forEach((t, j) => t.draw(t.count * Math.min(1, e * (1 + j * 0.15)))); });
+        after(name, params); return;
+      }
       if (isPath(name, params)) {
         trace = trace || traceLine(ctx, wpAll, color);
         const from = trace.drawn, to = pathEnd(params);
