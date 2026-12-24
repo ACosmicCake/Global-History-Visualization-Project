@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
   "updated": "2026-12-24",
   "id": "-0130-silk-roads-network",
   "kind": "process",
   "title": "The Silk Roads",
-  "summary": "The Silk Road was a network of trade routes linking regions of the ancient world. In 138 BCE Emperor Wu sent his emissary Zhang Qian west, and Han China officially opened trade with the west in 130 BCE. World History Encyclopedia ends regular use in 1453. UNESCO says the Chang'an–Tianshan corridor stayed in use until the 16th century, carrying trade, religious beliefs, scientific knowledge and technology.",
+  "summary": "From about 130 BCE a chain of roads linked China with Central Asia, Persia and the Mediterranean. Hardly anyone travelled the whole way. Goods passed from market to market, and with them went faiths, inventions and diseases, for some 1,500 years.",
   "when": {
     "start": {
       "year": -130
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-geonames-xian"
-    ]
+      "src-geonames-xian",
+      "src-wdc"
+    ],
+    "historical_geography_source": "src-unesco-1442"
   },
   "regions": [
     "eastern_asia",
@@ -65,18 +66,17 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "The primary trans-Eurasian trade network connecting East Asia, Central Asia, and the Mediterranean, shaping world commerce and cultural diffusion for over a millennium."
+    "justification": "For about 1,500 years the main overland link between East Asia, Central Asia and the Mediterranean, for goods, religions, inventions and diseases."
   },
   "confidence": "established",
   "audience_note": null,
   "related": [
     {
-      "id": "polity-han-dynasty",
-      "type": "related",
-      "because": "Emperor Wu of the Han Dynasty dispatched Zhang Qian and officially opened the trade routes."
+      "id": "person-zhang-qian",
+      "type": "related"
     },
     {
-      "id": "person-zhang-qian",
+      "id": "polity-han-dynasty",
       "type": "related"
     },
     {
@@ -84,19 +84,44 @@
       "type": "has_part"
     },
     {
-      "id": "place-yumen-pass",
-      "type": "has_part"
+      "id": "-2700-sericulture-and-silk",
+      "type": "caused_by",
+      "because": "China alone could make silk and so had something everybody wanted"
+    },
+    {
+      "id": "0629-xuanzang-journey-to-india",
+      "type": "related"
+    },
+    {
+      "id": "0781-nestorian-stele-of-xian",
+      "type": "related"
+    },
+    {
+      "id": "1271-marco-polo-journey-to-china",
+      "type": "related"
+    },
+    {
+      "id": "1206-mongol-conquests",
+      "type": "related"
+    },
+    {
+      "id": "1347-black-death",
+      "type": "related"
+    },
+    {
+      "id": "place-palmyra",
+      "type": "related"
     },
     {
       "id": "place-mogao-caves",
       "type": "related"
     },
     {
-      "id": "polity-kushan-empire",
-      "type": "contemporary"
+      "id": "place-yumen-pass",
+      "type": "related"
     },
     {
-      "id": "1453-fall-of-constantinople",
+      "id": "polity-kushan-empire",
       "type": "related"
     }
   ],
@@ -149,9 +174,172 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-sogd",
+      "url": "https://sogdians.si.edu/ancient-letters/",
+      "title": "Ancient Letters",
+      "publisher": "Smithsonian Institution (The Sogdians)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-rome",
+      "url": "https://depts.washington.edu/silkroad/exhibit/rome/essay.html",
+      "title": "Rome’s Eastern Trade",
+      "publisher": "University of Washington (Silk Road Seattle)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ng",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/silk-road-history",
+      "title": "The history of the Silk Road",
+      "publisher": "National Geographic",
+      "author": "Juan Pablo Sánchez",
+      "date_published": "2017-12-01",
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-proc",
+      "url": "https://sourcebooks.web.fordham.edu/source/550byzsilk.asp",
+      "title": "Procopius: The Roman Silk Industry c. 550",
+      "publisher": "Internet Medieval Sourcebook, Fordham University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wdc",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6501000.json",
+      "title": "Wikidata entry for Chang'an (coordinates)",
+      "publisher": "Wikidata",
+      "author": "n.d.",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-zq",
+      "url": "https://www.ebsco.com/research-starters/history/silk-road-opens/",
+      "title": "Silk Road Opens",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-xz",
+      "url": "https://ebsco.com/research-starters/biography/xuanzang",
+      "title": "Xuanzang (EBSCO Research Starters)",
+      "publisher": "EBSCO Information Services",
+      "author": "n.d.",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-stele",
+      "url": "https://epapers.bham.ac.uk/755/",
+      "title": "Nestorian Monument record (ePapers Repository)",
+      "publisher": "University of Birmingham",
+      "author": "Mullen, Tang and Houghton",
+      "date_published": "2008",
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-polo",
+      "url": "https://www.ebsco.com/research-starters/history/travels-marco-polo/",
+      "title": "Travels of Marco Polo",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bd",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9217749",
+      "title": "The source of the Black Death in fourteenth-century central Eurasia",
+      "publisher": "Nature",
+      "author": "Maria A. Spyrou and others",
+      "date_published": "2022",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mog",
+      "url": "https://whc.unesco.org/en/list/440/",
+      "title": "Mogao Caves",
+      "publisher": "UNESCO World Heritage Centre",
+      "accessed": "2026-10-22",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Local trade is older than 130 BCE, and sources end the routes at different dates. The pin at Xi'an marks one end of a network, not its centre.",
+  "reviewer_note": "The dates 130 BCE and 1453 are conventions; parts were used before and after. The routes on the map are simplified. The last passage of why it matters is a judgement.",
   "published_at": "2026-11-04T21:56:48.390Z",
   "changelog": [
     {
@@ -163,42 +351,269 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 178,
     "beats": [
       {
-        "span": "-0138",
-        "action": "flow.arcs { from: [34.25833, 108.92861], to: [39.5, 67], labels: ['Zhang Qian goes west'] }",
-        "caption": "Emperor Wu sends an envoy, Zhang Qian, into the unknown lands of the west.",
+        "span": "0138 BCE",
+        "action": "marker.pin { at: [34.3, 108.9], label: 'Chang’an' }",
+        "caption": "Emperor Wu of China needs allies against the horsemen of the north. He sends Zhang Qian west.",
         "source": "src-whe-silk",
         "consequence": false
       },
       {
-        "span": "130 BCE",
-        "action": "route.draw { points: [34.25833, 108.92861, 40.14, 94.66, 39.47, 75.99, 39.65, 66.98, 37.66, 62.19, 33.09, 44.58, 36.2, 36.16], labels: ['Chang’an', Dunhuang, Kashgar, Samarkand, Merv, Ctesiphon, Antioch] }",
-        "caption": "Han China opens trade with the west. Goods pass from market to market over a chain of roads.",
-        "source": "src-whe-silk",
+        "span": "0128 BCE",
+        "action": "route.draw { points: [34.3, 108.9, 38.5, 102.0, 40.35, 93.86, 39.65, 66.96], labels: ['', '', 'Jade Gate', 'Central Asia'] }",
+        "caption": "After ten years as a prisoner he gets there. He finds no allies, but rich countries and splendid horses.",
+        "source": "src-zq",
         "consequence": false
       },
       {
-        "span": "0600",
-        "action": "region.fill { lat: 41.5, lon: 85, radius_km: 1100, label: 'Chang’an to Tianshan' }",
-        "caption": "Faiths, science and inventions travel with the merchants.",
+        "span": "0100 BCE",
+        "action": "sites.show { at: [38.93, 100.45, 40.14, 94.66, 42.95, 89.18, 41.72, 82.96, 39.47, 75.99], labels: ['Hexi', 'Dunhuang', 'Turpan', 'Kucha', 'Kashgar'] }",
+        "caption": "Caravans move from oasis to oasis around the desert. Every town lives on them.",
         "source": "src-unesco-1442",
         "consequence": false
       },
       {
-        "span": "1453",
-        "action": "marker.pin { at: [41.01384, 28.94966], label: 'Constantinople, 1453' }",
-        "caption": "Regular use ends about 1453 in one account. Parts of the eastern road stay busy until the 16th century.",
+        "span": "0050 BCE",
+        "action": "flow.arcs { from: [34.3, 108.9], to: [39.65, 66.96, 33.09, 44.58, 34.55, 38.27, 41.9, 12.5], labels: ['Samarkand', 'Parthia', 'Palmyra', 'Rome'] }",
+        "caption": "Silk reaches Rome. Nobody carries it the whole way. It passes from hand to hand.",
+        "source": "src-whe-silk",
+        "consequence": false
+      },
+      {
+        "span": "0070 CE",
+        "action": "numbers.counter { value: 100, unit: 'million sesterces a year', lat: 41.9, lon: 12.5 }",
+        "caption": "Pliny complains: so much money leaves the empire each year for luxuries from the East.",
+        "source": "src-rome",
+        "consequence": false
+      },
+      {
+        "span": "0097 CE",
+        "action": "pulse { lat: 33.09, lon: 44.58, radius_km: 500, label: 'Parthia' }",
+        "caption": "A Chinese envoy gets as far as Parthia. The Parthians earn from the trade and want to keep it on land.",
+        "source": "src-rome",
+        "consequence": false
+      },
+      {
+        "span": "0166 CE",
+        "action": "marker.pin { at: [34.67, 112.44], label: 'Luoyang' }",
+        "caption": "Men who say the Roman emperor sent them arrive at the Chinese court. They have come by sea.",
+        "source": "src-ng",
+        "consequence": false
+      },
+      {
+        "span": "0313 CE",
+        "action": "marker.pin { at: [40.14, 94.66], label: 'Miwnay' }",
+        "caption": "A woman from a family of Sogdian traders is stuck in Dunhuang. Her husband has left her there. Her angry letter survives.",
+        "source": "src-sogd",
+        "consequence": false
+      },
+      {
+        "span": "0366 CE",
+        "action": "flow.arcs { from: [34.0, 71.57], to: [41.72, 82.96, 40.04, 94.80, 34.3, 108.9], labels: ['', 'Mogao Caves', ''] }",
+        "caption": "The teachings of the Buddha travel along the roads to China. Monks begin to cut temples into the cliffs.",
+        "source": "src-mog",
+        "consequence": false
+      },
+      {
+        "span": "0550 CE",
+        "action": "marker.pin { at: [41.01, 28.96], label: 'Constantinople' }",
+        "caption": "Monks bring eggs of the silkworm to Emperor Justinian. Now silk is made in the west as well.",
+        "source": "src-proc",
+        "consequence": false
+      },
+      {
+        "span": "0629 CE",
+        "action": "route.draw { points: [34.3, 108.9, 42.95, 89.18, 39.65, 66.96, 34.83, 67.83, 25.14, 85.44], labels: ['', 'Turpan', 'Samarkand', 'Bamiyan', 'Nalanda'] }",
+        "caption": "The monk Xuanzang goes to India to find the true texts, though the emperor has forbidden such journeys.",
+        "source": "src-xz",
+        "consequence": false
+      },
+      {
+        "span": "0781 CE",
+        "action": "marker.pin { at: [34.23, 108.92], label: 'Stone of 781' }",
+        "caption": "In Chang’an Christians put up a stone with Chinese and Syriac writing. It is still there.",
+        "source": "src-stele",
+        "consequence": false
+      },
+      {
+        "span": "0800 CE",
+        "action": "flow.arcs { from: [34.3, 108.9], to: [39.65, 66.96, 33.31, 44.36, 41.01, 28.96], labels: ['', 'Baghdad', ''] }",
+        "caption": "Paper from China goes west. So do tea, porcelain and later gunpowder.",
+        "source": "src-whe-silk",
+        "consequence": false
+      },
+      {
+        "span": "1275 CE",
+        "action": "route.draw { points: [45.44, 12.33, 32.93, 35.08, 36.3, 59.6, 39.47, 75.99, 40.14, 94.66, 42.36, 116.18], labels: ['Venice', 'Acre', '', 'Kashgar', '', 'Shangdu'] }",
+        "caption": "The Mongols rule nearly the whole way. Marco Polo of Venice reaches the summer palace of Kublai Khan.",
+        "source": "src-polo",
+        "consequence": false
+      },
+      {
+        "span": "1338 CE",
+        "action": "flow.arcs { from: [42.6, 76.0], to: [45.03, 35.38], labels: ['Black Sea'] }",
+        "caption": "People die of plague near Lake Issyk-Kul. A few years later it is at the Black Sea. How it got there is not known.",
+        "source": "src-bd",
+        "consequence": false
+      },
+      {
+        "span": "1453 CE",
+        "action": "marker.pin { at: [41.01, 28.96], label: 'Ottoman capital' }",
+        "caption": "The Ottomans take Constantinople. Merchants of Europe look for a way to Asia by sea.",
         "source": "src-whe-silk",
         "consequence": true
+      },
+      {
+        "span": "1877 CE",
+        "action": "pulse { lat: 39.5, lon: 76.0, radius_km: 2500, label: '“Silk Road”' }",
+        "caption": "Only now do the roads get their name. The German geographer Richthofen calls them the Silk Road.",
+        "source": "src-whe-silk",
+        "consequence": false
+      },
+      {
+        "span": "2014 CE",
+        "action": "sites.show { at: [34.3, 108.9, 40.35, 93.86, 42.95, 89.18, 42.8, 75.2], labels: ['Chang’an', 'Jade Gate', 'Turpan', 'Chuy Valley'] }",
+        "caption": "China, Kazakhstan and Kyrgyzstan have 33 places along the road put under protection together.",
+        "source": "src-unesco-1442",
+        "consequence": true,
+        "media": 0
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "The name is young. The German geographer Ferdinand von Richthofen made it popular in 1877. The people who used these roads never called them that.",
+  "what": "In 138 BCE Emperor Wu of China was looking for allies against the Xiongnu, the horsemen in the north. He sent Zhang Qian west. The Xiongnu caught the envoy and held him for about ten years. When he came home he had no treaty. But he could tell of rich countries that nobody at court had known, and of splendid horses.\n\nFrom about 130 BCE caravans went west. There was never one single road. There were many, and they joined, split and went around deserts and mountains. Together they were more than 35,000 kilometres long. Silk, tea and paper went west. Horses, glass, wool, grapes and silver came east.\n\nMost traders knew only their own stretch. The Sogdians from the area around Samarkand did much of the business in the middle. Letters of theirs have survived in a watchtower near Dunhuang. In one of them a woman called Miwnay complains that her husband has left her there without money.\n\nMissionaries used the same roads. The teachings of the Buddha came to China in this way, and later Christianity, Manichaeism and Islam.\n\nTrade had its best times when large empires kept the roads safe: Han and Rome, later the Tang, and at last the Mongols.",
+  "how": "Why did it work at all? Because each side had something the other did not. Only China knew how to make silk, and in Rome no luxury was wanted more. China in turn needed strong horses for its war against the Xiongnu.\n\nThe traders depended on oases. Around the great desert in the west of China they lie like beads on a string. In Turpan people led the water through tunnels under the ground.\n\nRulers earned well from it. They took customs duties, and China built garrisons along its part of the road. The Parthians sat between China and Rome and made sure the two did not trade directly.\n\nThis also explains the end. The Ottomans put high taxes on the trade by land. Europeans looked for other ways, and by the sixteenth century much of the trade had moved to the sea.",
+  "why_it_matters": "For a very long time the two ends of this world knew almost nothing about each other. Romans thought that silk grew on trees. Chinese writers told of Roman palaces made of crystal. And yet they wore, ate and believed things that came from the other side.\n\nWhat travelled along the roads changed more than the trade itself. Paper came from China, and in the end the whole west was writing on it. Buddhism became one of the great religions of East Asia. Diseases travelled too: genetic traces lead from the Black Death in Europe back to graves near Lake Issyk-Kul, right beside the old road.\n\nThe name itself can mislead. It sounds like one road from China to Rome with silk as its purpose. Historians today speak of silk routes, in the plural, and look more at the people in the middle, who used to be left out.\n\nAnd what if the mountains and deserts had kept both sides apart? The sea route by way of India existed as well, so silk and spices would still have reached Rome. But the oasis towns would have stayed small. Buddhism would perhaps have come to China only by ship, later and to other places. And paper might have needed some more centuries to reach Europe.",
+  "who": [
+    {
+      "name": "Zhang Qian",
+      "role": "envoy of Emperor Wu",
+      "type": "person",
+      "record_id": "person-zhang-qian"
+    },
+    {
+      "name": "Miwnay",
+      "role": "Sogdian woman stranded in Dunhuang around 313",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Xuanzang",
+      "role": "monk who went to India to fetch Buddhist texts",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Marco Polo",
+      "role": "merchant’s son from Venice",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ferdinand von Richthofen",
+      "role": "geographer who gave the roads their name in 1877",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Pliny the Elder, Roman writer, first century CE",
+      "account": "It is money thrown away. India, China and Arabia take at least 100 million sesterces a year from Rome.",
+      "sources": [
+        "src-rome"
+      ]
+    },
+    {
+      "holder": "Miwnay, in a letter from Dunhuang, about 313",
+      "account": "“I would rather be a dog’s or a pig’s wife than yours!” She had followed her husband into a foreign country and been left there.",
+      "sources": [
+        "src-sogd"
+      ]
+    },
+    {
+      "holder": "Many historians today",
+      "account": "The name is misleading. There were many routes and many goods, and ideas mattered more than silk.",
+      "sources": [
+        "src-whe-silk"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "length",
+      "label": "Length of all routes together",
+      "low": 35000,
+      "high": 35000,
+      "unit": "km",
+      "estimate": true,
+      "as_of": "all periods",
+      "source": "src-unesco-1442",
+      "note": "UNESCO says more than 35,000 km."
+    },
+    {
+      "field": "corridor",
+      "label": "Length of the listed section from China to Kazakhstan",
+      "low": 5000,
+      "high": 5000,
+      "unit": "km",
+      "estimate": true,
+      "as_of": "2014",
+      "source": "src-unesco-1442",
+      "note": "Rounded; 33 sites."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Woman on horseback with a hat against dust and sand. Tomb figure, China, about 700",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/42379/177594/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/42379",
+      "license": "Public domain",
+      "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "credit": "The Metropolitan Museum of Art, Gift of Stanley Herzman, in memory of Adele Herzman, 1991",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Silk Road",
+      "language": "en",
+      "transliteration": "Silk Road",
+      "period": "Common name since the nineteenth century"
+    },
+    {
+      "name": "Seidenstraße",
+      "language": "de",
+      "transliteration": "Seidenstrasse",
+      "period": "Name used by Richthofen, 1877"
+    },
+    {
+      "name": "丝绸之路",
+      "language": "zh",
+      "transliteration": "Sichou zhi lu",
+      "period": "Modern Chinese name"
+    }
+  ],
+  "layers": [
+    "civilizations",
+    "religion"
+  ]
 }
