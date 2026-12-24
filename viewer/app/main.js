@@ -620,7 +620,10 @@ function eonNote(ma) {
         : ga > 2.1 && ga < 2.45
           ? 'Huronian glaciation: ice reaching far toward the equator as oxygen rose and greenhouse methane fell.'
           : 'Proterozoic Earth: growing continents and shallow seas, oxygen slowly building up; life still mostly single-celled.';
-  return `${scene} Artist’s impression: no plate model reaches back past ${window.Space.PALEO_MAX} million years, so where the land lay is unknown. Pins mark where the evidence is found today.`;
+  // with the dated-crust globe (PR 40, plate model to 1,800 Ma) the continents are held where they stood at its limit
+  return window.Space.PALEO_MAX >= 1800
+    ? `${scene} No plate model reaches back past ${window.Space.PALEO_MAX} million years, so the continents are shown where they stood then, keeping only crust that had already formed. The haze, ice and molten surface are an artist’s impression. Pins mark where the evidence is found today.`
+    : `${scene} Artist’s impression: no plate model reaches back past ${window.Space.PALEO_MAX} million years, so where the land lay is unknown. Pins mark where the evidence is found today.`;
 }
 function uncertaintyRing(p) {
   // the open record's margin of error for its place, as a circle on the globe
