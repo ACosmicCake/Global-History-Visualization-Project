@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-milad-tower",
@@ -109,7 +109,7 @@
   ],
   "reviewer_note": "Opening date unverified: lead said 2009, only latlong.net says that; NCK gives construction 2001-2007. Coordinates from a low-grade site; pin ~1 km.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:32.366Z",
   "changelog": [
     {
@@ -121,6 +121,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2001",
+        "action": "marker.pin { at: [35.7448, 51.3753], label: 'Tehran' }",
+        "caption": "In the northwest of Tehran a tower for radio and television is being built.",
+        "source": "src-nck",
+        "consequence": false
+      },
+      {
+        "span": "2007",
+        "action": "numbers.counter { value: 435, unit: 'metres high', lat: 35.74, lon: 51.38 }",
+        "caption": "It is finished. The antenna alone is 120 m long.",
+        "source": "src-uot",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 12, unit: 'floors in its head', lat: 35.74, lon: 51.38 }",
+        "caption": "High up it carries a building of its own.",
+        "source": "src-uot",
+        "consequence": true
+      }
+    ]
+  }
 }

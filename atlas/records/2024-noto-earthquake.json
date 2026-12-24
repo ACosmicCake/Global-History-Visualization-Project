@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2024-noto-earthquake",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Pin is Suzu city centre, a proxy; no opened source gave the epicentre coordinates (USGS event page needs JavaScript). Casualty figures not included.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:09:35.842Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1 Jan 2024",
+        "action": "marker.pin { at: [37.4364, 137.26], label: 'Noto' }",
+        "caption": "On New Year’s Day an earthquake hits a peninsula in Japan.",
+        "source": "src-usgs",
+        "consequence": false
+      },
+      {
+        "span": "1 Jan 2024",
+        "action": "numbers.counter { value: 4, unit: 'metres the land rose, up to', lat: 37.4, lon: 136.9 }",
+        "caption": "The land is pushed up, and the coast moves out to sea.",
+        "source": "src-nasa",
+        "consequence": false
+      },
+      {
+        "span": "1 Jan 2024",
+        "action": "pulse { lat: 37.2, lon: 136.9, radius_km: 80, label: 'The strongest here since 1885' }",
+        "caption": "For more than a century no quake in this region has been so strong.",
+        "source": "src-nasa",
+        "consequence": true
+      }
+    ]
+  }
 }

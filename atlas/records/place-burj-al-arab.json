@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-burj-al-arab",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Opening day (1 Dec 1999) only on non-citable Wikipedia, so only 1999 used. Coordinates from latlong.net, a proxy-quality aggregator; pin is the building.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:29.482Z",
   "changelog": [
     {
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1999",
+        "action": "marker.pin { at: [25.1411, 55.186], label: 'Dubai' }",
+        "caption": "On an island made by people a luxury hotel is finished.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "numbers.counter { value: 321, unit: 'metres high', lat: 25.14, lon: 55.19 }",
+        "caption": "It looks like the sail of an Arab ship.",
+        "source": "src-ctbuh",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 25.14, lon: 55.19, radius_km: 4, label: 'Sign of Dubai' }",
+        "caption": "It has become a sign of the city.",
+        "source": "src-britannica",
+        "consequence": true
+      }
+    ]
+  }
 }

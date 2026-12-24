@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s108",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "2000-argo-float-programme",
   "kind": "organization",
   "title": "Argo float programme",
@@ -118,6 +118,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1999",
+        "action": "pulse { lat: 0, lon: -150, radius_km: 1500, label: 'The first floats' }",
+        "caption": "Researchers put measuring floats into the sea. They sink, rise again and send their data.",
+        "source": "src-noaa-argo",
+        "consequence": false
+      },
+      {
+        "span": "Nov 2007",
+        "action": "numbers.counter { value: 3000, unit: 'floats at sea', lat: 0, lon: -150 }",
+        "caption": "The goal is reached.",
+        "source": "src-noaa-argo",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "sites.show { at: [0, -150, 30, -45, -30, 80, -50, 0], labels: ['Pacific', 'Atlantic', 'Indian Ocean', 'Southern Ocean'] }",
+        "caption": "They measure how warm and how salty the sea is, down to 2,000 metres.",
+        "source": "src-argo-ucsd",
+        "consequence": true
+      }
+    ]
+  }
 }

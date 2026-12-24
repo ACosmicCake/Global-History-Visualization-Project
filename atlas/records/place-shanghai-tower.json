@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "place-shanghai-tower",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "Coordinates come from a commercial lat/long site (pin on the tower itself); 'China's tallest' is from ICE's wording, not independently checked in CTBUH text.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:41:09.200Z",
   "changelog": [
     {
@@ -151,6 +151,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -228,5 +233,33 @@
     ],
     "emphasis_label": "enlarged for visibility",
     "no_mesh": "Height is from CTBUH and ICE, but the plan comes only from a community-mapped OpenStreetMap outline, not an institutional source, so no mesh is drawn; the twisting, tapering form is not captured by a prism."
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2009",
+        "action": "marker.pin { at: [31.2335, 121.5058], label: 'Shanghai' }",
+        "caption": "In Pudong the building of a giant tower begins.",
+        "source": "src-ctbuh",
+        "consequence": false
+      },
+      {
+        "span": "2015",
+        "action": "numbers.counter { value: 632, unit: 'metres high', lat: 31.23, lon: 121.51 }",
+        "caption": "It is finished, with 128 floors.",
+        "source": "src-ctbuh",
+        "consequence": false
+      },
+      {
+        "span": "2016",
+        "action": "pulse { lat: 31.23, lon: 121.51, radius_km: 3, label: 'Open' }",
+        "caption": "Now visitors can go up.",
+        "source": "src-ice",
+        "consequence": true
+      }
+    ]
   }
 }

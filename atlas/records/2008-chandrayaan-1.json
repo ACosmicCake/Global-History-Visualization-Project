@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2008-chandrayaan-1",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Pin is the Sriharikota launch site (proxy); detection was by remote sensing of the Moon. Coordinates are from one reference page at 2-decimal precision; ESA page date not verified.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:35.711Z",
   "changelog": [
     {
@@ -145,6 +145,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "22 Oct 2008",
+        "action": "marker.pin { at: [13.74, 80.24], label: 'Sriharikota' }",
+        "caption": "India sends a probe to the Moon.",
+        "source": "src-vssc",
+        "consequence": false
+      },
+      {
+        "span": "Nov 2008",
+        "action": "pulse { lat: 13.74, lon: 80.24, radius_km: 250, label: 'Around the Moon' }",
+        "caption": "It circles the Moon. An American instrument is on board too.",
+        "source": "src-jpl",
+        "consequence": false
+      },
+      {
+        "span": "24 Sept 2009",
+        "action": "marker.pin { at: [38.9072, -77.0369], label: 'Water!' }",
+        "caption": "Researchers report that there is water in the dust of the Moon.",
+        "source": "src-jpl",
+        "consequence": true
+      }
+    ]
+  }
 }
