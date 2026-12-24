@@ -74,7 +74,7 @@ for (const r of recs) {
   const s = yearOf(r.when?.start), e = yearOf(r.when?.end) ?? s;
   const scene = deep.scenes?.[r.id];
   const places = new Set(), years = [], rich = new Set();
-  let atHome = 0, unparsed = 0, prev = -Infinity, backwards = 0;
+  let atHome = 0, unparsed = 0, prev = -Infinity, backwards = 0; let lastStop = -1;
   beats.forEach((b, i) => {
     const tag = `beat ${i + 1}`;
     const { name, params } = parseAction(b.action);
@@ -83,6 +83,9 @@ for (const r of recs) {
     const ownPlace = Number.isFinite(params.lat) && Number.isFinite(params.lon) || isPt(params.at) || isPt(params.anchor);
     if (ef === 'pulse' && !PLAIN.test(name)) add(r.id, full && !ownPlace ? 'fix' : 'check', 'sequence', `${tag}: "${name}" is drawn as a plain pulse${ownPlace ? '' : ' with no place of its own'}`);
     if (/path|trace|route|march|voyage|migrat/.test(name) && ef === 'pulse' && wp.length < 2) add(r.id, 'fix', 'sequence', `${tag}: ${name} but the record has fewer than 2 waypoints, so it plays as a pulse`);
+    if (ef === 'path' && Number.isFinite(params.stop) && (params.stop < 0 || params.stop >= wp.length)) add(r.id, 'fix', 'sequence', `${tag}: path.trace stop ${params.stop} is past the route's last stop (${wp.length - 1}; route-shape "via" points are not counted)`);
+    if (ef === 'path' && Number.isFinite(params.stop) && params.stop <= lastStop) add(r.id, 'check', 'sequence', `${tag}: path.trace stop ${params.stop} does not move the route on`);
+    if (ef === 'path') lastStop = Number.isFinite(params.stop) ? params.stop : wp.length - 1;
     const y = spanYear(b.span);
     const relative = /^\s*\+/.test(String(b.span));   // "+10m / +1d": time inside one moment, the clock is meant to stay put
     if (y == null && !relative) { unparsed++; add(r.id, 'fix', 'sequence', `${tag}: span "${b.span}" does not parse, so the clock does not move`); }
