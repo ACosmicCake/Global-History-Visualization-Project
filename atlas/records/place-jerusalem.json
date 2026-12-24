@@ -1,13 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "place",
   "confidence": "established",
   "scale": "civilization",
-  "audience_note": null,
-  "author": "historian-agent:m-6",
+  "audience_note": "Mentions massacres and a conflict that continues today.",
+  "author": "claude-coordinator",
   "updated": "2026-12-24",
   "changelog": [
     {
@@ -19,11 +18,21 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "id": "place-jerusalem",
   "title": "Jerusalem",
-  "summary": "Jerusalem, on a ridge in the Judean hills above the Gihon spring, was first settled in the 20th century BCE according to radiocarbon dating, and public architecture followed in the 19th. Its Old City is holy to Judaism, Christianity and Islam and is on the UNESCO World Heritage List.",
+  "summary": "A small walled city in the hills of Judea, holy to Jews, Christians and Muslims. It has been besieged, destroyed and rebuilt again and again for almost four thousand years. Who should govern it is still in dispute.",
   "when": {
     "start": {
       "year": -1999
@@ -66,7 +75,8 @@
     "coordinate_sources": [
       "src-unesco-xml",
       "src-unesco-148"
-    ]
+    ],
+    "historical_geography_source": "src-radiocarbon-jer"
   },
   "regions": [
     "western_asia"
@@ -80,7 +90,32 @@
     "score": 5,
     "justification": "A city holy to three world religions, inscribed by UNESCO as the Old City of Jerusalem and its Walls, with continuous settlement for about four thousand years."
   },
-  "related": [],
+  "related": [
+    {
+      "id": "place-dome-of-the-rock",
+      "type": "has_part"
+    },
+    {
+      "id": "1099-siege-of-jerusalem",
+      "type": "same_place"
+    },
+    {
+      "id": "1095-the-crusades",
+      "type": "related"
+    },
+    {
+      "id": "1917-balfour-declaration",
+      "type": "related"
+    },
+    {
+      "id": "1948-arab-israeli-conflict",
+      "type": "related"
+    },
+    {
+      "id": "1967-six-day-war",
+      "type": "same_place"
+    }
+  ],
   "sources": [
     {
       "id": "src-radiocarbon-jer",
@@ -125,42 +160,518 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-cojs",
+      "url": "https://cojs.org/?p=7394",
+      "title": "Rebuilding of the Walls of Jerusalem, 1538-1541",
+      "publisher": "Center for Online Judaic Studies",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "model",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-abc",
+      "url": "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/",
+      "title": "ABC 5 (Jerusalem Chronicle)",
+      "publisher": "Livius",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-meg",
+      "url": "https://www.metmuseum.org/exhibitions/listings/2016/jerusalem/exhibition-galleries",
+      "title": "Jerusalem 1000–1400: Every People Under Heaven, exhibition galleries",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": "",
+      "date_published": "2016",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "perspectives",
+        "what"
+      ]
+    },
+    {
+      "id": "src-jos",
+      "url": "https://www.bu.edu/mzank/Jerusalem/tx/Josephuswar6.htm",
+      "title": "The Wars of the Jews, Book VI",
+      "publisher": "Boston University",
+      "author": "Flavius Josephus",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bu",
+      "url": "https://www.bu.edu/mzank/Jerusalem/p/period4-1.htm",
+      "title": "Jerusalem in the early Islamic period",
+      "publisher": "Boston University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hol",
+      "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/church-holy-sepulchre",
+      "title": "Church of the Holy Sepulchre",
+      "publisher": "EBSCO Research Starters",
+      "author": "Winifred Whelan",
+      "date_published": "2022",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sal",
+      "url": "https://www.worldhistory.org/article/1553/saladins-conquest-of-jerusalem-1187/",
+      "title": "Saladin’s Conquest of Jerusalem (1187 CE)",
+      "publisher": "World History Encyclopedia",
+      "author": "Syed Muhammad Khan",
+      "date_published": "2020-05-18",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-un",
+      "url": "https://www.un.org/unispal/document/auto-insert-195301/",
+      "title": "The Status of Jerusalem",
+      "publisher": "United Nations",
+      "author": "",
+      "date_published": "1981",
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-yn",
+      "url": "https://www.ynetnews.com/article/bkk3ahyn0",
+      "title": "More than 1 million people live in Jerusalem",
+      "publisher": "Ynetnews",
+      "author": "",
+      "date_published": "2024-06-02",
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "numbers",
+        "what"
+      ]
+    },
+    {
+      "id": "src-whj",
+      "url": "https://www.worldhistory.org/jerusalem/",
+      "title": "Jerusalem",
+      "publisher": "World History Encyclopedia",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-s67",
+      "url": "https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967",
+      "title": "The 1967 Arab-Israeli War (Milestones)",
+      "publisher": "Office of the Historian, U.S. Department of State",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the start: the study dates the first settlement, with sparse evidence, to the 20th century BC; earlier activity is discussed in the literature but I did not open a source for it. Neutral wording used; no opened source covers the city's contested status, so it is left out. The pin is the UNESCO Old City point.",
+  "reviewer_note": "David and Solomon rest on the Bible; the record says so. Dates such as 586 or 587 BCE and 635 or 638 CE differ between sources. The city’s status is disputed; the text names both claims and takes no side. The last passage of why it matters is a judgement.",
   "published_at": "2026-10-22T06:22:10.578Z",
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
         "span": "1950 BCE",
-        "action": "marker.pin { at: [31.7731, 35.2362], label: 'Gihon spring' }",
-        "caption": "People settle a ridge in the Judean hills above the Gihon spring, radiocarbon dates show.",
+        "action": "marker.pin { at: [31.773, 35.236], label: 'Gihon spring' }",
+        "caption": "People settle on a ridge in the Judean hills, close to a spring.",
         "source": "src-radiocarbon-jer",
         "consequence": false
       },
       {
-        "span": "1850 BCE",
-        "action": "pulse { lat: 31.774, lon: 35.2355, radius_km: 8, label: 'Public buildings' }",
-        "caption": "In the next century they put up the first public buildings.",
-        "source": "src-radiocarbon-jer",
+        "span": "1000 BCE",
+        "action": "marker.pin { at: [31.7778, 35.2317], label: 'Jerusalem' }",
+        "caption": "The Bible tells that King David captures the city and his son Solomon builds a temple.",
+        "source": "src-whj",
+        "consequence": false
+      },
+      {
+        "span": "0597 BCE",
+        "action": "flow.arcs { from: [32.54, 44.42], to: [31.78, 35.23], labels: ['Jerusalem'] }",
+        "caption": "The army of Babylon takes the city and carries off its king. Ten years later the temple burns.",
+        "source": "src-abc",
+        "consequence": false
+      },
+      {
+        "span": "0516 BCE",
+        "action": "flow.arcs { from: [32.54, 44.42], to: [31.78, 35.23], labels: ['Second Temple'] }",
+        "caption": "Exiles have come back, and the temple stands again.",
+        "source": "src-whj",
+        "consequence": false
+      },
+      {
+        "span": "0070",
+        "action": "flow.arcs { from: [41.89, 12.49], to: [31.78, 35.23], labels: ['Jerusalem'] }",
+        "caption": "The Jews have risen against Rome. Roman troops take the city and burn down the temple.",
+        "source": "src-jos",
+        "consequence": true
+      },
+      {
+        "span": "0335",
+        "action": "pulse { lat: 31.7784, lon: 35.2296, radius_km: 1, label: 'Holy Sepulchre' }",
+        "caption": "The emperor Constantine dedicates a church at the tomb of Jesus. Pilgrims come from far away.",
+        "source": "src-hol",
+        "consequence": false
+      },
+      {
+        "span": "0638",
+        "action": "flow.arcs { from: [24.47, 39.61], to: [31.78, 35.23], labels: ['Jerusalem'] }",
+        "caption": "After a siege the city surrenders to the caliph Umar. The churches are left alone.",
+        "source": "src-bu",
         "consequence": false
       },
       {
         "span": "0691",
-        "action": "pulse { lat: 31.778, lon: 35.2354, radius_km: 25, label: 'Holy to three religions' }",
-        "caption": "The city becomes holy to Judaism, Christianity and Islam.",
-        "source": "src-unesco-148",
+        "action": "pulse { lat: 31.778, lon: 35.2354, radius_km: 1, label: 'Dome of the Rock' }",
+        "caption": "On the site of the temple a caliph builds the Dome of the Rock.",
+        "source": "src-whj",
         "consequence": false
       },
       {
-        "span": "1981",
-        "action": "marker.pin { at: [31.77778, 35.23167], label: 'Old City' }",
-        "caption": "The Old City and its walls are on the World Heritage List.",
+        "span": "1099-07",
+        "action": "pulse { lat: 31.7778, lon: 35.2317, radius_km: 20, label: 'Jerusalem' }",
+        "caption": "The crusaders break in and kill the people of the city, Muslims and Jews.",
+        "source": "src-sal",
+        "consequence": false
+      },
+      {
+        "span": "1187-10",
+        "action": "route.draw { points: [32.80, 35.46, 31.7778, 35.2317], labels: ['Hattin', 'Jerusalem'] }",
+        "caption": "Saladin wins the city back. There is no massacre: those who can pay go free, and thousands are enslaved.",
+        "source": "src-sal",
+        "consequence": false
+      },
+      {
+        "span": "1541",
+        "action": "numbers.counter { value: 4.5, unit: 'km of walls around the Old City', lat: 31.7778, lon: 35.2317 }",
+        "caption": "Suleiman, the Ottoman sultan, has new walls built. They still stand.",
+        "source": "src-cojs",
+        "consequence": true
+      },
+      {
+        "span": "1917",
+        "action": "marker.pin { at: [31.7767, 35.2276], label: 'Jaffa Gate' }",
+        "caption": "British troops take the city from the Ottomans.",
+        "source": "src-un",
+        "consequence": false
+      },
+      {
+        "span": "1948",
+        "action": "pulse { lat: 31.7778, lon: 35.225, radius_km: 8, label: 'Divided city' }",
+        "caption": "War. Israel holds the west of the city, Jordan the east with the Old City.",
+        "source": "src-un",
+        "consequence": false
+      },
+      {
+        "span": "1967-06",
+        "action": "pulse { lat: 31.7778, lon: 35.2317, radius_km: 8, label: 'East Jerusalem' }",
+        "caption": "Israel occupies the eastern part as well. Its status is disputed to this day.",
+        "source": "src-s67",
+        "consequence": true
+      },
+      {
+        "span": "2022",
+        "action": "numbers.counter { value: 1, unit: 'square kilometre, three world religions', lat: 31.7778, lon: 35.2317 }",
+        "caption": "The Western Wall, the Holy Sepulchre and the Dome of the Rock stand within one small walled city.",
         "source": "src-unesco-148",
         "consequence": true
+      }
+    ]
+  },
+  "card": "The Old City of Jerusalem covers only about one square kilometre. On it stand the Western Wall, the Church of the Holy Sepulchre and the Dome of the Rock. You can walk from one to the other in minutes.",
+  "what": "Jerusalem lies on a ridge in the Judean hills above the Gihon spring. According to radiocarbon dates, people settled there in the twentieth century BCE. The Bible tells that King David captured the city around 1000 BCE and that his son Solomon built the first temple.\n\nIn 597 BCE the Babylonians took Jerusalem, and about ten years later they destroyed the temple. It was rebuilt towards the end of the century. In 70 CE the Romans burned down this second temple. In 135 the emperor Hadrian expelled the Jews.\n\nChristians honour the city because Jesus died here. In 335 the emperor Constantine dedicated a great church at his tomb. Around 638 the city surrendered to the caliph Umar, and in 691 the Dome of the Rock was built where the temple had stood.\n\nIn 1099 crusaders took the city and killed its inhabitants. In 1187 Saladin won it back. The Ottoman sultan Suleiman gave it the walls that still stand today, finished in 1541. In 1917 British troops marched in. After the war of 1948 the city was divided, and in 1967 Israel occupied the eastern part with the Old City.",
+  "how": "Why this place? It has no river, no harbour and no great trade route of its own. What it had at first was a spring and a ridge that was easy to defend. Its importance came from religion.\n\nFor Jews it is the place of the temple, and they pray at the Western Wall below it. For Christians it is the place of the death and resurrection of Jesus. For Muslims it is the place to which, according to tradition, the Prophet came on his night journey. All three revere the rock under the Dome as the place where Abraham was to sacrifice his son.\n\nSo every conqueror wanted to leave a mark here. Hadrian had a shrine of Venus put up where Constantine later built his church. The Dome of the Rock stands on the site of the temple. The crusaders turned the al-Aqsa Mosque into a church, and Saladin made it a mosque again.\n\nBut they also shared. Umar let the Christians keep their churches, and Jews were allowed to live in the city again. Today several churches share the Holy Sepulchre: Latins, Greeks, Armenians, Syrians and Copts each have their own part.",
+  "why_it_matters": "Three world religions tell of this city. From all three, thousands of pilgrims made their way here in the Middle Ages, and they still come. Hardly any other place has moved so many people who have never seen it.\n\nThat is also why it has been fought over so often. The crusades were about Jerusalem. In 1947 the United Nations wanted to place the city under international rule, with a government of its own. That never happened. Israel has called the whole city its capital by law since 1980; the UN Security Council condemned the law. The Palestinians also claim Jerusalem as their capital.\n\nIn 2022 about a million people lived in the whole city. Roughly six in ten were counted as Jewish or other, and four in ten as Arab.\n\nWhat if the Romans had not destroyed the temple in 70? Judaism would perhaps still be a religion with priests and sacrifices in one place. Because the temple was gone, Jews had to carry their faith with them in books and prayers, wherever they lived. And without the empty site there might never have been a Dome of the Rock at this spot.",
+  "who": [
+    {
+      "name": "David",
+      "role": "king who, according to the Bible, made Jerusalem his city",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Titus",
+      "role": "Roman commander whose army destroyed the city in 70",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Umar",
+      "role": "caliph to whom the city surrendered around 638",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Saladin",
+      "role": "sultan who won the city back from the crusaders in 1187",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Suleiman the Magnificent",
+      "role": "Ottoman sultan who built today’s walls",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Al-Muqaddasi, a medieval geographer",
+      "account": "“Jerusalem’s streets were never empty of strangers.”",
+      "sources": [
+        "src-meg"
+      ]
+    },
+    {
+      "holder": "Jacques de Vitry, a medieval Christian writer",
+      "account": "He called the city “frequented by every people under heaven”.",
+      "sources": [
+        "src-meg"
+      ]
+    },
+    {
+      "holder": "Flavius Josephus, Jewish historian who saw the siege of 70",
+      "account": "He notes that the temple burned in the same month and on the same day on which the Babylonians had once burned it.",
+      "sources": [
+        "src-jos"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "oldcity",
+      "label": "Area of the walled Old City",
+      "low": 0.9,
+      "high": 1,
+      "unit": "square kilometres",
+      "estimate": true,
+      "as_of": "today",
+      "source": "src-unesco-148",
+      "note": "UNESCO: about one square kilometre."
+    },
+    {
+      "field": "people",
+      "label": "Inhabitants of the whole city",
+      "low": 1005900,
+      "high": 1005900,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "2022",
+      "source": "src-yn",
+      "note": "Israeli census, including East Jerusalem."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Jerusalem, photographed by Auguste Salzmann in 1854, printed 1856",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/285688/603240/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/285688",
+      "license": "Public domain",
+      "license_url": "https://www.metmuseum.org/art/collection/search/285688",
+      "credit": "Auguste Salzmann; The Metropolitan Museum of Art, Gilman Collection, Gift of The Howard Gilman Foundation, 2005",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Yerushalayim",
+      "language": "he",
+      "transliteration": "Yerushalayim",
+      "period": "Hebrew name"
+    },
+    {
+      "name": "al-Quds",
+      "language": "ar",
+      "transliteration": "al-Quds",
+      "period": "Arabic name today"
+    },
+    {
+      "name": "Aelia Capitolina",
+      "language": "la",
+      "transliteration": "Aelia Capitolina",
+      "period": "Roman name; Arabs at first kept it as Iliya"
+    }
+  ],
+  "layers": [
+    "religion",
+    "civilizations"
+  ],
+  "model": {
+    "footprint": {
+      "description": "The Old City inside the Ottoman walls, about one square kilometre (World Heritage property 148rev).",
+      "source": "src-unesco-148",
+      "method": "register"
+    },
+    "geometry": {
+      "type": "procedural",
+      "author": "Living Atlas procedural model from register footprint and published measurements",
+      "asset_url": null,
+      "license": "n/a (procedural; no third-party asset)",
+      "source": "src-cojs",
+      "measurements": [
+        {
+          "part": "length of the walls",
+          "value": 4.5,
+          "unit": "km (about; another source gives 4 km)",
+          "source": "src-cojs"
+        },
+        {
+          "part": "height of the walls, lowest",
+          "value": 5,
+          "unit": "m",
+          "source": "src-cojs"
+        },
+        {
+          "part": "height of the walls, highest",
+          "value": 15,
+          "unit": "m",
+          "source": "src-cojs"
+        },
+        {
+          "part": "thickness of the walls",
+          "value": 3,
+          "unit": "m (about)",
+          "source": "src-cojs"
+        },
+        {
+          "part": "towers",
+          "value": 43,
+          "unit": "towers",
+          "source": "src-cojs"
+        },
+        {
+          "part": "gates",
+          "value": 11,
+          "unit": "gates, seven of them open",
+          "source": "src-cojs"
+        }
+      ]
+    },
+    "lod": [
+      {
+        "level": "space",
+        "representation": "lit marker in the Judean hills"
+      },
+      {
+        "level": "regional",
+        "representation": "footprint of the walled Old City"
+      },
+      {
+        "level": "local",
+        "representation": "ring of the Ottoman walls with towers and gates"
+      }
+    ],
+    "phases": [
+      {
+        "start_year": -1999,
+        "end_year": -586,
+        "state": "intact",
+        "description": "Bronze Age settlement above the Gihon spring, later the capital of Judah.",
+        "source": "src-radiocarbon-jer"
+      },
+      {
+        "start_year": -585,
+        "end_year": -516,
+        "state": "ruin",
+        "description": "Destroyed by the Babylonians.",
+        "source": "src-whj"
+      },
+      {
+        "start_year": -515,
+        "end_year": 69,
+        "state": "restored",
+        "description": "City of the Second Temple.",
+        "source": "src-whj"
+      },
+      {
+        "start_year": 70,
+        "end_year": 134,
+        "state": "ruin",
+        "description": "Destroyed by the Romans.",
+        "source": "src-whj"
+      },
+      {
+        "start_year": 135,
+        "end_year": 1535,
+        "state": "altered",
+        "description": "Roman, Christian, Islamic and crusader city.",
+        "source": "src-hol"
+      },
+      {
+        "start_year": 1536,
+        "end_year": null,
+        "state": "intact",
+        "description": "Old City within the walls of Suleiman.",
+        "source": "src-cojs"
+      }
+    ],
+    "materials": [
+      {
+        "material": "stone (city walls)",
+        "source": "src-cojs"
       }
     ]
   }
