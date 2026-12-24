@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1937-02-19-yekatit-12-massacre",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Death toll reported as a range: 1,400-6,000 (newspapers and others), about 3,000 (Mockler, Del Boca), about 19,000-19,200 (Campbell 2017, roughly 19-20% of the city), 30,000 (Ethiopian authorities), as listed on the opened pages; not adjudicated. End date 21 Feb is inferred from \"three days\". The second source is a publisher page, not the book itself. The memorial in Sidist Kilo and Debre Libanos reprisal are not covered.",
   "author": "historian-agent:o-s13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -139,7 +139,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T04:53:21.244Z"
+  "published_at": "2026-10-22T04:53:21.244Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1937-02-19",
+        "action": "marker.pin { at: [9.0358, 38.7525], label: 'Genete Leul Palace' }",
+        "caption": "Grenades wound Rodolfo Graziani, the Italian viceroy in Addis Ababa.",
+        "source": "src-hurst",
+        "consequence": false
+      },
+      {
+        "span": "1937-02-21",
+        "action": "pulse { lat: 9.03, lon: 38.74, radius_km: 12, label: 'Three days of killing' }",
+        "caption": "For about three days Italian soldiers, Blackshirts and civilians kill Ethiopians and burn their homes.",
+        "source": "src-2ww",
+        "consequence": false
+      },
+      {
+        "span": "1937",
+        "action": "numbers.counter { range: [1400, 30000], unit: 'dead', lat: 9.03, lon: 38.74 }",
+        "caption": "The estimates are far apart. Arrests and executions follow.",
+        "source": "src-2ww",
+        "consequence": true
+      }
+    ]
+  }
 }

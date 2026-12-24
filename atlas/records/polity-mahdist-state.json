@@ -1,7 +1,7 @@
 {
   "id": "polity-mahdist-state",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-03: summary confirmed on Encyclopedia of Islam and the Muslim World and the Oxford Companion entry (both via encyclopedia.com); Abdallahi and the Khalifa title are on the LoC Country Study, a mirror site. No source opened is a primary institutional host, so the record is weakly sourced. 1885 is the capture of Khartoum, not the start of the movement, which became known in June 1881. GeoNames search page replaced by the Omdurman place page.",
   "author": "historian-agent:haiku-e",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-03T18:21:08.703Z",
   "changelog": [
     {
@@ -145,6 +145,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1881-06",
+        "action": "region.fill { lat: 13, lon: 30.5, radius_km: 500, label: 'The Mahdi' }",
+        "caption": "In Sudan a religious leader calls himself the Mahdi and finds many followers.",
+        "source": "src-lc",
+        "consequence": false
+      },
+      {
+        "span": "1885-01",
+        "action": "marker.pin { at: [15.6, 32.53], label: 'Khartoum' }",
+        "caption": "His army takes Khartoum.",
+        "source": "src-enc",
+        "consequence": false
+      },
+      {
+        "span": "1885",
+        "action": "marker.pin { at: [15.6445, 32.4777], label: 'Omdurman' }",
+        "caption": "The new state is ruled from Omdurman. After the Mahdi, Abdallahi rules as Khalifa.",
+        "source": "src-omd",
+        "consequence": false
+      },
+      {
+        "span": "1898-09",
+        "action": "flow.arcs { from: [30.05, 31.24], to: [15.75, 32.52], labels: ['Anglo-Egyptian army'] }",
+        "caption": "At Karari near Omdurman the Mahdists lose their last great battle.",
+        "source": "src-enc",
+        "consequence": true
+      }
+    ]
+  }
 }

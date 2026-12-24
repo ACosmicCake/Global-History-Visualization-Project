@@ -1,7 +1,7 @@
 {
   "id": "1937-nkvd-order-00447",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "Pin is Butovo, a sourced execution site (LMU page; over 20,000 shot there 1937-38), not a pin for the whole USSR, hence 4,000 km. Totals conflict: Hoover 687,000 shot in the purge, USC about 400,000 executed under the operation. Hoover dates Stalin's order 2 July, USC dates his letter 3 July. Hoover does not name the signer; USC names Ezhov.",
   "author": "historian-agent:o-s43",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:16:56.825Z",
   "changelog": [
     {
@@ -151,6 +151,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1937-07-30",
+        "action": "marker.pin { at: [55.76, 37.63], label: 'Moscow' }",
+        "caption": "The secret police issue Order 00447 against former kulaks, criminals and “anti-Soviet elements”.",
+        "source": "src-usc-00447",
+        "consequence": false
+      },
+      {
+        "span": "1937-07-30",
+        "action": "chart.bars { labels: ['To be shot', 'To be imprisoned'], values: [75950, 193000], unit: 'people', lat: 55.76, lon: 37.63 }",
+        "caption": "Every region is given a quota. Many exceed it.",
+        "source": "src-hoover-00447",
+        "consequence": false
+      },
+      {
+        "span": "1938",
+        "action": "marker.pin { at: [55.5334, 37.5943], label: 'Butovo' }",
+        "caption": "Three-man courts judge people who are not even present. Many are shot at places like Butovo.",
+        "source": "src-lmu-butovo",
+        "consequence": false
+      },
+      {
+        "span": "1938-11",
+        "action": "numbers.counter { value: 687000, unit: 'shot in the whole purge', lat: 55.76, lon: 37.63 }",
+        "caption": "The mass operations stop in November 1938.",
+        "source": "src-hoover-00447",
+        "consequence": true
+      }
+    ]
+  }
 }

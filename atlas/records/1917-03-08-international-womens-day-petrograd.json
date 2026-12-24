@@ -1,7 +1,7 @@
 {
   "id": "1917-03-08-international-womens-day-petrograd",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Pin is the city centre (Wikidata), not Vyborg district. Trotsky (marxists.org, read) gives about 90,000 on strike on 23 Feb; Cambridge gives over 200,000 on 24 Feb; only Cambridge is used. Who started the strike is described differently by Trotsky (no organisation called it) and Reading (women decided themselves).",
   "author": "historian-agent:o-s43",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:16:58.526Z",
   "changelog": [
     {
@@ -137,6 +137,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1917-03-08",
+        "action": "marker.pin { at: [59.97, 30.35], label: 'Vyborg district' }",
+        "caption": "On International Women's Day women textile workers go on strike in Petrograd.",
+        "source": "src-cambridge-feb1917",
+        "consequence": false
+      },
+      {
+        "span": "1917-03-08",
+        "action": "marker.pin { at: [59.935, 30.33], label: 'To the centre' }",
+        "caption": "They march into the city and call for bread. Housewives and other workers join them.",
+        "source": "src-reading-iwd",
+        "consequence": false
+      },
+      {
+        "span": "1917-03-09",
+        "action": "numbers.counter { value: 200000, unit: 'on strike, or more', lat: 59.94, lon: 30.33 }",
+        "caption": "The next day the strike has spread through the city.",
+        "source": "src-cambridge-feb1917",
+        "consequence": true
+      }
+    ]
+  }
 }

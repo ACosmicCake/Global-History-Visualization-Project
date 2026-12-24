@@ -1,7 +1,7 @@
 {
   "id": "1898-battle-of-omdurman",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -164,7 +164,7 @@
   ],
   "reviewer_note": "Casualty figures vary between sources; outline uses World History Encyclopedia's 11,000 Mahdist killed and 291 Anglo-Egyptian casualties. Coordinates from Wikidata (15°45'7.00\"N, 32°31'12.48\"E) converted to decimal. Review: removed an unsourced clause on the condominium.",
   "author": "historian-agent:oss-nvidia-nemotron-3-ultra-550b-a55b-free",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:23:08.574Z",
   "changelog": [
     {
@@ -176,6 +176,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1898-09-02",
+        "action": "marker.pin { at: [15.7519, 32.5201], label: 'Plain of Kerreri' }",
+        "caption": "An Anglo-Egyptian army under Kitchener waits on the plain near Omdurman.",
+        "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1898-09-02",
+        "action": "flow.arcs { from: [15.645, 32.478], to: [15.76, 32.52], labels: [\"The Khalifa's army\"] }",
+        "caption": "The Mahdists attack, most of them with spears and swords. They meet rifles, Maxim guns and artillery.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1898-09-02",
+        "action": "pulse { lat: 15.75, lon: 32.52, radius_km: 200, label: 'Broken' }",
+        "caption": "The army of the Mahdists is destroyed.",
+        "source": "src-nam",
+        "consequence": true
+      }
+    ]
+  }
 }

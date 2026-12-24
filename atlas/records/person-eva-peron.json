@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s77",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-eva-peron",
   "kind": "person",
   "title": "Eva Peron",
@@ -139,6 +139,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1919-05-07",
+        "action": "marker.pin { at: [-34.95, -61.52], label: 'Los Toldos' }",
+        "caption": "Eva is born in a small town in the province of Buenos Aires.",
+        "source": "src-argentina-peron",
+        "consequence": false
+      },
+      {
+        "span": "1935",
+        "action": "flow.arcs { from: [-34.95, -61.52], to: [-34.61, -58.389], labels: ['Buenos Aires'] }",
+        "caption": "She goes to the capital to become an actress. In 1945 she marries Juan Perón.",
+        "source": "src-encyclopedia-peron",
+        "consequence": false
+      },
+      {
+        "span": "1948",
+        "action": "marker.pin { at: [-34.6096, -58.3888], label: 'Her foundation' }",
+        "caption": "Women gain the vote in 1947. Her foundation builds homes, schools and hospitals. Critics note that it keeps no books.",
+        "source": "src-encyclopedia-peron",
+        "consequence": false
+      },
+      {
+        "span": "1952",
+        "action": "pulse { lat: -34.61, lon: -58.39, radius_km: 600, label: 'Her death' }",
+        "caption": "She dies of cancer in Buenos Aires.",
+        "source": "src-argentina-peron",
+        "consequence": true
+      }
+    ]
+  }
 }

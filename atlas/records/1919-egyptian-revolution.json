@@ -1,7 +1,7 @@
 {
   "id": "1919-egyptian-revolution",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Sources give the revolution's timing only as March and spring 1919, so the end point is approximate. The second source is only an abstract, so details rely mainly on the OpenLearn article. (Drafted by the Wikipedia pipeline from open.edu, journals.sagepub.com; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:52:36.391Z",
   "changelog": [
     {
@@ -113,6 +113,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1919-03-08",
+        "action": "marker.pin { at: [30.05, 31.2167], label: 'Cairo' }",
+        "caption": "The British arrest the nationalist leader Saad Zaghlul and send him into exile.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1919-03",
+        "action": "region.fill { lat: 29.5, lon: 31, radius_km: 300, label: 'Egypt rises' }",
+        "caption": "Egyptians of all religions and classes protest and strike. The British answer with violence.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1922",
+        "action": "pulse { lat: 30.05, lon: 31.22, radius_km: 400, label: 'Independent, with limits' }",
+        "caption": "Britain declares Egypt independent, but keeps part of the power.",
+        "source": "src-ref1",
+        "consequence": true
+      }
+    ]
+  }
 }
