@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s40",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "polity-ottoman-empire",
   "kind": "polity",
   "title": "Ottoman Empire",
@@ -141,6 +141,53 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1299",
+        "action": "marker.pin { at: [40.02, 30.18], label: 'Osman, Anatolia' }",
+        "caption": "Osman, a chieftain in Anatolia, founds a small state.",
+        "source": "src-whe-ottoman",
+        "consequence": false
+      },
+      {
+        "span": "1326",
+        "action": "marker.pin { at: [40.18, 29.06], label: 'Bursa' }",
+        "caption": "Bursa becomes its capital.",
+        "source": "src-whe-ottoman",
+        "consequence": false
+      },
+      {
+        "span": "1453-05-29",
+        "action": "marker.pin { at: [41.01, 28.96028], label: 'Constantinople' }",
+        "caption": "Sultan Mehmed II takes Constantinople, which becomes the new capital.",
+        "source": "src-whe-ottoman",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "polity.show { names: [Ottoman Empire], as_of: 1600, label: 'Ottoman Empire', keep: 0 }",
+        "caption": "At its peak the empire holds Anatolia, the Balkans, Syria, Egypt and parts of Arabia and North Africa.",
+        "source": "src-whe-ottoman",
+        "consequence": false
+      },
+      {
+        "span": "1922-11-01",
+        "action": "marker.pin { at: [39.93, 32.86], label: 'Ankara, 1922' }",
+        "caption": "The sultanate is abolished on 1 November 1922.",
+        "source": "src-history-ottoman",
+        "consequence": true
+      }
+    ]
+  }
 }

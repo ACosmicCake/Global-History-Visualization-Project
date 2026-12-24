@@ -1,11 +1,11 @@
 {
   "id": "person-christopher-columbus",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "kind": "person",
   "title": "Christopher Columbus",
   "summary": "Christopher Columbus, a Genoese explorer born in 1451, sailed west across the Atlantic from Spain in 1492 and sighted land on October 12. He made four voyages to the Caribbean region. Those he enslaved suffered torture, killing and European diseases. People lived in the Americas long before him; the Mariners' Museum says his real achievement was opening the door to more exploration. He died in Valladolid in 1506.",
@@ -165,6 +165,53 @@
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1451",
+        "action": "marker.pin { at: [44.4072, 8.9339], label: 'Genoa' }",
+        "caption": "Christopher Columbus is born in Genoa.",
+        "source": "src-whe-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1492-08",
+        "action": "route.draw { points: [37.23, -6.89, 28.1, -17.1, 26, -50, 24.05, -74.5], labels: ['Spain', '', '', 'Land, 12 October'] }",
+        "caption": "In 1492 he sails west from Spain and sights land on October 12. People have lived there for thousands of years.",
+        "source": "src-mariners-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1502",
+        "action": "flow.arcs { from: [37, -6.3], to: [19, -70.7, 18.1, -77.3, 15.9, -85.9], labels: ['Hispaniola', 'Jamaica', 'Honduras'] }",
+        "caption": "He makes four voyages to the Caribbean region.",
+        "source": "src-whe-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1503",
+        "action": "pulse { lat: 18.8, lon: -71, radius_km: 250, label: 'Enslaved people' }",
+        "caption": "Those he enslaves suffer torture, killing and European diseases.",
+        "source": "src-encyc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1506",
+        "action": "marker.pin { at: [41.65, -4.72], label: 'Valladolid' }",
+        "caption": "He dies in Valladolid in 1506. His voyages have opened the door to more exploration.",
+        "source": "src-mariners-columbus",
+        "consequence": true
+      }
+    ]
+  }
 }

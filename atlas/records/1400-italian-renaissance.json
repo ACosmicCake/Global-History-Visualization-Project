@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1400-italian-renaissance",
@@ -116,13 +116,53 @@
   ],
   "reviewer_note": "Dates are approximate and conventional; pin is Florence as a proxy for a movement spread over many city-states. Coordinates come from a general lat-long site (city centre).",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:38.998Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1400",
+        "action": "sites.show { at: [43.77, 11.25, 45.44, 12.33, 45.46, 9.19, 41.9, 12.5, 40.85, 14.27], labels: ['Florence', 'Venice', 'Milan', 'Rome', 'Naples'] }",
+        "caption": "Italy is not one nation. It is a set of largely independent city-states.",
+        "source": "src-met",
+        "consequence": false
+      },
+      {
+        "span": "1420",
+        "action": "marker.pin { at: [43.77925, 11.24626], label: 'Florence' }",
+        "caption": "In the fifteenth century Florence leads a flowering of art, learning, technology and science.",
+        "source": "src-met",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "flow.arcs { from: [37.98, 23.73, 41.89, 12.49], to: [43.78, 11.25], labels: ['Classical texts and ruins'] }",
+        "caption": "It draws on texts and works of art from the ancient world that people find again.",
+        "source": "src-smart",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "pulse { lat: 43.8, lon: 11.3, radius_km: 700, label: 'Two centuries' }",
+        "caption": "The period is dated roughly from 1400 to 1600.",
+        "source": "src-smart",
+        "consequence": true
+      }
+    ]
+  }
 }

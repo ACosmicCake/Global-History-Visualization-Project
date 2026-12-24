@@ -1,7 +1,7 @@
 {
   "id": "0400-catholic-church-and-papacy",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -145,13 +145,53 @@
   ],
   "reviewer_note": "This outline covers late antiquity and the medieval period only, and the Church continues today. The East did not accept Roman headship; see the East-West Schism record. The pin marks the Vatican.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:26.694Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0330",
+        "action": "marker.pin { at: [41.90216, 12.45736], label: 'St Peter's, Rome' }",
+        "caption": "Constantine has a basilica built in Rome. It is named after the apostle Peter, regarded as the first pope.",
+        "source": "src-unesco-vatican",
+        "consequence": false
+      },
+      {
+        "span": "0450",
+        "action": "flow.arcs { from: [41.9, 12.46], to: [48.86, 2.35, 40.4, -3.7, 45.46, 9.19], labels: ['Gaul', 'Spain', 'Milan'] }",
+        "caption": "In the West the bishop of Rome is accepted more and more as head of the whole Church.",
+        "source": "src-encyclopedia-papacy",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "region.fill { lat: 47, lon: 8, radius_km: 1000, label: 'Latin Christendom' }",
+        "caption": "Through the Middle Ages the Church dominates religious life in Europe.",
+        "source": "src-whe-medieval-church",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [41.90216, 12.45736], label: 'Vatican City' }",
+        "caption": "The papacy continues today, with its seat in the Vatican.",
+        "source": "src-unesco-vatican",
+        "consequence": true
+      }
+    ]
+  }
 }

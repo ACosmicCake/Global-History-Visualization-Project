@@ -1,11 +1,11 @@
 {
   "id": "polity-portuguese-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "kind": "polity",
   "title": "Portuguese Empire",
   "summary": "Portugal's colonial empire, the first established by a European power, began to take shape with the 1415 conquest of Ceuta. It eventually stretched from the Americas to Japan, often as a string of coastal bases. In 1498 Vasco da Gama opened a direct sea route to Asia. Its trade carried gold, spices and silk, and also enslaved people from Africa. It gave up Macao, its last colony, in 1999.",
@@ -162,6 +162,46 @@
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1415",
+        "action": "flow.arcs { from: [38.71, -9.14], to: [35.89, -5.31], labels: ['Ceuta'] }",
+        "caption": "Portugal conquers Ceuta. The first colonial empire of a European power begins.",
+        "source": "src-whe-portuguese",
+        "consequence": false
+      },
+      {
+        "span": "1498",
+        "action": "route.draw { points: [38.71, -9.14, 15, -24, -20, -25, -35, 18, -4, 40, 11.25, 75.77], labels: ['Lisbon', '', '', 'Cape of Good Hope', '', 'Calicut'] }",
+        "caption": "Vasco da Gama opens a direct sea route to Asia.",
+        "source": "src-mariners-gama",
+        "consequence": false
+      },
+      {
+        "span": "1580",
+        "action": "sites.show { at: [38.71, -9.14, -12.97, -38.5, -8.84, 13.23, -15.03, 40.73, 15.5, 73.83, 2.19, 102.25, 22.19, 113.54, 32.75, 129.88], labels: ['Lisbon', 'Brazil', 'Angola', 'Mozambique', 'Goa', 'Malacca', 'Macao', 'Nagasaki'] }",
+        "caption": "A string of bases reaches from the Americas to Japan. Gold, spices, silk and enslaved people pass through them.",
+        "source": "src-whe-portuguese",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "marker.pin { at: [22.19, 113.54], label: 'Macao' }",
+        "caption": "In 1999 Portugal gives up Macao, its last colony.",
+        "source": "src-encyc-portuguese",
+        "consequence": true
+      }
+    ]
+  }
 }

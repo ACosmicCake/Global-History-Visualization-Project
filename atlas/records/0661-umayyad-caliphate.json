@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0661-umayyad-caliphate",
@@ -115,13 +115,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: summary rewritten to WHE and UNESCO wording-checked claims; \"hereditary\" and \"adoption of Arabic\" dropped (not on the opened pages); Dome of the Rock link removed (only an image caption on WHE). Uncertainty widened: the pin stands for an empire from Spain to Transoxiana. Only two publishers; add a scholarly source at expansion.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:34.047Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0661",
+        "action": "marker.pin { at: [33.5108, 36.3097], label: 'Damascus' }",
+        "caption": "Muawiya, governor of Syria, becomes caliph. His family is the first dynasty to hold the office.",
+        "source": "src-whe-umayyad",
+        "consequence": false
+      },
+      {
+        "span": "0714",
+        "action": "flow.arcs { from: [33.5, 36.3], to: [36.8, 10.2, 37.9, -4.8, 39.65, 66.96, 25, 67.8], labels: ['North Africa', 'Spain', 'Transoxiana', 'Sindh'] }",
+        "caption": "Armies take North Africa, most of Spain, Transoxiana and parts of the Indian subcontinent.",
+        "source": "src-whe-umayyad",
+        "consequence": false
+      },
+      {
+        "span": "0715",
+        "action": "marker.pin { at: [33.5116, 36.3067], label: 'Great Mosque' }",
+        "caption": "The Umayyads build the Great Mosque of Damascus. Muslims have prayed there ever since.",
+        "source": "src-unesco-damascus",
+        "consequence": false
+      },
+      {
+        "span": "0740",
+        "action": "polity.show { names: [Umayyad Caliphate], as_of: 740, label: 'Umayyad Caliphate', keep: 0 }",
+        "caption": "The caliphate has reached its greatest extent.",
+        "source": "src-whe-umayyad",
+        "consequence": false
+      },
+      {
+        "span": "0750",
+        "action": "flow.arcs { from: [37.66, 62.16], to: [33.5, 36.3], labels: ['Abbasids'] }",
+        "caption": "Civil wars weaken the dynasty, and in 750 the Abbasids overthrow it.",
+        "source": "src-whe-umayyad",
+        "consequence": true
+      }
+    ]
+  }
 }

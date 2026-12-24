@@ -1,7 +1,7 @@
 {
   "id": "0100-indian-ocean-trade-network",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -136,13 +136,53 @@
   ],
   "reviewer_note": "This outline rests on one first-century text. Trade across this ocean began earlier and lasted much longer. The pin marks Berenike, one western port.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T03:31:24.065Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0050",
+        "action": "route.draw { points: [30, 31.2, 26, 32.8, 23.94, 35.49], labels: ['Nile', 'Coptos', 'Berenike'] }",
+        "caption": "Goods cross the desert from the Nile to Berenike, a port of Egypt on the Red Sea.",
+        "source": "src-whe-peri",
+        "consequence": false
+      },
+      {
+        "span": "0060",
+        "action": "route.draw { points: [23.94, 35.49, 13, 43.2, 11.8, 51.2, 2, 45.4, -6, 39.3], labels: ['Berenike', '', 'Horn of Africa', '', 'East Africa'] }",
+        "caption": "A merchant from Egypt writes a guide to the ports. One route leads down the coast of East Africa.",
+        "source": "src-uw-peri",
+        "consequence": false
+      },
+      {
+        "span": "0060",
+        "action": "route.draw { points: [23.94, 35.49, 12.7, 43.4, 12, 55, 10.16, 76.2], labels: ['Berenike', '', 'Monsoon', 'Muziris'] }",
+        "caption": "Another crosses the open ocean. The monsoon wind drives ships straight to southwest India.",
+        "source": "src-uw-peri",
+        "consequence": false
+      },
+      {
+        "span": "0060",
+        "action": "pulse { lat: 12, lon: 62, radius_km: 2300, label: 'Winds that turn each year' }",
+        "caption": "The winds of the yearly monsoon are the key to the voyage.",
+        "source": "src-whe-peri",
+        "consequence": true
+      }
+    ]
+  }
 }
