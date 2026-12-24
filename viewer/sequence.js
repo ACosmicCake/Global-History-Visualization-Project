@@ -729,6 +729,8 @@
         else if (deep) { if (y !== was) await glideTime(ctx, y, ms(1000)); if (id !== run) return; }   // the land moves first, so the beat lands where its place then lay
         else glideTime(ctx, y, 800);
       }
+      // skipping ahead can get here before the plate model has arrived: without it the points would sit at today's places
+      if (y != null && y < -2e6 && ctx.ready) { await ctx.ready(); await new Promise(requestAnimationFrame); if (id !== run) return; }
       dropOldRealms(name, params, y);
       if (STORY.test(name)) { await story(ctx, id, name, params, y ?? startYear, home, hold, false); after(name, params); return; }
       const sc = held;
