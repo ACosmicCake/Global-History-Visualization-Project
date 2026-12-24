@@ -55,18 +55,22 @@ async function run(name, opts, budget) {
     check(total <= budget, `first load within budget (${MB(total)} of ${MB(budget)}, viewer/test/budget.json)`);
     check(!loaded.some(([u]) => u.includes('paleo/morph.json')), 'the plate model is not loaded until deep time is asked for');
   }
-  // a first visit gets the welcome as a modal dialog that fits the screen and keeps the keyboard inside
-  await soon(() => document.querySelector('#welcome').open);
-  const fits = await page.evaluate(() => { const d = document.querySelector('#welcome'); return d.open && d.scrollHeight <= d.clientHeight + 1; });
-  check(fits, 'the welcome dialog opens and fits the screen without scrolling');
-  const recent = await page.evaluate(() => document.querySelectorAll('#welcome .w-recent button[data-id]').length);
-  check(recent > 0, `the welcome names recently added records (${recent})`);
-  let inside = true;
-  for (let i = 0; i < 12; i++) { await page.keyboard.press('Tab'); inside &&= await page.evaluate(() => !!document.activeElement?.closest('#welcome')); }
-  check(inside, 'Tab never leaves the open welcome dialog');
+  // a first visit opens Home in the drawer, with no dialog in the way: the film, tours, the game, and what's new
+  check(await soon(() => document.querySelector('#panel').dataset.card === 'home' && document.querySelectorAll('#d-body .home .w-choice').length >= 3), 'a first visit opens Home in the drawer');
+  const recent = await page.evaluate(() => document.querySelectorAll('#d-body .w-recent button[data-id]').length);
+  check(recent > 0, `Home names recently added records (${recent})`);
+  check(await page.evaluate(() => !document.querySelector('dialog[open]')), 'no dialog stands in the way on a first visit');
+  await page.click('#d-close');
+  check(await soon(() => document.querySelector('#panel').hidden), 'closing Home leaves the globe');
+  await page.click('#home-btn');
+  check(await soon(() => document.querySelector('#panel').dataset.card === 'home'), 'the app’s name opens Home');
   await page.keyboard.press('Escape');
-  check(await soon(() => !document.querySelector('#welcome').open), 'Escape closes the welcome dialog');
-  check(await page.evaluate(() => document.querySelector('#panel').hidden), 'the drawer is closed on a first visit');
+  check(await soon(() => document.querySelector('#panel').hidden), 'Escape closes Home');
+  // a filter in force shows as a chip under the search, and its ✕ clears it
+  await page.evaluate(() => { document.querySelector('#f-regions [data-k="europe"]').click(); });
+  check(await soon(() => !document.querySelector('#filters').hidden && /Europe/.test(document.querySelector('#filters').textContent)), `a region filter shows as a chip (${await page.evaluate(() => document.querySelector('#filters').textContent)})`);
+  await page.click('#filters .f-clear');
+  check(await soon(() => document.querySelector('#filters').hidden && window.atlas.state.regions.size === 0), 'the chip’s ✕ clears the filter');
   await page.mouse.move(200, 300);
   check(await soon(() => window.atlas.state.pins.filter(p => p.summary).length > 2000), 'tooltip teasers arrive at the first pointer move');
 
@@ -111,7 +115,7 @@ async function run(name, opts, budget) {
     });
     check(under === 0, `no pin name draws beneath the phone header (${under})`);
     const console_ = await page.evaluate(() => document.querySelector('#time').getBoundingClientRect().height);
-    check(console_ <= 120, `the phone time console is no taller than 120 px (${console_}px)`);
+    check(console_ <= 128, `the phone time console is no taller than 128 px (${console_}px)`);   // 120, plus the row of era names
     const small = await page.evaluate(() => [...document.querySelectorAll('button, [role=tab]')].filter(b => {
       const r = b.getBoundingClientRect();
       return r.width && r.height && r.bottom > 0 && r.top < innerHeight && getComputedStyle(b).visibility !== 'hidden' && !b.classList.contains('mark') && !b.classList.contains('lm') && (r.width < 40 || r.height < 40);
@@ -170,10 +174,16 @@ async function run(name, opts, budget) {
   check(await page.evaluate(t => Math.abs(window.atlas.state.t - t - 12026 / 300) < 1, dragged), 'an arrow key steps the date by 1% of the ruler');
   // zoomed out to deep time, the eons and periods show along the ruler, and a click on one zooms to it
   await page.evaluate(() => { window.atlas.state.t = -1.5e8; window.atlas.setSpan(6e8); });
-  const eras = await page.evaluate(() => [...document.querySelectorAll('#eras button')].map(b => b.title.split(':')[0]));
+  const eras = await page.evaluate(() => [...document.querySelectorAll('#eras [data-name]')].map(b => b.dataset.name));
   check(eras.includes('Jurassic') && eras.includes('Cretaceous'), `the ruler shows the periods in deep time (${eras.join(', ')})`);
-  await page.click('#eras button[title^="Jurassic"]');
-  check(await page.evaluate(() => { const s = window.atlas.state; return s.t > -2.02e8 && s.t < -1.45e8 && s.span < 1e8; }), 'a click on the Jurassic zooms the ruler to it');
+  if (!phone) {   // on a phone the bands are labels only
+    await page.click('#eras button[data-name="Jurassic"]');
+    check(await page.evaluate(() => { const s = window.atlas.state; return s.t > -2.02e8 && s.t < -1.45e8 && s.span < 1e8; }), 'a click on the Jurassic zooms the ruler to it');
+  }
+  // zoomed in to human history, the ruler names its eras
+  await page.evaluate(() => { window.atlas.state.t = -499; window.atlas.setLevel(4); });
+  const hist = await page.evaluate(() => [...document.querySelectorAll('#eras [data-name]')].map(b => b.dataset.name));
+  check(hist.includes('Bronze Age') && hist.includes('Classical antiquity'), `the ruler names the eras of human history (${hist.join(', ')})`);
   // the date opens "go to": a typed year goes there, zooming out when the ruler doesn't reach it
   await page.click('#now');
   await page.fill('#jump-year', '1066');

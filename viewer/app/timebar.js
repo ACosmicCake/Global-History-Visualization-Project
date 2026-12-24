@@ -1,12 +1,13 @@
 // The clock: one ruler that zooms. Drag it to move through time, scroll or pinch to zoom, tap to jump; the needle marks
 // the date. Along it: the density strip, the marks for mass extinctions and ice ages, named landmarks, round years,
-// and the eons and periods in deep time. Then Play with its speed menu, and "go to a year or an era".
+// the eons and periods in deep time, and the named eras of human history. Then Play with its speed menu, and "go to a year or an era".
 import { $, esc, show } from './dom.js';
 import { EARTH, EONS, LEVELS, MAX_SPAN, MIN_SPAN, NOW, PERIODS, domainOn, fmtYear, inLevel, range, wholeNow, windowNow } from './time.js';
 import { state } from './state.js';
 import { deepTime, goTo, openMoment, render, setSpan } from './main.js';
 import { drawVitalCurve } from './vitals.js';
 import { parseDate } from './search.js';
+import { HISTORY_ERAS } from './eras.js';
 
 // mass extinctions and ice ages on the time bar, for the scales that reach them. A click on an extinction opens its record. Ice ages are only a tint: they sit where people grab the bar, and one that
 // fills most of the scale, as Antarctica's ice does on every short one, says nothing there, so it isn't drawn.
@@ -194,19 +195,23 @@ function drawTicks(g, from, to, w, h) {
 }
 // ---------- eons and periods along the ruler in deep time; one that fills the whole ruler says nothing, so is left out
 let erasKey = '';
+const phoneLayout = () => innerWidth <= 760;
 function drawEras(from, to) {
-  const key = `${from}|${to}`;
+  const key = `${from}|${to}|${phoneLayout()}`;
   if (key === erasKey) return;
   erasKey = key;
   const span = to - from,
-    bands = [...EONS.filter(e => e.name !== 'Phanerozoic' || span > 1.2e9), ...(span <= 1.2e9 ? PERIODS : [])].filter(
-      b => b.to > from && b.from < to && !(b.from <= from && b.to >= to),
-    );
+    // deep time: eons, then periods; zoomed in past the last ice age, the named eras of human history
+    bands = (
+      span <= 1.5e5 ? HISTORY_ERAS : [...EONS.filter(e => e.name !== 'Phanerozoic' || span > 1.2e9), ...(span <= 1.2e9 ? PERIODS : [])]
+    ).filter(b => b.to > from && b.from < to && !(b.from <= from && b.to >= to));
   $('#eras').innerHTML = bands
     .map(b => {
       const l = Math.max(0, (b.from - from) / span),
         r = Math.min(1, (b.to - from) / span);
-      return `<button data-a="${b.from}" data-b="${b.to}" style="left:${(l * 100).toFixed(2)}%;width:${((r - l) * 100).toFixed(2)}%;background:${b.color}" title="${esc(b.name)}: ${esc(fmtYear(b.from))} to ${esc(b.to >= NOW ? 'today' : fmtYear(b.to))}. Click to zoom to it" tabindex="-1">${(r - l) * innerWidth > 40 ? esc(b.name) : ''}</button>`;
+      // on a phone the bands are labels: too thin to tap, and the ruler under them takes taps
+      if (phoneLayout()) return `<span data-name="${esc(b.name)}" style="left:${(l * 100).toFixed(2)}%;width:${((r - l) * 100).toFixed(2)}%;background:${b.color}">${(r - l) * innerWidth > 40 ? esc(b.name) : ''}</span>`;
+      return `<button data-name="${esc(b.name)}" data-a="${b.from}" data-b="${b.to}" style="left:${(l * 100).toFixed(2)}%;width:${((r - l) * 100).toFixed(2)}%;background:${b.color}" title="${esc(b.name)}: ${esc(fmtYear(b.from))} to ${esc(b.to >= NOW ? 'today' : fmtYear(b.to))}${b.note ? ` (${esc(b.note)})` : ''}. Click to zoom to it" tabindex="-1">${(r - l) * innerWidth > 40 ? esc(b.name) : ''}</button>`;
     })
     .join('');
   $('#eras')

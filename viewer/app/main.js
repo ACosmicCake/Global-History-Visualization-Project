@@ -36,8 +36,8 @@ import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { curveRange, renderVitals, setCurve, vitalAt, vitalText, vitals } from './vitals.js';
 import { initCue } from './cue.js';
 import { gameMarks, gameTick, startGame } from './game.js';
-import { renderChip } from './mytour.js';
-import { back, drawerOpen, openCard, registerCard, repaint, setSheet, sheetStep, top } from './drawer.js';
+import { openEditor, renderChip, savedCount } from './mytour.js';
+import { back, closeDrawer, drawerOpen, openCard, registerCard, repaint, setSheet, sheetStep, top } from './drawer.js';
 const { THREE, Globe } = window;
 
 export const GLOBE_R = 100;
@@ -733,6 +733,7 @@ export function render() {
   show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && window.Sequence?.playing)); // on a phone it would cover what a sequence is showing
   shownNow = pins;
   if (top()?.type === 'list' && top().kind === 'moment') momentSoon();
+  renderFilters();
   renderVitals();
   drawDensity();
   gameTick();
@@ -740,6 +741,33 @@ export function render() {
   queueURL();
 }
 
+// the filters in force as one chip under the search: its words open Layers, its ✕ clears them all
+let filtersKey = '';
+function renderFilters() {
+  const cap = t => t[0].toUpperCase() + t.slice(1),
+    bits = [
+      ...[...state.regions].map(k => cap(REGION_LABELS[k] || k)),
+      ...[...state.kinds].map(k => cap(KIND_LABELS[k] || k)),
+      ...(state.off.size ? [`${state.off.size} domain${state.off.size === 1 ? '' : 's'} hidden`] : []),
+      ...(state.impOff.size ? [`importance ${[...state.impOff].sort().join(', ')} hidden`] : []),
+    ],
+    key = bits.join('|');
+  if (key === filtersKey) return;
+  filtersKey = key;
+  const box = $('#filters');
+  show(box, bits.length > 0);
+  if (!bits.length) return (box.innerHTML = '');
+  box.innerHTML = `<button class="f-open" aria-controls="panel" title="Change the filters in Layers">${esc(bits.join(' · '))}</button><button class="f-clear" aria-label="Clear every filter"><span class="x" aria-hidden="true">✕</span></button>`;
+  box.querySelector('.f-open').onclick = () => $('#legend-toggle').click();
+  box.querySelector('.f-clear').onclick = () => {
+    state.regions.clear();
+    state.kinds.clear();
+    state.off.clear();
+    state.impOff.clear();
+    buildLegend();
+    render();
+  };
+}
 function buildChrome() {
   // deep time's data starts loading as soon as the visitor reaches for the zoom-out button
   prefetchPaleo($('#zoom-out'));
@@ -896,7 +924,6 @@ export function playSequence(r, onDone) {
       setSeqPauseButton();
       show($('#panel'), false); // the drawer steps aside while the sequence plays
       show($('#seqbar'), true);
-      show($('#hint'), false);
       $('#seq-title').textContent = state.tour ? `${state.tour.title} · ${state.tour.i + 1} of ${state.tour.stops.length} · ${r.title}` : r.title;
       document.body.classList.add('story-on');
       $('#seq-caption').textContent = '';
@@ -1252,13 +1279,7 @@ $('#globe').addEventListener('pointerup', e => {
       if (top() === t.card && sheetStep > 0) setSheet(0);
     }, 150);
 });
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && welcome.open) {
-    e.preventDefault();
-    closeWelcome();
-  }
-});
-// ---------- welcome card: what this is, where to start, what happened on this date
+// ---------- Home: what this is, where to start, what happened on this date
 function onThisDay() {
   const d = new Date(),
     md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1267,75 +1288,73 @@ function onThisDay() {
     .sort((a, b) => b.importance - a.importance || b.start - a.start)
     .slice(0, 3);
 }
-// The welcome is a modal dialog: a backdrop, focus kept inside, Escape closes. Three main choices (the film, a tour,
-// exploring), with "On this day" below; the tours are listed when Take a tour is chosen.
-const welcome = $('#welcome');
-// the newest records (api/recent.json, written by the build), the latest few named on the welcome
+// Home: the first card a visitor sees, and the one the app's name opens. The film, the tours, the game and Saved,
+// then the newest records and what happened on this date. No dialog stands in the way: closing it leaves the globe.
+// the newest records (api/recent.json, written by the build), the latest few named on Home
+let recentP = null;
 const loadRecent = () =>
-  fetch('api/recent.json')
+  (recentP ||= fetch('api/recent.json')
     .then(r => (r.ok ? r.json() : []))
-    .catch(() => []);
-async function openWelcome() {
-  const [list, recent] = await Promise.all([loadTours(), loadRecent()]),
-    today = onThisDay(),
-    known = new Set(state.pins.map(p => p.id)),
-    fresh = recent.filter(r => known.has(r.id)).slice(0, 3);
-  welcome.innerHTML = `<h2 id="welcome-title">Living Atlas</h2>
-    <p>Earth and human history, placed where and when it happened. Drag the globe, move the time bar, and open any pin to read its record and sources.</p>
-    <div class="w-main">
-      <button id="film-btn" class="w-choice"><b>Watch the film</b><span>${esc(deepTime?.film.title || 'A billion years of Earth')}</span></button>
-      <button id="tours-btn" class="w-choice" aria-expanded="false" aria-controls="w-tours"><b>Take a tour</b><span>${list.length} guided routes through the records</span></button>
-      <button id="welcome-close" class="w-choice" autofocus><b>Explore</b><span>The globe, on your own</span></button>
-    </div>
-    <button id="game-btn" class="w-game"><b>Play: Where and when?</b><span>Five records. Guess the place on the globe and the date on the time bar.</span></button>
-    <ul id="w-tours" class="tour-list" hidden>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
-    ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-today w-recent">${fresh.map(r => `<li><button data-id="${esc(r.id)}" title="${esc(r.display)}"><b>${esc(r.title)}</b><span>${esc(r.display)}</span></button></li>`).join('')}</ul>` : ''}
-    ${today.length ? `<h3>On this day</h3><ul class="tour-list w-today">${today.map(p => `<li><button data-id="${esc(p.id)}" title="${esc(p.display)}"><b>${esc(p.title)}</b><span>${esc(p.display)}</span></button></li>`).join('')}</ul>` : ''}
-    <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span><button id="w-keys" class="w-keys">Keyboard shortcuts <kbd>?</kbd></button></div>`;
-  welcome.querySelectorAll('button[data-tour]').forEach(b => {
-    b.onclick = () => startTour(b.dataset.tour, 0, true); // chosen from the welcome, a tour plays itself
-  });
-  welcome.querySelectorAll('button[data-id]').forEach(b => {
-    b.onclick = () => {
-      closeWelcome();
-      goTo(b.dataset.id);
-    };
-  });
-  welcome.querySelector('#tours-btn').onclick = e => {
-    const open = welcome.querySelector('#w-tours').hidden;
-    show(welcome.querySelector('#w-tours'), open);
-    e.currentTarget.setAttribute('aria-expanded', open);
-    if (open) welcome.querySelector('#w-tours button')?.focus();
-  };
-  welcome.querySelector('#welcome-close').onclick = closeWelcome;
-  welcome.querySelector('#w-keys').onclick = () => openKeys();
-  welcome.querySelector('#film-btn').onclick = startFilm;
-  welcome.querySelector('#game-btn').onclick = () => startGame();
-  prefetchPaleo(welcome.querySelector('#film-btn'));
-  if (!welcome.open) welcome.showModal();
-  // showModal focuses Explore (autofocus), not the film: focus there would start its 4 MB download
-}
-export function closeWelcome() {
-  if (welcome.open) welcome.close();
-}
-// Tab wraps around inside the dialog, rather than leaving the page for the browser's own controls
-welcome.addEventListener('keydown', e => {
-  if (e.key !== 'Tab') return;
-  const all = [...welcome.querySelectorAll('button, a[href]')].filter(el => el.offsetParent),
-    first = all[0],
-    last = all[all.length - 1];
-  if (e.shiftKey ? document.activeElement === first : document.activeElement === last) {
-    e.preventDefault();
-    (e.shiftKey ? last : first).focus();
-  }
+    .catch(() => []));
+registerCard('home', {
+  label: () => 'Home',
+  hash: () => [['v', 'home']],
+  fromHash: h => (h.get('v') === 'home' ? { type: 'home' } : null),
+  render: renderHome,
 });
-// however it closes (a choice, Escape), the welcome counts as seen
-welcome.addEventListener('close', () => {
+async function renderHome(card, body) {
+  const [list, recent] = await Promise.all([loadTours(), loadRecent()]);
+  if (top() !== card) return;
+  const today = onThisDay(),
+    known = new Set(state.pins.map(p => p.id)),
+    fresh = recent.filter(r => known.has(r.id)).slice(0, 3),
+    saved = savedCount(),
+    row = (id, title, d) => `<li><button data-id="${esc(id)}"><b>${esc(title)}</b><span>${esc(d)}</span></button></li>`;
+  body.innerHTML = `<div class="d-list home">
+    <h2 class="d-title" tabindex="-1">Living Atlas</h2>
+    <p class="d-sub">Earth and human history, placed where and when it happened. Drag the globe. Drag the clock. Tap a pin to read its record and sources.</p>
+    <div class="h-main">
+      <button id="film-btn" class="w-choice"><b>Watch the film</b><span>${esc(deepTime?.film.title || 'A billion years of Earth')}</span></button>
+      <button id="tours-btn" class="w-choice" aria-expanded="${!!card.tours}" aria-controls="w-tours"><b>Take a tour</b><span>${list.length} guided routes through the records</span></button>
+      <button id="game-btn" class="w-choice"><b>Play Where and when?</b><span>Five records: guess the place and the date</span></button>
+      ${saved ? `<button id="saved-btn" class="w-choice"><b>Saved</b><span>${saved} record${saved === 1 ? '' : 's'}, to play as a tour</span></button>` : ''}
+    </div>
+    <ul id="w-tours" class="tour-list" ${card.tours ? '' : 'hidden'}>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
+    ${today.length ? `<h3>On this day</h3><ul class="tour-list">${today.map(p => row(p.id, p.title, p.display)).join('')}</ul>` : ''}
+    ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-recent">${fresh.map(r => row(r.id, r.title, r.display)).join('')}</ul>` : ''}
+    <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span><button id="w-keys" class="w-keys">Keyboard shortcuts <kbd>?</kbd></button></div>
+  </div>`;
+  body.querySelectorAll('button[data-tour]').forEach(b => {
+    b.onclick = () => startTour(b.dataset.tour, 0, true); // chosen from Home, a tour plays itself
+  });
+  body.querySelectorAll('button[data-id]').forEach(b => {
+    b.onclick = () => goTo(b.dataset.id);
+  });
+  body.querySelector('#tours-btn').onclick = e => {
+    card.tours = !card.tours;
+    show(body.querySelector('#w-tours'), card.tours);
+    e.currentTarget.setAttribute('aria-expanded', card.tours);
+    if (card.tours) body.querySelector('#w-tours button')?.focus();
+  };
+  body.querySelector('#saved-btn')?.addEventListener('click', openEditor);
+  body.querySelector('#w-keys').onclick = () => openKeys();
+  body.querySelector('#film-btn').onclick = startFilm;
+  body.querySelector('#game-btn').onclick = () => startGame();
+  prefetchPaleo(body.querySelector('#film-btn'));
+}
+export function openHome() {
+  if (top()?.type === 'home') return;
+  openCard({ type: 'home' });
+  if (innerWidth <= 760) setSheet(1);
   try {
     localStorage.setItem('atlas.welcomed', '1');
   } catch {}
-});
-$('#start').onclick = openWelcome;
+}
+// the film, a tour or the game starting from Home takes its place
+export function closeWelcome() {
+  if (top()?.type === 'home') closeDrawer();
+}
+$('#home-btn').onclick = () => (top()?.type === 'home' ? back() : openHome());
 // ---------- live data
 let lastSig = '';
 async function refresh() {
@@ -1420,12 +1439,6 @@ const openLayers = () => (top()?.type === 'layers' ? back() : openCard({ type: '
 $('#legend-toggle').onclick = openLayers;
 $('#layers-btn').onclick = openLayers;
 // first-visit hint: fades on the first real interaction with the globe
-const dismissHint = () => {
-  $('#hint').classList.add('fade');
-  setTimeout(() => show($('#hint'), false), 900);
-};
-for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
-setTimeout(dismissHint, 12000);
 window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, openMoment, startGame, openCard, back, setLevel, setSpan }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
@@ -1442,7 +1455,6 @@ const SHORTCUTS = [
 ];
 const keysCard = $('#keys');
 export function openKeys() {
-  closeWelcome();
   keysCard.innerHTML = `<h2>Keyboard shortcuts<button aria-label="Close">×</button></h2><dl>${SHORTCUTS.map(
     ([k, d]) => `<dt>${k.split(' ').map(x => `<kbd>${esc(x)}</kbd>`).join(' ')}</dt><dd>${esc(d)}</dd>`,
   ).join('')}</dl>`;
@@ -1457,7 +1469,7 @@ addEventListener('keydown', e => {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
   const el = document.activeElement,
     busy = state.film || !$('#seqbar').hidden; // they have keys of their own
-  if (typing(el) || keysCard.open || welcome.open) return;
+  if (typing(el) || keysCard.open) return;
   const k = e.key;
   if (k === '?') {
     e.preventDefault();
@@ -1501,7 +1513,7 @@ export const LIVE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
 export const dataReady = refresh();
 if (LIVE) setInterval(refresh, 15000);
 dataReady.then(() => {
-  // a link to a place in the atlas opens there; a first visit with no link gets the welcome card
+  // a link to a place in the atlas opens there; a first visit with no link opens Home
   if (location.hash.length > 1) return applyHash();
   resumeLast();
   setRestoring(false);
@@ -1509,5 +1521,5 @@ dataReady.then(() => {
   try {
     seen = !!localStorage.getItem('atlas.welcomed');
   } catch {}
-  if (!seen) openWelcome();
+  if (!seen) openHome();
 });

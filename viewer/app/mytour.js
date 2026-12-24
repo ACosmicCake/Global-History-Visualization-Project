@@ -60,6 +60,7 @@ export function toggleMine(id) {
   return inMine(id);
 }
 export const mineFull = () => mine.stops.length >= MAX;
+export const savedCount = () => mine.stops.length;
 // the chip in the left column, once a record is saved
 let chipKey = '';
 export function renderChip() {

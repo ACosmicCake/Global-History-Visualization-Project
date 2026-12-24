@@ -39,7 +39,7 @@ export const cardHash = () => {
 };
 
 // Open a card on top of the stack. `replace` swaps the card on top instead (a tour moving to its next stop, a search
-// being typed), and `reset` clears the stack first (the welcome's choices).
+// being typed), and `reset` clears the stack first (the game).
 export function openCard(card, { replace = false, reset = false } = {}) {
   if (document.activeElement && !panel.contains(document.activeElement)) lastFocus = document.activeElement;
   const was = top();
@@ -210,7 +210,7 @@ const room = () => document.documentElement.clientHeight - (cssPx('--time-top') 
 setSheet(sheetStep);
 // on a computer the column starts under the search and Layers, however tall the header wraps
 new ResizeObserver(() => {
-  const under = ['#legend', '#masthead .search'].map(q => $(q)).find(el => el?.offsetParent);
+  const under = ['#filters', '#legend', '#masthead .search'].map(q => $(q)).find(el => el?.offsetParent);
   if (under) document.documentElement.style.setProperty('--drawer-top', `${Math.round(under.getBoundingClientRect().bottom + 10)}px`);
 }).observe($('#masthead'));
 
