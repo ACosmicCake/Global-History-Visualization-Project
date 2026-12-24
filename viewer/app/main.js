@@ -439,7 +439,7 @@ export function updateSky() {
   state.humid = humidAt(bp);
   window.Space.setClimate(Math.min(1, state.seaDrop / 125), state.humid);
   window.Borders?.update(state.t, state.borders && !state.film);
-  window.DeepTime?.update(state.paleoMa >= 10 && -state.t / 1e6 <= window.Space.PALEO_MAX ? -state.t / 1e6 : null);
+  window.DeepTime?.update(state.paleoMa >= 10 ? -state.t / 1e6 : null); // past the plate model the names ride the cratons' best-guess path
   window.Fossils.update(state.fossils && state.paleoMa != null ? -state.t / 1e6 : null);
   window.Spacecraft?.update(state.film ? -1e9 : state.t, state.t > -4000 ? yearToDate(state.t) : new Date());
 }
@@ -620,10 +620,8 @@ function eonNote(ma) {
         : ga > 2.1 && ga < 2.45
           ? 'Huronian glaciation: ice reaching far toward the equator as oxygen rose and greenhouse methane fell.'
           : 'Proterozoic Earth: growing continents and shallow seas, oxygen slowly building up; life still mostly single-celled.';
-  // with the dated-crust globe (PR 40, plate model to 1,800 Ma) the continents are held where they stood at its limit
-  return window.Space.PALEO_MAX >= 1800
-    ? `${scene} No plate model reaches back past ${window.Space.PALEO_MAX} million years, so the continents are shown where they stood then, keeping only crust that had already formed. The haze, ice and molten surface are an artist’s impression. Pins mark where the evidence is found today.`
-    : `${scene} Artist’s impression: no plate model reaches back past ${window.Space.PALEO_MAX} million years, so where the land lay is unknown. Pins mark where the evidence is found today.`;
+  // older than the plate model the cratons move along this site's best-guess path (paleo/cratons.json), so the note says it is a guess
+  return `${scene} No plate model reaches back past ${window.Space.PALEO_MAX} million years. How the continents move here is this site’s best guess from published studies of ancient cratons (Nuna, Superia, Sclavia, Vaalbara), joined to the plate model at ${window.Space.PALEO_MAX} million years. It is speculative and will change as research does. Only crust that had already formed is shown. The haze, ice and molten surface are an artist’s impression.`;
 }
 function uncertaintyRing(p) {
   // the open record's margin of error for its place, as a circle on the globe
