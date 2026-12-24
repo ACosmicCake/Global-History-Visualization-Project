@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s85",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1964-shinkansen-opening",
   "kind": "event",
   "title": "Opening of the Tokaido Shinkansen",
@@ -128,23 +128,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1964-10-01",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 1 October 1964 the Tokaido Shinkansen began service between Tokyo and Osaka, nine days before the opening ceremony of the Tokyo Olympics.",
-        "source": "src-embjapan-shinkansen"
+        "span": "1959-03",
+        "action": "marker.pin { at: [35.676, 139.745], label: 'The plan' }",
+        "caption": "The old line between Tokyo and Osaka is full. In 1959 parliament agrees to build a new one.",
+        "source": "src-hsrail-shinkansen",
+        "consequence": false
       },
       {
-        "span": "1964",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The new 515 km line is described as the world's first high-speed rail service.",
+        "span": "1964-10-01",
+        "action": "route.draw { points: [35.689, 139.692, 34.97, 138.39, 35.17, 136.88, 34.99, 135.76, 34.73, 135.5], labels: ['Tokyo', '', 'Nagoya', '', 'Osaka'] }",
+        "caption": "On 1 October 1964 the first fast trains run on it.",
+        "source": "src-embjapan-shinkansen",
+        "consequence": false
+      },
+      {
+        "span": "1964-10-01",
+        "action": "numbers.counter { value: 515, unit: kilometres, lat: 35, lon: 137.5 }",
+        "caption": "It is called the first high-speed railway in the world.",
+        "source": "src-hsrail-shinkansen",
+        "consequence": false
+      },
+      {
+        "span": "1964-10-10",
+        "action": "marker.pin { at: [35.678, 139.715], label: 'Olympic Games' }",
+        "caption": "Nine days later the Olympic Games open in Tokyo.",
         "source": "src-embjapan-shinkansen",
         "consequence": true
       }

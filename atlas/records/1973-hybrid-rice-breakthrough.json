@@ -1,7 +1,7 @@
 {
   "id": "1973-hybrid-rice-breakthrough",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -110,7 +110,7 @@
   "related": [],
   "reviewer_note": "Coordinator review 2026-11-03: summary confirmed on the CUHK bulletin (OCR text) and Asian Scientist. Replaced a GeoNames search page with an OpenStreetMap district point. The CUHK page dates the male-sterile wild rice to November 1970 and the first strongly heterotic hybrid to 1973; Asian Scientist is a magazine, so CUHK is the institutional source.",
   "author": "historian-agent:haiku-e",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-03T18:21:08.129Z",
   "changelog": [
     {
@@ -122,24 +122,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1973",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1970 Yuan Longping's team in China found a male-sterile wild rice, which became the basis of a three-line hybrid breeding system.",
-        "source": "src-cuhk"
+        "span": "1970",
+        "action": "marker.pin { at: [18.35925, 109.16792], label: 'Hainan' }",
+        "caption": "On the island of Hainan the team of Yuan Longping finds a wild rice plant whose pollen does not work.",
+        "source": "src-cuhk",
+        "consequence": false
       },
       {
         "span": "1973",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The first hybrid rice with strong heterosis was created in 1973, and mass cultivation had begun by 1976.",
+        "action": "pulse { lat: 28.2, lon: 113, radius_km: 400, label: 'Hybrid rice' }",
+        "caption": "With it they cross three lines of rice. In 1973 they have plants that grow far more strongly.",
         "source": "src-cuhk",
+        "consequence": false
+      },
+      {
+        "span": "1976",
+        "action": "pulse { lat: 28, lon: 113, radius_km: 1200, label: 'In the fields' }",
+        "caption": "By 1976 farmers grow it on a large scale.",
+        "source": "src-as",
         "consequence": true
       }
     ],

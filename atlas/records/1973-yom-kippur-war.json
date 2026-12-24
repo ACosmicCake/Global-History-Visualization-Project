@@ -1,7 +1,7 @@
 {
   "id": "1973-yom-kippur-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -99,7 +99,7 @@
   ],
   "reviewer_note": "Britannica's quick-facts box gives the end as c. November 1973, while its text says the war ceased on October 26; I used October 26. Casualty figures are not given in the sources, so none are included. Location is a broad two-front area. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, usmcu.edu; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:49:55.852Z",
   "changelog": [
     {
@@ -111,24 +111,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1973",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Egypt and Syria attacked Israel on two fronts on the Jewish holy day of Yom Kippur, 1973.",
-        "source": "src-ref1"
+        "span": "1973-10-06",
+        "action": "sites.show { at: [30.5, 32.4, 33, 35.8], labels: ['Suez Canal', 'Golan Heights'] }",
+        "caption": "On the holy day of Yom Kippur Egypt and Syria attack Israel on two fronts.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1973",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The fighting ended with a cease-fire on October 26, drew in the US and Soviet Union indirectly, and paved the way for Egypt–Israel peace.",
+        "span": "1973-10-16",
+        "action": "flow.arcs { from: [31, 34.5], to: [30.4, 32.2], labels: ['Israel crosses the canal'] }",
+        "caption": "At first they gain ground. Then Israel pushes the Syrians back and crosses the Suez Canal.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1973-10-26",
+        "action": "pulse { lat: 31, lon: 34, radius_km: 500, label: 'Cease-fire' }",
+        "caption": "On 26 October the fighting ends. The United States and the Soviet Union have been drawn in.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1979",
+        "action": "flow.arcs { from: [30.04, 31.24], to: [31.78, 35.22], labels: ['Peace'] }",
+        "caption": "The war opens the way to peace between Egypt and Israel.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

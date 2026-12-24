@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1993-european-union",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Place is the treaty's signing city (Maastricht), not a location of the entry into force, which took effect across member states; uncertainty_km is set to 500 to reflect that. The EU seat (Brussels) was not stated on any page opened, so it is not used. Wikipedia EU and Pearl Street pages were not citable (quality rating none). Date 1 November 1993 is confirmed on three opened pages.",
   "author": "historian-agent:haiku-d",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-03T18:10:13.990Z",
   "changelog": [
     {
@@ -140,24 +140,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1993",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Treaty on European Union, signed at Maastricht in the Netherlands on 7 February 1992, entered into force on 1 November 1993.",
-        "source": "src-ep"
+        "span": "1992-02-07",
+        "action": "marker.pin { at: [50.84833, 5.68889], label: 'Maastricht' }",
+        "caption": "In a Dutch city the members of the European Communities sign a new treaty.",
+        "source": "src-council",
+        "consequence": false
       },
       {
-        "span": "1993",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It created the European Union on top of the existing European Communities, and the European Economic Community was renamed the European Community.",
+        "span": "1993-11-01",
+        "action": "pulse { lat: 49, lon: 6, radius_km: 1200, label: 'European Union' }",
+        "caption": "On 1 November 1993 it comes into force. The European Union is born.",
         "source": "src-ep",
+        "consequence": false
+      },
+      {
+        "span": "1993-11-01",
+        "action": "marker.pin { at: [50.85, 4.35], label: 'A new name' }",
+        "caption": "The European Economic Community is now called the European Community.",
+        "source": "src-cup",
         "consequence": true
       }
     ],

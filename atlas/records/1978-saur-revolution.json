@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1978-saur-revolution",
@@ -141,7 +141,7 @@
   ],
   "reviewer_note": "Pin is Kabul city centre, not the Arg palace. 'Communist-led' from the UNC eyewitness account. Death toll not stated.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:00:55.097Z",
   "changelog": [
     {
@@ -153,24 +153,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1978-04-27",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 27 April 1978 troops allied with the People's Democratic Party of Afghanistan attacked the presidential palace in Kabul.",
-        "source": "src-loc"
+        "action": "marker.pin { at: [34.52813, 69.17233], label: 'Kabul' }",
+        "caption": "Soldiers who support a communist party attack the presidential palace.",
+        "source": "src-loc",
+        "consequence": false
       },
       {
-        "span": "1978",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Royal-dynasty rule ended, and a communist-led government took power, which a diplomatic-history source calls a prelude to the Soviet invasion.",
-        "source": "src-loc",
+        "span": "1978-04-28",
+        "action": "pulse { lat: 34.53, lon: 69.17, radius_km: 5, label: 'Daoud is shot' }",
+        "caption": "The next day President Daoud and most of his family are shot.",
+        "source": "src-adst",
+        "consequence": false
+      },
+      {
+        "span": "1979-12",
+        "action": "flow.arcs { from: [39, 67], to: [34.53, 69.17], labels: ['Soviet invasion'] }",
+        "caption": "A communist government takes over. This leads up to the Soviet invasion.",
+        "source": "src-unc",
         "consequence": true
       }
     ],

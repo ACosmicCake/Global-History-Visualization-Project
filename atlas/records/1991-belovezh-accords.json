@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1991-belovezh-accords",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Viskuli coordinates come only from latitude.to (an aggregator); Wikidata fetch failed. Sources call the place a hunting lodge in Belarus; naming Viskuli rests on that page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:08:03.922Z",
   "changelog": [
     {
@@ -132,24 +132,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 8 December 1991 the leaders of Russia, Ukraine and Belarus concluded the Belovezh (Minsk) Accords at a hunting lodge in Belarus.",
-        "source": "src-encyc"
+        "span": "1991-12-08",
+        "action": "flow.arcs { from: [55.75, 37.62, 50.45, 30.52, 53.9, 27.57], to: [52.617, 23.95], labels: ['Three leaders'] }",
+        "caption": "The leaders of Russia, Ukraine and Belarus meet at a hunting lodge in Belarus.",
+        "source": "src-encyc",
+        "consequence": false
       },
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The agreement ended the Soviet Union and created the Commonwealth of Independent States; the US National Security Archive notes Yeltsin phoned President Bush before Gorbachev knew.",
+        "span": "1991-12-08",
+        "action": "marker.pin { at: [52.6167, 23.95], label: 'Viskuli' }",
+        "caption": "They agree that the Soviet Union no longer exists, and found the Commonwealth of Independent States.",
         "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1991-12-08",
+        "action": "flow.arcs { from: [52.62, 23.95], to: [38.9, -77.04], labels: ['Yeltsin calls Bush'] }",
+        "caption": "Boris Yeltsin phones the US president before Gorbachev knows of it.",
+        "source": "src-nsa",
         "consequence": true
       }
     ],

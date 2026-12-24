@@ -1,7 +1,7 @@
 {
   "id": "1949-12-07-republic-of-china-retreat-to-taiwan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -171,29 +171,38 @@
   ],
   "reviewer_note": "Least sure of the day: Taipei Times gives 7 December (announcement) and 10 December (Chiang leaves Chengdu); other accounts say 8 or 9 December, which I could not confirm on an opened page. The record uses a 7-10 December span. The pin is Taipei, the seat adopted. Numbers of people who relocated are disputed (about 1 million to 2.5 million per Taipei Times 2016).",
   "author": "historian-agent:o-s8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1949-12-07",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "Taipei Times dates the announcement of the Nationalist capital's move to Taipei to 7 December 1949; Chiang left Chengdu three days later.",
-        "source": "src-tt2019"
+        "action": "flow.arcs { from: [30.67, 104.07], to: [25.038, 121.563], labels: ['Taipei'] }",
+        "caption": "The Nationalists have lost the civil war. Their government moves to Taipei.",
+        "source": "src-tt2019",
+        "consequence": false
       },
       {
         "span": "1949-12-10",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "Chiang Kai-shek boarded a plane at Chengdu bound for Taiwan on 10 December 1949, as the retreat from the mainland neared its end.",
-        "source": "src-tt2016"
+        "action": "marker.pin { at: [30.67, 104.07], label: 'Chengdu' }",
+        "caption": "On 10 December Chiang Kai-shek leaves Chengdu by plane.",
+        "source": "src-cksmh",
+        "consequence": false
       },
       {
-        "span": "1949-12-10",
-        "action": "numbers.counter { range: [1000000, 2500000] }",
-        "caption": "Estimates of people who relocated to Taiwan in 1948-1950 range from about one million to 2.5 million, making Taiwan the Nationalist base.",
+        "span": "1950",
+        "action": "numbers.counter { range: [1, 2.5], unit: million people move to Taiwan, by estimate, lat: 24, lon: 121 }",
+        "caption": "Many people from the mainland come to the island.",
         "source": "src-tt2016",
+        "consequence": false
+      },
+      {
+        "span": "1950-06",
+        "action": "sites.show { at: [39.9, 116.4, 25.04, 121.56], labels: [\"People's Republic\", 'Republic of China'], style: seat }",
+        "caption": "From now on there are two governments, one on the mainland and one on Taiwan.",
+        "source": "src-hist",
         "consequence": true
       }
     ]
@@ -209,6 +218,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

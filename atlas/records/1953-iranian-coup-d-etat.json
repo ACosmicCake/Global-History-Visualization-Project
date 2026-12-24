@@ -1,7 +1,7 @@
 {
   "id": "1953-iranian-coup-d-etat",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "No opened page gives a death toll for the unrest, so none is stated (a figure of about 300 appears in search snippets only). Tehran is a city-level pin. The CFR page says the first attempt on 15 August failed and the premiership ended 19 August; NSA says the outcome was settled by the afternoon of 19 August.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:53.273Z",
   "changelog": [
     {
@@ -150,24 +150,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1953",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "A covert operation planned by the CIA with British intelligence, known as Operation Ajax, removed Iranian Prime Minister Mohammad Mosaddeq in August 1953.",
-        "source": "src-cfr-1953"
+        "action": "flow.arcs { from: [38.95, -77.15, 51.5, -0.13], to: [35.689, 51.39], labels: ['CIA and British intelligence'] }",
+        "caption": "The CIA and British intelligence plan to bring down the prime minister of Iran, Mohammad Mosaddeq.",
+        "source": "src-nsa-1953",
+        "consequence": false
       },
       {
-        "span": "1953",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "A first attempt on 15 August failed, but on 19 August his premiership ended and General Zahedi replaced him; the shah returned on 23 August.",
+        "span": "1953-08-15",
+        "action": "marker.pin { at: [35.68925, 51.3896], label: 'Tehran' }",
+        "caption": "On 15 August the first attempt fails.",
         "source": "src-cfr-1953",
+        "consequence": false
+      },
+      {
+        "span": "1953-08-19",
+        "action": "pulse { lat: 35.69, lon: 51.39, radius_km: 10, label: 'Mosaddeq falls' }",
+        "caption": "On 19 August he is overthrown. General Zahedi takes his place, and the shah returns.",
+        "source": "src-history-1953",
+        "consequence": false
+      },
+      {
+        "span": "2013",
+        "action": "marker.pin { at: [38.95, -77.15], label: 'CIA' }",
+        "caption": "In 2013 the CIA admits its part in public.",
+        "source": "src-nsa-1953",
         "consequence": true
       }
     ],

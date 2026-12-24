@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "1990-gulf-war",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Start of air war is 16 vs 17 January depending on source (likely time zone, unconfirmed). Pin is Kuwait City as a proxy for a wide theatre.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:58:32.780Z",
   "changelog": [
     {
@@ -145,24 +145,37 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1990",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "A US-led coalition fought Iraq after Iraqi forces invaded Kuwait on 2 August 1990.",
-        "source": "src-state"
+        "span": "1990-08-02",
+        "action": "flow.arcs { from: [30.5, 47.8], to: [29.367, 47.974], labels: ['Iraq invades'] }",
+        "caption": "Iraq invades its small neighbour Kuwait.",
+        "source": "src-state",
+        "consequence": false
       },
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "The combat phase to liberate Kuwait, Operation Desert Storm, ran from 17 January to 28 February 1991 and ended with an Iraqi defeat and retreat from Kuwait.",
+        "span": "1991-01-17",
+        "action": "flow.arcs { from: [26.3, 50.2, 24.7, 46.7], to: [33.3, 44.4], labels: ['Desert Storm'] }",
+        "caption": "A coalition led by the United States attacks on 17 January 1991.",
         "source": "src-state",
+        "consequence": false
+      },
+      {
+        "span": "1991-02-28",
+        "action": "marker.pin { at: [29.367, 47.9743], label: 'Kuwait City' }",
+        "caption": "After six weeks Iraq is beaten and leaves Kuwait.",
+        "source": "src-rsm",
         "consequence": true
       }
     ],

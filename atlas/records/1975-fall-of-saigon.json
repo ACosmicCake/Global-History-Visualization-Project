@@ -1,7 +1,7 @@
 {
   "id": "1975-fall-of-saigon",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -114,24 +114,38 @@
   ],
   "reviewer_note": "Scope is the 30 April event only; the war itself is in 1955-vietnam-war. The two sources name the palace differently (Presidential vs Imperial); the OSM way is Independence Palace.",
   "author": "historian-agent:o-s73",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1975-03-10",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "North Vietnam launches an offensive in the Central Highlands.",
-        "source": "src-nara",
+        "span": "1975-03",
+        "action": "flow.arcs { from: [14, 108], to: [12.67, 108.04, 16.07, 108.2], labels: ['', 'North Vietnamese offensive'] }",
+        "caption": "North Vietnam attacks in the Central Highlands. The south collapses.",
+        "source": "src-histstate",
+        "consequence": false
+      },
+      {
+        "span": "1975-04-29",
+        "action": "flow.arcs { from: [10.78, 106.7], to: [9.5, 108.5], labels: ['Evacuation'] }",
+        "caption": "At the last minute Americans and South Vietnamese in danger are taken out of Saigon.",
+        "source": "src-histstate",
         "consequence": false
       },
       {
         "span": "1975-04-30",
-        "action": "region.fill { radius_km: 100 }",
-        "caption": "North Vietnamese tanks crash through the palace gates in Saigon, effectively ending the war.",
+        "action": "marker.pin { at: [10.77703, 106.69549], label: 'Presidential Palace' }",
+        "caption": "On 30 April tanks break through the gate of the palace. The Vietnam War is over.",
         "source": "src-histstate",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "numbers.counter { value: 1.6, unit: million refugees, lat: 10, lon: 107 }",
+        "caption": "In the following years many flee from the new government.",
+        "source": "src-nara",
         "consequence": true
       }
     ]
@@ -147,6 +161,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2004-12-26-indian-ocean-tsunami",
@@ -102,28 +102,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
         "span": "2004-12-26",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "A magnitude 9.1 earthquake off northwest Sumatra sends waves that reach northern Sumatra in about 30 minutes.",
+        "action": "marker.pin { at: [3.316, 95.854], label: 'Magnitude 9.1' }",
+        "caption": "Off Sumatra the sea floor breaks.",
         "source": "src-usgs-2004",
         "consequence": false
       },
       {
         "span": "2004-12-26",
-        "action": "region.fill { radius_km: 2500 }",
-        "caption": "Thailand is hit after about 1.5 to 2 hours and Sri Lanka after about 2 to 3 hours.",
-        "source": "src-usgs-2004",
+        "action": "pulse { lat: 3.3, lon: 95.9, radius_km: 3500, label: 'The waves run out' }",
+        "caption": "Great waves spread across the Indian Ocean. The coast of Indonesia is hit worst.",
+        "source": "src-ngdc-2004",
         "consequence": false
       },
       {
         "span": "2004-12-26",
-        "action": "numbers.counter { range: [200000, 227898] }",
-        "caption": "Sources give more than 200,000 casualties (USGS) and 227,898 dead or missing (NOAA NGDC).",
+        "action": "flow.arcs { from: [3.32, 95.85], to: [7.9, 98.3, 7, 81.9], labels: ['Thailand, up to 2 hours', 'Sri Lanka, up to 3 hours'] }",
+        "caption": "They reach Thailand and Sri Lanka within hours.",
+        "source": "src-usgs-2004",
+        "consequence": false
+      },
+      {
+        "span": "2004-12-31",
+        "action": "numbers.counter { value: 227898, unit: dead or missing, by the count of NOAA, lat: 5, lon: 92 }",
+        "caption": "No tsunami in recorded history had killed more people.",
         "source": "src-ngdc-2004",
         "consequence": true
       }
@@ -131,7 +138,7 @@
   },
   "reviewer_note": "Least sure: death toll is a range of attributed figures (USGS: more than 200,000 casualties; Indonesia alone at least 108,100 killed and 127,700 missing presumed dead; NOAA NGDC: 227,898 dead or missing, which includes the missing). Animation radii are visual. Epicentre coordinates are NGDC's (3.316 N, 95.854 E); uncertainty is my estimate. The NGDC PDF was read by rendering its pages.",
   "author": "historian-agent:o-s71",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -142,6 +149,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T13:24:48.635Z"

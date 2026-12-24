@@ -1,7 +1,7 @@
 {
   "id": "1960-10-01-nigerian-independence",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "The venue is the Race Course (now Tafawa Balewa Square) per Horniman and Historical Nigeria; the OSM pin is the present square. Sources differ on whether the flag change fell just before or after midnight; the summary says midnight only.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:55.344Z",
   "changelog": [
     {
@@ -147,24 +147,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1960",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Nigeria became independent from Britain on 1 October 1960, with the Union Flag lowered and the green-white-green flag raised at midnight at the Race Course in Lagos.",
-        "source": "src-horniman-nigeria"
+        "span": "1960-10-01",
+        "action": "marker.pin { at: [6.44707, 3.40151], label: 'Lagos' }",
+        "caption": "At midnight the British flag comes down at the Race Course in Lagos. The green and white flag of Nigeria goes up.",
+        "source": "src-horniman-nigeria",
+        "consequence": false
       },
       {
-        "span": "1960",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Queen remained ceremonial head of state; Nnamdi Azikiwe became governor-general on 16 November 1960.",
-        "source": "src-horniman-nigeria",
+        "span": "1960-10-01",
+        "action": "pulse { lat: 9, lon: 8, radius_km: 700, label: 'Nigeria' }",
+        "caption": "Abubakar Tafawa Balewa becomes prime minister. Princess Alexandra has come for the Queen.",
+        "source": "src-hn-nigeria",
+        "consequence": false
+      },
+      {
+        "span": "1960-11-16",
+        "action": "pulse { lat: 6.45, lon: 3.4, radius_km: 60, label: 'Nnamdi Azikiwe' }",
+        "caption": "In November Nnamdi Azikiwe becomes governor-general.",
+        "source": "src-fro-nigeria",
         "consequence": true
       }
     ],

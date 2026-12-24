@@ -1,7 +1,7 @@
 {
   "id": "1969-stonewall-uprising",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -80,21 +80,28 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 24,
     "beats": [
       {
         "span": "1969-06-28",
-        "action": "pulse { radius_km: 0.5 }",
-        "caption": "A police raid on the Stonewall Inn on Christopher Street triggers spontaneous street clashes and crowd resistance.",
+        "action": "marker.pin { at: [40.7338, -74.0022], label: 'Stonewall Inn' }",
+        "caption": "In the early morning police raid a gay bar in New York. This time the people fight back.",
         "source": "src-nps-stonewall",
         "consequence": false
       },
       {
-        "span": "1969-07-02",
-        "action": "pulse { radius_km: 1.5 }",
-        "caption": "Nights of demonstrations in Greenwich Village catalyze the modern LGBTQ+ civil rights movement across the United States.",
+        "span": "1969-06-29",
+        "action": "pulse { lat: 40.7338, lon: -74.0022, radius_km: 1, label: 'Christopher Park' }",
+        "caption": "For several nights they protest in the streets around it.",
+        "source": "src-nps-stonewall",
+        "consequence": false
+      },
+      {
+        "span": "1970-06",
+        "action": "pulse { lat: 40, lon: -95, radius_km: 2000, label: 'Pride' }",
+        "caption": "The movement for gay and lesbian rights gains strength. Every year Pride recalls these nights.",
         "source": "src-loc-stonewall",
         "consequence": true
       }
@@ -151,7 +158,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: removed 'catalyzing the modern LGBTQ+ liberation movement' and 'inspiring Pride worldwide', and the 3 July end date, which no opened page gives. NPS has the raid and the several nights; the Library of Congress has the Greenwich Village location and the Pride link.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:30.700Z",
   "changelog": [
     {
@@ -163,6 +170,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1955-bandung-conference",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "The State Department page gives only \"April 1955\"; the exact days 18-24 are from the Google Arts & Culture story (the Jabar provincial page, Republika and others were 403 or not opened). The Merdeka Building is named on the Google page as a venue, not stated as the sole venue. Participant breakdown (Asia/Africa/observers) not confirmed on opened pages and left out.",
   "author": "historian-agent:o-s64",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:16:07.806Z",
   "changelog": [
     {
@@ -136,23 +136,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1955",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "From 18 to 24 April 1955 twenty-nine Asian and African governments met at Bandung, Indonesia, with Burma, India, Indonesia, Pakistan and Sri Lanka as sponsors.",
-        "source": "src-state"
+        "span": "1955-04-18",
+        "action": "flow.arcs { from: [28.6, 77.2, 30.04, 31.24, 39.9, 116.4, 5.55, -0.2, 16.8, 96.2], to: [-6.921, 107.609], labels: ['Asia and Africa'] }",
+        "caption": "Governments from Asia and Africa come together in Indonesia.",
+        "source": "src-state",
+        "consequence": false
       },
       {
-        "span": "1955",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The closing communiqué called for economic and cultural cooperation, self-determination, human rights and an end to racial discrimination, and the conference laid the foundation for the nonaligned movement.",
+        "span": "1955-04-18",
+        "action": "numbers.counter { value: 29, unit: governments, lat: -6.92, lon: 107.61 }",
+        "caption": "Burma, India, Indonesia, Pakistan and Sri Lanka have invited them.",
+        "source": "src-state",
+        "consequence": false
+      },
+      {
+        "span": "1955-04-24",
+        "action": "marker.pin { at: [-6.921, 107.60923], label: 'Bandung' }",
+        "caption": "They call for self-determination and human rights, and for an end to racial discrimination.",
+        "source": "src-gac",
+        "consequence": false
+      },
+      {
+        "span": "1961",
+        "action": "pulse { lat: 10, lon: 60, radius_km: 5000, label: 'Neither East nor West' }",
+        "caption": "The conference lays the ground for the movement of nonaligned countries.",
         "source": "src-state",
         "consequence": true
       }

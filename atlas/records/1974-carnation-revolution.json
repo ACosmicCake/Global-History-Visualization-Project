@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1974-carnation-revolution",
@@ -109,7 +109,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Lisbon city centre. Coordinates come from a weak aggregator site, not an institution. Parliament page spotcheck failed to fetch, so its Portuguese date wording was dropped.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:31:31.422Z",
   "changelog": [
     {
@@ -121,23 +121,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1974",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 25 April 1974 left-leaning Portuguese military officers, the Armed Forces Movement, overthrew the authoritarian Estado Novo government in a coup centred on Lisbon.",
-        "source": "src-ptmuseum"
+        "span": "1974-04-25",
+        "action": "marker.pin { at: [38.7223, -9.1393], label: 'Lisbon' }",
+        "caption": "Officers of the Portuguese army overthrow the dictatorship. People join the soldiers in the streets.",
+        "source": "src-ptmuseum",
+        "consequence": false
       },
       {
-        "span": "1974",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The coup opened Portugal's democratic transition and the path to ending the colonial war and recognising independence for its African colonies in 1974–1975.",
+        "span": "1974-05",
+        "action": "pulse { lat: 39.6, lon: -8, radius_km: 300, label: 'Democracy' }",
+        "caption": "Portugal begins to become a democracy.",
+        "source": "src-parlamento",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "sites.show { at: [11.86, -15.6, -8.84, 13.23, -25.97, 32.58, 14.92, -23.5, 0.34, 6.73], labels: ['Guinea-Bissau', 'Angola', 'Mozambique', 'Cape Verde', 'São Tomé'], style: seat }",
+        "caption": "It ends its colonial war and recognizes its African colonies as independent in 1974 and 1975.",
         "source": "src-ptmuseum",
         "consequence": true
       }

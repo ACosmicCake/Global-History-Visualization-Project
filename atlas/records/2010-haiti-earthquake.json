@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2010-haiti-earthquake",
@@ -112,7 +112,7 @@
   ],
   "reviewer_note": "Coordinates (18.451N, 72.445W, +/-8.3 km) come from the early USGS bulletin on ReliefWeb, which I read but the spotcheck tool could not re-fetch (NOT FOUND); please verify. Death toll varies by source.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:10:07.085Z",
   "changelog": [
     {
@@ -124,24 +124,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "2010",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "m.",
-        "source": "src-usgs"
+        "span": "2010-01-12",
+        "action": "marker.pin { at: [18.451, -72.445], label: 'Magnitude 7.0' }",
+        "caption": "At 4:53 in the afternoon the ground breaks southwest of Port-au-Prince.",
+        "source": "src-usgs",
+        "consequence": false
       },
       {
-        "span": "2010",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "USGS authors estimate about 300,000 deaths and over a million people displaced; EBSCO gives 220,000 to 300,000 dead.",
+        "span": "2010-01-12",
+        "action": "pulse { lat: 18.54, lon: -72.34, radius_km: 40, label: 'Port-au-Prince' }",
+        "caption": "Almost half of the buildings near the centre are damaged.",
         "source": "src-usgs",
+        "consequence": false
+      },
+      {
+        "span": "2010-02",
+        "action": "numbers.counter { range: [220000, 300000], unit: people dead, by estimate, lat: 18.54, lon: -72.34 }",
+        "caption": "More than a million people lose their homes.",
+        "source": "src-ebsco",
         "consequence": true
       }
     ],
