@@ -1,7 +1,7 @@
 {
   "id": "1533-spanish-capture-of-cusco",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -148,7 +148,7 @@
   ],
   "reviewer_note": "8 versus 15 November is unresolved. Sources describe the city as taken with little fighting; no casualty figures were found.",
   "author": "historian-agent:o-s23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:01:41.895Z",
   "changelog": [
     {
@@ -160,24 +160,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1533",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In November 1533 Francisco Pizarro's Spanish force entered Cusco, the Inca capital, months after the execution of Atahualpa.",
-        "source": "src-gale-conquest"
+        "action": "flow.arcs { from: [-7.16, -78.5], to: [-13.532, -71.967], labels: ['Pizarro'] }",
+        "caption": "Francisco Pizarro has had the Inca Atahualpa killed. Now he marches on the capital.",
+        "source": "src-whe-pizarro",
+        "consequence": false
       },
       {
-        "span": "1533",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Spaniards installed Manco Inca as a puppet ruler, and Spanish control of the Andes began from this city.",
+        "span": "1533-11",
+        "action": "marker.pin { at: [-13.5319, -71.967], label: 'Cusco' }",
+        "caption": "His men enter Cusco.",
         "source": "src-gale-conquest",
+        "consequence": false
+      },
+      {
+        "span": "1533-12",
+        "action": "pulse { lat: -13.53, lon: -71.97, radius_km: 15, label: 'Manco Inca' }",
+        "caption": "The Spaniards make Manco Inca ruler, but only in name.",
+        "source": "src-gale-conquest",
+        "consequence": false
+      },
+      {
+        "span": "1534",
+        "action": "region.fill { lat: -12, lon: -74, radius_km: 700, label: 'The Andes' }",
+        "caption": "From here they take control of the Andes.",
+        "source": "src-archaeology-cuzco",
         "consequence": true
       }
     ],

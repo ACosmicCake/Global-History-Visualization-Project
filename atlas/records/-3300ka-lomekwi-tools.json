@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s103",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-3300ka-lomekwi-tools",
   "kind": "event",
   "title": "Lomekwi 3 stone tools, Kenya",
@@ -124,20 +124,28 @@
   ],
   "reviewer_note": "Least sure of coordinates: the Wikidata point is for the site named Lomekwi and neither source gives a position, so uncertainty_km is 5. The Nature paper itself could not be opened, so only a university release and a magazine article back the date.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-3300000",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "3 million years ago.",
-        "source": "src-stonybrook"
+        "span": "c. 3.3 million years ago",
+        "action": "marker.pin { at: [3.9108, 35.8503], label: 'Lomekwi 3' }",
+        "caption": "By Lake Turkana in Kenya someone breaks stones to get sharp edges.",
+        "source": "src-stonybrook",
+        "consequence": false
       },
       {
-        "span": "-3300000",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The tools are much larger than later Oldowan ones, and the sources say it is not known which hominin made them.",
+        "span": "c. 3.3 million years ago",
+        "action": "numbers.counter { value: 700000, unit: 'years older than any tools known before, about', lat: 3.91, lon: 35.85 }",
+        "caption": "The tools are large and heavy.",
+        "source": "src-earth",
+        "consequence": false
+      },
+      {
+        "span": "2015",
+        "action": "pulse { lat: 3.91, lon: 35.85, radius_km: 150, label: 'Who made them?' }",
+        "caption": "They are older than our own genus as we know it. Nobody can say who made them.",
         "source": "src-stonybrook",
         "consequence": true
       }
@@ -155,6 +163,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

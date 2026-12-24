@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0166-roman-sack-of-epirus",
@@ -129,28 +129,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-166",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 167 BCE, Roman legions under Aemilius Paullus execute senatorial orders to sack seventy allied Epirote settlements in a single day.",
-        "source": "src-perseids-aemilius"
+        "span": "0168 BCE",
+        "action": "marker.pin { at: [40.37, 22.6], label: 'Pydna' }",
+        "caption": "Rome defeats King Perseus of Macedon. Some cities in Epirus had been on his side.",
+        "source": "src-perseids-aemilius",
+        "consequence": false
       },
       {
-        "span": "-166",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "Approximately 150,000 Molossian and Epirote inhabitants are enslaved and deported to Roman slave markets.",
+        "span": "0167 BCE",
+        "action": "numbers.counter { value: 70, unit: 'towns plundered in a single day', lat: 39.78, lon: 20.65 }",
+        "caption": "The Senate orders Aemilius Paullus to punish them. His legions strike everywhere at once.",
         "source": "src-perseids-aemilius",
+        "consequence": false
+      },
+      {
+        "span": "0167 BCE",
+        "action": "numbers.counter { value: 150000, unit: 'people enslaved, about', lat: 39.78, lon: 20.65 }",
+        "caption": "The soldiers take gold and silver, and almost all the people.",
+        "source": "src-perseids-aemilius",
+        "consequence": false
+      },
+      {
+        "span": "0167 BCE",
+        "action": "region.fill { lat: 39.7, lon: 20.7, radius_km: 70, label: 'Epirus' }",
+        "caption": "The land is left ruined.",
+        "source": "src-antoniadis2022",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Least sure of whether all seventy settlements were completely depopulated as literary sources claim, as recent excavations documented by Antoniadis and Pliakou indicate ceramic continuity at several sites.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:54:27.828Z",
   "changelog": [
     {
@@ -162,6 +177,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1274-mongol-invasions-of-japan",
@@ -120,26 +120,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1274-11-19",
-        "action": "numbers.counter { range: [16600, 40000] }",
-        "caption": "On 19 November 1274 a Mongol fleet landed at Hakata Bay; estimates of its army run from 16,600 to 40,000 men.",
-        "source": "src-whe-mongol-japan"
+        "action": "flow.arcs { from: [35.18, 128.57], to: [33.632, 130.373], labels: ['From Korea'] }",
+        "caption": "Kublai Khan sends a fleet to Japan. It lands in Hakata Bay but does not get far inland.",
+        "source": "src-whe-mongol-japan",
+        "consequence": false
+      },
+      {
+        "span": "1275",
+        "action": "marker.pin { at: [33.632, 130.3734], label: 'A wall' }",
+        "caption": "The Japanese build a wall along the bay.",
+        "source": "src-whe-mongol-japan",
+        "consequence": false
       },
       {
         "span": "1281-06-23",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The larger 1281 fleet attacked Hakata Bay on 23 June, against defences that included a wall built there in 1275.",
-        "source": "src-whe-mongol-japan"
+        "action": "flow.arcs { from: [35.18, 128.57, 29.87, 121.54], to: [33.632, 130.373], labels: ['Korea and China'] }",
+        "caption": "A much larger fleet comes from Korea and China.",
+        "source": "src-colorado-mongol",
+        "consequence": false
       },
       {
         "span": "1281-08-14",
-        "action": "region.fill { radius_km: 60 }",
-        "caption": "A typhoon on 14 August 1281 destroyed most of the fleet; Hakata then stayed on military alert until 1312.",
+        "action": "pulse { lat: 33.6, lon: 130, radius_km: 150, label: 'Typhoon' }",
+        "caption": "A typhoon destroys most of it.",
         "source": "src-whe-mongol-japan",
         "consequence": true
       }
@@ -156,9 +165,14 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:o-s36",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:32:42.729Z"
 }

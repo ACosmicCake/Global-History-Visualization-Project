@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0216-battle-of-cannae",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is the ancient village site per ToposText, used as a proxy for the battlefield. Day date rests on Dickinson only; Britannica gives just the year.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:37.737Z",
   "changelog": [
     {
@@ -127,24 +127,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-215",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 2 August 216 BCE, during the Second Punic War, Hannibal's Carthaginian and allied army surrounded and crushed a larger Roman army near Cannae in Apulia, southeastern Italy.",
-        "source": "src-dcc"
+        "span": "0216 BCE",
+        "action": "flow.arcs { from: [41.9, 12.5], to: [41.296, 16.152], labels: ['Roman army'] }",
+        "caption": "Hannibal of Carthage has invaded Italy. Rome sends a larger army against him.",
+        "source": "src-dcc",
+        "consequence": false
       },
       {
-        "span": "-215",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The battle became a model of the double-envelopment tactic.",
-        "source": "src-dcc",
+        "span": "0216 BCE",
+        "action": "marker.pin { at: [41.2964, 16.1515], label: 'Cannae' }",
+        "caption": "Near Cannae his army closes around the Romans on all sides.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "0216 BCE",
+        "action": "numbers.counter { value: 30000, unit: 'Roman dead, by modern estimates', lat: 41.3, lon: 16.15 }",
+        "caption": "Ancient writers give much higher numbers.",
+        "source": "src-topos",
+        "consequence": false
+      },
+      {
+        "span": "0216 BCE",
+        "action": "pulse { lat: 41.3, lon: 16.15, radius_km: 300, label: 'A model' }",
+        "caption": "Officers still study how it was done.",
+        "source": "src-brit",
         "consequence": true
       }
     ],

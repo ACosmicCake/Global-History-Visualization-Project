@@ -1,7 +1,7 @@
 {
   "id": "0751-battle-of-talas",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Least sure of the exact site (the river is pinned, not the field) and of army sizes: medievalists.net calls 100,000+ per side exaggerated and estimates 30,000-50,000; Qarluq loyalty differs between accounts. The paper-making legend was deliberately not claimed. Medievalists.net is class other; encyclopedia.com carries the non-other weight.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:24.799Z",
   "changelog": [
     {
@@ -136,23 +136,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "751",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "In 751 an Abbasid army under Ziyad ibn Salih defeated a Tang army led by Gao Xianzhi near Talas in Central Asia.",
-        "source": "src-medievalists-talas"
+        "span": "0751",
+        "action": "flow.arcs { from: [39.65, 66.97, 41.73, 82.95], to: [43.917, 70.5], labels: ['Talas'] }",
+        "caption": "Two empires meet in Central Asia: the Abbasids under Ziyad ibn Salih and the Tang under Gao Xianzhi.",
+        "source": "src-encyc-expansion-islam",
+        "consequence": false
       },
       {
-        "span": "751",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "Tang influence west of the Pamirs faded, though the An Lushan rebellion also drove the withdrawal.",
+        "span": "0751",
+        "action": "marker.pin { at: [43.9167, 70.5], label: 'Betrayed' }",
+        "caption": "The Abbasids win. Accounts say that Turkic allies of the Tang changed sides.",
+        "source": "src-medievalists-talas",
+        "consequence": false
+      },
+      {
+        "span": "0755",
+        "action": "pulse { lat: 41, lon: 76, radius_km: 900, label: 'China turns back' }",
+        "caption": "Tang power beyond the Pamirs fades. A great rebellion at home is another reason.",
         "source": "src-medievalists-talas",
         "consequence": true
       }

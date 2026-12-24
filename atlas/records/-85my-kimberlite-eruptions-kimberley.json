@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-85my-kimberlite-eruptions-kimberley",
@@ -111,7 +111,7 @@
   ],
   "reviewer_note": "Ages differ slightly between sources (84, 86, 84-87 Ma); other literature (not opened) cites ~90 or ~95 Ma. Pin is the Kimberley pipe in DMS converted to decimal; PorterGeo is a commercial reference publisher.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:47:00.338Z",
   "changelog": [
     {
@@ -123,23 +123,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-87000000",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Around 84 to 87 million years ago, during the Cretaceous, a cluster of kimberlite pipes erupted in the area of present Kimberley, South Africa.",
-        "source": "src-gia"
+        "span": "c. 87 million years ago",
+        "action": "marker.pin { at: [-28.7386, 24.7583], label: 'Kimberley' }",
+        "caption": "Melted rock from deep in the Earth breaks through in narrow pipes.",
+        "source": "src-porter",
+        "consequence": false
       },
       {
-        "span": "-84000000",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The pipes later became the Kimberley diamond mines, including the Big Hole.",
+        "span": "c. 85 million years ago",
+        "action": "pulse { lat: -28.74, lon: 24.76, radius_km: 20, label: 'Diamonds' }",
+        "caption": "It carries diamonds up with it. They are far older than the eruption.",
+        "source": "src-gia",
+        "consequence": false
+      },
+      {
+        "span": "1871",
+        "action": "marker.pin { at: [-28.7386, 24.7583], label: 'The Big Hole' }",
+        "caption": "Much later the pipes become the diamond mines of Kimberley.",
         "source": "src-gia",
         "consequence": true
       }

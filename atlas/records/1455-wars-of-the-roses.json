@@ -1,7 +1,7 @@
 {
   "id": "1455-wars-of-the-roses",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -106,7 +106,7 @@
   ],
   "reviewer_note": "Sources disagree on the end date: Britannica gives 1455–85 but notes some historians prefer 16 June 1487, which World History Encyclopedia uses. I used 1487 as end_year following the Wikidata lead and both sources. The name was coined later, so the labelling is retrospective. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, World History Encyclopedia; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:37.514Z",
   "changelog": [
     {
@@ -118,23 +118,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1455",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "A series of dynastic civil wars in England between the houses of Lancaster and York, both descended from Edward III.",
-        "source": "src-ref1"
+        "action": "marker.pin { at: [51.75, -0.34], label: 'St Albans' }",
+        "caption": "Two branches of the royal family fight for the crown of England: Lancaster and York.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1487",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Albans in 1455, they shook the nobility and ended with Henry Tudor's victory at Bosworth, after which his marriage united the two houses and began the Tudor line.",
+        "span": "1470",
+        "action": "region.fill { lat: 52.8, lon: -1.5, radius_km: 220, label: 'Thirty years' }",
+        "caption": "The wars go on for decades and shake the nobility.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1485",
+        "action": "marker.pin { at: [52.59, -1.41], label: 'Bosworth' }",
+        "caption": "Henry Tudor wins at Bosworth.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1486",
+        "action": "marker.pin { at: [51.5, -0.13], label: 'One house' }",
+        "caption": "He marries a daughter of York. The two houses are joined, and the Tudors rule.",
         "source": "src-ref1",
         "consequence": true
       }

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1449-tumu-crisis",
   "kind": "event",
   "title": "Tumu crisis (Ming defeat at Tumu Fortress)",
@@ -129,23 +129,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1449",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1449 the Oirat leader Esen invaded Ming China, and the Zhengtong Emperor, urged on by the eunuch Wang Zhen, led a large army out against him.",
-        "source": "src-ebsco"
+        "span": "1449-07",
+        "action": "flow.arcs { from: [47.2, 102.8], to: [40.38, 115.61], labels: ['Esen and the Oirats'] }",
+        "caption": "The Oirat leader Esen invades Ming China.",
+        "source": "src-tcg",
+        "consequence": false
       },
       {
-        "span": "1450",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The army was trapped and destroyed at Tumu Fortress and the emperor captured.",
+        "span": "1449-08",
+        "action": "flow.arcs { from: [39.9, 116.4], to: [40.38, 115.608], labels: ['The emperor marches'] }",
+        "caption": "The eunuch Wang Zhen urges the emperor to go out against him with a large army.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1449-09",
+        "action": "marker.pin { at: [40.38, 115.6075], label: 'Tumu' }",
+        "caption": "At Tumu the army is trapped and destroyed. The emperor is a prisoner.",
+        "source": "src-tcg",
+        "consequence": false
+      },
+      {
+        "span": "1449-10",
+        "action": "marker.pin { at: [39.9, 116.4], label: 'Beijing' }",
+        "caption": "The emperor's brother takes the throne. Yu Qian leads the defence of Beijing.",
         "source": "src-ebsco",
         "consequence": true
       }

@@ -1,11 +1,11 @@
 {
   "id": "-25my-formation-of-lake-baikal",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Formation of Lake Baikal",
   "summary": "Around twenty-five million years ago during the Late Oligocene, tectonic rifting tore open the Baikal Rift Zone across southern Siberia. Crustal subsidence created an immense continental graben that filled with freshwater, developing into Lake Baikal. As the deepest lake on Earth at 1,642 meters and holding one-fifth of the world's unfrozen surface freshwater, Baikal preserves a continuous twenty-five-million-year sedimentary climate archive and sustains an extraordinary ecosystem dominated by endemic species.",
@@ -131,20 +131,28 @@
   ],
   "reviewer_note": "Least sure of the exact onset date of open lacustrine conditions versus initial shallow wetland rifting, with estimates ranging between 30 and 20 Ma.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-25000000",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Around twenty-five million years ago during the Late Oligocene, tectonic rifting tore open the Baikal Rift Zone across southern Siberia.",
-        "source": "src-unesco-baikal"
+        "span": "c. 25 million years ago",
+        "action": "route.draw { points: [51.5, 104, 53.3, 108, 55.8, 109.9], labels: ['', 'Baikal Rift', ''] }",
+        "caption": "The crust of Asia tears open in southern Siberia. The ground sinks along the crack.",
+        "source": "src-usgs-baikal",
+        "consequence": false
       },
       {
-        "span": "-20000000",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Crustal subsidence created an immense continental graben that filled with freshwater, developing into Lake Baikal.",
+        "span": "c. 20 million years ago",
+        "action": "region.fill { lat: 53.3, lon: 108, radius_km: 250, label: 'The lake fills' }",
+        "caption": "Fresh water fills the long basin.",
+        "source": "src-unesco-baikal",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 1642, unit: 'metres deep', lat: 53.3, lon: 108 }",
+        "caption": "No lake is deeper. It holds a fifth of the world's fresh water that is not ice.",
         "source": "src-unesco-baikal",
         "consequence": true
       }
@@ -162,6 +170,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

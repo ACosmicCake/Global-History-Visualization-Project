@@ -1,7 +1,7 @@
 {
   "id": "-40ka-phlegraean-fields-caldera-eruption",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Least sure of the exact zero point of the ka ages and of where the vent lay: the 2001 study argues for fissures along Apennine faults, so the Campi Flegrei pin is regional (15 km). Giaccio et al. place the eruption in southern Italy via the label Campi Flegrei in their Figure 1; the pin rests on that caption and the Wikidata coordinate for the Phlegraean Fields.",
   "author": "historian-agent:o-s45",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:27:44.353Z",
   "changelog": [
     {
@@ -136,23 +136,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "37900 BCE",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "14 ka and described as the largest known volcanic event in the Mediterranean area.",
-        "source": "src-giaccio2017"
+        "span": "c. 40,000 years ago",
+        "action": "marker.pin { at: [40.827, 14.139], label: 'Phlegraean Fields' }",
+        "caption": "Near today’s Naples a huge volcano explodes. The Mediterranean knows no larger eruption.",
+        "source": "src-giaccio2017",
+        "consequence": false
       },
       {
-        "span": "37900 BCE",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The authors link it to the end of the Uluzzian and Proto-Aurignacian techno-complexes.",
+        "span": "c. 40,000 years ago",
+        "action": "region.fill { lat: 41, lon: 14.4, radius_km: 100, label: 'The Campanian Ignimbrite' }",
+        "caption": "Hot ash covers the land.",
+        "source": "src-devivo2001",
+        "consequence": false
+      },
+      {
+        "span": "c. 40,000 years ago",
+        "action": "pulse { lat: 41, lon: 16, radius_km: 1200, label: 'People change' }",
+        "caption": "About this time some ways of making stone tools end in Italy. The researchers see a link.",
         "source": "src-giaccio2017",
         "consequence": true
       }

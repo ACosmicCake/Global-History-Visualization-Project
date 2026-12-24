@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0480-battle-of-thermopylae",
@@ -149,7 +149,7 @@
   ],
   "reviewer_note": "Month is only 'August' or 'late summer'; Wikipedia gives a July-September window. Pin is the GeoNames pass point, a proxy for the battlefield.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:33.606Z",
   "changelog": [
     {
@@ -161,24 +161,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-479",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 480 BCE a small Greek force under the Spartan king Leonidas held the narrow pass of Thermopylae for three days against Xerxes' Persian army.",
-        "source": "src-britannica"
+        "span": "0480 BCE",
+        "action": "flow.arcs { from: [40.2, 26.4], to: [38.8, 22.533], labels: [\"Xerxes' army\"] }",
+        "caption": "King Xerxes of Persia marches into Greece.",
+        "source": "src-whe",
+        "consequence": false
       },
       {
-        "span": "-479",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "A mountain path let the Persians outflank them; Leonidas stayed behind with a rearguard that died, and the battle became a celebrated symbol of resistance against great odds.",
+        "span": "0480 BCE",
+        "action": "marker.pin { at: [38.8, 22.5333], label: 'Thermopylae' }",
+        "caption": "In a narrow pass a small Greek force under Leonidas of Sparta holds him for three days.",
         "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "pulse { lat: 38.79, lon: 22.5, radius_km: 8, label: 'A path in the mountains' }",
+        "caption": "The Persians find a way around. Leonidas and the rearguard stay and die.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "pulse { lat: 38.8, lon: 22.53, radius_km: 500, label: 'A symbol' }",
+        "caption": "Their stand is remembered as a fight against all odds.",
+        "source": "src-byu",
         "consequence": true
       }
     ],

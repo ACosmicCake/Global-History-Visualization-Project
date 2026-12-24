@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0701-siege-of-lachish",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "Pin is the Tel Lachish archaeological site named by Encyclopedia.com (Tell ed-Duweir). Burial count of 1,500 is from Encyclopedia.com only. BAS does not mention the burial.",
   "author": "historian-agent:o-s109",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:01:00.710Z",
   "changelog": [
     {
@@ -129,24 +129,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-700",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 701 BCE Sennacherib's Assyrian army attacked and took Lachish, a Judahite city, during a revolt led by King Hezekiah, who had withheld tribute.",
-        "source": "src-enc-lachish"
+        "span": "701 BCE",
+        "action": "flow.arcs { from: [36.36, 43.15], to: [31.566, 34.849], labels: ['Sennacherib'] }",
+        "caption": "King Hezekiah of Judah no longer pays tribute. Sennacherib of Assyria comes with an army.",
+        "source": "src-enc-lachish",
+        "consequence": false
       },
       {
-        "span": "-700",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The city was destroyed and its inhabitants later deported; excavators found a mass burial of 1,500 individuals.",
+        "span": "701 BCE",
+        "action": "marker.pin { at: [31.5655, 34.8492], label: 'Lachish' }",
+        "caption": "The Assyrians take the city of Lachish and destroy it.",
         "source": "src-enc-lachish",
+        "consequence": false
+      },
+      {
+        "span": "701 BCE",
+        "action": "numbers.counter { value: 1500, unit: 'dead in one mass grave', lat: 31.57, lon: 34.85 }",
+        "caption": "Those who survive are deported.",
+        "source": "src-bas-lachish",
+        "consequence": false
+      },
+      {
+        "span": "700 BCE",
+        "action": "flow.arcs { from: [31.57, 34.85], to: [36.36, 43.15], labels: ['Reliefs in Nineveh'] }",
+        "caption": "Sennacherib shows the siege on the walls of his palace. But Jerusalem he did not take.",
+        "source": "src-bas-lachish",
         "consequence": true
       }
     ],

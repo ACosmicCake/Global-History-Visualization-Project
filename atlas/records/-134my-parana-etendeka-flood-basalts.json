@@ -1,7 +1,7 @@
 {
   "id": "-134my-parana-etendeka-flood-basalts",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Least sure of the pin and the volume: the Wikidata point for Serra Geral is a mountain-range point, not the province centre, and the province also covers Namibia and Angola (about 3,000 km away), so 1000 km is a compromise. Area and volume figures are contested; Frank et al. replace older 1,200,000 km2 and 800,000 km3 numbers. The id says 134 Ma but Renne gives 135 ± 1 Ma.",
   "author": "historian-agent:o-s90",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:05:25.849Z",
   "changelog": [
     {
@@ -147,24 +147,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-135000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Paraná-Etendeka flood basalt province spans southern Brazil and neighbouring parts of South America and, across the later-opened South Atlantic, Namibia and Angola.",
-        "source": "src-renne"
+        "span": "c. 135 million years ago",
+        "action": "region.fill { lat: -24, lon: -52, radius_km: 800, label: 'Paraná' }",
+        "caption": "Lava floods the south of Brazil. South America and Africa are still joined.",
+        "source": "src-renne",
+        "consequence": false
       },
       {
-        "span": "-133000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Eruptions began about 135 ± 1 Ma, before seafloor spreading started, and lavas advanced from south to north over roughly 2 million years.",
+        "span": "c. 134 million years ago",
+        "action": "flow.arcs { from: [-31, -52], to: [-21, -48], labels: ['From south to north'] }",
+        "caption": "Over about two million years the lava spreads northwards.",
+        "source": "src-frank",
+        "consequence": false
+      },
+      {
+        "span": "c. 133 million years ago",
+        "action": "sites.show { at: [-24, -52, -20, 14], labels: ['Paraná, Brazil', 'Etendeka, Namibia'] }",
+        "caption": "Later the Atlantic opens in between. Today the lava lies on both sides of the ocean.",
         "source": "src-renne",
+        "consequence": false
+      },
+      {
+        "span": "c. 133 million years ago",
+        "action": "numbers.counter { value: 1.7, unit: 'million square kilometres, or more', lat: -24, lon: -52 }",
+        "caption": "It is one of the largest lava fields on land.",
+        "source": "src-frank",
         "consequence": true
       }
     ],

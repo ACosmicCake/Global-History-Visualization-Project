@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0322-lamian-war",
@@ -136,20 +136,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-322",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "In 323 BCE, allied Greek forces revolt following Alexander's death and besiege Antipater in the fortress of Lamia.",
-        "source": "src-livius-lamian"
+        "span": "0323 BCE",
+        "action": "marker.pin { at: [37.98, 23.73], label: 'Athens' }",
+        "caption": "Alexander the Great is dead. Athens and other Greek cities rise against Macedon.",
+        "source": "src-diodorus-18",
+        "consequence": false
       },
       {
-        "span": "-321",
-        "action": "pulse { radius_km: 75 }",
-        "caption": "Macedonian victory at Crannon ends the insurrection and forces Athens to accept an oligarchy restricting citizenship to wealthy property holders.",
+        "span": "0323 BCE",
+        "action": "marker.pin { at: [38.903, 22.4426], label: 'Lamia' }",
+        "caption": "They besiege the regent Antipater in Lamia.",
+        "source": "src-diodorus-18",
+        "consequence": false
+      },
+      {
+        "span": "0322 BCE",
+        "action": "sites.show { at: [36.83, 25.9, 39.5, 22.5], labels: ['Amorgos', 'Crannon'] }",
+        "caption": "Help comes from Macedon. The Greeks lose at sea near Amorgos and on land at Crannon.",
+        "source": "src-livius-lamian",
+        "consequence": false
+      },
+      {
+        "span": "0322 BCE",
+        "action": "numbers.counter { value: 2000, unit: 'drachmas needed to keep the vote', lat: 37.98, lon: 23.73 }",
+        "caption": "Antipater ends the democracy of Athens. Only those with enough property remain full citizens.",
         "source": "src-diodorus-18",
         "consequence": true
       }
@@ -157,7 +172,7 @@
   },
   "reviewer_note": "Least sure of the exact sequence and dates of the naval engagements at Amorgos and the Echinades that destroyed Athenian naval resistance prior to Crannon.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:54:27.512Z",
   "changelog": [
     {
@@ -169,6 +184,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }
