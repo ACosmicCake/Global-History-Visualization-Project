@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1825-java-war",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Death toll \"more than 200,000 Javanese\" (Encyclopedia.com) and \"as many as 200,000 ... in fighting or from indirect causes\" (OnWar) are older-style estimates, not demographic research. Encyclopedia.com also gives more than 8,000 European and 7,000 local soldiers dead, not in the summary. Pin is Yogyakarta; fighting ranged across Java.",
   "author": "historian-agent:o-s96",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:43.241Z",
   "changelog": [
     {
@@ -138,23 +138,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1825",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "The Java War began in 1825 when a Dutch road survey crossed the property of Prince Diponegoro of Yogyakarta, and troops sent against him destroyed Tegalrejo.",
-        "source": "src-encyc"
+        "action": "marker.pin { at: [-7.80046, 110.39128], label: 'Yogyakarta' }",
+        "caption": "The Dutch mark out a road across the land of Prince Diponegoro. Soldiers destroy his house at Tegalrejo.",
+        "source": "src-onwar",
+        "consequence": false
+      },
+      {
+        "span": "1827",
+        "action": "pulse { lat: -7.5, lon: 110.4, radius_km: 250, label: 'Java at war' }",
+        "caption": "He leads Java into war.",
+        "source": "src-onwar",
+        "consequence": false
+      },
+      {
+        "span": "1830-03-28",
+        "action": "marker.pin { at: [-7.47, 110.22], label: 'Magelang' }",
+        "caption": "In March 1830 he is captured at Magelang and sent into exile.",
+        "source": "src-encyc",
+        "consequence": false
       },
       {
         "span": "1830",
-        "action": "pulse { radius_km: 160 }",
-        "caption": "It ended in 1830 after he was captured at Magelang on 28 March and exiled.",
+        "action": "numbers.counter { value: 200000, unit: Javanese dead, over, lat: -7.5, lon: 110.4 }",
+        "caption": "The Dutch now rule all of Java.",
         "source": "src-encyc",
         "consequence": true
       }

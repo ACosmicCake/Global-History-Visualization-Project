@@ -1,7 +1,7 @@
 {
   "id": "1802-napoleonic-restoration-of-slavery",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -158,7 +158,7 @@
   ],
   "reviewer_note": "Two theatres combined in one pin; the formal Guadeloupe restoration decrees (dated later in 1802 or 1803 in some accounts) were not confirmed on an opened page. Slavery was never formally restored in Saint-Domingue.",
   "author": "historian-agent:o-s4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:40:35.109Z",
   "changelog": [
     {
@@ -170,24 +170,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1802",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "In winter 1801–02 Napoleon Bonaparte sent expeditions to restore the Caribbean plantation order, the largest under General Leclerc to Saint-Domingue.",
-        "source": "src-bnf"
+        "span": "1802-01",
+        "action": "flow.arcs { from: [48.39, -4.49], to: [19.75, -72.2, 16, -61.73], labels: ['Saint-Domingue', 'Guadeloupe'] }",
+        "caption": "Napoleon Bonaparte sends armies to bring back the old plantation order. The largest is under General Leclerc.",
+        "source": "src-clark",
+        "consequence": false
       },
       {
-        "span": "1802",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "A law of 20 May 1802 kept slavery where it had never ended, and slavery was gradually restored in Guadeloupe after Louis Delgrès's resistance.",
+        "span": "1802-05-20",
+        "action": "marker.pin { at: [48.857, 2.352], label: 'Law of 20 May' }",
+        "caption": "A law keeps slavery where it has never ended.",
         "source": "src-bnf",
+        "consequence": false
+      },
+      {
+        "span": "1802-05",
+        "action": "marker.pin { at: [16, -61.73], label: 'Basse-Terre' }",
+        "caption": "In Guadeloupe Louis Delgrès resists. He is defeated, and slavery returns.",
+        "source": "src-bnf",
+        "consequence": false
+      },
+      {
+        "span": "1804-01-01",
+        "action": "marker.pin { at: [19.75, -72.2], label: 'Haiti' }",
+        "caption": "In Saint-Domingue the French fail. The country becomes independent as Haiti.",
+        "source": "src-loc",
         "consequence": true
       }
     ],

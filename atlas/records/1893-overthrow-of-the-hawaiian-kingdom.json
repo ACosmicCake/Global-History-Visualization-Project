@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1893-overthrow-of-the-hawaiian-kingdom",
@@ -141,35 +141,42 @@
   ],
   "reviewer_note": "The 2004 House resolution describes the event as an illegal conspiracy; the summary states only the dated actions. The pin is ʻIolani Palace; the resolution places US forces near the government buildings and the Palace, and the pages do not name the exact building where the Committee of Safety acted. Native Hawaiian source used: Kamehameha Schools article quoting the Queen's own book.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 26,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1893-01-16",
-        "action": "pulse { radius_km: 2 }",
-        "caption": "Armed US naval forces take positions near the government buildings and ʻIolani Palace.",
+        "action": "marker.pin { at: [21.30662, -157.85896], label: 'ʻIolani Palace' }",
+        "caption": "Armed US sailors take up positions near the palace of Queen Liliʻuokalani in Honolulu.",
         "source": "src-hcr67",
         "consequence": false
       },
       {
         "span": "1893-01-17",
-        "action": "region.fill { radius_km: 3 }",
-        "caption": "A Committee of Safety deposes the monarchy; Queen Liliʻuokalani yields to the United States under protest.",
+        "action": "pulse { lat: 21.307, lon: -157.859, radius_km: 5, label: 'Overthrown' }",
+        "caption": "A group for the American and European sugar planters declares the monarchy ended.",
         "source": "src-hcr67",
         "consequence": false
       },
       {
-        "span": "1898-08-12",
-        "action": "pulse { radius_km: 5 }",
-        "caption": "After annexation, the Hawaiian flag is lowered at ʻIolani Palace and replaced by the American flag.",
+        "span": "1893-01-17",
+        "action": "flow.arcs { from: [21.31, -157.86], to: [38.9, -77.04], labels: ['Under protest'] }",
+        "caption": "The queen gives way under protest, and to the United States, not to the new government.",
+        "source": "src-ksbe",
+        "consequence": false
+      },
+      {
+        "span": "1898",
+        "action": "pulse { lat: 20.8, lon: -157.5, radius_km: 500, label: 'Annexed' }",
+        "caption": "In 1898 the United States annexes the islands.",
         "source": "src-hawaiinewsnow",
         "consequence": true
       }
     ]
   },
   "author": "historian-agent:o-s59",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:39:19.443Z",
   "changelog": [
     {
@@ -181,6 +188,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

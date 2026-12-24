@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1578-third-dalai-lama-altan-khan",
@@ -128,36 +128,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1578",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "Summer 1578: Altan Khan, ruler of the Tumed Mongols, and the Tibetan teacher Sonam Gyatso meet at Kokonur.",
-        "source": "src-ebsco-dl",
+        "action": "flow.arcs { from: [40.84, 111.75, 29.66, 91.13], to: [37, 100], labels: ['Altan Khan and Sonam Gyatso'] }",
+        "caption": "In summer 1578 a ruler of the Mongols and a teacher from Tibet travel to meet each other.",
+        "source": "src-thf-mongol",
         "consequence": false
       },
       {
         "span": "1578",
-        "action": "region.fill { radius_km: 80 }",
-        "caption": "Altan Khan gives him the title Dalai Lama; they renew a patron and priest bond like Khubilai Khan's with Pakpa.",
+        "action": "marker.pin { at: [37, 100], label: 'Kokonur' }",
+        "caption": "At the lake of Kokonur Altan Khan gives Sonam Gyatso the title Dalai Lama.",
         "source": "src-tol-sg",
         "consequence": false
       },
       {
-        "span": "1578",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Consequence: Gelug Buddhism spreads among the Mongols, and the Dalai Lama becomes a lasting office.",
+        "span": "1579",
+        "action": "pulse { lat: 30, lon: 91, radius_km: 500, label: 'The third' }",
+        "caption": "Two earlier teachers later receive the title too. So Sonam Gyatso counts as the third.",
         "source": "src-ebsco-dl",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "pulse { lat: 45, lon: 105, radius_km: 1000, label: 'Among the Mongols' }",
+        "caption": "His school, the Gelug, spreads widely among the Mongols.",
+        "source": "src-tol-sg",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Exact meeting site is not fixed on the pages read: the Tibet Heritage Fund page says Kokonur lake, EBSCO only Altan's court and summer 1578. The pin is the lake, rounded by Wikidata. The Tricycle text reprints the Treasury of Lives biography; the original site returned 403.",
   "author": "historian-agent:o-s12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -168,6 +175,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T04:54:54.696Z"

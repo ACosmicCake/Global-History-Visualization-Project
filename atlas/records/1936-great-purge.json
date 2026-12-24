@@ -1,7 +1,7 @@
 {
   "id": "1936-great-purge",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Death totals are debated, so the summary gives no exact figure. The pin is Moscow as a proxy, because the terror covered the whole Soviet Union.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:49:22.499Z",
   "changelog": [
     {
@@ -136,24 +136,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1936",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "From 1936 to 1938 Joseph Stalin conducted a campaign of terror against Soviet citizens, reaching its peak in 1937 and 1938.",
-        "source": "src-hoover"
+        "action": "marker.pin { at: [55.75204, 37.61781], label: 'Moscow' }",
+        "caption": "Stalin puts old Bolsheviks on trial for show.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1937",
+        "action": "pulse { lat: 55.752, lon: 37.618, radius_km: 900, label: 'Lists of names' }",
+        "caption": "In 1937 and 1938 the terror is at its worst. The Politburo itself signs lists of people to be shot.",
+        "source": "src-hoover",
+        "consequence": false
       },
       {
         "span": "1938",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Millions of innocent people were sent to labor camps or killed in prison.",
+        "action": "flow.arcs { from: [55.75, 37.62], to: [67.5, 64, 62.5, 152, 50, 73], labels: ['', 'Camps', ''] }",
+        "caption": "Millions of innocent people are sent to labour camps or killed.",
         "source": "src-hoover",
+        "consequence": false
+      },
+      {
+        "span": "1939",
+        "action": "pulse { lat: 56, lon: 60, radius_km: 3000, label: 'Stalin alone' }",
+        "caption": "When it dies down in 1939, no one is left who could oppose him.",
+        "source": "src-loc",
         "consequence": true
       }
     ],

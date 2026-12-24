@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1591-battle-of-tondibi",
@@ -125,23 +125,31 @@
   ],
   "reviewer_note": "Least sure of the battle day (not stated on opened pages) and of the site: GeoNames Tondibi is a village whose distance from Gao roughly fits the 56 km in the EBSCO page.",
   "author": "historian-agent:o-s34",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "March 1591",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "Moroccan musket-armed troops defeated the larger Songhai army at Tondibi.",
-        "source": "src-ebsco-songhai-fall"
+        "span": "1591",
+        "action": "flow.arcs { from: [31.63, -8], to: [16.653, -0.228], labels: ['Moroccan army'] }",
+        "caption": "An army from Morocco under Djudar Pasha marches against Songhai.",
+        "source": "src-adf-tondibi",
+        "consequence": false
       },
       {
-        "span": "1591",
-        "action": "region.fill { radius_km: 300 }",
-        "caption": "Morocco then captured Gao, Timbuktu and Djenne, and the Songhai Empire is considered to have ended.",
-        "source": "src-adf-tondibi",
+        "span": "1591-03",
+        "action": "marker.pin { at: [16.6531, -0.2281], label: 'Tondibi' }",
+        "caption": "The army of Askia Ishak II is larger, but has spears and bows. The Moroccans have guns, and win.",
+        "source": "src-ebsco-songhai-fall",
+        "consequence": false
+      },
+      {
+        "span": "1591-04",
+        "action": "sites.show { at: [16.27, -0.05, 16.77, -3.01, 13.91, -4.56], labels: ['Gao', 'Timbuktu', 'Djenné'] }",
+        "caption": "They take Gao, then Timbuktu and Djenné. This is seen as the end of the Songhai Empire.",
+        "source": "src-ebsco-songhai-fall",
         "consequence": true
       }
     ]
@@ -157,6 +165,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

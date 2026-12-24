@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1904-herero-and-nama-genocide",
@@ -119,28 +119,37 @@
   ],
   "reviewer_note": "Least sure of: historical_name wording and the pin (Okahandja is the uprising site named by both sources, not the whole territory); sources differ on the date of the extermination order (2 vs 3 October 1904), so none is used.",
   "author": "historian-agent:o-s57",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 26,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1904-01-12",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "The Herero rebelled, attacking a German garrison at Okahandja.",
-        "source": "src-mhm-herero"
+        "span": "1904-01",
+        "action": "marker.pin { at: [-21.97923, 16.91282], label: 'Okahandja' }",
+        "caption": "In German Southwest Africa the Herero rise against the colonial power.",
+        "source": "src-aj-herero",
+        "consequence": false
       },
       {
-        "span": "1904-08-11",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "At the Battle of Waterberg German soldiers surrounded the Herero.",
-        "source": "src-mhm-herero"
+        "span": "1904-08",
+        "action": "marker.pin { at: [-20.5, 17.25], label: 'Waterberg' }",
+        "caption": "At the Waterberg German troops surround them.",
+        "source": "src-aj-herero",
+        "consequence": false
+      },
+      {
+        "span": "1908",
+        "action": "chart.bars { labels: ['Herero', 'Nama'], values: [80, 50], unit: % killed (Herero: more than), lat: -22, lon: 18 }",
+        "caption": "By 1908 most of the Herero and half of the Nama are dead.",
+        "source": "src-mhm-herero",
+        "consequence": false
       },
       {
         "span": "2021-05",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "In May 2021 the German government formally recognised what happened as genocide.",
+        "action": "marker.pin { at: [52.52, 13.4], label: 'Berlin' }",
+        "caption": "In 2021 Germany recognizes this as genocide.",
         "source": "src-aj-herero",
         "consequence": true
       }
@@ -157,6 +166,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

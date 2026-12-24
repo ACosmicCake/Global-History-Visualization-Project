@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1930-first-fifa-world-cup",
@@ -171,28 +171,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
+        "span": "1928",
+        "action": "marker.pin { at: [52.37, 4.9], label: 'Amsterdam' }",
+        "caption": "Jules Rimet, president of FIFA, wants a world cup of football. In 1928 it is decided.",
+        "source": "src-fifa-rimet",
+        "consequence": false
+      },
+      {
         "span": "1930-07-13",
-        "action": "pulse { radius_km: 12 }",
-        "caption": "First World Cup matches open simultaneously in Montevideo; France and the United States win.",
+        "action": "flow.arcs { from: [48.86, 2.35, 40.71, -74, -34.6, -58.4, -12.05, -77.04], to: [-34.894, -56.153], labels: ['13 teams'] }",
+        "caption": "In July 1930 thirteen teams play in Uruguay. Many countries of Europe stay at home.",
         "source": "src-rsssf",
         "consequence": false
       },
       {
         "span": "1930-07-18",
-        "action": "pulse { radius_km: 8 }",
-        "caption": "Estadio Centenario inaugurates on Uruguay's constitutional centenary holiday; hosts beat Peru 1–0.",
+        "action": "marker.pin { at: [-34.89417, -56.1528], label: 'Estadio Centenario' }",
+        "caption": "All games are in Montevideo. The new stadium opens a hundred years after the first constitution.",
         "source": "src-centenario",
         "consequence": false
       },
       {
         "span": "1930-07-30",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "Uruguay beat Argentina 4–2 in the final, making the hosts football's first world champions.",
+        "action": "chart.bars { labels: ['Uruguay', 'Argentina'], values: [4, 2], unit: goals in the final, lat: -34.89, lon: -56.15 }",
+        "caption": "Uruguay beats Argentina and is the first world champion.",
         "source": "src-fifa-final",
         "consequence": true
       }
@@ -200,7 +207,7 @@
   },
   "reviewer_note": "Coordinator review 2026-11-02: removed team counts by continent, which no opened source gives. Corrected 'most games at the Centenario'. Removed a publisher's book listing used as a source.",
   "author": "historian-agent:oss-xiaomi-mimo-v2.6-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-11-02",
@@ -211,6 +218,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-11-02T16:56:09.502Z"

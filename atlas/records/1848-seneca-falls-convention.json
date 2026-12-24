@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1848-seneca-falls-convention",
@@ -118,22 +118,37 @@
   ],
   "reviewer_note": "Least sure of: nothing material; the NPS page gives about 300 attendees and the year, GovInfo gives the dates and the signer count.",
   "author": "historian-agent:o-s57",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 22,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1848-07-19",
-        "action": "pulse { radius_km: 5 }",
-        "caption": "The convention opened at the Wesleyan Chapel in Seneca Falls, planned by five women.",
-        "source": "src-govinfo-seneca"
+        "action": "marker.pin { at: [42.91078, -76.79969], label: 'Seneca Falls' }",
+        "caption": "Five women have called a meeting on the rights of women. About 300 people come.",
+        "source": "src-nps-seneca",
+        "consequence": false
+      },
+      {
+        "span": "1848-07-20",
+        "action": "numbers.counter { value: 16, unit: complaints, lat: 42.91, lon: -76.8 }",
+        "caption": "They hear a Declaration of Sentiments. It lists the wrongs done to women.",
+        "source": "src-govinfo-seneca",
+        "consequence": false
+      },
+      {
+        "span": "1848-07-20",
+        "action": "numbers.counter { value: 100, unit: people sign, lat: 42.91, lon: -76.8 }",
+        "caption": "So many put their names to it.",
+        "source": "src-nps-seneca",
+        "consequence": false
       },
       {
         "span": "1920",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "GovInfo says the convention laid the foundation for the Nineteenth Amendment, which granted women the vote in 1920.",
+        "action": "pulse { lat: 39, lon: -97, radius_km: 2000, label: 'The vote' }",
+        "caption": "In 1920 women in the United States win the right to vote.",
         "source": "src-govinfo-seneca",
         "consequence": true
       }
@@ -150,6 +165,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

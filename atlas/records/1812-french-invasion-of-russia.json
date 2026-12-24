@@ -1,7 +1,7 @@
 {
   "id": "1812-french-invasion-of-russia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -99,7 +99,7 @@
   ],
   "reviewer_note": "Sources cover mainly the retreat; neither gives the June invasion date, so the start is only the year 1812. The second source is a disease study that only supports the disease claim. Casualty figures are estimates. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, Oxford University Press; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:45.709Z",
   "changelog": [
     {
@@ -111,23 +111,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1812",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Napoleon's Grande Armée entered Russia in 1812 and retreated from Moscow from 19 October.",
-        "source": "src-ref1"
+        "span": "1812-06",
+        "action": "route.draw { points: [54.9, 23.9, 54.69, 25.28, 55.19, 30.2, 54.78, 32.05, 55.52, 35.82, 55.75, 37.62], labels: ['Niemen', '', '', '', '', 'Moscow'] }",
+        "caption": "Napoleon leads his Grande Armée into Russia. It reaches Moscow.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1812",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Cold, disease and fighting destroyed it; an estimated 612,000 combatants entered and only 112,000 returned.",
+        "span": "1812-10-19",
+        "action": "flow.arcs { from: [55.75, 37.62], to: [54.33, 28.5, 54.69, 25.28], labels: ['', 'Retreat'] }",
+        "caption": "On 19 October the retreat begins. Cold, disease and fighting destroy the army.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1812-12",
+        "action": "chart.bars { labels: ['Went in', 'Came back'], values: [612000, 112000], unit: soldiers (about), lat: 54.9, lon: 28 }",
+        "caption": "Most of the soldiers never return.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1813",
+        "action": "marker.pin { at: [52.52, 13.4], label: 'Prussia' }",
+        "caption": "France is weak now. In 1813 Prussia changes sides.",
         "source": "src-ref1",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1864-paraguayan-war",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Start date varies (Nov 1864 vs 1864/65). Pin is Asunción as a proxy; coordinate source is a low-grade aggregator. Cerro Corá death is on Encyclopedia.com; not placed as separate pin.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:02.279Z",
   "changelog": [
     {
@@ -144,23 +144,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1864",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "A long war in which Paraguay fought Argentina, Brazil and Uruguay, from November 1864 to March 1870.",
-        "source": "src-encyc"
+        "span": "1864-11",
+        "action": "sites.show { at: [-25.28, -57.59, -34.6, -58.38, -22.91, -43.2, -34.9, -56.16], labels: ['Paraguay', 'Argentina', 'Brazil', 'Uruguay'], style: seat }",
+        "caption": "Paraguay goes to war, in the end against three neighbours at once.",
+        "source": "src-brit",
+        "consequence": false
+      },
+      {
+        "span": "1868",
+        "action": "pulse { lat: -26, lon: -57.5, radius_km: 350, label: 'Paraguay' }",
+        "caption": "The war lasts more than five years.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1870-03-01",
+        "action": "marker.pin { at: [-22.63, -56.02], label: 'Cerro Corá' }",
+        "caption": "Brazilian horsemen kill the president, Francisco Solano López. The war is over.",
+        "source": "src-brown",
+        "consequence": false
       },
       {
         "span": "1870",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "It ended in Paraguay's defeat: Francisco Solano López was killed by Brazilian cavalry at Cerro Corá on 1 March 1870, though Paraguay stayed independent.",
+        "action": "pulse { lat: -25.28, lon: -57.59, radius_km: 400, label: 'Beaten, but independent' }",
+        "caption": "Paraguay is defeated but remains a country.",
         "source": "src-encyc",
         "consequence": true
       }

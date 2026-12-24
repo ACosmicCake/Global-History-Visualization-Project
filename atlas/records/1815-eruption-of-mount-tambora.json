@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Describes a volcanic disaster with large loss of life. Death-toll figures vary widely between sources and are given here as attributed ranges, not settled counts.",
   "author": "historian-agent:o-s58",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1815-eruption-of-mount-tambora",
   "kind": "event",
   "title": "Eruption of Mount Tambora",
@@ -145,26 +145,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1815-04-10",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Tambora on Sumbawa reached its climax around 10 April 1815, rated VEI 7.",
-        "source": "src-noaa-tambora"
+        "action": "marker.pin { at: [-8.24528, 117.99278], label: 'Tambora' }",
+        "caption": "On the island of Sumbawa a volcano explodes. The climax comes around 10 April.",
+        "source": "src-volcanodb-tambora",
+        "consequence": false
       },
       {
-        "span": "1815-04",
-        "action": "numbers.counter { range: [11000, 71000] }",
-        "caption": "Death tolls differ by source: NOAA gives 11,000 from pyroclastic flows; Munich Re cites some 71,000 directly.",
-        "source": "src-munich-tambora"
+        "span": "1815-04-11",
+        "action": "numbers.counter { value: 11000, unit: people killed by the hot flows, says NOAA, lat: -8.25, lon: 118 }",
+        "caption": "Another count gives 71,000.",
+        "source": "src-munich-tambora",
+        "consequence": false
+      },
+      {
+        "span": "1815-12",
+        "action": "pulse { lat: -8.3, lon: 117.5, radius_km: 300, label: 'Hunger' }",
+        "caption": "Food runs out. NOAA thinks that more than 100,000 people die of it.",
+        "source": "src-noaa-tambora",
+        "consequence": false
       },
       {
         "span": "1816",
-        "action": "region.fill { radius_km: 2000 }",
-        "caption": "The following year became known as the Year Without a Summer, with Northern Hemisphere temperatures falling.",
+        "action": "pulse { lat: 48, lon: -20, radius_km: 5000, label: 'Year Without a Summer' }",
+        "caption": "The Northern Hemisphere grows colder.",
         "source": "src-noaa-tambora",
         "consequence": true
       }
@@ -182,6 +191,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

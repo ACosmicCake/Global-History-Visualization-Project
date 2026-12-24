@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1815-battle-of-waterloo",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Pin is the Lion's Mound monument from a tourism site (proxy for the battlefield); a better gazetteer/heritage coordinate would help. Smithsonian is journalism, not scholarly.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:37.755Z",
   "changelog": [
     {
@@ -125,24 +125,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1815",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 18 June 1815 Napoleon's French army fought a coalition led by Wellington and Blücher near Brussels and was defeated.",
-        "source": "src-nam"
+        "span": "1815-06-18",
+        "action": "flow.arcs { from: [48.86, 2.35], to: [50.678, 4.405], labels: ['Napoleon'] }",
+        "caption": "Napoleon has taken power again. He marches against the armies in Belgium.",
+        "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1815-06-18",
+        "action": "marker.pin { at: [50.67846, 4.40482], label: 'Waterloo' }",
+        "caption": "Near Brussels Wellington holds him off until Blücher comes with his army. Napoleon is beaten.",
+        "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1815-07-07",
+        "action": "marker.pin { at: [48.857, 2.352], label: 'Paris' }",
+        "caption": "On 7 July the Allies enter Paris. He has to give up his throne.",
+        "source": "src-smith",
+        "consequence": false
       },
       {
         "span": "1815",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The battle ended Napoleon's imperial power; he was forced to abdicate when the Allies entered Paris on 7 July.",
-        "source": "src-nam",
+        "action": "numbers.counter { value: 23, unit: years of war end, lat: 49, lon: 4 }",
+        "caption": "A long time of wars is over.",
+        "source": "src-smith",
         "consequence": true
       }
     ],

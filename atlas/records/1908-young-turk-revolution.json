@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s104",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1908-young-turk-revolution",
   "kind": "event",
   "title": "Young Turk Revolution",
@@ -148,24 +148,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1908-07-03",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In July 1908 army officers backing the Committee of Union and Progress rose in Macedonia, led at first by Major Ahmed Niyazi.",
-        "source": "src-ebsco-youngturks"
+        "action": "marker.pin { at: [41.09, 20.8], label: 'Ahmed Niyazi' }",
+        "caption": "In Macedonia army officers led by Major Ahmed Niyazi rise against the sultan.",
+        "source": "src-ebsco-youngturks",
+        "consequence": false
       },
       {
-        "span": "1908",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The revolution opened the Second Constitutional Period of the Ottoman Empire.",
-        "source": "src-ebsco-youngturks",
+        "span": "1908-07",
+        "action": "flow.arcs { from: [41.09, 20.8, 40.64, 22.94], to: [41.01, 28.96], labels: ['Demand for a constitution'] }",
+        "caption": "They belong to the Committee of Union and Progress and want the constitution of 1876 back.",
+        "source": "src-imperialottoman-yt",
+        "consequence": false
+      },
+      {
+        "span": "1908-07-24",
+        "action": "marker.pin { at: [41.01, 28.96028], label: 'Constantinople' }",
+        "caption": "On 24 July Sultan Abdulhamid II gives in and agrees to elections.",
+        "source": "src-camb-secondconst",
         "consequence": true
       }
     ],

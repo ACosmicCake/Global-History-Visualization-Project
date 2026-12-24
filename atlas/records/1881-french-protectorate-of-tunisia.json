@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1881-french-protectorate-of-tunisia",
@@ -145,7 +145,7 @@
   ],
   "reviewer_note": "Pin is Tunis (capital, a proxy), not Bardo or La Marsa where treaties were signed. End year 1956 comes only from a State Dept section heading. Springer abstract also gave these dates but spotcheck could not verify it, so dropped.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:20.839Z",
   "changelog": [
     {
@@ -157,24 +157,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1881",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "France established control over Tunisia by the Treaty of Bardo, signed 12 May 1881, after growing political and economic influence there.",
-        "source": "src-histstate"
+        "span": "1881-05-12",
+        "action": "flow.arcs { from: [48.86, 2.35], to: [36.819, 10.166], labels: ['Treaty of Bardo'] }",
+        "caption": "France has long gained influence in Tunis. In 1881 it makes the bey sign a treaty.",
+        "source": "src-histstate",
+        "consequence": false
+      },
+      {
+        "span": "1883-06-08",
+        "action": "marker.pin { at: [36.88, 10.32], label: 'La Marsa' }",
+        "caption": "A second treaty in 1883 says it openly: Tunisia is a French protectorate.",
+        "source": "src-fanack",
+        "consequence": false
       },
       {
         "span": "1956",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The La Marsa Convention of 8 June 1883 stated outright that Tunisia was a French protectorate and ended Tunisian power to conduct foreign diplomacy.",
-        "source": "src-histstate",
+        "action": "pulse { lat: 34, lon: 9.5, radius_km: 350, label: 'Until 1956' }",
+        "caption": "It lasts until 1956.",
+        "source": "src-fanack",
         "consequence": true
       }
     ],

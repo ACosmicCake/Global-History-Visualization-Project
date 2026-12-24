@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1887-rinderpest-panzootic-africa",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Sources differ in detail (OSU: Italian forces brought infected cattle; Queen's: Indian cattle). Claim that most cattle across the continent died is not directly verified; only the 95% Ethiopian figure from one source. Coordinate source is weak.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:21.125Z",
   "changelog": [
     {
@@ -132,23 +132,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1887",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Rinderpest entered Africa in 1887 at Massawa, carried by infected cattle brought for the Italian army.",
-        "source": "src-osu"
+        "action": "marker.pin { at: [15.608, 39.4746], label: 'Massawa' }",
+        "caption": "Cattle brought for the Italian army carry a deadly cattle disease to the Red Sea coast.",
+        "source": "src-osu",
+        "consequence": false
+      },
+      {
+        "span": "1888",
+        "action": "numbers.counter { value: 95, unit: per cent of the cattle of Ethiopia dead, says one source, lat: 9, lon: 39 }",
+        "caption": "People starve.",
+        "source": "src-queens",
+        "consequence": false
+      },
+      {
+        "span": "1896",
+        "action": "flow.arcs { from: [15.61, 39.47], to: [-17.9, 25.85], labels: ['Zambezi'] }",
+        "caption": "By 1896 it has reached the Zambezi.",
+        "source": "src-osu",
+        "consequence": false
       },
       {
         "span": "1897",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It then spread across the continent, reaching the Zambezi by 1896 and Cape Colony and German Southwest Africa in 1897.",
+        "action": "flow.arcs { from: [-17.9, 25.85], to: [-31, 23, -22.57, 17.08], labels: ['Cape Colony', 'German Southwest Africa'] }",
+        "caption": "In 1897 it is in the south of the continent.",
         "source": "src-osu",
         "consequence": true
       }

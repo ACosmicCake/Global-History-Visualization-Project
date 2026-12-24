@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s28",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1893-new-zealand-womens-suffrage",
   "kind": "event",
   "title": "New Zealand women's suffrage",
@@ -125,24 +125,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1893",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "On 19 September 1893 the Governor signed New Zealand's Electoral Act, giving adult women the right to vote in parliamentary elections, the first in a self-governing country.",
-        "source": "src-women-govt"
+        "span": "1893-09-19",
+        "action": "marker.pin { at: [-41.28, 174.78], label: 'Wellington' }",
+        "caption": "The governor signs a new Electoral Act. Women may vote for parliament.",
+        "source": "src-women-govt",
+        "consequence": false
       },
       {
-        "span": "1893",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Women voted for the first time in the general election of 28 November 1893.",
+        "span": "1893-09-19",
+        "action": "pulse { lat: -41.2, lon: 173, radius_km: 900, label: 'First in the world' }",
+        "caption": "No other country that governs itself has gone so far. Māori women may vote too.",
         "source": "src-women-govt",
+        "consequence": false
+      },
+      {
+        "span": "1893-11-28",
+        "action": "pulse { lat: -41.2, lon: 173, radius_km: 700, label: 'They vote' }",
+        "caption": "On 28 November they vote for the first time.",
+        "source": "src-digitalnz",
         "consequence": true
       }
     ],

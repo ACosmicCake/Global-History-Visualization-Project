@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1853-crimean-war",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Start year 1853 vs 1854 differs by source; Sevastopol's fall is 8 Sept (NAM) vs 2 Sept 1855 (IEU), so summary says only September 1855. Pin is a proxy; fighting also occurred elsewhere.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T00:04:39.844Z",
   "changelog": [
     {
@@ -135,24 +135,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1853",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "War in which Russia fought Turkey and its allies Britain, France and Sardinia-Piedmont.",
-        "source": "src-nam"
+        "action": "sites.show { at: [47.02, 28.84, 44.43, 26.1], labels: ['Moldavia', 'Wallachia'] }",
+        "caption": "Russia marches into two lands on the Danube. Turkey goes to war, and Britain and France join it.",
+        "source": "src-nam",
+        "consequence": false
       },
       {
-        "span": "1856",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It began with Russia's occupation of Moldavia and Wallachia in 1853.",
+        "span": "1854-09",
+        "action": "flow.arcs { from: [41.01, 28.98], to: [45.05, 33.4], labels: ['Allied landing'] }",
+        "caption": "In September 1854 the allies land in the Crimea.",
         "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1855-09",
+        "action": "marker.pin { at: [44.6172, 33.4941], label: 'Sevastopol' }",
+        "caption": "They besiege Sevastopol for a year. Then Russia gives it up.",
+        "source": "src-ieu",
+        "consequence": false
+      },
+      {
+        "span": "1856-03-30",
+        "action": "pulse { lat: 43.3, lon: 34.5, radius_km: 500, label: 'Black Sea' }",
+        "caption": "By the Treaty of Paris no warships may sail on the Black Sea.",
+        "source": "src-ieu",
         "consequence": true
       }
     ],

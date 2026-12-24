@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1755-lisbon-earthquake",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Sources disagree on magnitude (8.7 vs 8.5) and I left it out; the pin is Lisbon city, not the offshore epicentre. Only two non-coordinate publishers.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:44:39.783Z",
   "changelog": [
     {
@@ -127,24 +127,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1755",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "On the morning of 1 November 1755, All Saints' Day, a major earthquake with an Atlantic epicentre struck Lisbon.",
-        "source": "src-earth"
+        "span": "1755-11-01",
+        "action": "pulse { lat: 36.5, lon: -10, radius_km: 250, label: 'Under the Atlantic' }",
+        "caption": "On the morning of All Saints’ Day the sea floor off Portugal breaks.",
+        "source": "src-earth",
+        "consequence": false
       },
       {
-        "span": "1755",
-        "action": "pulse { radius_km: 320 }",
-        "caption": "Damage spread across Portugal's coast and North Africa.",
+        "span": "1755-11-01",
+        "action": "marker.pin { at: [38.7251, -9.1498], label: 'Lisbon' }",
+        "caption": "Lisbon falls down. Then fire breaks out, and a great wave comes in from the sea.",
         "source": "src-earth",
+        "consequence": false
+      },
+      {
+        "span": "1755-11-01",
+        "action": "flow.arcs { from: [36.5, -10], to: [37.02, -7.93, 35.78, -5.8, 33.6, -7.6], labels: ['Coast of Portugal', '', 'North Africa'] }",
+        "caption": "The coast of Portugal and North Africa are hit as well.",
+        "source": "src-earth",
+        "consequence": false
+      },
+      {
+        "span": "1756",
+        "action": "pulse { lat: 48, lon: 2, radius_km: 1300, label: 'Why?' }",
+        "caption": "Thinkers across Europe argue about it. The scientific study of earthquakes begins.",
+        "source": "src-rcc",
         "consequence": true
       }
     ],

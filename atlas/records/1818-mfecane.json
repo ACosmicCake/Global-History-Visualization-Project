@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1818-mfecane",
@@ -122,30 +122,37 @@
   ],
   "reviewer_note": "Least sure: casualties. Neither page names who produced its figures; SAHO calls the 1-2 million \"traditional estimates\" now considered exaggerated, EBSCO says \"hundreds of thousands\" killed and some estimates reach 1-2 million. Both are reported as the publishers' own statements, not consensus. Point is a province centre; the area is much larger. Start 1815 follows SAHO only.",
   "author": "historian-agent:o-s74",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1818",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "The Ndwandwe army defeats the Mthethwa, leaving two main kingdoms in rivalry with Shaka's growing Zulu state.",
-        "source": "src-ebsco-mfecane",
-        "consequence": false
-      },
-      {
-        "span": "1815-1840",
-        "action": "region.fill { radius_km: 500 }",
-        "caption": "Warfare and forced migration spread across southern Africa, folding many smaller groups into larger kingdoms.",
+        "span": "1815",
+        "action": "pulse { lat: -28.5, lon: 31.5, radius_km: 250, label: 'Drought and crowding' }",
+        "caption": "In southeastern Africa there is drought, and too many people share the land.",
         "source": "src-saho-mfecane",
         "consequence": false
       },
       {
-        "span": "1815-1840",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Historians dispute the toll: SAHO says much apparent depopulation was flight and migration rather than mass death.",
+        "span": "1818",
+        "action": "marker.pin { at: [-28.6, 31.4], label: 'Zulu' }",
+        "caption": "The Ndwandwe defeat the Mthethwa. The Zulu kingdom of Shaka grows strong.",
+        "source": "src-ebsco-mfecane",
+        "consequence": false
+      },
+      {
+        "span": "1825",
+        "action": "flow.arcs { from: [-28.6, 31.4], to: [-29.3, 27.5, -26, 28, -19.5, 29, -24, 33], labels: ['', '', 'People flee', ''] }",
+        "caption": "War drives people far across southern Africa. New kingdoms form.",
+        "source": "src-saho-mfecane",
+        "consequence": false
+      },
+      {
+        "span": "1840",
+        "action": "pulse { lat: -27, lon: 29, radius_km: 900, label: 'How many died?' }",
+        "caption": "Older books say one to two million dead. Historians now think that is too high. Many had moved away.",
         "source": "src-saho-mfecane",
         "consequence": true
       }
@@ -161,6 +168,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T13:56:59.395Z"

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1940-battle-of-france",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Pin is Paris as a proxy for a multi-country campaign. End date uses the armistice (22 June); the 25 June ceasefire date was not checked on an opened source.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:18.444Z",
   "changelog": [
     {
@@ -140,24 +140,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1940",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Germany attacked the Low Countries and France on 10 May 1940.",
-        "source": "src-ushmm"
+        "span": "1940-05-10",
+        "action": "flow.arcs { from: [50.94, 6.96], to: [52.1, 5, 50.85, 4.35, 49.7, 4.95], labels: ['Netherlands', 'Belgium', 'France'] }",
+        "caption": "Germany attacks the Netherlands, Belgium and France.",
+        "source": "src-ushmm",
+        "consequence": false
       },
       {
-        "span": "1940",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Paris fell on 14 June, and France signed an armistice with Germany on 22 June, ending a campaign of under six weeks.",
+        "span": "1940-06-14",
+        "action": "marker.pin { at: [48.85341, 2.3488], label: 'Paris' }",
+        "caption": "On 14 June Paris falls.",
         "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1940-06-22",
+        "action": "marker.pin { at: [46.13, 3.43], label: 'Vichy' }",
+        "caption": "On 22 June France signs an armistice. The north is occupied. The south is governed from Vichy.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1940-07",
+        "action": "pulse { lat: 53, lon: -1.5, radius_km: 500, label: 'Alone' }",
+        "caption": "Britain now fights Germany alone.",
+        "source": "src-nara",
         "consequence": true
       }
     ],
