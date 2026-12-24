@@ -1,7 +1,7 @@
 {
   "id": "place-tomb-of-cyrus-pasargadae",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -238,7 +238,7 @@
   ],
   "reviewer_note": "Shape stepped_pyramid: six-tier plinth plus gabled chamber, height covers both. Construction date c. 530 BCE rests on one lesser source (Studio Matrx) and is marked probable; no opened page gives a firmer date. Records the tomb only, not Cyrus or the wider Pasargadae site.",
   "author": "historian-agent:m-23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:53:40.055Z",
   "changelog": [
     {
@@ -255,6 +255,39 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0530 BCE",
+        "action": "marker.pin { at: [30.1939, 53.1672], label: 'Pasargadae' }",
+        "caption": "Cyrus the Great, founder of the Persian Empire, dies. A small stone chamber is his tomb.",
+        "source": "src-livius-pasargadae",
+        "consequence": false
+      },
+      {
+        "span": "0520 BCE",
+        "action": "numbers.counter { value: 11, unit: 'metres high, about', lat: 30.19, lon: 53.17 }",
+        "caption": "It stands on six steps of stone.",
+        "source": "src-studiomatrx-cyrus",
+        "consequence": false
+      },
+      {
+        "span": "0324 BCE",
+        "action": "pulse { lat: 30.19, lon: 53.17, radius_km: 30, label: 'Alexander orders repairs' }",
+        "caption": "Two hundred years later Alexander the Great comes here and has the tomb restored.",
+        "source": "src-cais-pasargadae",
+        "consequence": true
+      }
+    ]
+  }
 }

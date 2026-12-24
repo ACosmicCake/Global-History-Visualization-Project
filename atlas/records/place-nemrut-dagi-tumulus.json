@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -11,7 +11,7 @@
     "built_world"
   ],
   "author": "historian-agent:m-15",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-nemrut-dagi-tumulus",
   "title": "Nemrut Dağ tumulus",
   "summary": "Nemrut Dağ in south-east Turkey is the hilltop temple-tomb of King Antiochos I of Commagene, who ruled 69-34 BCE. A mound of stone chips about 50 metres high and 145 metres across crowns the summit, with terraces on three sides carrying giant seated statues of gods. Weathering and visitors have lowered it from an estimated 60 metres.",
@@ -198,6 +198,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0069 BCE",
+        "action": "marker.pin { at: [37.9808, 38.7408], label: 'Nemrut Dağ' }",
+        "caption": "Antiochos I becomes king of Commagene, a small kingdom in the mountains.",
+        "source": "src-unesco-448",
+        "consequence": false
+      },
+      {
+        "span": "0050 BCE",
+        "action": "numbers.counter { value: 60, unit: 'metres high, about', lat: 37.98, lon: 38.74 }",
+        "caption": "On a mountain top he has a hill of stone chips piled up as his tomb.",
+        "source": "src-icomos-448",
+        "consequence": false
+      },
+      {
+        "span": "0034 BCE",
+        "action": "pulse { lat: 37.98, lon: 38.74, radius_km: 10, label: 'Giant gods' }",
+        "caption": "Huge statues of gods sit on terraces beside it.",
+        "source": "src-unesco-448",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 50, unit: 'metres high today, about', lat: 37.98, lon: 38.74 }",
+        "caption": "Weather and visitors have made the hill lower.",
+        "source": "src-icomos-448",
+        "consequence": true
+      }
+    ]
+  }
 }

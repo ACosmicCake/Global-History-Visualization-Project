@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-arg-e-bam",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Citadel's own founding date is not given by the sources opened; UNESCO dates Bam's origins to Achaemenid times. Iranica says the quake destroyed the citadel, UNESCO says severe damage. Coordinates come from an OSM-derived aggregator.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:42.474Z",
   "changelog": [
     {
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0500 BCE",
+        "action": "marker.pin { at: [29.1157, 58.3693], label: 'Bam' }",
+        "caption": "At the edge of the desert in Persia a settlement begins.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1000 CE",
+        "action": "pulse { lat: 29.12, lon: 58.37, radius_km: 10, label: 'A town of clay' }",
+        "caption": "In the Middle Ages Bam is a fortified town. Its walls and houses are made of layers of mud.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "26 Dec 2003",
+        "action": "pulse { lat: 29.12, lon: 58.37, radius_km: 60, label: 'Earthquake' }",
+        "caption": "An earthquake strikes. Much of the old citadel falls down.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

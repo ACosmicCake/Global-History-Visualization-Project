@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -11,7 +11,7 @@
     "built_world"
   ],
   "author": "historian-agent:m-15",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-baalbek-temple-of-jupiter",
   "title": "Temple of Jupiter, Baalbek",
   "summary": "The Temple of Jupiter at Baalbek in Lebanon stood on a terrace 13.5 metres high within the Roman sanctuary of Heliopolis. It measured 88 by 48 metres and was ringed by 54 colossal Corinthian columns. Building began in the Augustan period and was complete around 60 CE; lightning destroyed it in 524/525 and six columns still stand.",
@@ -279,6 +279,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0010 BCE",
+        "action": "marker.pin { at: [34.0068, 36.2034], label: 'Baalbek' }",
+        "caption": "In the time of Augustus work begins on a temple for Jupiter in what is now Lebanon.",
+        "source": "src-livius-shrine",
+        "consequence": false
+      },
+      {
+        "span": "0060 CE",
+        "action": "numbers.counter { value: 54, unit: 'colossal columns', lat: 34.01, lon: 36.2 }",
+        "caption": "The temple is finished. It stands on a terrace 13.5 m high.",
+        "source": "src-livius-shrine",
+        "consequence": false
+      },
+      {
+        "span": "0525 CE",
+        "action": "pulse { lat: 34.01, lon: 36.2, radius_km: 10, label: 'Struck by lightning' }",
+        "caption": "Lightning destroys the temple.",
+        "source": "src-livius-baalbek",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 6, unit: 'columns still standing', lat: 34.01, lon: 36.2 }",
+        "caption": "Six of the columns are left.",
+        "source": "src-livius-baalbek",
+        "consequence": true
+      }
+    ]
+  }
 }

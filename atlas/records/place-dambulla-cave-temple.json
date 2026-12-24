@@ -1,7 +1,7 @@
 {
   "id": "place-dambulla-cave-temple",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -115,7 +115,7 @@
   "reviewer_note": "The Valagamba origin is stated by the CCF as history and by Sri Lanka Tourism as \"it is believed\"; the date is therefore given at century precision and confidence is probable. Both pages are official but promotional in tone and there is no scholarly source; UNESCO could not be opened (HTTP 403). The 18th-century Kandyan mural phase is attributed to the CCF only. No sourced height and plan dimensions were opened, so no model block is written.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:19.093Z",
   "changelog": [
     {
@@ -127,6 +127,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0089 BCE",
+        "action": "marker.pin { at: [7.8566, 80.6483], label: 'Dambulla' }",
+        "caption": "King Valagamba has to flee and hides in caves in the middle of Sri Lanka.",
+        "source": "src-ccf-dambulla",
+        "consequence": false
+      },
+      {
+        "span": "0076 BCE",
+        "action": "numbers.counter { value: 5, unit: 'caves made into temples', lat: 7.86, lon: 80.65 }",
+        "caption": "Later he turns the caves into temples for the Buddha.",
+        "source": "src-ccf-dambulla",
+        "consequence": false
+      },
+      {
+        "span": "1190",
+        "action": "pulse { lat: 7.86, lon: 80.65, radius_km: 20, label: 'New statues' }",
+        "caption": "In the 12th century King Nissanka Malla adds statues and paintings.",
+        "source": "src-ccf-dambulla",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "flow.arcs { from: [7.2936, 80.6413], to: [7.8566, 80.6483], labels: ['Kings of Kandy'] }",
+        "caption": "In the 18th century the kings of Kandy add more.",
+        "source": "src-ccf-dambulla",
+        "consequence": true
+      }
+    ]
+  }
 }

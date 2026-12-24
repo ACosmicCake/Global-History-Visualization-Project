@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-volubilis",
@@ -105,7 +105,7 @@
   ],
   "reviewer_note": "Coordinates: UNESCO lists N34 4 26.004 W5 33 24.984, converted to decimals. The 11th-century abandonment is from World History Encyclopedia only; UNESCO gives no end date. Date range uses century midpoints.",
   "author": "historian-agent:o-s98",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -116,7 +116,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T17:45:05.146Z"
+  "published_at": "2026-10-22T17:45:05.146Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0250 BCE",
+        "action": "marker.pin { at: [34.0739, -5.5569], label: 'Volubilis' }",
+        "caption": "A capital of the kingdom of Mauretania is founded in what is now Morocco.",
+        "source": "src-unesco-836",
+        "consequence": false
+      },
+      {
+        "span": "0100 CE",
+        "action": "flow.arcs { from: [41.89, 12.49], to: [34.0739, -5.5569], labels: ['Roman rule'] }",
+        "caption": "It becomes an important outpost of the Roman Empire.",
+        "source": "src-unesco-836",
+        "consequence": false
+      },
+      {
+        "span": "0789 CE",
+        "action": "pulse { lat: 34.07, lon: -5.56, radius_km: 50, label: 'Capital of Idris I' }",
+        "caption": "Idris I, who founds a new Muslim dynasty, rules from here for a short time.",
+        "source": "src-unesco-836",
+        "consequence": false
+      },
+      {
+        "span": "1050",
+        "action": "marker.pin { at: [34.0739, -5.5569], label: 'Empty' }",
+        "caption": "In the 11th century the last people leave.",
+        "source": "src-whe-volubilis",
+        "consequence": true
+      }
+    ]
+  }
 }

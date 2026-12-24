@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s80",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "place-ai-khanoum",
@@ -136,5 +141,40 @@
     }
   ],
   "reviewer_note": "Least sure of the founding date: the two sources disagree (4th century BC vs around 300 BC), so the range is wide. The Past does not state excavation years in its text; the 1964-1978 span is from World History Encyclopedia. Identification with Alexandria on the Oxus was not stated on an opened page and is not claimed. Pin is the Wikidata point for the site.",
-  "published_at": "2026-10-22T15:30:07.182Z"
+  "published_at": "2026-10-22T15:30:07.182Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0300 BCE",
+        "action": "marker.pin { at: [37.1664, 69.4108], label: 'Ai Khanoum' }",
+        "caption": "Between two rivers in the north of Afghanistan a Greek city is founded.",
+        "source": "src-whe-aikhanoum",
+        "consequence": false
+      },
+      {
+        "span": "0200 BCE",
+        "action": "pulse { lat: 37.17, lon: 69.41, radius_km: 20, label: 'Greek and Asian' }",
+        "caption": "It has a palace, a sports ground and temples. They mix Greek and Central Asian forms.",
+        "source": "src-whe-aikhanoum",
+        "consequence": false
+      },
+      {
+        "span": "0145 BCE",
+        "action": "marker.pin { at: [37.1664, 69.4108], label: 'The palace burns' }",
+        "caption": "A fire destroys the palace. This is the end of the Greek city.",
+        "source": "src-the-past",
+        "consequence": false
+      },
+      {
+        "span": "1964",
+        "action": "pulse { lat: 37.17, lon: 69.41, radius_km: 30, label: 'French excavation' }",
+        "caption": "Archaeologists from France dig here until 1978.",
+        "source": "src-whe-aikhanoum",
+        "consequence": true
+      }
+    ]
+  }
 }

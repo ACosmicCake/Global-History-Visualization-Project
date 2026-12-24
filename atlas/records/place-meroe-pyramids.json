@@ -1,7 +1,7 @@
 {
   "id": "place-meroe-pyramids",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -241,7 +241,7 @@
   },
   "reviewer_note": "Shape pyramid. A 'typical' royal pyramid is not given in one measured source: base 17.5 m is the largest (UNESCO nomination) and height 30 m is a magazine figure for the large ones; 17.5 m at 73 degrees gives about 28.6 m, so they agree roughly. Smaller pyramids are much lower. Least sure of that height (secondary source) and of the -275 start (mid-point of a half-century); the 350 end is the kingdom's end and the ruined phase start is bridged.",
   "author": "historian-agent:m-4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -252,7 +252,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T05:12:57.129Z"
+  "published_at": "2026-10-22T05:12:57.129Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0230 BCE",
+        "action": "marker.pin { at: [16.9381, 33.7481], label: 'Meroë' }",
+        "caption": "The kings and queens of Kush begin to use a new cemetery near the Nile.",
+        "source": "src-the-past-meroe",
+        "consequence": false
+      },
+      {
+        "span": "0001 CE",
+        "action": "numbers.counter { value: 17.5, unit: 'metres wide at most, about', lat: 16.94, lon: 33.75 }",
+        "caption": "Their pyramids are small and steep, far smaller than those of Egypt.",
+        "source": "src-the-past-meroe",
+        "consequence": false
+      },
+      {
+        "span": "0350 CE",
+        "action": "pulse { lat: 16.94, lon: 33.75, radius_km: 20, label: 'The last burials' }",
+        "caption": "In the 4th century the building of pyramids comes to an end.",
+        "source": "src-unesco-meroe-nomination",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-caracol",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Least sure of the end: the Classic period is AD 250-950 on the project page and AD 250-900 in the Springer article (which spotcheck cannot fetch, so it is background only). No model written: Caana's height (43.5 m above the plaza) is sourced, but the opened pages give no base dimensions, and it is a four-palace, three-temple complex rather than a single pyramid.",
   "author": "historian-agent:m-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T05:38:18.220Z",
   "changelog": [
     {
@@ -148,6 +148,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0562 CE",
+        "action": "flow.arcs { from: [16.7639, -89.1176], to: [17.222, -89.6237], labels: ['Victory over Tikal'] }",
+        "caption": "The Maya city of Caracol defeats mighty Tikal.",
+        "source": "src-caracol-history",
+        "consequence": false
+      },
+      {
+        "span": "0631 CE",
+        "action": "flow.arcs { from: [16.7639, -89.1176], to: [17.134, -89.26], labels: ['Naranjo'] }",
+        "caption": "It also defeats Naranjo.",
+        "source": "src-caracol-history",
+        "consequence": false
+      },
+      {
+        "span": "0650 CE",
+        "action": "numbers.counter { value: 100000, unit: 'people and more', lat: 16.76, lon: -89.12 }",
+        "caption": "At its height the city has more than 100,000 people.",
+        "source": "src-chase-2016",
+        "consequence": false
+      },
+      {
+        "span": "2017",
+        "action": "numbers.counter { value: 43.5, unit: 'metres, height of Caana', lat: 16.76, lon: -89.12 }",
+        "caption": "The great complex Caana is still the tallest structure in Belize.",
+        "source": "src-chase-caana-2017",
+        "consequence": true
+      }
+    ]
+  }
 }

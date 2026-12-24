@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-taharqa",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Least sure of the end of his reign: BlackPast's 656 for the Assyrian expulsion conflicts with its own 664 death date, so I used 664 and did not state 656. Pin is Napata, where both sources place his home base; birth place and year are unknown.",
   "author": "historian-agent:o-s95",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:41:12.196Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0690 BCE",
+        "action": "flow.arcs { from: [18.5333, 31.8167], to: [29.85, 31.25], labels: ['Pharaoh from Kush'] }",
+        "caption": "Taharqa from Napata in Kush becomes pharaoh. He rules Egypt and Nubia.",
+        "source": "src-ebsco-taharqa",
+        "consequence": false
+      },
+      {
+        "span": "0680 BCE",
+        "action": "pulse { lat: 18.53, lon: 31.82, radius_km: 150, label: 'New temples' }",
+        "caption": "He has many temples built along the Nile.",
+        "source": "src-ebsco-taharqa",
+        "consequence": false
+      },
+      {
+        "span": "0670 BCE",
+        "action": "flow.arcs { from: [36.36, 43.15], to: [29.85, 31.25], labels: ['Assyria attacks'] }",
+        "caption": "The Assyrians march in and sack Memphis. Taharqa is driven back to the south.",
+        "source": "src-ebsco-taharqa",
+        "consequence": false
+      },
+      {
+        "span": "0664 BCE",
+        "action": "marker.pin { at: [18.415, 31.93], label: 'Pyramid at Nuri' }",
+        "caption": "He dies and is buried in Kush, under a large pyramid.",
+        "source": "src-blackpast-taharqa",
+        "consequence": true
+      }
+    ]
+  }
 }

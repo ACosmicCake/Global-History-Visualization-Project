@@ -1,7 +1,7 @@
 {
   "id": "person-aspasia-of-miletus",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Lifespan and death year are estimates; only the move to Athens (c. 450 BCE) is given as a date in the second source. Plutarch is the main ancient source and is partisan. The pin is Athens in general.",
   "author": "historian-agent:o-s11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:45:02.604Z",
   "changelog": [
     {
@@ -138,6 +138,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0450 BCE",
+        "action": "flow.arcs { from: [37.5303, 27.2784], to: [37.9842, 23.7281], labels: ['Aspasia goes to Athens'] }",
+        "caption": "Aspasia leaves Miletus and settles in Athens as a foreigner.",
+        "source": "src-whe-aspasia",
+        "consequence": false
+      },
+      {
+        "span": "0440 BCE",
+        "action": "marker.pin { at: [37.9842, 23.7281], label: 'With Pericles' }",
+        "caption": "She lives with Pericles, the leading man of the city. They have a son.",
+        "source": "src-penelope-aspasia",
+        "consequence": false
+      },
+      {
+        "span": "0430 BCE",
+        "action": "pulse { lat: 37.98, lon: 23.73, radius_km: 30, label: 'Mocked on stage' }",
+        "caption": "Comic poets attack her. What we know of her comes mostly from others, much later.",
+        "source": "src-whe-aspasia",
+        "consequence": true
+      }
+    ]
+  }
 }

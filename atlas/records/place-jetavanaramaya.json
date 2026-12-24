@@ -1,7 +1,7 @@
 {
   "id": "place-jetavanaramaya",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -222,7 +222,7 @@
   },
   "reviewer_note": "Shape stupa. Least sure of: (1) all three publishers are non-institutional (Guinness classed reference); no government, museum or university page opened, and the Sunday Observer, CNN and Lakpura pages were blocked. (2) No diameter on any opened page: the platform side of 177 m is used as the plan size; the circumference of 366 m (Amazing Lanka) is not used. (3) The 12th-century phase start 1101 is a placeholder for \"12th century\". (4) Reign dates differ: 273-301 vs 276-303.",
   "author": "historian-agent:m-11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:15:37.693Z",
   "changelog": [
     {
@@ -234,6 +234,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0273 CE",
+        "action": "marker.pin { at: [8.3516, 80.4037], label: 'Jetavanaramaya' }",
+        "caption": "King Mahasena of Sri Lanka begins a giant stupa. His son finishes it.",
+        "source": "src-ceylon-jeta",
+        "consequence": false
+      },
+      {
+        "span": "0301 CE",
+        "action": "numbers.counter { value: 122, unit: 'metres high with its spire', lat: 8.35, lon: 80.4 }",
+        "caption": "With its spire it reaches 122 m.",
+        "source": "src-guinness-jeta",
+        "consequence": false
+      },
+      {
+        "span": "1160",
+        "action": "pulse { lat: 8.35, lon: 80.4, radius_km: 10, label: 'Repaired and lower' }",
+        "caption": "In the 12th century King Parakramabahu I restores it. It becomes lower.",
+        "source": "src-amazing-jeta",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 70.4, unit: 'metres high today', lat: 8.35, lon: 80.4 }",
+        "caption": "The old spire is lost.",
+        "source": "src-guinness-jeta",
+        "consequence": true
+      }
+    ]
+  }
 }

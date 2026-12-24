@@ -1,7 +1,7 @@
 {
   "id": "person-himiko",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure of the geographical location of Yamatai, debated between northern Kyushu and the Kinai/Nara region (anchored here to Hashihaka Kofun in Nara).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T14:01:36.586Z",
   "changelog": [
     {
@@ -134,6 +134,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0190 CE",
+        "action": "pulse { lat: 34.54, lon: 135.84, radius_km: 300, label: 'Decades of war' }",
+        "caption": "In Japan small states have long fought each other. They choose a woman, Himiko, as their queen.",
+        "source": "src-whe-himiko",
+        "consequence": false
+      },
+      {
+        "span": "0238 CE",
+        "action": "flow.arcs { from: [34.5392, 135.8412], to: [34.72, 112.6], labels: ['Envoys to Wei'] }",
+        "caption": "She sends envoys to the Chinese kingdom of Wei.",
+        "source": "src-whe-himiko",
+        "consequence": false
+      },
+      {
+        "span": "0240 CE",
+        "action": "marker.pin { at: [34.5392, 135.8412], label: 'Hidden queen' }",
+        "caption": "She lives hidden in a fortress. People believe in her spiritual power.",
+        "source": "src-encyclopedia-himiko",
+        "consequence": false
+      },
+      {
+        "span": "0248 CE",
+        "action": "pulse { lat: 34.54, lon: 135.84, radius_km: 10, label: 'A great mound' }",
+        "caption": "She dies and is buried under a huge mound.",
+        "source": "src-whe-himiko",
+        "consequence": true
+      }
+    ]
+  }
 }
