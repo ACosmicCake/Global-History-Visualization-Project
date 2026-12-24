@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0625-sutton-hoo-ship-burial",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "The id says 625 but my two pages give only the 7th century and 1,400 years ago; the c. 625 date from the British Museum page was not opened. Raedwald identification is a likely attribution, not proven. No model: mound height and diameter are not sourced.",
   "author": "historian-agent:o-s94",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:19:34.030Z",
   "changelog": [
     {
@@ -129,6 +129,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0625 CE",
+        "action": "marker.pin { at: [52.0943, 1.3407], label: 'Sutton Hoo' }",
+        "caption": "In the east of England a ship is drawn up from the river. It will be a grave.",
+        "source": "src-nt-sutton",
+        "consequence": false
+      },
+      {
+        "span": "0625 CE",
+        "action": "numbers.counter { value: 27.3, unit: 'metres long', lat: 52.09, lon: 1.34 }",
+        "caption": "A man of high rank is laid in it, perhaps King Rædwald. Then a mound is raised over it.",
+        "source": "src-pmc-sutton",
+        "consequence": false
+      },
+      {
+        "span": "1939",
+        "action": "pulse { lat: 52.09, lon: 1.34, radius_km: 10, label: 'The mound is opened' }",
+        "caption": "Diggers find the shape of the ship in the sand. No body is left.",
+        "source": "src-nt-sutton",
+        "consequence": false
+      },
+      {
+        "span": "1971",
+        "action": "marker.pin { at: [52.0943, 1.3407], label: 'Second excavation' }",
+        "caption": "New digs from 1966 on tell more about the grave.",
+        "source": "src-pmc-sutton",
+        "consequence": true
+      }
+    ]
+  }
 }

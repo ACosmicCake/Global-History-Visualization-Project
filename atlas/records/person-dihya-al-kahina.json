@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-dihya-al-kahina",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Traditional figure known through medieval chronicles; Medievalists.net says the sources are \"steeped in legend\" and dates, name and ancestry are uncertain. Pin is a region point with 100 km uncertainty. Link to the caliphate is thematic only.",
   "author": "historian-agent:o-s81",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:48:00.553Z",
   "changelog": [
     {
@@ -140,6 +140,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0692 CE",
+        "action": "flow.arcs { from: [30.05, 31.23], to: [35.3122, 6.6369], labels: ['Arab army'] }",
+        "caption": "An Arab army led by Hasan ibn al-Numan moves into North Africa.",
+        "source": "src-georgetown-dihya",
+        "consequence": false
+      },
+      {
+        "span": "0696 CE",
+        "action": "marker.pin { at: [35.3122, 6.6369], label: 'Aurès mountains' }",
+        "caption": "In the mountains of Algeria the Berber leader Dihya defeats it.",
+        "source": "src-georgetown-dihya",
+        "consequence": false
+      },
+      {
+        "span": "0702 CE",
+        "action": "pulse { lat: 35.31, lon: 6.64, radius_km: 100, label: 'Killed in battle' }",
+        "caption": "A few years later she falls in battle. The year is not certain.",
+        "source": "src-medievalists-dihya",
+        "consequence": false
+      },
+      {
+        "span": "1000 CE",
+        "action": "marker.pin { at: [35.3122, 6.6369], label: 'Legend' }",
+        "caption": "Later writers tell her story. Much of it is legend.",
+        "source": "src-medievalists-dihya",
+        "consequence": true
+      }
+    ]
+  }
 }

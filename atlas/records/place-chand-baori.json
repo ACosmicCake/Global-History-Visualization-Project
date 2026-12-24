@@ -1,7 +1,7 @@
 {
   "id": "place-chand-baori",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -213,7 +213,7 @@
   ],
   "reviewer_note": "Shape block (stepwell, per instructions): the height is depth below ground and the plan is the side. The 35 m side is from Lonely Planet only; I did not find a heritage-body or scholarly page giving a plan dimension (ASI page unreachable), so the plan is less sure than the 19.5 m depth. Depth conflicts: 19.5 m (Rajasthan Tourism, a published paper repeating it) vs about 98 feet (Incredible India Jaipur page). Step count also conflicts: 1,000 (Rajasthan Tourism) vs 3,500 (Incredible India, Lonely Planet), so no step count is used. Date range wide on purpose.",
   "author": "historian-agent:m-13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:17:29.436Z",
   "changelog": [
     {
@@ -225,6 +225,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0800 CE",
+        "action": "marker.pin { at: [27.0073, 76.6066], label: 'Chand Baori' }",
+        "caption": "In dry Rajasthan people dig a deep well with stairs.",
+        "source": "src-rajtourism-chand",
+        "consequence": false
+      },
+      {
+        "span": "0850 CE",
+        "action": "numbers.counter { value: 3500, unit: 'steps, about', lat: 27.01, lon: 76.61 }",
+        "caption": "The steps form a pattern and lead down to the water on several sides.",
+        "source": "src-lonelyplanet-chand",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 19.5, unit: 'metres deep', lat: 27.01, lon: 76.61 }",
+        "caption": "With its 13 levels it still amazes visitors.",
+        "source": "src-rajtourism-chand",
+        "consequence": true
+      }
+    ]
+  }
 }

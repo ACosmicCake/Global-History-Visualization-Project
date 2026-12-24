@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-ravenna",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "No 3D model: no opened page gives a sourced height for the Mausoleum of Galla Placidia or San Vitale. Importance kept at 2 for that reason. The World History Encyclopedia Ravenna page was a thin index page. Least sure of when Ravenna ceased to be a seat of power (page says only until the 8th century).",
   "author": "historian-agent:o-s33",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:54:09.971Z",
   "changelog": [
     {
@@ -144,6 +144,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0402 CE",
+        "action": "flow.arcs { from: [45.4642, 9.19], to: [44.4161, 12.2017], labels: ['The court moves'] }",
+        "caption": "Goths have invaded Italy. Emperor Honorius moves his court from Milan to Ravenna.",
+        "source": "src-luc-honorius",
+        "consequence": false
+      },
+      {
+        "span": "0450 CE",
+        "action": "pulse { lat: 44.42, lon: 12.2, radius_km: 20, label: 'Seat of the emperors' }",
+        "caption": "Ravenna is easy to defend. It becomes the main seat of the emperors in the West.",
+        "source": "src-luc-honorius",
+        "consequence": false
+      },
+      {
+        "span": "0550 CE",
+        "action": "flow.arcs { from: [41.01, 28.98], to: [44.4161, 12.2017], labels: ['Byzantine rule'] }",
+        "caption": "Later the governors of Byzantium rule Italy from here.",
+        "source": "src-wh-ravenna",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [44.4161, 12.2017], label: 'Early Christian buildings' }",
+        "caption": "Churches from this time are still standing.",
+        "source": "src-wh-ravenna",
+        "consequence": true
+      }
+    ]
+  }
 }

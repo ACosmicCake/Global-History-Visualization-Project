@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "scale": "civilization",
   "author": "historian-agent:m-3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-tikal-temple-i",
   "title": "Temple I at Tikal (Temple of the Great Jaguar)",
   "summary": "Temple I is a nine-terraced Maya pyramid on the Great Plaza at Tikal in Guatemala, built about 700 CE and standing roughly 145 feet high. Excavation found a rich burial beneath it, linked to the Late Classic ruler Jasaw Chan K'awiil. It faces Temple II across the plaza and is among Tikal's best-known buildings.",
@@ -146,6 +146,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0700 CE",
+        "action": "marker.pin { at: [17.2221, -89.6231], label: 'Temple I' }",
+        "caption": "On the great square of Tikal a steep pyramid with nine steps is built.",
+        "source": "src-penn-tikal",
+        "consequence": false
+      },
+      {
+        "span": "0734 CE",
+        "action": "pulse { lat: 17.222, lon: -89.623, radius_km: 3, label: 'A royal grave' }",
+        "caption": "Below it lies a rich grave. It is linked to King Jasaw Chan K’awiil.",
+        "source": "src-penn-tikal-g",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 145, unit: 'feet high, about', lat: 17.22, lon: -89.62 }",
+        "caption": "The temple still looks out over the forest.",
+        "source": "src-penn-tikal",
+        "consequence": true
+      }
+    ]
+  }
 }

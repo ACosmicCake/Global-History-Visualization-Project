@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 4,
+  "record_version": 5,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
   "audience_note": null,
   "confidence": "established",
   "author": "historian-agent:m-8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-horyu-ji",
   "title": "Hōryū-ji Buddhist monuments",
   "summary": "Hōryū-ji, near Nara, is a Buddhist temple founded in 607 by Prince Shotoku. A fire destroyed the original buildings in 670, and rebuilding began almost at once and ran into the early 8th century. Eleven surviving structures date from the late 7th or 8th century, among the oldest wooden buildings in the world. UNESCO inscribed the 48-structure property in 1993.",
@@ -174,6 +174,11 @@
       "date": "2026-11-04",
       "version": 4,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 5,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -244,5 +249,40 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0607 CE",
+        "action": "marker.pin { at: [34.6145, 135.7342], label: 'Hōryū-ji' }",
+        "caption": "Prince Shōtoku founds a Buddhist temple near Nara.",
+        "source": "src-whe-horyuji",
+        "consequence": false
+      },
+      {
+        "span": "0670 CE",
+        "action": "pulse { lat: 34.61, lon: 135.73, radius_km: 5, label: 'Fire' }",
+        "caption": "The first buildings burn down. Soon people begin to rebuild.",
+        "source": "src-jh-horyuji-pagoda",
+        "consequence": false
+      },
+      {
+        "span": "0710 CE",
+        "action": "numbers.counter { value: 11, unit: 'buildings still stand from this time', lat: 34.61, lon: 135.73 }",
+        "caption": "They are among the oldest wooden buildings in the world.",
+        "source": "src-unesco-660",
+        "consequence": false
+      },
+      {
+        "span": "1993",
+        "action": "marker.pin { at: [34.6145, 135.7342], label: 'World Heritage' }",
+        "caption": "The temple becomes a World Heritage Site.",
+        "source": "src-unesco-660",
+        "consequence": true
+      }
+    ]
   }
 }

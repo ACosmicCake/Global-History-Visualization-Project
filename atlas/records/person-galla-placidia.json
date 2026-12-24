@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-galla-placidia",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Birth year and marriage dates conflict between the two sources (Narbonne 414 vs Narbo 417), so marriage dates are omitted. Neither opened page places her death or burial. Pin at Ravenna is a convention. Least sure of the birth year.",
   "author": "historian-agent:o-s33",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:54:09.661Z",
   "changelog": [
     {
@@ -144,6 +144,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0410 CE",
+        "action": "flow.arcs { from: [41.89, 12.49], to: [44.0, 3.0], labels: ['Taken by the Goths'] }",
+        "caption": "The Goths sack Rome. They take the emperor’s sister Galla Placidia with them.",
+        "source": "src-wh-galla",
+        "consequence": false
+      },
+      {
+        "span": "0414 CE",
+        "action": "marker.pin { at: [43.18, 3.0], label: 'Marriage to Athaulf' }",
+        "caption": "She marries Athaulf, the king of the Goths.",
+        "source": "src-wh-galla",
+        "consequence": false
+      },
+      {
+        "span": "0425 CE",
+        "action": "marker.pin { at: [44.4161, 12.2017], label: 'Regent in Ravenna' }",
+        "caption": "Back in Italy she rules for her young son Valentinian III.",
+        "source": "src-wh-galla",
+        "consequence": false
+      },
+      {
+        "span": "0440 CE",
+        "action": "pulse { lat: 44.42, lon: 12.2, radius_km: 10, label: 'Churches' }",
+        "caption": "She has churches built and decorated.",
+        "source": "src-catholic-galla",
+        "consequence": false
+      },
+      {
+        "span": "0450 CE",
+        "action": "marker.pin { at: [41.89, 12.49], label: 'Death' }",
+        "caption": "Galla Placidia dies in November 450.",
+        "source": "src-wh-galla",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "scale": "civilization",
   "author": "historian-agent:m-3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-bamiyan-buddhas",
   "title": "Buddhas of Bamiyan",
   "summary": "The two giant standing Buddhas of Bamiyan in central Afghanistan, about 55 m and 38 m tall, were carved from the valley cliff in the 6th and early 7th centuries CE within a Buddhist monastic complex. The Taliban destroyed both with explosives in March 2001. The empty niches are part of a UNESCO World Heritage cultural landscape.",
@@ -149,6 +149,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0550 CE",
+        "action": "marker.pin { at: [34.8306, 67.8223], label: 'Bamiyan' }",
+        "caption": "In a valley of Afghanistan people carve two giant Buddhas into the cliff.",
+        "source": "src-unesco-208",
+        "consequence": false
+      },
+      {
+        "span": "0620 CE",
+        "action": "chart.bars { labels: ['Large Buddha', 'Smaller Buddha'], values: [55, 38], unit: 'metres high', lat: 34.83, lon: 67.82 }",
+        "caption": "They stand among the caves of a Buddhist monastery.",
+        "source": "src-unesco-208",
+        "consequence": false
+      },
+      {
+        "span": "March 2001",
+        "action": "pulse { lat: 34.83, lon: 67.82, radius_km: 10, label: 'Blown up' }",
+        "caption": "The Taliban destroy both with explosives.",
+        "source": "src-mei-bamiyan",
+        "consequence": false
+      },
+      {
+        "span": "2003",
+        "action": "marker.pin { at: [34.8306, 67.8223], label: 'Empty niches' }",
+        "caption": "Now only the empty niches are left. They are protected as World Heritage.",
+        "source": "src-unesco-208",
+        "consequence": true
+      }
+    ]
+  }
 }
