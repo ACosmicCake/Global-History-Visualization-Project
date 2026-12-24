@@ -169,13 +169,35 @@ export function placePinSprites() {
   pinsSeen = seen;
   labelBoxes = shown;
 }
+// The records drawn within a finger's width of a pin on screen, the pin's own first: a tap where badges overlap lists
+// them rather than guessing one
+export function pinsNear(p, px = innerWidth <= 760 ? 22 : 16) {
+  const cam = globe.camera(),
+    el = globe.renderer().domElement,
+    W = el.clientWidth || innerWidth,
+    H = el.clientHeight || innerHeight,
+    at = entry => {
+      _v.copy(entry.group.position).project(cam);
+      return [((_v.x + 1) * W) / 2, ((1 - _v.y) * H) / 2];
+    };
+  const own = pinSprites.get(p.id);
+  if (!own) return [p];
+  const [x, y] = at(own),
+    out = [];
+  for (const entry of pinSprites.values()) {
+    if (entry === own || !entry.sprite.visible || entry.sprite.material.opacity < 0.25) continue;
+    const [a, b] = at(entry);
+    if (Math.hypot(a - x, b - y) <= px) out.push(...(entry.p.cluster || [entry.p]));
+  }
+  return out.length ? [p, ...out] : [p];
+}
 export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (read by the smoke test)
 // how many of the shown pins face the camera, the importance-weighted centre of them all, and the regions of those
 // out of view; measured each frame by placePinSprites
 export let pinsSeen = { shown: 0, facing: 0, x: 0, y: 0, z: 0, behind: new Map() };
 // The screen's controls, as boxes the label placer treats as taken, so no name draws under the header, a panel or
 // the time console. Measured at most five times a second, not every frame.
-const CHROME = ['#masthead > div:first-child', '#masthead .search', '#legend', '#notice', '#mine', '#panel', '#time', '#vitals', '#cue', '#seqbar'];
+const CHROME = ['#masthead > div:first-child', '#masthead .search', '#legend', '#notice', '#mine', '#panel', '#time', '#vitals', '#cue', '#seqbar', '#strip'];
 let chrome = [],
   chromeAt = -1e9;
 function chromeRects(now) {
@@ -218,7 +240,7 @@ export function clusterPins(pins) {
       importance: top.importance,
       domains: top.domains,
       outline: top.outline,
-      title: `${top.title} +${group.length - 1}`,
+      title: top.title, // the badge carries the count; a tap lists them all
       start: Math.min(...group.map(p => p.start)),
       end: Math.max(...group.map(p => p.end)),
       until: Math.max(...group.map(p => p.until)),

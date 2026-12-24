@@ -31,7 +31,7 @@ import {
   windowNow,
 } from './time.js';
 import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
-import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
+import { clusterPins, labelTexture, pinData, pinSprites, pinsNear, placePinSprites, placed, visiblePins } from './pins.js';
 import { PAUSE, PLAY, closeJump, drawDensity, stopPlay, timer, zoomBy } from './timebar.js';
 import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
 import { leaveTour, loadTours, playTour, startTour, stopPlaying, tourBar, tourPlaying, tourStep } from './tours.js';
@@ -131,7 +131,13 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     }
   })
   .customLayerLabel(tip)
-  .onCustomLayerClick(p => (pressQuiet() ? null : p.cluster ? openCluster(p) : openRecord(p.id)))
+  .onCustomLayerClick(p => {
+    if (pressQuiet()) return;
+    if (p.cluster) return openCluster(p);
+    const near = state.game || p.id === state.selected ? [p] : pinsNear(p);
+    if (near.length > 1) return openCluster({ lat: p.lat, lon: p.lon, cluster: near });
+    openRecord(p.id);
+  })
   .onCustomLayerHover(p => {
     $('#globe').style.cursor = p ? 'pointer' : '';
     hoverId = p?.id ?? null;
@@ -736,6 +742,7 @@ export function render() {
   show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && window.Sequence?.playing)); // on a phone it would cover what a sequence is showing
   shownNow = pins;
   if (top()?.type === 'list' && top().kind === 'moment') momentSoon();
+  renderStrip();
   renderFilters();
   renderVitals();
   drawDensity();
@@ -746,6 +753,58 @@ export function render() {
 
 // the filters in force as one chip under the search: its words open Layers, its ✕ clears them all
 let filtersKey = '';
+// ---------- On the globe now: with no card open, a strip above the clock lists the records on the globe, full
+// stories first, and follows the clock as it moves. A tap opens one; the count, See all or a swipe up opens This
+// moment. It hides while the drawer, a story, the film or the game has the screen (CSS).
+let stripKey = '';
+const STRIP_MAX = 12;
+function renderStrip() {
+  // full stories first, then what mattered most, then what was closest to the date: a short event before a long era
+  const long = p => p.until - p.start,
+    pins = shownNow
+      .slice()
+      .sort((a, b) => a.outline - b.outline || b.importance - a.importance || long(a) - long(b))
+      .slice(0, STRIP_MAX),
+    key = `${shownNow.length}|${pins.map(p => p.id)}`;
+  if (key === stripKey) return;
+  stripKey = key;
+  $('#s-count').textContent = shownNow.length ? `${shownNow.length.toLocaleString()} record${shownNow.length === 1 ? '' : 's'}` : 'no records';
+  const row = $('#s-row'),
+    keep = row.scrollLeft;
+  row.innerHTML = pins.length
+    ? pins
+        .map(
+          p =>
+            `<button class="s-chip${p.outline ? '' : ' full'}" data-id="${esc(p.id)}" title="${esc(p.title)}"><b>${esc(p.title.replace(/\s*\([^)]*\)\s*$/, ''))}</b><small>${esc(p.outline ? p.display || '' : '★ Full story')}</small></button>`,
+        )
+        .join('')
+    : `<button class="s-chip s-none" data-moment="1"><b>Nothing here at this date</b><small>See the nearest records ›</small></button>`;
+  row.scrollLeft = keep;
+}
+$('#s-row').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.id) openRecord(b.dataset.id);
+  else openMoment();
+};
+$('#s-head').onclick = () => openMoment();
+// a swipe up on the strip opens This moment, as a sheet is pulled up
+{
+  let y0 = null;
+  $('#strip').addEventListener('pointerdown', e => (y0 = e.clientY), { passive: true });
+  $('#strip').addEventListener(
+    'pointermove',
+    e => {
+      if (y0 != null && y0 - e.clientY > 36) {
+        y0 = null;
+        openMoment();
+      }
+    },
+    { passive: true },
+  );
+  for (const ev of ['pointerup', 'pointercancel']) $('#strip').addEventListener(ev, () => (y0 = null), { passive: true });
+}
+new ResizeObserver(() => document.documentElement.style.setProperty('--strip-h', `${Math.round($('#strip').getBoundingClientRect().height)}px`)).observe($('#strip'));
 function renderFilters() {
   const cap = t => t[0].toUpperCase() + t.slice(1),
     bits = [
@@ -753,6 +812,7 @@ function renderFilters() {
       ...[...state.kinds].map(k => cap(KIND_LABELS[k] || k)),
       ...(state.off.size ? [`${state.off.size} domain${state.off.size === 1 ? '' : 's'} hidden`] : []),
       ...(state.impOff.size ? [`importance ${[...state.impOff].sort().join(', ')} hidden`] : []),
+      ...(state.fullOnly ? ['Full stories only'] : []),
     ],
     key = bits.join('|');
   if (key === filtersKey) return;
@@ -767,6 +827,8 @@ function renderFilters() {
     state.kinds.clear();
     state.off.clear();
     state.impOff.clear();
+    state.fullOnly = false;
+    $('#fullonly').setAttribute('aria-pressed', 'false');
     buildLegend();
     render();
   };
@@ -880,6 +942,7 @@ for (const [id, key] of [
   ['#clouds', 'clouds'],
   ['#realsun', 'realSun'],
   ['#vitals-toggle', 'vitals'],
+  ['#fullonly', 'fullOnly'],
   ['#fossils-toggle', 'fossils'],
 ]) {
   $(id).onclick = () => {
@@ -1060,8 +1123,12 @@ state.arcs = [];
 // ---------- lists of pins, as cards in the drawer: a dense spot, This moment (everything at the date on the clock) and
 // This place (everything at one spot, through all of time). Each is worked out when it is drawn, so Back to a list
 // shows it for the date on the clock now. A record opened from a list ends with "Next in this list".
+// what a row says under its title: its dates, and whether it is written in full
+export const pinNote = p => [p.outline ? '' : '★ Full story', p.display || ''].filter(Boolean).join(' · ');
 const pinRows = pins =>
-  `<ul class="rows">${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
+  `<ul class="rows">${pins.map(p => `<li><button data-id="${esc(p.id)}"${p.outline ? '' : ' class="full"'}><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(pinNote(p))}</span></button></li>`).join('')}</ul>`;
+// full stories first, then the most important, then the earliest
+export const byStory = (a, b) => a.outline - b.outline || b.importance - a.importance || a.start - b.start;
 // eras for grouping a place's records, oldest first: the geological eras, then the usual divisions of human history
 const PLACE_ERAS = [
   [-538.8e6, 'Before animals'],
@@ -1092,11 +1159,11 @@ function vitalRows() {
 }
 const LISTS = {
   // a dense spot: the records in its badge (kept on the card, since the clustering changes as the camera moves)
-  cluster: c => ({ title: `${c.ids.length} records here`, pins: c.ids.map(id => state.pins.find(p => p.id === id)).filter(Boolean) }),
+  cluster: c => ({ title: `${c.ids.length} records here`, pins: c.ids.map(id => state.pins.find(p => p.id === id)).filter(Boolean).sort(byStory) }),
   // This moment: Earth at the date, what is planet-wide, the main records by region, then all that is shown. It follows
   // the clock as it moves.
   moment: () => {
-    const placedNow = shownNow.filter(p => !p.global).sort((a, b) => b.importance - a.importance || a.start - b.start),
+    const placedNow = shownNow.filter(p => !p.global).sort(byStory),
       world = aroundTheWorld(state.t),
       period = state.t < -11700 && periodAt(-state.t / 1e6),
       groups = [];
@@ -1347,6 +1414,21 @@ registerCard('home', {
   fromHash: h => (h.get('v') === 'home' ? { type: 'home' } : null),
   render: renderHome,
 });
+// Five full stories of note, from five different eras, a different five each day
+function startStories() {
+  const day = Math.floor(Date.now() / 864e5),
+    pool = state.pins.filter(p => !p.outline && p.importance >= 4 && p.lat != null).sort((a, b) => a.start - b.start),
+    byEra = new Map();
+  for (const p of pool) (byEra.get(placeEra(p.start)) || byEra.set(placeEra(p.start), []).get(placeEra(p.start))).push(p);
+  const eras = [...byEra.values()],
+    out = [];
+  for (let i = 0; out.length < 5 && i < eras.length * 3; i++) {
+    const era = eras[(day + i) % eras.length],
+      p = era[(day + Math.floor(i / eras.length)) % era.length];
+    if (!out.includes(p)) out.push(p);
+  }
+  return out.sort((a, b) => a.start - b.start);
+}
 async function renderHome(card, body) {
   const [list, recent] = await Promise.all([loadTours(), loadRecent()]);
   if (top() !== card) return;
@@ -1354,6 +1436,7 @@ async function renderHome(card, body) {
     known = new Set(state.pins.map(p => p.id)),
     fresh = recent.filter(r => known.has(r.id)).slice(0, 3),
     saved = savedCount(),
+    stories = startStories(),
     row = (id, title, d) => `<li><button data-id="${esc(id)}"><b>${esc(title)}</b><span>${esc(d)}</span></button></li>`;
   body.innerHTML = `<div class="d-list home">
     <h2 class="d-title" tabindex="-1">Living Atlas</h2>
@@ -1365,6 +1448,7 @@ async function renderHome(card, body) {
       ${saved ? `<button id="saved-btn" class="w-choice"><b>Saved</b><span>${saved} record${saved === 1 ? '' : 's'}, to play as a tour</span></button>` : ''}
     </div>
     <ul id="w-tours" class="tour-list" ${card.tours ? '' : 'hidden'}>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
+    ${stories.length ? `<h3>Start with a full story</h3><ul class="tour-list h-stories">${stories.map(p => row(p.id, p.title, pinNote(p))).join('')}</ul>` : ''}
     ${today.length ? `<h3>On this day</h3><ul class="tour-list">${today.map(p => row(p.id, p.title, p.display)).join('')}</ul>` : ''}
     ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-recent">${fresh.map(r => row(r.id, r.title, r.display)).join('')}</ul>` : ''}
     <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span><button id="w-keys" class="w-keys">Keyboard shortcuts <kbd>?</kbd></button></div>

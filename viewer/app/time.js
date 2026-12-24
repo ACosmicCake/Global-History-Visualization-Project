@@ -133,7 +133,7 @@ let crowdKey = '',
   crowdFloor = 1;
 function crowd() {
   const w = windowNow(),
-    key = `${w.from}|${w.to}|${state.level}|${state.pins.length}|${[...state.off]}|${[...state.impOff]}|${[...state.regions]}|${[...state.kinds]}`;
+    key = `${w.from}|${w.to}|${state.level}|${state.pins.length}|${[...state.off]}|${[...state.impOff]}|${[...state.regions]}|${[...state.kinds]}|${!!state.fullOnly}`;
   if (key === crowdKey) return crowdFloor;
   crowdKey = key;
   const n = [0, 0, 0, 0, 0, 0];
@@ -168,6 +168,7 @@ export const rankOf = p => p.importance;
 export const domainOn = p =>
   (!(p.domains || []).length || (p.domains || []).some(d => !state.off.has(d))) &&
   !state.impOff.has(p.importance || 0) &&
+  (!state.fullOnly || !p.outline) &&
   (!state.regions.size || state.regions.has(p.region)) &&
   (!state.kinds.size || state.kinds.has(p.kind));
 export const paleoOn = () => state.paleoMa != null && state.paleoMa >= 10;

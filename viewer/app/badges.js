@@ -239,6 +239,14 @@ export function badgeCanvas(domain, full) {
   g.lineWidth = full ? BADGE_PX * 0.07 : BADGE_PX * 0.025; // full records wear a gold ring, outlines a fine pale one
   g.strokeStyle = full ? GOLD : 'rgba(255,255,255,0.5)';
   g.stroke();
+  if (full) {
+    // and a second, finer ring around it, so a full story reads at a glance among the outlines
+    g.beginPath();
+    g.arc(0, 0, r + BADGE_PX * 0.095, 0, 7);
+    g.lineWidth = BADGE_PX * 0.035;
+    g.strokeStyle = GOLD;
+    g.stroke();
+  }
   g.fillStyle = g.strokeStyle = 'rgba(12,17,28,0.88)';
   drawGlyph(g, glyph, r * 1.15);
   badgeCache.set(key, c);
@@ -288,6 +296,13 @@ export const dotTexture = (domain, full) =>
     g.lineWidth = full ? BADGE_PX * 0.07 : BADGE_PX * 0.03;
     g.strokeStyle = full ? GOLD : 'rgba(8,12,20,0.75)';
     g.stroke();
+    if (full) {
+      g.beginPath();
+      g.arc(0, 0, DOT_R + BADGE_PX * 0.085, 0, 7);
+      g.lineWidth = BADGE_PX * 0.03;
+      g.strokeStyle = GOLD;
+      g.stroke();
+    }
   });
 // several quiet records at one spot: a small dark dot with a gold ring, which opens a list
 export const stackTexture = () =>

@@ -193,7 +193,7 @@
   #notice { padding: 7px 12px; font-size: 12px; line-height: 1.45; color: var(--soft); text-align: left; background: rgba(8,12,20,0.55); border-radius: 8px; }
   /* deep time between records: a quiet period card low on the screen, out of the globe's centre */
   /* the cue toward history out of view */
-  #cue { position: absolute; left: 50%; bottom: calc(var(--time-top, 176px) + 12px); transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 8px;
+  #cue { position: absolute; left: 50%; bottom: calc(var(--time-top, 176px) + var(--strip-h, 0px) + 16px); transform: translateX(-50%); z-index: 3; display: inline-flex; align-items: center; gap: 8px;
     padding: 7px 14px; border-color: rgba(217,179,106,.5); color: var(--text); font-size: 13px; white-space: nowrap; }
   #cue[hidden] { display: none; }
   #cue:hover, #cue:focus-visible { border-color: var(--brass); color: var(--brass); }
@@ -258,6 +258,21 @@
     #v-chips::-webkit-scrollbar { display: none; }
     .f-chip { flex: none; }
   }
+  /* ---------- On the globe now: a strip above the clock while no card is open (main.js renderStrip) */
+  #strip { position: absolute; left: var(--gut); right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(var(--time-top, 120px) + 8px); z-index: 3; padding: 8px 10px 10px; touch-action: pan-x; }
+  body.drawer-open #strip, body.story-on #strip, body.game #strip, body.film #strip { display: none; }
+  #s-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; min-height: 28px; padding: 0 4px 6px; border: 0; background: transparent; color: var(--soft); font-size: 13px; text-align: left; }
+  #s-head b { color: var(--text); font-weight: 600; }
+  #s-head .s-all { color: var(--brass); white-space: nowrap; }
+  .s-row { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .s-row::-webkit-scrollbar { display: none; }
+  .s-chip { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; max-width: 220px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--rule-strong); border-radius: 10px; background: rgba(255,255,255,.03); text-align: left; }
+  .s-chip b { max-width: 100%; font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .s-chip small { font: 10px var(--f-mono); letter-spacing: .04em; color: var(--muted); white-space: nowrap; }
+  .s-chip.full { border-color: var(--brass); }
+  .s-chip.full small { color: var(--brass); letter-spacing: .08em; text-transform: uppercase; }
+  .s-chip:hover, .s-chip:focus-visible { background: var(--brass-dim); }
+  .rows li button.full .d { color: var(--brass); }
   /* ---------- time console */
   #time { position: absolute; left: var(--gut); right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); padding: 12px 16px 12px; z-index: 3; }
   .time-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -506,6 +521,9 @@
     #density { height: 40px; }
     .mark.ext::after { height: 40px; }
     .ticks { grid-area: ticks; margin-top: 2px; height: 13px; font-size: 10px; }
+    #strip { padding-top: 2px; }
+    #s-head { min-height: 40px; padding-bottom: 0; }
+    .s-chip { max-width: 190px; }
     #jump { left: 0; right: 0; width: auto; }
     #time-menu { right: 8px; }
     #speeds button { height: 40px; }
@@ -574,6 +592,7 @@
     <div class="tg"><h3>Region</h3><div id="f-regions" class="chips" role="group" aria-label="Show only these regions (none chosen shows all)"></div></div>
     <div class="tg"><h3>Kind</h3><div id="f-kinds" class="chips" role="group" aria-label="Show only these kinds of record (none chosen shows all)"></div></div>
     <div class="tg"><h3>Show on the globe</h3><div class="toggles">
+      <button class="toggle" id="fullonly" aria-pressed="false" title="Only the records written in full, with their sources and, for many, a story that plays">Full stories only</button>
       <button class="toggle" id="borders" aria-pressed="true" title="Borders of states and empires at the date shown (Cliopatria). Blank areas are unmapped, not empty.">Borders</button>
       <button class="toggle" id="paths" aria-pressed="false">Routes</button>
       <button class="toggle" id="fossils-toggle" aria-pressed="true" title="In deep time: places where fossils of eight groups have been found in rocks of the age shown (Paleobiology Database)">Fossils</button>
@@ -638,6 +657,10 @@
   <div id="v-fossils" hidden><h3>Fossil finds at this date</h3><div id="v-chips"></div><p id="v-caveat">Dots show where people have dug and rocks survive, not everywhere life lived. Paleobiology Database.</p></div>
 </section>
 
+<section id="strip" class="glass" aria-label="On the globe now">
+  <button id="s-head" aria-controls="panel" title="This moment: everything at this date, by region (M)"><span><b>On the globe now</b> · <span id="s-count"></span></span><span class="s-all">See all ›</span></button>
+  <div id="s-row" class="s-row"></div>
+</section>
 <section id="time" class="glass" aria-label="Time">
   <div class="time-top">
     <button id="now" aria-expanded="false" aria-controls="jump" title="Go to a year or an era"></button>
