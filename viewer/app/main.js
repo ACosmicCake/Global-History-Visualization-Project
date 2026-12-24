@@ -28,12 +28,15 @@ import {
 import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
 import { PAUSE, PLAY, drawDensity, fadeTabs, slideRange, stopPlay, timer } from './timebar.js';
-import { aroundTheWorld, closePanel, fetchSoon, openRecord, recordCache } from './panel.js';
+import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
 import { loadTours, startTour, tourPlaying } from './tours.js';
 import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { renderVitals } from './vitals.js';
 import { initCue } from './cue.js';
+import { gameMarks, gameTick, startGame } from './game.js';
+import { renderChip } from './mytour.js';
+import { back, drawerOpen, openCard, registerCard, setSheet, sheetStep, top } from './drawer.js';
 const { THREE, Globe } = window;
 
 export const GLOBE_R = 100;
@@ -123,7 +126,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     }
   })
   .customLayerLabel(tip)
-  .onCustomLayerClick(p => (p.cluster ? openCluster(p) : openRecord(p.id)))
+  .onCustomLayerClick(p => (pressQuiet() ? null : p.cluster ? openCluster(p) : openRecord(p.id)))
   .onCustomLayerHover(p => {
     $('#globe').style.cursor = p ? 'pointer' : '';
     hoverId = p?.id ?? null;
@@ -138,7 +141,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
   .labelAltitude(0.03)
   .labelResolution(2)
   .labelLabel(tip)
-  .onLabelClick(p => openRecord(p.id))
+  .onLabelClick(p => pressQuiet() || openRecord(p.id))
   .pathPoints('pts')
   .pathPointLat(p => p.lat)
   .pathPointLng(p => p.lon)
@@ -162,7 +165,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     a =>
       `<div class="tip"><span class="d">${esc(a.label)}</span><b>${esc(a.title)}</b>${a.because ? `<p>${esc(a.because)}</p>` : ''}</div>`,
   )
-  .onArcClick(a => goTo(a.id));
+  .onArcClick(a => pressQuiet() || a.game || goTo(a.id));
 window.Space.init(globe); // satellite Earth, clouds, stars, Sun and Moon (space.js)
 window.Fossils.init(globe, () => {
   fossilCountMa = null;
@@ -245,49 +248,22 @@ const tier = () => `${minImportance()}|${Math.round(Math.log2(zoomK()) * 3)}`;
 // ---------- planet-wide records: no single place, so no pin. A faint ring at the globe's edge says "something
 // planet-wide is happening now", and one small pill in the left column names how many; clicking it opens a short list.
 let planetList = [],
-  planetOpen = false,
   planetKey = '';
 function renderPlanet(planet) {
   planetList = [...planet].sort((a, b) => b.importance - a.importance || a.start - b.start);
-  const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing;
-  if (!on) planetOpen = false;
-  const key = planetList.map(p => p.id).join('|') + planetOpen;
+  const on = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing && !state.game;
+  const key = planetList.map(p => p.id).join('|');
   if (key !== planetKey) {
     planetKey = key;
     const top = planetList[0];
-    $('#planet').innerHTML = `<button class="pw-pill" aria-expanded="${planetOpen}" title="Records about the whole planet at this time">
-        <span class="pw-dot"></span><span class="pw-lab">Planet-wide</span><span class="pw-n">${planetList.length}</span>${planetList.length === 1 ? `<span class="pw-one">${esc(top.title)}</span>` : ''}</button>
-      ${planetOpen ? `<ul class="pw-list" role="list">${planetList.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span class="t">${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>` : ''}`;
-    $('#planet .pw-pill').onclick = () => {
-      if (planetList.length === 1) return openRecord(planetList[0].id);
-      planetOpen = !planetOpen;
-      renderPlanet(planetList);
-    };
-    $('#planet')
-      .querySelectorAll('button[data-id]')
-      .forEach(b => {
-        b.onclick = () => {
-          planetOpen = false;
-          openRecord(b.dataset.id);
-        };
-      });
+    $('#planet').innerHTML = `<button class="pw-pill" aria-controls="panel" title="Records about the whole planet at this time">
+        <span class="pw-dot"></span><span class="pw-lab">Planet-wide</span><span class="pw-n">${planetList.length}</span>${planetList.length === 1 ? `<span class="pw-one">${esc(top.title)}</span>` : ''}</button>`;
+    $('#planet .pw-pill').onclick = () => (planetList.length === 1 ? openRecord(planetList[0].id) : openCard({ type: 'list', kind: 'planet' }));
   }
   show($('#planet'), on);
   show($('#planet-ring'), on);
   placePlanetOrbit();
 }
-addEventListener('pointerdown', e => {
-  if (planetOpen && !e.target.closest('#planet')) {
-    planetOpen = false;
-    renderPlanet(planetList);
-  }
-});
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && planetOpen) {
-    planetOpen = false;
-    renderPlanet(planetList);
-  }
-});
 const _o = new THREE.Vector3();
 function placePlanetOrbit() {
   // per frame: the ring on the globe's edge (cheap: one style write)
@@ -486,7 +462,10 @@ function routeSoFar(p) {
     last = pts[pts.length - 1];
   if (last && next) {
     const f = (state.t - last.year) / (next.year - last.year);
-    pts.push({ lat: last.lat + (next.lat - last.lat) * f, lon: last.lon + (next.lon - last.lon) * f });
+    // the short way round: a leg from 179°W to 178°E crosses the date line, not the whole globe (globe.gl draws the
+    // finished legs that way too)
+    const dLon = ((((next.lon - last.lon) % 360) + 540) % 360) - 180;
+    pts.push({ lat: last.lat + (next.lat - last.lat) * f, lon: last.lon + dLon * f });
   }
   return pts;
 }
@@ -647,7 +626,9 @@ function renderNearest() {
         b2.textContent = arrow === '←' ? `← ${p.title}` : `${p.title} →`;
         b2.title = `Go to ${fmtYear(p.start)}`;
         b2.onclick = () => {
-          state.t = Math.min(p.start, NOW);
+          // a long record can begin before the scale in view: go to where it enters the scale, not off its left end
+          const from = LEVELS[state.level].key === 'event' ? -Infinity : range().from;
+          state.t = Math.min(Math.max(p.start, from), NOW);
           render();
         };
         return b2;
@@ -669,8 +650,13 @@ function eonNote(ma) {
 }
 function uncertaintyRing(p) {
   // the open record's margin of error for its place, as a circle on the globe
-  const q = placed(p),
-    r = p.unc / 6371,
+  const q = placed(p);
+  return { pts: circlePts(q.lat, q.lon, p.unc), color: 'rgba(255,255,255,0.7)', ring: true };
+}
+// a circle of km kilometres around a point, as path points
+function circlePts(lat0, lon0, km) {
+  const q = { lat: lat0, lon: lon0 },
+    r = km / 6371,
     lat = (q.lat * Math.PI) / 180,
     lon = (q.lon * Math.PI) / 180,
     pts = [];
@@ -682,9 +668,10 @@ function uncertaintyRing(p) {
       lon: ((lon + Math.atan2(Math.sin(b) * Math.sin(r) * Math.cos(lat), Math.cos(r) - Math.sin(lat) * Math.sin(la))) * 180) / Math.PI,
     });
   }
-  return { pts, color: 'rgba(255,255,255,0.7)', ring: true };
+  return pts;
 }
-let shownArcs = null;
+let shownArcs = null,
+  here = null; // What happened here: { lat, lon, km } while its list is open
 export function render() {
   tierKey = tier();
   updateSky();
@@ -730,7 +717,9 @@ export function render() {
         pins
           .filter(p => p.id === state.selected && p.unc >= 5 && p.unc < 5000 && (!p.geometry || p.geometry === 'point'))
           .map(uncertaintyRing),
-      ),
+      )
+      .concat(here ? [{ pts: circlePts(here.lat, here.lon, here.km), color: 'rgba(217,179,106,0.85)', ring: true }] : [])
+      .concat(gameMarks().map(g => ({ pts: circlePts(g.lat, g.lon, 40 + 120 * Math.min(1, state.alt / 2)), color: '#8fb0e8', ring: true }))),
   );
   const arcs = window.Sequence?.playing ? [] : state.arcs;
   if (arcs !== shownArcs) {
@@ -777,7 +766,7 @@ export function render() {
   show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && !$('#seqbar').hidden)); // on a phone it would cover what a sequence is showing
   const anyInLevel = state.pins.some(p => inLevel(p) && domainOn(p) && p.until >= from && p.start <= to),
     anyPublished = anyInLevel || state.pins.some(p => inLevel(p) && p.until >= from && p.start <= to);
-  show($('#empty'), state.pins.length > 0 && pins.length === 0 && $('#seqbar').hidden);
+  show($('#empty'), state.pins.length > 0 && pins.length === 0 && $('#seqbar').hidden && !state.game);
   const period = state.t < -11700 && periodAt(-state.t / 1e6);
   $('#empty').classList.toggle('period', !!period);
   if (period && pins.length === 0) renderPeriod(period);
@@ -795,6 +784,8 @@ export function render() {
   show($('#empty-btn'), !period && !wholeNow() && anyInLevel);
   renderVitals();
   drawDensity();
+  gameTick();
+  renderChip();
   queueURL();
 }
 
@@ -938,17 +929,19 @@ for (const [id, key] of [
   };
 }
 
-// jump the time axis to a record's own level and date, then open it
-export async function goTo(id) {
-  await dataReady; // a jump requested before the records arrive waits for them
-  closePinList();
+// move the time axis to a record's own level and date
+export function jumpTo(id) {
   const p = state.pins.find(x => x.id === id);
-  if (p) {
-    const lvl = Math.max(scaleIndex(p), p.start < -1e6 ? 0 : p.start < SCALE_START.civilization ? 3 : p.start < SCALE_START.modern ? 4 : 5);
-    state.t = Math.min(Math.max(p.start, range(lvl).from ?? p.start), NOW);
-    setLevel(Math.min(lvl, 5), true);
-  }
-  openRecord(id);
+  if (!p) return;
+  const lvl = Math.max(scaleIndex(p), p.start < -1e6 ? 0 : p.start < SCALE_START.civilization ? 3 : p.start < SCALE_START.modern ? 4 : 5);
+  state.t = Math.min(Math.max(p.start, range(lvl).from ?? p.start), NOW);
+  setLevel(Math.min(lvl, 5), true);
+}
+// jump the time axis to a record's date, then open it in the drawer
+export async function goTo(id, opts) {
+  await dataReady; // a jump requested before the records arrive waits for them
+  jumpTo(id);
+  return openRecord(id, opts);
 }
 
 // ---------- authored sequences (spec 6.2): the time axis locks to each beat; the panel steps aside while playing
@@ -981,7 +974,9 @@ export function playSequence(r, onDone) {
       else render();
     },
     onStart: n => {
-      show($('#panel'), false);
+      state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
+      setSeqPauseButton();
+      show($('#panel'), false); // the drawer steps aside while the sequence plays
       show($('#seqbar'), true);
       show($('#hint'), false);
       $('#seq-title').textContent = r.title;
@@ -1002,27 +997,33 @@ export function playSequence(r, onDone) {
     },
     onEnd: () => {
       show($('#seqbar'), false);
-      show($('#panel'), !!state.selected);
+      show($('#panel'), drawerOpen());
       render();
       onDone?.();
     },
   });
 }
-$('#seq-pause').onclick = () => {
-  state.seqPaused = !state.seqPaused;
-  window.Sequence.setPaused(state.seqPaused);
+function setSeqPauseButton() {
   $('#seq-pause').setAttribute('aria-label', state.seqPaused ? 'Resume sequence' : 'Pause sequence');
   $('#seq-pause').innerHTML = state.seqPaused
     ? PLAY.replace('12" height="12"', '11" height="11"')
     : PAUSE.replace('12" height="12"', '11" height="11"');
+}
+$('#seq-pause').onclick = () => {
+  state.seqPaused = !state.seqPaused;
+  window.Sequence.setPaused(state.seqPaused);
+  setSeqPauseButton();
 };
-$('#seq-stop').onclick = () => {
+// stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
+export function stopSequence() {
   window.Sequence.stop();
   state.seqPaused = false;
+  setSeqPauseButton();
   show($('#seqbar'), false);
-  show($('#panel'), !!state.selected);
+  show($('#panel'), drawerOpen());
   render();
-};
+}
+$('#seq-stop').onclick = stopSequence;
 // skip back and forth: the buttons, the arrow keys, or a click on one of the beat dots
 $('#seq-prev').onclick = () => window.Sequence.step(-1);
 $('#seq-next').onclick = () => window.Sequence.step(1);
@@ -1043,50 +1044,205 @@ addEventListener('keydown', e => {
 });
 
 state.arcs = [];
-// ---------- lists of pins: a dense spot opened, or everything shown now (for the keyboard and for crowded screens)
-// rows of pins, optionally under headings: [{ label, pins }]; `by` names the button that opened it (aria-expanded)
+// ---------- lists of pins, as cards in the drawer: a dense spot, everything shown now, around the world, planet-wide,
+// and what happened at one place through time. Each is worked out when it is drawn, so Back to a list shows it for
+// the date on the clock now. Rows: [{ label, pins }].
 const pinRows = pins =>
-  `<ul>${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
-let listBy = '#list-btn';
-function openPinList(title, pins, groups = null, by = '#list-btn') {
-  const box = $('#pinlist');
-  closePinList();
-  listBy = by;
-  box.innerHTML = `<h2>${esc(title)}<button aria-label="Close list">×</button></h2>${groups ? groups.map(g => `<h3>${esc(g.label)}</h3>${pinRows(g.pins)}`).join('') : pinRows(pins)}`;
-  box.querySelector('h2 button').onclick = closePinList;
-  box.querySelectorAll('button[data-id]').forEach(b => {
-    b.onclick = () => (groups ? goTo(b.dataset.id) : openRecord(b.dataset.id));
-  });
-  box.dataset.kind = groups ? 'world' : 'list';
-  show(box, true);
-  $(listBy).setAttribute('aria-expanded', 'true');
-  box.querySelector('button[data-id]')?.focus({ preventScroll: true });
-}
-function closePinList() {
-  show($('#pinlist'), false);
-  $(listBy).setAttribute('aria-expanded', 'false');
+  `<ul class="rows">${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
+const LISTS = {
+  // a dense spot: the records in its badge (kept on the card, since the clustering changes as the camera moves)
+  cluster: c => ({ title: `${c.ids.length} records here`, pins: c.ids.map(id => state.pins.find(p => p.id === id)).filter(Boolean) }),
+  now: () => {
+    const pins = visiblePins()
+      .filter(p => !p.global)
+      .sort((a, b) => b.importance - a.importance || a.start - b.start);
+    return { title: `${pins.length} records shown now`, pins: pins.slice(0, 200) };
+  },
+  world: () => {
+    const groups = aroundTheWorld(state.t);
+    return { title: `Around the world in ${fmtYear(Math.round(state.t))}`, groups: groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], jump: true };
+  },
+  planet: () => ({ title: 'Planet-wide now', pins: planetList }),
+  here: c => {
+    let near = recordsNear(c.lat, c.lon, c.km);
+    const total = near.length,
+      MAX = 80; // a crowded spot keeps its most important records
+    if (total > MAX) near = near.sort((a, b) => b.importance - a.importance || a.start - b.start).slice(0, MAX);
+    near.sort((a, b) => a.start - b.start || b.importance - a.importance);
+    const groups = [];
+    for (const p of near) {
+      const label = LEVELS[levelFor(p.start)].name;
+      if (groups[groups.length - 1]?.label !== label) groups.push({ label, pins: [] });
+      groups[groups.length - 1].pins.push(p);
+    }
+    const where = `${Math.abs(c.lat).toFixed(1)}°${c.lat >= 0 ? 'N' : 'S'} ${Math.abs(c.lon).toFixed(1)}°${c.lon >= 0 ? 'E' : 'W'}`;
+    return {
+      title: 'Here through time',
+      sub: `${total > MAX ? `The ${MAX} most important of ${total} records` : `${total} record${total === 1 ? '' : 's'}`} within ${c.km} km, oldest first`,
+      groups: groups.length ? groups : [{ label: `Nothing recorded within ${c.km} km of ${where} yet`, pins: [] }],
+      jump: true,
+    };
+  },
+};
+const LIST_BTN = { now: '#list-btn', world: '#world-btn' };
+registerCard('list', {
+  label: c => c.label || LISTS[c.kind](c).label || LISTS[c.kind](c).title,
+  hash: c =>
+    c.kind === 'here'
+      ? [['v', 'here'], ['at', `${+c.lat.toFixed(3)},${+c.lon.toFixed(3)},${c.km}`]]
+      : c.kind === 'cluster'
+        ? [['v', 'cluster'], ['ids', c.ids.join(',')]]
+        : [['v', c.kind]],
+  fromHash: h => {
+    const v = h.get('v');
+    if (v === 'here') {
+      const [lat, lon, km] = (h.get('at') || '').split(',').map(Number);
+      return [lat, lon, km].every(Number.isFinite) ? { type: 'list', kind: 'here', lat, lon, km: Math.min(600, Math.max(10, km)) } : null;
+    }
+    if (v === 'cluster') {
+      const ids = (h.get('ids') || '').split(',').filter(id => state.pins.some(p => p.id === id));
+      return ids.length ? { type: 'list', kind: 'cluster', ids } : null;
+    }
+    return v === 'now' || v === 'world' || v === 'planet' ? { type: 'list', kind: v } : null;
+  },
+  render: (c, body) => {
+    const L = LISTS[c.kind](c);
+    c.label = L.label || L.title;
+    body.innerHTML = `<div class="d-list"><h2 class="d-title">${esc(L.title)}</h2>${L.sub ? `<p class="d-sub">${esc(L.sub)}</p>` : ''}${L.groups ? L.groups.map(g => `<h3>${esc(g.label)}</h3>${pinRows(g.pins)}`).join('') : pinRows(L.pins)}</div>`;
+    body.querySelectorAll('button[data-id]').forEach(b => {
+      b.onclick = () => (L.jump ? goTo(b.dataset.id) : openRecord(b.dataset.id));
+    });
+    if (c.kind === 'here') {
+      here = { lat: c.lat, lon: c.lon, km: c.km };
+      render();
+    }
+    if (LIST_BTN[c.kind]) $(LIST_BTN[c.kind]).setAttribute('aria-expanded', 'true');
+  },
+  leave: c => {
+    if (LIST_BTN[c.kind]) $(LIST_BTN[c.kind]).setAttribute('aria-expanded', 'false');
+    if (here) {
+      here = null;
+      render();
+    }
+  },
+});
+// open a list; pressing its button again while it is on top closes it
+function openList(card) {
+  const t = top();
+  if (t?.type === 'list' && t.kind === card.kind && card.kind !== 'here' && card.kind !== 'cluster') return back();
+  openCard({ type: 'list', ...card });
 }
 function openCluster(c) {
-  openPinList(`${c.cluster.length} records here`, c.cluster);
+  openList({ kind: 'cluster', ids: c.cluster.map(p => p.id) });
   globe.pointOfView({ lat: c.lat, lng: c.lon, altitude: Math.max(0.15, state.alt * 0.55) }, 800);
 }
-$('#list-btn').onclick = () => {
-  if (!$('#pinlist').hidden && listBy === '#list-btn') return closePinList();
-  const pins = visiblePins()
-    .filter(p => !p.global)
-    .sort((a, b) => b.importance - a.importance || a.start - b.start);
-  openPinList(`${pins.length} records shown now`, pins.slice(0, 200));
-};
+$('#list-btn').onclick = () => openList({ kind: 'now' });
 // Around the world: for the date shown, the top two records under way in each region
 export function openWorld() {
-  if (!$('#pinlist').hidden && listBy === '#world-btn') return closePinList();
-  const groups = aroundTheWorld(state.t);
-  openPinList(`Around the world in ${fmtYear(Math.round(state.t))}`, null, groups.length ? groups : [{ label: 'Nothing pinned near this date', pins: [] }], '#world-btn');
+  openList({ kind: 'world' });
 }
 $('#world-btn').onclick = openWorld;
+// ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
+// time" on a record, for every record placed near it in any era, oldest first, grouped by scale. A choice jumps the
+// time bar to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
+export const hereRadius = alt => Math.round(Math.min(600, Math.max(25, alt * 300)));
+export function recordsNear(lat, lon, km) {
+  return state.pins
+    .filter(p => p.lat != null && !p.global)
+    .map(p => ({ p, q: placed(p) }))
+    .filter(({ q }) => kmBetween(lat, lon, q.lat, q.lon) <= km)
+    .map(({ p }) => p);
+}
+export function openHere(lat, lon, km = hereRadius(state.alt)) {
+  if (state.film || state.game || lat == null) return; // in the game it would give the answer away
+  openList({ kind: 'here', lat, lon, km });
+}
+// the point on the globe under a screen position (x, y in CSS pixels from the canvas's corner), or null off the globe
+const _ray = new THREE.Raycaster(),
+  _sphere = new THREE.Sphere(new THREE.Vector3(), GLOBE_R),
+  _hit = new THREE.Vector3();
+export function globeAt(x, y) {
+  const el = globe.renderer().domElement;
+  _ray.setFromCamera({ x: (x / el.clientWidth) * 2 - 1, y: -(y / el.clientHeight) * 2 + 1 }, globe.camera());
+  if (!_ray.ray.intersectSphere(_sphere, _hit)) return null;
+  const g = globe.toGeoCoords(_hit);
+  return { lat: g.lat, lon: g.lng };
+}
+const globeEl = $('#globe');
+globeEl.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  const r = globe.renderer().domElement.getBoundingClientRect(),
+    g = globeAt(e.clientX - r.left, e.clientY - r.top);
+  if (g) openHere(g.lat, g.lon);
+});
+// long-press: a finger held still for half a second (a second finger, a drag or lifting it first cancels). The finger
+// lifting after it is not also a tap on the pin beneath it.
+let press = null,
+  swallow = false; // a long-press fired: the click its lifting finger makes is not a tap on the pin beneath
+function pressQuiet() {
+  const was = swallow;
+  swallow = false;
+  return was;
+}
+globeEl.addEventListener(
+  'touchstart',
+  e => {
+    clearTimeout(press?.timer);
+    press = null;
+    swallow = false;
+    if (e.touches.length !== 1) return;
+    const t = e.touches[0];
+    press = {
+      x: t.clientX,
+      y: t.clientY,
+      timer: setTimeout(() => {
+        const r = globe.renderer().domElement.getBoundingClientRect(),
+          g = globeAt(press.x - r.left, press.y - r.top);
+        press = null;
+        if (g) {
+          swallow = true;
+          navigator.vibrate?.(10);
+          openHere(g.lat, g.lon);
+        }
+      }, 550),
+    };
+  },
+  { passive: true },
+);
+globeEl.addEventListener(
+  'touchmove',
+  e => {
+    const t = e.touches[0];
+    if (press && (e.touches.length !== 1 || Math.hypot(t.clientX - press.x, t.clientY - press.y) > 10)) {
+      clearTimeout(press.timer);
+      press = null;
+    }
+  },
+  { passive: true },
+);
+for (const ev of ['touchend', 'touchcancel'])
+  globeEl.addEventListener(ev, e => {
+    clearTimeout(press?.timer);
+    press = null;
+    if (swallow && e.cancelable) e.preventDefault(); // nor the browser's click, on whatever list opened under the finger
+  });
+// On a phone, a tap on the globe (not a drag) lowers the drawer to its peek line, so the globe is free to explore
+// (a tap on a pin opens its record instead, which the card on top changing tells)
+let tapFrom = null;
+$('#globe').addEventListener('pointerdown', e => {
+  tapFrom = drawerOpen() && innerWidth <= 760 ? { x: e.clientX, y: e.clientY, card: top() } : null;
+});
+$('#globe').addEventListener('pointerup', e => {
+  const t = tapFrom;
+  tapFrom = null;
+  if (t && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 8)
+    setTimeout(() => {
+      if (top() === t.card && sheetStep > 0) setSheet(0);
+    }, 150);
+});
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    closePinList();
+  if (e.key === 'Escape' && welcome.open) {
+    e.preventDefault();
     closeWelcome();
   }
 });
@@ -1119,10 +1275,11 @@ async function openWelcome() {
       <button id="tours-btn" class="w-choice" aria-expanded="false" aria-controls="w-tours"><b>Take a tour</b><span>${list.length} guided routes through the records</span></button>
       <button id="welcome-close" class="w-choice" autofocus><b>Explore</b><span>The globe, on your own</span></button>
     </div>
+    <button id="game-btn" class="w-game"><b>Play: Where and when?</b><span>Five records. Guess the place on the globe and the date on the time bar.</span></button>
     <ul id="w-tours" class="tour-list" hidden>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
     ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-today w-recent">${fresh.map(r => `<li><button data-id="${esc(r.id)}" title="${esc(r.display)}"><b>${esc(r.title)}</b><span>${esc(r.display)}</span></button></li>`).join('')}</ul>` : ''}
     ${today.length ? `<h3>On this day</h3><ul class="tour-list w-today">${today.map(p => `<li><button data-id="${esc(p.id)}" title="${esc(p.display)}"><b>${esc(p.title)}</b><span>${esc(p.display)}</span></button></li>`).join('')}</ul>` : ''}
-    <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span></div>`;
+    <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span><button id="w-keys" class="w-keys">Keyboard shortcuts <kbd>?</kbd></button></div>`;
   welcome.querySelectorAll('button[data-tour]').forEach(b => {
     b.onclick = () => startTour(b.dataset.tour, 0, true); // chosen from the welcome, a tour plays itself
   });
@@ -1139,7 +1296,9 @@ async function openWelcome() {
     if (open) welcome.querySelector('#w-tours button')?.focus();
   };
   welcome.querySelector('#welcome-close').onclick = closeWelcome;
+  welcome.querySelector('#w-keys').onclick = () => openKeys();
   welcome.querySelector('#film-btn').onclick = startFilm;
+  welcome.querySelector('#game-btn').onclick = () => startGame();
   prefetchPaleo(welcome.querySelector('#film-btn'));
   if (!welcome.open) welcome.showModal();
   // showModal focuses Explore (autofocus), not the film: focus there would start its 4 MB download
@@ -1224,42 +1383,30 @@ async function applyTeasers() {
   }
   for (const p of state.pins) if (teasers[p.id] != null) p.summary = teasers[p.id];
 }
-// On a desktop the legend is a collapsible box, closed on a first visit, whose state is remembered; on a phone it is a sheet
-// from the bottom of the screen, opened by the Layers button and closed by its header, Escape or a touch on the globe.
-const phoneLayout = () => innerWidth <= 760;
-let collapsed = phoneLayout();
-try {
-  if (!phoneLayout()) collapsed = localStorage.getItem('atlas.legend.collapsed.desktop') !== '0'; // closed until opened once
-} catch {}
-function setLegend(c) {
-  collapsed = c;
-  $('#legend').classList.toggle('collapsed', c);
-  $('#legend-toggle').setAttribute('aria-expanded', String(!c));
-  $('#layers-btn').setAttribute('aria-expanded', String(!c));
-  $('#masthead').classList.toggle('sheet-open', !c && phoneLayout());
-  if (phoneLayout()) return;
-  try {
-    localStorage.setItem('atlas.legend.collapsed.desktop', c ? '1' : '0');
-  } catch {}
-}
-$('#legend-toggle').onclick = () => {
-  setLegend(!collapsed);
-  if (collapsed && phoneLayout()) $('#layers-btn').focus({ preventScroll: true });
-};
-$('#layers-btn').onclick = () => {
-  setLegend(!collapsed);
-  if (!collapsed) $('#legend-toggle').focus({ preventScroll: true });
-};
-$('#globe').addEventListener('pointerdown', () => {
-  if (!collapsed && phoneLayout()) setLegend(true);
+// ---------- the layers and filters, as a card in the drawer. Its controls are built once (buildLegend) and moved into
+// the drawer while the card is open, then back to their hidden home, so their state and handlers stay.
+const legendBody = $('#legend-body'),
+  legendHome = $('#legend');
+registerCard('layers', {
+  label: () => 'Layers',
+  hash: () => [['v', 'layers']],
+  fromHash: h => (h.get('v') === 'layers' ? { type: 'layers' } : null),
+  render: (c, body) => {
+    const box = document.createElement('div');
+    box.className = 'd-layers';
+    box.innerHTML = '<h2 class="d-title">Domains &amp; layers</h2>';
+    box.append(legendBody);
+    body.append(box);
+    for (const b of ['#layers-btn', '#legend-toggle']) $(b).setAttribute('aria-expanded', 'true');
+  },
+  leave: () => {
+    legendHome.append(legendBody);
+    for (const b of ['#layers-btn', '#legend-toggle']) $(b).setAttribute('aria-expanded', 'false');
+  },
 });
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !collapsed && phoneLayout()) {
-    setLegend(true);
-    $('#layers-btn').focus({ preventScroll: true });
-  }
-});
-setLegend(collapsed);
+const openLayers = () => (top()?.type === 'layers' ? back() : openCard({ type: 'layers' }));
+$('#legend-toggle').onclick = openLayers;
+$('#layers-btn').onclick = openLayers;
 // first-visit hint: fades on the first real interaction with the globe
 const dismissHint = () => {
   $('#hint').classList.add('fade');
@@ -1267,7 +1414,72 @@ const dismissHint = () => {
 };
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) $('#globe').addEventListener(ev, dismissHint, { once: true, passive: true });
 setTimeout(dismissHint, 12000);
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, startGame, openCard, back }; // handy for debugging from the console
+// ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
+// Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
+// themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
+const SHORTCUTS = [
+  ['Space', 'Play or pause time'],
+  ['← →', 'Step the date back or forward (hold Shift for bigger steps)'],
+  ['[ ]', 'Previous or next time scale'],
+  ['+ −', 'Zoom the globe in or out'],
+  ['/', 'Search'],
+  ['L', 'List the records shown now'],
+  ['W', 'Around the world at this date'],
+  ['Esc', 'Close the open card, list or record'],
+  ['?', 'Show these shortcuts'],
+];
+const keysCard = $('#keys');
+export function openKeys() {
+  closeWelcome();
+  keysCard.innerHTML = `<h2>Keyboard shortcuts<button aria-label="Close">×</button></h2><dl>${SHORTCUTS.map(
+    ([k, d]) => `<dt>${k.split(' ').map(x => `<kbd>${esc(x)}</kbd>`).join(' ')}</dt><dd>${esc(d)}</dd>`,
+  ).join('')}</dl>`;
+  keysCard.querySelector('h2 button').onclick = () => keysCard.close();
+  if (!keysCard.open) keysCard.showModal();
+}
+keysCard.addEventListener('click', e => e.target === keysCard && keysCard.close()); // a click on the backdrop
+const typing = el => el?.closest?.('input, textarea, select, [contenteditable]');
+const onControl = el => el?.closest?.('button, a[href], summary, [role="button"], [role="tab"], [role="slider"]');
+const zoom = f => globe.pointOfView({ altitude: Math.min(6, Math.max(0.12, state.alt * f)) }, 300);
+addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  const el = document.activeElement,
+    busy = state.film || !$('#seqbar').hidden; // they have keys of their own
+  if (typing(el) || keysCard.open || welcome.open) return;
+  const k = e.key;
+  if (k === '?') {
+    e.preventDefault();
+    return openKeys();
+  }
+  if (busy) return;
+  if (k === ' ') {
+    if (onControl(el) || e.repeat) return;
+    e.preventDefault();
+    return $('#play').click();
+  }
+  if (k === 'ArrowLeft' || k === 'ArrowRight') {
+    if (onControl(el)) return;
+    e.preventDefault();
+    if (timer) stopPlay();
+    const { from, to } = range();
+    state.t = Math.min(to, Math.max(from, state.t + (k === 'ArrowRight' ? 1 : -1) * (to - from) * (e.shiftKey ? 0.1 : 0.01)));
+    return render();
+  }
+  const act = {
+    '[': () => setLevel(Math.max(0, state.level - 1)),
+    ']': () => setLevel(Math.min(LEVELS.length - 1, state.level + 1)),
+    '+': () => zoom(1 / 1.5),
+    '=': () => zoom(1 / 1.5),
+    '-': () => zoom(1.5),
+    '/': () => ($('#search-open').offsetParent ? $('#search-open').click() : $('#q').focus()),
+    l: () => $('#list-btn').click(),
+    w: () => openWorld(),
+  }[k.length === 1 ? k.toLowerCase() : k];
+  if (!act) return;
+  e.preventDefault();
+  act();
+});
 buildChrome();
 initCue();
 setLevel(4);

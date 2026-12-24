@@ -1,10 +1,12 @@
 // Search: titles, aliases and other names (spec 11.6), then places and summaries, and dates ("1945", "500 BCE").
 // The index of other names and summaries (api/search.json) loads the first time someone searches.
 import { NOW, fmtYear } from './time.js';
-import { $, esc, show } from './dom.js';
+import { $, esc } from './dom.js';
 import { state } from './state.js';
 import { goTo, levelFor, setLevel } from './main.js';
 import { badgeURL } from './badges.js';
+import { back, closeDrawer, onClose, openCard, registerCard, stack, top } from './drawer.js';
+import { queueURL } from './url.js';
 
 // ---------- search: titles, aliases and other names (spec 11.6), then places and summaries, and dates ("1945", "500 BCE")
 export const fold = t =>
@@ -25,7 +27,7 @@ export function loadSearch() {
         searchIndex = new Map(
           rows.map(([id, names, text]) => [id, { names: fold(names).split('\n').filter(Boolean), text: ` ${fold(text)}` }]),
         );
-        renderSearch();
+        if (searching()) fillResults(top().q);
       })
       .catch(() => {
         searchLoading = null;
@@ -59,9 +61,39 @@ export function parseDate(q) {
   if ((m = q.match(/^(?:(?:ad|ce)\s*)?(\d{1,4})(?:\s*(?:ad|ce))?$/))) return +m[1] <= NOW ? +m[1] : null;
   return null;
 }
+// The results are a card in the drawer. Typing changes that card rather than stacking a new one each letter; choosing
+// a result opens it on top, so Back returns to the results.
+const box = () => $('#d-body .results');
+registerCard('search', {
+  keepFocus: true, // the typing stays in the field
+  label: c => `Search “${c.q}”`,
+  hash: c => [['v', 'search'], ['q', c.q]],
+  fromHash: h => (h.get('v') === 'search' && h.get('q') ? { type: 'search', q: h.get('q') } : null),
+  render: (c, body) => {
+    if ($('#q').value !== c.q) $('#q').value = c.q;
+    if (innerWidth <= 760) setSearching(true, false);
+    body.innerHTML = `<div class="d-list"><h2 class="d-title">Search</h2><ul class="results rows" id="results"></ul></div>`;
+    loadSearch();
+    fillResults(c.q);
+  },
+});
+const searching = () => top()?.type === 'search';
 export function renderSearch() {
-  const q = fold($('#q').value).trim().replace(/\s+/g, ' ');
-  if (q.length < 2) return show($('#results'), false);
+  const raw = $('#q').value.trim();
+  if (fold(raw).length < 2) {
+    if (searching()) back();
+    return;
+  }
+  if (searching()) {
+    top().q = raw;
+    fillResults(raw);
+    queueURL();
+  } else openCard({ type: 'search', q: raw });
+}
+function fillResults(raw) {
+  const q = fold(raw).trim().replace(/\s+/g, ' '),
+    list = box();
+  if (!list) return;
   const asRoman = q.replace(/\b2\b/g, 'ii').replace(/\b1\b/g, 'i'); // "world war 2"
   const words = q.split(' ').filter(w => !STOP.has(w)),
     wordsR = asRoman.split(' ').filter(w => !STOP.has(w)),
@@ -76,7 +108,7 @@ export function renderSearch() {
     .sort((x, y) => y.score - x.score || y.p.importance - x.p.importance || x.p.start - y.p.start);
   const dateRow =
     year != null ? `<li><button class="goto" data-year="${year}"><span class="t">Go to ${esc(fmtYear(year))} →</span></button></li>` : '';
-  $('#results').innerHTML =
+  list.innerHTML =
     dateRow +
     (hits.length
       ? hits
@@ -88,77 +120,69 @@ export function renderSearch() {
           .join('')
       : dateRow
         ? ''
-        : '<li style="padding:8px;color:var(--muted);font-size:12px">No record matches. <a href="browse.html" style="color:var(--brass)">Browse all records</a></li>');
-  show($('#results'), true);
-  $('#results')
-    .querySelectorAll('button[data-id]')
-    .forEach(b => {
-      b.onclick = () => {
-        show($('#results'), false);
-        $('#q').value = '';
-        setSearching(false);
-        goTo(b.dataset.id);
-      };
-    });
-  $('#results')
-    .querySelector('button[data-year]')
-    ?.addEventListener('click', e => {
-      show($('#results'), false);
-      $('#q').value = '';
-      setSearching(false);
-      state.t = +e.currentTarget.dataset.year;
-      setLevel(levelFor(state.t), true);
-    });
+        : '<li class="none">No record matches. <a href="browse.html">Browse all records</a></li>');
+  list.querySelectorAll('button[data-id]').forEach(b => {
+    b.onclick = () => goTo(b.dataset.id);
+  });
+  list.querySelector('button[data-year]')?.addEventListener('click', e => {
+    state.t = +e.currentTarget.dataset.year;
+    setLevel(levelFor(state.t), true);
+    closeDrawer();
+    $('#q').value = '';
+    setSearching(false, false);
+  });
+  list.onkeydown = e => {
+    // up and down through the results; Escape goes back to the box
+    const all = [...list.querySelectorAll('button')],
+      i = all.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      all[Math.min(all.length - 1, i + 1)]?.focus();
+    }
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      (i > 0 ? all[i - 1] : $('#q')).focus();
+    }
+  };
 }
 $('#q').oninput = () => {
   loadSearch();
   renderSearch();
 };
 $('#q').onfocus = loadSearch;
-addEventListener('pointerdown', e => {
-  if (!e.target.closest('.search')) show($('#results'), false);
-}); // a click elsewhere closes the list
 $('#q').onkeydown = e => {
   if (e.key === 'Escape') {
+    e.preventDefault(); // Escape here clears the search; it does not also step the drawer back
     if (!e.target.value) closeSearch();
     e.target.value = '';
-    show($('#results'), false);
+    if (searching()) back();
   }
-  if (e.key === 'Enter') $('#results button')?.click();
+  if (e.key === 'Enter') box()?.querySelector('button')?.click();
   if (e.key === 'ArrowDown') {
     e.preventDefault();
-    $('#results button')?.focus();
+    box()?.querySelector('button')?.focus();
   }
 };
-$('#results').onkeydown = e => {
-  // up and down through the results; Escape goes back to the box
-  const all = [...$('#results').querySelectorAll('button')],
-    i = all.indexOf(document.activeElement);
-  if (e.key === 'ArrowDown') {
-    e.preventDefault();
-    all[Math.min(all.length - 1, i + 1)]?.focus();
-  }
-  if (e.key === 'ArrowUp') {
-    e.preventDefault();
-    (i > 0 ? all[i - 1] : $('#q')).focus();
-  }
-  if (e.key === 'Escape') {
-    show($('#results'), false);
-    $('#q').focus();
-  }
+// the field empties once the results are left behind (the drawer closed, or Back past them)
+const leftBehind = () => {
+  if (stack.some(c => c.type === 'search') || document.activeElement === $('#q')) return;
+  $('#q').value = '';
+  if ($('#masthead').classList.contains('searching')) setSearching(false, false);
 };
+document.addEventListener('drawer', leftBehind);
+onClose.push(() => setTimeout(leftBehind));
 // On a phone the search box is a button in the one-row header until it is opened; it then takes the row, and closes
 // again once a result is chosen, or when it is left empty
-export function setSearching(on) {
+export function setSearching(on, focus = true) {
   $('#masthead').classList.toggle('searching', on);
   $('#search-open').setAttribute('aria-expanded', on);
-  if (on) $('#q').focus();
+  if (on && focus) $('#q').focus();
 }
 function closeSearch() {
   if (!$('#masthead').classList.contains('searching')) return;
   $('#q').value = '';
-  show($('#results'), false);
   setSearching(false);
+  if (searching()) back();
   $('#search-open').focus({ preventScroll: true });
 }
 $('#search-open').onclick = () => setSearching(true);

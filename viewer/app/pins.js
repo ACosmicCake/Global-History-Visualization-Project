@@ -4,6 +4,7 @@ import { LEVELS, domainOn, inLevel, minImportance, paleoOn, rankOf, wholeNow, wi
 import { state } from './state.js';
 import { CLOSE_AT, isMajor, pinTexture, standsOut } from './badges.js';
 import { GLOBE_R, globe, hoverId, render } from './main.js';
+import { gamePins } from './game.js';
 const { THREE } = window; // the vendored libraries (classic scripts)
 
 // in deep time a pin rides on its plate: today's find spot turned with the same rotation as the continents shown,
@@ -16,6 +17,7 @@ export const placed = p => {
 window.addEventListener('paleo-ready', () => render());
 export function visiblePins() {
   if (state.film) return []; // the film is about the Earth; the pins come back when it ends
+  if (state.game) return gamePins().map(placed); // the game shows no pins but its answer
   const win = windowNow(),
     mi = minImportance();
   // the open record always shows (with its route), whatever the time scale, filters or zoom thinning: a sequence can
@@ -172,7 +174,7 @@ export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (
 export let pinsSeen = { shown: 0, facing: 0, x: 0, y: 0, z: 0, behind: new Map() };
 // The screen's controls, as boxes the label placer treats as taken, so no name draws under the header, a panel or
 // the time console. Measured at most five times a second, not every frame.
-const CHROME = ['#masthead > div:first-child', '#masthead .search', '#legend', '#notice', '#planet', '#panel', '#time', '#vitals', '#cue', '#seqbar', '#pinlist', '#empty'];
+const CHROME = ['#masthead > div:first-child', '#masthead .search', '#legend', '#notice', '#planet', '#mine', '#mytour', '#game', '#panel', '#time', '#vitals', '#cue', '#seqbar', '#pinlist', '#empty'];
 let chrome = [],
   chromeAt = -1e9;
 function chromeRects(now) {

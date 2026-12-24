@@ -1,13 +1,16 @@
-// The address bar: the date, scale, open record and tour live in the hash, so a link restores the view and Back closes a record.
-import { LEVELS, NOW } from './time.js';
+// The address bar: the date, scale, the card on top of the drawer and the tour live in the hash, so a link restores the
+// view; each card opened is a history entry, so Back steps back through the drawer.
+import { EARTH, LEVELS, NOW, range } from './time.js';
 import { DEFAULT_T, state } from './state.js';
 import { loadTours } from './tours.js';
-import { closePanel, openRecord } from './panel.js';
+import { customTour } from './mytour.js';
 import { $, show } from './dom.js';
-import { dataReady, goTo, render, setLevel } from './main.js';
+import { dataReady, jumpTo, levelFor, render, setLevel } from './main.js';
+import { cardFromHash, cardHash, drawerOpen, restoreStack, setWriter, snapshotFor, stamp } from './drawer.js';
 
-// ---------- the address bar: #t=1945&l=modern&r=<record id>&tour=<id>. Opening or closing a record adds a history entry,
-// so Back returns to the record before; moving through time only updates the current entry.
+// ---------- the address bar: #t=1945&l=modern&r=<record id>&tour=<id>, or v=<list>&… for a card that is not a record.
+// Opening a card or closing the drawer adds a history entry, so Back returns to the card before; moving through time
+// only updates the current entry.
 let urlTimer = 0,
   restoring = true; // nothing is written until the records have loaded, or the opening view would overwrite a shared link
 export const setRestoring = on => {
@@ -16,24 +19,33 @@ export const setRestoring = on => {
 export function stateHash() {
   const h = new URLSearchParams(),
     level = LEVELS[state.level].key;
-  if (state.selected || state.t !== DEFAULT_T || level !== 'civilization') {
+  const card = cardHash();
+  if (card.length || state.t !== DEFAULT_T || level !== 'civilization') {
     h.set('t', String(+state.t.toPrecision(7)));
     h.set('l', level);
   }
-  if (state.selected) h.set('r', state.selected);
+  for (const [k, v] of card) h.set(k, v);
   if (state.tour) h.set('tour', state.tour.id);
+  if (state.tour?.custom) {
+    // a visitor's own tour carries its stops and name, so the link plays it anywhere (mytour.js)
+    h.set('stops', state.tour.stops.join(','));
+    h.set('name', state.tour.title);
+  }
   const out = h.toString();
   return out ? `#${out}` : '';
 }
-export function writeURL(push) {
+// `entry` is the drawer's note for this history entry (which copy of its stack it shows); a new entry is pushed only
+// when asked, and the time moving keeps the entry's note
+export function writeURL(push, entry = history.state) {
   clearTimeout(urlTimer);
   if (restoring) return;
   const h = stateHash();
   try {
     localStorage.setItem('atlas.last', JSON.stringify({ t: state.t, l: LEVELS[state.level].key })); // where a visit with no link resumes
   } catch {}
-  if (h !== location.hash) history[push ? 'pushState' : 'replaceState'](null, '', h || location.pathname + location.search);
+  if (push || h !== location.hash || entry !== history.state) history[push ? 'pushState' : 'replaceState'](entry, '', h || location.pathname + location.search);
 }
+setWriter(writeURL);
 export function queueURL() {
   clearTimeout(urlTimer);
   urlTimer = setTimeout(() => writeURL(false), 400);
@@ -47,24 +59,33 @@ export async function applyHash() {
     tour = h.get('tour');
   restoring = true;
   try {
-    if (!Number.isNaN(t)) state.t = Math.min(t, NOW + 1);
+    if (!Number.isNaN(t)) state.t = Math.min(Math.max(t, EARTH), NOW + 1);
     if (l >= 0) setLevel(l, true);
+    // a date with no scale (#t=1500) opens on a scale that reaches it, not on whichever scale was showing
+    else if (!Number.isNaN(t) && (state.t < range().from || state.t > range().to)) setLevel(levelFor(state.t), true);
     else render();
-    if (tour && state.tour?.id !== tour) {
+    if (tour === 'mine') {
+      const stops = (h.get('stops') || '').split(',').filter(Boolean);
+      if (state.tour?.stops.join(',') !== stops.join(',')) state.tour = customTour(stops, h.get('name'), r);
+    } else if (tour && state.tour?.id !== tour) {
       const x = (await loadTours()).find(k => k.id === tour);
       if (x) state.tour = { id: tour, title: x.title, stops: x.stops, lines: x.lines, i: Math.max(0, x.stops.indexOf(r)) };
     }
     if (!tour) state.tour = null;
-    if (r && r !== state.selected) await (Number.isNaN(t) ? goTo(r) : openRecord(r));
-    else if (!r && state.selected) closePanel();
+    // Back or Forward to an entry of this visit shows the stack it had; a link opened fresh shows its one card
+    const snap = snapshotFor(history.state?.s);
+    if (snap) restoreStack(snap);
+    else {
+      const card = cardFromHash(h);
+      if (card?.type === 'record' && Number.isNaN(t)) jumpTo(card.id); // a link with a record but no date goes to its date
+      if (card || drawerOpen()) restoreStack(card ? [card] : []);
+    }
   } finally {
     restoring = false;
   }
+  if (!snapshotFor(history.state?.s)) stamp(); // so a card opened from here can come back to this one
 }
 addEventListener('popstate', applyHash);
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#panel').hidden) closePanel();
-});
 export function flash(msg) {
   const n = $('#notice');
   n.textContent = msg;

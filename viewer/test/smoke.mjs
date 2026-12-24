@@ -69,7 +69,7 @@ async function run(name, opts, budget) {
   // vital signs: on and closed to one line on a desktop, off on a phone; no row that means nothing at 500 BCE
   await soon(() => document.querySelectorAll('#v-rows .v-row').length > 0);
   const vit = await page.evaluate(() => ({ on: window.atlas.state.vitals, rows: [...document.querySelectorAll('#v-rows .v-row')].filter(b => b.offsetParent).map(b => b.textContent) }));
-  check(await page.evaluate(() => document.querySelector('#legend').classList.contains('collapsed')), 'the legend is closed on a first visit');
+  check(await page.evaluate(() => document.querySelector('#panel').hidden), 'the drawer is closed on a first visit');
   if (budget) check(!vit.on, 'vital signs are off on a phone');
   else check(vit.on && vit.rows.length === 1 && !vit.rows.some(t => /genera/i.test(t)), `vital signs show one line, with no known genera, at 500 BCE (${vit.rows.join(' | ')})`);
   await page.mouse.move(200, 300);
@@ -88,6 +88,14 @@ async function run(name, opts, budget) {
   check(shown.title, 'the record title is on screen when the record opens');
   check(await soon(() => { const fig = document.querySelector('#panel .p-fig'), img = fig?.querySelector('img');
     return !fig || fig.hidden || !img || img.hidden || (img.complete && img.naturalWidth > 0); }), 'a picture that cannot load leaves no empty box');
+  // one Escape closes one thing: the speed menu over an open record closes, and the record stays (desktop: on a
+  // phone the record sheet covers the time console)
+  if (!(await page.isVisible('#search-open'))) {
+    await page.click('#speed');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(100);
+    check(await page.evaluate(() => document.querySelector('#time-menu').hidden && !document.querySelector('#panel').hidden), 'Escape closes the speed menu and leaves the record open');
+  }
   await page.waitForFunction(id => location.hash.includes(`r=${id}`), id, { timeout: 5000 }).catch(() => {});
   await page.goBack();
   check(await soon(() => document.querySelector('#panel').hidden && !window.atlas.state.selected), 'Back closes the record');
@@ -97,9 +105,11 @@ async function run(name, opts, budget) {
     const row = await page.evaluate(() => document.querySelector('.brand').getBoundingClientRect().height);
     check(row <= 48, `the phone header is one row (${row}px tall)`);
     await page.click('#layers-btn');
-    check(await soon(() => { const l = document.querySelector('#legend'); return !l.classList.contains('collapsed') && Math.abs(l.getBoundingClientRect().bottom - innerHeight) < 2; }),
-      'Layers opens the legend as a bottom sheet');
+    check(await soon(() => { const d = document.querySelector('#panel'), t = document.querySelector('#time').getBoundingClientRect();
+      return !d.hidden && d.dataset.card === 'layers' && d.querySelector('#f-regions') && d.getBoundingClientRect().bottom <= t.top + 6; }),
+      'Layers opens in the drawer, which stands on the time console rather than covering it');
     await page.keyboard.press('Escape');
+    check(await soon(() => document.querySelector('#panel').hidden), 'Escape closes the drawer');
     const under = await page.evaluate(async () => {
       const { labelBoxes } = await import('./app/pins.js'), h = document.querySelector('#masthead > div:first-child').getBoundingClientRect();
       return labelBoxes.filter(([a, b, c, d]) => a < h.right && c > h.left && b < h.bottom && d > h.top).length;
@@ -163,9 +173,52 @@ async function run(name, opts, budget) {
   // Around the world: at 1500, the top records of at least six regions
   await page.evaluate(() => { const b = document.querySelectorAll('#levels button')[5]; b.click(); window.atlas.state.t = 1500; b.click(); });
   if (phone) { await page.click('#more-btn'); await page.click('#m-world'); } else await page.click('#world-btn');
-  const world = await page.evaluate(() => ({ title: document.querySelector('#pinlist h2')?.textContent, regions: document.querySelectorAll('#pinlist h3').length, rows: document.querySelectorAll('#pinlist button[data-id]').length }));
+  await soon(() => document.querySelector('#panel').dataset.card === 'list');
+  const world = await page.evaluate(() => ({ title: document.querySelector('#d-body .d-title')?.textContent, regions: document.querySelectorAll('#d-body h3').length, rows: document.querySelectorAll('#d-body button[data-id]').length }));
   check(world.title?.startsWith('Around the world in 1500') && world.regions >= 6 && world.rows <= world.regions * 2, `around the world at 1500 lists records from ${world.regions} regions`);
-  await page.click('#pinlist h2 button');
+  // a record opened from the list stacks on it: the drawer's back button names the list, and Back returns to it
+  await page.click('#d-body button[data-id]');
+  const stacked = await soon(() => document.querySelector('#panel').dataset.card === 'record' && /Around the world/.test(document.querySelector('#d-back-label').textContent) && !document.querySelector('#d-back').hidden);
+  await page.goBack();
+  check(stacked && await soon(() => document.querySelector('#panel').dataset.card === 'list' && /Around the world/.test(document.querySelector('#d-body .d-title')?.textContent)),
+    'a record opened from a list shows ‹ the list, and Back returns to the list');
+  await page.click('#d-close');
+  // What happened here: right-click Rome (on a phone, a long-press does the same) lists records near it from more than
+  // one era, draws the circle searched, and a choice jumps to that record
+  if (!phone) {
+    await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 41.9, lng: 12.5, altitude: 1.2 }));
+    await page.waitForTimeout(600);
+    const vp = page.viewportSize();
+    await page.mouse.click(vp.width / 2, vp.height / 2, { button: 'right' });
+    const here = await soon(() => document.querySelector('#d-body .d-title')?.textContent === 'Here through time' && !document.querySelector('#panel').hidden);
+    const info = await page.evaluate(() => ({ eras: document.querySelectorAll('#d-body h3').length, rows: document.querySelectorAll('#d-body button[data-id]').length, ring: window.atlas.globe.pathsData().some(x => x.ring) }));
+    check(here && info.eras >= 2 && info.rows >= 5 && info.ring, `right-click lists what happened at a spot through time (${info.rows} records in ${info.eras} eras)`);
+    const id = await page.getAttribute('#d-body button[data-id]', 'data-id');
+    await page.click('#d-body button[data-id]');
+    check(await soon(id => window.atlas.state.selected === id && document.querySelector('#panel').dataset.card === 'record' && !window.atlas.globe.pathsData().some(x => x.ring && x.color.startsWith('rgba(217')), id), 'choosing one opens that record and clears the circle');
+    await page.evaluate(() => document.querySelector('.p-close')?.click());
+    // Where and when?: a round hides the pins, takes a click on the globe as the place and the time bar as the date, then
+    // shows the answer's pin and a score
+    await page.evaluate(() => window.atlas.startGame());
+    const hidden = await soon(() => !document.querySelector('#game').hidden && window.atlas.globe.customLayerData().length === 0);
+    await page.mouse.click(vp.width / 2, vp.height * 0.4);
+    await soon(() => !document.querySelector('#game .g-guess').disabled);
+    await page.click('#game .g-guess');
+    const scored = await soon(() => document.querySelector('#game .g-score b') && window.atlas.globe.customLayerData().length === 1);
+    check(hidden && scored, `a game round hides the pins, takes a guess and scores it (${await page.evaluate(() => document.querySelector('#game .g-score b')?.textContent)})`);
+    await page.click('#game .g-close');
+    // My tour: two records added from their panels play as a tour, and its link carries the stops
+    for (const r of ['-0507-classical-athens', '-0489-battle-of-marathon']) {
+      await page.evaluate(r => window.atlas.goTo(r), r);
+      await page.waitForSelector('#p-mine', { state: 'attached', timeout: 30000 });
+      await page.evaluate(() => document.querySelector('#p-mine').click());
+    }
+    await page.evaluate(() => document.querySelector('.p-close')?.click());
+    await page.click('#mine .pw-pill');
+    await page.click('#mytour .mt-play');
+    check(await soon(() => window.atlas.state.tour?.custom && window.atlas.state.tour.stops.length === 2 && location.hash.includes('tour=mine&stops=')), 'my tour of two records plays, and the address carries its stops');
+    await page.evaluate(() => { document.querySelector('.p-close')?.click(); localStorage.removeItem('atlas.mytour'); });
+  }
   // a tour plays itself: each stop opens with its tour note, its sequence plays, then the next stop, with no click
   // (here the holds are shortened and each sequence is skipped to its last beat)
   await page.evaluate(() => { window.atlas.state.tourPace = 0.05; window.atlas.startTour('space', 0, true); });
@@ -181,8 +234,12 @@ async function run(name, opts, budget) {
   if (await page.isVisible('#panel .p-close')) await page.click('#panel .p-close');
   if (phone) await page.click('#search-open');
   await page.fill('#q', 'world war 2');
-  check(await soon(() => !document.querySelector('#results').hidden && document.querySelectorAll('#results button[data-id]').length > 0), 'searching "world war 2" returns a result');
-  await page.keyboard.press('Escape');
+  check(await soon(() => document.querySelector('#panel').dataset.card === 'search' && document.querySelectorAll('#d-body .results button[data-id]').length > 0), 'searching "world war 2" returns a result');
+  await page.click('#d-body .results button[data-id]');
+  await soon(() => document.querySelector('#panel').dataset.card === 'record');
+  await page.click('#d-back');
+  check(await soon(() => document.querySelector('#panel').dataset.card === 'search' && document.querySelector('#q').value === 'world war 2'), 'back from a search result returns to the results, still typed in the field');
+  await page.click('#d-close');
 
   await page.goto(`${BASE}#t=1945&l=modern&r=${id}`);
   await page.reload({ waitUntil: 'domcontentloaded' });

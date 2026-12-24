@@ -6,9 +6,11 @@ import { $, esc, show } from './dom.js';
 import { DOMAINS } from './badges.js';
 import { NOW, fmtSpan, fmtYear } from './time.js';
 import { placed } from './pins.js';
-import { LIVE, deepTime, globe, goTo, playSequence, render } from './main.js';
+import { LIVE, deepTime, globe, goTo, openHere, playSequence, render, stopSequence } from './main.js';
 import { flash, writeURL } from './url.js';
+import { back, closeDrawer, isTop, onClose, openCard, openOffset, registerCard, top } from './drawer.js';
 import { playTour, stopPlaying, tourNav, tourPlaying, tourStep } from './tours.js';
+import { inMine, mineFull, toggleMine } from './mytour.js';
 
 // ---------- record panel (all record text is escaped: records are data written by agents)
 export const CONF_LABEL = { established: 'Established', probable: 'Probable', contested: 'Contested', legendary: 'Legendary' };
@@ -34,119 +36,91 @@ export function fetchSoon(id) {
   clearTimeout(hoverFetch);
   if (id) hoverFetch = setTimeout(() => fetchRecord(id).catch(() => {}), 100);
 }
-// keep the pin in the open part of the screen: left of the side panel, or above the phone's bottom sheet, whose
-// height the visitor can change (a sheet at its tallest leaves no globe to frame)
+// keep the pin in the open part of the screen, beside the drawer on a computer, above it on a phone; the sheet's
+// height can change while the record is open, so the framing follows it
 let framed = null;
 export function frameRecord(lat, lon, unc) {
   framed = lat == null ? null : [lat, lon, unc];
   if (lat == null || (unc ?? 0) >= 5000) return;
-  const phone = innerWidth <= 760,
-    k = Math.min(1, state.alt);
-  if (phone && sheetStep === 2) return;
-  globe.pointOfView(
-    { lat: phone ? Math.max(-80, lat - 26 * k * (SHEET[sheetStep] / 0.62)) : lat, lng: lon + (phone ? 0 : 14 * k), altitude: Math.min(state.alt, 1.5) },
-    1100,
-  );
+  const o = openOffset(),
+    altitude = Math.min(state.alt, 1.5),
+    k = Math.min(1, altitude);
+  // the camera's 50° view spans about 53° of globe from top to bottom at altitude 1, in proportion as it comes in
+  // (and the screen's shape times that across)
+  const tall = 53 * k,
+    wide = tall * (innerWidth / document.documentElement.clientHeight);
+  if (o) globe.pointOfView({ lat: Math.max(-80, Math.min(80, lat + o.dy * tall)), lng: lon - o.dx * wide, altitude }, 1100);
 }
-// On a phone the record is a sheet with three heights. Its handle can be dragged between them (down past the lowest
-// closes the record), and the buttons beside it step up and down; the title always comes first.
-const SHEET = [0.32, 0.62, 0.92];
-let sheetStep = 1;
-function setSheet(i) {
-  sheetStep = Math.max(0, Math.min(SHEET.length - 1, i));
-  const panel = $('#panel');
-  panel.style.setProperty('--sheet', SHEET[sheetStep]);
-  panel.style.removeProperty('--sheet-px');
-  panel.querySelector('.p-taller')?.toggleAttribute('disabled', sheetStep === SHEET.length - 1);
-  panel.querySelector('.p-shorter')?.toggleAttribute('disabled', sheetStep === 0);
-  panel.querySelector('.p-grip')?.setAttribute('aria-valuenow', sheetStep + 1);
-  if (framed) frameRecord(...framed);
-}
-function wirePanel(panel) {
-  panel.querySelector('.p-close').onclick = closePanel;
-  panel.querySelector('.p-close').focus({ preventScroll: true });
-  panel.querySelector('.p-taller').onclick = () => setSheet(sheetStep + 1);
-  panel.querySelector('.p-shorter').onclick = () => setSheet(sheetStep - 1);
-  const grip = panel.querySelector('.p-grip');
-  grip.onkeydown = e => {
-    const d = { ArrowUp: 1, ArrowDown: -1 }[e.key];
-    if (d) {
-      e.preventDefault();
-      setSheet(sheetStep + d);
-    }
-  };
-  grip.onclick = () => setSheet(sheetStep === SHEET.length - 1 ? 0 : sheetStep + 1);
-  let drag = null;
-  grip.onpointerdown = e => {
-    drag = { y: e.clientY, h: panel.getBoundingClientRect().height, moved: false, id: e.pointerId };
-    try {
-      grip.setPointerCapture(e.pointerId);
-    } catch {}
-  };
-  grip.onpointermove = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const dy = e.clientY - drag.y;
-    if (Math.abs(dy) > 4) drag.moved = true;
-    if (drag.moved) panel.style.setProperty('--sheet-px', `${Math.max(80, Math.min(innerHeight * 0.95, drag.h - dy))}px`);
-  };
-  grip.onpointerup = grip.onpointercancel = e => {
-    if (!drag || e.pointerId !== drag.id) return;
-    const { moved } = drag,
-      h = panel.getBoundingClientRect().height / innerHeight;
-    drag = null;
-    if (!moved) return; // a tap: the click handler steps the height
-    grip.addEventListener('click', ev => ev.stopImmediatePropagation(), { capture: true, once: true });
-    if (h < SHEET[0] - 0.1) return closePanel();
-    let best = 0;
-    SHEET.forEach((f, i) => {
-      if (Math.abs(f - h) < Math.abs(SHEET[best] - h)) best = i;
-    });
-    setSheet(best);
-  };
-  setSheet(sheetStep);
-}
-const PANEL_BAR = `<div class="p-bar">
-    <button class="p-grip phone-only" role="slider" aria-label="Record sheet height" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2"><i></i></button>
-    <button class="p-size p-shorter phone-only" aria-label="Make the record sheet shorter"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    <button class="p-size p-taller phone-only" aria-label="Make the record sheet taller"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    <button class="p-close" aria-label="Close record"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg></button>
-  </div>`;
+document.addEventListener('sheet', () => {
+  if (framed && top()?.type === 'record') frameRecord(...framed);
+});
 export const CLOSE_ICON =
   '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg>';
-export function panelFromPin(p) {
-  const panel = $('#panel');
-  panel.innerHTML = `${PANEL_BAR}<div class="p-scroll"><div class="p-intro"><div class="p-kicker">${esc((DOMAINS[p.domains?.[0]] || [p.kind])[0])} · ${esc(p.kind)}</div><h2>${esc(p.title)}</h2><div class="p-when">${esc(p.display)}</div></div>
-    <div class="p-body"><div class="prose">${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</div></div></div>`;
-  show(panel, true);
-  show($('#notice'), false);
-  wirePanel(panel);
+function introFromPin(p) {
+  return `<div class="p-intro"><div class="p-kicker">${esc((DOMAINS[p.domains?.[0]] || [p.kind])[0])} · ${esc(p.kind)}</div><h2>${esc(p.title)}</h2><div class="p-when">${esc(p.display)}</div></div>
+    <div class="p-body"><div class="prose">${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</div></div>`;
 }
-export async function openRecord(id) {
-  const token = ++openToken,
-    pin = state.pins.find(p => p.id === id);
-  if (document.activeElement && !$('#panel').contains(document.activeElement)) lastFocus = document.activeElement;
-  if (pin) {
-    panelFromPin(pin);
-    state.selected = id;
+// ---------- the record as a card in the drawer
+registerCard('record', {
+  label: c => c.rec?.title || state.pins.find(p => p.id === c.id)?.title || 'Record',
+  hash: c => [['r', c.id]],
+  fromHash: h => (h.get('r') ? { type: 'record', id: h.get('r') } : null),
+  render: renderRecord,
+  // covered by another card, or closed: the pin stops standing out and its arcs go
+  leave: () => {
+    openToken++;
+    framed = null;
+    state.selected = null;
     state.openRec = null;
     state.arcs = [];
     render();
-    writeURL(true);
-    document.title = `${pin.title} · Living Atlas`;
-    frameRecord(pin.lat, pin.lon, pin.unc);
+  },
+});
+// closing the drawer ends a tour (covering its stop with a list does not)
+onClose.push(() => {
+  stopPlaying();
+  state.tour = null;
+});
+// Open a record in the drawer. A tour moving between its own stops swaps the card rather than stacking them.
+export function openRecord(id, opts = {}) {
+  // another record opened while a sequence plays (a pin, search, a link): the sequence stops rather than keep moving the
+  // date under the new record, and a tour waiting on it stops too (a tour moves on only once its sequence has ended)
+  if (window.Sequence?.playing && !state.film && window.Sequence.recordId !== id) {
+    stopPlaying();
+    stopSequence();
   }
-  const r = await fetchRecord(id).catch(() => null);
-  if (token !== openToken) return; // closed, or another record opened, while this one was on its way
+  const t = top();
+  if (t?.type === 'record' && t.id === id && !opts.reset) return t; // already open
+  const replace = opts.replace ?? !!(state.tour && t?.type === 'record' && state.tour.stops.includes(t.id) && state.tour.stops.includes(id));
+  return openCard({ type: 'record', id }, { ...opts, replace });
+}
+export const closePanel = closeDrawer;
+async function renderRecord(card, body) {
+  const id = card.id,
+    token = ++openToken,
+    pin = state.pins.find(p => p.id === id);
+  state.selected = id;
+  if (!card.rec) {
+    body.innerHTML = pin ? introFromPin(pin) : '';
+    state.openRec = null;
+    state.arcs = [];
+    render();
+    document.title = `${pin?.title || id} · Living Atlas`;
+    if (pin) frameRecord(pin.lat, pin.lon, pin.unc);
+  }
+  const r = card.rec || (await fetchRecord(id).catch(() => null));
+  if (token !== openToken || !isTop(card)) return; // covered, closed, or another record opened, while this one was on its way
   if (!r) {
-    if (pin) closePanel();
+    back();
     flash(`“${id}” is not published yet.`);
     return;
   }
+  const first = !card.rec;
+  card.rec = r;
   state.selected = id;
   state.openRec = r;
   state.arcs = causalArcs(r);
   render();
-  writeURL(true);
   document.title = `${r.title} · Living Atlas`;
   if (state.tour) {
     const i = state.tour.stops.indexOf(id);
@@ -163,10 +137,8 @@ export async function openRecord(id) {
   const relLabel = RELATION_LABELS;
   const num = n =>
     n.low === n.high ? Number(n.low).toLocaleString() : `${Number(n.low).toLocaleString()}–${Number(n.high).toLocaleString()}`;
-  const panel = $('#panel');
+  const panel = body;
   panel.innerHTML = `
-    ${PANEL_BAR}
-    <div class="p-scroll">
     <div class="p-intro">
       ${tourNav()}
       <div class="p-kicker">${esc((DOMAINS[r.domains?.[0]] || [r.kind])[0])} · ${esc(r.kind)}</div>
@@ -182,7 +154,7 @@ export async function openRecord(id) {
     }
     <div class="p-body">
       ${r.status === 'outline' ? '<div class="outline-note">A short record: a summary drawn from the sources below.</div>' : ''}
-      <div class="badges"><span class="badge conf-${esc(r.confidence)}">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' · provisional' : ''}</span><span class="badge">Importance ${esc(r.importance?.score)}/5</span>${r.wiki ? `<a class="badge wiki-badge" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(r.wiki.title.replace(/ /g, '_')))}" target="_blank" rel="noopener noreferrer" title="Open the Wikipedia article (further reading, not a source)">Wikipedia ↗</a>` : ''}<button class="badge p-share" id="p-share" title="Copy a link to this record">Copy link</button></div>
+      <div class="badges"><span class="badge conf-${esc(r.confidence)}">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' · provisional' : ''}</span><span class="badge">Importance ${esc(r.importance?.score)}/5</span>${r.wiki ? `<a class="badge wiki-badge" href="https://en.wikipedia.org/wiki/${esc(encodeURIComponent(r.wiki.title.replace(/ /g, '_')))}" target="_blank" rel="noopener noreferrer" title="Open the Wikipedia article (further reading, not a source)">Wikipedia ↗</a>` : ''}<button class="badge p-share" id="p-share" title="Copy a link to this record">Copy link</button><button class="badge p-mine" id="p-mine" aria-pressed="${inMine(r.id)}" title="Collect records into your own tour, to play or share">${inMine(r.id) ? 'In my tour ✓' : 'Add to my tour'}</button>${r.where?.lat != null && (r.where.uncertainty_km ?? 0) < 5000 ? '<button class="badge p-here" id="p-here" title="Every record placed near here, in any era">Here through time</button>' : ''}</div>
       ${(r.animation?.beats || []).length || (r.where?.geometry?.waypoints || []).length >= 2 || deepTime?.scenes[r.id] ? `<button class="play-seq" id="play-seq"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>${(r.animation?.beats || []).length ? `Play the sequence · ${r.animation.beats.length} beats` : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}</button>` : ''}
       ${r.audience_note ? `<div class="warn">${esc(r.audience_note)}</div>` : ''}
       ${r.card ? `<p class="lede">${esc(r.card)}</p>` : ''}
@@ -199,12 +171,10 @@ export async function openRecord(id) {
       ${r.wiki ? `<section class="wiki"><h3>On Wikipedia${r.wiki.quality ? ` <span class="wq">${r.wiki.quality === 'FA' ? 'Featured article' : 'Good article'}</span>` : ''}</h3><div class="wiki-body">Loading the article summary…</div></section>` : ''}
       ${r.visitor_note ? `<section><h3>Least certain</h3><div class="prose"><p style="font-size:13px;color:var(--soft)">${esc(r.visitor_note)}</p></div></section>` : ''}
       <div class="meta-line">Drafted and reviewed by AI models, then checked against its sources by automated tools. <a href="about.html" target="_blank" rel="noopener">How this is made</a> · <a href="${esc(reportLink(r))}" target="_blank" rel="noopener noreferrer">Report a problem</a><br>${esc(r.id)} · version ${esc(r.record_version)} · updated ${esc(r.updated)}</div>
-    </div>
     </div>`;
-  show(panel, true);
+  if (first) body.scrollTop = 0;
+  else body.scrollTop = card.scroll || 0;
   show($('#notice'), false);
-  panel.querySelector('.p-scroll').scrollTop = 0;
-  wirePanel(panel);
   // a picture that fails to load leaves no empty box: it and its credit step out
   const hero = panel.querySelector('.p-hero:not(.wiki-hero)');
   if (hero) {
@@ -213,6 +183,18 @@ export async function openRecord(id) {
     if (hero.complete && !hero.naturalWidth) gone();
   }
   panel.querySelector('#p-share').onclick = shareRecord;
+  panel.querySelector('#p-mine').onclick = e => {
+    const b = e.currentTarget,
+      was = inMine(r.id);
+    if (!was && mineFull()) return flash('My tour holds 20 stops: take one out first.');
+    const now = toggleMine(r.id);
+    b.setAttribute('aria-pressed', now);
+    b.textContent = now ? 'In my tour ✓' : 'Add to my tour';
+  };
+  panel.querySelector('#p-here')?.addEventListener('click', () => {
+    const q = placed({ lat: r.where.lat, lon: r.where.lon });
+    openHere(q.lat, q.lon, Math.min(600, Math.max(150, (r.where.uncertainty_km || 0) * 2)));
+  });
   panel.querySelector('#tour-prev')?.addEventListener('click', () => tourStep(-1));
   panel.querySelector('#tour-next')?.addEventListener('click', () => tourStep(1));
   panel.querySelector('#tour-play')?.addEventListener('click', () => (tourPlaying() ? stopPlaying() : playTour()));
@@ -229,7 +211,8 @@ export async function openRecord(id) {
     b.onclick = () => goTo(b.dataset.id);
   });
   if (r.wiki) wikiSummary(id, r.wiki);
-  if (!pin) frameRecord(r.where?.lat, r.where?.lon, r.where?.uncertainty_km);
+  if (!pin && first) frameRecord(r.where?.lat, r.where?.lon, r.where?.uncertainty_km);
+  if (!first && pin) frameRecord(pin.lat, pin.lon, pin.unc);
 }
 // The linked Wikipedia article's lead, fetched live (always current, nothing stored); shown as further reading
 export const wikiCache = new Map();
@@ -304,20 +287,6 @@ export async function wikiImage(id, s) {
     show(hero, true);
     show(credit, true);
   } catch {}
-}
-let lastFocus = null; // where focus was before a record opened, to return it on close
-export function closePanel() {
-  openToken++;
-  show($('#panel'), false);
-  state.selected = null;
-  state.openRec = null;
-  state.arcs = [];
-  stopPlaying();
-  state.tour = null;
-  document.title = 'Living Atlas';
-  render();
-  writeURL(true);
-  if (lastFocus?.isConnected) lastFocus.focus({ preventScroll: true });
 }
 // ---------- helpers for the record panel
 export function reportLink(r) {
