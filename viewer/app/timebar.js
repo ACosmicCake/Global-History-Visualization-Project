@@ -6,7 +6,7 @@ import { EARTH, EONS, LEVELS, MAX_SPAN, MIN_SPAN, NOW, PERIODS, domainOn, fmtYea
 import { state } from './state.js';
 import { deepTime, goTo, openMoment, render, setSpan } from './main.js';
 import { drawVitalCurve } from './vitals.js';
-import { parseDate } from './search.js';
+import { parseDate } from './find.js';
 import { HISTORY_ERAS } from './eras.js';
 
 // mass extinctions and ice ages on the time bar, for the scales that reach them. A click on an extinction opens its record. Ice ages are only a tint: they sit where people grab the bar, and one that

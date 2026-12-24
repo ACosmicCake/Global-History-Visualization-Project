@@ -928,6 +928,7 @@ export function playSequence(r, onDone) {
     onStart: n => {
       state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
       setSeqPauseButton();
+      readAt = $('#d-body').scrollTop;
       show($('#panel'), false); // the drawer steps aside while the sequence plays
       show($('#seqbar'), true);
       $('#seq-title').textContent = state.tour ? `${state.tour.title} · ${state.tour.i + 1} of ${state.tour.stops.length} · ${r.title}` : r.title;
@@ -997,6 +998,7 @@ function setSeqPauseButton() {
 // ---------- the story player: one bar above the clock for a record's sequence and for a tour (Saved plays as a
 // tour). While a sequence plays, ‹ › step its beats and the drawer steps aside; in a tour, ‹ › step its stops and
 // the drawer shows the stop. Pause and ✕ work the same in both.
+let readAt = 0; // how far down the record was read when its sequence began
 const seqOn = () => !!window.Sequence?.playing && !state.film;
 $('#seq-pause').onclick = () => {
   if (seqOn()) {
@@ -1011,9 +1013,11 @@ function afterSequence() {
   setSeqPauseButton();
   show($('#seqbar'), false);
   show($('#panel'), drawerOpen());
+  $('#d-body').scrollTop = readAt; // a hidden drawer forgets how far it was read
   document.body.classList.remove('story-on');
   render();
   tourBar();
+  document.dispatchEvent(new CustomEvent('sheet')); // bring the record's place back into the open part of the screen
 }
 // stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
 export function stopSequence() {

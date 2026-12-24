@@ -70,7 +70,7 @@ export function fmtYear(y, short = false) {
 export const fmtSpan = y =>
   y >= 1e6
     ? `${Math.round(y / 1e6).toLocaleString()} million years`
-    : `${(y >= 1000 ? Math.round(y / 100) * 100 : Math.round(y)).toLocaleString()} years`;
+    : `${(y >= 1000 ? Math.round(y / 100) * 100 : Math.round(y)).toLocaleString()} year${Math.round(y) === 1 ? '' : 's'}`;
 // The stretch of time on the ruler: its span around the date, the date in the middle except near either end, where
 // the ruler stops at the Earth's formation and at today. At a year or less it is the calendar year of the date.
 export function range() {
