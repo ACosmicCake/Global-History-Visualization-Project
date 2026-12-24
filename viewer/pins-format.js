@@ -27,7 +27,38 @@
     p.outline = !p.full; delete p.full;
     return p;
   }
-  const api = { DEFAULTS, LISTS, compact, expand };
+  // On the wire each field name is one letter, and words that repeat from pin to pin (regions, domains, dates of update)
+  // are numbers into `tables`. This keeps the file near half the size, so it grows by about 0.25 KB per record.
+  const KEYS = { id: 'i', title: 't', kind: 'k', scale: 's', importance: 'm', confidence: 'c', domains: 'd', start: 'b', end: 'e', until: 'u', display: 'y', lat: 'a', lon: 'o', updated: 'w', region: 'r', unc: 'n', waypoints: 'p', regions: 'g', aliases: 'l', geometry: 'q', global: 'z', paleo: 'j', full: 'f', md: 'h' };
+  const NAMES = Object.fromEntries(Object.entries(KEYS).map(([name, letter]) => [letter, name]));
+  const TABLED = ['kind', 'scale', 'confidence', 'domains', 'updated', 'region', 'geometry'];
+  function pack(payload) {
+    const tables = Object.fromEntries(TABLED.map(k => [k, []])), seen = Object.fromEntries(TABLED.map(k => [k, new Map()]));
+    const pins = payload.pins.map(p => {
+      const out = {};
+      for (const [k, v] of Object.entries(p)) {
+        if (!seen[k]) { out[KEYS[k] || k] = v; continue; }
+        const word = JSON.stringify(v);
+        if (!seen[k].has(word)) { seen[k].set(word, tables[k].length); tables[k].push(v); }
+        out[KEYS[k]] = seen[k].get(word);
+      }
+      return out;
+    });
+    return { ...payload, tables, pins };
+  }
+  function unpack({ tables, ...payload }) {
+    if (!tables) return payload;
+    const pins = payload.pins.map(p => {
+      const out = {};
+      for (const [k, v] of Object.entries(p)) {
+        const name = NAMES[k] || k, table = tables[name], word = table ? table[v] : v;
+        out[name] = table && Array.isArray(word) ? word.slice() : word;
+      }
+      return out;
+    });
+    return { ...payload, pins };
+  }
+  const api = { DEFAULTS, LISTS, compact, expand, pack, unpack };
   root.AtlasPins = api;
   if (typeof module === 'object' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,199 @@
+{
+  "id": "1871-paris-commune",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "tier": "outline",
+  "status": "outline",
+  "kind": "event",
+  "title": "Paris Commune",
+  "aliases": [
+    {
+      "name": "Commune of 1871",
+      "lang": "en"
+    },
+    {
+      "name": "Bloody Week",
+      "lang": "en"
+    },
+    {
+      "name": "Semaine sanglante",
+      "lang": "en"
+    }
+  ],
+  "summary": "The Paris Commune was a radical city government that ruled Paris from March to May 1871, after France’s defeat by Prussia and a winter siege. It began on 18 March, when troops sent to seize cannons at Montmartre were confronted by the National Guard and citizens. The elected Commune separated church and state and passed laws on labour. The national government at Versailles retook the city in the Bloody Week of 21–28 May. Thousands were killed; estimates run from about 6,000 to 20,000. It later inspired Lenin and Mao.",
+  "when": {
+    "start": {
+      "year": 1871,
+      "month": 3,
+      "day": 18
+    },
+    "end": {
+      "year": 1871,
+      "month": 5,
+      "day": 28
+    },
+    "precision": "day",
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "From the Montmartre rising to the fall of the last barricades; the elected council began work on 28 March."
+    },
+    "as_recorded": [
+      {
+        "calendar": "Gregorian",
+        "value": "On the morning of March 18, 1871",
+        "source": "src-hist"
+      }
+    ],
+    "display": "18 March – 28 May 1871"
+  },
+  "where": {
+    "lat": 48.887691,
+    "lon": 2.340607,
+    "elevation_m": null,
+    "modern_name": "Montmartre, Paris, France",
+    "historical_name": "Paris",
+    "geometry": {
+      "type": "point"
+    },
+    "uncertainty_km": 1,
+    "coordinate_sources": [
+      "src-mont"
+    ]
+  },
+  "regions": [
+    "europe"
+  ],
+  "domains": [
+    "law_politics_rights",
+    "wars_conflict"
+  ],
+  "scale": "modern",
+  "importance": {
+    "score": 4,
+    "justification": "A short-lived city revolution that became a model and a warning for later socialists (R2 D3 T2 L3)."
+  },
+  "confidence": "established",
+  "audience_note": "Describes street fighting and mass executions.",
+  "related": [
+    {
+      "id": "1870-franco-prussian-war",
+      "type": "related"
+    },
+    {
+      "id": "person-karl-marx",
+      "type": "related"
+    }
+  ],
+  "animation": {
+    "template": "process",
+    "spec_version": 1,
+    "duration_s": 48,
+    "beats": [
+      {
+        "span": "1870-09",
+        "action": "marker.pin { at: [49.7, 4.94], label: Sedan }",
+        "caption": "Prussia captures Napoleon III at Sedan, then besieges Paris through the winter.",
+        "source": "src-hist",
+        "consequence": false
+      },
+      {
+        "span": "1871-03-18",
+        "action": "pulse { lat: 48.887691, lon: 2.340607, radius_km: 8, label: Montmartre }",
+        "caption": "Troops come for the cannons at Montmartre. A crowd confronts them, and many soldiers change sides.",
+        "source": "src-hist",
+        "consequence": false
+      },
+      {
+        "span": "1871-03-28",
+        "action": "marker.pin { at: [48.8564, 2.3522], label: 'Hôtel de Ville' }",
+        "caption": "The elected Commune starts work. It separates church and state and passes labour laws.",
+        "source": "src-hist",
+        "consequence": false
+      },
+      {
+        "span": "1871-05-21",
+        "action": "flow.arcs { from: [48.8049, 2.1204], to: [48.8564, 2.3522], labels: ['Versailles troops enter Paris'], alt: 0.12 }",
+        "caption": "The government’s army enters the city from Versailles. Bloody Week begins.",
+        "source": "src-hist",
+        "consequence": false
+      },
+      {
+        "span": "1871-05-28",
+        "action": "numbers.counter { range: [6000, 20000], unit: people killed (estimates), lat: 48.8564, lon: 2.3522 }",
+        "caption": "The last fighting ends. Historians still dispute the toll, and one recent study argues for the lowest figures.",
+        "source": "src-tombs",
+        "consequence": false
+      },
+      {
+        "span": "1871-06",
+        "action": "numbers.counter { value: 43000, prefix: more than, unit: people arrested, lat: 48.8564, lon: 2.3522 }",
+        "caption": "About half are soon freed. Some leaders are exiled as far away as New Caledonia.",
+        "source": "src-hist",
+        "consequence": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-hist",
+      "url": "https://www.history.com/articles/paris-commune-1871",
+      "title": "Paris Commune of 1871",
+      "publisher": "History.com (A&E)",
+      "author": "History.com Editors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tombs",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0018246X12000222",
+      "title": "How Bloody Was La Semaine Sanglante of 1871? A Revision",
+      "publisher": "The Historical Journal (Cambridge University Press)",
+      "author": "Robert Tombs",
+      "date_published": "2012",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mont",
+      "url": "https://www.latlong.net/place/montmartre-hill-paris-france-216.html",
+      "title": "Montmartre Hill, Paris, France",
+      "publisher": "LatLong.net",
+      "author": "LatLong.net",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    }
+  ],
+  "reviewer_note": "Least sure of the death toll: History.com gives at least 10,000 and up to 20,000; Tombs’s footnotes give about 5,700 to 7,300. Only the abstract and notes of Tombs were open. City-hall, Versailles and Sedan points are approximate.",
+  "author": "historian-agent:claude-opus-5-6",
+  "updated": "2026-12-24",
+  "published_at": "2026-12-24T06:20:30.034Z",
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "version": 1,
+      "change": "outline"
+    }
+  ]
+}

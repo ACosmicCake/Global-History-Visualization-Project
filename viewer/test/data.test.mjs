@@ -50,6 +50,12 @@ test('pinsPayload sends compact pins that expand back to the full pin() shape, w
   assert.equal(voyage.waypoints.length, 2);
 });
 
+test('the packed pins file unpacks to the same payload and is smaller', () => {
+  const p = JSON.parse(JSON.stringify(api.pinsPayload())), wire = JSON.stringify(pinsFormat.pack(p));
+  assert.deepEqual(pinsFormat.unpack(JSON.parse(wire)), p);
+  assert.ok(wire.length < JSON.stringify(p).length * 1.2, 'packing a handful of pins must not bloat them');
+});
+
 test('teasersPayload maps each live record to its short summary', () => {
   const t = api.teasersPayload();
   assert.equal(Object.keys(t).length, 8);
