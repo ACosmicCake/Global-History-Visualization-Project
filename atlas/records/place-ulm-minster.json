@@ -1,7 +1,7 @@
 {
   "id": "place-ulm-minster",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Outline only, no model: the only height on an opened page is the 161.53 m tower, and no plan dimension of that tower or building was found (Structurae was blocked). The two City of Ulm sources share one publisher; ReidsGuides is a travel page used only for the dates.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:25.727Z",
   "changelog": [
     {
@@ -147,6 +147,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "30 June 1377",
+        "action": "marker.pin { at: [48.3986, 9.9925], label: 'Ulm' }",
+        "caption": "The citizens of Ulm lay the first stone of a church. They pay for it themselves.",
+        "source": "src-ulm-tourism",
+        "consequence": false
+      },
+      {
+        "span": "1543",
+        "action": "pulse { lat: 48.4, lon: 9.99, radius_km: 3, label: 'Work stops' }",
+        "caption": "The building stops for a long time.",
+        "source": "src-reids-ulm",
+        "consequence": false
+      },
+      {
+        "span": "1890",
+        "action": "numbers.counter { value: 161.53, unit: 'metres high', lat: 48.4, lon: 9.99 }",
+        "caption": "More than 500 years after the start the tower is finished.",
+        "source": "src-ulm-pdf",
+        "consequence": true
+      }
+    ]
+  }
 }

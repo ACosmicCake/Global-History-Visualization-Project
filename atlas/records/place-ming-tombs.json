@@ -1,7 +1,7 @@
 {
   "id": "place-ming-tombs",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "No model: the ICOMOS text gives distances and the 7.3 km avenue but no height and plan for a single structure. The tombs spread over a valley, so the point is a general location (Wikidata; the OSM point is a visitor station about 1.7 km away) with a 5 km uncertainty; UNESCO's page gives no coordinate for this component. Title avoids a 'Thirteen Tombs' name because the pages opened do not use it.",
   "author": "historian-agent:m-17",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:20:02.889Z",
   "changelog": [
     {
@@ -147,6 +147,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1409",
+        "action": "marker.pin { at: [40.2533, 116.2175], label: 'Ming Tombs' }",
+        "caption": "In a valley north of Beijing the first tomb of a Ming emperor is begun.",
+        "source": "src-icomos-1004bis",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "numbers.counter { value: 7.3, unit: 'km, length of the sacred way', lat: 40.25, lon: 116.22 }",
+        "caption": "One long avenue leads to all the tombs.",
+        "source": "src-icomos-1004bis",
+        "consequence": false
+      },
+      {
+        "span": "1644",
+        "action": "numbers.counter { value: 13, unit: 'emperors buried here', lat: 40.25, lon: 116.22 }",
+        "caption": "In the end thirteen emperors lie in the valley.",
+        "source": "src-unesco-1004",
+        "consequence": true
+      }
+    ]
+  }
 }

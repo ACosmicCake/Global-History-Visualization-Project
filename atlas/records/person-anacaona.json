@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-anacaona",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "Birth year (1474) rests on one non-scholarly page and is approximate. The narrative of the killings follows Las Casas as relayed by secondary pages; the place and manner of her execution are not confirmed on the scholarly page, which says only that Ovando defeated her. The pin is a proxy for Xaragua, not a confirmed seat.",
   "author": "historian-agent:o-s12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -150,7 +150,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T04:54:55.360Z"
+  "published_at": "2026-10-22T04:54:55.360Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1500",
+        "action": "marker.pin { at: [18.5108, -72.6339], label: 'Xaragua' }",
+        "caption": "In the west of Hispaniola Anacaona rules the land of Xaragua after the death of her brother.",
+        "source": "src-et-anacaona",
+        "consequence": false
+      },
+      {
+        "span": "1503",
+        "action": "flow.arcs { from: [18.47, -69.9], to: [18.5108, -72.6339], labels: ['Ovando marches in'] }",
+        "caption": "The Spanish governor Ovando comes with soldiers.",
+        "source": "src-camb-maroons",
+        "consequence": false
+      },
+      {
+        "span": "1503",
+        "action": "pulse { lat: 18.51, lon: -72.63, radius_km: 40, label: 'Massacre' }",
+        "caption": "Her nobles are seized and many are killed. Anacaona is hanged.",
+        "source": "src-gac-anacaona",
+        "consequence": false
+      },
+      {
+        "span": "1504",
+        "action": "marker.pin { at: [18.5108, -72.6339], label: 'Under Spanish rule' }",
+        "caption": "The Taíno of the region must live under Spanish control.",
+        "source": "src-camb-maroons",
+        "consequence": true
+      }
+    ]
+  }
 }

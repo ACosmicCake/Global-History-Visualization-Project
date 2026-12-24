@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1452-kuwae-eruption",
@@ -143,7 +143,7 @@
   ],
   "reviewer_note": "Least sure of the date (AD 1452 vs ice-core 1453, and a possible two-event 1450s record) and of climate attribution, both debated in the sources. The first two sources share a publisher (Springer); phys.org is the second publisher. The pin is the OSM Kuwae Underwater Volcano node and the caldera is 12 by 6 km.",
   "author": "historian-agent:o-s112",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -154,7 +154,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:12:13.201Z"
+  "published_at": "2026-10-22T19:12:13.201Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1452",
+        "action": "marker.pin { at: [-16.8304, 168.5418], label: 'Kuwae' }",
+        "caption": "In what is now Vanuatu a volcano explodes. Legend tells of an island called Kuwae that broke apart.",
+        "source": "src-ballard-kuwae",
+        "consequence": false
+      },
+      {
+        "span": "1452",
+        "action": "numbers.counter { range: [30, 60], unit: 'cubic km of magma', lat: -16.83, lon: 168.54 }",
+        "caption": "It throws out vast amounts of rock and ash.",
+        "source": "src-witter-self",
+        "consequence": false
+      },
+      {
+        "span": "1453",
+        "action": "pulse { lat: -16.83, lon: 168.54, radius_km: 2500, label: 'Sulphur in the air' }",
+        "caption": "Did it cool the whole Earth? Researchers still argue about it, and about the year.",
+        "source": "src-physorg-kuwae",
+        "consequence": true
+      }
+    ]
+  }
 }

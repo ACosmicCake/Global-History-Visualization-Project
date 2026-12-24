@@ -1,7 +1,7 @@
 {
   "id": "place-hoi-an-ancient-town",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -106,7 +106,7 @@
   ],
   "reviewer_note": "The UNESCO page gives coordinates as N15 52 60 E108 19 60, converted here to decimal degrees. The town is a living place, so the end year is a convention, not a fixed end of the port. The UNESCO page lists a 280-hectare buffer zone that a later UNESCO record corrects, so no area is stated.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:55.617Z",
   "changelog": [
     {
@@ -118,6 +118,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1450",
+        "action": "marker.pin { at: [15.8833, 108.3333], label: 'Hội An' }",
+        "caption": "Near the mouth of a river in Vietnam a port grows up.",
+        "source": "src-unesco-hoian",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "pulse { lat: 15.88, lon: 108.33, radius_km: 300, label: 'Local and foreign' }",
+        "caption": "Its houses join local ways of building with foreign ones.",
+        "source": "src-unesco-hoian",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "pulse { lat: 15.88, lon: 108.33, radius_km: 5, label: 'Trade ends' }",
+        "caption": "In the 19th century its time as a port is over.",
+        "source": "src-unesco-hoian",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "marker.pin { at: [15.8833, 108.3333], label: 'World Heritage' }",
+        "caption": "The old town becomes a World Heritage Site.",
+        "source": "src-vlm",
+        "consequence": true
+      }
+    ]
+  }
 }

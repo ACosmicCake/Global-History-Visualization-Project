@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "place-gaocheng-observatory",
@@ -167,7 +167,7 @@
   },
   "reviewer_note": "Build date differs: 1279 (UNESCO portal) vs 1276 (Henan government). Pin uses the portal's DMS coordinates; Wikidata's differs by roughly 10 km (not used). Guo's role and Yuan framing are sourced; I did not open the whc.unesco.org page itself.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:41:10.478Z",
   "changelog": [
     {
@@ -184,6 +184,39 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1279",
+        "action": "marker.pin { at: [34.4588, 113.0677], label: 'Gaocheng' }",
+        "caption": "The astronomer Guo Shoujing has an observatory built in Henan.",
+        "source": "src-aha",
+        "consequence": false
+      },
+      {
+        "span": "1280",
+        "action": "pulse { lat: 34.46, lon: 113.07, radius_km: 3, label: 'The shadow at noon' }",
+        "caption": "Here the length of the shadow at noon is measured through the whole year.",
+        "source": "src-aha",
+        "consequence": false
+      },
+      {
+        "span": "2010",
+        "action": "marker.pin { at: [34.4588, 113.0677], label: 'World Heritage' }",
+        "caption": "The tower becomes part of a World Heritage Site.",
+        "source": "src-henan",
+        "consequence": true
+      }
+    ]
+  }
 }

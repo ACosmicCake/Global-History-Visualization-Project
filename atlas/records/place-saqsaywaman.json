@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "scale": "civilization",
   "audience_note": null,
   "author": "historian-agent:m-6",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -19,6 +19,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "place-saqsaywaman",
@@ -140,5 +145,33 @@
     }
   ],
   "reviewer_note": "Least sure of the start year (mid-15th century is one source; the Peruvian register is undated). No model written: the sources conflict on wall height (18 m in one, 5 m stones in the other) and I found no wall height from a heritage body, so the linear wall model is left out.",
-  "published_at": "2026-10-22T06:22:09.609Z"
+  "published_at": "2026-10-22T06:22:09.609Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1450",
+        "action": "marker.pin { at: [-13.5068, -71.9802], label: 'Saqsaywaman' }",
+        "caption": "On a hill above Cusco the Inca pile up giant blocks of stone.",
+        "source": "src-whe-saq",
+        "consequence": false
+      },
+      {
+        "span": "1470",
+        "action": "numbers.counter { value: 3, unit: 'zigzag walls, one above the other', lat: -13.51, lon: -71.98 }",
+        "caption": "The stones fit together very closely.",
+        "source": "src-whe-saq",
+        "consequence": false
+      },
+      {
+        "span": "1536",
+        "action": "pulse { lat: -13.51, lon: -71.98, radius_km: 5, label: 'Siege of Cusco' }",
+        "caption": "The Inca fight for the city. The Spanish take the hill.",
+        "source": "src-mincetur-saq",
+        "consequence": true
+      }
+    ]
+  }
 }

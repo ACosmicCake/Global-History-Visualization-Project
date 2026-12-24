@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "The sack involved plunder of a city; the pages opened give no casualty figures and none are stated here.",
   "author": "historian-agent:o-s51",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1462-sack-of-mainz",
   "kind": "event",
   "title": "Sack of Mainz",
@@ -156,6 +156,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1461",
+        "action": "flow.arcs { from: [41.9, 12.45], to: [49.9995, 8.2736], labels: ['The pope removes the archbishop'] }",
+        "caption": "Two men fight over the office of archbishop: Diether of Isenburg and Adolf of Nassau.",
+        "source": "src-ndb-adolf",
+        "consequence": false
+      },
+      {
+        "span": "28 Oct 1462",
+        "action": "marker.pin { at: [49.9995, 8.2736], label: 'Mainz' }",
+        "caption": "Adolf’s soldiers take the city and plunder it.",
+        "source": "src-eberbach",
+        "consequence": false
+      },
+      {
+        "span": "28 Oct 1462",
+        "action": "pulse { lat: 50.0, lon: 8.27, radius_km: 5, label: 'Freedom lost' }",
+        "caption": "Mainz is no longer a free city.",
+        "source": "src-eberbach",
+        "consequence": false
+      },
+      {
+        "span": "28 Oct 1462",
+        "action": "marker.pin { at: [50.0, 8.273], label: 'The printers' }",
+        "caption": "Fust’s printing house is said to have burned too.",
+        "source": "src-encyc-gutenberg",
+        "consequence": true
+      }
+    ]
+  }
 }

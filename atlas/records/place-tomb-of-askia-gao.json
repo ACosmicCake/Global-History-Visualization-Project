@@ -1,7 +1,7 @@
 {
   "id": "place-tomb-of-askia-gao",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -201,7 +201,7 @@
   },
   "reviewer_note": "Shape stepped_pyramid: ICOMOS calls it a 'large stepped, pyramidal tomb' (no tier count is given, so none is recorded). UNESCO's page prints the coordinate N16 17 23.28, E0 2 40.416 (about 16.2898, 0.0446); the OSM point is at the same distance from the prime meridian but on the west side (-0.0449), and the OSM sign is used. Both are within about 0.1 km if the UNESCO longitude is read as west. Least sure of the UNESCO longitude sign.",
   "author": "historian-agent:m-17",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:20:05.160Z",
   "changelog": [
     {
@@ -213,6 +213,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1495",
+        "action": "marker.pin { at: [16.2894, -0.0449], label: 'Gao' }",
+        "caption": "Askia Mohamed, ruler of Songhai, builds a tomb of mud.",
+        "source": "src-unesco-1139",
+        "consequence": false
+      },
+      {
+        "span": "1495",
+        "action": "numbers.counter { value: 17, unit: 'metres high', lat: 16.29, lon: -0.04 }",
+        "caption": "It looks like a pyramid with steps.",
+        "source": "src-unesco-1139",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 16.29, lon: -0.04, radius_km: 3, label: 'New plaster' }",
+        "caption": "Wooden beams stick out of the walls. People climb on them when they renew the mud.",
+        "source": "src-icomos-1139",
+        "consequence": true
+      }
+    ]
+  }
 }
