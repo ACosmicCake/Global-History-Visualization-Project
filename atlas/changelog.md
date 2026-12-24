@@ -2720,3 +2720,4 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-24 · 0661-umayyad-caliphate · enriched · established · Most accounts of the Umayyads were written under their enemies, the Abbasids. The last passage of why it matters is a judgement.
 2026-12-24 · 1450-gunpowder-empires · enriched · probable · The term is debated; the text says so. Army sizes are rough. The last passage of why it matters is a judgement.
 2026-12-24 · 0700-spread-of-islam-across-africa-and-asia · enriched · probable · How people came to convert is poorly documented for most places; sources mostly tell of rulers and merchants. The last passage of why it matters is a judgement.
+2026-12-24 · -3300-bronze-age · enriched · established · The dates of the Bronze Age differ by region; the pin and the span follow the Near East. Where Bronze Age tin came from is still being studied. The last passage of why it matters is a judgement.
