@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -11,7 +11,7 @@
     "built_world"
   ],
   "author": "historian-agent:m-15",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-giant-wild-goose-pagoda",
   "title": "Giant Wild Goose Pagoda, Xi'an",
   "summary": "The Giant Wild Goose Pagoda in Xi'an, China, was initiated in 652 by the monk Xuanzang to keep Buddhist statues and scriptures he brought back from India. It is a square brick tower of seven storeys, more than 64 metres tall, renovated several times; one source says its present form dates from the Ming dynasty.",
@@ -158,6 +158,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -248,5 +253,40 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0645 CE",
+        "action": "flow.arcs { from: [25.14, 85.44], to: [34.2198, 108.9594], labels: ['Books from India'] }",
+        "caption": "The monk Xuanzang has brought holy books and statues home from India.",
+        "source": "src-chinadaily-gwgp",
+        "consequence": false
+      },
+      {
+        "span": "0652 CE",
+        "action": "marker.pin { at: [34.2198, 108.9594], label: 'Giant Wild Goose Pagoda' }",
+        "caption": "To keep them safe he has a tower built in the capital.",
+        "source": "src-chinadaily-gwgp",
+        "consequence": false
+      },
+      {
+        "span": "0704 CE",
+        "action": "pulse { lat: 34.22, lon: 108.96, radius_km: 5, label: 'Built anew' }",
+        "caption": "The tower is rebuilt. Later it is repaired many times.",
+        "source": "src-chinahighlights-gwgp",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 64, unit: 'metres high and more', lat: 34.22, lon: 108.96 }",
+        "caption": "With its seven floors it still rises over Xi’an.",
+        "source": "src-chinadaily-gwgp",
+        "consequence": true
+      }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -187,7 +187,7 @@
   },
   "reviewer_note": "Shape stepped_pyramid with 7 tiers. The 245 ft height and 1,050 ft width are INAH figures converted to metres (74.7 m and 320 m); the INAH page does not say whether 245 ft is measured from the plaza. The acropolis has no sourced construction date: the 600 start is the site's Classic peak, so the phases are a stand-in. Coordinates are the OSM point for the whole archaeological site, not the acropolis.",
   "author": "historian-agent:m-24",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:55:36.502Z",
   "changelog": [
     {
@@ -199,6 +199,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0600 CE",
+        "action": "marker.pin { at: [16.9004, -92.0098], label: 'Toniná' }",
+        "caption": "In Chiapas the Maya turn a mountain into a building.",
+        "source": "src-inah-tonina",
+        "consequence": false
+      },
+      {
+        "span": "0750 CE",
+        "action": "numbers.counter { value: 7, unit: 'platforms, one above the other', lat: 16.9, lon: -92.01 }",
+        "caption": "They rise 245 feet. The front is 1,050 feet wide.",
+        "source": "src-inah-tonina",
+        "consequence": false
+      },
+      {
+        "span": "0900 CE",
+        "action": "pulse { lat: 16.9, lon: -92.01, radius_km: 20, label: 'The great time ends' }",
+        "caption": "About 900 the great time of the city is over.",
+        "source": "src-inah-tonina",
+        "consequence": true
+      }
+    ]
+  }
 }

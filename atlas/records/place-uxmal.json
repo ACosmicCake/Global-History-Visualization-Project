@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
   "audience_note": null,
   "confidence": "established",
   "author": "historian-agent:m-8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-uxmal",
   "title": "Uxmal",
   "summary": "Uxmal is a Maya town of the Puuc region in Yucatan, founded around 700 CE and home to some 25,000 people, with buildings dating from 700 to 1000. ICOMOS records that it was abandoned around 1200. The Pyramid of the Soothsayer, also called the Pyramid of the Magician, dominates the ceremonial centre; it is 35 m high and elliptical in plan, made of five superimposed elements.",
@@ -251,6 +251,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0700 CE",
+        "action": "marker.pin { at: [20.3608, -89.7696], label: 'Uxmal' }",
+        "caption": "In the dry north of the Maya land a town is founded.",
+        "source": "src-unesco-791",
+        "consequence": false
+      },
+      {
+        "span": "0900 CE",
+        "action": "numbers.counter { value: 25000, unit: 'people, about', lat: 20.36, lon: -89.77 }",
+        "caption": "It grows large and has splendid buildings.",
+        "source": "src-unesco-791",
+        "consequence": false
+      },
+      {
+        "span": "1000 CE",
+        "action": "numbers.counter { value: 35, unit: 'metres, Pyramid of the Magician', lat: 20.36, lon: -89.77 }",
+        "caption": "Its pyramid is oval. It was built in five stages, one over the other.",
+        "source": "src-whe-uxmal",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "pulse { lat: 20.36, lon: -89.77, radius_km: 10, label: 'Abandoned' }",
+        "caption": "Around 1200 the town is given up.",
+        "source": "src-icomos-791",
+        "consequence": true
+      }
+    ]
+  }
 }

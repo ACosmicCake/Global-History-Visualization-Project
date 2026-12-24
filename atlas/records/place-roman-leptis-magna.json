@@ -1,7 +1,7 @@
 {
   "id": "place-roman-leptis-magna",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "No model written: no page I opened gave a height for the theatre, amphitheatre or any other single structure (Livius gives only the amphitheatre arena as 57 x 47 m; theatrum.de gave cavea 87.6 m but is a database I did not cite). The date span is a constructed pin from Livius and UNESCO, not a sourced founding date. Pin uses OSM's site point; UNESCO lists N32 38 17.988 E14 17 35.016 for the property.",
   "author": "historian-agent:m-12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -145,7 +145,54 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T11:46:36.274Z"
+  "published_at": "2026-10-22T11:46:36.274Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0650 BCE",
+        "action": "flow.arcs { from: [33.27, 35.2], to: [32.6365, 14.291], labels: ['Phoenician traders'] }",
+        "caption": "Phoenicians use a harbour on the coast of what is now Libya.",
+        "source": "src-unesco-183",
+        "consequence": false
+      },
+      {
+        "span": "0002 CE",
+        "action": "marker.pin { at: [32.6365, 14.291], label: 'Theatre' }",
+        "caption": "Under Roman rule the city gets a large theatre.",
+        "source": "src-livius-theater",
+        "consequence": false
+      },
+      {
+        "span": "0056 CE",
+        "action": "marker.pin { at: [32.6325, 14.306], label: 'Amphitheatre' }",
+        "caption": "An amphitheatre is dedicated as well.",
+        "source": "src-livius-amph",
+        "consequence": false
+      },
+      {
+        "span": "0200 CE",
+        "action": "flow.arcs { from: [41.89, 12.49], to: [32.6365, 14.291], labels: ['Gifts of the Severan emperors'] }",
+        "caption": "The Severan emperors make it one of the finest cities in Africa.",
+        "source": "src-unesco-183",
+        "consequence": false
+      },
+      {
+        "span": "0700 CE",
+        "action": "pulse { lat: 32.64, lon: 14.29, radius_km: 20, label: 'Buried by sand' }",
+        "caption": "Later the city is left, and sand covers much of it.",
+        "source": "src-unesco-183",
+        "consequence": true
+      }
+    ]
+  }
 }

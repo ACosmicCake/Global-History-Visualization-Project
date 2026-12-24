@@ -1,7 +1,7 @@
 {
   "id": "place-ctesiphon-taq-kisra",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -231,7 +231,7 @@
   },
   "reviewer_note": "Shape block (facade with arched iwan). Iranica gives the facade 35 m high and the iwan 25.5 m wide; Amusing Planet gives a 37 m high, 26 m wide arch. These differ (they may measure different points) and I used Iranica first. Date is contested (Shapur I vs 6th century), so the 241-600 construction span is wide. The 600-1888 intact phase is a bridge; the Iranica article is dated 2017 and does not say who restored what after 1975. Pin is an OSM node for the iwan.",
   "author": "historian-agent:m-12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -242,7 +242,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T11:46:36.907Z"
+  "published_at": "2026-10-22T11:46:36.907Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0260 CE",
+        "action": "marker.pin { at: [33.0937, 44.5808], label: 'Ctesiphon' }",
+        "caption": "On the Tigris stands the palace of the Sasanian kings. Perhaps Shapur I built it.",
+        "source": "src-iranica-kesra",
+        "consequence": false
+      },
+      {
+        "span": "0550 CE",
+        "action": "pulse { lat: 33.09, lon: 44.58, radius_km: 10, label: 'Or later?' }",
+        "caption": "Others date the great vaulted hall to the 6th century.",
+        "source": "src-iranica-kesra",
+        "consequence": false
+      },
+      {
+        "span": "1888",
+        "action": "pulse { lat: 33.09, lon: 44.58, radius_km: 30, label: 'Flood' }",
+        "caption": "A flood destroys a third of the ruin.",
+        "source": "src-iranica-kesra",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "marker.pin { at: [33.0937, 44.5808], label: 'Restored' }",
+        "caption": "In the 1970s Iraq repairs the arch.",
+        "source": "src-amusing-taq",
+        "consequence": true
+      }
+    ]
+  }
 }

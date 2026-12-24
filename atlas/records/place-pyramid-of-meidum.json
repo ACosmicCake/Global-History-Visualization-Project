@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -187,7 +187,7 @@
   },
   "reviewer_note": "Shape pyramid, showing the final E3 phase at the lower 92 m bound of the sourced 92-95 m. The ruin today is far lower. The 'ruined' phase start is the year after Sneferu's reign ends and is not a sourced collapse date. No building material is stated on the opened pages. The Penn page says only 'over 300 feet' for height, not used.",
   "author": "historian-agent:m-24",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:55:34.929Z",
   "changelog": [
     {
@@ -199,6 +199,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2613 BCE",
+        "action": "marker.pin { at: [29.3884, 31.1571], label: 'Meidum' }",
+        "caption": "A pyramid with seven steps rises at Meidum.",
+        "source": "src-mota-meidum",
+        "consequence": false
+      },
+      {
+        "span": "2605 BCE",
+        "action": "chart.bars { labels: ['First plan', 'Second plan'], values: [7, 8], unit: 'steps', lat: 29.39, lon: 31.16 }",
+        "caption": "The builders change their plan and make it eight steps high.",
+        "source": "src-mota-meidum",
+        "consequence": false
+      },
+      {
+        "span": "2595 BCE",
+        "action": "numbers.counter { range: [92, 95], unit: 'metres high', lat: 29.39, lon: 31.16 }",
+        "caption": "At last the steps are filled in. The sides are now smooth.",
+        "source": "src-penn-meidum",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 29.39, lon: 31.16, radius_km: 10, label: 'Three steps left' }",
+        "caption": "The outer layers are gone. A core of three steps stands in a hill of rubble.",
+        "source": "src-mota-meidum",
+        "consequence": true
+      }
+    ]
+  }
 }

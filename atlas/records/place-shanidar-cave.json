@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-shanidar-cave",
   "kind": "place",
   "title": "Shanidar Cave Neanderthal burials",
@@ -138,6 +138,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 75,000 years ago",
+        "action": "marker.pin { at: [36.8006, 44.2433], label: 'Shanidar Cave' }",
+        "caption": "Neanderthals use a large cave in the Zagros mountains. Some of their dead stay there.",
+        "source": "src-cam",
+        "consequence": false
+      },
+      {
+        "span": "1951",
+        "action": "numbers.counter { value: 10, unit: 'Neanderthals found', lat: 36.8, lon: 44.24 }",
+        "caption": "Ralph Solecki begins to dig. By 1960 his team has found the remains of ten Neanderthals.",
+        "source": "src-scp",
+        "consequence": false
+      },
+      {
+        "span": "1960",
+        "action": "pulse { lat: 36.8, lon: 44.24, radius_km: 30, label: 'The flower burial' }",
+        "caption": "Was one of them laid to rest on flowers? The idea became famous and is still debated.",
+        "source": "src-sn",
+        "consequence": false
+      },
+      {
+        "span": "2015",
+        "action": "marker.pin { at: [36.8006, 44.2433], label: 'New excavation' }",
+        "caption": "A team led from Cambridge returns and finds more remains.",
+        "source": "src-cam",
+        "consequence": true
+      }
+    ]
+  }
 }

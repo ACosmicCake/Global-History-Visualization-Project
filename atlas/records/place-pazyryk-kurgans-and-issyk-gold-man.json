@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-pazyryk-kurgans-and-issyk-gold-man",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Least sure: this combined record pins only Pazyryk (Wikidata coordinates, 15 km); the Issyk kurgan has no coordinate in the record. The Hermitage page certificate failed in the fetch tool and was read with curl. Dates of the Issyk burial differ between sources (4th–5th and 4th–3rd centuries BCE) and are not used as the record span. Voices on Central Asia is a secondary outlet.",
   "author": "historian-agent:o-s61",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -147,7 +147,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T11:56:52.335Z"
+  "published_at": "2026-10-22T11:56:52.335Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0450 BCE",
+        "action": "marker.pin { at: [49.579, 88.153], label: 'Pazyryk' }",
+        "caption": "In the Altai mountains people bury their leaders under mounds.",
+        "source": "src-voices-pazyryk",
+        "consequence": false
+      },
+      {
+        "span": "1949",
+        "action": "pulse { lat: 49.58, lon: 88.15, radius_km: 20, label: 'The oldest carpet' }",
+        "caption": "S. I. Rudenko digs in the fifth mound. He finds the oldest pile carpet in the world.",
+        "source": "src-hermitage-carpet",
+        "consequence": false
+      },
+      {
+        "span": "1969",
+        "action": "marker.pin { at: [43.355, 77.46], label: 'Issyk' }",
+        "caption": "Far to the southwest, near Almaty, a mound with a richly dressed dead person is opened.",
+        "source": "src-astana-issyk",
+        "consequence": false
+      },
+      {
+        "span": "1969",
+        "action": "numbers.counter { value: 4000, unit: 'pieces of gold and more', lat: 43.36, lon: 77.46 }",
+        "caption": "The clothes were covered with gold. The find is called the Golden Man.",
+        "source": "src-astana-issyk",
+        "consequence": true
+      }
+    ]
+  }
 }

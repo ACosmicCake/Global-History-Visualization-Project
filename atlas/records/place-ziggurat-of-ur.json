@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "scale": "civilization",
   "author": "historian-agent:m-3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-ziggurat-of-ur",
   "title": "Ziggurat of Ur",
   "summary": "The Ziggurat of Ur is the stepped mud-brick temple platform raised for the moon god Nanna at Ur in southern Mesopotamia, begun by King Ur-Nammu around 2100 BCE. The Neo-Babylonian king Nabonidus rebuilt its upper stages in the 6th century BCE, and the lower stage was restored in the 1980s.",
@@ -274,6 +274,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2100 BCE",
+        "action": "marker.pin { at: [30.9628, 46.1031], label: 'Ziggurat of Ur' }",
+        "caption": "King Ur-Nammu begins a great stepped platform for the moon god Nanna.",
+        "source": "src-penn-ur",
+        "consequence": false
+      },
+      {
+        "span": "0550 BCE",
+        "action": "pulse { lat: 30.96, lon: 46.1, radius_km: 10, label: 'Nabonidus rebuilds' }",
+        "caption": "Some 1,500 years later the Babylonian king Nabonidus rebuilds the upper steps.",
+        "source": "src-ka-ur",
+        "consequence": false
+      },
+      {
+        "span": "1985",
+        "action": "marker.pin { at: [30.9628, 46.1031], label: 'Restored' }",
+        "caption": "In the 1980s the lowest step is restored. It still stands above the plain.",
+        "source": "src-ka-ur",
+        "consequence": true
+      }
+    ]
+  }
 }

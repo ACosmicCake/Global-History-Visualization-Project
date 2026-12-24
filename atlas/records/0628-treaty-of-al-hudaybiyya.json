@@ -1,7 +1,7 @@
 {
   "id": "0628-treaty-of-al-hudaybiyya",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "No page gives coordinates for the site, so the pin is Mecca with 25 km uncertainty (Muslim Post says the western approach to Mecca). The ten-year term is described there as the commonly reported intent, resting on hadith and sira reports. The unfavourable-terms reading is from the Lumen page.",
   "author": "historian-agent:o-s37",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:45:45.376Z",
   "changelog": [
     {
@@ -151,6 +151,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0628 CE",
+        "action": "flow.arcs { from: [24.468, 39.614], to: [21.44, 39.63], labels: ['Pilgrims from Medina'] }",
+        "caption": "Muhammad sets out with his followers on a pilgrimage to Mecca.",
+        "source": "src-muslimpost",
+        "consequence": false
+      },
+      {
+        "span": "0628 CE",
+        "action": "marker.pin { at: [21.44, 39.63], label: 'al-Hudaybiyya' }",
+        "caption": "The Quraysh stop them outside the city.",
+        "source": "src-muslimpost",
+        "consequence": false
+      },
+      {
+        "span": "0628 CE",
+        "action": "numbers.counter { value: 10, unit: 'years of truce, by most reports', lat: 21.44, lon: 39.63 }",
+        "caption": "Both sides agree on a truce. The Muslims may come back next year.",
+        "source": "src-lumen",
+        "consequence": false
+      },
+      {
+        "span": "0629 CE",
+        "action": "pulse { lat: 21.44, lon: 39.63, radius_km: 100, label: 'Defeat or victory?' }",
+        "caption": "Many are disappointed. But the Quran calls it a clear victory.",
+        "source": "src-muslimpost",
+        "consequence": true
+      }
+    ]
+  }
 }

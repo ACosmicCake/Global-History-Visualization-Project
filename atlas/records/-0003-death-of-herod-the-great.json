@@ -1,7 +1,7 @@
 {
   "id": "-0003-death-of-herod-the-great",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Least sure of which date to treat as primary: 4 BCE is the conventional scholarly dating, 1 BCE is a minority view. The BAS page was read for dating, the Josephus translation for the Jericho setting only; the pin is modern Jericho, not the exact palace site. Burial at Herodium was not confirmed on an opened page and is not claimed.",
   "author": "historian-agent:o-s6",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:55:49.225Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0004 BCE",
+        "action": "pulse { lat: 31.86, lon: 35.46, radius_km: 150, label: 'An eclipse of the Moon' }",
+        "caption": "King Herod of Judea is gravely ill. In March the Moon grows dark.",
+        "source": "src-bas-herod",
+        "consequence": false
+      },
+      {
+        "span": "0004 BCE",
+        "action": "marker.pin { at: [31.8561, 35.4631], label: 'Jericho' }",
+        "caption": "Herod dies in Jericho before the feast of Passover, writes Josephus.",
+        "source": "src-josephus-ant17",
+        "consequence": false
+      },
+      {
+        "span": "0001 BCE",
+        "action": "pulse { lat: 31.86, lon: 35.46, radius_km: 60, label: 'Or three years later?' }",
+        "caption": "A minority of scholars prefer 1 BCE. The date also matters for the birth of Jesus.",
+        "source": "src-bas-herod",
+        "consequence": true
+      }
+    ]
+  }
 }

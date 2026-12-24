@@ -1,13 +1,13 @@
 {
   "id": "person-meng-tian",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
   "audience_note": null,
   "author": "historian-agent:people-d",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "title": "Meng Tian, Qin general of the northern frontier",
   "summary": "General of the state of Qin under the First Emperor, sent north with a reported 300,000 troops against the Xiongnu. He secured the area north of the Ordos bend of the Yellow River, set up garrisons and oversaw linking of the Great Wall. After the emperor died he was forced to take his own life in 210 BCE.",
   "when": {
@@ -155,6 +155,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0214 BCE",
+        "action": "flow.arcs { from: [34.34, 108.7], to: [39.46, 108.81], labels: ['300,000 soldiers'] }",
+        "caption": "The First Emperor sends General Meng Tian north against the Xiongnu.",
+        "source": "src-chinaknowledge",
+        "consequence": false
+      },
+      {
+        "span": "0213 BCE",
+        "action": "pulse { lat: 39.46, lon: 108.81, radius_km: 250, label: 'The Ordos bend' }",
+        "caption": "He takes the land in the great bend of the Yellow River and leaves soldiers there.",
+        "source": "src-chinaknowledge",
+        "consequence": false
+      },
+      {
+        "span": "0212 BCE",
+        "action": "pulse { lat: 40.8, lon: 109.8, radius_km: 500, label: 'Older walls joined' }",
+        "caption": "He has older walls joined into one long wall.",
+        "source": "src-encyclopedia-greatwall",
+        "consequence": false
+      },
+      {
+        "span": "0210 BCE",
+        "action": "marker.pin { at: [39.4603, 108.8134], label: 'Forced to die' }",
+        "caption": "The emperor dies. Meng Tian is forced to take his own life.",
+        "source": "src-chinaknowledge",
+        "consequence": true
+      }
+    ]
+  }
 }

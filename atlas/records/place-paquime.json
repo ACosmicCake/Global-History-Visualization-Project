@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-paquime",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Macaw breeding NOT verified in opened sources (EBSCO mentions macaw sacrifice/figures only), so omitted. Dates differ between UNESCO and EBSCO. Pin from UNESCO DMS N30 22 1.661, W107 56 53.239 converted to decimal; property centre proxy.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:44.755Z",
   "changelog": [
     {
@@ -138,6 +138,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0700 CE",
+        "action": "marker.pin { at: [30.3671, -107.9481], label: 'Paquimé' }",
+        "caption": "In the north of Mexico people build a town of mud.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1350",
+        "action": "pulse { lat: 30.37, lon: -107.95, radius_km: 20, label: 'The best time' }",
+        "caption": "In the 14th century it is at its height.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "flow.arcs { from: [30.3671, -107.9481], to: [36.06, -107.96, 19.43, -99.13], labels: ['Pueblo peoples', 'Mesoamerica'] }",
+        "caption": "It links the Pueblo peoples in the north with the great cultures in the south.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "marker.pin { at: [30.3671, -107.9481], label: 'Abandoned' }",
+        "caption": "About this time the people leave.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

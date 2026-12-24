@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
   "audience_note": null,
   "confidence": "established",
   "author": "historian-agent:m-8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-terracotta-army",
   "title": "Terracotta Army and Mausoleum of the First Qin Emperor",
   "summary": "The mausoleum of Qin Shi Huang, founder of the first unified empire, was begun in 246 BCE at the northern foot of Lishan Mountain near Xi'an and worked on until his death in 210 BCE. Nearly 200 pits hold thousands of life-size terracotta soldiers and horses, bronze chariots and weapons beside the unexcavated burial mound. The army was found in 1974 and documents Qin military organisation.",
@@ -162,6 +162,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0246 BCE",
+        "action": "marker.pin { at: [34.385, 109.2731], label: 'Tomb of the First Emperor' }",
+        "caption": "The king of Qin has his tomb begun at the foot of Mount Li. Later he is the First Emperor.",
+        "source": "src-unesco-441",
+        "consequence": false
+      },
+      {
+        "span": "0221 BCE",
+        "action": "pulse { lat: 34.385, lon: 109.27, radius_km: 10, label: 'Thousands of soldiers' }",
+        "caption": "Craftsmen make life-size soldiers and horses of clay. They are to stand beside the tomb.",
+        "source": "src-unesco-441",
+        "consequence": false
+      },
+      {
+        "span": "0210 BCE",
+        "action": "numbers.counter { value: 200, unit: 'pits, almost', lat: 34.39, lon: 109.27 }",
+        "caption": "The emperor dies. The army stays underground.",
+        "source": "src-unesco-441",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "marker.pin { at: [34.385, 109.2731], label: 'The army is found' }",
+        "caption": "After more than 2,000 years the soldiers come to light. The burial mound itself has not been opened.",
+        "source": "src-whe-terracotta",
+        "consequence": true
+      }
+    ]
+  }
 }

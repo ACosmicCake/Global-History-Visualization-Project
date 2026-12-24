@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0300-bakhshali-manuscript",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Least sure of the single date: the leaves differ by about 500 years, and the Smithsonian article reports only the earliest range. The pin is the Wikidata point for Bakhshali village in Khyber Pakhtunkhwa; the pages say only \"near Peshawar\", so uncertainty is wide. Scholarly dispute of the Oxford dating was not read on an opened page and is not claimed.",
   "author": "historian-agent:o-s92",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:18:39.658Z",
   "changelog": [
     {
@@ -132,6 +132,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0300 CE",
+        "action": "marker.pin { at: [34.17, 72.9], label: 'Bakhshali' }",
+        "caption": "Somebody writes about arithmetic on pieces of birch bark.",
+        "source": "src-smithsonian",
+        "consequence": false
+      },
+      {
+        "span": "1881",
+        "action": "numbers.counter { value: 70, unit: 'leaves', lat: 34.17, lon: 72.9 }",
+        "caption": "A farmer finds the leaves near Peshawar.",
+        "source": "src-smithsonian",
+        "consequence": false
+      },
+      {
+        "span": "2017",
+        "action": "flow.arcs { from: [34.17, 72.9], to: [51.752, -1.258], labels: ['Tested in Oxford'] }",
+        "caption": "Tests in Oxford give a surprise. Some leaves are nearly 500 years older than others.",
+        "source": "src-sciencemuseum",
+        "consequence": false
+      },
+      {
+        "span": "2017",
+        "action": "pulse { lat: 34.17, lon: 72.9, radius_km: 200, label: 'A dot for zero' }",
+        "caption": "On them a dot stands for an empty place in a number. It is an early step to our zero.",
+        "source": "src-sciencemuseum",
+        "consequence": true
+      }
+    ]
+  }
 }

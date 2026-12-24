@@ -1,7 +1,7 @@
 {
   "id": "person-lady-six-sky",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Least sure of the arrival year 682 (read as the start date in two scholarly sources, not from Stela 24 itself) and the scale of her rule after 693. The name reading is still contested, hence the common name Lady Six Sky; father (Bajlaj Chan K’awiil of Dos Pilas) comes from the Calvin chart only. Do not confuse with the Lady Six Sky of Yaxchilan.",
   "author": "historian-agent:o-s11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:45:03.416Z",
   "changelog": [
     {
@@ -145,6 +145,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0682 CE",
+        "action": "flow.arcs { from: [16.44, -90.31], to: [17.1336, -89.2622], labels: ['From Dos Pilas'] }",
+        "caption": "Lady Six Sky comes from Dos Pilas to the Maya city of Naranjo.",
+        "source": "src-penn-kings",
+        "consequence": false
+      },
+      {
+        "span": "0683 CE",
+        "action": "marker.pin { at: [17.1336, -89.2622], label: 'Naranjo' }",
+        "caption": "She rules the city, for herself or for her son.",
+        "source": "src-famsi-calvin",
+        "consequence": false
+      },
+      {
+        "span": "0693 CE",
+        "action": "pulse { lat: 17.13, lon: -89.26, radius_km: 20, label: 'Her son becomes king' }",
+        "caption": "Her small son takes the throne. Some think that she kept her influence.",
+        "source": "src-smu-dacus",
+        "consequence": false
+      },
+      {
+        "span": "0741 CE",
+        "action": "marker.pin { at: [17.1336, -89.2622], label: 'Death' }",
+        "caption": "She dies. Stones such as Stela 24 still tell of her.",
+        "source": "src-penn-kings",
+        "consequence": true
+      }
+    ]
+  }
 }

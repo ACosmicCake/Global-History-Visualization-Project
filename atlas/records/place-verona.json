@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-verona",
@@ -109,7 +109,7 @@
   ],
   "reviewer_note": "Founding date disagrees: UNESCO says 1st century BCE, Britannica an earlier tribe; Wikidata lead of -549 not verified. Pin is a city-centre proxy from a non-institutional coordinate page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T00:41:16.952Z",
   "changelog": [
     {
@@ -121,6 +121,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0050 BCE",
+        "action": "marker.pin { at: [45.4299, 10.9844], label: 'Verona' }",
+        "caption": "In a bend of the river Adige a town is founded.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "pulse { lat: 45.43, lon: 10.98, radius_km: 30, label: 'The Scaliger family' }",
+        "caption": "In the Middle Ages the city flourishes under the Scaliger family.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "flow.arcs { from: [45.4343, 12.3388], to: [45.4299, 10.9844], labels: ['Republic of Venice'] }",
+        "caption": "Later it belongs to Venice.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [45.4299, 10.9844], label: 'World Heritage' }",
+        "caption": "Buildings from all these times still stand side by side.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

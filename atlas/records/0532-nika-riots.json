@@ -1,7 +1,7 @@
 {
   "id": "0532-nika-riots",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Death figures are ancient claims attributed to Procopius (more than thirty thousand) and to Theophanes and the Chronicon Paschale (thirty-five thousand); Encyclopaedia Romana also notes Theodora's speech is likely a rhetorical set-piece. Byzantine Culture attributes the 30,000 figure to Procopius but gives it as \"some 30,000 rioters\". No person record for Justinian exists in the atlas, so none is linked.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:52.068Z",
   "changelog": [
     {
@@ -138,6 +138,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "13 Jan 532",
+        "action": "marker.pin { at: [41.0064, 28.9756], label: 'Hippodrome' }",
+        "caption": "An execution goes wrong. The Blues and the Greens, fans of rival chariot teams, rise together.",
+        "source": "src-romana-nika",
+        "consequence": false
+      },
+      {
+        "span": "14 Jan 532",
+        "action": "pulse { lat: 41.0086, lon: 28.98, radius_km: 4, label: 'Hagia Sophia burns' }",
+        "caption": "They shout “Nika”, victory. Large parts of Constantinople burn.",
+        "source": "src-romana-nika",
+        "consequence": false
+      },
+      {
+        "span": "18 Jan 532",
+        "action": "marker.pin { at: [41.0055, 28.977], label: 'Imperial palace' }",
+        "caption": "Emperor Justinian wants to flee. Theodora tells him to stay, writes Procopius.",
+        "source": "src-romana-nika",
+        "consequence": false
+      },
+      {
+        "span": "18 Jan 532",
+        "action": "pulse { lat: 41.0064, lon: 28.9756, radius_km: 2, label: 'Trapped' }",
+        "caption": "The generals Belisarius and Mundus close in on the crowd in the Hippodrome.",
+        "source": "src-romana-nika",
+        "consequence": false
+      },
+      {
+        "span": "18 Jan 532",
+        "action": "numbers.counter { range: [30000, 35000], unit: 'dead, say old writers', lat: 41.006, lon: 28.976 }",
+        "caption": "The revolt ends in a massacre.",
+        "source": "src-bc-nika",
+        "consequence": true
+      }
+    ]
+  }
 }

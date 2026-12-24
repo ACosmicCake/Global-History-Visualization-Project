@@ -1,7 +1,7 @@
 {
   "id": "place-edzna-five-story-building",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -193,7 +193,7 @@
   },
   "reviewer_note": "Shape stepped_pyramid. The second source is an INAH press release reprinted by a news outlet, so it is not fully independent of INAH. Coordinate is the Wikidata point for the Edzná site, not the building itself (about 0.5 km uncertainty). The phases leave a gap between 1450 and 1959 because no page opened describes its condition then. The name refers to five visible levels but the release counts nine.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:27.222Z",
   "changelog": [
     {
@@ -205,6 +205,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0200 CE",
+        "action": "marker.pin { at: [19.5968, -90.2291], label: 'Edzná' }",
+        "caption": "In the Maya city of Edzná the first part of a tall building is begun.",
+        "source": "src-inah-edzna",
+        "consequence": false
+      },
+      {
+        "span": "0900 CE",
+        "action": "numbers.counter { value: 31.5, unit: 'metres high', lat: 19.6, lon: -90.23 }",
+        "caption": "It is made larger again and again, until it has five floors.",
+        "source": "src-inah-edzna",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "pulse { lat: 19.6, lon: -90.23, radius_km: 10, label: 'Last changes' }",
+        "caption": "People still add to it more than 1,000 years after the beginning.",
+        "source": "src-inah-edzna",
+        "consequence": true
+      }
+    ]
+  }
 }

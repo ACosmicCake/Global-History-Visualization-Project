@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-elephanta-caves",
@@ -111,7 +111,7 @@
   ],
   "reviewer_note": "Smarthistory (read via fetch; spotcheck got HTTP 403) gives sixth century, slightly narrower than UNESCO. Coordinates from a non-authoritative site; pin is the island complex, ~1 km.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:43.782Z",
   "changelog": [
     {
@@ -123,6 +123,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0450 CE",
+        "action": "marker.pin { at: [18.9667, 72.9358], label: 'Elephanta' }",
+        "caption": "On an island near today’s Mumbai people cut temples into the rock.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "0550 CE",
+        "action": "numbers.counter { value: 7, unit: 'metres high', lat: 18.97, lon: 72.94 }",
+        "caption": "In the largest cave Shiva looks out with three faces.",
+        "source": "src-smarthistory",
+        "consequence": false
+      },
+      {
+        "span": "0600 CE",
+        "action": "pulse { lat: 18.97, lon: 72.94, radius_km: 10, label: 'Temples of Shiva' }",
+        "caption": "The caves are devoted to the god Shiva.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

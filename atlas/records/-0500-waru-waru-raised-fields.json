@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -116,7 +116,7 @@
   "model": null,
   "reviewer_note": "The record id says -0500 but both sources date the fields to about 1000 BCE onward, so start is -999 and I kept the id. Penn gives fields 4–10 m wide and 10–100 m long; ArchDaily gives 5–10 m and up to 50 m or more, so I cite only Penn's totals. Pin is Huata district centre (the Penn study area is Huatta); the field area covers much of the basin, hence 50 km. Another study dates some fields to about 600 CE, which I did not open.",
   "author": "historian-agent:o-s116",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -127,7 +127,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:44:17.192Z"
+  "published_at": "2026-10-22T19:44:17.192Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1000 BCE",
+        "action": "marker.pin { at: [-15.6153, -69.9715], label: 'Huatta' }",
+        "caption": "Farmers on Lake Titicaca pile up earth to make raised fields.",
+        "source": "src-penn-waru",
+        "consequence": false
+      },
+      {
+        "span": "0500 BCE",
+        "action": "pulse { lat: -15.8, lon: -69.9, radius_km: 120, label: 'Generation after generation' }",
+        "caption": "More and more fields are built over many generations.",
+        "source": "src-penn-waru",
+        "consequence": false
+      },
+      {
+        "span": "0001 CE",
+        "action": "numbers.counter { value: 82000, unit: 'hectares, about', lat: -15.62, lon: -69.97 }",
+        "caption": "In the end they cover a huge area around the lake.",
+        "source": "src-penn-waru",
+        "consequence": true
+      }
+    ]
+  }
 }

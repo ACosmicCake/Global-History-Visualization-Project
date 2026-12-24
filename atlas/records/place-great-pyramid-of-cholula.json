@@ -1,7 +1,7 @@
 {
   "id": "place-great-pyramid-of-cholula",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -206,7 +206,7 @@
   },
   "reviewer_note": "Shape stepped_pyramid (the final stage's outline is a stepped hill-like pyramid). Base is 'more than 1,300 ft', a floor not an exact side; height is the stage average without the temple. Only INAH was opened as a heritage source; other sources give 300-450 m per side, so base and height are the least certain. Thin sourcing: one government page plus OSM for coordinates.",
   "author": "historian-agent:m-4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -222,7 +222,47 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T05:12:59.830Z"
+  "published_at": "2026-10-22T05:12:59.830Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0150 BCE",
+        "action": "marker.pin { at: [19.058, -98.3022], label: 'Cholula' }",
+        "caption": "In central Mexico the first stage of a pyramid is built.",
+        "source": "src-inah-cholula",
+        "consequence": false
+      },
+      {
+        "span": "0400 CE",
+        "action": "pulse { lat: 19.06, lon: -98.3, radius_km: 10, label: 'Layer upon layer' }",
+        "caption": "Again and again a larger one is built over the old one.",
+        "source": "src-inah-cholula",
+        "consequence": false
+      },
+      {
+        "span": "0700 CE",
+        "action": "numbers.counter { value: 1300, unit: 'feet a side and more', lat: 19.06, lon: -98.3 }",
+        "caption": "In the end no temple in ancient America has a larger base.",
+        "source": "src-inah-cholula",
+        "consequence": false
+      },
+      {
+        "span": "0800 CE",
+        "action": "marker.pin { at: [19.058, -98.3022], label: 'Abandoned?' }",
+        "caption": "Building ends. But people still come here to worship.",
+        "source": "src-mccafferty-cholula",
+        "consequence": true
+      }
+    ]
+  }
 }

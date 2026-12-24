@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-arzawa",
   "kind": "polity",
   "title": "Arzawa lands of western Anatolia",
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1350 BCE",
+        "action": "region.fill { lat: 38.3, lon: 28, radius_km: 150, label: 'Arzawa' }",
+        "caption": "In the west of Anatolia lies Arzawa, a kingdom and a group of lands around it.",
+        "source": "src-lrc",
+        "consequence": false
+      },
+      {
+        "span": "1320 BCE",
+        "action": "flow.arcs { from: [40.02, 34.62], to: [37.9555, 27.3681], labels: ['Mursili II attacks'] }",
+        "caption": "In the third year of his reign the Hittite king Mursili II defeats King Uhha-Ziti.",
+        "source": "src-garstang",
+        "consequence": false
+      },
+      {
+        "span": "1300 BCE",
+        "action": "marker.pin { at: [37.9555, 27.3681], label: 'Apasa?' }",
+        "caption": "Was the capital Apasa the later Ephesus? Many think so, but it is not proved.",
+        "source": "src-garstang",
+        "consequence": true
+      }
+    ]
+  }
 }

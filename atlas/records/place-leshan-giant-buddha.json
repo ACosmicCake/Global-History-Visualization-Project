@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "scale": "civilization",
   "author": "historian-agent:m-3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-leshan-giant-buddha",
   "title": "Leshan Giant Buddha",
   "summary": "The Leshan Giant Buddha is a 71 m seated Maitreya Buddha carved out of a cliff of Mount Lingyun in Sichuan, China, where three rivers meet. Work began in 713 during the Tang dynasty and took about 90 years. It is the tallest pre-modern stone Buddha statue and is part of a UNESCO World Heritage property.",
@@ -244,6 +244,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0713 CE",
+        "action": "marker.pin { at: [29.5469, 103.7693], label: 'Leshan' }",
+        "caption": "Where three rivers meet, people begin to carve a Buddha out of the cliff.",
+        "source": "src-unesco-779",
+        "consequence": false
+      },
+      {
+        "span": "0803 CE",
+        "action": "numbers.counter { value: 90, unit: 'years of work, about', lat: 29.55, lon: 103.77 }",
+        "caption": "For about ninety years people work on it.",
+        "source": "src-chinadaily-leshan",
+        "consequence": false
+      },
+      {
+        "span": "0803 CE",
+        "action": "numbers.counter { value: 71, unit: 'metres high', lat: 29.55, lon: 103.77 }",
+        "caption": "The Buddha sits and looks out over the water. No stone Buddha from old times is taller.",
+        "source": "src-unesco-779",
+        "consequence": true
+      }
+    ]
+  }
 }

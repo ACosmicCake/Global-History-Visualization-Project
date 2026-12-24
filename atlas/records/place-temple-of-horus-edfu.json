@@ -1,7 +1,7 @@
 {
   "id": "place-temple-of-horus-edfu",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Shape block (a pylon-fronted temple; no colonnade plan was sourced). Yale gives the pylon towers as 'approximately 36m in height' and the temple as 'little over 140m long', area about 7000 m2; no width was found. A Heidelberg study seen only in search snippets gave 32.5 m and ~70 m; it was not opened. Dates: Yale says Ptolemy III began in 237 BCE and Ptolemy VIII inaugurated it in 142 BCE; the main door was fitted in 57 BCE.",
   "author": "historian-agent:m-10",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Pylon-fronted temple oriented south to north, a little over 140 m long, occupying about 7000 m2. Taken from the Yale Tell Edfu project page; no survey polygon was opened.",
@@ -213,6 +213,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0237 BCE",
+        "action": "marker.pin { at: [24.9784, 32.8735], label: 'Edfu' }",
+        "caption": "King Ptolemy III begins a temple for the falcon god Horus.",
+        "source": "src-yale-edfu",
+        "consequence": false
+      },
+      {
+        "span": "0150 BCE",
+        "action": "numbers.counter { value: 36, unit: 'metres, height of the gate towers', lat: 24.98, lon: 32.87 }",
+        "caption": "The towers of the gate rise about 36 m.",
+        "source": "src-ancegypt-edfu",
+        "consequence": false
+      },
+      {
+        "span": "0057 BCE",
+        "action": "pulse { lat: 24.98, lon: 32.87, radius_km: 10, label: 'Finished' }",
+        "caption": "After about 180 years it is complete. Today it is the best example of its time.",
+        "source": "src-yale-edfu",
+        "consequence": true
+      }
+    ]
+  }
 }

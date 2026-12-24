@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -179,7 +179,7 @@
   },
   "reviewer_note": "Least sure: the measurements are from EBSCO Research Starters (a reference product, the same class used for the Aswan record) and the height matches Archaeology magazine within a metre; no heritage-body or excavation-report page was opened (UNESCO returned 403). Other pages give 45 x 27 m or 50 x 25 m. Block shape chosen as closest; the start year -1999 is only 4,000 years before the 2020 article, and no page gives a precise date for the chapel or the enlargement.",
   "author": "historian-agent:o-s116",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -190,7 +190,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:44:14.750Z"
+  "published_at": "2026-10-22T19:44:14.750Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2000 BCE",
+        "action": "marker.pin { at: [19.6008, 30.4099], label: 'Kerma' }",
+        "caption": "In Nubia a chapel is built of mud bricks.",
+        "source": "src-aia-deffufa",
+        "consequence": false
+      },
+      {
+        "span": "1800 BCE",
+        "action": "pulse { lat: 19.6, lon: 30.41, radius_km: 20, label: 'Centre of the city' }",
+        "caption": "It is enlarged again and again, until it is a temple of several floors.",
+        "source": "src-aia-deffufa",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 19, unit: 'metres high today', lat: 19.6, lon: 30.41 }",
+        "caption": "It has worn away over time. It still rises about 19 m.",
+        "source": "src-ebsco-deffufa",
+        "consequence": true
+      }
+    ]
+  }
 }

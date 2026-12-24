@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s85",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-1549-ebers-papyrus",
   "kind": "work",
   "title": "Ebers Papyrus",
@@ -140,6 +140,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1550 BCE",
+        "action": "marker.pin { at: [25.6967, 32.6444], label: 'Thebes' }",
+        "caption": "In Egypt a scribe copies a great collection of medical texts.",
+        "source": "src-leipzig-ebers",
+        "consequence": false
+      },
+      {
+        "span": "1540 BCE",
+        "action": "numbers.counter { value: 900, unit: 'texts, almost', lat: 25.7, lon: 32.64 }",
+        "caption": "It holds recipes, instructions for examining the sick, and spells.",
+        "source": "src-leipzig-ebers",
+        "consequence": false
+      },
+      {
+        "span": "1873",
+        "action": "flow.arcs { from: [25.6967, 32.6444], to: [51.34, 12.37], labels: ['Leipzig'] }",
+        "caption": "Georg Ebers acquires the roll in Luxor for the library in Leipzig. It is almost 19 m long.",
+        "source": "src-leipzig-ebers",
+        "consequence": true
+      }
+    ]
+  }
 }

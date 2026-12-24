@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-vibia-perpetua",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Date is approximate in both sources. The OCA hagiographic account is a religious source; the Cambridge page does not name the text's author, so authorship is not asserted. Pin is the modern city of Carthage, not the amphitheatre.",
   "author": "historian-agent:o-s69",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:58:17.034Z",
   "changelog": [
     {
@@ -131,6 +131,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0203 CE",
+        "action": "marker.pin { at: [36.8548, 10.331], label: 'Carthage' }",
+        "caption": "Perpetua is 22 and has a small child. She is put in prison because she is a Christian.",
+        "source": "src-oca-perpetua",
+        "consequence": false
+      },
+      {
+        "span": "0203 CE",
+        "action": "pulse { lat: 36.856, lon: 10.315, radius_km: 3, label: 'Amphitheatre' }",
+        "caption": "She and her companions are killed in the amphitheatre.",
+        "source": "src-cambridge-perpetua",
+        "consequence": false
+      },
+      {
+        "span": "0203 CE",
+        "action": "marker.pin { at: [36.8548, 10.331], label: 'Her story is written down' }",
+        "caption": "A text about her and Felicity has kept her story alive.",
+        "source": "src-cambridge-perpetua",
+        "consequence": true
+      }
+    ]
+  }
 }

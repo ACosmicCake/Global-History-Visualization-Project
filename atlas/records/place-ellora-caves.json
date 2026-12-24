@@ -1,7 +1,7 @@
 {
   "id": "place-ellora-caves",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Place pin only. No Kailasa model: sources I opened give no dimensions for the temple itself (the ASI page has none), and web figures conflict (50 x 33 m vs 91 x 53 m). Least sure: start year, since the ASI and UNESCO ranges differ.",
   "author": "historian-agent:m-7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "aliases": [
     "Verul Leni"
   ],
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0600 CE",
+        "action": "marker.pin { at: [20.0264, 75.1792], label: 'Ellora' }",
+        "caption": "Buddhists begin to cut monasteries into a cliff of dark rock.",
+        "source": "src-unesco-243",
+        "consequence": false
+      },
+      {
+        "span": "0770 CE",
+        "action": "pulse { lat: 20.03, lon: 75.18, radius_km: 10, label: 'Kailasa temple' }",
+        "caption": "Hindus carve a whole temple out of the mountain. It is dated to the time of King Krishna I.",
+        "source": "src-asi-ellora",
+        "consequence": false
+      },
+      {
+        "span": "1000 CE",
+        "action": "numbers.counter { value: 34, unit: 'monasteries and temples', lat: 20.03, lon: 75.18 }",
+        "caption": "Jains add their own. The holy places of three religions lie side by side.",
+        "source": "src-unesco-243",
+        "consequence": true
+      }
+    ]
+  }
 }

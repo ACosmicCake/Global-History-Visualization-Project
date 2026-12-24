@@ -1,7 +1,7 @@
 {
   "id": "place-songyue-pagoda",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -197,7 +197,7 @@
   ],
   "reviewer_note": "Shape pagoda, 15 tiers (China Daily \"15 stories\"; china.org.cn \"fifteen pent roofs\"). Date conflict 520 vs 523 kept as a span. Height 39.8 m (china.org.cn) vs 40 m (China Daily). Diameter is the ground floor, twelve-sided, so a nominal figure.",
   "author": "historian-agent:m-23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:53:38.669Z",
   "changelog": [
     {
@@ -214,6 +214,39 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0520 CE",
+        "action": "marker.pin { at: [34.5016, 113.0159], label: 'Songyue Temple' }",
+        "caption": "At the foot of the Songshan mountains a tower of brick is built.",
+        "source": "src-chinadaily-songyue",
+        "consequence": false
+      },
+      {
+        "span": "0523 CE",
+        "action": "numbers.counter { value: 12, unit: 'sides', lat: 34.5, lon: 113.02 }",
+        "caption": "It has fifteen rows of eaves and is almost 40 m high.",
+        "source": "src-chinaorg-songyue",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 34.5, lon: 113.02, radius_km: 20, label: 'The oldest one' }",
+        "caption": "No other large pagoda in China is as old.",
+        "source": "src-chinaorg-songyue",
+        "consequence": true
+      }
+    ]
+  }
 }
