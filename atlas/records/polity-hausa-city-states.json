@@ -1,0 +1,189 @@
+{
+  "id": "polity-hausa-city-states",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "tier": "outline",
+  "status": "outline",
+  "kind": "polity",
+  "title": "The Hausa city-states",
+  "summary": "Between the Niger River and Lake Chad the Hausa built walled towns such as Kano, Katsina, Zaria and Gobir. They never formed one empire, and tradition speaks of seven true states. From the fifteenth century their markets linked the forests of West Africa with North Africa. Kano’s walls are among the oldest that survive in the region. Between 1804 and 1810 Usman dan Fodio’s holy war brought the cities under the Sokoto Caliphate.",
+  "when": {
+    "start": {
+      "year": 1100
+    },
+    "end": {
+      "year": 1810
+    },
+    "precision": "century",
+    "uncertainty": {
+      "start_minus_years": 100,
+      "start_plus_years": 100,
+      "end_minus_years": 0,
+      "end_plus_years": 7,
+      "note": "State building is dated to the twelfth century, the growth of towns to between 1000 and 1300 CE."
+    },
+    "as_recorded": [
+      {
+        "calendar": "As recorded in the source",
+        "value": "12th century",
+        "source": "src-ahx"
+      },
+      {
+        "calendar": "As recorded in the source",
+        "value": "1000 and 1300 CE",
+        "source": "src-whe"
+      }
+    ],
+    "display": "c. 1100–1810"
+  },
+  "where": {
+    "lat": 12.00012,
+    "lon": 8.51672,
+    "elevation_m": null,
+    "modern_name": "Kano, Nigeria",
+    "historical_name": "Kano, Hausaland",
+    "geometry": {
+      "type": "point"
+    },
+    "uncertainty_km": 5,
+    "coordinate_sources": [
+      "src-geo"
+    ]
+  },
+  "regions": [
+    "sub_saharan_africa"
+  ],
+  "domains": [
+    "civilizations_empires",
+    "trade_exploration"
+  ],
+  "scale": "civilization",
+  "importance": {
+    "score": 3,
+    "justification": "A network of trading cities at the heart of West Africa for some 700 years, and the root of Hausa culture today."
+  },
+  "confidence": "established",
+  "audience_note": null,
+  "related": [
+    {
+      "id": "0900-trans-saharan-trade",
+      "type": "related"
+    },
+    {
+      "id": "1804-sokoto-jihad",
+      "type": "related"
+    },
+    {
+      "id": "polity-songhai-empire",
+      "type": "related"
+    }
+  ],
+  "animation": {
+    "template": "process",
+    "spec_version": 1,
+    "duration_s": 48,
+    "beats": [
+      {
+        "span": "1150 CE",
+        "action": "marker.pin { at: [12.00012, 8.51672], label: 'Kano' }",
+        "caption": "Between the Niger and Lake Chad towns grow up. Kano builds a wall around itself.",
+        "source": "src-ahx",
+        "consequence": false
+      },
+      {
+        "span": "1300 CE",
+        "action": "sites.show { at: [12.0, 8.52, 12.99, 7.60, 11.07, 7.70, 13.03, 8.32], labels: ['Kano', 'Katsina', 'Zaria', 'Daura'] }",
+        "caption": "A legend tells of seven sister cities. Each has its own king.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1450 CE",
+        "action": "flow.arcs { from: [12.0, 8.52], to: [16.97, 7.99, 9.4, -0.8], labels: ['Agadez: road to North Africa', 'Gonja: kola nuts and gold'] }",
+        "caption": "Caravans meet here, from the desert and from the forest.",
+        "source": "src-ahx",
+        "consequence": false
+      },
+      {
+        "span": "1463 CE",
+        "action": "pulse { lat: 12.0, lon: 8.52, radius_km: 40, label: 'Rumfa’s palace' }",
+        "caption": "King Rumfa of Kano makes the city wall longer and builds a palace.",
+        "source": "src-ahx",
+        "consequence": false
+      },
+      {
+        "span": "1600 CE",
+        "action": "numbers.counter { value: 50000, unit: 'people in Kano, about', lat: 12.0, lon: 8.52 }",
+        "caption": "Kano and Zaria are now great cities. Zaria grows rich by raiding the south for slaves.",
+        "source": "src-ahx",
+        "consequence": false
+      },
+      {
+        "span": "1804 CE",
+        "action": "pulse { lat: 13.06, lon: 5.24, radius_km: 300, label: 'Holy war' }",
+        "caption": "The scholar Usman dan Fodio calls for a holy war. By 1810 the Hausa kings have fallen, and Sokoto rules.",
+        "source": "src-ahx",
+        "consequence": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-whe",
+      "url": "https://www.worldhistory.org/Hausaland/",
+      "title": "Hausaland",
+      "publisher": "World History Encyclopedia",
+      "author": "Mark Cartwright",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ahx",
+      "url": "https://www.africanhistoryextra.com/p/the-history-of-the-hausa-city-states",
+      "title": "The history of the Hausa city-states",
+      "publisher": "African History Extra",
+      "author": "Isaac Samuel",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/nigeria/kano",
+      "title": "Kano geographic coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    }
+  ],
+  "reviewer_note": "The list of the seven cities differs between the sources (Biram or Hadeija). The population figure is for the seventeenth century.",
+  "author": "claude-session",
+  "updated": "2026-12-24",
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "version": 1,
+      "change": "outline"
+    }
+  ]
+}
