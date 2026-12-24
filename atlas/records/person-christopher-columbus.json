@@ -1,14 +1,13 @@
 {
   "id": "person-christopher-columbus",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
   "updated": "2026-12-24",
   "kind": "person",
   "title": "Christopher Columbus",
-  "summary": "Christopher Columbus, a Genoese explorer born in 1451, sailed west across the Atlantic from Spain in 1492 and sighted land on October 12. He made four voyages to the Caribbean region. Those he enslaved suffered torture, killing and European diseases. People lived in the Americas long before him; the Mariners' Museum says his real achievement was opening the door to more exploration. He died in Valladolid in 1506.",
+  "summary": "Christopher Columbus, a sailor from Genoa, crossed the Atlantic for Spain in 1492 looking for Asia and reached the Caribbean. His four voyages tied two halves of the world together. For the Taíno who met him they brought slavery, disease and death.",
   "when": {
     "start": {
       "year": 1451
@@ -59,8 +58,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-wd-genoa"
-    ]
+      "src-wd-genoa",
+      "src-geonames-genoa"
+    ],
+    "historical_geography_source": "src-encyc-columbus"
   },
   "regions": [
     "europe",
@@ -74,27 +75,45 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "His 1492 transatlantic voyage permanently connected Afro-Eurasia and the Americas, initiating European colonization and the global Columbian Exchange."
+    "justification": "His voyages began lasting contact between Europe and the Americas, with consequences for every continent."
   },
   "confidence": "established",
-  "audience_note": "Mentions slavery and torture.",
+  "audience_note": "This record describes slavery, violence and the death of a large part of a people.",
   "related": [
     {
       "id": "1492-columbus-first-voyage",
-      "type": "related"
+      "type": "caused",
+      "because": "Columbus planned the voyage, won the support of Spain and commanded the three ships"
     },
     {
       "id": "1492-spanish-colonization-of-the-americas",
-      "type": "related",
-      "because": "Columbus's voyages provided the initial Spanish claim and footholds for territorial colonization in the Americas."
+      "type": "caused",
+      "because": "He founded the first Spanish towns on Hispaniola and governed them"
+    },
+    {
+      "id": "1493-columbian-exchange",
+      "type": "caused",
+      "because": "His voyages began the lasting traffic of plants, animals and diseases across the Atlantic"
+    },
+    {
+      "id": "1492-great-dying-of-the-americas",
+      "type": "related"
+    },
+    {
+      "id": "1492-spanish-empire",
+      "type": "related"
+    },
+    {
+      "id": "1494-treaty-of-tordesillas",
+      "type": "related"
+    },
+    {
+      "id": "1418-age-of-discovery",
+      "type": "part_of"
     },
     {
       "id": "polity-portuguese-empire",
       "type": "contemporary"
-    },
-    {
-      "id": "1418-age-of-discovery",
-      "type": "related"
     }
   ],
   "sources": [
@@ -155,10 +174,118 @@
       "accessed": "2026-11-04",
       "class": "museum",
       "opened": true,
-      "supports": "Columbus: dates, birthplace, 1492 landfall and four trips"
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-loc-columbus",
+      "url": "https://loc.gov/exhibits/1492/columbus.html",
+      "title": "1492: An Ongoing Voyage. Christopher Columbus: Man and Myth",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-loc-taino",
+      "url": "https://loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino.html",
+      "title": "Exploring the Early Americas: Columbus and the Taíno",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ldhi",
+      "url": "https://ldhi.library.cofc.edu/exhibits/show/african_laborers_for_a_new_emp/the_spanish_and_new_world_slav",
+      "title": "African Laborers for a New Empire: Iberia, Slavery, and the Atlantic World",
+      "publisher": "Lowcountry Digital History Initiative, College of Charleston",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nzherald",
+      "url": "https://nzherald.co.nz/world/archive-reveals-columbus-the-tyrant/IH5WPDFEBJBR4LJ4JMNKRCWPEI",
+      "title": "Archive reveals Columbus the tyrant",
+      "publisher": "New Zealand Herald",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ieee",
+      "url": "https://spectrum.ieee.org/columbuss-geographical-miscalculations",
+      "title": "Columbus's Geographical Miscalculations",
+      "publisher": "IEEE Spectrum",
+      "author": "Douglas McCormick",
+      "date_published": "2012-10-08",
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nmai",
+      "url": "https://americanindianmagazine.org/story/taino-survival-back-history",
+      "title": "Taíno Survival: Back into History",
+      "publisher": "Smithsonian National Museum of the American Indian",
+      "author": "Ranald Woodaman",
+      "date_published": "2017",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geonames-genoa",
+      "url": "https://www.geonames.org/3176219/genoa.html",
+      "title": "GeoNames entry: Genoa",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "The pin marks his birthplace, Genoa, and not his voyages. His legacy remains debated.",
+  "reviewer_note": "The pin marks his birthplace, Genoa. Sources differ on the number of men left at La Navidad and on the year he came back from the second voyage, so neither is given. World History Encyclopedia gives his fourth voyage 30 ships; other biographies do not, and the figure is left out. No portrait from his lifetime is used; the engraving of 1844 shows how he was imagined then. The last paragraph of the assessment is a judgement.",
   "published_at": "2026-11-04T21:56:53.427Z",
   "changelog": [
     {
@@ -170,48 +297,280 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "duration_s": 160,
     "beats": [
       {
         "span": "1451",
         "action": "marker.pin { at: [44.4072, 8.9339], label: 'Genoa' }",
-        "caption": "Christopher Columbus is born in Genoa.",
-        "source": "src-whe-columbus",
-        "consequence": false
-      },
-      {
-        "span": "1492-08",
-        "action": "route.draw { points: [37.23, -6.89, 28.1, -17.1, 26, -50, 24.05, -74.5], labels: ['Spain', '', '', 'Land, 12 October'] }",
-        "caption": "In 1492 he sails west from Spain and sights land on October 12. People have lived there for thousands of years.",
-        "source": "src-mariners-columbus",
-        "consequence": false
-      },
-      {
-        "span": "1502",
-        "action": "flow.arcs { from: [37, -6.3], to: [19, -70.7, 18.1, -77.3, 15.9, -85.9], labels: ['Hispaniola', 'Jamaica', 'Honduras'] }",
-        "caption": "He makes four voyages to the Caribbean region.",
-        "source": "src-whe-columbus",
-        "consequence": false
-      },
-      {
-        "span": "1503",
-        "action": "pulse { lat: 18.8, lon: -71, radius_km: 250, label: 'Enslaved people' }",
-        "caption": "Those he enslaves suffer torture, killing and European diseases.",
+        "caption": "Christopher Columbus is born in Genoa. He goes to sea as a young man.",
         "source": "src-encyc-columbus",
         "consequence": false
       },
       {
-        "span": "1506",
-        "action": "marker.pin { at: [41.65, -4.72], label: 'Valladolid' }",
-        "caption": "He dies in Valladolid in 1506. His voyages have opened the door to more exploration.",
+        "span": "1476",
+        "action": "marker.pin { at: [38.72, -9.14], label: 'Lisbon' }",
+        "caption": "A shipwreck brings him to Portugal. In Lisbon he makes his plan to reach Asia by sailing west.",
+        "source": "src-encyc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1485",
+        "action": "numbers.counter { value: 3080, unit: 'nautical miles to the Indies, he believes', lat: 28.3, lon: -16.5 }",
+        "caption": "He thinks that the Earth is a quarter smaller than it is. The true distance is more than twice as far.",
+        "source": "src-ieee",
+        "consequence": false
+      },
+      {
+        "span": "1492-04",
+        "action": "marker.pin { at: [37.19, -3.72], label: 'Santa Fe, near Granada' }",
+        "caption": "After seven years of refusals Spain agrees. If he succeeds he will be admiral, viceroy, and owner of a tenth of the wealth.",
+        "source": "src-loc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1492-08",
+        "action": "route.draw { points: [37.228, -6.893, 28.09, -17.11, 24.05, -74.49], labels: ['Palos', 'Canary Islands', 'Guanahani'] }",
+        "caption": "With three ships and 87 men he sails from Palos. The crew refit at the Canaries and then head west into open sea.",
         "source": "src-mariners-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1492-10",
+        "action": "pulse { lat: 24.05, lon: -74.49, radius_km: 250, label: 'Guanahani' }",
+        "caption": "On 12 October he lands on an island in the Bahamas. The Taíno who live there meet him on the beach.",
+        "source": "src-loc-taino",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1492-12",
+        "action": "marker.pin { at: [19.75, -72.13], label: 'Santa María wrecked' }",
+        "caption": "Off Hispaniola the Santa María runs aground at Christmas. He leaves men there in a small fort and sails home.",
+        "source": "src-encyc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1493-09",
+        "action": "flow.arcs { from: [36.53, -6.29], to: [19.89, -71.08], labels: ['17 ships to Hispaniola'] }",
+        "caption": "He returns with more than a thousand colonists. The fort is destroyed and its men are dead. He founds La Isabela.",
+        "source": "src-encyc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1495",
+        "action": "chart.bars { labels: ['Loaded', 'Survived'], values: [500, 300], unit: 'Taíno sent for sale', lat: 19.89, lon: -71.08 }",
+        "caption": "There is less gold than he promised, so he sells people. Of 500 Taíno sent across the sea, 200 die on the way.",
+        "source": "src-ldhi",
+        "consequence": false
+      },
+      {
+        "span": "1498-07",
+        "action": "route.draw { points: [14.92, -23.5, 10.4, -61.3, 10.6, -62.2, 18.47, -69.89], labels: ['Cape Verde', 'Trinidad', 'Venezuela', 'Santo Domingo'] }",
+        "caption": "On his third voyage he touches the coast of South America. Then he goes on to his colony, where anger at his rule is growing.",
+        "source": "src-encyc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "flow.arcs { from: [18.47, -69.89], to: [36.53, -6.29], labels: ['Home in chains'] }",
+        "caption": "The royal commissioner Bobadilla arrests him and his brothers and sends them to Spain in chains. He never governs again.",
+        "source": "src-encyc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1502-06",
+        "action": "route.draw { points: [14.6, -61.0, 15.95, -84.5, 10.0, -83.0, 9.55, -79.65, 18.43, -77.2], labels: ['Martinique', 'Honduras', 'Costa Rica', 'Panama', 'Jamaica'] }",
+        "caption": "On the fourth voyage he searches the coast of Central America for a way through to Asia. There is none.",
+        "source": "src-encyc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1504-02",
+        "action": "marker.pin { at: [18.43, -77.2], label: 'Stranded, Jamaica' }",
+        "caption": "His last ships are wrecked. He frightens the islanders into feeding his men by foretelling an eclipse of the Moon.",
+        "source": "src-whe-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1506-05",
+        "action": "marker.pin { at: [41.652, -4.7286], label: 'Valladolid' }",
+        "caption": "He dies in Valladolid. To the end he believes that he has reached Asia.",
+        "source": "src-loc-taino",
+        "consequence": false
+      },
+      {
+        "span": "1550",
+        "action": "sites.show { at: [21.5, -78, 18.1, -77.3, 19, -71, 18.2, -66.4], labels: ['Cuba', 'Jamaica', 'Hispaniola', 'Puerto Rico'] }",
+        "caption": "By about 1550 the Taíno are close to extinction, from disease above all, and from forced labour.",
+        "source": "src-loc-taino",
+        "consequence": false
+      },
+      {
+        "span": "1892",
+        "action": "marker.pin { at: [38.9, -77.04], label: 'Columbus Day' }",
+        "caption": "Four hundred years on, President Harrison calls for a national celebration in the United States. Columbus has become a hero there.",
+        "source": "src-whe-columbus",
+        "consequence": false
+      },
+      {
+        "span": "2017-03",
+        "action": "marker.pin { at: [18.02, -66.79], label: 'Guayanilla, Puerto Rico' }",
+        "caption": "Taíno groups dance their ceremony, the areito, in Puerto Rico. His name is disputed, and they are still here.",
+        "source": "src-nmai",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "He was wrong about the size of the Earth, and that is why he dared to sail. He thought that Asia lay about 3,000 sea miles away. He died in 1506 still believing that he had reached it. Six years earlier he had come home from his own colony as a prisoner.",
+  "what": "Columbus was born in Genoa in 1451. In 1476 he survived a shipwreck off Portugal and settled in Lisbon. There he planned to reach Asia by sailing west. The king of Portugal turned him down, and so did others.\n\nIn April 1492 Ferdinand and Isabella of Spain signed a contract with him. If he succeeded, he would be admiral and viceroy, and receive a tenth of the new wealth. He sailed from Palos on 3 August with three ships and 87 men. On 12 October he landed on Guanahani, an island in the Bahamas where Taíno people lived. He went on to Cuba and Hispaniola.\n\nIn 1493 he returned with about 17 ships and more than a thousand colonists. The men he had left behind were dead. He founded a new town, La Isabela, and demanded tribute and labour from the Taíno. In 1495 he loaded 500 of them on ships as slaves.\n\nOn the third voyage, in 1498, he reached the coast of South America. Complaints about his rule grew. In 1500 the royal commissioner Francisco de Bobadilla arrested him and sent him to Spain in chains. He lost his office as governor.\n\nThe fourth voyage took him along the coast of Central America and ended in shipwreck on Jamaica. He came back in November 1504 and died in Valladolid on 20 May 1506.",
+  "how": "The plan rested on two mistakes about distance. Columbus used a value for one degree of the Earth's surface that was too small, so his whole globe came out about a quarter too small. He also placed Japan thousands of miles too far east. Taken together, the Indies seemed to be about 3,080 nautical miles away. The real distance from the Canary Islands to Java is more than 7,300. No ship of the time could have carried water and food that far. He lived because an unknown continent lay in between.\n\nHe sailed first to the Canary Islands and from there due west. The crossing took about five weeks.\n\nThe colony worked by force. The Taíno had to bring gold and food, and when gold ran short he turned to selling people. The Spanish monarchs soon stopped his slave shipments. But forced labour went on under a system called encomienda, which gave colonists the right to the work of whole villages. New diseases struck people who were exhausted and hungry.",
+  "why_it_matters": "His voyages began lasting contact between Europe and the Americas. Plants, animals, people and germs started to cross the ocean in both directions, and Spain built an empire on the far side of it. The Library of Congress notes that by 1550 the Taíno were close to extinction. Their descendants point out that they survived all the same, in families, words and customs.\n\nWhat people think of him has changed with the times. In the United States he became a national hero in the nineteenth century, with a holiday of his own. Since the 1970s many have asked for that day to honour the Indigenous peoples instead. The charges are not only modern. His own rulers put him on trial, and 23 witnesses spoke about his government.\n\nColumbus was not the first to reach the Americas, where people had lived for thousands of years. Had he drowned in 1492, another ship would very probably have made the crossing soon. Portuguese sailors were already far out in the Atlantic. The meeting would have come. But it might not have come under a Spanish flag, or with a contract that promised one man a tenth of everything.",
+  "who": [
+    {
+      "name": "Christopher Columbus",
+      "role": "navigator, admiral and governor",
+      "type": "person",
+      "record_id": "person-christopher-columbus"
+    },
+    {
+      "name": "Isabella I and Ferdinand II",
+      "role": "rulers of Castile and Aragon, who paid for the voyages and later removed him",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The Taíno",
+      "role": "people of the Greater Antilles and the Bahamas, who met him in 1492",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Bartholomew Columbus",
+      "role": "brother, helped to govern Hispaniola",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Francisco de Bobadilla",
+      "role": "royal commissioner who arrested him in 1500",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Consuelo Varela",
+      "role": "historian who studied the record of the inquiry against him",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Library of Congress",
+      "account": "Intrigue and his own failings as an administrator brought him disappointment and obscurity in his last years.",
+      "sources": [
+        "src-loc-columbus"
+      ]
+    },
+    {
+      "holder": "Consuelo Varela, historian in Seville",
+      "account": "The record of the inquiry shows that Columbus ran the colony with an iron fist.",
+      "sources": [
+        "src-nzherald"
+      ]
+    },
+    {
+      "holder": "Critics of the inquiry record",
+      "account": "Some of the 23 witnesses may have been his enemies, so their stories need care.",
+      "sources": [
+        "src-nzherald"
+      ]
+    },
+    {
+      "holder": "Taíno movement and Smithsonian researchers",
+      "account": "The Taíno did not vanish. People in the Caribbean and the United States trace their families and customs to them.",
+      "sources": [
+        "src-nmai"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "enslaved_1495",
+      "label": "Taíno loaded on ships for sale in 1495",
+      "low": 500,
+      "high": 500,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1495",
+      "source": "src-ldhi",
+      "note": "The source gives one round figure."
+    },
+    {
+      "field": "survived_1495",
+      "label": "Of these, survived the crossing",
+      "low": 300,
+      "high": 300,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1495",
+      "source": "src-ldhi",
+      "note": "The source gives one round figure."
+    },
+    {
+      "field": "second_voyage_people",
+      "label": "People on the second voyage",
+      "low": 1000,
+      "high": 1400,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1493",
+      "source": "src-encyc-columbus",
+      "note": "Range of the biographies on the page."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The landing of 1492 as an American engraving imagined it in 1844",
+      "file_url": "https://iiif.wellcomecollection.org/image/V0035382/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/ggr4egvg",
+      "license": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0",
+      "credit": "Engraving by W. Humphrys after J. J. Barralet, Philadelphia 1844. Wellcome Collection (30004i)",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Cristoforo Colombo",
+      "language": "it",
+      "transliteration": null,
+      "period": "1451–present"
+    },
+    {
+      "name": "Cristóbal Colón",
+      "language": "es",
+      "transliteration": null,
+      "period": "1492–present"
+    }
+  ],
+  "parent_reconciliation": "The parent record on the Age of Discovery gives no figures for his voyages or for the enslaved Taíno.",
+  "layers": [
+    "people"
+  ]
 }
