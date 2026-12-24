@@ -580,8 +580,30 @@
     return b;
   }
 
+  // While a sequence plays the caption and timeline cover the lower part of the screen, so the picture is raised: what the
+  // camera looks at then stands in the middle of the space above them. It eases up at the start and back down at the end.
+  let raised = 0, raiseRun = 0, raiseCtx = null;
+  const setRaise = k => {
+    raised = k; const cam = raiseCtx.globe.camera(), w = innerWidth, h = innerHeight;
+    if (k > 0) cam.setViewOffset(w, h, 0, h * k, w, h); else cam.clearViewOffset();
+  };
+  function raise(to) {
+    if (!raiseCtx) return;
+    const from = raised, mine = ++raiseRun, t0 = performance.now(), ms = reduced ? 0 : 700;
+    if (from === to) return;
+    const step = () => {
+      if (mine !== raiseRun) return;
+      const k = ms ? clamp((performance.now() - t0) / ms, 0, 1) : 1;
+      setRaise(from + (to - from) * k * k * (3 - 2 * k));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    step();
+  }
+
   async function play(rec, ctx) {
     stop(); const id = ++run; paused = false;
+    if (!raiseCtx) addEventListener('resize', () => { if (raised > 0) setRaise(raised); });
+    raiseCtx = ctx; raise(0.13);
     layer = new THREE.Group(); ctx.globe.scene().add(layer); realms = []; realmMesh = null; tags = []; marks = [];
     active = rec;
     const ride = p => (ctx.ride ? ctx.ride(p) : p);
@@ -733,6 +755,7 @@
   // ---------- the film: one continuous shot rather than a series of stops. Time never halts, it only slows for the big moments, and
   // the camera eases along a planned path, so nothing cuts or whips. f is the script in deeptime.json; ctx.ui draws the words.
   function film(f, ctx) {
+    raiseRun++; raised = 0;   // the film frames its own picture
     stop(); const id = ++run; paused = false; filmOn = true;
     layer = new THREE.Group(); ctx.globe.scene().add(layer);
     active = { id: 'film' };
@@ -808,8 +831,8 @@
     }, 500);
   }
   let filmControl = null;
-  function cleanup(ctx) { if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; }
-  function stop() { run++; filmOn = false; paused = false; skip = false; seekTo = null; if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; }
+  function cleanup(ctx) { if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; if (!filmOn) raise(0); }
+  function stop() { run++; filmOn = false; paused = false; skip = false; seekTo = null; if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; raise(0); }
   function setPaused(p) { paused = p; }
   // step to another beat: the current one finishes at once and playback continues from beat i (clamped to the sequence)
   function goTo(i) { if (!active) return; seekTo = Math.max(0, Math.min(beatCount - 1, i)); skip = true; }
