@@ -2743,3 +2743,4 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-24 · org-united-nations · enriched · established · Several sources are published by the organisation itself; its failures are taken from the independent inquiry of 1999 and Security Council Report. The date of Annan’s statement follows the publication of that inquiry on 16 December 1999. Counterfactual is a judgement.
 2026-12-24 · 1837-electric-telegraph · enriched · established · The sources differ on the year Australia was joined to the network (1871, 1872 or 1873); the text gives the completion of the overland line in August 1872. The counterfactual is a judgement.
 2026-12-24 · person-franklin-d-roosevelt · enriched · established · Counterfactual is a judgement.
+2026-12-24 · person-augustus · enriched · established · The number of temples, veterans and citizens comes from Augustus’s own account. Counterfactual is a judgement.
