@@ -1,7 +1,7 @@
 {
   "id": "1992-rio-earth-summit",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -104,7 +104,7 @@
   ],
   "reviewer_note": "The Library of Parliament page gives conflicting participant counts (105, 154 and 178 nations), so no count is used. The EPA page gives no dates; the dates rest on the Canadian page.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:48.504Z",
   "changelog": [
     {
@@ -116,23 +116,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1992",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "From 3 to 14 June 1992 Rio de Janeiro hosted the United Nations Conference on Environment and Development.",
-        "source": "src-lop"
+        "span": "1992-06-03",
+        "action": "flow.arcs { from: [40.75, -73.97, 48.85, 2.35, 28.6, 77.2, -1.29, 36.82, 35.68, 139.69], to: [-22.906, -43.182], labels: ['United Nations conference'] }",
+        "caption": "Countries of the United Nations meet in Rio de Janeiro on environment and development.",
+        "source": "src-lop",
+        "consequence": false
       },
       {
-        "span": "1992",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It adopted the Rio Declaration, the voluntary action plan Agenda 21 and a non-binding statement on forests, and opened the Framework Convention on Climate Change and the Convention…",
+        "span": "1992-06-14",
+        "action": "marker.pin { at: [-22.90642, -43.18223], label: 'Rio de Janeiro' }",
+        "caption": "They adopt the Rio Declaration and Agenda 21, a plan of action that no one is forced to follow.",
+        "source": "src-epa",
+        "consequence": false
+      },
+      {
+        "span": "1992-06-14",
+        "action": "pulse { lat: 0, lon: -20, radius_km: 6000, label: 'Climate and living things' }",
+        "caption": "Two treaties are opened for signature: one on climate change, one on the diversity of life.",
         "source": "src-lop",
         "consequence": true
       }

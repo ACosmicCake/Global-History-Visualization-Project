@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1958-bossa-nova",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Start date varies by source (1955 experiments, 1958 hit); pin is Rio city centre as proxy. Only two publishers; Smithsonian Magazine is a magazine of a museum institution, classed museum.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:30.556Z",
   "changelog": [
     {
@@ -131,23 +131,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1958",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Bossa nova was a Brazilian musical movement that took shape in Rio de Janeiro from 1958.",
-        "source": "src-memorial"
+        "action": "marker.pin { at: [-22.90642, -43.18223], label: 'Rio de Janeiro' }",
+        "caption": "In Rio musicians turn samba into something new, with a simpler beat on the guitar and unusual harmonies.",
+        "source": "src-smith",
+        "consequence": false
+      },
+      {
+        "span": "1958",
+        "action": "pulse { lat: -22.91, lon: -43.18, radius_km: 60, label: 'Chega de Saudade' }",
+        "caption": "Tom Jobim and João Gilberto are at the centre. \"Chega de Saudade\" is Gilberto's first bossa nova hit.",
+        "source": "src-smith",
+        "consequence": false
       },
       {
         "span": "1963",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It recast samba with a simplified guitar beat and unusual harmonies, centred on Tom Jobim and João Gilberto, whose 'Chega de Saudade' became his first bossa nova hit…",
+        "action": "pulse { lat: -20, lon: -45, radius_km: 1000, label: 'Five years' }",
+        "caption": "The movement lasts until about 1963.",
         "source": "src-memorial",
         "consequence": true
       }

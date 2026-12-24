@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1972-aboriginal-tent-embassy",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is Wikidata's coordinate for the embassy site (35°18'4\"S, 149°7'48\"E), converted to decimals; Wikidata page was read via search text as direct fetch failed. Embassy later moved sites; the pin is the lawn site.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:27.733Z",
   "changelog": [
     {
@@ -127,23 +127,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1972",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 26 January 1972 four activists from Sydney put up a beach umbrella opposite Parliament House in Canberra and called it the Aboriginal Embassy, protesting the government's stance…",
-        "source": "src-nma"
+        "span": "1972-01-26",
+        "action": "flow.arcs { from: [-33.87, 151.21], to: [-35.301, 149.13], labels: ['Four activists'] }",
+        "caption": "Four activists come from Sydney to Canberra to protest against the government's policy on land rights.",
+        "source": "src-nma",
+        "consequence": false
       },
       {
-        "span": "1972",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Tents and supporters followed, and the site became a lasting symbol of First Nations protest.",
+        "span": "1972-01-26",
+        "action": "marker.pin { at: [-35.30111, 149.13], label: 'Aboriginal Embassy' }",
+        "caption": "They put up a beach umbrella opposite Parliament House and call it the Aboriginal Embassy.",
+        "source": "src-nma",
+        "consequence": false
+      },
+      {
+        "span": "1972-02",
+        "action": "pulse { lat: -35.301, lon: 149.13, radius_km: 2, label: 'Tents follow' }",
+        "caption": "Tents and supporters follow.",
+        "source": "src-nma",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: -25, lon: 134, radius_km: 2000, label: 'A lasting symbol' }",
+        "caption": "It becomes a lasting symbol of First Nations protest.",
         "source": "src-nma",
         "consequence": true
       }

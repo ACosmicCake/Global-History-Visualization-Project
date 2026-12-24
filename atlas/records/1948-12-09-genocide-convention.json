@@ -1,7 +1,7 @@
 {
   "id": "1948-12-09-genocide-convention",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -116,22 +116,30 @@
   ],
   "reviewer_note": "Palais de Chaillot hosted the 1948 UN General Assembly session where Resolution 260 A (III) was adopted; coordinates are anchored to Chaillot district in Paris via GeoNames.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1948-12-09",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 9 December 1948, the United Nations General Assembly unanimously adopted the Convention on the Prevention and Punishment of the Crime of Genocide at the Palais de Chaillot…",
-        "source": "src-un-cppcg"
+        "action": "marker.pin { at: [48.8694, 2.2915], label: 'Palais de Chaillot, Paris' }",
+        "caption": "The General Assembly of the United Nations adopts a convention against genocide. The vote is unanimous.",
+        "source": "src-un-cppcg",
+        "consequence": false
       },
       {
-        "span": "1948",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Prompted by Raphael Lemkin's tireless advocacy following the Holocaust, the convention became the first United Nations human rights treaty, codifying genocide as an independent crime under international law…",
+        "span": "1948-12-09",
+        "action": "pulse { lat: 48.87, lon: 2.29, radius_km: 600, label: 'Raphael Lemkin' }",
+        "caption": "Raphael Lemkin has worked for it without rest since the Holocaust.",
+        "source": "src-ushmm-genocide-convention",
+        "consequence": false
+      },
+      {
+        "span": "1948-12-09",
+        "action": "pulse { lat: 48.87, lon: 2.29, radius_km: 3000, label: 'A crime under international law' }",
+        "caption": "States that sign must prevent and punish attempts to destroy a national, ethnic, racial or religious group.",
         "source": "src-un-cppcg",
         "consequence": true
       }
@@ -149,6 +157,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

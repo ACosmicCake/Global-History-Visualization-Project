@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s108",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1958-keeling-curve",
   "kind": "event",
   "title": "Keeling Curve begins at Mauna Loa",
@@ -136,24 +136,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1958-03",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In March 1958 Charles David Keeling of Scripps began measuring atmospheric carbon dioxide at the NOAA weather station on Mauna Loa, Hawaii, using an infrared gas analyzer bought…",
-        "source": "src-keeling-ucsd"
+        "action": "marker.pin { at: [19.5361, -155.576], label: 'Mauna Loa' }",
+        "caption": "High on a volcano in Hawaii Charles David Keeling begins to measure carbon dioxide in the air.",
+        "source": "src-keeling-ucsd",
+        "consequence": false
       },
       {
-        "span": "1958",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The first day's reading was 313 ppm.",
+        "span": "1958-03",
+        "action": "numbers.counter { value: 313, unit: parts per million on the first day, lat: 19.54, lon: -155.58 }",
+        "caption": "Money from the International Geophysical Year has paid for his instrument.",
         "source": "src-keeling-ucsd",
+        "consequence": false
+      },
+      {
+        "span": "1974-05",
+        "action": "pulse { lat: 19.54, lon: -155.58, radius_km: 200, label: 'A second series' }",
+        "caption": "In 1974 the US agency NOAA starts its own measurements beside his.",
+        "source": "src-noaa",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 19.5, lon: -155.6, radius_km: 4500, label: 'The longest record' }",
+        "caption": "It is the longest direct record of carbon dioxide in the air.",
+        "source": "src-noaa",
         "consequence": true
       }
     ],

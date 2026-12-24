@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1932-japanese-military-comfort-women-system",
@@ -148,7 +148,7 @@
   ],
   "reviewer_note": "Least sure of the end year (not on opened pages) and of the estimate range, which is the Asian Women's Fund's own list of researchers (Hata 1999: 20,000; Su Zhiliang 1999: 410,000; Yoshimi 1995: 45,000-200,000). The AWF is Japanese-government-linked and is party to the debate; a scholarly source should confirm. Pin is Shanghai, the site of the first station, not the whole system.",
   "author": "historian-agent:o-s96",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:40.522Z",
   "changelog": [
     {
@@ -160,23 +160,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1932",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After the First Shanghai Incident in 1932, the first \"comfort station\" was set up in Shanghai for a Japanese naval brigade; stations multiplied after the Sino-Japanese war began…",
-        "source": "src-awf-est"
+        "action": "marker.pin { at: [31.2325, 121.4692], label: 'Shanghai' }",
+        "caption": "After the fighting in Shanghai the first \"comfort station\" is set up for a Japanese naval brigade.",
+        "source": "src-nahf",
+        "consequence": false
+      },
+      {
+        "span": "1937",
+        "action": "pulse { lat: 32, lon: 118, radius_km: 900, label: 'Wherever the army goes' }",
+        "caption": "When the war with China begins in 1937, the stations multiply with the Japanese forces.",
+        "source": "src-nahf",
+        "consequence": false
       },
       {
         "span": "1945",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "A 1998 UN report quoted by the Asian Women’s Fund dates the system from 1932 to the end of the Second World War.",
+        "action": "numbers.counter { range: [20000, 410000], unit: women, by different estimates, lat: 31.2, lon: 121.5 }",
+        "caption": "The system lasts to the end of the war. No survey has fixed how many women were in it.",
         "source": "src-awf-est",
         "consequence": true
       }

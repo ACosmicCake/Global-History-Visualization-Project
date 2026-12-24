@@ -1,7 +1,7 @@
 {
   "id": "1939-winter-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -105,7 +105,7 @@
   ],
   "reviewer_note": "Sources disagree on the end date: Wikipedia gives 13 March 1940 and Britannica gives 12 March 1940. I used 1940 for the end year, so the discrepancy does not affect the year fields. The Britannica text is mostly page boilerplate around a short summary. (Drafted by the Wikipedia pipeline from Wikipedia, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:49:55.204Z",
   "changelog": [
     {
@@ -117,23 +117,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1939",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The Soviet Union invaded Finland on 30 November 1939 after Finland refused Soviet territorial demands, which were justified by the need to protect Leningrad.",
-        "source": "src-wp"
+        "span": "1939-11-30",
+        "action": "flow.arcs { from: [59.94, 30.31, 61.8, 34.3], to: [61.5, 27], labels: ['Soviet invasion'] }",
+        "caption": "Finland has refused to give land that the Soviet Union wants to protect Leningrad. Soviet troops invade.",
+        "source": "src-wp",
+        "consequence": false
       },
       {
-        "span": "1940",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Finland resisted for over two months, but a renewed Soviet offensive in February 1940 led to the Moscow Peace Treaty, in which Finland ceded 9% of its territory…",
+        "span": "1940-01",
+        "action": "pulse { lat: 63, lon: 27, radius_km: 450, label: 'Finland holds out' }",
+        "caption": "Finland resists for more than two months.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1940-02",
+        "action": "marker.pin { at: [60.8, 29], label: 'Karelian Isthmus' }",
+        "caption": "In February a new Soviet offensive begins.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1940-03-13",
+        "action": "numbers.counter { value: 9, unit: per cent of its land lost, lat: 63, lon: 27 }",
+        "caption": "By the Moscow Peace Treaty Finland gives up land but remains independent.",
         "source": "src-wp",
         "consequence": true
       }

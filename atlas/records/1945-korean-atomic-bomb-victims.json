@@ -1,7 +1,7 @@
 {
   "id": "1945-korean-atomic-bomb-victims",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Numbers differ across sources (about 70,000 exposed and 40,000 killed vs up to 30,000 killed in Hiroshima and 10,000 in Nagasaki) and are not stated in the summary. Pin is Hiroshima only.",
   "author": "historian-agent:o-s1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:29:26.103Z",
   "changelog": [
     {
@@ -150,24 +150,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1945-08-06",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "When the United States bombed Hiroshima and Nagasaki in August 1945, tens of thousands of Koreans, many of them brought to Japan as colonial subjects and forced laborers…",
-        "source": "src-koreaherald"
+        "span": "1944",
+        "action": "flow.arcs { from: [35.87, 128.6], to: [34.4, 132.45, 32.75, 129.88], labels: ['', 'To Japan'] }",
+        "caption": "Many Koreans live in Japan as colonial subjects. Many have been brought there as forced labourers.",
+        "source": "src-koreaherald",
+        "consequence": false
       },
       {
-        "span": "1945",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Estimates of those exposed and killed vary widely, and survivors who returned to Korea long struggled for recognition and aid.",
-        "source": "src-koreaherald",
+        "span": "1945-08-06",
+        "action": "marker.pin { at: [34.4, 132.45], label: 'Hiroshima' }",
+        "caption": "On 6 August the United States drops an atomic bomb on Hiroshima.",
+        "source": "src-ipb",
+        "consequence": false
+      },
+      {
+        "span": "1945-08-09",
+        "action": "marker.pin { at: [32.75, 129.88], label: 'Nagasaki' }",
+        "caption": "A second falls on Nagasaki. Tens of thousands of Koreans are among the victims.",
+        "source": "src-ipb",
+        "consequence": false
+      },
+      {
+        "span": "1946",
+        "action": "flow.arcs { from: [34.4, 132.45, 32.75, 129.88], to: [35.57, 128.17], labels: ['Survivors return'] }",
+        "caption": "Survivors go back to Korea. They struggle for a long time to be recognized and to get help.",
+        "source": "src-koreatimes",
         "consequence": true
       }
     ],

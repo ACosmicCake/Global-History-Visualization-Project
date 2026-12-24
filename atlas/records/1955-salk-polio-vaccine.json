@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:haiku-k",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1955-salk-polio-vaccine",
   "kind": "event",
   "title": "Announcement that the Salk polio vaccine was safe, effective and potent",
@@ -145,25 +145,45 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-11-04T06:57:32.218Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1955-04-12",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 12 April 1955 Thomas Francis of the University of Michigan announced in Ann Arbor that Jonas Salk's polio vaccine was safe, effective and potent.",
-        "source": "src-aadl"
+        "span": "1954",
+        "action": "pulse { lat: 39, lon: -90, radius_km: 1700, label: 'Field trial' }",
+        "caption": "Nearly two million children take part in the trial of a vaccine by Jonas Salk.",
+        "source": "src-salk",
+        "consequence": false
       },
       {
-        "span": "1955",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "US polio cases then fell sharply, from an average of about 45,000 a year before the vaccine to 910 a year by 1962, and worldwide cases have since…",
+        "span": "1955-04-12",
+        "action": "marker.pin { at: [42.27756, -83.74088], label: 'Ann Arbor' }",
+        "caption": "In Ann Arbor Thomas Francis announces the result: the vaccine is safe, effective and potent.",
         "source": "src-aadl",
+        "consequence": false
+      },
+      {
+        "span": "1962",
+        "action": "chart.bars { labels: ['Before', '1962'], values: [45000, 910], unit: US cases a year (about), lat: 39, lon: -95 }",
+        "caption": "Cases of polio in the United States fall sharply.",
+        "source": "src-salk",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 20, lon: 0, radius_km: 6000, label: 'Around the world' }",
+        "caption": "Around the world, cases have since fallen by more than 99 per cent.",
+        "source": "src-pbs",
         "consequence": true
       }
     ],

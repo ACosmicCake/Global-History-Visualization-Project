@@ -1,7 +1,7 @@
 {
   "id": "1992-06-17-boipatong-massacre",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -152,7 +152,7 @@
   ],
   "reviewer_note": "Date 17 June is from one opened page (Commonwealth Oral History); the other opened pages give only June 1992. Death toll given as a range: about 40 (Commonwealth), more than 40 (Mail & Guardian), 45 (O'Malley page); the TRC figure of 46 was seen only in a search snippet and is not used. The police-involvement question is contested (TRC 1998 vs Amnesty Committee 2000). Pin is the township centre.",
   "author": "historian-agent:o-s22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:51:47.730Z",
   "changelog": [
     {
@@ -164,23 +164,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1992-06-17",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On the night of 17 June 1992 an armed group, widely reported as Inkatha Freedom Party supporters from the nearby KwaMadala hostel, attacked residents of the Boipatong township…",
-        "source": "src-commonwealth"
+        "action": "marker.pin { at: [-26.6667, 27.85], label: 'Boipatong' }",
+        "caption": "At night an armed group attacks the people of Boipatong, a township near Vereeniging.",
+        "source": "src-omalley",
+        "consequence": false
       },
       {
-        "span": "1992",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The ANC suspended constitutional talks, and responsibility, especially any police role, remained disputed.",
+        "span": "1992-06-17",
+        "action": "numbers.counter { range: [40, 45], unit: people killed, roughly, lat: -26.67, lon: 27.85 }",
+        "caption": "It comes from a hostel nearby. Reports call the attackers supporters of the Inkatha Freedom Party.",
+        "source": "src-omalley",
+        "consequence": false
+      },
+      {
+        "span": "1992-06",
+        "action": "pulse { lat: -28.5, lon: 25, radius_km: 900, label: 'Talks stop' }",
+        "caption": "The ANC breaks off the talks on a new constitution. What part the police played remains disputed.",
         "source": "src-commonwealth",
         "consequence": true
       }

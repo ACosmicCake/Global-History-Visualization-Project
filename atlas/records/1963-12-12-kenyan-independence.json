@@ -1,7 +1,7 @@
 {
   "id": "1963-12-12-kenyan-independence",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "Another web account places the flag-raising at Uhuru Park; the summary follows the Citizen Guide (Uhuru Gardens). The prime-minister title comes from the State Department page; Kenyatta's release in 1961 and 1953 conviction from EBSCO; the 1964 republic date from the Citizen Guide.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:55.981Z",
   "changelog": [
     {
@@ -152,23 +152,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1963",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Kenya became independent within the Commonwealth at midnight on 12 December 1963, when the Union Jack was lowered and the Kenyan flag raised at Uhuru Gardens in Nairobi.",
-        "source": "src-ebsco-kenya"
+        "span": "1953",
+        "action": "pulse { lat: -0.5, lon: 37, radius_km: 200, label: 'Mau Mau uprising' }",
+        "caption": "In the 1950s Britain holds Jomo Kenyatta in prison over the Mau Mau uprising. He is freed in 1961.",
+        "source": "src-ebsco-kenya",
+        "consequence": false
       },
       {
-        "span": "1963",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Jomo Kenyatta, held in the 1950s over the Mau Mau uprising and released in 1961, was prime minister; Kenya became a republic on 12 December 1964 with Kenyatta…",
+        "span": "1963-12-12",
+        "action": "marker.pin { at: [-1.32593, 36.7993], label: 'Uhuru Gardens, Nairobi' }",
+        "caption": "At midnight on 12 December 1963 the British flag comes down and the flag of Kenya goes up.",
+        "source": "src-citizen-kenya",
+        "consequence": false
+      },
+      {
+        "span": "1964-12-12",
+        "action": "pulse { lat: 0.3, lon: 37.8, radius_km: 550, label: 'A republic' }",
+        "caption": "Kenyatta is prime minister. A year later Kenya becomes a republic, and he is its first president.",
         "source": "src-ebsco-kenya",
         "consequence": true
       }

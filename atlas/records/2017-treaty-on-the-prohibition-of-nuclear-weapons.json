@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2017-treaty-on-the-prohibition-of-nuclear-weapons",
@@ -137,7 +137,7 @@
   ],
   "reviewer_note": "Pin is UN Headquarters in New York (conference venue, proxy); coordinates from a non-institutional site. Adoption vote count from UNODA only.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:41.454Z",
   "changelog": [
     {
@@ -149,24 +149,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "2017-07-07",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "A UN conference in New York adopted the Treaty on the Prohibition of Nuclear Weapons on 7 July 2017, by 122 votes in favour, one against and one…",
-        "source": "src-unoda"
+        "action": "marker.pin { at: [40.743, -73.9675], label: 'United Nations, New York' }",
+        "caption": "A conference of the United Nations adopts a treaty that bans nuclear weapons.",
+        "source": "src-unoda",
+        "consequence": false
       },
       {
-        "span": "2021",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It opened for signature on 20 September 2017 and entered into force on 22 January 2021, after the 50th ratification.",
+        "span": "2017-07-07",
+        "action": "chart.bars { labels: ['For', 'Against', 'Abstained'], values: [122, 1, 1], unit: votes, lat: 40.74, lon: -73.97 }",
+        "caption": "122 countries vote for it.",
         "source": "src-unoda",
+        "consequence": false
+      },
+      {
+        "span": "2021-01-22",
+        "action": "numbers.counter { value: 50, unit: ratifications needed, lat: 40.74, lon: -73.97 }",
+        "caption": "After the 50th country ratifies it, it comes into force in January 2021.",
+        "source": "src-icrc",
         "consequence": true
       }
     ],

@@ -1,7 +1,7 @@
 {
   "id": "1973-chipko-movement",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "movement",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "I could not find coordinates for Mandal village, so the pin is Gopeshwar, where the RMA page places the Dasholi society, with 30 km uncertainty. Earth.Org gives no start year and mentions Reni and Mandal; other accounts give a different first action, which is not used.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:47.808Z",
   "changelog": [
     {
@@ -136,24 +136,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1973",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In early 1973 villagers of Mandal in Chamoli district, led by Chandi Prasad Bhatt and the Dasholi Gram Swarajya Mandal, prevented a sports goods company from felling 14…",
-        "source": "src-dte"
+        "action": "marker.pin { at: [30.41252, 79.31978], label: 'Chamoli' }",
+        "caption": "In the mountains of Uttarakhand a company that makes sports goods wants to cut down 14 ash trees.",
+        "source": "src-dte",
+        "consequence": false
       },
       {
         "span": "1973",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The movement spread across the Indian Himalayas and its pressure is linked to the 1980 Forest Conservation Act.",
+        "action": "pulse { lat: 30.44, lon: 79.29, radius_km: 15, label: 'Mandal' }",
+        "caption": "Villagers of Mandal, led by Chandi Prasad Bhatt, stop it. This is the first Chipko battle.",
         "source": "src-dte",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "route.draw { points: [34, 75, 31.1, 77.2, 30.4, 79.3, 27.5, 88.5], labels: ['', '', 'The Himalayas', ''] }",
+        "caption": "The movement spreads across the Indian Himalayas.",
+        "source": "src-rma",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "marker.pin { at: [28.61, 77.21], label: 'Forest Conservation Act' }",
+        "caption": "Its pressure is linked to a law of 1980 that protects forests.",
+        "source": "src-rma",
         "consequence": true
       }
     ],

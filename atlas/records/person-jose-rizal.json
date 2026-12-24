@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "person-jose-rizal",
@@ -195,7 +195,7 @@
   "reviewer_note": "Birth coordinates are the Calamba city centre (Wikidata). Noli Me Tangere year omitted: sources open on the page differ or leave it unclear. Execution site is Luneta per the LoC study, \"Manila\" per Biography.com.",
   "audience_note": null,
   "author": "historian-agent:o-s60",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:36:56.944Z",
   "changelog": [
     {
@@ -212,30 +212,52 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "path",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 31,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1861-06-19",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Jose Rizal, a physician and writer born in Calamba, Laguna, on 19 June 1861, wrote Noli Me Tangere condemning Spanish colonial rule and was exiled to Dapitan, Mindanao…",
-        "source": "src-nhcp-rizal"
+        "action": "marker.pin { at: [14.2167, 121.1667], label: 'Calamba' }",
+        "caption": "José Rizal is born in Calamba in the Philippines, a Spanish colony.",
+        "source": "src-nhcp-rizal",
+        "consequence": false
       },
       {
-        "span": "1861-06-19",
-        "action": "path.trace {}",
-        "caption": "The route runs Calamba to Spain to Dapitan to Manila.",
-        "source": "src-nhcp-rizal"
+        "span": "1887",
+        "action": "flow.arcs { from: [14.6, 120.98], to: [40.42, -3.7], labels: ['Spain'] }",
+        "caption": "He studies medicine in Spain. In his novel Noli Me Tangere he condemns Spanish rule.",
+        "source": "src-biography-rizal",
+        "consequence": false
       },
       {
-        "span": "1896",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "A military court convicted him of sedition and he was shot by firing squad in Manila on 30 December 1896; his death filled the Katipunan rebels with new…",
-        "source": "src-nhcp-rizal"
+        "span": "1892",
+        "action": "marker.pin { at: [8.65, 123.42], label: 'Dapitan' }",
+        "caption": "When he comes back in 1892, he is sent into exile on Mindanao.",
+        "source": "src-biography-rizal",
+        "consequence": false
+      },
+      {
+        "span": "1896-12-30",
+        "action": "marker.pin { at: [14.58, 120.98], label: 'Manila' }",
+        "caption": "A military court finds him guilty of sedition, and he is shot in Manila.",
+        "source": "src-nhcp-rizal",
+        "consequence": false
+      },
+      {
+        "span": "1897",
+        "action": "pulse { lat: 14.6, lon: 121, radius_km: 250, label: 'The Katipunan' }",
+        "caption": "His death gives new will to the rebels of the Katipunan.",
+        "source": "src-biography-rizal",
+        "consequence": true
       }
     ],
     "generated": "template from summary (atlas/tools/animate.mjs)"
