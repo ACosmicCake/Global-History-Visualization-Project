@@ -1,16 +1,16 @@
 // Build the data for a continuous continental-drift morph: today's coastlines (thinned), each tagged with its
-// tectonic plate, plus every plate's finite rotation at 10 Ma steps back to 1000 Ma (MERDITH2021). The viewer
+// tectonic plate, plus every plate's finite rotation at 10 Ma steps back to 1800 Ma (CAO2024). The viewer
 // interpolates the rotations (quaternion slerp) and turns the coastlines, so the continents move instead of
 // cross-fading. Rotations are derived from two reference points per plate reconstructed by the GPlates Web Service.
-// Citation: Merdith et al. 2021, Earth-Science Reviews 214, 103477; GPlates Web Service, EarthByte, University of Sydney.
+// Citation: Cao et al. 2024, Geoscience Frontiers 15, 101922 (which extends Merdith et al. 2021 to 1.8 Ga); GPlates Web Service, EarthByte, University of Sydney.
 // This is one input to atlas/tools/build-world.mjs, which writes the morph.json the site uses.
-// Usage: node viewer/paleo/build_morph.mjs <cache folder>   (writes merdith-morph.json there)
+// Usage: node viewer/paleo/build_morph.mjs <cache folder>   (writes cao-morph.json there)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const MODEL = 'MERDITH2021', STEP = 10, MAX = 1000, GWS = 'https://gws.gplates.org';
+const MODEL = 'CAO2024', STEP = 10, MAX = 1800, GWS = 'https://gws.gplates.org';
 const rad = d => (d * Math.PI) / 180, deg = r => (r * 180) / Math.PI;
 const xyz = ([lon, lat]) => [Math.cos(rad(lat)) * Math.cos(rad(lon)), Math.cos(rad(lat)) * Math.sin(rad(lon)), Math.sin(rad(lat))];
 const ll = ([x, y, z]) => [deg(Math.atan2(y, x)), deg(Math.asin(Math.max(-1, Math.min(1, z))))];
@@ -104,10 +104,10 @@ for (let t = 0; t <= MAX; t += STEP) {
 }
 
 const index = new Map(refs.map((r, i) => [r.pid, i]));
-const OUT = path.join(process.argv[2] || HERE, 'merdith-morph.json');
+const OUT = path.join(process.argv[2] || HERE, 'cao-morph.json');
 fs.writeFileSync(OUT, JSON.stringify({
   model: MODEL, step: STEP, max: MAX, times,
-  citation: 'Merdith et al. 2021, Extending full-plate tectonic models into deep time, Earth-Science Reviews 214, 103477; rotations derived from points reconstructed by the GPlates Web Service (gws.gplates.org), EarthByte Group, University of Sydney',
+  citation: 'Cao et al. 2024, Earth’s tectonic and plate boundary evolution over 1.8 billion years, Geoscience Frontiers 15, 101922; rotations derived from points reconstructed by the GPlates Web Service (gws.gplates.org), EarthByte Group, University of Sydney',
   plates: refs.map((r, i) => ({ pid: r.pid, q: rot[i] })),
   rings: rings.map(r => ({ p: index.get(r.pid), pts: r.pts })),
 }));
