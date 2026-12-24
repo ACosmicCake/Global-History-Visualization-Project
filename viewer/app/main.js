@@ -1395,7 +1395,7 @@ $('#home-btn').onclick = () => (top()?.type === 'home' ? back() : openHome());
 let lastSig = '';
 async function refresh() {
   try {
-    const d = await (await fetch('api/pins.json', { cache: LIVE ? 'no-store' : 'default' })).json();
+    const d = window.AtlasPins.unpack(await (await fetch('api/pins.json', { cache: LIVE ? 'no-store' : 'default' })).json());
     const sig = d.pins.map(p => p.id + p.updated).join('|');
     if (sig === lastSig) return;
     if (lastSig) recordCache.clear(); // something changed on the live server

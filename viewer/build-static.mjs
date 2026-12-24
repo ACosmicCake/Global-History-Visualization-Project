@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, linkIndex, readLinks } from './api.mjs';
+import pinsFormat from './pins-format.js';
 import { recordPage, browsePage, coveragePage, sitemap, robots, recentPayload, feed } from './pages.mjs';
 import { execFileSync } from 'node:child_process';
 
@@ -25,7 +26,7 @@ for (const f of fs.readdirSync(HERE)) {
 const recs = published(), links = readLinks(), index = linkIndex(recs), titles = new Map(recs.map(r => [r.id, r.title]));
 fs.mkdirSync(path.join(OUT, 'api', 'record'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'r'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'api', 'pins.json'), JSON.stringify(pinsPayload(recs)));
+fs.writeFileSync(path.join(OUT, 'api', 'pins.json'), JSON.stringify(pinsFormat.pack(pinsPayload(recs))));
 fs.writeFileSync(path.join(OUT, 'api', 'teasers.json'), JSON.stringify(teasersPayload(recs)));
 fs.writeFileSync(path.join(OUT, 'api', 'search.json'), JSON.stringify(searchPayload(recs)));
 for (const r of recs) {

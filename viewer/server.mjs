@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, recordsSeen, warmLinks } from './api.mjs';
+import pinsFormat from './pins-format.js';
 import { recordPage, browsePage, coveragePage, recentPayload, feed } from './pages.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -20,7 +21,7 @@ http.createServer((req, res) => {
   const send = (code, type, body) => { res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-store' }); res.end(body); };
   if (url.pathname === '/api/pins.json' || url.pathname === '/api/pins') {
     const recs = published();   // only worked out again when a record has changed
-    if (pinsAnswer.version !== recordsSeen()) pinsAnswer = { version: recordsSeen(), json: JSON.stringify(pinsPayload(recs)) };
+    if (pinsAnswer.version !== recordsSeen()) pinsAnswer = { version: recordsSeen(), json: JSON.stringify(pinsFormat.pack(pinsPayload(recs))) };
     return send(200, TYPES['.json'], pinsAnswer.json);
   }
   if (url.pathname === '/api/teasers.json') return send(200, TYPES['.json'], JSON.stringify(teasersPayload()));
