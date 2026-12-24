@@ -1,12 +1,13 @@
 // An entry's story (spec 6.2): its steps as cards in the player (player.js), drawn on the globe by sequence.js. The
-// date and the camera follow each step.
+// date and the camera follow each step, and a step lasts until the narrator (voice.js) has read it.
 import { $ } from './dom.js';
 import { NOW } from './time.js';
 import { state } from './state.js';
 import { baseColor } from './badges.js';
 import { placed } from './pins.js';
 import { deepTime, globe, render } from './main.js';
-import { buttons, extra, figure, mark, openPlayer, player } from './player.js';
+import { buttons, extra, figure, mark, openPlayer, player, readCard } from './player.js';
+import { hush, telling } from './voice.js';
 
 // a small copy of a Wikimedia Commons file, whatever its format; any other picture as it is
 const thumbOf = (url, px) => {
@@ -41,10 +42,16 @@ export function playStory(r) {
         playing: true,
         cards: beats.map(b => ({ year: S.spanYear(b.span), text: b.caption || '' })),
         step: i => {
+          hush();
           me.playing ? S.setPaused(false) : S.hold();
           S.goTo(i);
         },
-        play: on => S.setPaused(!on),
+        // a paused step is read again from its start when the story goes on
+        play: on => {
+          on ? readCard(me) : hush();
+          S.setPaused(!on);
+        },
+        read: () => readCard(me),
         owns: c => c.type === 'record' && c.id === r.id,
         end: () => S.stop(),
       });
@@ -52,8 +59,10 @@ export function playStory(r) {
     caption: (i, text, consequence, num) => {
       if (!own()) return;
       if (me.i !== i) mark(i);
+      if (num === undefined) readCard(me); // the step begins; a number counting up calls again with its figure
       figure(i, num || '');
     },
+    telling,
     chart: (rows, unit) => {
       chart = rows && { chart: rows, unit };
       if (own()) extra(chart || {});

@@ -1,9 +1,11 @@
 // Tours: a fixed order of existing entries, one card a stop in the player (player.js). Each stop turns the globe to its
 // place and opens its entry in the drawer; a card says what to look at, with at most one editorial line (25 words or
-// fewer, written for the tour), and offers the entry's own story. A playing tour moves on once a card has been read.
+// fewer, written for the tour), and offers the entry's own story. A playing tour moves on once a card has been read, by the
+// voice if narration is on (voice.js).
 import { state } from './state.js';
 import { dataReady, globe, goTo, jumpTo, loadTeasers } from './main.js';
-import { buttons, mark, openPlayer, player } from './player.js';
+import { buttons, mark, openPlayer, player, readCard } from './player.js';
+import { hush } from './voice.js';
 import { drawerOpen } from './drawer.js';
 import { fetchRecord, hasStory } from './panel.js';
 import { playStory } from './story.js';
@@ -32,9 +34,14 @@ export async function openTour(t, i = 0, play = false) {
   if (stops.some(p => !line(p))) await loadTeasers();
   i = Math.max(0, Math.min(i, stops.length - 1));
   let timer = 0;
-  const wait = () => {
-      clearTimeout(timer);
+  const later = () => {
       if (me.playing) timer = setTimeout(next, (3000 + line(stops[me.i]).length * 55) * (state.tourPace ?? 1));
+    },
+    // stay on a card for as long as it takes to read, or to hear: a stop reached by hand is read aloud too
+    wait = (aloud = me.playing) => {
+      clearTimeout(timer);
+      hush();
+      if (!aloud || !readCard(me, heard => (heard ? next() : later()))) later();
     },
     next = () => {
       if (!me.playing || player() !== me) return;
@@ -52,7 +59,7 @@ export async function openTour(t, i = 0, play = false) {
       state.tour.i = me.i;
       jumpTo(stops[me.i].id);
       goTo(stops[me.i].id, { replace: drawerOpen(), entry: false });
-      wait();
+      wait(true);
     },
     me = {
       name: `${t.title}, ${stops.length} stops`,
@@ -62,10 +69,11 @@ export async function openTour(t, i = 0, play = false) {
       cards: stops.map(p => ({ year: p.start, title: `${p.title.replace(/\s*\([^)]*\)$/, '')}.`, text: line(p), tag: t.lines?.[p.id] && 'Tour note', tagTitle: "Written for this tour from the entry's own text; it adds nothing the entry does not say", more: p.steps ? `▶ Its story, ${p.steps} steps` : '' })),
       step: go,
       play: wait,
+      read: () => wait(true),
       more: async i => {
         if (me.i !== i) mark(i), go();
         me.playing = false;
-        wait();
+        wait(false);
         buttons();
         const r = await fetchRecord(stops[i].id);
         if (r && hasStory(r) && player() === me) playStory(r);
