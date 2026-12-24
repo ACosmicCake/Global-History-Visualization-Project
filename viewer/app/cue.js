@@ -59,7 +59,7 @@ function followStep() {
 }
 export function setFollow(on) {
   following = on && !reduced.matches;
-  for (const id of ['#follow', '#m-follow']) $(id).setAttribute('aria-pressed', following);
+  $('#m-follow').setAttribute('aria-pressed', following);
   clearInterval(followTimer);
   if (following) {
     followStep();
@@ -67,10 +67,9 @@ export function setFollow(on) {
     show(cue, false);
   }
 }
-$('#follow').onclick = () => setFollow(!following);
 $('#m-follow').onclick = () => setFollow(!following);
 const motion = () => {
-  for (const id of ['#follow', '#m-follow']) {
+  for (const id of ['#m-follow']) {
     $(id).disabled = reduced.matches;
     $(id).title = reduced.matches ? 'Off while your system asks for reduced motion' : 'Keep turning the globe toward what is shown';
   }

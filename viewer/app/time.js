@@ -27,6 +27,17 @@ export function levelForSpan(span) {
   while (i < LEVELS.length - 1 && LEVELS[i + 1].span >= span * 0.999) i++;
   return i;
 }
+// The clock sets its own zoom from the date: the ruler spans about one and a half times the distance from the date
+// to today (plus a floor of a few decades), so the recent centuries always get room and deep time still fits. Today
+// sits at the right end, the date about a third of the way in. Pinch, the wheel and the era bands zoom it further in
+// or out: state.zoomK multiplies the clock's own span, and stays while the clock is dragged.
+export const AUTO = 1.5,
+  NEAR = 40; // years: the shortest distance the clock zooms to, so today itself has a ruler of 60 years
+export const autoSpan = (t, k = 1) => Math.min(MAX_SPAN, Math.max(MIN_SPAN, autoBase(t) * k));
+export const autoBase = t => AUTO * (NOW - Math.min(t, NOW) + NEAR); // the clock's own span, before the limits
+// the scale in force: the narrowest that reaches back to the date at the clock's own zoom, and wider or narrower as
+// the clock is zoomed out or in; a ruler of a year or so is the One year view
+export const levelAt = span => (span <= 1.5 ? LEVELS.length - 1 : Math.min(LEVELS.length - 2, levelForSpan(Math.max(2, span / AUTO - NEAR))));
 // ICS chronostratigraphic chart (v2023/09): the Phanerozoic's periods, for the bands along the ruler in deep time
 export const PERIODS = [
   { name: 'Cambrian', from: -538.8e6, to: -485.4e6, color: '#4b5a3a' },
@@ -71,15 +82,17 @@ export const fmtSpan = y =>
   y >= 1e6
     ? `${Math.round(y / 1e6).toLocaleString()} million years`
     : `${(y >= 1000 ? Math.round(y / 100) * 100 : Math.round(y)).toLocaleString()} years`;
-// The stretch of time on the ruler: its span around the date, the date in the middle except near either end, where
-// the ruler stops at the Earth's formation and at today. At a year or less it is the calendar year of the date.
+// The stretch of time on the ruler: its span around the date, which sits a third of the way in except near either
+// end, where the ruler stops at the Earth's formation and at today. At a year or less it is the calendar year of the date.
 export function range() {
   if (LEVELS[state.level].key === 'event') {
     const y = Math.floor(state.t);
     return { from: y, to: y + 1 };
   }
+  // the date a third of the way in, so more of the ruler lies toward today; at the clock's own zoom that puts today
+  // at the right end
   const span = Math.min(MAX_SPAN, state.span),
-    from = Math.min(Math.max(state.t - span / 2, EARTH), NOW - span);
+    from = Math.max(EARTH, Math.min(state.t + (span * 2) / 3, NOW) - span);
   return { from, to: from + span };
 }
 // a scale's own fixed bounds (Deep time: the Earth's age to today; Modern: 1500 to today)

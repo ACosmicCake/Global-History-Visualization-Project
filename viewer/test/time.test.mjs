@@ -41,15 +41,32 @@ test('fmtSpan', () => {
   assert.equal(time.fmtSpan(1234), '1,200 years');
 });
 
-test('range: the ruler is centred on the date, kept between the Earth forming and today; One year is the year of the date', () => {
-  state.span = 12026; state.t = -5000;
-  assert.deepEqual(time.range(), { from: -11013, to: 1013 });
+test('range: the date sits a third of the way along the ruler, kept between the Earth forming and today; One year is the year of the date', () => {
+  state.span = 1200; state.t = -5000;
+  assert.deepEqual(time.range(), { from: -5400, to: -4200 });
+  state.span = 12026;
+  assert.deepEqual(time.range(), { from: time.NOW - 12026, to: time.NOW });
   state.t = 2000;
   assert.deepEqual(time.range(), { from: time.NOW - 12026, to: time.NOW });
   state.span = time.MAX_SPAN * 3; state.t = -2e9;
   assert.deepEqual(time.range(), { from: time.EARTH, to: time.NOW });
   state.level = 6; state.t = 1945.4;
   assert.deepEqual(time.range(), { from: 1945, to: 1946 });
+});
+
+test('autoSpan: the clock spans one and a half times the distance to today, so today ends the ruler', () => {
+  assert.equal(time.autoSpan(1944), 1.5 * (time.NOW - 1944 + 40));
+  assert.equal(time.autoSpan(time.NOW), 60);
+  assert.equal(time.autoSpan(-4e9), time.MAX_SPAN);
+  assert.equal(time.autoSpan(-499, 0.1), 0.15 * (time.NOW + 499 + 40));
+  // at the clock's own zoom the scale in force is the one the date belongs to
+  assert.equal(time.levelAt(time.autoSpan(1944)), 5);
+  assert.equal(time.levelAt(time.autoSpan(1500)), 5);
+  assert.equal(time.levelAt(time.autoSpan(-499)), 4);
+  assert.equal(time.levelAt(time.autoSpan(-6.6e7)), 1);
+  assert.equal(time.levelAt(time.autoSpan(time.NOW)), 5);
+  assert.equal(time.levelAt(1), 6);
+  for (let i = 0; i < 7; i++) assert.equal(time.levelAt(time.LEVELS[i].span), i);
 });
 
 test('levelForSpan: the zoom picks the scale whose span it is closest to', () => {

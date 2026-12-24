@@ -8,7 +8,7 @@ import { NOW, fmtYear } from './time.js';
 import { DOMAINS } from './badges.js';
 import { closePanel, kmBetween } from './panel.js';
 import { stopPlay, timer } from './timebar.js';
-import { closeWelcome, globe, globeAt, render, setLevel } from './main.js';
+import { autoZoom, closeWelcome, globe, globeAt, render } from './main.js';
 import { closeDrawer, openCard, phone, registerCard, setSheet, top } from './drawer.js';
 
 const ROUNDS = 5,
@@ -87,7 +87,7 @@ function newRound() {
   g.revealed = false;
   state.arcs = [];
   state.t = DEFAULT_T; // every round starts from the same date, so the time bar gives nothing away
-  setLevel(4, true);
+  autoZoom();
   draw();
   box.querySelector('h2')?.focus({ preventScroll: true });
 }

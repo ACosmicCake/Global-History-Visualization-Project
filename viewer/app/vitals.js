@@ -23,15 +23,15 @@ new ResizeObserver(() =>
     `${Math.round(document.documentElement.clientHeight - $('#time').getBoundingClientRect().top)}px`,
   ),
 ).observe($('#time'));
-// The readout of Earth's vital signs is in This moment; the curve along the ruler is on unless the visitor turned it
-// off in Layers (remembered). A row of the readout chooses which sign the curve draws.
+// The readout of Earth’s vital signs is in This moment; the curve along the ruler is off until the visitor turns it
+// on in Layers (remembered). A row of the readout chooses which sign the curve draws.
 const store = (k, v) => {
   try {
     if (v === undefined) return localStorage.getItem(k);
     localStorage.setItem(k, v);
   } catch {}
 };
-state.vitals = (store('atlas.vitals') ?? '1') === '1';
+state.vitals = (store('atlas.vitals') ?? '0') === '1'; // the curve along the clock is a choice in Layers, off at first
 $('#vitals-toggle').setAttribute('aria-pressed', state.vitals);
 $('#vitals-toggle').addEventListener('click', () => store('atlas.vitals', state.vitals ? '1' : '0'));
 // rows that say nothing at the date step out: known genera after 10,000 BCE, and day length and the Moon's distance

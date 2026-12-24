@@ -90,7 +90,7 @@ async function run(name, opts, budget) {
   // one Escape closes one thing: the speed menu over an open record closes, and the record stays (desktop: on a
   // phone the record sheet covers the time console)
   if (!(await page.isVisible('#search-open'))) {
-    await page.click('#speed');
+    await page.click('#more-btn');
     await page.keyboard.press('Escape');
     await page.waitForTimeout(100);
     check(await page.evaluate(() => document.querySelector('#time-menu').hidden && !document.querySelector('#panel').hidden), 'Escape closes the speed menu and leaves the record open');
@@ -124,10 +124,15 @@ async function run(name, opts, budget) {
     const ruler = await page.evaluate(() => document.querySelector('#ruler').getBoundingClientRect().height);
     check(ruler >= 40, `the phone clock's ruler is at least 40 px tall (${ruler}px)`);
   }
-  // named landmarks on the time bar, none overlapping
-  const lms = await page.evaluate(() => [...document.querySelectorAll('#landmarks .lm')].map(b => { const r = b.getBoundingClientRect(); return [r.left, r.right, b.textContent]; }));
-  check(lms.length >= (phone ? 2 : 4) && lms.every((a, i) => lms.every((b, j) => i === j || a[1] <= b[0] || b[1] <= a[0])),
-    `the time bar names landmarks that don't overlap (${lms.map(l => l[2]).join(', ')})`);
+  // the clock's own zoom: at 500 BCE the ruler runs to today, the date about a third of the way in, and every era
+  // name it shows is whole
+  const own = await page.evaluate(async () => {
+    const { range } = await import('./app/time.js'), s = window.atlas.state, { from, to } = range();
+    const cut = [...document.querySelectorAll('#eras [data-name]')].filter(e => e.textContent && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent);
+    return { from, to, x: (s.t - from) / (to - from), cut, today: document.querySelector('#ticks span.r')?.textContent };
+  });
+  check(own.to >= new Date().getUTCFullYear() - 1 && own.x > 0.25 && own.x < 0.4 && own.today === 'today', `at 500 BCE the ruler runs to today with the date a third of the way in (${Math.round(own.from)} to ${Math.round(own.to)})`);
+  check(own.cut.length === 0, `no era name on the clock is cut off (${own.cut.join(', ')})`);
   // the time window on the track matches the "within N years" text
   const win = await page.evaluate(async () => {
     const { band } = await import('./app/timebar.js'), { range } = await import('./app/time.js'), { from, to } = range();
@@ -161,17 +166,32 @@ async function run(name, opts, budget) {
     return { matching: matching.length, bad, shown: recs.length, wrong };
   });
   check(only.matching > 0 && only.bad === 0 && only.shown > 0 && only.wrong === 0, `choosing Oceania and person leaves only matching pins (${only.matching} records; ${only.shown} on the globe, ${only.wrong} not matching)`);
-  // the clock: dragging the ruler moves the date, + zooms in about it, the arrow keys step it
-  const rb = await page.evaluate(() => { window.atlas.setLevel(4); window.atlas.state.t = -499; window.atlas.setLevel(4); const r = document.querySelector('#ruler').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
-  await page.mouse.move(rb.x, rb.y); await page.mouse.down(); await page.mouse.move(rb.x - rb.w * 0.1, rb.y, { steps: 6 }); await page.mouse.up();
-  const dragged = await page.evaluate(() => window.atlas.state.t);
-  check(dragged > -499 + 800 && dragged < -499 + 1600, `dragging the ruler a tenth of its width moves the date about 1,200 years (to ${Math.round(dragged)})`);
-  await page.click('#zoom-in');
-  const zoomed = await page.evaluate(() => ({ span: window.atlas.state.span, t: window.atlas.state.t, text: document.querySelector('#span').textContent }));
-  check(Math.abs(zoomed.span - 12026 / 3) < 1 && zoomed.t === dragged, `+ zooms the ruler in about the date (${zoomed.text})`);
+  // the clock: a drag moves the date by a share of its distance to today, and the ruler follows; a drag past today
+  // bounces; the wheel zooms about the date; the arrow keys step it
+  const rb = await page.evaluate(() => { window.atlas.state.t = -499; window.atlas.autoZoom(); const r = document.querySelector('#ruler').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width }; });
+  await page.mouse.move(rb.x, rb.y); await page.mouse.down(); await page.mouse.move(rb.x - rb.w * 0.4, rb.y, { steps: 8 }); await page.mouse.up();
+  const dragged = await page.evaluate(() => ({ t: window.atlas.state.t, span: window.atlas.state.span }));
+  check(dragged.t > 500 && dragged.t < 1600 && dragged.span < 2500, `dragging the ruler left moves toward today, and the ruler narrows (to ${Math.round(dragged.t)}, ${Math.round(dragged.span)} years wide)`);
+  await page.mouse.move(rb.x - rb.w * 0.4, rb.y); await page.mouse.down(); await page.mouse.move(rb.x + rb.w * 0.4, rb.y, { steps: 8 }); await page.mouse.up();
+  const earlier = await page.evaluate(() => window.atlas.state.t);
+  check(earlier < -3000, `the same drag to the right goes back further than it came (to ${Math.round(earlier)})`);
+  await page.evaluate(() => { window.atlas.state.t = 1900; window.atlas.autoZoom();
+    const box = document.querySelector('#time');
+    window.__edge = false;
+    new MutationObserver(() => { if (box.classList.contains('edge-now')) window.__edge = true; }).observe(box, { attributes: true, attributeFilter: ['class'] }); });
+  await page.mouse.move(rb.x + rb.w * 0.4, rb.y); await page.mouse.down();
+  await page.mouse.move(rb.x - rb.w * 0.45, rb.y, { steps: 10 });
+  const edge = await page.evaluate(() => window.__edge);
+  await page.mouse.move(rb.x - rb.w * 0.48, rb.y, { steps: 2 }); await page.mouse.up();
+  check(edge && await page.evaluate(() => window.atlas.state.t === new Date().getUTCFullYear()), 'a drag past today stops at today with a bounce');
+  await page.evaluate(() => { window.atlas.state.t = 1066; window.atlas.autoZoom(); });
+  const before = await page.evaluate(() => window.atlas.state.span);
+  await page.mouse.move(rb.x, rb.y); await page.mouse.wheel(0, -200); await page.waitForTimeout(100);
+  const zoomed = await page.evaluate(() => ({ span: window.atlas.state.span, t: window.atlas.state.t }));
+  check(zoomed.span < before * 0.85 && zoomed.t === 1066, `the wheel zooms the ruler in about the date (${Math.round(before)} to ${Math.round(zoomed.span)} years)`);
   await page.focus('#ruler');
   await page.keyboard.press('ArrowRight');
-  check(await page.evaluate(t => Math.abs(window.atlas.state.t - t - 12026 / 300) < 1, dragged), 'an arrow key steps the date by 1% of the ruler');
+  check(await page.evaluate(z => Math.abs(window.atlas.state.t - 1066 - z.span / 100) < 1, zoomed), 'an arrow key steps the date by 1% of the ruler');
   // zoomed out to deep time, the eons and periods show along the ruler, and a click on one zooms to it
   await page.evaluate(() => { window.atlas.state.t = -1.5e8; window.atlas.setSpan(6e8); });
   const eras = await page.evaluate(() => [...document.querySelectorAll('#eras [data-name]')].map(b => b.dataset.name));
@@ -191,16 +211,18 @@ async function run(name, opts, budget) {
   check(await page.evaluate(() => window.atlas.state.t === 1066 && document.querySelector('#jump').hidden), 'typing 1066 in "go to" goes to 1066');
   await page.click('#now');
   await page.click('#jump-eras button[data-i="9"]');
-  check(await page.evaluate(() => window.atlas.state.t === 2026 && window.atlas.state.level === 5), 'the Today shortcut goes to today on the Modern zoom');
+  check(await page.evaluate(() => window.atlas.state.t === new Date().getUTCFullYear() && window.atlas.state.level === 5 && window.atlas.state.zoomK === 1), 'the Today shortcut goes to today on the Modern zoom');
   await page.evaluate(() => { window.atlas.setLevel(4); window.atlas.state.t = -499; window.atlas.setLevel(4); });
   // speed is chosen from a menu (on a phone, the "more" menu)
-  await page.click(phone ? '#more-btn' : '#speed');
+  await page.click('#more-btn');
   await page.click('#speeds button[data-s="2"]');
-  check(await page.evaluate(() => document.querySelector('#time-menu').hidden && document.querySelector('#speed').textContent === '2×'), 'a speed can be chosen from the menu');
+  await page.click('#more-btn');
+  check(await page.evaluate(() => document.querySelector('#speeds button[aria-pressed="true"]')?.dataset.s === '2'), 'a speed can be chosen from the menu');
+  await page.click('#more-btn');
   // This moment: at 1500, Earth's vital signs (no known genera), then the top records of at least six regions; it
   // follows the clock
   await page.evaluate(() => { window.atlas.setLevel(5); window.atlas.state.t = 1500; window.atlas.setLevel(5); });
-  if (phone) { await page.click('#more-btn'); await page.click('#m-moment'); } else await page.click('#moment-btn');
+  await page.click('#more-btn'); await page.click('#m-moment');
   await soon(() => document.querySelector('#panel').dataset.card === 'list' && document.querySelectorAll('#d-body .m-vitals .v-row').length > 0);
   const world = await page.evaluate(() => ({ title: document.querySelector('#d-body .d-title')?.textContent, regions: [...document.querySelectorAll('#d-body .d-list > h3')].filter(h => h.textContent !== 'Planet-wide').length, vitals: [...document.querySelectorAll('#d-body .v-row span')].map(s => s.textContent) }));
   check(world.title === 'The world in 1500 CE' && world.regions >= 6 && world.vitals.length >= 3 && !world.vitals.some(t => /genera/i.test(t)), `This moment at 1500 shows Earth (${world.vitals.join(', ')}) and records from ${world.regions} regions`);

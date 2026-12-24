@@ -1,10 +1,10 @@
-// The clock: one ruler that zooms. Drag it to move through time, scroll or pinch to zoom, tap to jump; the needle marks
-// the date. Along it: the density strip, the marks for mass extinctions and ice ages, named landmarks, round years,
-// the eons and periods in deep time, and the named eras of human history. Then Play with its speed menu, and "go to a year or an era".
+// The clock: one ruler that sets its own zoom from the date (time.js autoSpan). Drag it to move through time, tap to
+// jump, scroll or pinch to zoom further; the needle marks the date. Along it: the density strip, the marks for mass
+// extinctions and ice ages, round years, the eons and periods in deep time, and the named eras of human history. Then Play with its speed menu, and "go to a year or an era".
 import { $, esc, show } from './dom.js';
-import { EARTH, EONS, LEVELS, MAX_SPAN, MIN_SPAN, NOW, PERIODS, domainOn, fmtYear, inLevel, range, wholeNow, windowNow } from './time.js';
+import { AUTO, EARTH, EONS, LEVELS, NEAR, NOW, PERIODS, domainOn, fmtYear, inLevel, range, wholeNow, windowNow } from './time.js';
 import { state } from './state.js';
-import { deepTime, goTo, openMoment, render, setSpan } from './main.js';
+import { autoZoom, deepTime, goTo, openMoment, render, setSpan } from './main.js';
 import { drawVitalCurve } from './vitals.js';
 import { parseDate } from './search.js';
 import { HISTORY_ERAS } from './eras.js';
@@ -38,53 +38,6 @@ export function drawMarks(from, to) {
     b.onclick = () => goTo(b.dataset.id);
   });
 }
-// Named landmarks above the density strip: the most important records of the scale in view (importance 5, full
-// records and short events first), as short labels placed so none overlap. A click opens the record. At most four on
-// a phone, where they are only labels (the slider takes taps there), and none on the One year scale.
-let landmarksKey = '';
-// shorter on a phone, where a 32-character label takes half the bar and leaves room for only one more
-const shortTitle = (t, n = 32) => {
-  const s = t.replace(/\s*\([^)]*\)/g, '').split(/[:;]/)[0].trim();
-  return s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`;
-};
-export function drawLandmarks(from, to, w) {
-  const box = $('#landmarks'),
-    key = [state.level, from, to, w, state.pins.length, [...state.off], [...state.impOff], [...state.regions], [...state.kinds]].join('|');
-  if (key === landmarksKey) return;
-  landmarksKey = key;
-  box.innerHTML = '';
-  if (!w || LEVELS[state.level].key === 'event') return;
-  const max = innerWidth <= 760 ? 4 : 12,
-    span = p => (p.end ?? p.start) - p.start;
-  const cands = state.pins
-    .filter(p => p.importance === 5 && p.start >= from && p.start <= to && inLevel(p) && domainOn(p))
-    .sort((a, b) => !!a.outline - !!b.outline || span(a) - span(b) || a.start - b.start);
-  const taken = [];
-  for (const p of cands) {
-    if (taken.length >= max) break;
-    const b = document.createElement('button'),
-      x = ((p.start - from) / (to - from)) * w;
-    b.className = 'lm';
-    b.textContent = shortTitle(p.title, max === 4 ? 22 : 32);
-    b.title = `${p.title} · ${p.display}`;
-    b.dataset.id = p.id;
-    box.append(b);
-    const bw = b.offsetWidth;
-    // the label sits to the right of its date, or to the left of it (near the right end, or where the right is taken)
-    const clash = l => taken.some(([a, z]) => l < z + 6 && l + bw > a - 6),
-      sides = [x + bw <= w && x, x - bw >= 0 && x - bw].filter(l => l !== false);
-    if (!sides.length) sides.push(Math.max(0, x - bw));
-    const left = sides.find(l => !clash(l));
-    if (left === undefined) {
-      b.remove();
-      continue;
-    }
-    if (left < x) b.classList.add('r');
-    taken.push([left, left + bw]);
-    b.style.left = `${left.toFixed(1)}px`;
-    b.onclick = () => goTo(p.id);
-  }
-}
 export let band = null; // the time window as drawn, in pixels along the track (read by the smoke test)
 // density strip: how many records fall at each point of the current scale (so empty stretches are visible)
 export function drawDensity() {
@@ -101,7 +54,6 @@ export function drawDensity() {
   const { from, to } = range(),
     bins = new Array(Math.max(20, Math.floor(w / 4))).fill(0);
   drawMarks(from, to);
-  drawLandmarks(from, to, w);
   drawTicks(g, from, to, w, h);
   drawEras(from, to);
   $('#needle').style.left = `${(Math.min(1, Math.max(0, (state.t - from) / (to - from))) * 100).toFixed(3)}%`;
@@ -191,30 +143,38 @@ function drawTicks(g, from, to, w, h) {
     return;
   }
   const label = y => (y >= NOW - 1 ? 'today' : fmtYear(y < 1 && y >= -12000 ? y + 1 : y, true));
-  box.innerHTML = marks
-    .filter(y => X(y) > 24 && X(y) < w - 24)
-    .map(y => `<span style="left:${((X(y) / w) * 100).toFixed(2)}%">${esc(label(y))}</span>`)
-    .join('');
+  // today, where the ruler reaches it, is named at the right end
+  const today = to >= NOW - 1;
+  box.innerHTML =
+    marks
+      .filter(y => X(y) > 24 && X(y) < w - (today ? 70 : 24))
+      .map(y => `<span style="left:${((X(y) / w) * 100).toFixed(2)}%">${esc(label(y))}</span>`)
+      .join('') + (today ? '<span class="r" style="left:100%">today</span>' : '');
 }
 // ---------- eons and periods along the ruler in deep time; one that fills the whole ruler says nothing, so is left out
 let erasKey = '';
 const phoneLayout = () => innerWidth <= 760;
+// a band's name shows only where it fits whole: about 6.8 px a capital in the 10 px mono face (6.2 in the phone's 9 px)
+const fits = (name, px) => px >= name.length * (phoneLayout() ? 6.2 : 6.8) + 12;
 function drawEras(from, to) {
-  const key = `${from}|${to}|${phoneLayout()}`;
+  const W = $('#ruler').clientWidth || innerWidth,
+    key = `${from}|${to}|${phoneLayout()}|${W}`;
   if (key === erasKey) return;
   erasKey = key;
   const span = to - from,
     // deep time: eons, then periods; zoomed in past the last ice age, the named eras of human history
     bands = (
       span <= 1.5e5 ? HISTORY_ERAS : [...EONS.filter(e => e.name !== 'Phanerozoic' || span > 1.2e9), ...(span <= 1.2e9 ? PERIODS : [])]
-    ).filter(b => b.to > from && b.from < to && !(b.from <= from && b.to >= to));
+    ).filter(b => b.to > from && b.from < to && !(b.from <= from && b.to >= to))
+    // a band of a few pixels is a sliver of colour that says nothing
+    .filter(b => (Math.min(b.to, to) - Math.max(b.from, from)) / span * W >= 4);
   $('#eras').innerHTML = bands
     .map(b => {
       const l = Math.max(0, (b.from - from) / span),
         r = Math.min(1, (b.to - from) / span);
       // on a phone the bands are labels: too thin to tap, and the ruler under them takes taps
-      if (phoneLayout()) return `<span data-name="${esc(b.name)}" style="left:${(l * 100).toFixed(2)}%;width:${((r - l) * 100).toFixed(2)}%;background:${b.color}">${(r - l) * innerWidth > 40 ? esc(b.name) : ''}</span>`;
-      return `<button data-name="${esc(b.name)}" data-a="${b.from}" data-b="${b.to}" style="left:${(l * 100).toFixed(2)}%;width:${((r - l) * 100).toFixed(2)}%;background:${b.color}" title="${esc(b.name)}: ${esc(fmtYear(b.from))} to ${esc(b.to >= NOW ? 'today' : fmtYear(b.to))}${b.note ? ` (${esc(b.note)})` : ''}. Click to zoom to it" tabindex="-1">${(r - l) * innerWidth > 40 ? esc(b.name) : ''}</button>`;
+      if (phoneLayout()) return `<span data-name="${esc(b.name)}" style="left:${(l * 100).toFixed(2)}%;width:${((r - l) * 100).toFixed(2)}%;background:${b.color}">${fits(b.name, (r - l) * W) ? esc(b.name) : ''}</span>`;
+      return `<button data-name="${esc(b.name)}" data-a="${b.from}" data-b="${b.to}" style="left:${(l * 100).toFixed(2)}%;width:${((r - l) * 100).toFixed(2)}%;background:${b.color}" title="${esc(b.name)}: ${esc(fmtYear(b.from))} to ${esc(b.to >= NOW ? 'today' : fmtYear(b.to))}${b.note ? ` (${esc(b.note)})` : ''}. Click to zoom to it" tabindex="-1">${fits(b.name, (r - l) * W) ? esc(b.name) : ''}</button>`;
     })
     .join('');
   $('#eras')
@@ -243,12 +203,40 @@ export function redraw() {
 const clampT = t => Math.min(NOW, Math.max(EARTH, t));
 export function zoomBy(k) {
   if (LEVELS[state.level].key === 'event' && k < 1) return;
-  setSpan(Math.min(MAX_SPAN, Math.max(MIN_SPAN, state.span * k)));
+  setSpan(state.span * k);
 }
+// which way is earlier, over the ruler on a first visit, until the first drag
+const hint = $('#drag-hint');
+try {
+  if (!localStorage.getItem('atlas.dragged')) hint.hidden = false;
+} catch {}
+function hideHint() {
+  if (hint.hidden) return;
+  hint.hidden = true;
+  try {
+    localStorage.setItem('atlas.dragged', '1');
+  } catch {}
+}
+// At either end of time the ruler gives a small bounce, so a drag that can go no further says so
+let edgeTimer = 0;
+function atEdge(side) {
+  const box = $('#time');
+  box.classList.remove('edge-now', 'edge-earth');
+  void box.offsetWidth; // restart the animation
+  box.classList.add(side);
+  clearTimeout(edgeTimer);
+  edgeTimer = setTimeout(() => box.classList.remove(side), 500);
+}
+// A drag moves the date by a share of its distance to today, so the same swipe that crosses a century near today
+// crosses millions of years in deep time: a full-width drag multiplies that distance by about eleven, and near the
+// needle the years keep pace with the finger. Dragging right goes back in time, as a map moves with the finger. The
+// visitor's own zoom fades back toward the clock's own over a long drag.
+const GAIN = AUTO * 1.6;
+const DMAX = NOW - EARTH + NEAR;
 const touches = new Map();
 let drag = null;
 ruler.addEventListener('pointerdown', e => {
-  if (e.button || e.target.closest('button')) return; // a landmark or an extinction mark opens its record
+  if (e.button || e.target.closest('button')) return; // an extinction mark opens its record
   e.preventDefault();
   ruler.focus({ preventScroll: true, focusVisible: false });
   if (timer) stopPlay(); // playback would otherwise fight the drag for the date
@@ -257,24 +245,38 @@ ruler.addEventListener('pointerdown', e => {
   } catch {}
   touches.set(e.pointerId, e.clientX);
   const { from, to } = range(),
-    w = ruler.getBoundingClientRect().width;
+    box = ruler.getBoundingClientRect();
   if (touches.size === 2) {
     const [a, b] = [...touches.values()];
     drag = { pinch: Math.abs(a - b) || 1, span: state.span };
-  } else drag = { x: e.clientX, t: state.t, perPx: (to - from) / w, from, moved: false, left: ruler.getBoundingClientRect().left };
+  } else
+    drag = { x: e.clientX, d: NOW - Math.min(state.t, NOW) + NEAR, k: state.zoomK, w: box.width, perPx: (to - from) / box.width, from, moved: false, left: box.left, edge: '' };
 });
 ruler.addEventListener('pointermove', e => {
   if (!touches.has(e.pointerId) || !drag) return;
   touches.set(e.pointerId, e.clientX);
   if (drag.pinch) {
     const [a, b] = [...touches.values()];
-    if (touches.size === 2) setSpan(Math.min(MAX_SPAN, Math.max(MIN_SPAN, drag.span * (drag.pinch / (Math.abs(a - b) || 1)))));
+    if (touches.size === 2) setSpan(drag.span * (drag.pinch / (Math.abs(a - b) || 1)));
     return;
   }
   const dx = e.clientX - drag.x;
-  if (Math.abs(dx) > 4) drag.moved = true;
+  if (Math.abs(dx) > 4 && !drag.moved) {
+    drag.moved = true;
+    hideHint();
+  }
   if (!drag.moved) return;
-  state.t = clampT(drag.t - dx * drag.perPx);
+  if (LEVELS[state.level].key === 'event') {
+    state.t = clampT(state.t - (e.movementX || 0) * drag.perPx); // the one-year view is a plain calendar
+    return redraw();
+  }
+  const want = drag.d * Math.exp((GAIN * Math.min(1, drag.k) * dx) / drag.w),
+    d = Math.min(DMAX, Math.max(NEAR, want)),
+    edge = want < NEAR * 0.98 ? 'edge-now' : want > DMAX * 1.02 ? 'edge-earth' : '';
+  if (edge && edge !== drag.edge) atEdge(edge);
+  drag.edge = edge;
+  state.t = clampT(NOW - (d - NEAR));
+  if (drag.k !== 1) state.zoomK = drag.k ** Math.exp(-Math.abs(Math.log(d / drag.d)) / 3);
   redraw();
 });
 const dragEnd = e => {
@@ -282,6 +284,7 @@ const dragEnd = e => {
   touches.delete(e.pointerId);
   if (drag && !drag.pinch && !drag.moved && e.type === 'pointerup') {
     state.t = clampT(drag.from + (e.clientX - drag.left) * drag.perPx); // a tap: go to that date
+    if (state.t >= NOW) atEdge('edge-now');
     redraw();
   }
   if (!touches.size) drag = null;
@@ -323,21 +326,19 @@ ruler.addEventListener('keydown', e => {
   state.t = clampT(t);
   render();
 });
-$('#zoom-in').onclick = () => zoomBy(1 / 3);
-$('#zoom-out').onclick = () => zoomBy(3);
 
 // ---------- go to a year or an era: the date opens it
 const ERAS = [
-  ['The Earth forms', '4.5 billion years ago', -4.5e9, MAX_SPAN],
-  ['The first animals', 'Cambrian, 539 million years ago', -5.2e8, 1.2e8],
-  ['The dinosaurs', 'Jurassic, 200 million years ago', -1.7e8, 2.2e8],
-  ['After the dinosaurs', 'Chicxulub, 66 million years ago', -6.6e7, 3e7],
-  ['The first humans', 'Homo sapiens, 300,000 years ago', -3e5, 6e5],
-  ['The first farmers', 'about 10,000 BCE', -9600, 9000],
-  ['The ancient world', '500 BCE', -499, LEVELS[4].span],
-  ['The Middle Ages', 'about 1000 CE', 1000, 1200],
-  ['The modern world', '1500 to today', 1800, LEVELS[5].span],
-  ['Today', `${NOW}`, NOW, LEVELS[5].span],
+  ['The Earth forms', '4.5 billion years ago', -4.5e9],
+  ['The first animals', 'Cambrian, 539 million years ago', -5.2e8],
+  ['The dinosaurs', 'Jurassic, 200 million years ago', -1.7e8],
+  ['After the dinosaurs', 'Chicxulub, 66 million years ago', -6.6e7],
+  ['The first humans', 'Homo sapiens, 300,000 years ago', -3e5],
+  ['The first farmers', 'about 10,000 BCE', -9600],
+  ['The ancient world', '500 BCE', -499],
+  ['The Middle Ages', 'about 1000 CE', 1000],
+  ['The modern world', '1800', 1800],
+  ['Today', `${NOW}`, NOW],
 ];
 const jump = $('#jump'),
   nowBtn = $('#now');
@@ -346,11 +347,11 @@ $('#jump-eras')
   .querySelectorAll('button')
   .forEach(b => {
     b.onclick = () => {
-      const [, , t, span] = ERAS[+b.dataset.i];
+      const [, , t] = ERAS[+b.dataset.i];
       closeJump(false);
       if (timer) stopPlay();
       state.t = t;
-      setSpan(span);
+      autoZoom();
     };
   });
 $('#jump-form').onsubmit = e => {
@@ -362,10 +363,7 @@ $('#jump-form').onsubmit = e => {
   closeJump(false);
   if (timer) stopPlay();
   state.t = clampT(y);
-  // a year the ruler doesn't reach zooms out to a span that does, about four times the distance
-  const { from, to } = range();
-  if (state.t < from || state.t > to) setSpan(Math.min(MAX_SPAN, Math.max(state.span, (NOW - state.t) * 1.5)));
-  else render();
+  autoZoom();
 };
 function openJump() {
   show(jump, true);
@@ -453,8 +451,7 @@ function buildSpeeds() {
     .forEach(b => {
       b.onclick = () => {
         speed = +b.dataset.s;
-        $('#speed').textContent = speedLabel();
-        try {
+                try {
           localStorage.setItem('atlas-speed', speed);
         } catch {}
         closeTimeMenu(true);
@@ -464,8 +461,6 @@ function buildSpeeds() {
 function openTimeMenu(btn) {
   opener = btn;
   buildSpeeds();
-  menu.classList.toggle('from-more', btn.id === 'more-btn');
-  $('#m-follow').setAttribute('aria-pressed', $('#follow').getAttribute('aria-pressed'));
   show(menu, true);
   btn.setAttribute('aria-expanded', 'true');
   menu.querySelector('#speeds [aria-pressed="true"]').focus({ preventScroll: true });
@@ -476,17 +471,16 @@ export function closeTimeMenu(refocus) {
   opener?.setAttribute('aria-expanded', 'false');
   if (refocus) opener?.focus({ preventScroll: true });
 }
-for (const id of ['#speed', '#more-btn']) $(id).onclick = e => (menu.hidden ? openTimeMenu(e.currentTarget) : closeTimeMenu(true));
+$('#more-btn').onclick = e => (menu.hidden ? openTimeMenu(e.currentTarget) : closeTimeMenu(true));
 $('#m-moment').onclick = () => {
   closeTimeMenu(false);
-  $('#moment-btn').click();
+  openMoment(true);
 };
 addEventListener('pointerdown', e => {
-  if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('#speed, #more-btn')) closeTimeMenu(false);
+  if (!menu.hidden && !menu.contains(e.target) && !e.target.closest('#more-btn')) closeTimeMenu(false);
 });
 addEventListener('keydown', e => {
   if (e.key !== 'Escape' || menu.hidden) return;
   e.preventDefault(); // one Escape closes one thing: the open record stays (url.js)
   closeTimeMenu(true);
 });
-$('#speed').textContent = speedLabel();

@@ -11,6 +11,8 @@ import {
   EARTH,
   EONS,
   LEVELS,
+  MAX_SPAN,
+  MIN_SPAN,
   NOW,
   checkToday,
   domainOn,
@@ -18,7 +20,9 @@ import {
   fmtYear,
   inLevel,
   minImportance,
-  levelForSpan,
+  autoBase,
+  autoSpan,
+  levelAt,
   paleoOn,
   range,
   rankOf,
@@ -648,6 +652,7 @@ function circlePts(lat0, lon0, km) {
 let shownArcs = null,
   here = null; // What happened here: { lat, lon, km } while its list is open
 export function render() {
+  fitClock();
   tierKey = tier();
   updateSky();
   checkToday();
@@ -706,11 +711,8 @@ export function render() {
     event = LEVELS[state.level].key === 'event';
   const within = state.autoWhole ? ' across the ruler' : event ? '' : ` within ${fmtSpan((windowNow().to - windowNow().from) / 2)}`;
   $('#now').innerHTML = `${esc(fmtYear(state.t))}<small>${pins.length} shown${esc(within)}</small>`;
-  $('#span').textContent = event ? `the year ${fmtYear(from)}` : `ruler: ${fmtSpan(to - from)}`;
   $('#ruler').setAttribute('aria-valuetext', `${fmtYear(state.t)}, on a ruler of ${fmtSpan(to - from)}`);
   $('#ruler').setAttribute('aria-valuenow', Math.round(((state.t - from) / (to - from)) * 1000));
-  $('#zoom-in').disabled = event;
-  $('#zoom-out').disabled = to - from >= NOW - EARTH - 1;
 
   const notice =
     state.paleoMa != null && -state.t / 1e6 > window.Space.PALEO_MAX
@@ -770,9 +772,9 @@ function renderFilters() {
   };
 }
 function buildChrome() {
-  // deep time's data starts loading as soon as the visitor reaches for the zoom-out button
-  prefetchPaleo($('#zoom-out'));
-  prefetchIceAge($('#zoom-out'));
+  // deep time's data starts loading as soon as the visitor reaches for the clock
+  prefetchPaleo($('#ruler'));
+  prefetchIceAge($('#ruler'));
 }
 function buildLegend() {
   const counts = {};
@@ -845,16 +847,28 @@ function buildLegend() {
       };
     });
 }
-// Zoom the clock: the ruler's span in years. The scale in force follows from it (time.js), and with it which records
-// exist at this zoom. setLevel zooms to a scale's own span, for tours, sequences, links and the film.
-export function setSpan(span) {
-  state.span = span;
-  state.level = levelForSpan(span);
+// The clock's zoom follows the date (time.js autoSpan) times the visitor's own zoom, state.zoomK. The scale in force
+// follows from it, and with it which records exist at this zoom. Every render fits it, so whatever moves the date,
+// the ruler follows.
+export function fitClock() {
+  state.span = autoSpan(state.t, state.zoomK);
+  state.level = levelAt(state.span);
   $('#time').classList.toggle('deep', state.level === 0);
+}
+// zoom the clock to a span in years at the date shown: the era bands, pinch and the wheel, a link's zoom
+export function setSpan(span) {
+  span = Math.min(MAX_SPAN, Math.max(MIN_SPAN, span));
+  state.zoomK = Math.min(50, Math.max(1e-7, span / autoBase(state.t)));
   render();
 }
+// a scale's own span, for the tests and old links
 export function setLevel(i) {
   setSpan(LEVELS[i].span);
+}
+// back to the clock's own zoom for the date
+export function autoZoom() {
+  state.zoomK = 1;
+  render();
 }
 setInterval(() => {
   if (state.realSun) updateSky();
@@ -882,7 +896,7 @@ export function jumpTo(id) {
   if (!p) return;
   const lvl = Math.max(scaleIndex(p), p.start < -1e6 ? 0 : p.start < SCALE_START.civilization ? 3 : p.start < SCALE_START.modern ? 4 : 5);
   state.t = Math.min(Math.max(p.start, LEVELS[lvl].from ?? p.start), NOW);
-  setLevel(Math.min(lvl, 5));
+  autoZoom();
 }
 // jump the time axis to a record's date, then open it in the drawer
 export async function goTo(id, opts) {
@@ -921,9 +935,7 @@ export function playSequence(r, onDone) {
     },
     setTime: y => {
       state.t = Math.min(y, NOW);
-      const lv = levelFor(state.t);
-      if (lv !== state.level && state.level !== 6) setLevel(lv);
-      else render();
+      render();
     },
     onStart: n => {
       state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
@@ -1179,10 +1191,8 @@ registerCard('list', {
       here = { lat: c.lat, lon: c.lon, km: c.km };
       render();
     }
-    if (c.kind === 'moment') $('#moment-btn').setAttribute('aria-expanded', 'true');
   },
   leave: c => {
-    if (c.kind === 'moment') $('#moment-btn').setAttribute('aria-expanded', 'false');
     if (here) {
       here = null;
       render();
@@ -1216,7 +1226,6 @@ function openCluster(c) {
   openList({ kind: 'cluster', ids: c.cluster.map(p => p.id) });
   globe.pointOfView({ lat: c.lat, lng: c.lon, altitude: Math.max(0.15, state.alt * 0.55) }, 800);
 }
-$('#moment-btn').onclick = () => openMoment(true);
 // ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
 // time" on a record, for every record placed near it in any era, oldest first, grouped by scale. A choice jumps the
 // time bar to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
@@ -1475,7 +1484,7 @@ const openLayers = () => (top()?.type === 'layers' ? back() : openCard({ type: '
 $('#legend-toggle').onclick = openLayers;
 $('#layers-btn').onclick = openLayers;
 // first-visit hint: fades on the first real interaction with the globe
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, openMoment, startGame, openCard, back, setLevel, setSpan }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, openMoment, startGame, openCard, back, setLevel, setSpan, autoZoom }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
 // themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
@@ -1542,7 +1551,7 @@ addEventListener('keydown', e => {
 });
 buildChrome();
 initCue();
-setLevel(4);
+render();
 // Live refresh only against the local server, where records are being published; the static site's data changes
 // only with a new deploy, so it is fetched once (and can be cached).
 export const LIVE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);

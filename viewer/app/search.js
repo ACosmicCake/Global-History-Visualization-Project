@@ -3,7 +3,7 @@
 import { NOW, fmtYear } from './time.js';
 import { $, esc } from './dom.js';
 import { state } from './state.js';
-import { goTo, levelFor, setLevel } from './main.js';
+import { autoZoom, goTo } from './main.js';
 import { badgeURL } from './badges.js';
 import { back, closeDrawer, onClose, openCard, registerCard, stack, top } from './drawer.js';
 import { queueURL } from './url.js';
@@ -126,7 +126,7 @@ function fillResults(raw) {
   });
   list.querySelector('button[data-year]')?.addEventListener('click', e => {
     state.t = +e.currentTarget.dataset.year;
-    setLevel(levelFor(state.t), true);
+    autoZoom();
     closeDrawer();
     $('#q').value = '';
     setSearching(false, false);

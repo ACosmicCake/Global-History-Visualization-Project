@@ -5,7 +5,7 @@ import { $, esc, show } from './dom.js';
 import { closePanel } from './panel.js';
 import { PAUSE, PLAY, stopPlay, timer } from './timebar.js';
 import { placed } from './pins.js';
-import { closeWelcome, deepTime, globe, levelFor, render, setLevel, updateSky } from './main.js';
+import { autoZoom, closeWelcome, deepTime, globe, render, updateSky } from './main.js';
 import { vitalAt, vitalText, vitals } from './vitals.js';
 
 // ---------- the film: the last billion years, played like a record's sequence, each caption drawn from the record it names
@@ -76,9 +76,7 @@ export async function startFilm() {
     getTime: () => state.t,
     setTime: y => {
       state.t = Math.min(y, NOW);
-      const lv = levelFor(state.t);
-      if (lv !== state.level && state.level !== 6) setLevel(lv, true);
-      else render();
+      render();
     },
     ride: ({ lat, lng }) => {
       const q = placed({ lat, lon: lng });

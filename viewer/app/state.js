@@ -4,7 +4,8 @@
 export const DEFAULT_T = -499;
 export const state = {
   level: 4,
-  span: 12026, // years on the clock's ruler; set from the scale at start (main.js)
+  span: 12026, // years on the clock's ruler, fitted to the date on every render (main.js fitClock)
+  zoomK: 1, // the visitor's zoom on top of the clock's own: pinch, the wheel, an era band
   t: DEFAULT_T,
   fossils: true,
   plateEdges: false,
