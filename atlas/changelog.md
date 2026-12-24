@@ -2745,3 +2745,4 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-24 · person-franklin-d-roosevelt · enriched · established · Counterfactual is a judgement.
 2026-12-24 · person-augustus · enriched · established · The number of temples, veterans and citizens comes from Augustus’s own account. Counterfactual is a judgement.
 2026-12-24 · person-qin-shi-huang · enriched · established · Much of the life comes down to one ancient historian, Sima Qian, who wrote about a century later; doubtful points are marked as reported. The page of the Shiji itself could not be opened, so its statements are cited through translations and reference works. Counterfactual is a judgement.
+2026-12-24 · -15000-domestication-of-the-dog · enriched · probable · Place and time of the origin are open; the pin marks the grave at Bonn, not the origin. The two ideas about how it began are both hypotheses. Counterfactual is a judgement.
