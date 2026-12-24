@@ -1,11 +1,11 @@
 {
   "id": "0711-islam-in-south-asia",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "The arrival and spread of Islam in South Asia",
   "summary": "Islam reached South Asia through traders, soldiers, teachers and refugees. In 711 Muhammad bin Qasim arrived in Sind, made local alliances and declared Hindus and Buddhists protected groups who could keep their religion. From the tenth century Turkish and Afghan groups entered India from the northwest, and sultans ruled from Delhi. The Mughals, founded in 1526, later held much of the subcontinent. Pakistan, India and Bangladesh are now among the ten countries with the largest Muslim populations.",
@@ -168,24 +168,51 @@
       "date": "2026-11-11",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "711",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Islam reached South Asia through traders, soldiers, teachers and refugees.",
-        "source": "src-cambridge-formichi2020"
+        "span": "0711",
+        "action": "flow.arcs { from: [24.5, 57], to: [24.7522, 67.522], labels: ['Muhammad bin Qasim'] }",
+        "caption": "Muhammad bin Qasim lands in Sind and makes local allies. Hindus and Buddhists may keep their religion as protected groups.",
+        "source": "src-cambridge-formichi2020",
+        "consequence": false
       },
       {
-        "span": "1526",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In 711 Muhammad bin Qasim arrived in Sind, made local alliances and declared Hindus and Buddhists protected groups who could keep their religion.",
+        "span": "1000",
+        "action": "flow.arcs { from: [33.55, 68.42], to: [31.55, 74.34], labels: ['Turks and Afghans'] }",
+        "caption": "From the 10th century Turkish and Afghan groups come in from the northwest.",
+        "source": "src-encyclopedia-muslim",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "marker.pin { at: [28.61, 77.21], label: 'Delhi' }",
+        "caption": "Sultans rule from Delhi. Traders, teachers and refugees bring Islam as much as soldiers do.",
         "source": "src-cambridge-formichi2020",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "polity.show { names: [Mughal Empire], as_of: 1650, label: 'Mughal Empire', keep: 0 }",
+        "caption": "The Mughals, founded in 1526, come to hold much of the subcontinent.",
+        "source": "src-encyclopedia-muslim",
+        "consequence": false
+      },
+      {
+        "span": "2009",
+        "action": "sites.show { at: [30, 70, 22, 79, 24, 90], labels: [Pakistan, India, Bangladesh] }",
+        "caption": "All three heirs of that empire are now among the ten countries with the most Muslims.",
+        "source": "src-pew-2009",
         "consequence": true
       }
     ],

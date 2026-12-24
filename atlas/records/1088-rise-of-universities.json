@@ -1,7 +1,7 @@
 {
   "id": "1088-rise-of-universities",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -124,31 +124,44 @@
   ],
   "reviewer_note": "The 1088 date has been traditionally celebrated for about 150 years. Older centres of learning elsewhere, such as Al-Qarawiyyin and Nalanda, have their own records. The second source is a popular history site.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:28.007Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1088",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "The University of Bologna says its Studium, established around 1088 by tradition, is what turned a village into a medieval metropolis.",
-        "source": "src-unibo-history"
+        "action": "marker.pin { at: [44.4938, 11.3387], label: 'Bologna' }",
+        "caption": "By tradition students and teachers begin to gather here around 1088.",
+        "source": "src-unibo-history",
+        "consequence": false
+      },
+      {
+        "span": "1110",
+        "action": "pulse { lat: 44.4938, lon: 11.3387, radius_km: 60, label: 'Irnerius teaches law' }",
+        "caption": "Masters such as Irnerius take students into their own homes.",
+        "source": "src-unibo-history",
+        "consequence": false
       },
       {
         "span": "1200",
-        "action": "pulse { radius_km: 160 }",
-        "caption": "This outline covers Bologna, often described as the first university in the Western world, as the start of the European university.",
-        "source": "src-unibo-history",
+        "action": "sites.show { at: [44.4938, 11.3387, 48.8566, 2.3522, 51.752, -1.2577], labels: [Bologna, Paris, Oxford] }",
+        "caption": "The university says its school turned a village into a city. Universities appear in other towns of Europe.",
+        "source": "src-univ-archive",
         "consequence": true
       }
     ],

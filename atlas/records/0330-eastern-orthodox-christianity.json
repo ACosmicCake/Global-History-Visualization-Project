@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0330-eastern-orthodox-christianity",
@@ -150,31 +150,58 @@
   ],
   "reviewer_note": "Churches such as those of Russia and Ethiopia have their own histories, not traced here. The pin marks Istanbul, historic Constantinople.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T05:52:28.628Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "330",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The history of Constantinople as a patriarchate began in 330, when Constantine I moved his government to Byzantium.",
-        "source": "src-loc-byzantine-guide"
+        "span": "0330",
+        "action": "marker.pin { at: [41.01384, 28.94966], label: 'Constantinople' }",
+        "caption": "Constantine moves his government to Byzantium. The new capital gets a patriarch.",
+        "source": "src-wcc-ecumenical-patriarchate",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "From 520 its head became known as the ecumenical patriarch.",
+        "span": "0520",
+        "action": "pulse { lat: 41.01384, lon: 28.94966, radius_km: 700, label: 'Ecumenical patriarch' }",
+        "caption": "From 520 the head of its church is called the ecumenical patriarch.",
+        "source": "src-wcc-ecumenical-patriarchate",
+        "consequence": false
+      },
+      {
+        "span": "1054",
+        "action": "sites.show { at: [41.9022, 12.4539, 41.01384, 28.94966], labels: ['Rome', 'Constantinople'] }",
+        "caption": "In the 11th century the churches of Rome and Constantinople split. The patriarch is now first among equals in the East.",
+        "source": "src-wcc-ecumenical-patriarchate",
+        "consequence": false
+      },
+      {
+        "span": "1453",
+        "action": "marker.pin { at: [41.01384, 28.94966], label: 'The empire ends' }",
+        "caption": "The Byzantine Empire falls in 1453. The church outlives it.",
         "source": "src-loc-byzantine-guide",
+        "consequence": false
+      },
+      {
+        "span": "2017",
+        "action": "numbers.counter { value: 260, prefix: nearly, unit: million Orthodox Christians, lat: 50, lon: 35, alt: 1.5 }",
+        "caption": "The number has more than doubled in a century. Most live in Central and Eastern Europe, with a growing community in Ethiopia.",
+        "source": "src-pew-orthodox",
         "consequence": true
       }
     ],

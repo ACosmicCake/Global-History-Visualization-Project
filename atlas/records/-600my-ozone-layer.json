@@ -1,11 +1,11 @@
 {
   "id": "-600my-ozone-layer",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Formation of the ozone layer",
   "summary": "Blue-green algae began releasing oxygen through photosynthesis long before an ozone layer could form. By about 600 million years ago, when oxygen stood at about 10% of today's level, enough ozone is believed to have existed to shield Earth from lethal ultraviolet light of 200 to 300 nanometres. Until then, life was restricted to the ocean. The ozone layer enabled organisms to develop and live on land.",
@@ -140,24 +140,37 @@
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-600000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Blue-green algae began releasing oxygen through photosynthesis long before an ozone layer could form.",
-        "source": "src-colorado-ozone"
+        "span": "c. 2400 million years ago",
+        "action": "pulse { lat: -25, lon: 118, radius_km: 1500, label: 'Oxygen from microbes' }",
+        "caption": "Blue-green algae have been giving off oxygen for ages. There is still no shield against the Sun’s ultraviolet light.",
+        "source": "src-colorado-ozone",
+        "consequence": false
       },
       {
-        "span": "-600000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "By about 600 million years ago, when oxygen stood at about 10% of today's level, enough ozone is believed to have existed to shield Earth from lethal ultraviolet…",
+        "span": "c. 600 million years ago",
+        "action": "numbers.counter { value: 10, prefix: about, unit: per cent of today’s oxygen, lat: 0, lon: 60, alt: 1.8 }",
+        "caption": "With oxygen at about a tenth of today’s level, enough ozone forms to stop the deadliest rays.",
         "source": "src-colorado-ozone",
+        "consequence": false
+      },
+      {
+        "span": "c. 420 million years ago",
+        "action": "pulse { lat: 57.3367, lon: -2.84139, radius_km: 600, label: 'Life on land' }",
+        "caption": "Until now life was confined to water. Under the ozone layer it can develop and live on land.",
+        "source": "src-eartharchives-ozone",
         "consequence": true
       }
     ],

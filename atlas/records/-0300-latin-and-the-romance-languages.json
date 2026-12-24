@@ -1,7 +1,7 @@
 {
   "id": "-0300-latin-and-the-romance-languages",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -148,30 +148,50 @@
   ],
   "reviewer_note": "The sources do not trace when each Romance language emerged, so the dates cover the Roman period only. The pin at Rome is a stand-in for a much wider area.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:24.617Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-509",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Latin was the language of ancient Rome through the Republic and the Empire, which in the West lasted until 476 CE.",
-        "source": "src-whe-roman-legacy"
+        "span": "-0509",
+        "action": "marker.pin { at: [41.89193, 12.51133], label: 'Rome speaks Latin' }",
+        "caption": "Latin is the speech of one city and the land around it.",
+        "source": "src-whe-roman-legacy",
+        "consequence": false
       },
       {
-        "span": "476",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The Church kept Latin in its rituals long after the Empire fell.",
+        "span": "0117",
+        "action": "polity.show { names: [Roman Empire], as_of: 117, label: 'Latin with the legions', keep: 0 }",
+        "caption": "The Roman Empire carries it across western Europe.",
+        "source": "src-whe-roman-legacy",
+        "consequence": false
+      },
+      {
+        "span": "0476",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [38.7, -9.1, 40.4, -3.7, 48.86, 2.35, 44.4, 26.1], labels: [Portuguese, Spanish, French, Romanian] }",
+        "caption": "The empire in the West ends, and everyday Latin drifts apart. It becomes the Romance languages.",
+        "source": "src-encyclopedia-romance",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "marker.pin { at: [41.9022, 12.4539], label: 'Latin in church' }",
+        "caption": "The Church keeps the old language in its rituals long after the empire has gone.",
         "source": "src-whe-roman-legacy",
         "consequence": true
       }

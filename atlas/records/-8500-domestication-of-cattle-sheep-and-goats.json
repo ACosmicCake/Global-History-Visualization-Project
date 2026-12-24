@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-8500-domestication-of-cattle-sheep-and-goats",
@@ -148,30 +148,43 @@
   ],
   "reviewer_note": "The study converts to about 9000–8000 BCE. Sheep herding in the Zagros is also dated to 9000 BCE by World History Encyclopedia. The pin is a stand-in within the region.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:39:18.176Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "-9000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Sheep and goats came under domestication, probably independently of one another and possibly several times, in the region from the northern Zagros to southeastern Anatolia between about 11,000…",
-        "source": "src-zeder2008"
+        "action": "region.fill { lat: 36.8, lon: 43.5, radius_km: 480, label: 'Sheep and goats' }",
+        "caption": "From the northern Zagros to southeastern Anatolia hunters become herders of sheep and goats, probably more than once.",
+        "source": "src-zeder2008",
+        "consequence": false
       },
       {
-        "span": "-8000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Taurine cattle were first domesticated somewhere in the upper Euphrates Valley between about 11,000 and 10,000 years ago.",
+        "span": "-8700",
+        "action": "pulse { lat: 37, lon: 38.5, radius_km: 250, label: 'Cattle, upper Euphrates' }",
+        "caption": "Cattle follow within a few centuries. They are first tamed somewhere on the upper Euphrates.",
+        "source": "src-zeder2008",
+        "consequence": false
+      },
+      {
+        "span": "-6500",
+        "action": "flow.arcs { from: [37, 38.5], to: [39, 22, 41, 14, 40, -3], labels: [Greece, Italy, Spain] }",
+        "caption": "With settlers and traders the herds spread west through the Mediterranean.",
         "source": "src-zeder2008",
         "consequence": true
       }

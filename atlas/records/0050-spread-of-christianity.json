@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "id": "0050-spread-of-christianity",
   "kind": "process",
   "title": "Spread of Christianity",
@@ -166,24 +166,44 @@
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "49",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Word of Jesus's teachings spread to Jewish communities across the Roman Empire, helped by the empire's communications and by apostles such as Paul, who travelled around 10,000 miles…",
-        "source": "src-pbs-earlychr"
+        "span": "0035",
+        "action": "marker.pin { at: [31.77778, 35.23167], label: 'Jerusalem' }",
+        "caption": "The followers of Jesus are a small group within Judaism.",
+        "source": "src-pbs-earlychr",
+        "consequence": false
       },
       {
-        "span": "100",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "By the end of the first century, these Gentile Christians dominated the movement.",
+        "span": "0049",
+        "action": "flow.arcs { from: [31.77778, 35.23167], to: [36.2, 36.16, 37.94, 27.34, 37.91, 22.88, 41.89, 12.51], labels: [Antioch, Ephesus, Corinth, Rome] }",
+        "caption": "Word reaches Jewish communities across the empire. Paul travels about 10,000 miles in 30 years.",
         "source": "src-pbs-earlychr",
+        "consequence": false
+      },
+      {
+        "span": "0050",
+        "action": "pulse { lat: 31.77778, lon: 35.23167, radius_km: 200, label: 'Open to all' }",
+        "caption": "A meeting in Jerusalem, about 49 CE, decides that pagans may join without first becoming Jews.",
+        "source": "src-whe-earlychr",
+        "consequence": false
+      },
+      {
+        "span": "0099",
+        "action": "polity.show { names: [Roman Empire], as_of: 117, label: 'Roman Empire', keep: 0 }",
+        "caption": "By the end of the century these Gentile Christians are the majority.",
+        "source": "src-whe-earlychr",
         "consequence": true
       }
     ],

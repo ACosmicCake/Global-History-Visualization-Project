@@ -1,11 +1,11 @@
 {
   "id": "-1000-origins-of-judaism",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Origins of Judaism",
   "summary": "Israelites remained henotheists, focusing on one supreme god among many, through the time of the Judges and the Kingdom of Israel. The Kingdom of Judah survived until 586 BCE, when the Babylonians conquered it, Jerusalem fell, and its people went into exile. Those who gave the Hebrew scriptures their final form held an ethical monotheistic perspective, and tried to impose it on their older source material.",
@@ -136,24 +136,44 @@
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-1080",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Israelites remained henotheists, focusing on one supreme god among many, through the time of the Judges and the Kingdom of Israel.",
-        "source": "src-worldhistory-yahweh"
+        "span": "-1079",
+        "action": "region.fill { lat: 31.9, lon: 35.2, radius_km: 110, label: 'Hill country of Israel' }",
+        "caption": "In the time of the Judges the Israelites worship one supreme god, while accepting that others exist.",
+        "source": "src-worldhistory-yahweh",
+        "consequence": false
       },
       {
-        "span": "-586",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "The Kingdom of Judah survived until 586 BCE, when the Babylonians conquered it, Jerusalem fell, and its people went into exile.",
+        "span": "-0900",
+        "action": "marker.pin { at: [31.77778, 35.23167], label: 'Jerusalem' }",
+        "caption": "Kingdoms rise in the land, with Jerusalem as the capital of Judah.",
         "source": "src-worldhistory-yahweh",
+        "consequence": false
+      },
+      {
+        "span": "-0586",
+        "action": "flow.arcs { from: [31.77778, 35.23167], to: [32.54, 44.42], labels: ['Exile in Babylon'] }",
+        "caption": "The Babylonians take Jerusalem in 586 BCE, and its people go into exile.",
+        "source": "src-worldhistory-yahweh",
+        "consequence": false
+      },
+      {
+        "span": "-0500",
+        "action": "pulse { lat: 31.77778, lon: 35.23167, radius_km: 300, label: 'One God' }",
+        "caption": "The people who give the scriptures their final form believe in one God alone, and they read the older stories in that light.",
+        "source": "src-yale-rlst145",
         "consequence": true
       }
     ],

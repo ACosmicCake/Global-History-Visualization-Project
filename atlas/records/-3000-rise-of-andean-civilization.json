@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "id": "-3000-rise-of-andean-civilization",
   "kind": "process",
   "title": "Rise of Andean civilization",
@@ -131,23 +131,43 @@
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-2999",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "In the Initial Formative period, from 3000 to 1800 BCE, the Sacred City of Caral and 24 other centres with monumental architecture rose in coastal Peru.",
-        "source": "src-scirep-caral"
+        "span": "-3000",
+        "action": "marker.pin { at: [-10.8936, -77.5203], label: 'Caral' }",
+        "caption": "In a dry valley on the coast of Peru people begin to raise public buildings and sunken round plazas.",
+        "source": "src-encyclopedia-caral",
+        "consequence": false
       },
       {
-        "span": "-1799",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Its settlements had public buildings and sunken circular plazas.",
+        "span": "-2500",
+        "action": "region.fill { lat: -10.9, lon: -77.6, radius_km: 110, label: '25 centres' }",
+        "caption": "Caral is one of 25 centres with monumental buildings. Researchers there call it the earliest civilization of the Americas.",
+        "source": "src-scirep-caral",
+        "consequence": false
+      },
+      {
+        "span": "-2000",
+        "action": "flow.arcs { from: [-11.05, -77.75], to: [-10.8936, -77.5203], labels: ['Fish from the coast'], alt: 0.12 }",
+        "caption": "How did they live? Scholars debate how much rested on rich sea fishing, with farming added later.",
+        "source": "src-scirep-caral",
+        "consequence": false
+      },
+      {
+        "span": "-1800",
+        "action": "pulse { lat: -10.8936, lon: -77.5203, radius_km: 150, label: 'The era ends' }",
+        "caption": "The Initial Formative period closes around 1800 BCE.",
         "source": "src-scirep-caral",
         "consequence": true
       }

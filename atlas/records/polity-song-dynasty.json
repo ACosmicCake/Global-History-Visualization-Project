@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-song-dynasty",
@@ -179,7 +179,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-02: corrected the Jin conquest date from 1126 to 1127, the date the source gives for the end of the Northern Song. Removed 'reunites China' from an animation caption, not confirmed on the opened pages.",
   "author": "historian-agent:oss-xiaomi-mimo-v2.6-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-11-02",
@@ -190,33 +190,52 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "960",
-        "action": "pulse { radius_km: 120 }",
-        "caption": "Emperor Taizu takes the Later Zhou throne and founds the Song.",
+        "span": "0960",
+        "action": "marker.pin { at: [34.7986, 114.30742], label: 'Kaifeng' }",
+        "caption": "Emperor Taizu takes the throne of the Later Zhou and founds the Song.",
         "source": "src-wikipedia-song",
         "consequence": false
       },
       {
-        "span": "1126",
-        "action": "pulse { radius_km: 180 }",
-        "caption": "The Jurchen Jin takes the northern capital; the court withdraws south to Lin'an.",
+        "span": "1100",
+        "action": "polity.show { names: [Northern Song], as_of: 1100, label: 'Northern Song', keep: 0 }",
+        "caption": "Trade booms, books are printed, officials are picked by examination, and the state issues true paper money.",
+        "source": "src-columbia-module",
+        "consequence": false
+      },
+      {
+        "span": "1127",
+        "action": "flow.arcs { from: [34.7986, 114.30742], to: [30.27, 120.16], labels: ['The court flees south'] }",
+        "caption": "Jurchen armies of the Jin take the capital. The court starts again in Hangzhou.",
         "source": "src-smithsonian",
-        "consequence": true
+        "consequence": false
+      },
+      {
+        "span": "1150",
+        "action": "polity.show { names: [Southern Song, Great Jin], as_of: 1150, keep: 0 }",
+        "caption": "China is divided. The Jin hold the north and the Southern Song the south.",
+        "source": "src-smithsonian",
+        "consequence": false
       },
       {
         "span": "1279",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "Mongol Yuan victory ends the dynasty.",
+        "action": "pulse { lat: 22.2, lon: 113, radius_km: 250, label: 'The Mongols, 1279' }",
+        "caption": "The Mongol Yuan dynasty defeats the last Song forces.",
         "source": "src-wikipedia-song",
-        "consequence": false
+        "consequence": true
       }
     ]
   },

@@ -1,7 +1,7 @@
 {
   "id": "-3my-closure-of-isthmus-of-panama",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -77,21 +77,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "c. 3 Ma",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Tectonic collision and sediment build-up gradually close the marine gap between the Americas.",
+        "span": "c. 4 million years ago",
+        "action": "flow.arcs { from: [8, -84], to: [14, -74], labels: ['Pacific water flows through'], alt: 0.5 }",
+        "caption": "A seaway still joins the Pacific and the Atlantic. Rising crust and sediment are slowly closing it.",
         "source": "src-nasa-panama",
         "consequence": false
       },
       {
-        "span": "c. 2.8 Ma",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Complete closure establishes the Gulf Stream and triggers the Great American Biotic Interchange.",
+        "span": "c. 3 million years ago",
+        "action": "marker.pin { at: [9, -80], label: 'The isthmus closes' }",
+        "caption": "Between 3 and 2.8 million years ago the last gap shuts. Sea creatures on the two sides are cut off for good.",
+        "source": "src-odea2016",
+        "consequence": false
+      },
+      {
+        "span": "c. 2.8 million years ago",
+        "action": "flow.arcs { from: [23, -85], to: [35, -73, 50, -30], labels: ['Gulf Stream', ''] }",
+        "caption": "Blocked in the west, warm water turns north and forms the Gulf Stream as we know it. The climate of the world shifts.",
+        "source": "src-nasa-panama",
+        "consequence": false
+      },
+      {
+        "span": "c. 2.6 million years ago",
+        "action": "flow.arcs { from: [9, -80], to: [35, -100, -15, -60], labels: ['Animals go north', 'Animals go south'] }",
+        "caption": "The new bridge lets land animals and plants cross. North and South America trade species.",
         "source": "src-odea2016",
         "consequence": true
       }
@@ -152,13 +166,18 @@
   ],
   "reviewer_note": "Least sure of the timing of earlier transient shoals versus the definitive 2.8 Ma complete land bridge closure.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:26:29.219Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

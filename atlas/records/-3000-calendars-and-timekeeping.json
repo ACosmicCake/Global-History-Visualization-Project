@@ -1,11 +1,11 @@
 {
   "id": "-3000-calendars-and-timekeeping",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Calendars and timekeeping",
   "summary": "Five thousand years ago, Sumerians had a calendar of 30-day months, with the day divided into 12 periods. Egyptians, seeing that Sirius rose beside the sun every 365 days, near the Nile flood, devised a 365-day calendar that seems to have begun around 3100 BCE. Babylonians used a 354-day year of lunar months, and the Maya built 260-day and 365-day calendars. Calendars served religion, farming and government. Today's Gregorian calendar is a slight change to the Julian one.",
@@ -151,24 +151,51 @@
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "-3100",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Five thousand years ago, Sumerians had a calendar of 30-day months, with the day divided into 12 periods.",
-        "source": "src-nist-calendars"
+        "span": "-3099",
+        "action": "marker.pin { at: [29.8492, 31.2542], label: 'Egypt: 365 days' }",
+        "caption": "Egyptians see Sirius rise beside the Sun once every 365 days, close to the Nile flood, and build a calendar on it.",
+        "source": "src-nist-calendars",
+        "consequence": false
       },
       {
-        "span": "-2000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Today's Gregorian calendar is a slight change to the Julian one.",
+        "span": "-2999",
+        "action": "marker.pin { at: [31.3234, 45.6391], label: 'Sumer: months of 30 days' }",
+        "caption": "Sumerians count months of 30 days and divide the day into 12 parts.",
         "source": "src-nist-calendars",
+        "consequence": false
+      },
+      {
+        "span": "-1800",
+        "action": "marker.pin { at: [32.54, 44.42], label: 'Babylon: 354 days' }",
+        "caption": "The Babylonians follow the Moon, and their year has only 354 days.",
+        "source": "src-nist-calendars",
+        "consequence": false
+      },
+      {
+        "span": "300",
+        "action": "marker.pin { at: [17.22, -89.62], label: 'Maya: 260 and 365 days' }",
+        "caption": "On the other side of the world the Maya run two calendars side by side.",
+        "source": "src-nist-calendars",
+        "consequence": false
+      },
+      {
+        "span": "1582",
+        "action": "pulse { lat: 41.9, lon: 12.5, radius_km: 400, label: 'Gregorian calendar' }",
+        "caption": "A slight correction of the Roman calendar gives the one that most of the world uses today.",
+        "source": "src-standrews-time",
         "consequence": true
       }
     ],

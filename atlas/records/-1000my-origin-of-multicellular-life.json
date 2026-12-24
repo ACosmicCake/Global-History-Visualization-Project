@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-1000my-origin-of-multicellular-life",
@@ -134,30 +134,43 @@
   ],
   "reviewer_note": "The two sources date Bangiomorpha differently. The pin is a stand-in, because neither opened source gives a location I could use.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:39:13.325Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-1200000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "2 billion in another study.",
-        "source": "src-primer3-multicellularity"
+        "span": "c. 1200 million years ago",
+        "action": "marker.pin { at: [73.25008, -93.50201], label: 'Somerset Island, Arctic Canada' }",
+        "caption": "A red alga, Bangiomorpha, is preserved in rock. One study makes it about 1.2 billion years old.",
+        "source": "src-natcomm-algae",
+        "consequence": false
       },
       {
-        "span": "-1000000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "This fossil gives a minimum age for complex multicellular life, not the moment it began.",
+        "span": "c. 1000 million years ago",
+        "action": "pulse { lat: 73.25008, lon: -93.50201, radius_km: 300, label: 'Cells that divide the work' }",
+        "caption": "Another review dates it to about a billion. Either way its cells differ and build an adult form together.",
+        "source": "src-primer3-multicellularity",
+        "consequence": false
+      },
+      {
+        "span": "c. 900 million years ago",
+        "action": "pulse { lat: 73.25008, lon: -93.50201, radius_km: 900, label: 'Only a minimum age' }",
+        "caption": "The fossil shows that complex bodies existed by now. It does not show when the first one began.",
         "source": "src-primer3-multicellularity",
         "consequence": true
       }

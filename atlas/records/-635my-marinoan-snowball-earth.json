@@ -1,7 +1,7 @@
 {
   "id": "-635my-marinoan-snowball-earth",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "Least sure of the pin: the event was worldwide and King Island is only the site of one dated sample, so uncertainty is 5000 km. The id says 635 Ma and \"Snowball Earth\", but the opened pages date the end of the glaciation at 636.4-635.2 Ma and I did not open a page using the Snowball Earth hypothesis, so the title says only what the pages state. The start of the glaciation is not given as a single number on the opened pages.",
   "author": "historian-agent:o-s67",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:35:43.375Z",
   "changelog": [
     {
@@ -151,24 +151,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-636410000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Marinoan glaciation, a Cryogenian ice age, ended about 635 million years ago.",
-        "source": "src-calver2013"
+        "span": "c. 640 million years ago",
+        "action": "pulse { lat: 0, lon: 20, radius_km: 6000, label: 'Marinoan ice age' }",
+        "caption": "The Earth is deep in the last great ice age of the Cryogenian.",
+        "source": "src-calver2013",
+        "consequence": false
       },
       {
-        "span": "-635230000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In South China, sediments record an episode of intense chemical weathering as the ice ended.",
+        "span": "c. 636 million years ago",
+        "action": "sites.show { at: [-39.8725, 143.9856, -19.5, 14, 30, 111], labels: ['Tasmania', 'Namibia', 'South China'] }",
+        "caption": "Volcanic crystals in three far-flung places date the end of the ice to the same short time, 636.4 to 635.2 million years ago.",
         "source": "src-calver2013",
+        "consequence": false
+      },
+      {
+        "span": "c. 635 million years ago",
+        "action": "region.fill { lat: 30, lon: 111, radius_km: 700, label: 'Rock weathers fast' }",
+        "caption": "As the ice goes, sediments in South China record an episode of intense chemical weathering.",
+        "source": "src-huang2016",
         "consequence": true
       }
     ],

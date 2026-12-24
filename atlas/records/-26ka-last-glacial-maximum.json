@@ -1,7 +1,7 @@
 {
   "id": "-26ka-last-glacial-maximum",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -132,31 +132,51 @@
   ],
   "reviewer_note": "Least sure of the global bounds chosen for the LGM (26.5–19.0 ka versus sea-level lowstand 29–21 ka BP), and representing a global climate event with a Greenland ice-core anchor point.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:29.492Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-24550",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Last Glacial Maximum marked the peak extent of continental ice sheets during the final glacial cycle, lowering global sea level by approximately 130 meters and locking vast…",
-        "source": "src-lambeck2014"
+        "span": "-27000",
+        "action": "region.fill { lat: 60, lon: -90, radius_km: 2300, label: 'Laurentide ice sheet' }",
+        "caption": "Ice buries the north of America.",
+        "source": "src-lambeck2014",
+        "consequence": false
       },
       {
-        "span": "-17050",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "This profound cold interval reshaped global vegetation into extensive steppe-tundra, exposed continental shelves including the Bering Land Bridge, and closed interior migration corridors into North America, channeling and…",
+        "span": "-24000",
+        "action": "region.fill { lat: 64, lon: 22, radius_km: 1300, label: 'Fennoscandian ice sheet' }",
+        "caption": "Another sheet covers Scandinavia. South of it lies a cold, open steppe.",
+        "source": "src-kageyama2021",
+        "consequence": false
+      },
+      {
+        "span": "-22000",
+        "action": "numbers.counter { value: 130, prefix: about, unit: metres below today’s sea level, lat: 55, lon: 0, alt: 0.8 }",
+        "caption": "So much water is frozen that the sea stands some 130 metres lower. Wide plains lie where there is now sea.",
         "source": "src-lambeck2014",
+        "consequence": false
+      },
+      {
+        "span": "-20000",
+        "action": "region.fill { lat: 66, lon: -170, radius_km: 900, label: 'Bering land bridge' }",
+        "caption": "Asia and America are joined by dry land. But ice bars the way south, and people there are cut off.",
+        "source": "src-kageyama2021",
         "consequence": true
       }
     ],

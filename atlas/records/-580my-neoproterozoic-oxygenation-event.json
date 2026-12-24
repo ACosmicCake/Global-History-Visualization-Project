@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "contested",
   "audience_note": null,
   "author": "historian-agent:o-s26",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-580my-neoproterozoic-oxygenation-event",
   "kind": "process",
   "title": "Neoproterozoic (Ediacaran) oxygenation",
@@ -128,21 +128,29 @@
   ],
   "reviewer_note": "Least sure of the framing: the 2020 Tostevin and Mills review (seen only in a search snippet, not opened) argues for a fluctuating window rather than one event, so confidence is contested. The pin is a marker only; the process is global.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-580000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "During the Ediacaran Period, roughly 635 to 541 million years ago, oxygen in the air and oceans appears to have risen.",
-        "source": "src-nasa-noe"
+        "span": "c. 635 million years ago",
+        "action": "pulse { lat: 21, lon: 57, radius_km: 900, label: 'Ediacaran begins' }",
+        "caption": "The Ediacaran Period opens with little oxygen in the sea or the air.",
+        "source": "src-nasa-noe",
+        "consequence": false
       },
       {
-        "span": "-541000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Evidence shows pulses around 580 million years ago, and one model suggests a sustained increase to about a quarter of todays level.",
+        "span": "c. 580 million years ago",
+        "action": "region.fill { lat: 21, lon: 57, radius_km: 1500, label: 'Pulses of oxygen' }",
+        "caption": "Around 580 million years ago the rocks record pulses of oxygen.",
         "source": "src-nasa-noe",
+        "consequence": false
+      },
+      {
+        "span": "c. 545 million years ago",
+        "action": "numbers.counter { value: 25, prefix: about, unit: per cent of today’s level in one model, lat: 21, lon: 57, alt: 1.6 }",
+        "caption": "One model has it rise to about a quarter of today’s level. Others see a window that opened and closed.",
+        "source": "src-williams2019",
         "consequence": true
       }
     ],
@@ -159,6 +167,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

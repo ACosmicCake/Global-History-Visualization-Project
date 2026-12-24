@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "id": "-2000-babylonian-astronomy-and-mathematics",
   "kind": "process",
   "title": "Babylonian astronomy and mathematics",
@@ -132,23 +132,43 @@
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "-1999",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Babylonian civilization replaced that of the Sumerians from around 2000 BCE, and built on their sexagesimal, or base 60, counting.",
-        "source": "src-standrews-babmath"
+        "action": "marker.pin { at: [31.3259, 45.6374], label: 'Sumer counts in sixties' }",
+        "caption": "The Sumerians of southern Iraq have long counted in sixties. Babylon takes over their system.",
+        "source": "src-standrews-babmath",
+        "consequence": false
       },
       {
-        "span": "-599",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Babylonian mathematicians solved quadratic equations and divided the day into 24 hours, each hour into 60 minutes and each minute into 60 seconds, a count that has survived…",
+        "span": "-1750",
+        "action": "marker.pin { at: [32.54197, 44.42083], label: 'Babylon' }",
+        "caption": "Scribes press sums into wet clay. They can solve quadratic equations.",
+        "source": "src-standrews-babmath",
+        "consequence": false
+      },
+      {
+        "span": "-1640",
+        "action": "pulse { lat: 32.54197, lon: 44.42083, radius_km: 300, label: 'Watching the sky' }",
+        "caption": "By the 17th century BCE their astronomers have measured the year and other cycles of time.",
+        "source": "src-whe-mesosci",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 60, unit: minutes in an hour, lat: 32.5, lon: 44.4, alt: 1.6 }",
+        "caption": "Every clock still counts as they did: 24 hours, 60 minutes, 60 seconds.",
         "source": "src-standrews-babmath",
         "consequence": true
       }

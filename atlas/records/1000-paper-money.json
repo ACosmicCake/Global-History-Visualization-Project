@@ -1,11 +1,11 @@
 {
   "id": "1000-paper-money",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Paper money",
   "summary": "To avoid carrying strings of coins, merchants in late Tang China, around 900 CE, began trading receipts from deposit shops. In the 1020s the Song government took over the system, producing the world's first government-issued paper money. High inflation made it almost obsolete in the late 13th century, though Marco Polo reported its wide use under the Yuan. In Europe, Stockholms Banco issued the first real banknotes in 1661. Its success ended in a bank failure.",
@@ -146,24 +146,44 @@
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "900",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "To avoid carrying strings of coins, merchants in late Tang China, around 900 CE, began trading receipts from deposit shops.",
-        "source": "src-columbia-papermoney"
+        "span": "0900",
+        "action": "marker.pin { at: [34.2583, 108.9286], label: 'Tang merchants' }",
+        "caption": "Strings of coins are heavy. Merchants leave them at a deposit shop and trade the receipts instead.",
+        "source": "src-columbia-papermoney",
+        "consequence": false
+      },
+      {
+        "span": "1024",
+        "action": "marker.pin { at: [30.666667, 104.066667], label: 'Sichuan, 1020s' }",
+        "caption": "The Song government takes over and prints the first paper money issued by a state.",
+        "source": "src-columbia-papermoney",
+        "consequence": false
+      },
+      {
+        "span": "1280",
+        "action": "polity.show { names: [Yuan Dynasty], as_of: 1300, label: 'Yuan China', keep: 0 }",
+        "caption": "High inflation makes it almost worthless in the late 13th century. Yet Marco Polo still reports paper in use everywhere under the Yuan.",
+        "source": "src-whe-papermoney",
+        "consequence": false
       },
       {
         "span": "1661",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In the 1020s the Song government took over the system, producing the world's first government-issued paper money.",
-        "source": "src-columbia-papermoney",
+        "action": "marker.pin { at: [59.33, 18.07], label: 'Stockholms Banco' }",
+        "caption": "Europe’s first real banknotes appear in Stockholm. They are a success until the bank fails.",
+        "source": "src-riksbank-1661",
         "consequence": true
       }
     ],

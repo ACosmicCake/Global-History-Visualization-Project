@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-312my-origin-of-amniotes",
@@ -158,31 +158,44 @@
   ],
   "reviewer_note": "The date is an estimate from many studies. The pin marks Joggins, one key fossil site, not where amniotes began.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T00:04:24.512Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-319000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Amniotes, the group that includes reptiles, birds and mammals, lay a special kind of egg.",
-        "source": "src-pmc12119326"
+        "span": "c. 335 million years ago",
+        "action": "numbers.counter { range: [308, 335], unit: million years ago (estimated origin), lat: 45.69, lon: -64.45 }",
+        "caption": "Somewhere in this span an animal first lays an egg that need not lie in water.",
+        "source": "src-pmc12119326",
+        "consequence": false
       },
       {
-        "span": "-308500000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "At Joggins in Nova Scotia, Hylonomus lyelli is described as the first true reptile.",
-        "source": "src-pmc12119326",
+        "span": "c. 312 million years ago",
+        "action": "marker.pin { at: [45.694515, -64.449432], label: 'Joggins, Nova Scotia' }",
+        "caption": "At Joggins a small animal is preserved. Hylonomus is described as the first true reptile.",
+        "source": "src-joggins",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 20, lon: 0, radius_km: 6000, label: 'Reptiles, birds and mammals' }",
+        "caption": "Every reptile, bird and mammal belongs to this line.",
+        "source": "src-ucmp-amniota",
         "consequence": true
       }
     ],

@@ -557,6 +557,10 @@
   async function story(ctx, id, name, params, year, home, dur, done) {
     const color = params.color || '#ffd98a', labels = params.labels || [], move = f => done || fly(ctx, f.lat, f.lng, f.alt);
     if (name === 'chart.bars') { ctx.chart?.(labels.map((l, i) => [String(l), (params.values || [])[i]]), params.unit); if (!done) { move(frameOf(ctx, [Number.isFinite(params.lat) && Number.isFinite(params.lon) ? { lat: params.lat, lon: params.lon } : { lat: home.lat, lon: home.lng }], params.alt ?? 1.1)); await wait(dur); } return; }
+    // In deep time the points ride their plates to where they lay at that date. The land moves on before the next beat, so
+    // nothing drawn here is kept for it.
+    const deep = (year ?? 0) < -1e6, there = a => (deep && ctx.ride ? pairs(a).map(p => { const q = ctx.ride({ lat: p.lat, lng: p.lon }); return { lat: q.lat, lon: q.lng }; }) : pairs(a));
+    if (deep) { if (done) return; for (const g of marks) g.visible = false; }
     if (name === 'polity.show') {
       const names = [].concat(params.names || []).map(String), got = await window.Borders?.shapesAt(names, params.as_of ?? Math.floor(year)) || [];
       if (id !== run) return;
@@ -571,7 +575,7 @@
       await tween(dur, k => { const s = Math.min(12, Math.floor(k * 40)); if (s !== shown) { shown = s; swap(s / 12); if (s === 12) fresh.forEach((f, i) => { const t = params.label && !i ? params.label : f.name; tag(ctx, f.lat, f.lon, t, f.color); }); } });
       return;
     }
-    const many = pairs(params.from), from = many[0] || { lat: home.lat, lon: home.lng }, gather = name === 'flow.arcs' && many.length > 1, to = pairs(params.at || params.points || params.to);
+    const many = there(params.from), from = many[0] || { lat: home.lat, lon: home.lng }, gather = name === 'flow.arcs' && many.length > 1, to = there(params.at || params.points || params.to);
     if (!to.length) return done ? null : wait(dur);
     const g = pinTo(null), view = frameOf(ctx, name === 'flow.arcs' ? [from, ...many, ...to] : to, params.alt), size = clamp(view.alt * 0.9, 0.35, 1.3);   // drawn finer the closer the camera
     marks.push(g); g.userData.alt = view.alt;

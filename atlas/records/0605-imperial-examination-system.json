@@ -1,7 +1,7 @@
 {
   "id": "0605-imperial-examination-system",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -128,30 +128,50 @@
   ],
   "reviewer_note": "Exact founding year is not given in the sources, and merit was limited in practice. The pin at Xi'an, the Sui and Tang capital, is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:18.718Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "581",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "China's civil service examinations began in the Sui dynasty (581–618) and were fully developed under the Qing.",
-        "source": "src-worldhistory-exam"
+        "span": "0605",
+        "action": "polity.show { names: [Sui Dynasty], as_of: 620, label: 'Sui China', keep: 0 }",
+        "caption": "The Sui begin to choose officials by examination.",
+        "source": "src-worldhistory-exam",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "polity.show { names: [Northern Song], as_of: 1000, label: 'Song China', keep: 0 }",
+        "caption": "Candidates must master the Confucian classics, law and government. A class of scholar-officials grows, and old noble families lose their hold.",
+        "source": "src-worldhistory-exam",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "polity.show { names: [Qing Dynasty], as_of: 1700, label: 'Qing China', keep: 0 }",
+        "caption": "Under the Qing the system is at its fullest, and it is extremely hard to pass.",
+        "source": "src-columbia-classics",
+        "consequence": false
       },
       {
         "span": "1905",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "By selecting candidates on merit, they weakened the hold of the hereditary aristocracy and created a class of scholar-officials.",
+        "action": "marker.pin { at: [39.9042, 116.4074], label: 'Beijing, 1905' }",
+        "caption": "The Qing abolish the examinations after more than a thousand years.",
         "source": "src-worldhistory-exam",
         "consequence": true
       }

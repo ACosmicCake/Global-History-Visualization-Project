@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-0333-conquests-of-alexander",
@@ -171,21 +171,50 @@
   "author": "historian-agent:gemini-flash-outline",
   "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 48,
     "beats": [
       {
-        "span": "-333",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 334 BCE Alexander III of Macedon crossed into Asia and began his conquest of the Achaemenid Persian Empire, winning at the Granicus, Issus and Gaugamela.",
-        "source": "src-whe-alexander"
+        "span": "-0334",
+        "action": "flow.arcs { from: [40.76, 22.52], to: [40.23, 27.26], labels: ['Granicus, 334 BCE'] }",
+        "caption": "Alexander of Macedon crosses into Asia. He beats the Persians at the river Granicus.",
+        "source": "src-livius-alexander",
+        "consequence": false
       },
       {
-        "span": "-322",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He made Babylon his capital and died there in 323 BCE.",
+        "span": "-0333",
+        "action": "route.draw { points: [40.23, 27.26, 36.85, 36.17, 31.2, 29.9], labels: [Granicus, 'Issus, 333', 'Egypt, 332'] }",
+        "caption": "He wins again at Issus and takes Egypt.",
         "source": "src-whe-alexander",
+        "consequence": false
+      },
+      {
+        "span": "-0331",
+        "action": "route.draw { points: [31.2, 29.9, 36.36, 43.25, 32.54, 44.42, 32.19, 48.26], labels: [Egypt, 'Gaugamela, 331', Babylon, Susa] }",
+        "caption": "At Gaugamela he breaks the Persian army. Babylon and Susa open their gates.",
+        "source": "src-whe-alexander",
+        "consequence": false
+      },
+      {
+        "span": "-0326",
+        "action": "route.draw { points: [32.19, 48.26, 34.5, 62, 31.6, 74], labels: [Susa, '', 'Punjab, 326'] }",
+        "caption": "The army marches on to the Punjab and the Indus.",
+        "source": "src-met-alexander",
+        "consequence": false
+      },
+      {
+        "span": "-0323",
+        "action": "marker.pin { at: [32.537297, 44.424978], label: 'Babylon' }",
+        "caption": "He makes Babylon his capital and dies there in 323 BCE.",
+        "source": "src-unesco-babylon",
+        "consequence": false
+      },
+      {
+        "span": "-0301",
+        "action": "flow.arcs { from: [32.537297, 44.424978], to: [31.2, 29.9, 36.2, 36.16, 40.76, 22.52], labels: [Egypt, Syria, Macedon] }",
+        "caption": "His generals fight over the empire. The age that follows is called Hellenistic.",
+        "source": "src-met-alexander",
         "consequence": true
       }
     ],
@@ -197,6 +226,11 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }
