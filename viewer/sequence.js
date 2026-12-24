@@ -665,11 +665,17 @@
     async function runBeat(i) {
       beatNo = i; recede();
       const beat = beats[i], { name, params } = parseAction(beat.action);
-      const y = spanYear(beat.span); if (y != null && Math.abs(y) < 1e7) { if (reduced) ctx.setTime(y); else glideTime(ctx, y, 800); }
+      const y = spanYear(beat.span), was = ctx.getTime ? ctx.getTime() : y, held = sceneFor(i, name, params);
       ctx.caption(i, beat.caption || '', beat.consequence); ctx.chart?.(null); ctx.image?.(Number.isInteger(beat.media) ? rec.media?.[beat.media] : null);
       const hold = reduced ? 3000 : Math.max(per, String(beat.caption || '').length * 55);    // long enough to read the caption
+      if (y != null && !(held?.type === 'plates' || held?.ma != null)) {
+        const deep = Math.max(Math.abs(y), Math.abs(was)) >= 1e7;
+        if (reduced || (deep && Math.abs(y - was) > 3e8)) ctx.setTime(y);
+        else if (deep) { if (y !== was) await glideTime(ctx, y, ms(1000)); if (id !== run) return; }   // the land moves first, so the beat lands where its place then lay
+        else glideTime(ctx, y, 800);
+      }
       if (STORY.test(name)) { await story(ctx, id, name, params, y ?? startYear, home, hold, false); after(name, params); return; }
-      const sc = sceneFor(i, name, params);
+      const sc = held;
       if (sc) {
         ctx.schematic?.();
         const raw = sc.at ? { lat: sc.at[0], lng: sc.at[1] } : placeOf(i, params), started = performance.now();
@@ -704,7 +710,7 @@
         await tween(hold, k => a(Math.min(1, k * 1.6)));
       } else if (/numbers|counter/.test(name)) {
         const [lo, hi] = Array.isArray(params.range) ? params.range : Number.isFinite(params.value) ? [params.value, params.value] : [params.from || 0, params.to || 0];
-        const d = Math.max(decimals(lo), decimals(hi)), pre = params.prefix ? `${params.prefix} ` : '', post = params.unit ? (/^(%|percent)$/.test(params.unit) ? '%' : ` ${params.unit}`) : '';
+        const d = Math.max(decimals(lo), decimals(hi)), pre = params.prefix ? `${params.prefix} ` : '', post = params.unit ? (/^percent$/.test(params.unit) ? '%' : /^%/.test(params.unit) ? params.unit : ` ${params.unit}`) : '';
         await tween(hold, k => { const e = Math.min(1, k * 2); ctx.caption(i, beat.caption || '', beat.consequence, pre + (lo === hi ? fmt(lo * e, d) : `${fmt(lo * e, d)}–${fmt(hi * e, d)}`) + post); });
       } else { // pulse, layer.*, overlay.*, camera, anything else: a pulse at the beat's place
         const km = params.radius_km || (params.radius_m ? params.radius_m / 1000 : 60);
