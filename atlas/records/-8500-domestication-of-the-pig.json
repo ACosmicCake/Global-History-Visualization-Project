@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-8500-domestication-of-the-pig",
@@ -145,13 +145,53 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: summary rewritten to Zeder 2008 (PNAS); omnivore/refuse, East Asia and spread-to-Europe claims dropped as not on the opened pages. End set to c. 8,000 BP, when domestic pigs reach the southern Levant and lowland Iran (Zeder). The WHE Neolithic timeline gives 6500 BCE for pig domestication, later than the PNAS evidence; kept as an as_recorded alternative. Independent domestication in China is not covered here.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:39.546Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "8500 BCE",
+        "action": "marker.pin { at: [38.216, 39.725], label: 'Çayönü' }",
+        "caption": "In southeastern Anatolia people begin to keep pigs.",
+        "source": "src-zeder2008",
+        "consequence": false
+      },
+      {
+        "span": "7500 BCE",
+        "action": "pulse { lat: 38.2, lon: 39.7, radius_km: 250, label: 'Smaller teeth' }",
+        "caption": "Within a thousand years or so the teeth of the animals have clearly changed in size.",
+        "source": "src-zeder2008",
+        "consequence": false
+      },
+      {
+        "span": "6500 BCE",
+        "action": "flow.arcs { from: [38.22, 39.73], to: [31.8, 35.3, 32.5, 48.5], labels: ['Southern Levant', 'Lowland Iran'] }",
+        "caption": "Domestic pigs reach the southern Levant and lowland Iran.",
+        "source": "src-zeder2008",
+        "consequence": false
+      },
+      {
+        "span": "6050 BCE",
+        "action": "flow.arcs { from: [36.5, 36], to: [35, 33, 40, 9], labels: ['Cyprus', 'Western Mediterranean'] }",
+        "caption": "Farmers take pigs with their other animals around the Mediterranean, even by boat to Cyprus.",
+        "source": "src-zeder2008",
+        "consequence": true
+      }
+    ]
+  }
 }

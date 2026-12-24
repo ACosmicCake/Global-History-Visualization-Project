@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s49",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "-0479-battle-of-salamis",
   "kind": "event",
   "title": "Battle of Salamis",
@@ -132,6 +132,46 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0480 BCE",
+        "action": "flow.arcs { from: [37.91, 23.65], to: [37.95, 23.56], labels: ['Persian fleet'], alt: 0.1 }",
+        "caption": "In September the Persian fleet moves into the narrow strait between Salamis and the mainland.",
+        "source": "src-livius-salamis",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "marker.pin { at: [37.9384, 23.5084], label: 'Strait of Salamis' }",
+        "caption": "The allied Greek fleet meets it there. King Xerxes is with the Persian army.",
+        "source": "src-whe-salamis",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "numbers.counter { value: 33, unit: per cent of the Persian ships beaten, at least, lat: 37.95, lon: 23.55 }",
+        "caption": "By nightfall at least a third of the Persian ships are defeated.",
+        "source": "src-livius-salamis",
+        "consequence": false
+      },
+      {
+        "span": "0479 BCE",
+        "action": "marker.pin { at: [38.22, 23.27], label: 'Plataea' }",
+        "caption": "Xerxes calls his army back. It is a serious setback, not the end: they fight again at Plataea in 479 BCE.",
+        "source": "src-livius-salamis",
+        "consequence": true
+      }
+    ]
+  }
 }

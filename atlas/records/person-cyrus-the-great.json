@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s40",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-cyrus-the-great",
   "kind": "person",
   "title": "Cyrus the Great",
@@ -148,6 +148,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0559 BCE",
+        "action": "marker.pin { at: [30.19383, 53.16729], label: 'Persis' }",
+        "caption": "Cyrus becomes king of the Persians.",
+        "source": "src-ebsco-cyrus",
+        "consequence": false
+      },
+      {
+        "span": "0546 BCE",
+        "action": "flow.arcs { from: [30.19, 53.17], to: [34.8, 48.52, 38.49, 28.04], labels: ['Media', 'Lydia'] }",
+        "caption": "He takes Media, then defeats Croesus, the king of Lydia.",
+        "source": "src-whe-cyrus-conquests",
+        "consequence": false
+      },
+      {
+        "span": "0539 BCE",
+        "action": "flow.arcs { from: [30.19, 53.17], to: [32.54, 44.42], labels: ['Babylon'] }",
+        "caption": "In 539 BCE he conquers Babylonia.",
+        "source": "src-ebsco-cyrus",
+        "consequence": false
+      },
+      {
+        "span": "0538 BCE",
+        "action": "flow.arcs { from: [32.54, 44.42], to: [31.77, 35.23], labels: ['Exiles go home'] }",
+        "caption": "The Jewish exiles there may return home.",
+        "source": "src-ebsco-cyrus",
+        "consequence": false
+      },
+      {
+        "span": "0530 BCE",
+        "action": "marker.pin { at: [30.194, 53.167], label: 'Tomb at Pasargadae' }",
+        "caption": "He dies in a campaign against the Massagetae. His tomb stands at Pasargadae.",
+        "source": "src-unesco-pasargadae",
+        "consequence": true
+      }
+    ]
+  }
 }

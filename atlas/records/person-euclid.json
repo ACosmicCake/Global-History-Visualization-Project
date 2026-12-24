@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-euclid",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Ancient sources give no birth or death dates. The 325–265 BCE range is MacTutor's estimate, and Alexandria as his birthplace is marked there as probable.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:47:37.470Z",
   "changelog": [
     {
@@ -139,6 +139,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0300 BCE",
+        "action": "marker.pin { at: [31.1975, 29.8925], label: 'Alexandria' }",
+        "caption": "Euclid works in Alexandria, in the time of the first Ptolemy. Little is known about his life.",
+        "source": "src-mactutor-euclid",
+        "consequence": false
+      },
+      {
+        "span": "0295 BCE",
+        "action": "numbers.counter { value: 13, unit: books of the Elements, lat: 31.2, lon: 29.9 }",
+        "caption": "His Elements starts from definitions and postulates and covers geometry and the theory of numbers.",
+        "source": "src-perseus-heath-euclid",
+        "consequence": false
+      },
+      {
+        "span": "0290 BCE",
+        "action": "pulse { lat: 31.2, lon: 29.9, radius_km: 300, label: 'Order, not discovery' }",
+        "caption": "Probably none of the results is his own. What is credited to him is the way they are organised.",
+        "source": "src-mactutor-euclid",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "pulse { lat: 36, lon: 25, radius_km: 3000, label: '2,000 years of teaching' }",
+        "caption": "The book stays at the centre of mathematical teaching for 2,000 years.",
+        "source": "src-mactutor-euclid",
+        "consequence": true
+      }
+    ]
+  }
 }

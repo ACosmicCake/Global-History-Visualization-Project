@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:m-18",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-grand-canal-of-china",
   "title": "Grand Canal of China",
   "summary": "China's Grand Canal links Beijing in the north with Hangzhou in the south. The Beijing municipal government dates its origins to 486 BC and gives a length of about 1,797 km, while a China Daily page says Emperor Yang ordered Sui-era work in AD 605–610 and Kublai Khan's canal building ran 1281–1293. It joined the UNESCO World Heritage List in 2014.",
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0486 BCE",
+        "action": "pulse { lat: 32.6, lon: 119.45, radius_km: 90, label: 'First sections' }",
+        "caption": "The origins of the canal are dated to 486 BCE.",
+        "source": "src-beijing-canal",
+        "consequence": false
+      },
+      {
+        "span": "0610",
+        "action": "route.draw { points: [34.67, 112.44, 34.2, 115.5, 32.39, 119.42, 30.28, 120.15], labels: ['Luoyang', '', '', 'Hangzhou'] }",
+        "caption": "Emperor Yang of the Sui orders great works between 605 and 610.",
+        "source": "src-chinadaily-canal",
+        "consequence": false
+      },
+      {
+        "span": "1293",
+        "action": "route.draw { points: [39.9, 116.4, 39.1, 117.2, 36.45, 116, 34.3, 117.2, 32.39, 119.42, 30.28, 120.15], labels: ['Beijing', '', '', '', '', 'Hangzhou'] }",
+        "caption": "Under Kublai Khan, work between 1281 and 1293 extends the waterway to Beijing.",
+        "source": "src-chinadaily-canal",
+        "consequence": false
+      },
+      {
+        "span": "2014",
+        "action": "numbers.counter { value: 1797, unit: kilometres long, about, lat: 35, lon: 117.5 }",
+        "caption": "In 2014 it joins the World Heritage List.",
+        "source": "src-beijing-canal",
+        "consequence": true
+      }
+    ]
+  }
 }

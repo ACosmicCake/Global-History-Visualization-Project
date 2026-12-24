@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-shang-dynasty",
   "kind": "polity",
   "title": "Shang dynasty",
@@ -149,6 +149,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1600 BCE",
+        "action": "region.fill { lat: 35, lon: 113.5, radius_km: 300, label: 'Shang' }",
+        "caption": "The Shang dynasty rules along the Yellow River.",
+        "source": "src-whe-shang",
+        "consequence": false
+      },
+      {
+        "span": "1250 BCE",
+        "action": "marker.pin { at: [36.1225, 114.3186], label: 'Yin, near Anyang' }",
+        "caption": "Its late capital is Yin. Excavations have confirmed the city.",
+        "source": "src-unesco-yinxu",
+        "consequence": false
+      },
+      {
+        "span": "1200 BCE",
+        "action": "pulse { lat: 36.12, lon: 114.32, radius_km: 40, label: 'Oracle bones' }",
+        "caption": "Diviners cut questions into bone. This is the earliest mature writing known in China.",
+        "source": "src-unesco-yinxu",
+        "consequence": false
+      },
+      {
+        "span": "1046 BCE",
+        "action": "flow.arcs { from: [34.2, 108.7], to: [35.4, 114], labels: ['King Wu of Zhou'] }",
+        "caption": "King Wu of Zhou defeats the Shang at the Battle of Muye.",
+        "source": "src-whe-shang",
+        "consequence": true
+      }
+    ]
+  }
 }

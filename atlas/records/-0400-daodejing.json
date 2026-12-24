@@ -1,7 +1,7 @@
 {
   "id": "-0400-daodejing",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "work",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure: the place. Neither source says where the text was composed; the pin is the Guodian tomb in Jingmen (SEP says Guodian, Jingmen city, Hubei), located only by the Jingmen city centre, so 40 km. Dates are scholarly estimates, and the two sources differ (fourth vs third century BCE).",
   "author": "historian-agent:o-s70",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:10:29.174Z",
   "changelog": [
     {
@@ -134,6 +134,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0350 BCE",
+        "action": "pulse { lat: 33.9, lon: 115.5, radius_km: 400, label: 'Sayings collected' }",
+        "caption": "Sayings credited to Laozi are brought together in the fourth century BCE.",
+        "source": "src-sep-laozi",
+        "consequence": false
+      },
+      {
+        "span": "0300 BCE",
+        "action": "marker.pin { at: [31.0336, 112.2047], label: 'Tomb at Guodian' }",
+        "caption": "Someone is buried at Guodian with a copy written on slips of bamboo. It was found in 1993.",
+        "source": "src-sep-laozi",
+        "consequence": false
+      },
+      {
+        "span": "0250 BCE",
+        "action": "numbers.counter { value: 81, unit: short chapters, lat: 31.03, lon: 112.2 }",
+        "caption": "By the middle of the third century BCE the text is probably settled.",
+        "source": "src-sep-laozi",
+        "consequence": false
+      },
+      {
+        "span": "1993",
+        "action": "pulse { lat: 32, lon: 112, radius_km: 2500, label: 'The Way' }",
+        "caption": "The bamboo slips are the oldest manuscript of it that is known.",
+        "source": "src-sep-laozi",
+        "consequence": true
+      }
+    ]
+  }
 }

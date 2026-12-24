@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s58",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "-3000-end-of-the-african-humid-period",
   "kind": "process",
   "title": "End of the African Humid Period",
@@ -128,6 +128,46 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "9000 BCE",
+        "action": "region.fill { lat: 22, lon: 10, radius_km: 1900, label: 'Green Sahara' }",
+        "caption": "The Sahara has lakes, animals and people.",
+        "source": "src-physorg-ahp",
+        "consequence": false
+      },
+      {
+        "span": "4000 BCE",
+        "action": "marker.pin { at: [23.08, 12.61], label: 'Drying out' }",
+        "caption": "Between about 6,000 and 5,000 years ago the rains fail.",
+        "source": "src-oceanbites-ahp",
+        "consequence": false
+      },
+      {
+        "span": "3000 BCE",
+        "action": "numbers.counter { range: [1, 2], unit: centuries to dry out, lat: 23.08, lon: 12.6 }",
+        "caption": "Sediment cores suggest that North Africa turned to desert within one or two centuries.",
+        "source": "src-physorg-ahp",
+        "consequence": false
+      },
+      {
+        "span": "2900 BCE",
+        "action": "pulse { lat: 17, lon: -20, radius_km: 900, label: 'Slower in the south' }",
+        "caption": "Other cores, farther south, show a slower change.",
+        "source": "src-oceanbites-ahp",
+        "consequence": true
+      }
+    ]
+  }
 }

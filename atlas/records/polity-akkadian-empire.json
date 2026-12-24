@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-akkadian-empire",
   "kind": "polity",
   "title": "Akkadian Empire",
@@ -164,6 +164,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2334 BCE",
+        "action": "pulse { lat: 33.1, lon: 44.1, radius_km: 120, label: 'Sargon of Akkad' }",
+        "caption": "Sargon of Akkad begins to conquer the cities of Mesopotamia. His capital has never been found.",
+        "source": "src-whe-akkad",
+        "consequence": false
+      },
+      {
+        "span": "2300 BCE",
+        "action": "numbers.counter { value: 65, unit: cities with Akkadian governors, over, lat: 32.5, lon: 44.4 }",
+        "caption": "He puts his own officials over more than 65 cities. Weights, measures and administration follow one standard.",
+        "source": "src-whe-akkad",
+        "consequence": false
+      },
+      {
+        "span": "2250 BCE",
+        "action": "polity.show { names: [Akkadian Empire], as_of: -2250, label: 'Akkadian Empire', keep: 0 }",
+        "caption": "It is often called the first multinational empire in the world.",
+        "source": "src-whe-akkad",
+        "consequence": false
+      },
+      {
+        "span": "2154 BCE",
+        "action": "flow.arcs { from: [34.5, 47], to: [33.1, 44.4], labels: ['Gutians'] }",
+        "caption": "It falls, and no one knows why. A later text blames Gutian invaders.",
+        "source": "src-whe-akkad",
+        "consequence": true
+      }
+    ]
+  }
 }
