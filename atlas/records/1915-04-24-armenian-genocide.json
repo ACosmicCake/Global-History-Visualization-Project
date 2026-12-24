@@ -1,7 +1,7 @@
 {
   "id": "1915-04-24-armenian-genocide",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Least sure of the pin and counts: the pin is the 24 April arrests, not the whole genocide, which spanned Anatolia and the Syrian desert. Sources disagree on the arrests (USHMM 240 arrested; the Illinois museum says 235 killed) and on the toll (USHMM 664,000–1.2 million; ILHM 600,000–1.5 million; ANI 1.5 million). The Turkish state's position was not on an opened page.",
   "author": "historian-agent:o-s48",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:41:25.122Z",
   "changelog": [
     {
@@ -142,6 +142,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1915-04-24",
+        "action": "marker.pin { at: [41.0138, 28.9497], label: 'Constantinople' }",
+        "caption": "Ottoman authorities arrest 240 Armenian leaders and send them east.",
+        "source": "src-ilhm",
+        "consequence": false
+      },
+      {
+        "span": "1915-07",
+        "action": "flow.arcs { from: [39.9, 41.27, 38.5, 43.38, 39.75, 37.02], to: [35.34, 40.14], labels: ['Deportations'] }",
+        "caption": "The government orders the deportation and killing of Armenians.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1916",
+        "action": "numbers.counter { value: 664000, unit: people killed, at least, lat: 38, lon: 39.5 }",
+        "caption": "The United States Holocaust Memorial Museum counts at least 664,000 dead, and possibly 1.2 million.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1923",
+        "action": "numbers.counter { value: 1.5, unit: million dead, by an Armenian count, lat: 38, lon: 39.5 }",
+        "caption": "The Armenian National Institute counts one and a half million between 1915 and 1923.",
+        "source": "src-ani",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [40.1856, 44.4902], label: '24 April' }",
+        "caption": "Armenians remember 24 April as the day it began.",
+        "source": "src-ani",
+        "consequence": true
+      }
+    ]
+  }
 }

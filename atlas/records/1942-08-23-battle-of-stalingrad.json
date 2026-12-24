@@ -1,7 +1,7 @@
 {
   "id": "1942-08-23-battle-of-stalingrad",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -151,7 +151,7 @@
   ],
   "reviewer_note": "No opened page states \"battle began 23 August\"; that date is the evening air raid per the National WWII Museum, and other sources say late August. Casualty totals differ widely, so only attributed figures are given. Pin is modern Volgograd, named by museum-digital as Stalingrad.",
   "author": "historian-agent:o-s50",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:40:18.655Z",
   "changelog": [
     {
@@ -163,6 +163,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1942-08-23",
+        "action": "marker.pin { at: [48.7081906, 44.5153353], label: 'Stalingrad' }",
+        "caption": "German aircraft bomb the city on the Volga. Up to 70,000 people may have died in the bombing.",
+        "source": "src-nww2-unsung",
+        "consequence": false
+      },
+      {
+        "span": "1942-10",
+        "action": "pulse { lat: 48.71, lon: 44.52, radius_km: 15, label: 'Fighting in the ruins' }",
+        "caption": "Soldiers fight for the ruins.",
+        "source": "src-nww2-resist",
+        "consequence": false
+      },
+      {
+        "span": "1942-11-19",
+        "action": "flow.arcs { from: [49.6, 42.7, 47.9, 44.6], to: [48.68, 43.5], labels: ['Encircled'] }",
+        "caption": "From mid-November Soviet armies close a ring around more than 220,000 German soldiers.",
+        "source": "src-ushmm-stal",
+        "consequence": false
+      },
+      {
+        "span": "1943-02-02",
+        "action": "numbers.counter { value: 91000, unit: men surrender, about, lat: 48.7, lon: 44.5 }",
+        "caption": "In early February 1943 the survivors surrender.",
+        "source": "src-ushmm-stal",
+        "consequence": false
+      },
+      {
+        "span": "1943-02-02",
+        "action": "numbers.counter { value: 1, unit: million dead or more, by one estimate, lat: 48.7, lon: 44.5 }",
+        "caption": "The battle may have cost more than a million lives. The numbers are contested.",
+        "source": "src-nww2-resist",
+        "consequence": true
+      }
+    ]
+  }
 }

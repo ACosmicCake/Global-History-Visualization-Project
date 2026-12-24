@@ -1,7 +1,7 @@
 {
   "id": "place-new-york-city",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -106,7 +106,7 @@
   ],
   "reviewer_note": "Start year 1624 follows the NPS (colony 'began to be formed' by 1624); the city government dates the seat of government to 1625 and Lenape-area peoples to about 1000, so the span begins with the Dutch settlement, not earlier occupation. The 1626 Manhattan purchase is left out as its terms are contested. The sources opened do not state the renaming.",
   "author": "historian-agent:essentials-f2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:45.280Z",
   "changelog": [
     {
@@ -118,6 +118,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1600",
+        "action": "pulse { lat: 40.75, lon: -73.95, radius_km: 25, label: 'Manhattan and Canarsee lands' }",
+        "caption": "Manhattan, Canarsee, Hackensack and Rockaway people live here.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "1625",
+        "action": "marker.pin { at: [40.7033, -74.0136], label: 'New Amsterdam' }",
+        "caption": "The Dutch build New Amsterdam. In 1625 it becomes the seat of their colony, New Netherland.",
+        "source": "src-nyc",
+        "consequence": false
+      },
+      {
+        "span": "1664",
+        "action": "pulse { lat: 40.71, lon: -74.01, radius_km: 15, label: 'British rule' }",
+        "caption": "By the 1650s it is a major Atlantic port. In 1664 it passes to the British.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "1789",
+        "action": "marker.pin { at: [40.7074, -74.0102], label: 'First president' }",
+        "caption": "George Washington takes the oath as president here. Until 1790 it is the national capital.",
+        "source": "src-nps",
+        "consequence": true
+      }
+    ]
+  }
 }

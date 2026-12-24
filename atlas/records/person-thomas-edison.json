@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-thomas-edison",
@@ -157,7 +157,7 @@
   ],
   "reviewer_note": "Pinned at Menlo Park (the 1876 laboratory), not West Orange where he lived and died; GeoNames gives the village centre, so the lab site may be about 1 km off. Least sure of: invention-year attributions rest on NPS wording only.",
   "author": "historian-agent:essentials-c",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:37.523Z",
   "changelog": [
     {
@@ -169,6 +169,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1847-02-11",
+        "action": "marker.pin { at: [41.2978, -82.6057], label: 'Milan, Ohio' }",
+        "caption": "Thomas Edison is born in Milan, Ohio.",
+        "source": "src-nps-edison",
+        "consequence": false
+      },
+      {
+        "span": "1876",
+        "action": "marker.pin { at: [40.5651, -74.3374], label: 'Menlo Park' }",
+        "caption": "He leaves Newark for Menlo Park and sets up a laboratory.",
+        "source": "src-rutgers-menlo",
+        "consequence": false
+      },
+      {
+        "span": "1877",
+        "action": "pulse { lat: 40.565, lon: -74.337, radius_km: 15, label: 'Phonograph' }",
+        "caption": "In 1877 the laboratory produces the phonograph, a machine that records sound on tin foil.",
+        "source": "src-rutgers-menlo",
+        "consequence": false
+      },
+      {
+        "span": "1879-12",
+        "action": "pulse { lat: 40.565, lon: -74.337, radius_km: 60, label: 'Electric light' }",
+        "caption": "In December 1879 he shows a practical system of electric light to the public.",
+        "source": "src-rutgers-menlo",
+        "consequence": false
+      },
+      {
+        "span": "1931",
+        "action": "numbers.counter { value: 1093, unit: US patents, lat: 40.78, lon: -74.23 }",
+        "caption": "He later works from a larger laboratory in West Orange. He dies in 1931.",
+        "source": "src-nps-edison",
+        "consequence": true
+      }
+    ]
+  }
 }

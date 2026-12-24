@@ -1,11 +1,11 @@
 {
   "id": "1674-maratha-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "kind": "polity",
   "title": "Maratha Empire",
   "summary": "The Maratha state began with Shivaji, who took the royal title Chhatrapati in 1674 in the hill country of the western Deccan. Under his grandson Shahu the office of Peshwa, based at Pune, became the hereditary head of a loose confederacy of Maratha rulers. Through the 1700s the Marathas seized Mughal lands in western and southern India becoming perhaps the most formidable military power in India, though defeat at Panipat in 1761 badly weakened them. Three wars with the East India Company ended the confederacy in 1818.",
@@ -130,6 +130,53 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1674",
+        "action": "marker.pin { at: [18.2335, 73.4406], label: 'Raigad' }",
+        "caption": "Shivaji takes the royal title Chhatrapati in the hills of the western Deccan.",
+        "source": "src-whe-maratha",
+        "consequence": false
+      },
+      {
+        "span": "1720",
+        "action": "marker.pin { at: [18.51957, 73.85535], label: 'Pune' }",
+        "caption": "Under his grandson Shahu the Peshwas of Pune lead a loose league of Maratha rulers.",
+        "source": "src-whe-maratha",
+        "consequence": false
+      },
+      {
+        "span": "1757",
+        "action": "polity.show { names: [Maratha Empire], as_of: 1757, label: 'Marathas', keep: 0 }",
+        "caption": "They seize Mughal lands and become perhaps the strongest military power in India.",
+        "source": "src-whe-maratha",
+        "consequence": false
+      },
+      {
+        "span": "1761",
+        "action": "marker.pin { at: [29.39, 76.97], label: 'Panipat' }",
+        "caption": "A defeat at Panipat weakens them badly.",
+        "source": "src-whe-maratha",
+        "consequence": false
+      },
+      {
+        "span": "1818",
+        "action": "flow.arcs { from: [22.57, 88.36], to: [18.52, 73.86], labels: ['East India Company'] }",
+        "caption": "After a third war with the East India Company the confederacy ends in 1818.",
+        "source": "src-nam-kirkee",
+        "consequence": true
+      }
+    ]
+  }
 }

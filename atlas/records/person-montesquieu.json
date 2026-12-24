@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-montesquieu",
@@ -138,13 +138,53 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: birth at the chateau itself is not stated on the opened pages (WHE: near Bordeaux; he inherited La Brede in 1696), so the pin is described as his family estate. Birth 18 January (WHE) vs 19 January (SEP).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:48.762Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1689",
+        "action": "marker.pin { at: [44.6792, -0.5442], label: 'La Brède' }",
+        "caption": "Montesquieu is born into a noble family near Bordeaux.",
+        "source": "src-sep-montesquieu",
+        "consequence": false
+      },
+      {
+        "span": "1721",
+        "action": "pulse { lat: 44.68, lon: -0.54, radius_km: 100, label: 'Persian Letters' }",
+        "caption": "He becomes known with the Persian Letters.",
+        "source": "src-whe-montesquieu",
+        "consequence": false
+      },
+      {
+        "span": "1748",
+        "action": "pulse { lat: 44.68, lon: -0.54, radius_km: 300, label: 'The Spirit of the Laws' }",
+        "caption": "The Spirit of the Laws says that liberty is safest when separate bodies make, carry out and judge the laws.",
+        "source": "src-sep-montesquieu",
+        "consequence": false
+      },
+      {
+        "span": "1787",
+        "action": "flow.arcs { from: [44.68, -0.54], to: [39.95, -75.15], labels: ['US Constitution'] }",
+        "caption": "The authors of the United States Constitution follow this idea.",
+        "source": "src-whe-montesquieu",
+        "consequence": true
+      }
+    ]
+  }
 }

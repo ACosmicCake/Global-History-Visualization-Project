@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 4,
+  "record_version": 5,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Describes a war with heavy military and civilian death tolls, including bombing of Laos and Cambodia; casualty figures are estimates that vary widely by source and method.",
   "author": "historian-agent:o-s52",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1955-vietnam-war",
   "kind": "event",
   "title": "Vietnam War",
@@ -193,6 +193,53 @@
       "date": "2026-11-04",
       "version": 4,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 5,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1955-11",
+        "action": "sites.show { at: [21.03, 105.85, 10.78, 106.7], labels: ['North Vietnam', 'South Vietnam'], style: seat }",
+        "caption": "Communist North Vietnam and anti-communist South Vietnam are at war.",
+        "source": "src-hcps-vietnam",
+        "consequence": false
+      },
+      {
+        "span": "1965",
+        "action": "flow.arcs { from: [38, -97], to: [16.05, 108.2], labels: ['United States'] }",
+        "caption": "The United States and other countries fight for the South.",
+        "source": "src-hcps-vietnam",
+        "consequence": false
+      },
+      {
+        "span": "1975-04-30",
+        "action": "flow.arcs { from: [21.03, 105.85], to: [10.78, 106.7], labels: ['Fall of Saigon'] }",
+        "caption": "On 30 April 1975 Saigon falls to the North.",
+        "source": "src-diplomacy-saigon",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "numbers.counter { value: 58220, unit: US military deaths recorded, lat: 16, lon: 107.5 }",
+        "caption": "The National Archives of the United States lists 58,220.",
+        "source": "src-nara-vietnam",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "numbers.counter { value: 3.8, unit: million Vietnamese deaths, 1955 to 2002, lat: 16, lon: 107.5 }",
+        "caption": "A study of 2008 estimates 3.8 million violent war deaths among Vietnamese.",
+        "source": "src-bmj-vietnam",
+        "consequence": true
+      }
+    ]
+  }
 }

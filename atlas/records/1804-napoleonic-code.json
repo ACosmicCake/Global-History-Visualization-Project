@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1804-napoleonic-code",
@@ -166,6 +166,53 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1800",
+        "action": "sites.show { at: [43.6, 3.9, 49, 2], labels: ['Roman law', 'Customary law'], style: seat }",
+        "caption": "The south of France follows Roman law, the north its own customs.",
+        "source": "src-napoleon-series-code",
+        "consequence": false
+      },
+      {
+        "span": "1804-03-21",
+        "action": "marker.pin { at: [48.8567, 2.3522], label: 'Paris' }",
+        "caption": "Under Napoleon 36 laws are joined in one civil code.",
+        "source": "src-fondation-napoleon-code",
+        "consequence": false
+      },
+      {
+        "span": "1804",
+        "action": "pulse { lat: 47, lon: 2.5, radius_km: 500, label: 'One law for France' }",
+        "caption": "It protects private property. Wives and foreigners do not have equal rights.",
+        "source": "src-worldhistory-napoleon",
+        "consequence": false
+      },
+      {
+        "span": "1811",
+        "action": "pulse { lat: 48, lon: 8, radius_km: 1200, label: 'Across Europe' }",
+        "caption": "It is adopted in much of continental Europe.",
+        "source": "src-worldhistory-napoleon",
+        "consequence": false
+      },
+      {
+        "span": "1860",
+        "action": "pulse { lat: -15, lon: -62, radius_km: 2800, label: 'Latin America' }",
+        "caption": "Many countries in Latin America take it as a model.",
+        "source": "src-napoleon-series-code",
+        "consequence": true
+      }
+    ]
+  }
 }

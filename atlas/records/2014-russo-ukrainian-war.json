@@ -1,7 +1,7 @@
 {
   "id": "2014-russo-ukrainian-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Start date is contested in framing (Ukraine and SCEEUS say Feb 2014; many outside say 24 Feb 2022). Pin is Simferopol as a proxy for the Crimean start; the war spans all Ukraine.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:40.802Z",
   "changelog": [
     {
@@ -135,6 +135,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2014-02",
+        "action": "flow.arcs { from: [45.04, 38.98], to: [45.2, 34.2], labels: ['Crimea'] }",
+        "caption": "In the second half of February 2014 Russia begins to occupy Crimea.",
+        "source": "src-sceeus",
+        "consequence": false
+      },
+      {
+        "span": "2014-02-27",
+        "action": "marker.pin { at: [44.95719, 34.11079], label: 'Simferopol' }",
+        "caption": "On 27 February the parliament of Crimea is seized.",
+        "source": "src-sceeus",
+        "consequence": false
+      },
+      {
+        "span": "2022-02-24",
+        "action": "flow.arcs { from: [52, 32.5, 50.6, 36.6], to: [50.45, 30.52], labels: ['Full-scale attack'] }",
+        "caption": "On 24 February 2022 Russia attacks the whole country. Many commentators date the war from here.",
+        "source": "src-war-ua",
+        "consequence": true
+      }
+    ]
+  }
 }

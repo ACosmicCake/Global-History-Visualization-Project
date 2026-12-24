@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1948-israeli-declaration-of-independence",
@@ -141,7 +141,7 @@
   ],
   "reviewer_note": "The pin is the city of Tel Aviv, named in the text of the declaration; the sources opened do not name the building. Palestinians call the displacement of 1948 the Nakba, which has its own record. War and displacement figures follow the UN's history of the question of Palestine.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:45:37.175Z",
   "changelog": [
     {
@@ -153,6 +153,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1948-05-14",
+        "action": "marker.pin { at: [32.08, 34.78], label: 'Tel Aviv' }",
+        "caption": "As the British Mandate ends, David Ben-Gurion proclaims the State of Israel.",
+        "source": "src-avalon-declaration",
+        "consequence": false
+      },
+      {
+        "span": "1948-05-14",
+        "action": "marker.pin { at: [38.8977, -77.0365], label: 'Washington' }",
+        "caption": "President Harry Truman recognises it the same day.",
+        "source": "src-state-creation-israel",
+        "consequence": false
+      },
+      {
+        "span": "1948-05-15",
+        "action": "flow.arcs { from: [30.04, 31.24, 31.95, 35.93, 33.51, 36.31], to: [31.9, 34.9], labels: ['Neighbouring states'] }",
+        "caption": "War follows with neighbouring Arab states.",
+        "source": "src-state-creation-israel",
+        "consequence": false
+      },
+      {
+        "span": "1949",
+        "action": "numbers.counter { value: 77, unit: per cent of mandate Palestine, lat: 31.8, lon: 34.9 }",
+        "caption": "Israel expands to 77 per cent of the territory. Over half of the Palestinian Arabs have fled or been expelled.",
+        "source": "src-un-question-palestine",
+        "consequence": true
+      }
+    ]
+  }
 }

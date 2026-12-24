@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1660-founding-of-the-royal-society",
@@ -109,13 +109,53 @@
   ],
   "reviewer_note": "Pinned at London city level. Royal Society page does not name the meeting venue; EBSCO says Gresham College. Charters of 1662 and 1663 are from EBSCO.",
   "author": "historian-agent:o-s46",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:24:08.573Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1660-11-28",
+        "action": "marker.pin { at: [51.5145, -0.0817], label: 'Gresham College' }",
+        "caption": "After a lecture on astronomy by Christopher Wren, a group of listeners holds a first meeting.",
+        "source": "src-rs",
+        "consequence": false
+      },
+      {
+        "span": "1660-12",
+        "action": "pulse { lat: 51.51, lon: -0.08, radius_km: 30, label: 'Natural philosophy' }",
+        "caption": "Their subject is to be natural philosophy, the study of nature.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1662",
+        "action": "pulse { lat: 51.51, lon: -0.1, radius_km: 150, label: 'Royal charter' }",
+        "caption": "It receives a royal charter in 1662. A further charter in 1663 gives its full name.",
+        "source": "src-rs",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [51.506, -0.1325], label: 'The Royal Society' }",
+        "caption": "The society still exists.",
+        "source": "src-rs",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-hong-kong",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -102,13 +102,60 @@
   ],
   "reviewer_note": "The atlas year 1997 reflects the handover; the place's history spans much earlier. Sources agree on the key dates (1841–1842 cession, 1997 handover), with the Wikipedia source truncated at the end. (Drafted by the Wikipedia pipeline from Wikipedia, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:40.945Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1841",
+        "action": "marker.pin { at: [22.278, 114.158], label: 'Hong Kong Island' }",
+        "caption": "Britain takes Hong Kong Island in 1841 and 1842.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1860",
+        "action": "marker.pin { at: [22.317, 114.17], label: 'Kowloon' }",
+        "caption": "Kowloon follows in 1860.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1898",
+        "action": "marker.pin { at: [22.41, 114.12], label: 'New Territories' }",
+        "caption": "The New Territories are leased in 1898.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1997-07-01",
+        "action": "marker.pin { at: [22.2828, 114.1731], label: 'Handover' }",
+        "caption": "On 1 July 1997 Hong Kong returns to China as a special administrative region.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 22.3, lon: 114.17, radius_km: 1800, label: 'Financial centre' }",
+        "caption": "It is a major financial centre of the world.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

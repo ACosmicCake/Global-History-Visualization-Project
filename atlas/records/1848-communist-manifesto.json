@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1848-communist-manifesto",
@@ -179,7 +179,7 @@
   ],
   "reviewer_note": "The pin is the city of London, where the first edition was printed; the sources opened do not give the printer's address. Influence claims were left out because the sources opened do not assess them. Quoted wording follows the English translation on the Marxists Internet Archive.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:44:37.088Z",
   "changelog": [
     {
@@ -191,6 +191,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1847",
+        "action": "flow.arcs { from: [50.85, 4.35], to: [51.51, -0.13], labels: ['Manuscript to London'] }",
+        "caption": "Karl Marx and Friedrich Engels write a manifesto for the Communist League.",
+        "source": "src-fes-marx-haus",
+        "consequence": false
+      },
+      {
+        "span": "1848-02",
+        "action": "marker.pin { at: [51.5072, -0.1275], label: 'London' }",
+        "caption": "It is published in February 1848.",
+        "source": "src-fes-marx-haus",
+        "consequence": false
+      },
+      {
+        "span": "1848-02",
+        "action": "pulse { lat: 51.5, lon: -0.13, radius_km: 200, label: 'Class struggle' }",
+        "caption": "All history, it says, is a history of class struggles. The working class is bound to win.",
+        "source": "src-mia-ch1",
+        "consequence": false
+      },
+      {
+        "span": "1848-02-24",
+        "action": "marker.pin { at: [48.8567, 2.3522], label: 'Revolution in Paris' }",
+        "caption": "Within weeks a revolution breaks out in France.",
+        "source": "src-mia-preface",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 48, lon: 20, radius_km: 4000, label: 'Unite!' }",
+        "caption": "It ends by calling on the working men of all countries to unite.",
+        "source": "src-mia-ch4",
+        "consequence": true
+      }
+    ]
+  }
 }

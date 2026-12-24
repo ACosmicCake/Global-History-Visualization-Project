@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1884-berlin-conference",
@@ -124,13 +124,53 @@
   ],
   "reviewer_note": "Held in Europe but concerns Africa, so regions are europe and sub_saharan_africa. Pin is Berlin city centre (Wikidata), not the meeting building. Participant count differs: 15 on Encyclopedia.com, 14 states listed on the VIU page. Convenor Bismarck is stated on Encyclopedia.com only.",
   "author": "historian-agent:o-s39",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:44.996Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1884-11",
+        "action": "marker.pin { at: [52.5167, 13.3833], label: 'Berlin' }",
+        "caption": "The German chancellor Otto von Bismarck invites the powers to talk about Africa.",
+        "source": "src-encycl-berlin",
+        "consequence": false
+      },
+      {
+        "span": "1884-12",
+        "action": "numbers.counter { value: 15, unit: states at the table, none African, lat: 52.52, lon: 13.38 }",
+        "caption": "Most are European. The United States and the Ottoman Empire come too.",
+        "source": "src-viu-berlin",
+        "consequence": false
+      },
+      {
+        "span": "1885-02-26",
+        "action": "sites.show { at: [-6, 12.4, 5.3, 6.4], labels: ['Congo', 'Niger'] }",
+        "caption": "The General Act promises free trade and navigation on the Congo and the Niger.",
+        "source": "src-encycl-berlin",
+        "consequence": false
+      },
+      {
+        "span": "1885-02-26",
+        "action": "region.fill { lat: -2.5, lon: 23.5, radius_km: 900, label: 'Congo Free State' }",
+        "caption": "It recognises the Congo Free State of Leopold II. Whoever claims a coast must effectively occupy it.",
+        "source": "src-encycl-berlin",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1845-irish-great-famine",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is a proxy for the whole island from a weak coordinate source; death toll is approximate (History.com says estimates vary). Britannica gives 1845-49 for the crop failures but was not opened.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:22.111Z",
   "changelog": [
     {
@@ -127,6 +127,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1845",
+        "action": "marker.pin { at: [53, -8], label: 'Ireland' }",
+        "caption": "The potato crop fails.",
+        "source": "src-history",
+        "consequence": false
+      },
+      {
+        "span": "1847",
+        "action": "numbers.counter { value: 1, unit: million people dead, by 1852, lat: 53.2, lon: -7.8 }",
+        "caption": "The harvest fails again in the following years. About a million people die.",
+        "source": "src-ucc",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "flow.arcs { from: [53.35, -6.26], to: [42, -73], labels: ['North America'] }",
+        "caption": "At least one and a quarter million leave, most of them for North America.",
+        "source": "src-ucc",
+        "consequence": false
+      },
+      {
+        "span": "1852",
+        "action": "region.fill { lat: 53.2, lon: -7.8, radius_km: 190, label: 'Seven years of famine' }",
+        "caption": "The famine lasts until about 1852.",
+        "source": "src-history",
+        "consequence": true
+      }
+    ]
+  }
 }

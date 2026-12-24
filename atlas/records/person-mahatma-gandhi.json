@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-mahatma-gandhi",
@@ -133,13 +133,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: Quit India claim dropped (not on the opened pages); summary rewritten to Nobel and UN pages. Pin at his birthplace Porbandar; his assassination has its own record (1948-01-30-assassination-of-mahatma-gandhi), linked not duplicated.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:36.857Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1869",
+        "action": "marker.pin { at: [21.6422, 69.6093], label: 'Porbandar' }",
+        "caption": "Mohandas Gandhi is born in Porbandar in western India.",
+        "source": "src-nobel-gandhi",
+        "consequence": false
+      },
+      {
+        "span": "1893",
+        "action": "flow.arcs { from: [21.64, 69.61], to: [-29.86, 31.03], labels: ['South Africa'] }",
+        "caption": "From 1893 he works in South Africa. There he develops satyagraha, resistance without violence.",
+        "source": "src-nobel-gandhi",
+        "consequence": false
+      },
+      {
+        "span": "1930",
+        "action": "route.draw { points: [23.06, 72.58, 22.3, 72.8, 21.2, 72.8, 20.89, 72.8], labels: ['Salt March', '', '', 'The sea'] }",
+        "caption": "He leads the movement for independence. In 1930 he marches to the sea against the British salt law.",
+        "source": "src-nobel-gandhi",
+        "consequence": false
+      },
+      {
+        "span": "1948-01-30",
+        "action": "marker.pin { at: [28.6019, 77.2143], label: 'New Delhi' }",
+        "caption": "He is assassinated on 30 January 1948.",
+        "source": "src-un-gandhi",
+        "consequence": false
+      },
+      {
+        "span": "1963",
+        "action": "pulse { lat: 20, lon: 30, radius_km: 5000, label: 'Without violence' }",
+        "caption": "His methods inspire movements for civil rights around the world.",
+        "source": "src-un-gandhi",
+        "consequence": true
+      }
+    ]
+  }
 }
