@@ -190,7 +190,11 @@
               // Older than the plate model the continents hold where they stood at its oldest age, and crust that hadn't formed yet gives way to sea (paleo-crust.png, its age in units of 20 My;
               // atlas/tools/build-crust.mjs). Each piece fades over the 80 million years before it formed, with a ragged edge, so the land wears away rather than blinking out.
               if (crustOn > 0.0) {
-                float formed = texture(crustMap, vec3(pa + shift, 0.5)).r * 255.0 * 20.0, keep = formed > 0.0 ? smoothstep(0.0, 80.0, formed - ageGa * 1000.0 + 80.0 + (broad - 0.5) * 50.0) : 0.0;
+                // which of the four nearest cells have crust by now, blended by distance, then cut with a ragged edge: a smooth coast rather than the cells' squares
+                vec2 cp = (pa + shift) * vec2(360.0, 180.0) - 0.5, cf = fract(cp); ivec2 c0 = ivec2(floor(cp)); float ma = ageGa * 1000.0, have = 0.0;
+                for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1), c = ivec2((c0.x + o.x + 360) % 360, clamp(c0.y + o.y, 0, 179)); float formed = texelFetch(crustMap, ivec3(c, 0), 0).r * 255.0 * 20.0;
+                  have += (o.x == 1 ? cf.x : 1.0 - cf.x) * (o.y == 1 ? cf.y : 1.0 - cf.y) * (formed > 0.0 ? smoothstep(0.0, 80.0, formed - ma + 80.0) : 0.0); }
+                float keep = smoothstep(0.38, 0.62, have + (broad - 0.5) * 0.35 + wob.x * 0.6);
                 keep = mix(1.0, keep, crustOn); height = mix(min(height, 0.36), height, keep); soft = mix(min(soft, 0.36), soft, keep);
               }
               float dry = landDry(height, rough - roughMean(px), grain, px);
@@ -612,7 +616,7 @@
     volumesStarted = true;
     const u = earthMat.uniforms;
     loadVolume('assets/paleo-rock.png', 180, 90, 11, WORLD_FRAMES, 2).then(t => { u.rockIds.value = t; u.rockOn.value = 1; }).catch(err => console.error('deep-time rock', err));
-    loadVolume('assets/paleo-crust.png', 360, 180, 1, 1, 1).then(t => { t.minFilter = t.magFilter = THREE.NearestFilter; u.crustMap.value = t; if (paleoMa != null) setPaleo(shownMa); }).catch(err => console.error('deep-time crust', err));
+    loadVolume('assets/paleo-crust.png', 360, 180, 1, 1, 1).then(t => { u.crustMap.value = t; if (paleoMa != null) setPaleo(shownMa); }).catch(err => console.error('deep-time crust', err));
     Promise.all([loadVolume('assets/paleo-world.png', 360, 180, 11, WORLD_FRAMES, 1), loadVolume('assets/paleo-flow.png', 180, 90, 11, WORLD_FRAMES - 1, 2)])
       .then(([world, flow]) => { u.worldMap.value = world; u.flowMap.value = flow; setDeepFrames(rockAge(paleoMa)); })
       .catch(err => console.error('deep-time images', err));
