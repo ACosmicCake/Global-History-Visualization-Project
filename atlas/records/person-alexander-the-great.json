@@ -1,15 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "audience_note": null,
-  "author": "historian-agent:o-s52",
-  "updated": "2026-10-22",
+  "record_version": 4,
+  "status": "published",
+  "audience_note": "This entry mentions massacres and slavery.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-24",
   "id": "person-alexander-the-great",
   "kind": "person",
   "title": "Alexander the Great",
-  "summary": "Alexander III of Macedon was born at Pella in 356 BCE and became king in 336 BCE. His campaign took him through Asia Minor, to the battles at the Granicus, Issus and Gaugamela, and east to the Hydaspes in India, where he defeated King Porus in 326 BCE. He died in Babylon in June 323 BCE, after which his empire was divided among his generals.",
+  "summary": "The king of Macedonia who overthrew the Persian Empire before he was thirty. He was a brilliant general, curious, and often cruel. He died at 32. For more than two thousand years people have told of him as a hero and as a monster.",
   "when": {
     "start": {
       "year": -355
@@ -94,7 +93,8 @@
     "coordinate_sources": [
       "src-livius-pella",
       "src-osm"
-    ]
+    ],
+    "historical_geography_source": "src-livius-pella"
   },
   "regions": [
     "europe",
@@ -114,7 +114,7 @@
   "confidence": "established",
   "related": [
     {
-      "id": "polity-macedon",
+      "id": "-0333-conquests-of-alexander",
       "type": "related"
     },
     {
@@ -122,36 +122,136 @@
       "type": "related"
     },
     {
+      "id": "polity-macedon",
+      "type": "related"
+    },
+    {
       "id": "polity-achaemenid-empire",
       "type": "related"
     },
     {
+      "id": "person-aristotle",
+      "type": "related"
+    },
+    {
+      "id": "-0322-hellenistic-kingdoms",
+      "type": "related"
+    },
+    {
+      "id": "place-persepolis",
+      "type": "related"
+    },
+    {
       "id": "place-babylon",
-      "type": "same_place"
+      "type": "related"
+    },
+    {
+      "id": "-0800-ancient-greek-civilization",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "path",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 165,
     "beats": [
       {
-        "span": "-0333-05",
-        "action": "path.trace {}",
-        "caption": "Alexander fights at the Granicus river in May 334 BCE, then at Issus on 5 November 333 BCE.",
-        "source": "src-whe-alexander"
+        "span": "0356 BCE",
+        "action": "marker.pin { at: [40.7604, 22.5271], label: 'Pella' }",
+        "caption": "Alexander is born in Pella. His father Philip is about to make Macedonia the first power in Greece.",
+        "source": "src-livius-pella",
+        "consequence": true
       },
       {
-        "span": "-0330-10-01",
-        "action": "path.trace {}",
-        "caption": "Gaugamela follows on 1 October 331 BCE; by May 326 BCE he fights Porus at the Hydaspes in India.",
-        "source": "src-whe-alexander"
+        "span": "0344 BCE",
+        "action": "marker.pin { at: [40.765, 22.53], label: 'The horse Bucephalus' }",
+        "caption": "Nobody can ride the wild horse. The boy turns it towards the sun and tames it, Plutarch tells.",
+        "source": "src-buc",
+        "consequence": false
       },
       {
-        "span": "-0322-06-10",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "Alexander dies in Babylon on 10 or 11 June 323 BCE; his empire is divided among the Diadochi.",
-        "source": "src-whe-alexander",
+        "span": "0335 BCE",
+        "action": "marker.pin { at: [38.32, 23.32], label: 'Thebes' }",
+        "caption": "Now he is king. Thebes rises against him. He has the city destroyed and more than 30,000 people sold.",
+        "source": "src-the",
+        "consequence": true
+      },
+      {
+        "span": "0334 BCE",
+        "action": "marker.pin { at: [39.957, 26.239], label: 'Troy' }",
+        "caption": "He crosses to Asia and first goes to Troy. He sees himself as a new Achilles.",
+        "source": "src-tro",
+        "consequence": false
+      },
+      {
+        "span": "0334 BCE",
+        "action": "marker.pin { at: [40.091, 27.153], label: 'Granicus' }",
+        "caption": "In his first battle against the Persians Clitus saves his life.",
+        "source": "src-cli",
+        "consequence": true
+      },
+      {
+        "span": "0332 BCE",
+        "action": "marker.pin { at: [33.27, 35.2], label: 'Tyre' }",
+        "caption": "Tyre holds out for seven months. When it falls, he has 2,000 men nailed to crosses on the beach.",
+        "source": "src-tyr",
+        "consequence": false
+      },
+      {
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [29.2, 25.52], label: 'Siwa' }",
+        "caption": "He rides through the desert to the oracle of Ammon. Later coins show him with the horns of the god.",
+        "source": "src-siw",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [36.36, 43.25], label: 'Gaugamela' }",
+        "caption": "He defeats Darius for the second time. A scribe in Babylon notes: the troops left their king.",
+        "source": "src-livius-gaugamela",
+        "consequence": true
+      },
+      {
+        "span": "0328 BCE",
+        "action": "marker.pin { at: [39.65, 66.98], label: 'Maracanda' }",
+        "caption": "At a drinking party he kills Clitus, the man who saved him. For three days he wants to die.",
+        "source": "src-cli",
+        "consequence": false
+      },
+      {
+        "span": "0326 BCE",
+        "action": "marker.pin { at: [31.5, 75.0], label: 'Hyphasis' }",
+        "caption": "His soldiers have marched for eight years. At this river they refuse, and he has to turn back.",
+        "source": "src-hyp",
+        "consequence": true
+      },
+      {
+        "span": "0323 BCE",
+        "action": "marker.pin { at: [32.5378, 44.427], label: 'Babylon' }",
+        "caption": "He plans the next campaign when a fever seizes him. In June he is dead, 32 years old.",
+        "source": "src-dea",
+        "consequence": true
+      },
+      {
+        "span": "0321 BCE",
+        "action": "flow.arcs { from: [32.5378, 44.427], to: [29.85, 31.25], labels: ['Memphis'] }",
+        "caption": "Ptolemy, one of his generals, has the body brought to Egypt. Whoever has Alexander has power.",
+        "source": "src-ers",
+        "consequence": false
+      },
+      {
+        "span": "0030 BCE",
+        "action": "marker.pin { at: [31.2, 29.91], label: 'The tomb' }",
+        "caption": "Augustus visits the dead king in Alexandria and lays down a golden crown. Later the tomb is lost.",
+        "source": "src-ers",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "marker.pin { at: [2.19, 102.25], label: 'Melaka' }",
+        "caption": "At the other end of Asia the sultans of Melaka tell of their ancestor: Iskandar with the two horns.",
+        "source": "src-mal",
         "consequence": true
       }
     ]
@@ -272,15 +372,337 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-buc",
+      "url": "https://www.livius.org/sources/content/plutarch/plutarchs-alexander/alexander-and-bucephalus/",
+      "title": "Plutarch on Alexander and Bucephalus",
+      "publisher": "Livius.org",
+      "author": "Plutarch, translated by Mr. Evelyn",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-the",
+      "url": "https://cts.perseids.org/read/greekLit/tlg0007/tlg047/perseus-eng2/11.4-11.6",
+      "title": "Plutarch, Alexander 11.4–11.6",
+      "publisher": "Perseids Project, Tufts University",
+      "author": "Plutarch",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tro",
+      "url": "https://www.livius.org/articles/person/alexander-the-great/alexander-2.3/",
+      "title": "Alexander 2.3",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-siw",
+      "url": "https://www.livius.org/articles/person/alexander-the-great/alexander-2.8/",
+      "title": "Alexander 2.8",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tyr",
+      "url": "https://livius.org/articles/battle/tyre-332-bce",
+      "title": "The siege of Tyre (332 BCE)",
+      "publisher": "Livius.org",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cli",
+      "url": "https://www.livius.org/articles/person/clitus-the-black",
+      "title": "Clitus the Black",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hyp",
+      "url": "https://www.livius.org/sources/content/arrian/anabasis/mutiny-at-the-hyphasis/",
+      "title": "Arrian on the mutiny at the Hyphasis",
+      "publisher": "Livius.org",
+      "author": "Arrian, translated by M.M. Austin",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ers",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/11871507/Life_After_Death_Alexandria_and_the_Body_of_Alexander.pdf",
+      "title": "Life After Death: Alexandria and the Body of Alexander",
+      "publisher": "Greece & Rome, University of Edinburgh",
+      "author": "Andrew Erskine",
+      "date_published": "2002-10",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mal",
+      "url": "https://scroll.in/article/1043072/how-alexander-the-great-became-iskandar-zulkarnain-the-legendary-ancestor-of-malay-kings",
+      "title": "How Alexander the Great became Iskandar Zulkarnain, the legendary ancestor of Malay kings",
+      "publisher": "Scroll.in, from the British Library Asian and African studies blog",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ira",
+      "url": "https://iranicaonline.org/articles/alexander-the-great-ii",
+      "title": "Alexander the Great ii. In Zoroastrian Tradition",
+      "publisher": "Encyclopaedia Iranica",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-met",
+      "url": "https://www.metmuseum.org/essays/the-rise-of-macedonia-and-the-conquests-of-alexander-the-great",
+      "title": "The Rise of Macedon and the Conquests of Alexander the Great (Heilbrunn Timeline of Art History)",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": "Colette Hemingway and Seán Hemingway",
+      "date_published": "2004-10",
+      "accessed": "2026-11-12",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dea",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3034319/",
+      "title": "Alexander the Great and West Nile Virus Encephalitis",
+      "publisher": "Emerging Infectious Diseases (CDC) via PubMed Central",
+      "author": "John S. Marr and Charles H. Calisher",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the waypoint pins: Livius gives no coordinates, so Granicus is the midpoint of the Biga Çayı, Issus is Payas (the Pinarus), Gaugamela is computed 75 km northwest of Irbil, Hydaspes is Jhelum city; each is approximate. Birth and death day differ by source.",
+  "reviewer_note": "Ancient numbers and speeches come from authors who wrote centuries after his death. This entry is about the man; the campaigns have their own entry. The last passage of why it matters is a judgement.",
   "published_at": "2026-10-22T10:55:43.573Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "card": "He tamed a horse nobody could ride, asked an oracle about his father and killed a friend who had saved his life. Who was the young man who wanted to reach the end of the world?",
+  "what": "Alexander was born at Pella in 356 BCE. His father Philip had made Macedonia the strongest power in Greece. The philosopher Aristotle taught the boy until he was sixteen.\n\nIn 336 BCE Philip was murdered, and Alexander became king at twenty. When the city of Thebes rose against him, he had it destroyed. More than 6,000 people died, and more than 30,000 were sold as slaves.\n\nIn 334 BCE he crossed to Asia with almost 50,000 men. He beat the Persians three times: at the Granicus, at Issus and at Gaugamela. He took Tyre after seven months, founded Alexandria in Egypt and entered Babylon. In 330 BCE the palace of Persepolis burned.\n\nHe marched on, through today’s Afghanistan and across the Indus. In 326 BCE he defeated King Porus. Then his soldiers refused to go further. The way back led through a desert, where many died.\n\nIn June 323 BCE he fell ill in Babylon and died after some days of fever. He was 32 years old. He left no grown heir, and his generals divided the empire.",
+  "how": "His father left him the best army of the time. Alexander led it himself, always at the front of the cavalry. That made his men follow him, and it nearly cost him his life. At the Granicus an officer named Clitus saved him at the last moment.\n\nHe knew how to make himself a legend. At Troy he took part in games for Achilles, whom he counted among his ancestors. In Egypt he visited the oracle of the god Ammon in the desert at Siwa. After that he liked to be called son of Zeus.\n\nTo rule the Persians he needed Persians. He took over their dress and parts of their court customs, kept their governors and married women from the east. Many Macedonians were angry about it. At a drinking party in 328 BCE Clitus reproached him, and Alexander ran a lance through him. Afterwards he was so horrified that he wanted to die.\n\nSuch stories come from authors who wrote centuries later. They used older reports that are lost. So we can see the deeds clearly, but the man only through many veils.",
+  "why_it_matters": "His empire fell apart at once, but his path did not disappear. Greek became the language of cities from Egypt to Afghanistan. Alexandria grew into a centre of learning.\n\nAnd his name went on travelling. A novel about him was translated from Greek into many languages. In Arabic and Persian he is Iskandar, the Two-Horned. Malay kings counted him among their ancestors. In the old religion of Iran, however, he is “the accursed Alexander”, who burned the holy books.\n\nLater conquerors measured themselves against him. The Roman emperor Augustus laid a golden crown on his body. Today historians ask more often about the price: about Thebes, Tyre and the many towns in the east that were wiped out.\n\nWhat if Clitus had come too late at the Granicus? Then the war against Persia would probably have ended there, because Macedonia had no other king of age and no other general with such ambition. The Persian Empire might have lasted much longer. Greeks would still have lived, traded and served as soldiers in the east. But there would hardly have been a Greek-speaking Egypt, and Cleopatra would never have been its queen.",
+  "who": [
+    {
+      "name": "Philip II of Macedonia",
+      "role": "his father, who built the army",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Aristotle",
+      "role": "his teacher",
+      "type": "person",
+      "record_id": "person-aristotle"
+    },
+    {
+      "name": "Clitus the Black",
+      "role": "officer who saved his life and whom he killed",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Darius III",
+      "role": "the last great king of Persia",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Porus",
+      "role": "king in the Punjab who fought him with elephants",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Philip II, his father, as Plutarch tells it",
+      "account": "After the boy had tamed the horse Bucephalus he said: “Macedonia is too little for thee.”",
+      "sources": [
+        "src-buc"
+      ]
+    },
+    {
+      "holder": "Coenus, general, at the river Hyphasis in 326 BCE, as Arrian tells it",
+      "account": "He spoke for the tired soldiers. Alexander was annoyed at such “plain talking”, but he turned back.",
+      "sources": [
+        "src-hyp"
+      ]
+    },
+    {
+      "holder": "Zoroastrian priests in Iran, many centuries later",
+      "account": "For them he was “the accursed Alexander”, who had burned the holy scriptures.",
+      "sources": [
+        "src-ira"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "army",
+      "label": "Soldiers who crossed to Asia with him",
+      "low": 48500,
+      "high": 48500,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "334 BCE",
+      "source": "src-met",
+      "note": "43,000 on foot and 5,500 on horseback."
+    },
+    {
+      "field": "thebes",
+      "label": "People of Thebes sold as slaves",
+      "low": 30000,
+      "high": 30000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "335 BCE",
+      "source": "src-the",
+      "note": "“More than thirty thousand”, according to Plutarch; more than 6,000 were killed."
+    },
+    {
+      "field": "tyre",
+      "label": "Men of Tyre crucified on the beach",
+      "low": 2000,
+      "high": 2000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "332 BCE",
+      "source": "src-tyr",
+      "note": "Ancient figure; 6,000 more fell inside the city."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Alexander with the ram’s horns of the god Ammon, silver coin of King Lysimachos, 297 to 281 BCE",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/247148/1981887/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/247148",
+      "license": "Public domain",
+      "license_url": "https://www.metmuseum.org/art/collection/search/247148",
+      "credit": "The Metropolitan Museum of Art, Gift of J. Pierpont Morgan, 1905",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Ἀλέξανδρος Γʹ ὁ Μακεδών",
+      "language": "grc",
+      "transliteration": "Alexandros III of Macedon",
+      "period": "Greek name"
+    },
+    {
+      "name": "Iskandar",
+      "language": "ar",
+      "period": "name in Arabic and Persian"
+    }
+  ],
+  "layers": [
+    "people",
+    "civilizations"
   ]
 }
