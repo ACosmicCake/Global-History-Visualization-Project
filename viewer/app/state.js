@@ -4,6 +4,7 @@
 export const DEFAULT_T = -499;
 export const state = {
   t: DEFAULT_T,
+  moved: false, // the visitor moved the date by hand since an entry last set it, so Back leaves it alone
   fossils: true,
   plateEdges: false,
   vitals: true, // set from the visitor's last choice in vitals.js
@@ -16,9 +17,10 @@ export const state = {
   pins: [],
   selected: null,
   alt: 1.9,
-  off: new Set(),
+  topics: new Set(), // topics chosen over the globe; none chosen shows every topic
+  any: false, // show every date at once (the list's “Any date”)
   impOff: new Set(),
   regions: new Set(), // regions chosen in the legend; none chosen shows every region
   kinds: new Set(), // kinds chosen (person, place, event…); none chosen shows every kind
-  seqPaused: false,
+  seqPaused: false, // the film stands still
 };

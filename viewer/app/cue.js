@@ -6,6 +6,8 @@ import { $, show } from './dom.js';
 import { state } from './state.js';
 import { pinsSeen } from './pins.js';
 import { flyTo, globe } from './main.js';
+import { drawerOpen } from './drawer.js';
+import { player } from './player.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 // the importance-weighted centre of the shown records, and the region most of those out of view belong to
@@ -23,7 +25,7 @@ function behindRegion() {
   return best;
 }
 const busy = () =>
-  state.selected || state.game || !$('#seqbar').hidden || document.body.classList.contains('film') || (!$('#panel').hidden && innerWidth <= 760);
+  state.selected || state.game || player() || document.body.classList.contains('film') || drawerOpen();
 const cue = $('#cue');
 let cueTo = null;
 function checkCue() {

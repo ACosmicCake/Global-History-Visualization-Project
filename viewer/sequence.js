@@ -605,30 +605,8 @@
     return b;
   }
 
-  // While a sequence plays the caption and timeline cover the lower part of the screen, so the picture is raised: what the
-  // camera looks at then stands in the middle of the space above them. It eases up at the start and back down at the end.
-  let raised = 0, raiseRun = 0, raiseCtx = null;
-  const setRaise = k => {
-    raised = k; const cam = raiseCtx.globe.camera(), w = innerWidth, h = raiseCtx.globe.height();
-    if (k > 0) cam.setViewOffset(w, h, 0, h * k, w, h); else cam.clearViewOffset();
-  };
-  function raise(to) {
-    if (!raiseCtx) return;
-    const from = raised, mine = ++raiseRun, t0 = performance.now(), ms = reduced ? 0 : 700;
-    if (from === to) return;
-    const step = () => {
-      if (mine !== raiseRun) return;
-      const k = ms ? clamp((performance.now() - t0) / ms, 0, 1) : 1;
-      setRaise(from + (to - from) * k * k * (3 - 2 * k));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    step();
-  }
-
   async function play(rec, ctx) {
     stop(); const id = ++run; paused = false;
-    if (!raiseCtx) addEventListener('resize', () => { if (raised > 0) setRaise(raised); });
-    raiseCtx = ctx; raise(0.16);
     layer = new THREE.Group(); ctx.globe.scene().add(layer); realms = []; realmMesh = null; tags = []; marks = [];
     active = rec;
     const ride = p => (ctx.ride ? ctx.ride(p) : p);
@@ -638,7 +616,7 @@
     const total = rec.animation?.duration_s ? rec.animation.duration_s * 1000 : beats.length * 6000;
     const per = Math.max(4200, Math.min(9000, total / beats.length));
     const home = { lat: rec.where?.lat ?? 0, lng: rec.where?.lon ?? 0 };
-    beatCount = beats.length; cur = 0; ctx.onStart(beats.length);
+    beatCount = beats.length; cur = 0; ctx.onStart(beats);
     const view = wp.length >= 2 ? routeView(ctx, wpAll) : null;
     let wpIndex = 0, trace = null;
     // a beat that moves along the route: a route verb, or a moving marker/person that names where it goes ("marker.pin" stays put)
@@ -704,18 +682,21 @@
     }
     for (let i = 0; ; i++) {
       if (id !== run) return;
-      if (i >= beats.length) { // the end: a short hold, unless the viewer steps back into the sequence
-        await wait(900); if (id !== run) return;
-        if (seekTo == null) break;
+      if (i >= beats.length) { // the end: the last beat stays as it stands until the viewer goes back to a step or closes the story
+        ctx.onFinish();
+        while (id === run && seekTo == null) await new Promise(requestAnimationFrame);
+        if (id !== run) return;
       } else {
         cur = i;
         await runBeat(i);
+        if (id !== run) return;
+        // reached by hand: this step waits here to be read, rather than run on to the next
+        while (holding && id === run && seekTo == null) await new Promise(requestAnimationFrame);
         if (id !== run) return;
       }
       skip = false;
       if (seekTo != null) { const t = seekTo; seekTo = null; if (t !== i + 1) { await rebuildTo(t); if (id !== run) return; } i = t - 1; }
     }
-    cleanup(ctx); ctx.onEnd();
 
     async function runBeat(i) {
       beatNo = i; recede();
@@ -784,7 +765,6 @@
   // ---------- the film: one continuous shot rather than a series of stops. Time never halts, it only slows for the big moments, and
   // the camera eases along a planned path, so nothing cuts or whips. f is the script in deeptime.json; ctx.ui draws the words.
   function film(f, ctx) {
-    raiseRun++; raised = 0;   // the film frames its own picture
     stop(); const id = ++run; paused = false; filmOn = true;
     layer = new THREE.Group(); ctx.globe.scene().add(layer);
     active = { id: 'film' };
@@ -860,11 +840,13 @@
     }, 500);
   }
   let filmControl = null;
-  function cleanup(ctx) { if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; if (!filmOn) raise(0); }
-  function stop() { run++; filmOn = false; paused = false; skip = false; seekTo = null; if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; raise(0); }
-  function setPaused(p) { paused = p; }
+  function cleanup(ctx) { if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; }
+  function stop() { run++; filmOn = false; paused = false; holding = false; skip = false; seekTo = null; if (layer && layer.parent) layer.parent.remove(layer); layer = null; active = null; }
+  function setPaused(p) { paused = p; holding = false; }
+  // play the step in hand to its end, then wait there
+  let holding = false;
+  function hold() { paused = false; holding = true; }
   // step to another beat: the current one finishes at once and playback continues from beat i (clamped to the sequence)
   function goTo(i) { if (!active) return; seekTo = Math.max(0, Math.min(beatCount - 1, i)); skip = true; }
-  function step(delta) { goTo((seekTo ?? cur) + delta); }
-  window.Sequence = { play, film, stop, setPaused, goTo, step, get filmControl() { return filmControl; }, get playing() { return !!active; }, get recordId() { return active?.id || null; }, get beat() { return cur; }, STORY, parseAction, spanYear };
+  window.Sequence = { play, film, stop, setPaused, hold, goTo, get filmControl() { return filmControl; }, get playing() { return !!active; }, get recordId() { return active?.id || null; }, get beat() { return cur; }, STORY, parseAction, spanYear };
 })();

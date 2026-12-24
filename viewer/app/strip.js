@@ -11,6 +11,8 @@ import { drawVitalCurve, vitals } from './vitals.js';
 import { parseDate } from './find.js';
 import { setFollow } from './cue.js';
 import { loadPaleo } from './film.js';
+import { noteMoved, setAny } from './list.js';
+import { player, togglePlayer } from './player.js';
 
 const tape = $('#tape'),
   roll = $('#roll'),
@@ -91,7 +93,7 @@ function build() {
 }
 // the bars: how many records begin at each point, with the chosen vital sign as a line over them
 function paint() {
-  const key = [laid, [...state.off], [...state.impOff], [...state.regions], [...state.kinds], state.vitals, state.vitalCurve, !!vitals].join('|');
+  const key = [laid, [...state.topics], [...state.impOff], [...state.regions], [...state.kinds], state.vitals, state.vitalCurve, !!vitals].join('|');
   if (key === painted) return;
   painted = key;
   const dpr = Math.min(2, devicePixelRatio || 1),
@@ -145,6 +147,7 @@ export function drawStrip() {
     tapeX = xOf(state.t);
     if (Math.abs(tape.scrollLeft - tapeX) > 0.5) tape.scrollLeft = tapeX;
   }
+  $('#needle').classList.toggle('any', state.any);
   const age = ageAt(state.t);
   if (age !== shownAge) {
     shownAge = age;
@@ -172,6 +175,9 @@ tape.addEventListener(
     if (Math.abs(tape.scrollLeft - tapeX) <= 1) return; // the strip following the date, not a finger
     tapeX = NaN;
     state.t = tapeT = tOf(tape.scrollLeft);
+    if (state.any) setAny(false); // moving the date asks for one date
+    state.moved = true;
+    noteMoved();
     redraw();
   },
   { passive: true },
@@ -248,6 +254,8 @@ roll.addEventListener('click', e => {
 export function moveTo(t) {
   letGo();
   state.t = clampT(t);
+  state.moved = true;
+  state.any = false;
   render();
 }
 // a step along the strip in pixels, so a step means the same swipe in every age
@@ -350,9 +358,12 @@ export function stopPlay() {
   $('#play').setAttribute('aria-label', 'Play through time');
 }
 $('#play').onclick = () => {
+  if (player()) return togglePlayer();
   if (timer) return stopPlay();
   cancelAnimationFrame(glide);
   if (state.t >= presentT() - 0.01) state.t = AGES[AGES.length - 1].from; // at today already: play the last age again
+  state.moved = true;
+  state.any = false;
   $('#play').innerHTML = PAUSE;
   $('#play').setAttribute('aria-label', 'Pause');
   show(speedBtn, true);

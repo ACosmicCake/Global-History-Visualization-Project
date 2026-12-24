@@ -2,11 +2,12 @@
 // view; each card opened is a history entry, so Back steps back through the drawer.
 import { clampT } from './ages.js';
 import { DEFAULT_T, state } from './state.js';
-import { loadTours } from './tours.js';
+import { loadTours, openTour } from './tours.js';
+import { playersTo } from './player.js';
 import { customTour } from './mytour.js';
 import { $, show } from './dom.js';
 import { dataReady, jumpTo, render } from './main.js';
-import { cardFromHash, cardHash, drawerOpen, restoreStack, setWriter, snapshotFor, stamp } from './drawer.js';
+import { cardFromHash, cardHash, restoreStack, setWriter, snapshotFor, stamp } from './drawer.js';
 
 // ---------- the address bar: #t=1945&r=<record id>&tour=<id>, or v=<list>&… for a card that is not a record.
 // Opening a card or closing the drawer adds a history entry, so Back returns to the card before; moving through time
@@ -53,36 +54,39 @@ export async function applyHash() {
     t = parseFloat(h.get('t')), // older links also carry a scale and a zoom, which the strip has no use for
     tour = h.get('tour');
   restoring = true;
+  let go = null; // a tour the link names
   try {
-    if (!Number.isNaN(t)) state.t = clampT(t);
+    playersTo(history.state?.p || 0); // Back closes a story or a tour first
+    // Back undoes a date that opening an entry set, but not one the visitor moved to since
+    if (!Number.isNaN(t) && !(state.moved && snapshotFor(history.state?.s))) state.t = clampT(t);
     render();
-    if (tour === 'mine') {
-      const stops = (h.get('stops') || '').split(',').filter(Boolean);
-      if (state.tour?.stops.join(',') !== stops.join(',')) state.tour = customTour(stops, h.get('name'), r);
-    } else if (tour && state.tour?.id !== tour) {
-      const x = (await loadTours()).find(k => k.id === tour);
-      if (x) state.tour = { id: tour, title: x.title, stops: x.stops, lines: x.lines, i: Math.max(0, x.stops.indexOf(r)) };
-    }
-    if (!tour) state.tour = null;
     // Back or Forward to an entry of this visit shows the stack it had; a link opened fresh shows its one card
     const snap = snapshotFor(history.state?.s);
     if (snap) restoreStack(snap);
-    else {
+    else if (tour) {
+      go = tour === 'mine' ? customTour((h.get('stops') || '').split(',').filter(Boolean), h.get('name')) : (await loadTours()).find(k => k.id === tour);
+      restoreStack([]);
+    } else {
       const card = cardFromHash(h);
       if (card?.type === 'record' && Number.isNaN(t)) jumpTo(card.id); // a link with a record but no date goes to its date
-      if (card || drawerOpen()) restoreStack(card ? [card] : []);
+      restoreStack(card ? [card] : []);
     }
   } finally {
     restoring = false;
   }
   if (!snapshotFor(history.state?.s)) stamp(); // so a card opened from here can come back to this one
+  if (go) {
+    writeURL(false); // this entry becomes the list, so leaving the tour returns to it
+    openTour(go, go.stops.indexOf(r));
+  }
 }
 addEventListener('popstate', applyHash);
 export function flash(msg) {
   const n = $('#notice');
   n.textContent = msg;
   show(n, true);
-  setTimeout(() => render(), 2500);
+  clearTimeout(flash.timer);
+  flash.timer = setTimeout(() => show(n, false), 4000);
 }
 // A returning visitor with no link resumes at the date they left
 export function resumeLast() {

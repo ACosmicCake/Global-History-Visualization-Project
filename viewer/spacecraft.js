@@ -143,16 +143,16 @@
     if (ensureMoon()) for (const a of APOLLO) { a.mark.visible = year >= a.from; if (a.label) a.label.visible = year >= a.from; }
     clearHeader();
   }
-  // a label that would sit under the page's title and search box (drawn over the canvas) is hidden; its dot stays
+  // a label that would sit under the search, the topics or the drawer (drawn over the canvas) is hidden; its dot stays
   function clearHeader() {
-    const head = document.querySelector('#masthead')?.getBoundingClientRect();
-    if (!head) return;
+    const over = ['#find', '#topics', '#panel'].map(q => document.querySelector(q)?.getBoundingClientRect()).filter(r => r?.width);
+    if (!over.length) return;
     const cam = globe.camera(), rect = globe.renderer().domElement.getBoundingClientRect();
     for (const s of [...ORBITERS.map(o => o.label), ...PROBES.map(p => p.label), ...APOLLO.map(a => a.label)]) {
       if (!s || !isVisible(s.parent) || !s.visible) continue;
       s.getWorldPosition(_v).project(cam);
       const x = rect.left + (_v.x + 1) * rect.width / 2, y = rect.top + (1 - _v.y) * rect.height / 2;
-      if (x > head.left - 8 && x < head.right + 220 && y > head.top - 8 && y < head.bottom + 8) s.visible = false;
+      if (over.some(r => x > r.left - 60 && x < r.right + 60 && y > r.top - 8 && y < r.bottom + 8)) s.visible = false;
     }
   }
   // keep the orbiting craft moving between time changes

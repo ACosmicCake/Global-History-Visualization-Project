@@ -1,10 +1,10 @@
 // Earth's vital signs: temperature, CO2, sea level, day length, Moon distance and known genera at the date shown
 // (paleo/vitals.json), as a panel and as a curve on the strip of time.
-import { $, show } from './dom.js';
+import { $ } from './dom.js';
 import { state } from './state.js';
 import { drawStrip } from './strip.js';
 import { ageAt } from './ages.js';
-import { render, renderFossilKey } from './main.js';
+import { render } from './main.js';
 
 // Earth's vital signs (paleo/vitals.json, built by atlas/tools/build-vitals.mjs): each curve runs from today back as far as there are estimates.
 // Reconstructed values carry a ≈ and are rounded to what they can bear; older than a curve's oldest estimate shows a dash, not a guess.
@@ -24,7 +24,7 @@ new ResizeObserver(() =>
     `${Math.round(document.documentElement.clientHeight - $('#time').getBoundingClientRect().top)}px`,
   ),
 ).observe($('#time'));
-// The readout of Earth's vital signs is in This moment; the curve along the strip is on unless the visitor turned it
+// The readout of Earth's vital signs is in Earth then; the curve along the strip is on unless the visitor turned it
 // off in Layers (remembered). A row of the readout chooses which sign the curve draws.
 const store = (k, v) => {
   try {
@@ -71,13 +71,11 @@ export function vitalNumber(k, v, ma) {
 }
 export const vitalMeasured = (k, ma) => (k === 'temp' ? ma <= 1e-4 : k === 'co2' ? ma <= 9e-6 : ma <= 1e-4);
 export const vitalText = (k, v, ma) => (v == null ? '—' : `${vitalMeasured(k, ma) ? '' : '≈ '}${vitalNumber(k, v, ma)}`);
-// the fossil key stays on the globe in deep time; the readout itself is in This moment
-export function renderVitals() {
-  show($('#vitals'), renderFossilKey());
-  if (vitals && !rowShown(state.vitalCurve)) {
-    state.vitalCurve = 'temp';
-    drawStrip();
-  }
+// a sign that says nothing at the date gives way to the temperature
+export function checkCurve() {
+  if (!vitals || rowShown(state.vitalCurve)) return;
+  state.vitalCurve = 'temp';
+  drawStrip();
 }
 // the chosen sign over a stretch of time, as n values, with its lowest and highest
 function curve(from, to, n) {
