@@ -1,7 +1,7 @@
 {
   "id": "0250-classic-maya-period",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "period",
   "title": "Classic Maya period",
@@ -332,22 +332,22 @@
     "beats": [
       {
         "span": "250 / 900",
-        "action": "period.sweep { region: maya-lowlands, anchor: [17.21667, -89.61667] }",
+        "action": "region.fill { lat: 17.21667, lon: -89.61667, radius_km: 350 }",
         "caption": "c. 250–900 CE: the Classic period of the Maya lowlands, the era of dated royal monuments. Its boundaries are conventions that vary by author.",
         "source": "src-ltrr-slideset",
         "consequence": false
       },
       {
         "span": "292",
-        "action": "marker.pin { at: [17.21667, -89.61667], label: 'Tikal Stela 29' }",
+        "action": "pulse { lat: 17.21667, lon: -89.61667, radius_km: 10 }",
         "caption": "292 CE: Tikal's earliest dated stela. Its kings will keep recording their reigns in stone until 869.",
         "source": "src-unesco-tikal",
         "consequence": false
       },
       {
         "span": "378-01-14 / 379",
-        "action": "marker.pulse { at: [17.21667, -89.61667], label: 'Sihyaj K'ahk' arrives' }",
-        "caption": "January 378: Sihyaj K'ahk', tied to Teotihuacan in central Mexico, arrives at Tikal the day its king dies; a new king takes the throne in 379.",
+        "action": "pulse { lat: 17.21667, lon: -89.61667, radius_km: 15 }",
+        "caption": "January 378: Sihyaj K'ahk', tied to Teotihuacan, arrives at Tikal the day its king dies; a new king takes the throne in 379.",
         "source": "src-stuart-strangers",
         "consequence": true
       },
@@ -360,23 +360,30 @@
       },
       {
         "span": "440 / 660",
-        "action": "layer.climate { field: rainfall, anomaly: wet, record: yok-balum }",
+        "action": "region.fill { lat: 17.21667, lon: -89.61667, radius_km: 400 }",
         "caption": "440–660 CE: unusually wet centuries. Populations grow and the number of political centres multiplies.",
         "source": "src-kennett2012",
         "consequence": true
       },
       {
         "span": "562",
-        "action": "marker.pulse { at: [17.21667, -89.61667], label: 'star war defeat' }",
+        "action": "pulse { lat: 17.21667, lon: -89.61667, radius_km: 20 }",
         "caption": "562 CE: Tikal suffers a star-war defeat, the victor is uncertain, perhaps the Kaan ruler Sky Witness; Tikal's monuments fall silent for about 130 years.",
         "source": "src-martin2005-altar21",
         "consequence": true
       },
       {
         "span": "599 / 683",
-        "action": "marker.pin { at: [17.48333, -92.05], label: 'Palenque: Lady Yohl Ik'nal, Pakal' }",
+        "action": "pulse { lat: 17.48333, lon: -92.05, radius_km: 15 }",
         "caption": "At Palenque, Kaan attacks in 599 and 611; Lady Yohl Ik'nal rules 583–604, and K'inich Janaab Pakal reigns 615–683.",
         "source": "src-skidmore2010",
+        "consequence": false
+      },
+      {
+        "span": "650 / 800",
+        "action": "numbers.counter { lat: 17.21667, lon: -89.61667, range: [7000000, 11000000] }",
+        "caption": "650–800 CE: lidar implies 7 to 11 million people across the central lowlands, linked by causeways and ringed by defensive works.",
+        "source": "src-canuto2018",
         "consequence": false
       },
       {
@@ -387,29 +394,22 @@
         "consequence": false
       },
       {
-        "span": "650 / 800",
-        "action": "numbers.counter { field: population_late_classic, range: [7000000, 11000000], layer: lidar-structures }",
-        "caption": "650–800 CE: lidar implies 7 to 11 million people across the central lowlands, linked by causeways and ringed by defensive works.",
-        "source": "src-canuto2018",
-        "consequence": false
-      },
-      {
         "span": "800 / 1000",
-        "action": "layer.climate { field: rainfall, anomaly: drought, reduction_pct: [41, 54] }",
+        "action": "region.fill { lat: 17.21667, lon: -89.61667, radius_km: 450 }",
         "caption": "Terminal Classic, c. 800–1000 CE: droughts cut annual rainfall by an estimated 41–54%, as the southern kingdoms fragment.",
         "source": "src-evans2018",
         "consequence": true
       },
       {
         "span": "909",
-        "action": "marker.pin { label: 'last Long Count date, Toniná' }",
+        "action": "pulse { lat: 16.9006, lon: -92.0096, radius_km: 15 }",
         "caption": "909 CE: the last known Long Count date is carved at Toniná. The age of dated divine kingship is over.",
         "source": "src-zorich2012",
         "consequence": true
       },
       {
         "span": "1000 / 2000",
-        "action": "region.fade { region: central-maya-lowlands, population_change_pct: -90 }",
+        "action": "region.fill { lat: 17.21667, lon: -89.61667, radius_km: 250 }",
         "caption": "Population in the central lowlands falls by close to 90%, and forest reclaims the cities for more than a thousand years.",
         "source": "src-turner-sabloff2012",
         "consequence": true
@@ -744,6 +744,20 @@
         "when.as_recorded",
         "animation"
       ]
+    },
+    {
+      "id": "src-osm-tonina",
+      "url": "https://nominatim.openstreetmap.org/search?q=Tonin%C3%A1%2C%20Ocosingo%2C%20Chiapas&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Toniná, Chiapas",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -905,9 +919,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: beats in date order (the Late Classic population before the 695 victory), climate and decline beats placed on the central lowlands, the last Long Count date at Toniná (OSM Nominatim), captions within 25 words."
     }
   ],
   "author": "historian-agent:h-maya",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:33:31.593Z"
 }
