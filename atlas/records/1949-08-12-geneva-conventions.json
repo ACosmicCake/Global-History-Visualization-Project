@@ -1,7 +1,7 @@
 {
   "id": "1949-08-12-geneva-conventions",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "event",
   "title": "Geneva Conventions of 1949",
@@ -216,64 +216,64 @@
     "beats": [
       {
         "span": "22 August 1864 / 1929",
-        "action": "timeline.sweep { from: 1864, to: 1929, markers: ['1864 Geneva Convention', '1906 revision', '1929 revision and POW Convention'] }",
-        "caption": "From 1864 a series of Geneva treaties protects wounded soldiers; revisions follow in 1906 and 1929, and a prisoner-of-war convention is signed in 1929.",
+        "action": "pulse { lat: 46.2022, lon: 6.1457, radius_km: 20 }",
+        "caption": "From 1864 Geneva treaties protect wounded soldiers; revisions follow in 1906 and 1929, with a prisoner-of-war convention in 1929.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
         "span": "1941-06-22 / 1945",
-        "action": "counter.rise { field: soviet_pows_dead, to: 3300000, of: 5700000, unit: people, note: 'deaths in German captivity' }",
-        "caption": "In the Second World War about 3.3 million of 5.7 million Soviet soldiers taken prisoner by Germany die in captivity; Germany pointed to the USSR's non-party status to justify its treatment.",
+        "action": "numbers.counter { lat: 52.5174, lon: 13.3951, range: [3300000, 3300000] }",
+        "caption": "About 3.3 million of 5.7 million Soviet prisoners die in German captivity; Germany cites the USSR's non-party status to justify it.",
         "source": "src-ushmm",
         "consequence": false
       },
       {
         "span": "October 1945 / August 1948",
-        "action": "marker.sequence { places: ['Geneva experts 1945', 'Geneva Red Cross societies 1946', 'Geneva government experts 1947', 'Stockholm Red Cross conference 1948'] }",
+        "action": "arc { from: [46.2022, 6.1457], to: [59.3251, 18.0711] }",
         "caption": "The ICRC drafts new texts with experts, Red Cross societies and governments; the Stockholm conference of August 1948 adopts the drafts with amendments.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
         "span": "21 April / 12 August 1949",
-        "action": "camera.fly { to: [46.2022, 6.1457], zoom: city } + marker.pulse { label: 'Diplomatic Conference, Geneva' }",
+        "action": "pulse { lat: 46.2022, lon: 6.1457, radius_km: 10 }",
         "caption": "Delegates of 63 governments meet in Geneva for four months, chaired by Federal Councillor Max Petitpierre, in four committees.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
         "span": "12 August 1949",
-        "action": "flow.arcs { from: 'delegations', to: 'Geneva', count: 17, label: 'signing of the four Conventions' }",
-        "caption": "On 12 August 1949 the Final Act is signed and seventeen delegations sign the four Conventions: wounded and sick, shipwrecked, prisoners of war and, newly, civilians.",
+        "action": "pulse { lat: 46.2022, lon: 6.1457, radius_km: 25 }",
+        "caption": "On 12 August 1949 seventeen delegations sign the four Conventions: wounded and sick, shipwrecked, prisoners of war and, new, civilians.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
         "span": "12 August 1949 / 12 February 1950",
-        "action": "points.light { states: 61, extent: 'signatories', label: 'signature period' }",
+        "action": "numbers.counter { lat: 46.2022, lon: 6.1457, range: [61, 61], unit: states }",
         "caption": "Forty-four more states sign before the signature period ends on 12 February 1950; the Soviet delegation had signed on 12 December 1949.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
         "span": "21 October 1950",
-        "action": "marker.pulse { label: 'Conventions in force' }",
-        "caption": "The Conventions enter into force on 21 October 1950, binding the first ratifying states to treat prisoners, wounded and civilians under common rules and to prosecute grave breaches.",
+        "action": "region.fill { lat: 46.2022, lon: 6.1457, radius_km: 1500 }",
+        "caption": "In force from 21 October 1950, the Conventions bind ratifying states to common rules for prisoners, wounded and civilians, and to prosecute grave breaches.",
         "source": "src-cornell-wex",
         "consequence": true
       },
       {
         "span": "8 June 1977",
-        "action": "layer.treaty { event: 'Additional Protocols I and II', adopted: '1977-06-08', parties_signing_final_act: 102 }",
-        "caption": "Gaps in the 1949 texts, including the lack of rules on the conduct of hostilities and the contested status of anti-colonial wars, lead to two Additional Protocols adopted by consensus in 1977.",
+        "action": "pulse { lat: 46.2022, lon: 6.1457, radius_km: 15 }",
+        "caption": "Gaps in the 1949 texts, on the conduct of hostilities and anti-colonial wars, lead to two Additional Protocols, adopted by consensus in 1977.",
         "source": "src-gardam-un",
         "consequence": true
       },
       {
         "span": "present day (June 2024)",
-        "action": "numbers.counter { field: protocol_parties, values: [174, 169, 79], labels: ['Protocol I', 'Protocol II', 'Protocol III'] } + globe.fill { extent: 'all states', field: gc_ratification }",
-        "caption": "The four Conventions are ratified by every state, while 174, 169 and 79 states are party to the three Protocols; the United States and others have not accepted Protocol I.",
+        "action": "numbers.counter { lat: 46.2022, lon: 6.1457, range: [174, 174], unit: states }",
+        "caption": "Every state has ratified the four Conventions; 174, 169 and 79 states are party to the three Protocols. The US has not accepted Protocol I.",
         "source": "src-icrc-un-2024",
         "consequence": true
       }
@@ -560,6 +560,20 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-geneva-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Stockholm&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Stockholm and Berlin",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -767,9 +781,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: beats placed at Geneva, Stockholm and Berlin, the signature figures shown as counters, captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-geneva",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:56:45.245Z"
 }

@@ -1,7 +1,7 @@
 {
   "id": "-538my-cambrian-explosion",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "process",
   "title": "Cambrian explosion",
@@ -310,56 +310,56 @@
       },
       {
         "span": "-538800000 / +0",
-        "action": "timeline.marker { label: base of Cambrian, value_ma: 538.8, smear_myr: 0.6 }",
-        "caption": "538.8 ± 0.6 million years ago: the base of the Cambrian Period and of the Phanerozoic Eon.",
+        "action": "pulse { lat: 47.0793, lon: -55.8414, radius_km: 30 }",
+        "caption": "538.8 ± 0.6 million years ago: the base of the Cambrian Period and of the Phanerozoic Eon, defined at Fortune Head, Newfoundland.",
         "source": "src-ics-2026",
         "consequence": false
       },
       {
         "span": "-538800000 / -529000000",
-        "action": "layer.fill { layer: life, series: trace-fossil diversity, region: global }",
+        "action": "region.fill { lat: 47.0793, lon: -55.8414, radius_km: 1500 }",
         "caption": "Fortunian Age: the variety of animal burrows rises faster than at any other time in the record.",
         "source": "src-mangano-buatois-2020",
         "consequence": false
       },
       {
         "span": "-529000000 / -521000000",
-        "action": "layer.fill { layer: life, series: bioturbation depth, region: global }",
+        "action": "region.fill { lat: 47.0793, lon: -55.8414, radius_km: 3000 }",
         "caption": "Age 2: deep burrowers churn the seafloor, breaking up microbial mats and opening the sediment to oxygen and new ways of life.",
         "source": "src-mangano-buatois-2020",
         "consequence": true
       },
       {
         "span": "-519000000 / +0",
-        "action": "pulse { site: Sirius Passet, paleo_model: PALEOMAP, paleo_lat: -22.50, paleo_lon: -50.38 }",
+        "action": "pulse { lat: 82.7933, lon: -42.2979, radius_km: 20 }",
         "caption": "About 519 Ma, Sirius Passet on Laurentia's margin: a predator-rich community living in low-oxygen water.",
         "source": "src-harper-2019",
         "consequence": false
       },
       {
         "span": "-518030000 / +0",
-        "action": "pulse { site: Chengjiang, paleo_model: PALEOMAP, paleo_lat: 35.01, paleo_lon: 161.50, note: plate models disagree on this position }",
+        "action": "pulse { lat: 24.6689, lon: 102.9772, radius_km: 20 }",
         "caption": "No older than about 518 Ma, Chengjiang on the South China block: at least 16 phyla and about 196 species, early vertebrates included.",
         "source": "src-yang-2018",
         "consequence": false
       },
       {
         "span": "-513000000 / +0",
-        "action": "numbers.counter { field: sinsk-event, label: stem groups lost }",
+        "action": "numbers.counter { lat: 61.1326, lon: 126.8412, range: [513, 513], unit: Ma }",
         "caption": "About 513 Ma the Sinsk extinction removes many stem groups and archaeocyath reefs; crown-group lineages survive and keep diversifying.",
         "source": "src-zhuravlev-wood-2018",
         "consequence": true
       },
       {
         "span": "-505000000 / +0",
-        "action": "pulse { site: Burgess Shale, paleo_model: PALEOMAP, paleo_lat: 1.31, paleo_lon: -79.51 }",
+        "action": "pulse { lat: 51.44, lon: -116.47, radius_km: 20 }",
         "caption": "About 505 Ma, the Burgess Shale near the equator preserves the middle Cambrian tail of the radiation in soft-bodied detail.",
         "source": "src-mussini-2025",
         "consequence": false
       },
       {
         "span": "-505000000 / -486850000",
-        "action": "camera.pullout { to: globe, caption_hold_s: 8 }",
+        "action": "region.fill { lat: 24.6689, lon: 102.9772, radius_km: 6000 }",
         "caption": "The body plans assembled here carry into the Ordovician radiation and still underlie animal life, including our own vertebrate line.",
         "source": "src-zhuravlev-wood-2018",
         "consequence": true
@@ -783,6 +783,20 @@
         "where.geometry",
         "where.historical_geography_source"
       ]
+    },
+    {
+      "id": "src-osm-cambrian-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Fortune%20Head&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Fortune Head (Newfoundland) and Sinsk (Sakha Republic)",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -973,9 +987,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: every beat at its own site (Fortune Head, the Cambrian base; Sirius Passet; Chengjiang; Sinsk; the Burgess Shale) instead of cycling through the regions. Fortune Head and Sinsk from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-cambrian",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T14:50:40.168Z"
 }

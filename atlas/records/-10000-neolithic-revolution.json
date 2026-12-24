@@ -1,7 +1,7 @@
 {
   "id": "-10000-neolithic-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "process",
   "title": "Agricultural (Neolithic) revolution",
@@ -351,98 +351,98 @@
     "beats": [
       {
         "span": "12,900 cal BP / 11,700 cal BP",
-        "action": "layer.climate { field: precipitation, region: fertile-crescent, label: 'Younger Dryas, drier and dustier' }",
+        "action": "region.fill { lat: 37.2232, lon: 38.9224, radius_km: 700 }",
         "caption": "A cold, dry interval, the Younger Dryas, grips the Fertile Crescent; sudden warming at about 11,700 years ago opens the Holocene.",
         "source": "src-regattieri2025",
         "consequence": false
       },
       {
         "span": "12,000 cal BP / 10,500 cal BP",
-        "action": "region.pulse { at: [37.2232, 38.9224], region: fertile-crescent }",
+        "action": "region.fill { lat: 37.2232, lon: 38.9224, radius_km: 400 }",
         "caption": "By about 12,000 years ago people in the Fertile Crescent are managing wild cereals; non-shattering domesticated ears are established only around 10,500 years ago.",
         "source": "src-zeder2008",
         "consequence": false
       },
       {
         "span": "-9599 / -8199",
-        "action": "marker.pin { at: [37.2232, 38.9224], label: 'Göbekli Tepe', media: reconstruction_none }",
+        "action": "pulse { lat: 37.2232, lon: 38.9224, radius_km: 10 }",
         "caption": "Hunter-gatherers raise pillared enclosures at Göbekli Tepe, 9600–8200 BCE, and feast on wild game and wild cereals.",
         "source": "src-dietrich2012",
         "consequence": false
       },
       {
         "span": "11,000 cal BP / 9,000 cal BP",
-        "action": "layer.icons { species: [sheep, goat, pig, cattle], region: fertile-crescent }",
+        "action": "region.fill { lat: 37.2232, lon: 38.9224, radius_km: 500 }",
         "caption": "Sheep, goats, pigs and cattle come under human management between about 11,000 and 10,000 years ago; mixed farming crystallises by 9,500–9,000.",
         "source": "src-zeder2008",
         "consequence": false
       },
       {
+        "span": "10,500 cal BP / 7,300 cal BP",
+        "action": "arc { from: [37.2232, 38.9224], to: [34.9823, 33.1451, 39.5061, 22.3192, 42.6384, 12.6743, 39.3261, -4.838] }",
+        "caption": "Farming colonists carry crops and herds from southwest Asia to Cyprus, Greece, Italy and Iberia over some 3,000 years.",
+        "source": "src-zeder2008",
+        "consequence": true
+      },
+      {
         "span": "10,300 cal BP / 8,700 cal BP",
-        "action": "marker.pin { at: [36.5752, 114.112], label: 'Cishan: common millet' }",
+        "action": "pulse { lat: 36.5752, lon: 114.112, radius_km: 20 }",
         "caption": "In northern China, common millet is stored in pits at Cishan from about 10,300 years ago.",
         "source": "src-lu2009",
         "consequence": false
       },
       {
         "span": "9,400 cal BP",
-        "action": "marker.pin { at: [29.456, 119.971], label: 'Shangshan: rice' }",
+        "action": "pulse { lat: 29.456, lon: 119.971, radius_km: 20 }",
         "caption": "In the Lower Yangtze, rice phytoliths at Shangshan show domestication under way by about 9,400 years ago.",
         "source": "src-zuo2017",
         "consequence": false
       },
       {
+        "span": "-7099 / -5949",
+        "action": "pulse { lat: 37.6668, lon: 32.8253, radius_km: 10 }",
+        "caption": "At crowded Çatalhöyük, early farmers suffer infections, tooth decay and more violence: farming had real health costs.",
+        "source": "src-larsen2019",
+        "consequence": true
+      },
+      {
         "span": "8,700 cal BP",
-        "action": "marker.pin { at: [18.3447, -99.5375], label: 'Central Balsas: maize' }",
+        "action": "pulse { lat: 18.3447, lon: -99.5375, radius_km: 20 }",
         "caption": "In Mexico's Central Balsas Valley, people grind maize and grow squash by 8,700 years ago.",
         "source": "src-piperno2009",
         "consequence": false
       },
       {
         "span": "8,600 cal BP",
-        "action": "marker.pin { at: [-6.9597, -79.2422], label: 'Ñanchoc: squash, peanut, beans' }",
+        "action": "pulse { lat: -6.9597, lon: -79.2422, radius_km: 20 }",
         "caption": "In the foothills of the northern Peruvian Andes, a farming system with squash, peanuts and beans is in place by about 8,600 years ago.",
         "source": "src-piperno-dillehay2008",
         "consequence": false
       },
       {
         "span": "7,000 BP / 6,400 BP",
-        "action": "marker.pin { at: [-5.7837, 144.3317], label: 'Kuk: banana, taro, yam' }",
+        "action": "pulse { lat: -5.7837, lon: 144.3317, radius_km: 20 }",
         "caption": "At Kuk in highland New Guinea, people build cultivation mounds for bananas, taro and yam: an independent invention of farming.",
         "source": "src-unesco-kuk",
         "consequence": false
       },
       {
-        "span": "10,500 cal BP / 7,300 cal BP",
-        "action": "flow.arcs { from: fertile-crescent, to: [cyprus, aegean, italy, iberia] }",
-        "caption": "Farming colonists carry crops and herds from southwest Asia to Cyprus, Greece, Italy and Iberia over some three thousand years, arriving where Late Mesolithic forager numbers had sharply declined.",
-        "source": "src-zeder2008",
-        "consequence": true
-      },
-      {
-        "span": "-7099 / -5949",
-        "action": "chart.bars { site: catalhoyuk, fields: [infection, caries, cranial_injury] }",
-        "caption": "At crowded Çatalhöyük, early farmers suffer infections, tooth decay and more violence: farming had real health costs.",
-        "source": "src-larsen2019",
-        "consequence": true
-      },
-      {
         "span": "5,025 cal BP / 3,700 cal BP",
-        "action": "marker.pin { at: [38.2503, -92.5005], label: 'Eastern North America: squash, sunflower, marshelder, chenopod', approximate: true }",
+        "action": "pulse { lat: 38.2503, lon: -92.5005, radius_km: 20 }",
         "caption": "In eastern North America, Indigenous farmers domesticate squash, sunflower, marshelder and chenopod between about 5,000 and 3,700 years ago.",
         "source": "src-smith2006",
         "consequence": false
       },
       {
         "span": "-2499 / -1999",
-        "action": "marker.pin { at: [16.3086, -0.0517], label: 'Tilemsi Valley: pearl millet' }",
+        "action": "pulse { lat: 16.3086, lon: -0.0517, radius_km: 20 }",
         "caption": "In the West African Sahel, fully domesticated pearl millet appears in Mali by about 2500 BCE.",
         "source": "src-winchell2018",
         "consequence": false
       },
       {
         "span": "-1750",
-        "action": "region.highlight { regions: all_centres, label: 'at least 11 independent centres' }",
+        "action": "numbers.counter { lat: 37.2232, lon: 38.9224, range: [11, 11], unit: centres }",
         "caption": "At least eleven regions invented farming independently; the crops and herds they domesticated are still farmed today.",
         "source": "src-larson2014",
         "consequence": true
@@ -814,6 +814,20 @@
       "supports": [
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-neolithic-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Cyprus&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Cyprus, Thessaly, Italy, Spain and Çatalhöyük",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -977,9 +991,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: beats in date order (the spread to Europe after the first herds, Çatalhöyük before the Americas), the spread drawn as arcs to Cyprus, Greece, Italy and Iberia, every beat at its own place, closing count of eleven independent centres. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-neolithic",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:37:41.747Z"
 }
