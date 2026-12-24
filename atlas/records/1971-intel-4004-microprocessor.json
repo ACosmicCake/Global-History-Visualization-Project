@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1971-intel-4004-microprocessor",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "The pin is approximate: Santa Clara is where a source places an Intel facility, but no source opened says where the 4004 was designed. Only the year 1971 and the November advertisement are dated. Stanley Mazor also worked on the architecture.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-11-04",
@@ -146,25 +146,45 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-11-04T15:56:38.707Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1971",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1971 Intel introduced the 4004, advertised that November as the first commercially available microprocessor.",
-        "source": "src-chm-4004"
+        "span": "1969",
+        "action": "flow.arcs { from: [35.69, 139.69], to: [37.35411, -121.95524], labels: ['An order from Busicom'] }",
+        "caption": "A Japanese maker of calculators asks Intel for a set of chips. Ted Hoff proposes a small general computer instead.",
+        "source": "src-chm-4004",
+        "consequence": false
       },
       {
-        "span": "1971",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It began as a contract for the Japanese calculator company Busicom, when Ted Hoff proposed a general-purpose 4-bit computer on four chips.",
+        "span": "1971-01",
+        "action": "numbers.counter { value: 2300, unit: transistors on one chip, lat: 37.35411, lon: -121.95524 }",
+        "caption": "Federico Faggin and Masatoshi Shima get the whole processor onto one piece of silicon.",
+        "source": "src-chm-silicon-engine",
+        "consequence": false
+      },
+      {
+        "span": "1971-05",
+        "action": "marker.pin { at: [37.35411, -121.95524], label: 'Santa Clara' }",
+        "caption": "Intel buys back the right to sell it for other uses.",
         "source": "src-chm-4004",
+        "consequence": false
+      },
+      {
+        "span": "1971-11",
+        "action": "pulse { lat: 37.35411, lon: -121.95524, radius_km: 900, label: 'The 4004' }",
+        "caption": "In November it is advertised to everyone: the first microprocessor that anybody can buy.",
+        "source": "src-intel-4004",
         "consequence": true
       }
     ],

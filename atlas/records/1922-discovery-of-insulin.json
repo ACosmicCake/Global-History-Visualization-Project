@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s85",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1922-discovery-of-insulin",
   "kind": "event",
   "title": "Discovery and first clinical use of insulin",
@@ -151,24 +151,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1921-05-17",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "At the University of Toronto, Frederick Banting, Charles Best and J.",
-        "source": "src-diabetesuk-insulin"
+        "action": "marker.pin { at: [43.662917, -79.395746], label: 'University of Toronto' }",
+        "caption": "Frederick Banting and Charles Best begin to look for a substance in the pancreas that lowers blood sugar.",
+        "source": "src-tpl-insulin",
+        "consequence": false
       },
       {
-        "span": "1922",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Macleod began experiments on 17 May 1921 to extract a blood-sugar-lowering substance from the pancreas, and James Collip later purified it.",
+        "span": "1921-12",
+        "action": "pulse { lat: 43.662917, lon: -79.395746, radius_km: 15, label: 'Made pure' }",
+        "caption": "James Collip finds a way to purify it.",
+        "source": "src-nobel-insulin",
+        "consequence": false
+      },
+      {
+        "span": "1922-01-11",
+        "action": "marker.pin { at: [43.6577, -79.3877], label: 'Leonard Thompson, 14' }",
+        "caption": "A boy who is dying of diabetes gets the first injection. A second, purer one works.",
         "source": "src-diabetesuk-insulin",
+        "consequence": false
+      },
+      {
+        "span": "1923",
+        "action": "marker.pin { at: [59.33, 18.07], label: 'Nobel Prize, 1923' }",
+        "caption": "Banting and Macleod receive the Nobel Prize the next year. Diabetes is no longer a sentence of death.",
+        "source": "src-nobel-insulin",
         "consequence": true
       }
     ],

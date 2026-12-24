@@ -1,7 +1,7 @@
 {
   "id": "1971-12-16-liberation-of-bangladesh",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -132,23 +132,38 @@
   ],
   "reviewer_note": "Casualties: \"most estimates\" 300,000 to 3 million (The Daily Star, 2007), R. J. Rummel about 1.5 million (same page), \"upwards of 3 million\" (Amnesty USA). The official Bangladeshi figure is 3 million; Pakistani official figures are far lower but were not on an opened page. Surrender was signed at Ramna Race Course, Dhaka, per search results only. Region tag: southern_asia.",
   "author": "historian-agent:o-s18",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1971-03-25",
-        "action": "pulse { radius_km: 15 }",
-        "caption": "The Pakistan army attacked sleeping residents of Dhaka around 11 pm in an operation it called Searchlight.",
-        "source": "src-ds25"
+        "action": "marker.pin { at: [23.728889, 90.394444], label: 'Dhaka, 25 March 1971' }",
+        "caption": "Around eleven at night the Pakistan army attacks the sleeping city.",
+        "source": "src-ds25",
+        "consequence": false
+      },
+      {
+        "span": "1971-06",
+        "action": "flow.arcs { from: [23.73, 90.39], to: [22.57, 88.36, 23.83, 91.28, 25.57, 91.88], labels: ['Ten million flee to India', '', ''] }",
+        "caption": "People escape across the border. Bengalis form the Mukti Bahini and fight for independence.",
+        "source": "src-ds07",
+        "consequence": false
       },
       {
         "span": "1971-12-16",
-        "action": "region.fill { radius_km: 100 }",
-        "caption": "Pakistani forces surrendered to the Mukti Bahini and the Indian Army, ending the war.",
+        "action": "pulse { lat: 23.728889, lon: 90.394444, radius_km: 40, label: '16 December 1971' }",
+        "caption": "The Pakistani forces in the east surrender at Dhaka to the Mukti Bahini and the Indian army.",
         "source": "src-amnesty",
+        "consequence": false
+      },
+      {
+        "span": "1972",
+        "action": "polity.show { names: [\"People's Republic of Bangladesh\"], as_of: 1975, label: 'Bangladesh', keep: 0 }",
+        "caption": "Bangladesh is free. Estimates of the dead run from 300,000 to 3 million.",
+        "source": "src-ds07",
         "consequence": true
       }
     ]
@@ -164,6 +179,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

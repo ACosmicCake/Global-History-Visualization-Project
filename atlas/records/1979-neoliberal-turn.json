@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1979-neoliberal-turn",
@@ -72,21 +72,42 @@
   "confidence": "established",
   "audience_note": null,
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1979-05-04",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Margaret Thatcher becomes British Prime Minister, launching extensive privatization and free-market reforms.",
+        "span": "1974",
+        "action": "pulse { lat: 45, lon: -20, radius_km: 3800, label: 'Stagflation' }",
+        "caption": "Prices rise while economies stand still. The old recipes of Keynes no longer seem to work.",
+        "source": "src-encyc-neoliberalism",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "marker.pin { at: [-33.45, -70.67], label: 'Chile' }",
+        "caption": "Chile is the first to turn to free markets.",
+        "source": "src-imf-ostry2016",
+        "consequence": false
+      },
+      {
+        "span": "1979-05",
+        "action": "marker.pin { at: [51.503333, -0.127778], label: 'Downing Street, May 1979' }",
+        "caption": "Margaret Thatcher becomes prime minister in Britain.",
         "source": "src-thatcher-1979",
         "consequence": false
       },
       {
-        "span": "1989",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The Washington Consensus codifies deregulation and free-market structural adjustment across global financial institutions.",
+        "span": "1981",
+        "action": "marker.pin { at: [38.8977, -77.0365], label: 'Washington, 1981' }",
+        "caption": "Ronald Reagan follows in the United States. The watchwords are open markets, privatisation and a smaller state.",
+        "source": "src-encyc-neoliberalism",
+        "consequence": false
+      },
+      {
+        "span": "1990",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [19.43, -99.13, -34.6, -58.38, -15.79, -47.88], labels: [Mexico, Argentina, Brazil] }",
+        "caption": "Indebted countries in Latin America are urged to do the same. The programme gets a name, the Washington consensus.",
         "source": "src-piie-williamson1989",
         "consequence": true
       }
@@ -190,13 +211,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: the drafted sources did not tie Thatcher or Reagan to the policies, so the Encyclopedia.com Neoliberalism article was added. End changed from 1989 to the April 1990 publication of Williamson's chapter (PIIE). Inequality and sovereign-autonomy claims dropped from the summary; IMF (Ostry et al. 2016) notes increased inequality. Pin is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:17.358Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

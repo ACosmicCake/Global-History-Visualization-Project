@@ -1,7 +1,7 @@
 {
   "id": "1939-09-01-invasion-of-poland",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -137,7 +137,7 @@
   ],
   "reviewer_note": "The National WWII Museum puts the Westerplatte attack at the start; the pin marks that opening attack, not the whole campaign. Warsaw surrender date differs (27 vs 28 September) so it is left out of the summary. Does not claim a link between the firing and Westerplatte beyond the museum's wording.",
   "author": "historian-agent:o-s50",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:40:18.316Z",
   "changelog": [
     {
@@ -149,23 +149,50 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1939-09-01",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "m.",
-        "source": "src-nww2-poland"
+        "action": "marker.pin { at: [54.4093117, 18.6699661], label: 'Westerplatte, 4:43 a.m.' }",
+        "caption": "A German battleship opens fire on a Polish post near Danzig. The town of Wieluń is flattened the same day.",
+        "source": "src-nww2-poland",
+        "consequence": false
       },
       {
-        "span": "1939",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Germany and the USSR partitioned Poland, and the last organised Polish resistance ended on 6 October.",
+        "span": "1939-09-02",
+        "action": "flow.arcs { from: [52.52, 13.4, 54.71, 20.51, 51.11, 17.03], to: [52.23, 21.01], labels: ['Toward Warsaw'] }",
+        "caption": "German armies come from three sides.",
+        "source": "src-ushmm-poland",
+        "consequence": false
+      },
+      {
+        "span": "1939-09-03",
+        "action": "sites.show { at: [51.51, -0.13, 48.86, 2.35], labels: [Britain, France] }",
+        "caption": "Britain and France declare war on Germany. A new world war has begun.",
+        "source": "src-ushmm-poland",
+        "consequence": false
+      },
+      {
+        "span": "1939-09-17",
+        "action": "flow.arcs { from: [53.9, 27.57, 50.45, 30.52], to: [52.1, 23.7, 49.84, 24.03], labels: ['Soviet troops', ''] }",
+        "caption": "The Soviet Union comes in from the east.",
+        "source": "src-ushmm-poland",
+        "consequence": false
+      },
+      {
+        "span": "1939-10-06",
+        "action": "numbers.counter { value: 20000, prefix: over, unit: civilians killed in Warsaw, lat: 52.23, lon: 21.01 }",
+        "caption": "The last organised resistance ends on 6 October. Germany and the Soviet Union divide Poland.",
         "source": "src-nww2-poland",
         "consequence": true
       }

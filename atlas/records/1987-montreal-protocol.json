@@ -1,7 +1,7 @@
 {
   "id": "1987-montreal-protocol",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -116,23 +116,30 @@
   ],
   "reviewer_note": "Pin is Montreal city, not the conference venue. The UN treaty PDF was read via text extraction. The 1986 freeze comes from the treaty text. Effects on the ozone layer are not claimed.",
   "author": "historian-agent:o-s73",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 24,
     "beats": [
       {
+        "span": "1985",
+        "action": "pulse { lat: -80, lon: 0, radius_km: 2500, label: 'Ozone layer' }",
+        "caption": "Some widely used chemicals destroy the ozone high in the air that shields the Earth.",
+        "source": "src-unep",
+        "consequence": false
+      },
+      {
         "span": "1987-09-16",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "The Montreal Protocol is concluded at Montreal.",
+        "action": "marker.pin { at: [45.5031824, -73.5698065], label: 'Montreal, 16 September 1987' }",
+        "caption": "Governments agree in Montreal to limit them.",
         "source": "src-unep",
         "consequence": false
       },
       {
         "span": "1989-01-01",
-        "action": "region.fill { radius_km: 1000 }",
-        "caption": "The Protocol enters into force, limiting production and consumption of controlled substances.",
+        "action": "numbers.counter { value: 1986, unit: is the level at which use is frozen, lat: 45.5, lon: -73.57 }",
+        "caption": "The protocol takes effect. First comes a freeze, and later cuts.",
         "source": "src-un",
         "consequence": true
       }
@@ -144,6 +151,11 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

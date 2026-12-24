@@ -1,7 +1,7 @@
 {
   "id": "1967-six-day-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Both sources agree on dates. The EBSCO text is truncated, so the later days of the fighting are only covered by Britannica. Casualty figures come from Britannica alone. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, EBSCO Research Starters; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:45:55.517Z",
   "changelog": [
     {
@@ -113,24 +113,44 @@
       "date": "2026-10-23",
       "version": 2,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1967",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "A brief war between Israel and Egypt, Syria and Jordan, begun by an Israeli preemptive air assault after weeks of escalating tension.",
-        "source": "src-ref1"
+        "span": "1967-06-05",
+        "action": "flow.arcs { from: [31.9, 34.8], to: [30.04, 31.24, 33.51, 36.29, 31.95, 35.93], labels: [Egypt, Syria, Jordan] }",
+        "caption": "After weeks of tension Israel strikes first, from the air.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1967",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "The status of these territories became a central issue in the Arab-Israeli conflict, and UN Resolution 242 followed.",
+        "span": "1967-06-07",
+        "action": "marker.pin { at: [31.77668, 35.23416], label: 'Jerusalem, 7 June' }",
+        "caption": "Its soldiers take East Jerusalem.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1967-06-10",
+        "action": "sites.show { at: [29.5, 34, 31.4, 34.4, 32, 35.3, 33, 35.8], labels: [Sinai, Gaza, 'West Bank', 'Golan Heights'] }",
+        "caption": "After six days Israel holds all these territories.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1967-11",
+        "action": "marker.pin { at: [40.75, -73.97], label: 'Resolution 242' }",
+        "caption": "The United Nations passes Resolution 242. What becomes of the land is still at the centre of the conflict.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

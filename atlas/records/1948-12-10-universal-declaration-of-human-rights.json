@@ -1,7 +1,7 @@
 {
   "id": "1948-12-10-universal-declaration-of-human-rights",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -150,7 +150,7 @@
   ],
   "reviewer_note": "Least sure of the \"reference point for later law\" claim, which is general knowledge rather than from an opened page. Venue is from the UN legal library page captions.",
   "author": "historian-agent:o-s20",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:40:51.506Z",
   "changelog": [
     {
@@ -162,23 +162,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1948-12-10",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 10 December 1948 the UN General Assembly, meeting in Paris, adopted the Universal Declaration of Human Rights by a vote of 48 to none with 8 abstentions.",
-        "source": "src-unlegal"
+        "span": "1947",
+        "action": "marker.pin { at: [40.75, -73.97], label: 'The drafting committee' }",
+        "caption": "Eleanor Roosevelt leads a committee that writes down the rights of every human being.",
+        "source": "src-gwu",
+        "consequence": false
       },
       {
-        "span": "1948",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It set out rights to which all people are entitled and became a reference point for later human rights law.",
+        "span": "1948-12-10",
+        "action": "marker.pin { at: [48.8623, 2.2881], label: 'Paris, 10 December 1948' }",
+        "caption": "In Paris the General Assembly of the United Nations votes.",
+        "source": "src-unhist",
+        "consequence": false
+      },
+      {
+        "span": "1948-12-10T23:00",
+        "action": "chart.bars { labels: ['For', 'Against', 'Abstained'], values: [48, 0, 8], unit: countries, lat: 48.8623, lon: 2.2881 }",
+        "caption": "Nobody votes against it.",
+        "source": "src-unlegal",
+        "consequence": false
+      },
+      {
+        "span": "1950",
+        "action": "pulse { lat: 20, lon: 10, radius_km: 6500, label: 'For everyone' }",
+        "caption": "It is a reference point for the human rights law that comes later.",
         "source": "src-unlegal",
         "consequence": true
       }

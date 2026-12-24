@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1962-second-vatican-council",
@@ -151,20 +151,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1962-10-11",
-        "action": "pulse { radius_km: 15 }",
-        "caption": "Pope John XXIII opens the Second Vatican Council in St. Peter's Basilica, calling for spiritual renewal and engagement with the modern world.",
-        "source": "src-catholicculture-vatican2"
+        "action": "marker.pin { at: [41.90225, 12.4533], label: 'St Peter’s, 11 October 1962' }",
+        "caption": "Pope John XXIII opens a council of all bishops. He wants to bring the Church up to date.",
+        "source": "src-catholicculture-vatican2",
+        "consequence": false
+      },
+      {
+        "span": "1963",
+        "action": "flow.arcs { from: [40.71, -74.01, -15.79, -47.88, 0.35, 32.58, 14.6, 121], to: [41.90225, 12.4533], labels: ['Bishops from everywhere'] }",
+        "caption": "They debate worship in local languages, freedom of religion and respect for other faiths. Observers from other churches sit in.",
+        "source": "src-encyc-vatican2",
+        "consequence": false
       },
       {
         "span": "1965-12-08",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Pope Paul VI concludes the council, which transformed Catholic liturgy, ecumenical dialogue, and church relations with global society.",
+        "action": "numbers.counter { value: 16, unit: documents, lat: 41.90225, lon: 12.4533 }",
+        "caption": "It closes under Pope Paul VI.",
+        "source": "src-vatican-paul6-1965",
+        "consequence": false
+      },
+      {
+        "span": "1970",
+        "action": "pulse { lat: 15, lon: 0, radius_km: 6500, label: 'Mass in every language' }",
+        "caption": "Catholic worship changes across the world, and so do relations with other churches.",
         "source": "src-vatican-paul6-1965",
         "consequence": true
       }
@@ -172,13 +187,18 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: the two drafted sources (John XXIII's opening address and Paul VI's 1965 speech list) did not support the reforms, so the New Catholic Encyclopedia article was added. 'Twenty-first council' and laity claims dropped. Pin at Vatican City (GeoNames).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:46.225Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

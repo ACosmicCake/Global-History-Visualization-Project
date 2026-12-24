@@ -1,7 +1,7 @@
 {
   "id": "1937-second-sino-japanese-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -105,7 +105,7 @@
   ],
   "reviewer_note": "Sources suggest the conflict may be dated from 1931, while the main war is dated 1937–1945. The end date of 1945 is given only as a year; the Wikidata lead of 9 September 1945 is not confirmed by the sources. Casualty figures are as stated (up to 300,000 at Nanjing; some 15 million overall).. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, history.ox.ac.uk; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:49:56.498Z",
   "changelog": [
     {
@@ -117,24 +117,51 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1937",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "A conflict between China and Japan that began in earnest with a clash at the Marco Polo Bridge on July 7, 1937, after Japan's expanding influence in China…",
-        "source": "src-ref1"
+        "span": "1931",
+        "action": "region.fill { lat: 44.5, lon: 125.5, radius_km: 550, label: 'Manchuria, 1931' }",
+        "caption": "Japan has held Manchuria since 1931 and keeps pushing into China.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1937-07-07",
+        "action": "marker.pin { at: [39.85, 116.21], label: 'Marco Polo Bridge' }",
+        "caption": "A clash at a bridge near Beijing turns into open war.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1937-12",
+        "action": "route.draw { points: [31.23, 121.47, 32.06, 118.8], labels: [Shanghai, Nanjing], alt: 0.16 }",
+        "caption": "Japan’s army advances quickly. In Nanjing it massacres the people of the city.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1941",
+        "action": "polity.show { names: [Republic of China, Empire of Japan], as_of: 1941, keep: 0 }",
+        "caption": "Then neither side can win, and the war drags on.",
+        "source": "src-ref2",
+        "consequence": false
       },
       {
         "span": "1945",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It involved rapid Japanese conquests, including the Nanjing Massacre, then stalemate, and ended with Japan's defeat in 1945.",
-        "source": "src-ref1",
+        "action": "numbers.counter { value: 15000000, prefix: about, unit: Chinese dead, lat: 33, lon: 112, alt: 1.1 }",
+        "caption": "It ends only with Japan’s defeat in 1945.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

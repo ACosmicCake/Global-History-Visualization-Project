@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1958-jet-age-air-travel",
@@ -143,20 +143,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1958",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "In 1958, the Boeing 707 entered commercial service on transatlantic routes between New York and Europe.",
-        "source": "src-hung-2020"
+        "span": "1952-05-02",
+        "action": "route.draw { points: [51.47, -0.45, 41.8, 12.25, 30.12, 31.4, 0.04, 32.44, -26.13, 28.24], labels: [London, Rome, Cairo, Entebbe, Johannesburg] }",
+        "caption": "The British Comet carries the first paying passengers by jet. Crashes soon ground it.",
+        "source": "src-wiki-comet",
+        "consequence": false
       },
       {
-        "span": "1959",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Transatlantic passenger shipping declined rapidly as travelers switched to commercial jetliners, shifting ocean liners toward cruise vacations.",
+        "span": "1958-10-04",
+        "action": "route.draw { points: [51.47, -0.45, 40.63983, -73.77874], labels: [London, 'New York'] }",
+        "caption": "An improved Comet opens the first regular jet service across the Atlantic.",
+        "source": "src-wiki-comet",
+        "consequence": false
+      },
+      {
+        "span": "1958-10-26",
+        "action": "route.draw { points: [40.63983, -73.77874, 48.97, 2.44], labels: ['New York', Paris] }",
+        "caption": "Within weeks Pan American flies the larger Boeing 707 to Paris.",
+        "source": "src-hung-2020",
+        "consequence": false
+      },
+      {
+        "span": "1965",
+        "action": "scene.dim { level: 0.7, lat: 45, lon: -35, alt: 1.3 }",
+        "caption": "The great ocean liners lose their passengers and turn to cruises.",
         "source": "src-hung-2020",
         "consequence": true
       }
@@ -164,13 +179,18 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: the two drafted sources only mention the 707 in passing, so the de Havilland Comet Good Article (pinned oldid) was added for the 1952 and 1958 milestones. Speed and \"democratizing\" claims dropped. Idlewild (JFK) pin from GeoNames; the 1958 services ran from New York.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:11.618Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1968-green-revolution-india",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure: the pin. The programme was national; Punjab is chosen because the ICAR interview calls the result the \"Punjab Miracle\". The sources disagree on the baseline (10 vs 12.3 million tonnes) and on the year of the seed import, so only Borlaug’s dated series is used.",
   "author": "historian-agent:o-s70",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:10:26.932Z",
   "changelog": [
     {
@@ -134,24 +134,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1966",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "In the mid-1960s India launched a high-yielding varieties programme built on Mexican semi-dwarf wheat bred by Norman Borlaug.",
-        "source": "src-nobel-borlaug"
+        "span": "1965",
+        "action": "flow.arcs { from: [27.48, -109.93], to: [30.91667, 75.41667], labels: ['Short, strong wheat'] }",
+        "caption": "In Mexico Norman Borlaug has bred a short wheat that bears heavy ears. India brings in the seed.",
+        "source": "src-nobel-borlaug",
+        "consequence": false
+      },
+      {
+        "span": "1968",
+        "action": "chart.bars { labels: ['1965', '1968', '1970'], values: [12.3, 16.5, 20], unit: million tons of wheat in India, lat: 30.91667, lon: 75.41667 }",
+        "caption": "Harvests leap.",
+        "source": "src-nobel-borlaug",
+        "consequence": false
       },
       {
         "span": "1970",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "An Indian scientist says the result in Punjab was called a miracle.",
-        "source": "src-nobel-borlaug",
+        "action": "region.fill { lat: 30.9, lon: 75.4, radius_km: 180, label: 'Punjab' }",
+        "caption": "In Punjab people speak of a miracle.",
+        "source": "src-icar-swaminathan",
         "consequence": true
       }
     ],

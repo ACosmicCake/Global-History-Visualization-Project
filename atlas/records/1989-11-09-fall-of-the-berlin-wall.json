@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1989-11-09-fall-of-the-berlin-wall",
@@ -120,23 +120,38 @@
   ],
   "reviewer_note": "Least sure of the pin: it is the Bornholmer Straße crossing, the first to open per both pages, not the whole Wall. The government page gives 23:30 for its opening; no other time was checked.",
   "author": "historian-agent:o-s42",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1989-11-09",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On the evening of 9 November 1989, Politburo member Günter Schabowski announced new East German travel rules at a press conference.",
-        "source": "src-revolution89-wall"
+        "span": "1989-11-09T18:53",
+        "action": "marker.pin { at: [52.512, 13.387], label: 'Press conference' }",
+        "caption": "Günter Schabowski reads out new travel rules for East Germans. By mistake he says that they apply at once.",
+        "source": "src-revolution89-wall",
+        "consequence": false
       },
       {
-        "span": "1989",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Bornholmer Straße opened first, and shortly after midnight all crossings were open.",
+        "span": "1989-11-09T21:00",
+        "action": "sites.show { at: [52.5547, 13.3986, 52.5077, 13.3904, 52.5046, 13.442], labels: ['Bornholmer Straße', 'Checkpoint Charlie', Oberbaumbrücke], alt: 0.12 }",
+        "caption": "Crowds press against the crossings in the Berlin Wall.",
         "source": "src-revolution89-wall",
+        "consequence": false
+      },
+      {
+        "span": "1989-11-09T23:30",
+        "action": "marker.pin { at: [52.55472222, 13.39861111], label: 'Bornholmer Straße' }",
+        "caption": "Here the guards give in first and open the gate.",
+        "source": "src-bundesregierung-9nov",
+        "consequence": false
+      },
+      {
+        "span": "1989-11-10",
+        "action": "pulse { lat: 52.5163, lon: 13.3777, radius_km: 25, label: 'Shortly after midnight' }",
+        "caption": "Soon all crossings are open.",
+        "source": "src-bundesregierung-9nov",
         "consequence": true
       }
     ],
@@ -153,6 +168,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

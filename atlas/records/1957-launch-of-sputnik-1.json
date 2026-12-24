@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1957-launch-of-sputnik-1",
@@ -118,22 +118,30 @@
   ],
   "reviewer_note": "Least sure of: coordinate is the cosmodrome centroid, not the launch pad; ESA page opened but its date wording was not confirmed.",
   "author": "historian-agent:o-s57",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1957-10-04",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "The Soviet Union launched Sputnik 1 from Baikonur in Kazakhstan, the first artificial Earth satellite.",
-        "source": "src-state-sputnik"
+        "action": "marker.pin { at: [45.9178932, 63.4083721], label: 'Baikonur, 4 October 1957' }",
+        "caption": "A rocket rises from the steppe of Kazakhstan. It carries a small metal ball with a radio.",
+        "source": "src-esa-sputnik",
+        "consequence": false
+      },
+      {
+        "span": "1957-10-05",
+        "action": "route.draw { points: [45.9, 63.4, 60, 110, 50, 170, 10, -160, -40, -120, -64, -40, -30, 20, 20, 50, 45.9, 63.4], labels: ['', '', '', '', 'Sputnik 1 in orbit', '', '', '', ''], alt: 2 }",
+        "caption": "For the first time something made by people circles the Earth.",
+        "source": "src-esa-sputnik",
+        "consequence": false
       },
       {
         "span": "1958",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "US policymakers, fearing they had fallen behind, accelerated space and weapons programs.",
+        "action": "marker.pin { at: [38.89, -77.04], label: 'Washington' }",
+        "caption": "Leaders in Washington fear that they have fallen behind. They speed up their programmes for space and weapons.",
         "source": "src-state-sputnik",
         "consequence": true
       }
@@ -150,6 +158,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }
