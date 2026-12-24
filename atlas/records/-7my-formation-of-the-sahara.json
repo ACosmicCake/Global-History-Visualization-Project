@@ -1,11 +1,11 @@
 {
   "id": "-7my-formation-of-the-sahara",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Formation of the Sahara desert",
   "summary": "During the Tortonian stage of the Late Miocene, about seven to eleven million years ago, the shrinkage of the ancient Tethys Sea weakened the African summer monsoon. This triggered progressive aridification across North Africa, initiating the formation of the modern Sahara desert. The transition created the largest hot desert on Earth, profoundly altering regional atmospheric circulation and continental ecosystems.",
@@ -130,21 +130,29 @@
   ],
   "reviewer_note": "Least sure of the exact onset date: climate models identify Tortonian Tethys shrinkage (~7–11 Ma), while eolian dune deposits in Chad confirm desert conditions by ~7 Ma.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-11000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "During the Tortonian stage of the Late Miocene, about seven to eleven million years ago, the shrinkage of the ancient Tethys Sea weakened the African summer monsoon.",
-        "source": "src-nature-zhang2014"
+        "span": "c. 11 million years ago",
+        "action": "pulse { lat: 36, lon: 25, radius_km: 1800, label: 'The Tethys Sea shrinks' }",
+        "caption": "A great sea north of Africa is shrinking.",
+        "source": "src-nature-zhang2014",
+        "consequence": false
       },
       {
-        "span": "-7000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The transition created the largest hot desert on Earth, profoundly altering regional atmospheric circulation and continental ecosystems.",
+        "span": "c. 9 million years ago",
+        "action": "flow.arcs { from: [2, 5], to: [15, 10], labels: ['The summer monsoon weakens'] }",
+        "caption": "With less warm water to the north, the African summer monsoon grows weaker.",
         "source": "src-nature-zhang2014",
+        "consequence": false
+      },
+      {
+        "span": "c. 7 million years ago",
+        "action": "region.fill { lat: 23.08, lon: 12.61, radius_km: 2000, label: 'Sahara' }",
+        "caption": "North Africa dries out step by step. The largest hot desert on Earth begins to form.",
+        "source": "src-sciencedaily-sahara",
         "consequence": true
       }
     ],
@@ -156,6 +164,11 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

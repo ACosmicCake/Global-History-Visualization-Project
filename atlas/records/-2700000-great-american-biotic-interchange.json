@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-2700000-great-american-biotic-interchange",
@@ -65,21 +65,42 @@
   "confidence": "established",
   "audience_note": null,
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "c. 2.7 Ma",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "The completed Panamanian land bridge initiates a massive wave of reciprocal mammal migrations between North and South America.",
+        "span": "c. 9 million years ago",
+        "action": "flow.arcs { from: [-5, -65], to: [30, -95], labels: ['Ground sloths'] }",
+        "caption": "North and South America are apart, and their animals have evolved alone. A few cross by sea, ground sloths among them.",
         "source": "src-odea2016",
         "consequence": false
       },
       {
-        "span": "c. 1.8 Ma",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Northern placental mammals diversify across South America as native ungulates and marsupials suffer severe ecological displacement.",
+        "span": "c. 2.7 million years ago",
+        "action": "marker.pin { at: [9, -80], label: 'Isthmus of Panama' }",
+        "caption": "The isthmus joins the two continents, and animals pour across.",
+        "source": "src-odea2016",
+        "consequence": false
+      },
+      {
+        "span": "c. 2.6 million years ago",
+        "action": "flow.arcs { from: [9, -80], to: [35, -100], labels: ['Armadillos, sloths, opossums'] }",
+        "caption": "Armadillos, ground sloths, opossums and porcupines go north.",
+        "source": "src-odea2016",
+        "consequence": false
+      },
+      {
+        "span": "c. 2.5 million years ago",
+        "action": "flow.arcs { from: [9, -80], to: [-20, -60], labels: ['Dogs, cats, bears, horses'] }",
+        "caption": "Dogs, cats, bears, weasels and horses go south.",
+        "source": "src-odea2016",
+        "consequence": false
+      },
+      {
+        "span": "c. 1.8 million years ago",
+        "action": "region.fill { lat: -20, lon: -60, radius_km: 1700, label: 'Northerners take over' }",
+        "caption": "The newcomers diversify in South America, while many of its own hoofed animals and marsupials decline.",
         "source": "src-ucmp-pliocene",
         "consequence": true
       }
@@ -145,13 +166,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: glyptodont, camelid and extinction claims dropped (not on the opened pages); end -1.8 Ma unsourced, so the record now marks the onset. Pin set to the GeoNames isthmus centroid (9.0, -80.0) cited. Rated below the parent Panama closure record.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:19.768Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

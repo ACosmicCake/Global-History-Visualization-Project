@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0200-talmud",
@@ -131,21 +131,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "0200",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "Rabbi Judah ha-Nasi compiles and redacts the Mishnah at Sepphoris in Galilee.",
+        "action": "marker.pin { at: [32.753155, 35.278875], label: 'Sepphoris' }",
+        "caption": "Rabbi Judah ha-Nasi gathers the spoken law of the Jews into one code of six parts, the Mishnah.",
+        "source": "src-encyc-mishnah",
+        "consequence": false
+      },
+      {
+        "span": "0250",
+        "action": "flow.arcs { from: [32.753155, 35.278875], to: [33.4, 43.7, 32, 44.6], labels: ['Pumbedita, Nehardea', Sura] }",
+        "caption": "Schools in Palestine and Babylonia adopt it at once and argue over every line for three hundred years.",
         "source": "src-jewishencyc-talmud",
         "consequence": false
       },
       {
-        "span": "0600",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Centuries of rabbinic analysis across Palestine and Babylonia yield the Talmuds, establishing the legal foundation of rabbinic Judaism.",
+        "span": "0400",
+        "action": "marker.pin { at: [32.7922, 35.5312], label: 'Jerusalem Talmud' }",
+        "caption": "The debates of Palestine are collected first.",
+        "source": "src-jewishencyc-talmud",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "marker.pin { at: [32, 44.6], label: 'Babylonian Talmud' }",
+        "caption": "The larger Babylonian Talmud becomes the core of Jewish study and law.",
         "source": "src-encyc-mishnah",
         "consequence": true
       }
@@ -153,13 +167,18 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: end moved from 600 to c. 500, the close of the amoraic period per the Jewish Encyclopedia. Summary rewritten from the New Catholic Encyclopedia and Jewish Encyclopedia pages. Sepphoris pin: the Jewish Encyclopedia says the Mishnah was redacted there.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:36:45.981Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

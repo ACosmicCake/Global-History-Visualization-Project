@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0711-reconquista-and-fall-of-granada",
@@ -170,7 +170,7 @@
   ],
   "reviewer_note": "Reconquista is a later label, and historians debate when these wars became religiously motivated. The pin is Granada, site of the final surrender.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:44:21.475Z",
   "changelog": [
     {
@@ -182,24 +182,51 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "711",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Muslim forces conquered Visigothic Spain from 711.",
-        "source": "src-fordham-conqspain"
+        "span": "0711",
+        "action": "flow.arcs { from: [35.8, -5.5], to: [39.86, -4.02], labels: [Toledo] }",
+        "caption": "Muslim armies cross from Africa and conquer the kingdom of the Visigoths.",
+        "source": "src-whe-reconquista",
+        "consequence": false
       },
       {
-        "span": "1492",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It fell to Isabella of Castile and Ferdinand of Aragon on 2 January 1492, ending what World History Encyclopedia calls a 770-year military effort.",
-        "source": "src-fordham-conqspain",
+        "span": "1250",
+        "action": "flow.arcs { from: [42.6, -5.57], to: [39.86, -4.02, 37.39, -5.98], labels: ['', ''] }",
+        "caption": "Over five centuries Christian kingdoms push south.",
+        "source": "src-whe-reconquista",
+        "consequence": false
+      },
+      {
+        "span": "1251",
+        "action": "region.fill { lat: 37.1, lon: -3.6, radius_km: 120, label: 'Granada' }",
+        "caption": "By the middle of the 13th century only Granada is left in Muslim hands.",
+        "source": "src-whe-reconquista",
+        "consequence": false
+      },
+      {
+        "span": "1492-01-02",
+        "action": "marker.pin { at: [37.18817, -3.60667], label: '2 January 1492' }",
+        "caption": "Granada surrenders to Isabella of Castile and Ferdinand of Aragon.",
+        "source": "src-unesco-granada",
+        "consequence": false
+      },
+      {
+        "span": "1492-03-31",
+        "action": "flow.arcs { from: [37.19, -3.61], to: [38.72, -9.14, 34.03, -5, 41.01, 28.95], labels: ['Jews expelled', '', ''] }",
+        "caption": "That spring they order all Jews out of Spain. Later the Moors too must convert or leave.",
+        "source": "src-loc-decree",
         "consequence": true
       }
     ],

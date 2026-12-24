@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0330-christianity-in-aksum",
@@ -126,30 +126,50 @@
   ],
   "reviewer_note": "Least sure of the date: sources place the conversion anywhere from the mid-330s to the 340s, and Butts treats the Frumentius story as a late outside narrative; the span given is Ezana's reign, not a pinned event date.",
   "author": "historian-agent:o-s5",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:43:26.038Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "330",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "During the reign of King Ezana (about 330–360), the Kingdom of Aksum in northern Ethiopia adopted Christianity, one of the earliest states to do so.",
-        "source": "src-butts2025"
+        "span": "0325",
+        "action": "marker.pin { at: [14.1302, 38.7186], label: 'Aksum' }",
+        "caption": "Aksum in northern Ethiopia is a kingdom with its own coins and inscriptions.",
+        "source": "src-unesco-15",
+        "consequence": false
       },
       {
-        "span": "360",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Tradition credits Frumentius, a Syrian Christian who tutored Ezana and became bishop; the exact date is debated.",
+        "span": "0330",
+        "action": "flow.arcs { from: [33.27, 35.19], to: [14.1302, 38.7186], labels: ['Frumentius'] }",
+        "caption": "Tradition credits a Syrian Christian, Frumentius, who teaches the young king Ezana and becomes bishop.",
+        "source": "src-ebsco-ezana",
+        "consequence": false
+      },
+      {
+        "span": "0345",
+        "action": "marker.pin { at: [14.1302, 38.7186], label: 'New signs on the coins' }",
+        "caption": "King Ezana turns Christian. His coins and later inscriptions show the change.",
+        "source": "src-butts2025",
+        "consequence": false
+      },
+      {
+        "span": "0360",
+        "action": "pulse { lat: 14.1302, lon: 38.7186, radius_km: 500, label: 'One of the first Christian states' }",
+        "caption": "Few states in the world adopted Christianity earlier. The exact year is still debated.",
         "source": "src-butts2025",
         "consequence": true
       }

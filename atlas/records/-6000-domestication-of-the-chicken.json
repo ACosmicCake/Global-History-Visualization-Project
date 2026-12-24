@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-6000-domestication-of-the-chicken",
@@ -84,21 +84,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "c. 1650 BCE",
-        "action": "pulse { radius_km: 250 }",
-        "caption": "Wild red junglefowl were attracted to early rice cultivation at sites like Ban Non Wat, establishing domestic lineages.",
+        "span": "-1700",
+        "action": "region.fill { lat: 20, lon: 100, radius_km: 700, label: 'Red junglefowl' }",
+        "caption": "A wild bird lives in the forests of southwestern China, Thailand and Myanmar.",
+        "source": "src-wang2020",
+        "consequence": false
+      },
+      {
+        "span": "-1650",
+        "action": "marker.pin { at: [15.2744, 102.2689], label: 'Ban Non Wat' }",
+        "caption": "Stored rice and millet draw it to the villages. The first certain chicken bones come from Ban Non Wat in Thailand.",
         "source": "src-peters2022",
         "consequence": false
       },
       {
-        "span": "c. 800 BCE",
-        "action": "region.fill { radius_km: 2000 }",
-        "caption": "Domestic chickens spread across Asia, Africa, and the Mediterranean, becoming the world's most widespread domestic bird.",
+        "span": "-1100",
+        "action": "flow.arcs { from: [15.27, 102.27], to: [34, 112, 24, 80, 33, 44], labels: [China, 'South Asia', Mesopotamia] }",
+        "caption": "By the end of the second millennium BCE people keep chickens in much of Asia.",
+        "source": "src-peters2022",
+        "consequence": false
+      },
+      {
+        "span": "-0800",
+        "action": "flow.arcs { from: [33, 44], to: [40, 15], labels: ['Mediterranean'] }",
+        "caption": "They reach the Mediterranean by about 800 BCE. No domestic animal is more numerous today.",
         "source": "src-peters2022",
         "consequence": true
       }
@@ -154,13 +168,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: dates reset to the archaeological evidence (c. 1650 BCE start, c. 800 BCE spread to the Mediterranean); the record id keeps its queue form. Summary rewritten from Peters et al. 2022 and Wang et al. 2020.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:22.050Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

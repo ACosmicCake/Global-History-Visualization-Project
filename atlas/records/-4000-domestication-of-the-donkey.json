@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-4000-domestication-of-the-donkey",
@@ -86,21 +86,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "c. 4000 BCE",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "African pastoralists domesticated the wild ass in northeastern Africa as drying conditions spread across the Sahara.",
+        "span": "-4000",
+        "action": "region.fill { lat: 20, lon: 32, radius_km: 700, label: 'African wild ass' }",
+        "caption": "As the Sahara dries, herders in northeast Africa tame the wild ass. It can carry loads through dry country.",
         "source": "src-rossel2008",
         "consequence": false
       },
       {
-        "span": "c. 3000 BCE",
-        "action": "region.fill { radius_km: 1200 }",
-        "caption": "Donkeys became essential pack animals across Egyptian mortuary complexes and ancient Near Eastern caravan trade routes.",
+        "span": "-3000",
+        "action": "marker.pin { at: [26.1852, 31.9189], label: 'Abydos' }",
+        "caption": "Ten donkeys are buried beside a royal tomb at Abydos. Their bones are worn from carrying loads.",
+        "source": "src-rossel2008",
+        "consequence": false
+      },
+      {
+        "span": "-2900",
+        "action": "route.draw { points: [30.8, 31.3, 29.85, 31.25, 26.18, 31.92], labels: ['Nile delta', Memphis, Abydos] }",
+        "caption": "Donkeys help the young Egyptian state to move food in bulk.",
+        "source": "src-rossel2008",
+        "consequence": false
+      },
+      {
+        "span": "-2000",
+        "action": "flow.arcs { from: [26.2, 31.9], to: [36, 43, 39, 35], labels: ['Near East', ''] }",
+        "caption": "Donkey caravans follow on the trade routes of the Near East.",
         "source": "src-rossel2008",
         "consequence": true
       }
@@ -170,13 +184,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: \"humanity's first dedicated pack animal\" and caravan-trade claims dropped (not on the opened pages); summary rewritten from Rossel et al. 2008 and Wang et al. 2022. Abydos pin from Wikidata.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:22.940Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

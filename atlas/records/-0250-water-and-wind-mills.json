@@ -1,7 +1,7 @@
 {
   "id": "-0250-water-and-wind-mills",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -170,24 +170,51 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "-249",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The earliest water-powered devices date from about the mid-3rd century BCE in the Mediterranean world, with the horizontal waterwheel thought to come from Byzantium and the vertical from…",
-        "source": "src-mills-roman"
+        "span": "-0250",
+        "action": "sites.show { at: [41.01, 28.95, 31.1992, 29.8952], labels: ['Byzantium: flat wheel', 'Alexandria: upright wheel'] }",
+        "caption": "In the eastern Mediterranean people first let a river do the work.",
+        "source": "src-mills-roman",
+        "consequence": false
       },
       {
-        "span": "1200",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Windmills followed: the first written English references date from the 1180s, and timber post mills spread widely.",
+        "span": "-0070",
+        "action": "marker.pin { at: [40.65, 35.83], label: 'Pontus' }",
+        "caption": "The writer Strabo mentions a watermill in Pontus on the Black Sea.",
         "source": "src-mills-roman",
+        "consequence": false
+      },
+      {
+        "span": "1086",
+        "action": "numbers.counter { value: 6000, prefix: over, unit: mills in England, lat: 52.5, lon: -1.2 }",
+        "caption": "The Domesday Book of 1086 counts them.",
+        "source": "src-mills-early",
+        "consequence": false
+      },
+      {
+        "span": "1185",
+        "action": "region.fill { lat: 52.8, lon: 0.2, radius_km: 220, label: 'First windmills in England' }",
+        "caption": "Records of windmills start in the 1180s. Wooden post mills spread widely.",
+        "source": "src-mills-medieval",
+        "consequence": false
+      },
+      {
+        "span": "1250",
+        "action": "region.fill { lat: 49, lon: 4, radius_km: 900, label: 'Power without muscles' }",
+        "caption": "Water and wind help medieval Europe grow beyond what the Romans had reached.",
+        "source": "src-uh-three-field-mills",
         "consequence": true
       }
     ],

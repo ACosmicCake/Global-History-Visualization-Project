@@ -1,7 +1,7 @@
 {
   "id": "0284-diocletian-and-the-tetrarchy",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -164,24 +164,51 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "284",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Proclaimed emperor at Nicomedia on 20 November 284, Diocletian shared power with Maximian as co-augustus from 286, and in 293 each took a junior caesar, Galerius and Constantius…",
-        "source": "src-livius-diocletian"
+        "span": "0284-11-20",
+        "action": "marker.pin { at: [40.7721, 29.9506], label: 'Nicomedia' }",
+        "caption": "Soldiers proclaim Diocletian emperor. One man, he decides, cannot hold the empire alone.",
+        "source": "src-livius-diocletian",
+        "consequence": false
       },
       {
-        "span": "313",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He grouped the provinces into twelve dioceses, set capitals nearer the frontiers, issued a maximum-prices edict in 301 and began persecuting Christians in 303.",
+        "span": "0293",
+        "action": "sites.show { at: [40.77, 29.95, 45.46, 9.19, 44.97, 19.61, 49.75, 6.64], labels: [Diocletian, Maximian, Galerius, Constantius] }",
+        "caption": "By 293 four men rule it, two senior emperors and two juniors, from capitals close to the frontiers.",
+        "source": "src-livius-tetrarchy",
+        "consequence": false
+      },
+      {
+        "span": "0301",
+        "action": "numbers.counter { value: 12, unit: 'dioceses, new groups of provinces', lat: 42, lon: 18, alt: 1.2 }",
+        "caption": "He redraws the provinces and in 301 sets a maximum price for goods.",
         "source": "src-livius-diocletian",
+        "consequence": false
+      },
+      {
+        "span": "0303",
+        "action": "pulse { lat: 40.7721, lon: 29.9506, radius_km: 900, label: 'Persecution' }",
+        "caption": "In 303 he begins to persecute the Christians.",
+        "source": "src-livius-diocletian",
+        "consequence": false
+      },
+      {
+        "span": "0305-05-01",
+        "action": "marker.pin { at: [43.51, 16.44], label: 'Retirement, 305' }",
+        "caption": "He is the first Roman emperor to step down of his own will. By 313 the rule of four has collapsed.",
+        "source": "src-livius-tetrarchy",
         "consequence": true
       }
     ],

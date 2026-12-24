@@ -1,7 +1,7 @@
 {
   "id": "0313-edict-of-milan",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -117,30 +117,50 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: removed 'met near Mediolanum' and 'free worship', not on the pages opened. Fordham gives the text of the 311/313 edicts of toleration and a note on the 'genuineness of the Edict of Milan'; ASU (a course document) gives the February agreement and June proclamation. Whether it was one edict is disputed, and the record avoids deciding. Pin is Milan, the agreement site.",
   "author": "historian-agent:haiku-i",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:25.428Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "313",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Edict of Milan was the outcome of a political agreement concluded in Milan between the Roman emperors Constantine I and Licinius in February 313, according to an…",
-        "source": "src-fordham"
+        "span": "0305",
+        "action": "polity.show { names: [Roman Empire], as_of: 300, label: 'Roman Empire', keep: 0 }",
+        "caption": "Christians in the empire have been persecuted, and their property has been taken.",
+        "source": "src-fordham",
+        "consequence": false
       },
       {
-        "span": "313",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The proclamation, made for the East by Licinius in June 313, established religious toleration for Christians.",
+        "span": "0313-02",
+        "action": "marker.pin { at: [45.46427, 9.18951], label: 'Milan, February 313' }",
+        "caption": "The emperors Constantine and Licinius meet in Milan and agree on tolerance.",
+        "source": "src-asu",
+        "consequence": false
+      },
+      {
+        "span": "0313-06",
+        "action": "flow.arcs { from: [45.46427, 9.18951], to: [40.7721, 29.9506], labels: ['Proclaimed in the East'] }",
+        "caption": "Licinius proclaims it in the East. Everyone may follow the religion of their choice.",
+        "source": "src-asu",
+        "consequence": false
+      },
+      {
+        "span": "0313-07",
+        "action": "pulse { lat: 40.7721, lon: 29.9506, radius_km: 900, label: 'Churches given back' }",
+        "caption": "Places taken from the Christians must be returned to them without payment.",
         "source": "src-fordham",
         "consequence": true
       }

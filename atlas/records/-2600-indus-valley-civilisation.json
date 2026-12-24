@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-2600-indus-valley-civilisation",
@@ -165,7 +165,7 @@
   ],
   "reviewer_note": "Mature-phase dates differ by source (Durham/VIVA 2600-1900 BCE; UNESCO 2,500-1,500 BC; World History Encyclopedia not cited gives 2800). Pin is Mohenjo-daro as proxy for the whole civilisation.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:40.622Z",
   "changelog": [
     {
@@ -177,23 +177,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-2599",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Indus (Harappan) civilisation reached its peak between 2600 and 1900 BCE, with sites across modern Pakistan and north-west India; about 1500 settlements are known.",
-        "source": "src-durham"
+        "span": "-2600",
+        "action": "sites.show { at: [27.3221, 68.137, 30.63, 72.86, 23.89, 70.21, 22.52, 72.25], labels: ['Mohenjo-daro', Harappa, Dholavira, Lothal] }",
+        "caption": "Planned cities rise along the Indus and beyond.",
+        "source": "src-durham",
+        "consequence": false
       },
       {
-        "span": "-1899",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Its script remains unread, so its own voice is lost.",
+        "span": "-2400",
+        "action": "numbers.counter { value: 1500, prefix: about, unit: settlements known, lat: 27.5, lon: 71 }",
+        "caption": "They belong to one culture, spread over today’s Pakistan and northwest India and linked by trade.",
+        "source": "src-unesco-maps",
+        "consequence": false
+      },
+      {
+        "span": "-2200",
+        "action": "marker.pin { at: [27.3221, 68.137], label: 'Mohenjo-daro' }",
+        "caption": "Its people leave short texts on seals. Nobody can read them, so their own voice is lost.",
+        "source": "src-durham",
+        "consequence": false
+      },
+      {
+        "span": "-1900",
+        "action": "pulse { lat: 27.3, lon: 69, radius_km: 600, label: 'The cities fade' }",
+        "caption": "After about 1900 BCE the great cities decline.",
         "source": "src-durham",
         "consequence": true
       }

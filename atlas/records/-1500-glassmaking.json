@@ -1,7 +1,7 @@
 {
   "id": "-1500-glassmaking",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -154,23 +154,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-1399",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Glass seems to have been discovered in Mesopotamia, growing out of vitreous glazes and faience; the first all-glass objects, mostly beads, date from around 2500 BCE.",
-        "source": "src-enc-glassmaking"
+        "span": "-2499",
+        "action": "region.fill { lat: 34, lon: 43, radius_km: 400, label: 'Mesopotamia: glass beads' }",
+        "caption": "Craftsmen who glaze pottery and beads find that the glaze can stand alone. The first things made all of glass are beads.",
+        "source": "src-enc-glassmaking",
+        "consequence": false
       },
       {
-        "span": "0",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The first glass vessels were probably made in the Hurrian kingdom of Mitanni in northern Mesopotamia; the oldest securely dated pieces, from Nuzi, and Egyptian glass are about…",
+        "span": "-1400",
+        "action": "marker.pin { at: [35.3, 44.25], label: Nuzi }",
+        "caption": "The first glass vessels are probably made in the kingdom of Mitanni. The oldest that are firmly dated come from Nuzi.",
+        "source": "src-ktb-ancient-glass",
+        "consequence": false
+      },
+      {
+        "span": "-1350",
+        "action": "flow.arcs { from: [35.3, 44.25], to: [27.65, 30.9, 37.7, 22.75], labels: [Egypt, 'Aegean'] }",
+        "caption": "The craft spreads among the great powers of the Late Bronze Age, and nearly dies when they fall.",
+        "source": "src-ktb-ancient-glass",
+        "consequence": false
+      },
+      {
+        "span": "-0050",
+        "action": "marker.pin { at: [33.56, 35.37], label: 'Phoenicia: blown glass' }",
+        "caption": "Shortly before the turn of the era someone learns to blow glass. The Phoenicians get the credit, and it spreads quickly.",
         "source": "src-enc-glassmaking",
         "consequence": true
       }

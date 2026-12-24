@@ -1,7 +1,7 @@
 {
   "id": "0552-buddhism-transmission-to-japan",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -120,31 +120,44 @@
   ],
   "reviewer_note": "552 is a traditional date; both sources flag 538 as an alternative. Pin is the Asuka area as named by the heritage committee, not a single temple. Neither page names the Japanese court.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:41.149Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "552",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Traditionally dated to 552 CE, Buddhism reached Japan from the Korean kingdom of Baekje, though some sources give 538 instead.",
-        "source": "src-whe-asuka"
+        "span": "0538",
+        "action": "flow.arcs { from: [36.28, 126.92], to: [34.471, 135.8209], labels: ['From Baekje'] }",
+        "caption": "The Korean kingdom of Baekje brings Buddhism to the court of Japan. Some sources say 538, and tradition says 552.",
+        "source": "src-whe-asuka",
+        "consequence": false
       },
       {
-        "span": "552",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Asuka area is described as the cradle of Buddhism in Japan, where the first nunnery and other Buddhist institutions were founded.",
-        "source": "src-whe-asuka",
+        "span": "0590",
+        "action": "marker.pin { at: [34.471043, 135.820884], label: 'Asuka' }",
+        "caption": "In Asuka the first nunnery and other Buddhist houses are founded.",
+        "source": "src-asuka-heritage",
+        "consequence": false
+      },
+      {
+        "span": "0600",
+        "action": "pulse { lat: 34.471, lon: 135.8209, radius_km: 250, label: 'Cradle of Buddhism' }",
+        "caption": "The area is called the cradle of Buddhism in Japan.",
+        "source": "src-asuka-heritage",
         "consequence": true
       }
     ],

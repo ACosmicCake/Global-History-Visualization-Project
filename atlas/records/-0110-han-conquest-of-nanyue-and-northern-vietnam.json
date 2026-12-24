@@ -1,7 +1,7 @@
 {
   "id": "-0110-han-conquest-of-nanyue-and-northern-vietnam",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -123,31 +123,51 @@
   ],
   "reviewer_note": "Least sure of the pin and the commandery detail. Opened sources confirm the 111 BCE conquest and the Jiaozhi circuit but not the exact list of commanderies (the Cambridge chapter names Jiaozhi, Jiuzhen and Rinan, with Jiuzhen and Rinan south of the delta); the pin is a regional centre at Hanoi, not a battle site, and the fall of Panyu (Guangzhou) was not confirmed in an opened source.",
   "author": "historian-agent:o-s6",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:55:48.709Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-110",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "In 111 BCE the armies of Han emperor Wudi destroyed Nanyue, the southern kingdom founded by the former Qin official Zhao Tuo, and absorbed its lands.",
-        "source": "src-columbia-afe"
+        "span": "-0202",
+        "action": "marker.pin { at: [23.13, 113.26], label: 'Nanyue' }",
+        "caption": "Zhao Tuo, once an official of the Qin, has founded a kingdom of his own in the far south.",
+        "source": "src-columbia-afe",
+        "consequence": false
       },
       {
-        "span": "-110",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "This brought parts of northern Vietnam under Chinese rule for the first time; the Red River region was organized within the Han circuit of Jiaozhi, opening a long…",
+        "span": "-0110",
+        "action": "flow.arcs { from: [34.26, 108.93], to: [23.13, 113.26, 21.0245, 105.84117], labels: ['Nanyue', 'Red River'] }",
+        "caption": "In 111 BCE Emperor Wu of Han sends his armies south and destroys it.",
+        "source": "src-cambridge-annan",
+        "consequence": false
+      },
+      {
+        "span": "-0109",
+        "action": "polity.show { names: [Han Dynasty], as_of: -100, label: 'Han China', keep: 0 }",
+        "caption": "Northern Vietnam comes under Chinese rule for the first time. The Red River lands belong to a circuit called Jiaozhi.",
         "source": "src-columbia-afe",
+        "consequence": false
+      },
+      {
+        "span": "0938",
+        "action": "marker.pin { at: [21.0245, 105.84117], label: 'Red River Delta' }",
+        "caption": "A long age of Chinese administration has begun.",
+        "source": "src-cambridge-annan",
         "consequence": true
       }
     ],

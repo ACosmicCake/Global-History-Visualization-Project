@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s40",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "1071-battle-of-manzikert",
   "kind": "event",
   "title": "Battle of Manzikert",
@@ -126,24 +126,44 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1071",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In August 1071 the Seljuk sultan Alp Arslan defeated the Byzantine army of Emperor Romanos IV Diogenes near Manzikert, and Romanos was captured.",
-        "source": "src-whe-manzikert"
+        "span": "1071-06",
+        "action": "flow.arcs { from: [41.01, 28.95], to: [39.1475, 42.545], labels: ['Emperor Romanos IV'] }",
+        "caption": "The Byzantine emperor marches east to stop the Seljuk Turks.",
+        "source": "src-ebsco-manzikert",
+        "consequence": false
       },
       {
-        "span": "1071",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "One encyclopedia says the defeat opened Asia Minor to Turkish occupation; another stresses the civil war that followed.",
+        "span": "1071-08-26",
+        "action": "marker.pin { at: [39.1475, 42.545], label: 'Manzikert, August 1071' }",
+        "caption": "Sultan Alp Arslan defeats him and takes him prisoner. Turkish troops on the emperor’s side have changed over.",
         "source": "src-whe-manzikert",
+        "consequence": false
+      },
+      {
+        "span": "1072",
+        "action": "marker.pin { at: [41.01384, 28.94966], label: 'Constantinople' }",
+        "caption": "He is set free for a ransom. At home he is deposed and blinded, and civil war follows.",
+        "source": "src-whe-manzikert",
+        "consequence": false
+      },
+      {
+        "span": "1080",
+        "action": "flow.arcs { from: [39.1475, 42.545], to: [37.87, 32.48, 40.43, 29.72], labels: [Konya, Nicaea] }",
+        "caption": "Anatolia lies open, and the Turks move in.",
+        "source": "src-ebsco-manzikert",
         "consequence": true
       }
     ],

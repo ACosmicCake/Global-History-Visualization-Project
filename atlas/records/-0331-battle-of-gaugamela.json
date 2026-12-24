@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0331-battle-of-gaugamela",
@@ -128,7 +128,7 @@
   "reviewer_note": "PROXY PIN: the sources say the site is near Tel Gomel (World History Encyclopedia: \"thought to be\"), in northern Iraq; the pin is an OpenStreetMap node labelled as the Gaugamela battlefield, not a surveyed site, hence a 100 km uncertainty. No coordinate was computed. EBSCO says Darius II in one place at Issus; the Key Figures list names Darius III.",
   "audience_note": null,
   "author": "historian-agent:o-s109",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:01:01.547Z",
   "changelog": [
     {
@@ -140,23 +140,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-330",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "On 1 October 331 BCE Alexander of Macedon defeated the Persian army of Darius III at Gaugamela, also called the Battle of Arbela.",
-        "source": "src-ebsco-gaugamela"
+        "span": "-0331-09",
+        "action": "flow.arcs { from: [31.2, 29.9], to: [36.6247, 43.4378], labels: ['Alexander marches east'] }",
+        "caption": "Alexander of Macedon comes from Egypt into the heart of the Persian empire.",
+        "source": "src-whe-gaugamela",
+        "consequence": false
       },
       {
-        "span": "-330",
-        "action": "pulse { radius_km: 160 }",
-        "caption": "Sources describe Alexander as then holding Babylon, Persepolis and Susa, while Darius was later deposed and killed by his nobles.",
+        "span": "-0331-10-01",
+        "action": "marker.pin { at: [36.6247222, 43.4377778], label: 'Gaugamela, 1 October' }",
+        "caption": "King Darius III waits for him on the plain of Gaugamela.",
+        "source": "src-whe-gaugamela",
+        "consequence": false
+      },
+      {
+        "span": "-0331-10-02",
+        "action": "pulse { lat: 36.6247222, lon: 43.4377778, radius_km: 80, label: 'Darius flees' }",
+        "caption": "Darius flees, and the Persian line breaks.",
+        "source": "src-ebsco-gaugamela",
+        "consequence": false
+      },
+      {
+        "span": "-0330",
+        "action": "route.draw { points: [36.62, 43.44, 32.54, 44.42, 32.19, 48.26, 29.93, 52.89], labels: ['', Babylon, Susa, Persepolis] }",
+        "caption": "Babylon, Susa and Persepolis fall to Alexander. Darius is deposed and killed by his own nobles.",
         "source": "src-ebsco-gaugamela",
         "consequence": true
       }

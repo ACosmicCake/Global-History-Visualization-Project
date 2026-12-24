@@ -1,7 +1,7 @@
 {
   "id": "-0200-concrete",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -141,24 +141,51 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "-299",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Romans used pozzolana, a volcanic ash from Pozzuoli near Vesuvius, with lime to make a durable concrete; with it they built concrete-filled walls (opus caementicium), baths, the Colosseum…",
-        "source": "src-uiuc-concrete"
+        "span": "-0200",
+        "action": "marker.pin { at: [40.82, 14.12], label: 'Pozzuoli' }",
+        "caption": "Romans mix lime with volcanic ash from Pozzuoli near Vesuvius. It sets as hard as stone.",
+        "source": "src-uiuc-concrete",
+        "consequence": false
+      },
+      {
+        "span": "0126",
+        "action": "sites.show { at: [41.8986, 12.4768, 41.8902, 12.4922], labels: [Pantheon, Colosseum], alt: 0.12 }",
+        "caption": "With it they build baths, the Colosseum and the Pantheon, which still stands.",
+        "source": "src-uiuc-concrete",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "scene.dim { level: 0.5, lat: 42, lon: 12, alt: 0.8 }",
+        "caption": "In the Middle Ages the art declines.",
+        "source": "src-uiuc-concrete",
+        "consequence": false
+      },
+      {
+        "span": "1824",
+        "action": "marker.pin { at: [53.8, -1.55], label: 'Portland cement, Leeds' }",
+        "caption": "Joseph Aspdin of Leeds burns limestone with clay and patents Portland cement.",
+        "source": "src-uiuc-concrete",
+        "consequence": false
       },
       {
         "span": "1867",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In 1824 Joseph Aspdin of Leeds patented Portland cement, made by burning chalk or limestone with clay, which led to the reliable, high-strength concretes and mortars now used…",
-        "source": "src-uiuc-concrete",
+        "action": "pulse { lat: 48.86, lon: 2.35, radius_km: 400, label: 'Iron inside' }",
+        "caption": "From 1867 iron bars inside concrete let it carry far more. Today it is used all over the world.",
+        "source": "src-shafe-concrete",
         "consequence": true
       }
     ],

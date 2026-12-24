@@ -1,7 +1,7 @@
 {
   "id": "-0585-babylonian-captivity",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -121,30 +121,50 @@
   ],
   "reviewer_note": "The sources give 597 and 587/586 BCE; the span starts at the first deportation. The pin marks Babylon, where the elite were sent, not the Judean origin. No opened page gave the end of the exile (538 BCE), so the span stops at 587 BCE.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:41.488Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-596",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Nebuchadnezzar II of Babylon besieged Jerusalem and sent its elite citizens to Babylon, an episode known as the Babylonian Captivity.",
-        "source": "src-whe-neb"
+        "span": "-0597",
+        "action": "flow.arcs { from: [32.540833, 44.424167], to: [31.77778, 35.23167], labels: ['Nebuchadnezzar II'] }",
+        "caption": "Nebuchadnezzar of Babylon besieges Jerusalem. A Babylonian chronicle dates its capture to early 597 BCE.",
+        "source": "src-livius-abc5",
+        "consequence": false
       },
       {
-        "span": "-586",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "A Babylonian chronicle dates the capture of the city and its king to early 597 BCE; deportations are dated 597 to 587 BCE, with Jerusalem destroyed in 587/586…",
+        "span": "-0596",
+        "action": "flow.arcs { from: [31.77778, 35.23167], to: [32.540833, 44.424167], labels: ['The first exiles'] }",
+        "caption": "The king and the leading citizens are taken to Babylon.",
+        "source": "src-whe-neb",
+        "consequence": false
+      },
+      {
+        "span": "-0586",
+        "action": "pulse { lat: 31.77778, lon: 35.23167, radius_km: 120, label: 'Jerusalem destroyed' }",
+        "caption": "About ten years later the city itself is destroyed, and more people are deported.",
+        "source": "src-whe-neb",
+        "consequence": false
+      },
+      {
+        "span": "-0585",
+        "action": "marker.pin { at: [32.540833, 44.424167], label: 'Exile in Babylon' }",
+        "caption": "These years are remembered as the Babylonian Captivity.",
         "source": "src-whe-neb",
         "consequence": true
       }

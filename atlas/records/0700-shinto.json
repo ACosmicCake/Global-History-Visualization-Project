@@ -1,7 +1,7 @@
 {
   "id": "0700-shinto",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -159,23 +159,50 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "700",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Shinto is Japan's tradition of venerating kami, spirits of nature and ancestors, at shrines and through ritual; it has no founder, dogma or scripture.",
-        "source": "src-bbc-shinto-history"
+        "span": "0500",
+        "action": "region.fill { lat: 35.5, lon: 136.5, radius_km: 420, label: 'Kami' }",
+        "caption": "In Japan people honour kami, the spirits of nature and of ancestors. There is no founder and no holy book.",
+        "source": "src-bbc-shinto-history",
+        "consequence": false
+      },
+      {
+        "span": "0600",
+        "action": "flow.arcs { from: [36.28, 126.92], to: [34.47, 135.82], labels: ['Buddhism arrives'] }",
+        "caption": "From the 6th century the local cults take in Buddhist and Confucian ideas.",
+        "source": "src-bbc-shinto-history",
+        "consequence": false
+      },
+      {
+        "span": "0700",
+        "action": "marker.pin { at: [34.4569, 136.723], label: 'Ise' }",
+        "caption": "The emperor’s descent from the sun goddess Amaterasu becomes official. Ise is the shrine of the imperial family.",
+        "source": "src-isejingu-about",
+        "consequence": false
+      },
+      {
+        "span": "1868",
+        "action": "marker.pin { at: [35.68, 139.75], label: 'State religion' }",
+        "caption": "The Meiji state separates Shinto from Buddhism and puts it to its own use. Militarist rulers will use it too.",
+        "source": "src-bbc-shinto-history",
+        "consequence": false
       },
       {
         "span": "1946",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In the 7th and 8th centuries the emperor's descent from the sun goddess Amaterasu became official doctrine, with the Ise shrines as the imperial family's shrines.",
+        "action": "pulse { lat: 35.68, lon: 139.75, radius_km: 400, label: '1946' }",
+        "caption": "After the war Shinto is no longer the religion of the state.",
         "source": "src-bbc-shinto-history",
         "consequence": true
       }

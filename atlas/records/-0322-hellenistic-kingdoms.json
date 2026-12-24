@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-0322-hellenistic-kingdoms",
@@ -141,23 +141,43 @@
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-322",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "When Alexander the Great died in 323 BCE, his generals, the Diadochi, met at Babylon, then fought a series of wars over his empire.",
-        "source": "src-whe-hellenistic"
+        "span": "-0323",
+        "action": "marker.pin { at: [32.54197, 44.42083], label: 'Babylon, 323 BCE' }",
+        "caption": "Alexander dies in Babylon. His generals meet there and begin to fight over his empire.",
+        "source": "src-livius-diadochi",
+        "consequence": false
       },
       {
-        "span": "-30",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Centralised kingdoms replaced the city-state model, and Greek rule and new colonies spread Hellenic culture across these lands.",
+        "span": "-0280",
+        "action": "sites.show { at: [40.76, 22.52, 31.2, 29.9, 33.1, 44.52], labels: ['Antigonid Macedonia', 'Ptolemaic Egypt', 'Seleucid Asia'] }",
+        "caption": "After 280 BCE three large kingdoms are left.",
+        "source": "src-whe-hellenistic",
+        "consequence": false
+      },
+      {
+        "span": "-0250",
+        "action": "flow.arcs { from: [38, 23.7], to: [31.2, 29.9, 36.2, 36.16, 36.75, 66.9], labels: [Alexandria, Antioch, Bactria] }",
+        "caption": "Greek rule and new colonies carry Greek culture across these lands. Kings replace the free city-states.",
+        "source": "src-whe-hellenistic",
+        "consequence": false
+      },
+      {
+        "span": "-0031",
+        "action": "flow.arcs { from: [41.9, 12.5], to: [40.76, 22.52, 36.2, 36.16, 31.2, 29.9], labels: ['', '', 'Egypt, the last'] }",
+        "caption": "Constant war wears them out. They fall to rivals and to Rome, Egypt last of all.",
         "source": "src-whe-hellenistic",
         "consequence": true
       }

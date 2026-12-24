@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0100-mahayana-buddhism",
@@ -137,34 +137,54 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "c. 100",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Around the beginning of the Common Era, Mahayana teachings emphasizing the bodhisattva ideal and emptiness emerged in India.",
-        "source": "src-encyclopedia-mahayana"
+        "span": "0100",
+        "action": "marker.pin { at: [33.7373, 72.8006], label: 'Gandhara' }",
+        "caption": "New scriptures appear in India. They praise the bodhisattva, who seeks awakening for all beings and not for himself alone.",
+        "source": "src-encyclopedia-mahayana",
+        "consequence": false
       },
       {
-        "span": "c. 200",
-        "action": "pulse { radius_km: 600 }",
-        "caption": "Philosophers such as Nagarjuna systematized Madhyamaka thought, establishing foundations that spread along Silk Road routes to East Asia.",
+        "span": "0200",
+        "action": "marker.pin { at: [16.5, 80.35], label: 'Nagarjuna' }",
+        "caption": "The thinker Nagarjuna builds its philosophy, a middle way with emptiness at its heart.",
         "source": "src-sep-nagarjuna",
+        "consequence": false
+      },
+      {
+        "span": "0220",
+        "action": "flow.arcs { from: [33.7373, 72.8006], to: [39.47, 75.99, 34.72, 112.6], labels: ['Central Asia', China] }",
+        "caption": "The texts already have readers in Central Asia and China.",
+        "source": "src-encyclopedia-mahayana",
+        "consequence": false
+      },
+      {
+        "span": "0800",
+        "action": "sites.show { at: [29.65, 91.1, 34.26, 108.93, 35.84, 129.2, 34.69, 135.8, 21.03, 105.85], labels: [Tibet, China, Korea, Japan, Vietnam] }",
+        "caption": "It becomes the main Buddhism of Tibet and East Asia.",
+        "source": "src-encyclopedia-mahayana",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Coordinator review 2026-11-13: causal China link changed to related; Gandharan-art link dropped. Taxila is a stand-in pin; the opened pages give no single place of origin. Summary rewritten from the Encyclopedia of Religion and SEP (Nagarjuna).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:12.939Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-40000-sewn-clothing-and-eyed-needle",
@@ -135,23 +135,43 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-48050",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "People wore prepared hides long before needles, and bone awls let them sew fitted garments.",
-        "source": "src-pmc-eyed-needles"
+        "span": "-48000",
+        "action": "pulse { lat: 51.4, lon: 84.68, radius_km: 500, label: 'Hides and awls' }",
+        "caption": "People already wear prepared hides. With a pointed bone awl they can sew garments that fit.",
+        "source": "src-pmc-eyed-needles",
+        "consequence": false
       },
       {
         "span": "-38050",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Eyed needles made sewing finer and quicker, suiting layered clothing against glacial cold, and as personal ornaments came to be sewn onto clothes, dress took on social meaning…",
+        "action": "marker.pin { at: [51.397581, 84.676206], label: 'Denisova Cave' }",
+        "caption": "In a Siberian cave somebody makes a needle with an eye. It is the oldest kind known, about 40,000 years old or more.",
+        "source": "src-archaeology-needle",
+        "consequence": false
+      },
+      {
+        "span": "-28050",
+        "action": "flow.arcs { from: [51.4, 84.68], to: [43.5, 42, 40, 116, 45, 2], labels: ['Caucasus, 38,000', 'East Asia, 30,000', 'Europe, 26,000'] }",
+        "caption": "Needles appear later in other regions. The numbers are years before now.",
+        "source": "src-pmc-eyed-needles",
+        "consequence": false
+      },
+      {
+        "span": "-24000",
+        "action": "pulse { lat: 51.4, lon: 84.68, radius_km: 900, label: 'More than warmth' }",
+        "caption": "Fine sewing means layers against the cold, and ornaments sewn on cloth. Dress begins to say who you are.",
         "source": "src-pmc-eyed-needles",
         "consequence": true
       }

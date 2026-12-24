@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-0250-theravada-buddhism",
@@ -141,20 +141,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "-0249",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "In the third century BCE, Emperor Ashoka supported the Third Buddhist Council at Pataliputra and dispatched monastic missions.",
-        "source": "src-uw-mauryans"
+        "action": "marker.pin { at: [25.61, 85.14], label: 'Pataliputra' }",
+        "caption": "Emperor Ashoka calls a council of monks in his capital and supports missions abroad.",
+        "source": "src-uw-mauryans",
+        "consequence": false
       },
       {
-        "span": "-0249",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Mahinda introduced the Theravada lineage and Pali canon to Sri Lanka, establishing the foundation for its spread to Southeast Asia.",
+        "span": "-0246",
+        "action": "flow.arcs { from: [25.61, 85.14], to: [8.3122, 80.4131], labels: ['Mahinda and Sanghamitta'] }",
+        "caption": "His son Mahinda and daughter Sanghamitta are said to have brought the teaching to Sri Lanka.",
+        "source": "src-encyclopedia-theravada",
+        "consequence": false
+      },
+      {
+        "span": "1150",
+        "action": "flow.arcs { from: [8.3122, 80.4131], to: [21.17, 94.86, 17, 99.8, 13.41, 103.87], labels: [Myanmar, Thailand, Cambodia] }",
+        "caption": "In the 12th century monks from Southeast Asia look to Sri Lanka for the true tradition.",
+        "source": "src-encyclopedia-theravada",
+        "consequence": false
+      },
+      {
+        "span": "2000",
+        "action": "sites.show { at: [7.5, 80.7, 21, 96, 15.5, 101, 18.5, 103, 12.5, 105], labels: ['Sri Lanka', Myanmar, Thailand, Laos, Cambodia] }",
+        "caption": "It is the main form of Buddhism in five countries. Its scriptures are in Pali.",
         "source": "src-encyclopedia-theravada",
         "consequence": true
       }
@@ -162,13 +177,18 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: Ashoka link changed from caused_by to related with sourced reasons; Ruwanwelisaya link dropped. Anuradhapura is a stand-in pin: the opened pages do not place the Mahavihara there. Summary rewritten from the Encyclopedia of Religion and UW Silk Road.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:12.246Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

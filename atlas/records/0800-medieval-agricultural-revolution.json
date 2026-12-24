@@ -1,7 +1,7 @@
 {
   "id": "0800-medieval-agricultural-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -134,24 +134,44 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "800",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The light scratch-plough of the early Middle Ages suited Mediterranean soils but not the heavy, wet soils of northern Europe.",
-        "source": "src-uh-three-field"
+        "span": "0700",
+        "action": "region.fill { lat: 41, lon: 14, radius_km: 700, label: 'Light plough' }",
+        "caption": "The light plough of the south only scratches the ground. It is no use in the heavy, wet soils of the north.",
+        "source": "src-enc-feeding",
+        "consequence": false
       },
       {
-        "span": "1200",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The heavy plough, with coulter, share and moldboard, spread once large draught horses were bred.",
+        "span": "0850",
+        "action": "marker.pin { at: [48.8535, 2.3484], label: 'Heavy plough' }",
+        "caption": "A plough with a blade that turns the soil spreads in the north. Horses with collars and nailed shoes can pull it.",
         "source": "src-uh-three-field",
+        "consequence": false
+      },
+      {
+        "span": "0950",
+        "action": "numbers.counter { value: 2, unit: 'harvest years out of 3', lat: 49, lon: 3 }",
+        "caption": "Farmers divide the land in three. Wheat or rye comes first, then beans and oats, and then a year of rest.",
+        "source": "src-uh-three-field",
+        "consequence": false
+      },
+      {
+        "span": "1150",
+        "action": "region.fill { lat: 49.5, lon: 5, radius_km: 750, label: 'More food, more people' }",
+        "caption": "By the 12th century the land yields far more. Villages grow, and so do towns.",
+        "source": "src-enc-feeding",
         "consequence": true
       }
     ],

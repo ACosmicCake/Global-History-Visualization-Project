@@ -1,7 +1,7 @@
 {
   "id": "0794-heian-period",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -158,24 +158,44 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "794",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 794 the Japanese court settled in a new capital, Heian (present-day Kyoto), laid out on the model of ancient Chinese capitals; it stayed the imperial capital until…",
-        "source": "src-unesco-688"
+        "span": "0794",
+        "action": "marker.pin { at: [35.0253, 135.7623], label: 'Heian, now Kyoto' }",
+        "caption": "The court moves to a new capital, laid out like the old capitals of China. It will stay for more than a thousand years.",
+        "source": "src-unesco-688",
+        "consequence": false
+      },
+      {
+        "span": "0905",
+        "action": "pulse { lat: 35.0253, lon: 135.7623, radius_km: 40, label: 'Kokinshū' }",
+        "caption": "A new script, kana, fits the sounds of Japanese. A great collection of poems appears about 905.",
+        "source": "src-ebsco-kana",
+        "consequence": false
+      },
+      {
+        "span": "1010",
+        "action": "marker.pin { at: [35.0253, 135.7623], label: 'The Tale of Genji' }",
+        "caption": "Many of the best writers are women of the court. Murasaki Shikibu writes the Tale of Genji.",
+        "source": "src-ebsco-kana",
+        "consequence": false
       },
       {
         "span": "1185",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Aristocratic warriors, the bushi, also rose to prominence and later became the samurai.",
-        "source": "src-unesco-688",
+        "action": "pulse { lat: 35.3, lon: 139.5, radius_km: 350, label: 'Warriors rise' }",
+        "caption": "Away from the court armed nobles gain power. They will become the samurai.",
+        "source": "src-ebsco-samurai",
         "consequence": true
       }
     ],

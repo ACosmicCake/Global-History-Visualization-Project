@@ -1,7 +1,7 @@
 {
   "id": "-0355-chinese-legalism",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -157,23 +157,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-358",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In the Warring States era, thinkers later labelled Legalists (fajia) argued that a ruler should build 'a rich state and a strong army' through uniform laws, rewards and…",
-        "source": "src-sep-legalism"
+        "span": "-0358",
+        "action": "marker.pin { at: [34.3323, 108.7128], label: 'Shang Yang in Qin' }",
+        "caption": "Shang Yang advises the ruler of Qin. Strict laws bind everyone, and people are pushed into farming and war.",
+        "source": "src-enc-shang-yang",
+        "consequence": false
       },
       {
-        "span": "-206",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "When Qin unified China in 221 BCE, his programmes were extended across the empire.",
+        "span": "-0300",
+        "action": "pulse { lat: 34.3323, lon: 108.7128, radius_km: 400, label: '“A rich state and a strong army”' }",
+        "caption": "That is the aim. Officials rise by merit, and rewards and punishments steer the rest.",
+        "source": "src-sep-legalism",
+        "consequence": false
+      },
+      {
+        "span": "-0221",
+        "action": "polity.show { names: [Qin Dynasty], as_of: -215, label: 'Qin China', keep: 0 }",
+        "caption": "Qin unites China in 221 BCE and spreads the system over the empire.",
+        "source": "src-ebsco-legalism",
+        "consequence": false
+      },
+      {
+        "span": "-0150",
+        "action": "polity.show { names: [Han Dynasty], as_of: -100, label: 'After the Qin', keep: 0 }",
+        "caption": "The school loses its good name, but its ideas go on shaping Chinese government.",
         "source": "src-sep-legalism",
         "consequence": true
       }

@@ -1,7 +1,7 @@
 {
   "id": "0800-sufism",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "movement",
@@ -153,24 +153,44 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "800",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Sufi seems first to have meant one who wears wool: in the eighth century the name was given to Muslim ascetics in coarse woollen garments.",
-        "source": "src-muslim-journeys"
+        "span": "0750",
+        "action": "sites.show { at: [30.5, 47.8, 32.05, 44.44, 33.3153, 44.3661], labels: [Basra, Kufa, Baghdad] }",
+        "caption": "In Iraq some pious Muslims wear rough wool, and people call them Sufis.",
+        "source": "src-encyclopedia-sufism",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "From about the twelfth century Sufi orders such as the Qadiriyya spread across the Islamic world, and Sufi poets such as Rumi shaped its literature.",
+        "span": "0790",
+        "action": "marker.pin { at: [30.5, 47.8], label: 'Rabi’a of Basra' }",
+        "caption": "Rabi’a al-Adawiyya speaks of loving God for God’s own sake. A life of denial becomes a path of love.",
+        "source": "src-sep-mysticism",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "flow.arcs { from: [33.3153, 44.3661], to: [28.6, 77.2, 37.87, 32.48, 30.04, 31.24, 34.03, -5], labels: [India, Anatolia, Egypt, Morocco] }",
+        "caption": "From about the 12th century Sufi orders such as the Qadiriyya spread through the Islamic world.",
         "source": "src-muslim-journeys",
+        "consequence": false
+      },
+      {
+        "span": "1260",
+        "action": "marker.pin { at: [37.87, 32.48], label: 'Rumi in Konya' }",
+        "caption": "Sufi poets, Rumi above all, shape its literature.",
+        "source": "src-encyclopedia-sufism",
         "consequence": true
       }
     ],

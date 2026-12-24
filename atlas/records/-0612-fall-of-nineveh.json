@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-0612-fall-of-nineveh",
@@ -120,31 +120,51 @@
   ],
   "reviewer_note": "Encyclopedia.com names Medes and Babylonians; World History Encyclopedia also lists Persians and others, so the coalition is given as Medes and Babylonians. Pin is OSM Nineveh archaeological site.",
   "author": "historian-agent:o-s109",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:01:01.129Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-611",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Nineveh, the Assyrian capital on the Tigris opposite modern Mosul, was captured, plundered and destroyed in the summer of 612 BCE by a coalition of Medes and Babylonians.",
-        "source": "src-enc-nineveh"
+        "span": "-0613",
+        "action": "marker.pin { at: [36.3564339, 43.1621647], label: 'Nineveh' }",
+        "caption": "Nineveh on the Tigris is the capital of Assyria.",
+        "source": "src-enc-nineveh",
+        "consequence": false
       },
       {
-        "span": "-611",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The fires that destroyed its library preserved the clay tablets.",
+        "span": "-0612-06",
+        "action": "flow.arcs { from: [32.54, 44.42, 34.8, 48.5], to: [36.3564, 43.1622], labels: ['Babylonians and Medes'] }",
+        "caption": "Babylonians from the south and Medes from the east attack it together.",
+        "source": "src-whe-nineveh",
+        "consequence": false
+      },
+      {
+        "span": "-0612-08",
+        "action": "pulse { lat: 36.3564339, lon: 43.1621647, radius_km: 120, label: 'Summer of 612 BCE' }",
+        "caption": "The city is captured, looted and destroyed. The Assyrian empire falls with it.",
         "source": "src-enc-nineveh",
+        "consequence": false
+      },
+      {
+        "span": "-0611",
+        "action": "marker.pin { at: [36.3564339, 43.1621647], label: 'Tablets baked by fire' }",
+        "caption": "The fires that burned its library also preserved the clay tablets.",
+        "source": "src-whe-nineveh",
         "consequence": true
       }
     ],

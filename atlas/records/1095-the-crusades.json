@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1095-the-crusades",
@@ -155,23 +155,50 @@
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1095",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Crusades were military campaigns organised by popes and western Christian powers to take Jerusalem and the Holy Land from Muslim rule and then hold them.",
-        "source": "src-whe-crusades"
+        "span": "1095-11",
+        "action": "marker.pin { at: [45.7772, 3.087], label: 'Clermont, 1095' }",
+        "caption": "The Byzantine emperor asks for help against the Turks. Pope Urban II calls on the knights of the West.",
+        "source": "src-fordham-urban",
+        "consequence": false
+      },
+      {
+        "span": "1099",
+        "action": "route.draw { points: [45.7772, 3.087, 41.01, 28.95, 36.2, 36.16, 31.769, 35.21633], labels: [Clermont, Constantinople, Antioch, 'Jerusalem, 1099'] }",
+        "caption": "They take Jerusalem in 1099 and found states of their own in the Levant.",
+        "source": "src-whe-crusades",
+        "consequence": false
+      },
+      {
+        "span": "1187",
+        "action": "marker.pin { at: [32.8, 35.44], label: 'Hattin, 1187' }",
+        "caption": "Saladin destroys their army at Hattin.",
+        "source": "src-whe-crusades",
+        "consequence": false
+      },
+      {
+        "span": "1204",
+        "action": "marker.pin { at: [41.01384, 28.94966], label: 'Constantinople, 1204' }",
+        "caption": "The Fourth Crusade turns on a Christian city, Constantinople.",
+        "source": "src-whe-crusades",
+        "consequence": false
       },
       {
         "span": "1291",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "After the Byzantine emperor Alexios I asked for help against the Seljuks, Pope Urban II called the First Crusade at Clermont in November 1095.",
+        "action": "marker.pin { at: [32.93, 35.07], label: 'Acre, 1291' }",
+        "caption": "The Mamluks take Acre, the last stronghold.",
         "source": "src-whe-crusades",
         "consequence": true
       }

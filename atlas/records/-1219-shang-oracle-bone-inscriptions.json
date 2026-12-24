@@ -1,7 +1,7 @@
 {
   "id": "-1219-shang-oracle-bone-inscriptions",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -134,31 +134,51 @@
   ],
   "reviewer_note": "Pin is the Yinxu site, not a single findspot; the id year -1219 falls in the Wu Ding era but the range here is the whole capital period. The 150,000 and 4,500 figures come from a provincial government news item.",
   "author": "historian-agent:o-s4",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:40:33.937Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-1299",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "At Yinxu, the late Shang capital near Anyang, diviners carved questions to royal ancestors on ox bones and turtle shells.",
-        "source": "src-unesco"
+        "span": "-1250",
+        "action": "marker.pin { at: [36.1225, 114.3186], label: 'Yinxu' }",
+        "caption": "At the last Shang capital diviners put the king’s questions to his ancestors. They carve them on ox bones and turtle shells.",
+        "source": "src-unesco",
+        "consequence": false
       },
       {
-        "span": "-1045",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Scholars first noticed them in 1899.",
+        "span": "-1200",
+        "action": "numbers.counter { value: 150000, prefix: more than, unit: inscribed pieces found, lat: 36.1225, lon: 114.3186 }",
+        "caption": "They ask about sacrifices, wars and harvests. The pieces bear over 4,500 different characters.",
+        "source": "src-henan",
+        "consequence": false
+      },
+      {
+        "span": "-1046",
+        "action": "pulse { lat: 36.1225, lon: 114.3186, radius_km: 500, label: 'The oldest Chinese writing' }",
+        "caption": "This is the earliest formal Chinese writing that we know.",
         "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1899",
+        "action": "marker.pin { at: [39.9042, 116.4074], label: 'Noticed again, 1899' }",
+        "caption": "Scholars recognise the signs for what they are only in 1899.",
+        "source": "src-whe",
         "consequence": true
       }
     ],

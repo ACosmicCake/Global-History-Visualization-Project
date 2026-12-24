@@ -1,7 +1,7 @@
 {
   "id": "0900-persianate-world",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -85,22 +85,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "c. 900",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The Samanid court at Bukhara patronizes New Persian as an administrative and literary language, sparking a poetic renaissance.",
+        "span": "0890",
+        "action": "marker.pin { at: [39.77472, 64.42861], label: 'Bukhara' }",
+        "caption": "At the court of the Samanids in Bukhara poets write in a new form of Persian.",
+        "source": "src-encyclopedia-samanid",
+        "consequence": false
+      },
+      {
+        "span": "1010",
+        "action": "marker.pin { at: [36.49, 59.52], label: 'Ferdowsi' }",
+        "caption": "Ferdowsi’s Shahnameh becomes the national epic of Iran.",
         "source": "src-iranica-early-new-persian",
         "consequence": false
       },
       {
-        "span": "c. 1300",
-        "action": "pulse { radius_km: 2500 }",
-        "caption": "Persian court literature and bureaucratic norms expand across Central, Western, and South Asia, creating a shared Persianate cultural sphere.",
+        "span": "1300",
+        "action": "flow.arcs { from: [39.77472, 64.42861], to: [28.6, 77.2, 37.87, 32.48, 38.07, 46.29], labels: [Delhi, Anatolia, Tabriz] }",
+        "caption": "Turkic, Mongol and Indian rulers all use Persian for poetry and for government.",
         "source": "src-encyclopedia-samanid",
+        "consequence": false
+      },
+      {
+        "span": "1800",
+        "action": "region.fill { lat: 35, lon: 58, radius_km: 2400, label: 'The Persianate world' }",
+        "caption": "From Anatolia to the edge of China it shapes culture until the 19th century.",
+        "source": "src-iranica-early-new-persian",
         "consequence": true
       }
     ]
@@ -160,7 +174,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: relaunched record, checked against Iranica, Columbia Encyclopedia and UNESCO. End 1857 was not on the opened pages and is now the 19th century (Iranica); Rudaki and the colonial-era claim dropped. UNESCO gives N39 46 29 E64 25 43 for Bukhara, now used.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:20.099Z",
   "changelog": [
     {
@@ -172,6 +186,11 @@
       "date": "2026-11-13",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

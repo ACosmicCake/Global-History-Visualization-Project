@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s21",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "place-silk-roads-chang-an-tianshan-corridor",
   "kind": "place",
   "title": "Silk Roads: Chang'an–Tianshan corridor",
@@ -195,31 +195,53 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T06:51:30.720Z",
   "animation": {
-    "template": "path",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 31,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "-199",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "This 33-site World Heritage corridor, listed in 2014 by China, Kazakhstan and Kyrgyzstan, traces the Silk Roads from Han and Tang Chang'an and Luoyang through the Hexi Corridor…",
-        "source": "src-xa"
+        "span": "-0138",
+        "action": "marker.pin { at: [34.30444, 108.85722], label: 'Weiyang Palace, Chang’an' }",
+        "caption": "The road starts at the palace of the Han emperors in Chang’an.",
+        "source": "src-xa",
+        "consequence": false
       },
       {
-        "span": "-199",
-        "action": "path.trace {}",
-        "caption": "The route runs Weiyang Palace Site to Bingling Temple and Grottoes to Suoyang City Ruins to Xuanquan Posthouse.",
-        "source": "src-xa"
+        "span": "-0100",
+        "action": "route.draw { points: [34.30444, 108.85722, 35.80551, 103.04438, 40.2467, 96.2027, 40.352172, 93.863826], labels: ['Chang’an', 'Bingling grottoes', Suoyang, 'Yumen Pass'] }",
+        "caption": "It runs west through the Hexi Corridor, past cave temples and garrison towns, to the Yumen Pass.",
+        "source": "src-xa",
+        "consequence": false
       },
       {
-        "span": "100",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It took shape between about 200 BCE and 100 CE and stayed in use until about the 16th century.",
-        "source": "src-xa"
+        "span": "0100",
+        "action": "route.draw { points: [40.352172, 93.863826, 42.8468, 89.52059, 41.855806, 83.047028, 42.8, 75.2667], labels: ['Yumen Pass', Gaochang, Subashi, Suyab] }",
+        "caption": "Beyond it lie the oasis cities of Xinjiang. The road crosses the Tianshan mountains to Suyab.",
+        "source": "src-xa",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "region.fill { lat: 40.5, lon: 90, radius_km: 1500, label: 'In use until the 16th century' }",
+        "caption": "It took shape between 200 BCE and 100 CE and was used for well over a thousand years.",
+        "source": "src-dct",
+        "consequence": false
+      },
+      {
+        "span": "2014",
+        "action": "numbers.counter { value: 33, unit: sites on the World Heritage List, lat: 41, lon: 88, alt: 1.2 }",
+        "caption": "China, Kazakhstan and Kyrgyzstan had them listed together in 2014.",
+        "source": "src-dct",
+        "consequence": true
       }
     ],
     "generated": "template from summary (atlas/tools/animate.mjs)"
