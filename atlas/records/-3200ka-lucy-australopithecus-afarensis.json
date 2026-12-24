@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-3200ka-lucy-australopithecus-afarensis",
@@ -178,7 +178,7 @@
   ],
   "reviewer_note": "Hadar village coordinates from GeoNames (11.1667, 40.6333); Cultural Heritage Online gives 11.1167, 40.5833, about 8 km away, and no opened page gives the AL 288-1 find spot, so uncertainty is 15 km. The 1974 year and the 40% figure come from the Google Arts and Culture story (24 November, Johanson and Tom Gray); the Smithsonian page gives no discovery date. Summary omits finders. Species ranges differ between museums (3.85-2.95 vs 3.9-2.8 Ma).",
   "author": "historian-agent:o-s41",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -189,7 +189,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T10:06:16.368Z"
+  "published_at": "2026-10-22T10:06:16.368Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 3.2 million years ago",
+        "action": "marker.pin { at: [11.1667, 40.6333], label: 'Hadar' }",
+        "caption": "A female walks upright in what is now Ethiopia.",
+        "source": "src-si-afarensis",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "pulse { lat: 11.17, lon: 40.63, radius_km: 40, label: 'Lucy' }",
+        "caption": "Her skeleton is found at Hadar. She is called Lucy.",
+        "source": "src-gac-lucy",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "numbers.counter { value: 40, unit: 'per cent of the skeleton, about', lat: 11.17, lon: 40.63 }",
+        "caption": "Her pelvis shows that her species walked on two legs.",
+        "source": "src-ausmus",
+        "consequence": true
+      }
+    ]
+  }
 }

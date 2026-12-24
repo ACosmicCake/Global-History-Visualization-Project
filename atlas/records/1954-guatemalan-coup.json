@@ -1,7 +1,7 @@
 {
   "id": "1954-guatemalan-coup",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -116,29 +116,38 @@
   ],
   "reviewer_note": "Least sure of the day-level dates: the opened sources give only \"June 1954\". Casualties and motives are contested; the framing here follows US government records.",
   "author": "historian-agent:o-s20",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1952-06-17",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Arbenz's Decree 900 agrarian reform law was promulgated, hitting the United Fruit Company hardest.",
-        "source": "src-frus"
+        "span": "1952",
+        "action": "region.fill { lat: 15.5, lon: -90.3, radius_km: 200, label: 'Land reform' }",
+        "caption": "President Jacobo Arbenz gives land to the poor. The United Fruit Company loses most.",
+        "source": "src-nara",
+        "consequence": false
       },
       {
         "span": "1954-06",
-        "action": "region.fill { radius_km: 150 }",
-        "caption": "A CIA-orchestrated coup, carried out by exile Colonel Castillo Armas, overthrew Arbenz.",
-        "source": "src-nara"
+        "action": "flow.arcs { from: [38.9, -77.04], to: [14.642, -90.513], labels: ['The CIA'] }",
+        "caption": "Washington fears communism. The CIA plans his fall under the name PBSUCCESS.",
+        "source": "src-frus",
+        "consequence": false
       },
       {
-        "span": "1954-06-27",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Arbenz's presidency ended, and the CIA later released many redacted records on the operation.",
+        "span": "1954-06",
+        "action": "marker.pin { at: [14.6417, -90.5133], label: 'Guatemala City' }",
+        "caption": "Colonel Castillo Armas comes back from exile and takes over.",
         "source": "src-frus",
+        "consequence": false
+      },
+      {
+        "span": "1997",
+        "action": "pulse { lat: 38.9, lon: -77.04, radius_km: 300, label: 'Secret files' }",
+        "caption": "Decades later the CIA opens many of its files.",
+        "source": "src-nara",
         "consequence": true
       }
     ]
@@ -154,6 +163,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s58",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-1000ka-wonderwerk-cave-fire",
   "kind": "event",
   "title": "Burning at Wonderwerk Cave",
@@ -134,6 +134,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 1 million years ago",
+        "action": "marker.pin { at: [-27.8465, 23.554], label: 'Wonderwerk Cave' }",
+        "caption": "Deep in a cave in South Africa a fire burns.",
+        "source": "src-usf-wonderwerk",
+        "consequence": false
+      },
+      {
+        "span": "c. 1 million years ago",
+        "action": "pulse { lat: -27.85, lon: 23.55, radius_km: 20, label: 'Ash and burnt bone' }",
+        "caption": "It leaves ash of plants and burnt bone.",
+        "source": "src-usf-wonderwerk",
+        "consequence": false
+      },
+      {
+        "span": "2012",
+        "action": "numbers.counter { value: 1, unit: 'million years: the oldest sure sign of fire at a human site, by this study', lat: -27.85, lon: 23.55 }",
+        "caption": "Researchers find the traces in the layers of the floor.",
+        "source": "src-sd-wonderwerk",
+        "consequence": true
+      }
+    ]
+  }
 }

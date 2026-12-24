@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1929-aba-womens-war",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Toll differs: Swarthmore says over 50 women killed, Kent says 18 killed at Opobo on 16 December, and another page says 54 killed. The pin is the town of Aba because the Open University page names it; the first protest was at Oloko, whose OSM match is a different Nigerian village, so it is not used. The Open University page returned 403 to the spotcheck tool; its date and place were read when opened.",
   "author": "historian-agent:o-s56",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:05:16.422Z",
   "changelog": [
     {
@@ -150,24 +150,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1929",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "From November 1929 Igbo women in southeastern Nigeria protested against British-appointed warrant chiefs and fears of a new tax, after a dispute with a census taker at Oloko.",
-        "source": "src-swarth-aba"
+        "span": "1929-11",
+        "action": "marker.pin { at: [5.3, 7.55], label: 'Oloko' }",
+        "caption": "A man who counts people gets into a quarrel with women. They fear a new tax.",
+        "source": "src-kent-aba",
+        "consequence": false
       },
       {
-        "span": "1929",
-        "action": "pulse { radius_km: 128 }",
-        "caption": "They used song and ridicule and attacked Native Court buildings.",
+        "span": "1929-12",
+        "action": "region.fill { lat: 5.1, lon: 7.5, radius_km: 90, label: 'South-east Nigeria' }",
+        "caption": "Igbo women rise against the chiefs whom the British have appointed. They sing, mock and attack the courts.",
+        "source": "src-ou-aba",
+        "consequence": false
+      },
+      {
+        "span": "1929-12",
+        "action": "numbers.counter { value: 50, unit: 'women killed, or more', lat: 5.11, lon: 7.37 }",
+        "caption": "Colonial troops shoot at them.",
         "source": "src-swarth-aba",
+        "consequence": false
+      },
+      {
+        "span": "1933",
+        "action": "pulse { lat: 5.11, lon: 7.37, radius_km: 90, label: 'The chiefs lose power' }",
+        "caption": "The hated system is replaced.",
+        "source": "src-kent-aba",
         "consequence": true
       }
     ],

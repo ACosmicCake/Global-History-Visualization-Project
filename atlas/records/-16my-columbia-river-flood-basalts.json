@@ -1,7 +1,7 @@
 {
   "id": "-16my-columbia-river-flood-basalts",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -167,7 +167,7 @@
   ],
   "reviewer_note": "Least sure of the pin: USGS puts the vents along the Washington/Oregon/Idaho border, so Steens Mountain (named in the USGS-hosted Jarboe abstract) is a representative point, not the vent centre, hence 400 km. The two USGS pages are one publisher; the second independent publisher is the Lewis and Clark Trail Alliance (class other).",
   "author": "historian-agent:o-s83",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:55:06.974Z",
   "changelog": [
     {
@@ -179,6 +179,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 16.7 million years ago",
+        "action": "marker.pin { at: [42.6364, -118.5767], label: 'Steens Mountain' }",
+        "caption": "Cracks open in the north-west of what is now the United States. Lava pours out.",
+        "source": "src-usgs-jarboe",
+        "consequence": false
+      },
+      {
+        "span": "c. 16 million years ago",
+        "action": "region.fill { lat: 46, lon: -119, radius_km: 300, label: 'Columbia River Basalt' }",
+        "caption": "Most of it comes in about a million years. It covers more than 210,000 square kilometres.",
+        "source": "src-usgs-cvo",
+        "consequence": false
+      },
+      {
+        "span": "c. 5.5 million years ago",
+        "action": "numbers.counter { value: 350, unit: 'lava flows, or more', lat: 46, lon: -119 }",
+        "caption": "The last flow comes more than ten million years after the first.",
+        "source": "src-lewisclark",
+        "consequence": true
+      }
+    ]
+  }
 }

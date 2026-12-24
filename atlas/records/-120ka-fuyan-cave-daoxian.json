@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s103",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-120ka-fuyan-cave-daoxian",
   "kind": "event",
   "title": "Fuyan Cave human teeth, Daoxian, China",
@@ -134,6 +134,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 120,000 years ago",
+        "action": "marker.pin { at: [25.6508, 111.4803], label: 'Fuyan Cave' }",
+        "caption": "People leave teeth in a cave in southern China.",
+        "source": "src-leiden",
+        "consequence": false
+      },
+      {
+        "span": "2015",
+        "action": "numbers.counter { value: 47, unit: 'human teeth', lat: 25.65, lon: 111.48 }",
+        "caption": "They look like ours. They are between 80,000 and 120,000 years old.",
+        "source": "src-leiden",
+        "consequence": false
+      },
+      {
+        "span": "2015",
+        "action": "pulse { lat: 25.65, lon: 111.48, radius_km: 900, label: 'Early in China' }",
+        "caption": "Modern humans may have reached China long before they settled in Europe.",
+        "source": "src-scinews-fuyan",
+        "consequence": true
+      }
+    ]
+  }
 }

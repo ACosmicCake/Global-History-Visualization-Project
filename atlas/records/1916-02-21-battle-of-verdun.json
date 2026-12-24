@@ -1,7 +1,7 @@
 {
   "id": "1916-02-21-battle-of-verdun",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Casualty figures differ by publisher and by what is counted (dead vs all casualties), so both are attributed. Pin is Verdun town with 15 km uncertainty to cover the battlefield to the north.",
   "author": "historian-agent:o-s50",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:40:17.009Z",
   "changelog": [
     {
@@ -137,23 +137,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1916-02-21",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "15am on 21 February 1916 on the hills north of the town in northeastern France and ended on 18 December 1916.",
-        "source": "src-verdun-memorial"
+        "action": "flow.arcs { from: [49.45, 5.45], to: [49.2, 5.4], labels: ['German attack'] }",
+        "caption": "At a quarter past seven in the morning German guns open fire on the hills north of Verdun.",
+        "source": "src-verdun-memorial",
+        "consequence": false
       },
       {
-        "span": "1916",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The offensive failed to force France to make peace.",
+        "span": "1916-07",
+        "action": "marker.pin { at: [49.1589, 5.3867], label: 'Verdun' }",
+        "caption": "For months both armies fight for the same few hills.",
+        "source": "src-nam-1916",
+        "consequence": false
+      },
+      {
+        "span": "1916-12-18",
+        "action": "chart.bars { labels: ['French', 'German'], values: [163000, 143000], unit: 'dead', lat: 49.16, lon: 5.39 }",
+        "caption": "It ends in December. France has held.",
         "source": "src-verdun-memorial",
         "consequence": true
       }

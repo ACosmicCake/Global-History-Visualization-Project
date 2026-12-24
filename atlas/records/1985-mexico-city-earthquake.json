@@ -1,7 +1,7 @@
 {
   "id": "1985-mexico-city-earthquake",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Magnitude (8.0 vs 8.1) and deaths vary by source; the pin is Mexico City, not the epicentre, as no opened page gave epicentre coordinates.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:10:09.113Z",
   "changelog": [
     {
@@ -130,23 +130,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1985",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On the morning of 19 September 1985 an earthquake of about magnitude 8 struck the subduction zone off Michoacan, on Mexico's Pacific coast.",
-        "source": "src-nist"
+        "span": "1985-09-19",
+        "action": "marker.pin { at: [18.2, -102.5], label: 'Off Michoacán' }",
+        "caption": "In the morning a great earthquake strikes the Pacific coast of Mexico.",
+        "source": "src-nist",
+        "consequence": false
       },
       {
-        "span": "1985",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "NIST gives 10,000 deaths and 3,000 buildings demolished; Berkeley notes official death tolls range from 9,500 to 35,000.",
+        "span": "1985-09-19",
+        "action": "marker.pin { at: [19.4285, -99.1277], label: 'Mexico City' }",
+        "caption": "The worst damage is 220 miles away. The capital stands on the soft bed of a lake, which shakes for a long time.",
+        "source": "src-berkeley",
+        "consequence": false
+      },
+      {
+        "span": "1985-09",
+        "action": "numbers.counter { range: [9500, 35000], unit: 'dead', lat: 19.43, lon: -99.13 }",
+        "caption": "3,000 buildings have to be pulled down.",
         "source": "src-nist",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1848-revolutions-of-1848-in-the-german-states",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Pin is a Frankfurt proxy for a multi-state event; exact start (March 1848) not stated as a day on opened pages. Wikipedia article not citable.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:20:28.283Z",
   "changelog": [
     {
@@ -141,24 +141,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1848",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "In 1848 the European revolutionary wave reached the German states, where crowds demanded civil rights and national unity.",
-        "source": "src-bundestag"
+        "span": "1848-03",
+        "action": "sites.show { at: [52.52, 13.4, 48.14, 11.58, 49.01, 8.4], labels: ['Berlin', 'Munich', 'Karlsruhe'] }",
+        "caption": "In the German states crowds call for rights and for one Germany. The rulers give way.",
+        "source": "src-dm",
+        "consequence": false
       },
       {
-        "span": "1849",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Its constitution was not accepted by the Prussian king, and the last resistance collapsed in summer 1849.",
+        "span": "1848-05-18",
+        "action": "marker.pin { at: [50.1155, 8.6842], label: 'St Paul's Church, Frankfurt' }",
+        "caption": "In Frankfurt a national assembly meets for the first time.",
         "source": "src-bundestag",
+        "consequence": false
+      },
+      {
+        "span": "1849-04",
+        "action": "flow.arcs { from: [50.12, 8.68], to: [52.52, 13.4], labels: ['The king says no'] }",
+        "caption": "It writes a constitution. The king of Prussia does not accept it.",
+        "source": "src-bundestag",
+        "consequence": false
+      },
+      {
+        "span": "1849-07",
+        "action": "pulse { lat: 49, lon: 8.4, radius_km: 150, label: 'The end' }",
+        "caption": "In summer the last resistance is crushed.",
+        "source": "src-dm",
         "consequence": true
       }
     ],

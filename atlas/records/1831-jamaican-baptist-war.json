@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1831-jamaican-baptist-war",
@@ -138,36 +138,50 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1831-12-27",
-        "action": "pulse { radius_km: 5 }",
-        "caption": "27 December 1831: Kensington Estate, above Montego Bay, is set ablaze after Sharpe's call for a Christmas work stoppage.",
+        "action": "marker.pin { at: [18.42, -77.83], label: 'Kensington Estate' }",
+        "caption": "The preacher Samuel Sharpe calls on the enslaved to stop work at Christmas. An estate goes up in flames.",
         "source": "src-rmg-1831",
         "consequence": false
       },
       {
-        "span": "1831-12-27",
-        "action": "region.fill { radius_km: 60 }",
-        "caption": "The rising spreads across St James and neighbouring parishes; within a week about 14 Europeans and 200 enslaved people are dead.",
+        "span": "1831-12",
+        "action": "region.fill { lat: 18.35, lon: -77.9, radius_km: 40, label: 'Western Jamaica' }",
+        "caption": "Tens of thousands take part in the west of the island.",
+        "source": "src-gazette-sharpe",
+        "consequence": false
+      },
+      {
+        "span": "1832-01",
+        "action": "numbers.counter { value: 300, unit: 'executed, or more', lat: 18.47, lon: -77.92 }",
+        "caption": "The revolt is crushed within weeks. Over 200 enslaved people and about 14 Europeans die in the fighting.",
+        "source": "src-rmg-1831",
+        "consequence": false
+      },
+      {
+        "span": "1832-05-23",
+        "action": "marker.pin { at: [18.4667, -77.9167], label: 'Montego Bay' }",
+        "caption": "Sharpe is hanged.",
         "source": "src-jamrock",
         "consequence": false
       },
       {
         "span": "1833",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Consequence: harsh reprisals, including over 300 executions, provoke outrage in Britain; the revolt is linked to the 1833 Abolition Act.",
-        "source": "src-jamrock",
+        "action": "flow.arcs { from: [18.47, -77.92], to: [51.5, -0.13], labels: ['Abolition Act'] }",
+        "caption": "In Britain people are shocked. The next year Parliament votes to end slavery.",
+        "source": "src-gazette-sharpe",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Sources differ on the start (25 December for the planned strike; 27 December for the fire at Kensington) and on executions (over 300 vs over 500); counts are left as ranges. The 60,000-participant figure is approximate and not used as a counter.",
   "author": "historian-agent:o-s12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -178,6 +192,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T04:54:58.372Z"

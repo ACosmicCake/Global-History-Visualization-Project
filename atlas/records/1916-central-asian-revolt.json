@@ -1,7 +1,7 @@
 {
   "id": "1916-central-asian-revolt",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Least sure of exact start and end dates and of the pin: the revolt spanned Turkestan and Semirech'e, so the pin is a regional anchor with wide uncertainty. Death toll not stated because sources disagree (tens of thousands to over 100,000).",
   "author": "historian-agent:o-s1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:29:25.192Z",
   "changelog": [
     {
@@ -150,23 +150,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1916",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In 1916, during World War I, people of Russian Central Asia revolted against the tsarist call-up of men from the region.",
-        "source": "src-rferl"
+        "action": "region.fill { lat: 41.5, lon: 71, radius_km: 900, label: 'Russian Central Asia' }",
+        "caption": "The First World War is going on. The tsar calls up men from Central Asia, and people revolt.",
+        "source": "src-rferl",
+        "consequence": false
       },
       {
         "span": "1916",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Russian forces suppressed the rising with great violence, and many Kyrgyz and Kazakhs fled toward China, many dying in the mountains.",
+        "action": "marker.pin { at: [42.4167, 77.25], label: 'Issyk-Kul' }",
+        "caption": "Russian troops put the revolt down with great violence.",
+        "source": "src-silkroad",
+        "consequence": false
+      },
+      {
+        "span": "1916",
+        "action": "flow.arcs { from: [42.4, 77.25], to: [41.2, 79.8], labels: ['Over the mountains to China'] }",
+        "caption": "Many Kyrgyz and Kazakhs flee towards China. Many die in the mountains. The Kyrgyz call it Urkun, the exodus.",
         "source": "src-rferl",
         "consequence": true
       }

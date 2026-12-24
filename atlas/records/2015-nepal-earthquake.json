@@ -1,7 +1,7 @@
 {
   "id": "2015-nepal-earthquake",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "Sources differ slightly on magnitude (Britannica 7.8; ISC lists Mw 7.9 from GCMT) and depth (about 15 km vs 13.4 km). The disease domain tag is a poor fit; no better available domain for disaster impact. The ISC source is a bibliography listing, useful mainly for the origin time.} (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, isc.ac.uk; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:44:34.807Z",
   "changelog": [
     {
@@ -112,24 +112,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "2015",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "8 earthquake struck near Kathmandu in central Nepal on April 25, 2015.",
-        "source": "src-ref1"
+        "span": "2015-04-25",
+        "action": "marker.pin { at: [28.165, 84.725], label: 'Magnitude 7.8' }",
+        "caption": "An earthquake strikes the middle of Nepal.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "2015",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "About 9,000 people died, many thousands were injured, and over 600,000 structures were damaged or destroyed.",
+        "span": "2015-04-25",
+        "action": "marker.pin { at: [27.7172, 85.324], label: 'Kathmandu' }",
+        "caption": "Over 600,000 buildings are damaged or destroyed.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "2015-04-25",
+        "action": "marker.pin { at: [27.9881, 86.925], label: 'Mount Everest' }",
+        "caption": "Snow and ice come down on Everest.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "2015-04",
+        "action": "numbers.counter { value: 9000, unit: 'dead, about', lat: 28.17, lon: 84.73 }",
+        "caption": "Help comes from many countries.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

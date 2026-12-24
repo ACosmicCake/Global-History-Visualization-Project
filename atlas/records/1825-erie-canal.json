@@ -1,7 +1,7 @@
 {
   "id": "1825-erie-canal",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -66,22 +66,36 @@
   "confidence": "established",
   "audience_note": null,
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1825",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "The Erie Canal opens as Governor DeWitt Clinton departs Buffalo aboard the Seneca Chief.",
-        "source": "src-canals-ny",
+        "span": "1817",
+        "action": "flow.arcs { from: [42.65, -73.75], to: [42.886, -78.878], labels: ['A canal to the Great Lakes'] }",
+        "caption": "The state of New York begins to dig a canal to the Great Lakes.",
+        "source": "src-fhwa-rakeman",
         "consequence": false
       },
       {
         "span": "1825",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Connecting the Great Lakes to the Atlantic establishes New York City as the nation's leading commercial port.",
-        "source": "src-fhwa-rakeman",
+        "action": "route.draw { points: [42.89, -78.88, 43.17, -77.7, 43.05, -76.15, 43.1, -75.23, 42.65, -73.75, 40.71, -74.0], labels: ['Buffalo', '', '', '', 'Albany', 'New York'] }",
+        "caption": "After eight years it is open. It is 363 miles long. Governor DeWitt Clinton travels the whole way.",
+        "source": "src-canals-ny",
+        "consequence": false
+      },
+      {
+        "span": "1825-11",
+        "action": "marker.pin { at: [40.6, -74.02], label: 'Wedding of the Waters' }",
+        "caption": "He pours water from the lakes into the Atlantic.",
+        "source": "src-canals-ny",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "numbers.counter { value: 4, unit: 'times as many people along the canal as in 1830', lat: 43.05, lon: -76.5 }",
+        "caption": "Goods and people move west and east. New York becomes the leading port of the country.",
+        "source": "src-nps-erie",
         "consequence": true
       }
     ]
@@ -161,7 +175,7 @@
     }
   ],
   "reviewer_note": "Coordinator review 2026-11-04: removed 'established New York City as the nation's leading metropolis' and 'inexpensive', which no opened page states. The casks wording is on the Canal Corporation page. Pin is the Buffalo end of a 363-mile line.",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T01:45:03.412Z",
   "changelog": [
     {
@@ -173,6 +187,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

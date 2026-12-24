@@ -1,7 +1,7 @@
 {
   "id": "1815-fall-of-the-kandyan-kingdom",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -114,7 +114,7 @@
   "reviewer_note": "Least sure of the end date: Encyclopedia.com gives 1815 (war, capture, Convention) and 1818 (proclamation after the rebellion) as different closing points; both are stated. Opened pages give no day for the Convention or the capture, so none is claimed. The Cambridge page is a chapter summary. Pin is Kandy city.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:13.441Z",
   "changelog": [
     {
@@ -126,23 +126,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1815",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Britain's war on the Kingdom of Kandy, proclaimed in January 1815, was over in forty days without notable military engagements.",
-        "source": "src-enc-kandy"
+        "span": "1815-01",
+        "action": "flow.arcs { from: [6.93, 79.85], to: [7.293, 80.635], labels: ['The British march in'] }",
+        "caption": "Britain rules the coast of Ceylon. Now it goes to war with the kingdom in the hills.",
+        "source": "src-enc-kandy",
+        "consequence": false
       },
       {
         "span": "1815",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "After a rebellion in 1818, a British proclamation ended the Kandyan kingdom's earlier organization.",
+        "action": "numbers.counter { value: 40, unit: 'days of war, almost without a fight', lat: 7.29, lon: 80.64 }",
+        "caption": "The king is captured.",
+        "source": "src-enc-kandy",
+        "consequence": false
+      },
+      {
+        "span": "1815-03",
+        "action": "marker.pin { at: [7.2931, 80.635], label: 'Kandyan Convention' }",
+        "caption": "The kingdom goes to Britain. The chiefs may keep many of their rights.",
+        "source": "src-cup-banished",
+        "consequence": false
+      },
+      {
+        "span": "1818",
+        "action": "pulse { lat: 7.2, lon: 80.9, radius_km: 80, label: 'Rebellion' }",
+        "caption": "A rebellion fails. After it the British end the old order.",
         "source": "src-enc-kandy",
         "consequence": true
       }

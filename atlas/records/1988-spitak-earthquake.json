@@ -1,7 +1,7 @@
 {
   "id": "1988-spitak-earthquake",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Magnitude differs by source: 6.8 surface-wave in Wikipedia versus Mw 6.7 in the ISC listing. The death toll is given as a wide range (25,000–50,000). Time 11:41 local matches 07:41 UTC in the ISC listing. (Drafted by the Wikipedia pipeline from Wikipedia, isc.ac.uk; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:09:31.434Z",
   "changelog": [
     {
@@ -113,24 +113,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1988",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "8 earthquake struck northern Armenia, then in the Soviet Union, on 7 December 1988, from slip on a thrust fault near Spitak.",
-        "source": "src-wp"
+        "span": "1988-12-07",
+        "action": "marker.pin { at: [40.9833, 44.1833], label: 'Spitak' }",
+        "caption": "An earthquake destroys towns in the north of Armenia, then part of the Soviet Union.",
+        "source": "src-ref2",
+        "consequence": false
       },
       {
-        "span": "1988",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Between 25,000 and 50,000 people were killed.",
+        "span": "1988-12",
+        "action": "numbers.counter { range: [25000, 50000], unit: 'dead', lat: 40.98, lon: 44.18 }",
+        "caption": "Many houses had been badly built.",
         "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1988-12",
+        "action": "numbers.counter { value: 113, unit: 'countries send help', lat: 40.98, lon: 44.18 }",
+        "caption": "It is a sign that the Cold War is easing.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

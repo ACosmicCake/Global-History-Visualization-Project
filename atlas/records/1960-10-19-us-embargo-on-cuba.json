@@ -1,7 +1,7 @@
 {
   "id": "1960-10-19-us-embargo-on-cuba",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -129,28 +129,30 @@
   ],
   "reviewer_note": "Least sure of the day: 19 October (State Department chronology) versus 20 October (National Security Archive account of the announcement). The pin is Washington; the embargo's effects fell on Cuba. The record covers the 1960 controls and the 1962 full embargo only.",
   "author": "historian-agent:o-s8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 24,
     "beats": [
       {
-        "span": "1960-10-19",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "The US imposed general export controls on Cuba, prohibiting nearly all exports except food, medicines and medical supplies.",
-        "source": "src-statechron"
+        "span": "1960",
+        "action": "marker.pin { at: [23.1367, -82.3589], label: 'Havana' }",
+        "caption": "Cuba takes over firms that belong to Americans. The United States has cut its purchases of sugar.",
+        "source": "src-nsa",
+        "consequence": false
       },
       {
-        "span": "1960-10-20",
-        "action": "region.fill { radius_km: 500 }",
-        "caption": "The controls followed Cuba's nationalization of US-owned businesses and US cuts to Cuban sugar purchases.",
-        "source": "src-nsa"
+        "span": "1960-10-19",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [23.137, -82.359], labels: ['Exports stopped'] }",
+        "caption": "The United States forbids almost all exports to Cuba, except some food and medicine.",
+        "source": "src-statechron",
+        "consequence": false
       },
       {
         "span": "1962-02-07",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "President Kennedy proclaimed a full embargo on all trade with Cuba, effective 7 February 1962.",
+        "action": "region.fill { lat: 22, lon: -79.5, radius_km: 450, label: 'Full embargo' }",
+        "caption": "President Kennedy stops all trade. The embargo stays for decades.",
         "source": "src-nsa",
         "consequence": true
       }
@@ -167,6 +169,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

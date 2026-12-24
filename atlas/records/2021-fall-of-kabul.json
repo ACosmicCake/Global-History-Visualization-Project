@@ -1,7 +1,7 @@
 {
   "id": "2021-fall-of-kabul",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -95,7 +95,7 @@
   ],
   "reviewer_note": "Sources are journal articles about the diplomacy and US aftermath, not a narrative of the fall itself. The evacuation figures differ slightly (roughly 120,000 versus more than 123,000). Place coordinates are inferred from the city name only. (Drafted by the Wikipedia pipeline from brill.com, Cambridge University Press; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:58:23.288Z",
   "changelog": [
     {
@@ -107,23 +107,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "2021",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 15 August 2021 the Taliban entered Kabul and seized control of Afghanistan's capital after President Ashraf Ghani fled the country.",
-        "source": "src-ref1"
+        "span": "2020-02",
+        "action": "marker.pin { at: [25.29, 51.53], label: 'Doha' }",
+        "caption": "The United States and the Taliban sign an agreement. Some see in it one cause of what follows.",
+        "source": "src-ref2",
+        "consequence": false
       },
       {
-        "span": "2021",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Afghan government's collapse surprised US officials, and a mass airlift followed, evacuating more than 123,000 people by the end of August.",
+        "span": "2021-08-15",
+        "action": "marker.pin { at: [34.5, 69.1667], label: 'Kabul' }",
+        "caption": "President Ashraf Ghani leaves the country. The Taliban enter the capital.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "2021-08",
+        "action": "numbers.counter { value: 123000, unit: 'people flown out, or more', lat: 34.56, lon: 69.21 }",
+        "caption": "At the airport a great airlift begins. It lasts until the end of the month.",
         "source": "src-ref1",
         "consequence": true
       }

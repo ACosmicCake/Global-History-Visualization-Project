@@ -1,7 +1,7 @@
 {
   "id": "-165my-yanliao-biota",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "period",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Discovery lead said ~165 Ma; sources give ~161-155 Ma, so id key differs. Pin is Daohugou village (one locality) from MDPI's 41°18.979′N 119°14.318′E, converted to decimal; spotcheck could not re-fetch MDPI. Anchiornis not verified, omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:25:12.728Z",
   "changelog": [
     {
@@ -133,6 +133,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 161 million years ago",
+        "action": "marker.pin { at: [41.3163, 119.2386], label: 'Daohugou' }",
+        "caption": "Insects, plants and animals sink into quiet lakes in what is now northern China.",
+        "source": "src-mapress",
+        "consequence": false
+      },
+      {
+        "span": "c. 160 million years ago",
+        "action": "pulse { lat: 41.32, lon: 119.24, radius_km: 100, label: 'Feathered dinosaurs' }",
+        "caption": "Among them are the oldest feathered dinosaurs known.",
+        "source": "src-gsa",
+        "consequence": false
+      },
+      {
+        "span": "c. 155 million years ago",
+        "action": "pulse { lat: 41.32, lon: 119.24, radius_km: 250, label: 'It fades' }",
+        "caption": "After a few million years this world declines.",
+        "source": "src-mdpi",
+        "consequence": true
+      }
+    ]
+  }
 }

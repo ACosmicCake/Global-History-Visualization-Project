@@ -1,7 +1,7 @@
 {
   "id": "place-omo-kibish",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -149,7 +149,7 @@
   ],
   "reviewer_note": "Age is a minimum from the overlying tuff and is revised from the 2005 value. Pin is the dated tuff locality at Nakaa-kire near the Omo II site, 5 24.6 N, 35 54.5 E, from the McDougall supplementary table listing; the Wikidata point for the formation (4.80 N, 35.97 E) is about 67 km south and was not used. The Omo I find spot is not given on opened pages, so uncertainty is 10 km. Page text for the Vidal paper opened via PubMed Central.",
   "author": "historian-agent:o-s19",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:38:41.113Z",
   "changelog": [
     {
@@ -161,6 +161,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 233,000 years ago",
+        "action": "marker.pin { at: [5.41, 35.908], label: 'Omo Kibish' }",
+        "caption": "People like us live by the river Omo in Ethiopia.",
+        "source": "src-mcdougall2005",
+        "consequence": false
+      },
+      {
+        "span": "c. 233,000 years ago",
+        "action": "pulse { lat: 5.41, lon: 35.91, radius_km: 100, label: 'Ash' }",
+        "caption": "A volcano covers the land with ash. The bones lie below it.",
+        "source": "src-vidal2022",
+        "consequence": false
+      },
+      {
+        "span": "2022",
+        "action": "numbers.counter { value: 233000, unit: 'years old, at least', lat: 5.41, lon: 35.91 }",
+        "caption": "Researchers date the ash. So the people are older than was thought.",
+        "source": "src-vidal2022",
+        "consequence": true
+      }
+    ]
+  }
 }

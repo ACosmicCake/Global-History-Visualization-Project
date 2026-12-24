@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1929-mau-movement-samoa",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Death toll differs: NZHistory gives eight Samoans plus one NZ policeman (Tamasese mortally wounded); Commons says Tamasese and ten others; Commons also says 'Black Sunday'. Toll left out of numbers. Pin is Apia centre (proxy, Mapcarta).",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:27.266Z",
   "changelog": [
     {
@@ -132,24 +132,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1926",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Mau was a nonviolent Samoan movement against colonial rule, formed in Apia in 1926 under New Zealand's administration.",
-        "source": "src-nzh"
+        "action": "marker.pin { at: [-13.8321, -171.752], label: 'Apia' }",
+        "caption": "New Zealand rules Samoa. In Apia Samoans form the Mau, a movement without violence.",
+        "source": "src-nzh",
+        "consequence": false
       },
       {
-        "span": "1929",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Its crisis came on 28 December 1929, 'Black Saturday', when police fired on a Mau parade in Apia; Tupua Tamasese Lealofi III was among those killed.",
+        "span": "1929-12-28",
+        "action": "pulse { lat: -13.83, lon: -171.75, radius_km: 5, label: 'Black Saturday' }",
+        "caption": "Police fire on a parade of the Mau.",
         "source": "src-nzh",
+        "consequence": false
+      },
+      {
+        "span": "1929-12-28",
+        "action": "marker.pin { at: [-13.8321, -171.752], label: 'Tupua Tamasese Lealofi III' }",
+        "caption": "Among the dead is the leader Tupua Tamasese. Sources do not agree on how many died.",
+        "source": "src-commons",
         "consequence": true
       }
     ],

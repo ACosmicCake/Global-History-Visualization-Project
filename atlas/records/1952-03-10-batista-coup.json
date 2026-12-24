@@ -1,7 +1,7 @@
 {
   "id": "1952-03-10-batista-coup",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "Pin is Havana city centre with 15 km uncertainty because the opened EBSCO page says only \"the main army camp in the capital\" (Camp Columbia is not named on an opened page). The election date is not on an opened page and is not stated.",
   "author": "historian-agent:o-s22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:51:48.693Z",
   "changelog": [
     {
@@ -151,24 +151,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1952-03-10",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 10 March 1952 General Fulgencio Batista, with army officers, seized control in Havana and deposed President Carlos Prío Socarrás shortly before a scheduled election.",
-        "source": "src-frus"
+        "action": "marker.pin { at: [23.1367, -82.3589], label: 'Havana' }",
+        "caption": "An election is near. General Batista and a group of officers take power.",
+        "source": "src-frus",
+        "consequence": false
       },
       {
-        "span": "1952",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He took power with little resistance, became president on 4 April, suspended the constitution and ruled by force until the 1959 revolution.",
-        "source": "src-frus",
+        "span": "1952-04-04",
+        "action": "pulse { lat: 23.14, lon: -82.36, radius_km: 50, label: 'President Batista' }",
+        "caption": "He makes himself president and suspends the constitution.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1959",
+        "action": "region.fill { lat: 22, lon: -79.5, radius_km: 450, label: 'Revolution' }",
+        "caption": "He rules by force until the revolution of 1959.",
+        "source": "src-ebsco",
         "consequence": true
       }
     ],

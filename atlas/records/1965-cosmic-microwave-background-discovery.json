@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1965-cosmic-microwave-background-discovery",
@@ -88,21 +88,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1964",
-        "action": "pulse { radius_km: 15 }",
-        "caption": "At Crawford Hill in Holmdel, New Jersey, Arno Penzias and Robert Wilson detect an unexplained isotropic microwave hiss.",
-        "source": "src-nobel-penzias-1978"
+        "action": "marker.pin { at: [40.3904, -74.185], label: 'Holmdel, New Jersey' }",
+        "caption": "Arno Penzias and Robert Wilson hear a hiss in their antenna. It comes from everywhere.",
+        "source": "src-nasa-cosmic-times-1965",
+        "consequence": false
       },
       {
-        "span": "1965-07",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "The radiation is identified as relic heat from the creation of the universe, establishing observational proof of the Big Bang.",
+        "span": "1965",
+        "action": "numbers.counter { value: 3.5, unit: 'degrees above absolute zero', lat: 40.39, lon: -74.19 }",
+        "caption": "It fits the faint warmth of empty space.",
         "source": "src-nasa-cosmic-times-1965",
+        "consequence": false
+      },
+      {
+        "span": "1965",
+        "action": "marker.pin { at: [40.35, -74.65], label: 'Princeton' }",
+        "caption": "Scientists in nearby Princeton know what it is: heat left over from the Big Bang.",
+        "source": "src-nasa-cosmic-times-1965",
+        "consequence": false
+      },
+      {
+        "span": "1978",
+        "action": "flow.arcs { from: [40.39, -74.19], to: [59.33, 18.07], labels: ['Nobel Prize'] }",
+        "caption": "The two receive the Nobel Prize.",
+        "source": "src-nobel-penzias-1978",
         "consequence": true
       }
     ]
@@ -158,7 +173,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: removed the 20-foot antenna and '7.35 cm', which the opened pages do not give (Nobel says about 7 cm). NASA's Cosmic Times page gives the accident, 3.5 K and Princeton; the Nobel page gives 1964, 7 cm and the Bell Laboratories, Holmdel affiliation. The 1978 prize clause relies on the Nobel page's prize listing.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:37.574Z",
   "changelog": [
     {
@@ -170,6 +185,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

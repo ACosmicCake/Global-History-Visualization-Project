@@ -1,7 +1,7 @@
 {
   "id": "1961-04-17-bay-of-pigs-invasion",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,30 +138,37 @@
   ],
   "reviewer_note": "Pin is the bay, not a beach: the opened pages do not name Playa Girón or Playa Larga. Brigade size is 1,400 on the CIA page (other accounts say 1,400-1,500). Killed and captured totals are not on the Office of the Historian page; the CIA page gives more than 75 percent imprisoned and 1,113 held. Death count deliberately omitted. The 19 April end date is \"within two days\" and not a stated date.",
   "author": "historian-agent:o-s22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 26,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1961-04-17",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Brigade 2506, a CIA-trained exile force launched from Guatemala, lands at the Bay of Pigs.",
+        "span": "1961-04",
+        "action": "flow.arcs { from: [14.64, -90.51], to: [22.217, -81.167], labels: ['Brigade 2506'] }",
+        "caption": "The CIA has trained about 1,400 Cuban exiles in Guatemala.",
         "source": "src-ooh",
         "consequence": false
       },
       {
-        "span": "1961-04",
-        "action": "region.fill { radius_km: 25 }",
-        "caption": "Without air support, the outnumbered brigade surrenders or withdraws into the water; more than three quarters end up in Cuban prisons.",
+        "span": "1961-04-17",
+        "action": "marker.pin { at: [22.2167, -81.1667], label: 'Bay of Pigs' }",
+        "caption": "They land on the south coast of Cuba.",
+        "source": "src-ooh",
+        "consequence": false
+      },
+      {
+        "span": "1961-04-19",
+        "action": "pulse { lat: 22.22, lon: -81.17, radius_km: 40, label: 'Beaten in two days' }",
+        "caption": "Help from the air does not come. Most end up in prison.",
         "source": "src-cia",
         "consequence": false
       },
       {
-        "span": "1961-11",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Castro declares intent to adopt socialism, and Kennedy approves Operation Mongoose, a covert program aimed at removing him.",
+        "span": "1961-05",
+        "action": "flow.arcs { from: [23.137, -82.359], to: [55.75, 37.62], labels: ['Towards Moscow'] }",
+        "caption": "Fidel Castro is stronger than before. He turns to socialism and to the Soviet Union.",
         "source": "src-ooh",
         "consequence": true
       }
@@ -178,6 +185,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

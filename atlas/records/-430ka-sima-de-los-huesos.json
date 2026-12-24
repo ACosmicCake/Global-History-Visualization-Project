@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-430ka-sima-de-los-huesos",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Individual count differs: Smithsonian says 28, Wikipedia says 29 (earlier 32). Pin is the UNESCO Atapuerca property coordinate (N42 20 59, W3 30 55, converted to decimal), a proxy for the chamber, not a surveyed pit location.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:22.922Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 430,000 years ago",
+        "action": "marker.pin { at: [42.3497, -3.5153], label: 'Atapuerca' }",
+        "caption": "The bodies of about 28 people lie in a deep shaft in a cave in Spain.",
+        "source": "src-si",
+        "consequence": false
+      },
+      {
+        "span": "2016",
+        "action": "pulse { lat: 42.35, lon: -3.52, radius_km: 30, label: 'Very old DNA' }",
+        "caption": "Their DNA can still be read.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "2016",
+        "action": "pulse { lat: 42.35, lon: -3.52, radius_km: 900, label: 'Early Neanderthals' }",
+        "caption": "They stand at the start of the Neanderthal line. Other relatives of ours had already split off.",
+        "source": "src-si",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1883-krakatoa-eruption",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Least sure of the death toll (about 36,000 per NOAA; subtotals differ between NOAA and History.com) and of exact wave heights, which are not stated here. Krakatau also had earlier activity from 20 May.",
   "author": "historian-agent:o-s27",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -136,29 +136,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1883-08-26",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "The most violent explosion sent ash about 80 km into the sky above the Sunda Strait.",
-        "source": "src-noaa"
+        "action": "marker.pin { at: [-6.102, 105.423], label: 'Krakatau' }",
+        "caption": "Between Java and Sumatra a volcano starts to explode.",
+        "source": "src-noaa",
+        "consequence": false
       },
       {
         "span": "1883-08-27",
-        "action": "pulse { radius_km: 4800 }",
-        "caption": "The final explosion was heard about 3,000 miles (roughly 4,800 km) away, among the loudest sounds in recorded history.",
-        "source": "src-history"
+        "action": "pulse { lat: -6.1, lon: 105.42, radius_km: 4800, label: 'Heard 4,800 kilometres away' }",
+        "caption": "The last blast is one of the loudest sounds in recorded history. Ash rises 80 kilometres.",
+        "source": "src-history",
+        "consequence": false
       },
       {
         "span": "1883-08-27",
-        "action": "numbers.counter { range: [34000, 36000] }",
-        "caption": "Roughly 36,000 people died; NOAA attributes more than 34,000 of the deaths to tsunamis along the strait.",
+        "action": "flow.arcs { from: [-6.1, 105.42], to: [-6.05, 105.9, -5.6, 105.4], labels: ['Java', 'Sumatra'] }",
+        "caption": "Tsunamis run up the nearby coasts.",
+        "source": "src-noaa",
+        "consequence": false
+      },
+      {
+        "span": "1883-08",
+        "action": "numbers.counter { value: 36000, unit: 'dead, about', lat: -6.1, lon: 105.42 }",
+        "caption": "More than 34,000 of them die in the waves. Ash circles the globe and cools it a little.",
         "source": "src-noaa",
         "consequence": true
       }

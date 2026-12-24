@@ -1,7 +1,7 @@
 {
   "id": "1872-challenger-expedition",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -77,21 +77,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1872",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "HMS Challenger sails from Portsmouth as the first dedicated oceanographic research vessel.",
+        "span": "1872-12",
+        "action": "marker.pin { at: [50.799, -1.0913], label: 'Portsmouth' }",
+        "caption": "HMS Challenger sails to explore the sea itself. No such journey has been made before.",
         "source": "src-noc-challenger",
         "consequence": false
       },
       {
-        "span": "1876",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The expedition returns to England with 362 stations completed, laying the foundation of modern oceanography.",
+        "span": "1874",
+        "action": "route.draw { points: [50.8, -1.1, 18.3, -64.9, -33.9, 18.4, -50, 70, -37.8, 145, 11.35, 142.2, 35.4, 139.6, 21.3, -157.9, -33.0, -71.6, -51.7, -57.9, 50.8, -1.1], labels: ['', '', 'Cape Town', '', '', 'Mariana Trench', '', '', '', '', ''] }",
+        "caption": "The ship sails 68,890 nautical miles through the Atlantic, the Southern Ocean and the Pacific.",
+        "source": "src-noc-challenger",
+        "consequence": false
+      },
+      {
+        "span": "1875-03",
+        "action": "pulse { lat: 11.35, lon: 142.2, radius_km: 300, label: 'The deep' }",
+        "caption": "The crew measures great depths, among them the Mariana Trench. There is life even in the deep sea.",
+        "source": "src-whoi-challenger",
+        "consequence": false
+      },
+      {
+        "span": "1876-05",
+        "action": "numbers.counter { value: 362, unit: 'stations at sea', lat: 50.8, lon: -1.09 }",
+        "caption": "The ship comes home. The results are the base of modern ocean science.",
         "source": "src-whoi-challenger",
         "consequence": true
       }
@@ -152,7 +166,7 @@
   ],
   "reviewer_note": "Least sure of exact day-level dates across secondary summaries versus log dates (21 December 1872 departure from Portsmouth and 24 May 1876 return to Spithead).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:26:30.872Z",
   "changelog": [
     {
@@ -164,6 +178,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

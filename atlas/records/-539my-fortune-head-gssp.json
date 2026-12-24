@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-539my-fortune-head-gssp",
@@ -141,7 +141,7 @@
   ],
   "reviewer_note": "Age 538.8 Ma is the ICS table value; the stratigraphy.org list page text did not contain it in my fetch, so spotcheck decides. Pin is the section per ICS, not the town of Fortune.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:41:15.430Z",
   "changelog": [
     {
@@ -153,6 +153,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 539 million years ago",
+        "action": "marker.pin { at: [47.0762, -55.831], label: 'Fortune Head' }",
+        "caption": "An animal burrows through the mud of the sea floor in a new way. Its tracks turn to stone.",
+        "source": "src-ics-fortunian",
+        "consequence": false
+      },
+      {
+        "span": "1992",
+        "action": "pulse { lat: 47.08, lon: -55.83, radius_km: 400, label: 'Where the Cambrian begins' }",
+        "caption": "Geologists choose this cliff in Newfoundland to mark the start of the Cambrian.",
+        "source": "src-ics-list",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 538.8, unit: 'million years ago', lat: 47.08, lon: -55.83 }",
+        "caption": "That is the age given today.",
+        "source": "src-ics-list",
+        "consequence": true
+      }
+    ]
+  }
 }

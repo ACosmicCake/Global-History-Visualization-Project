@@ -1,7 +1,7 @@
 {
   "id": "2011-egyptian-revolution",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -113,23 +113,37 @@
   ],
   "reviewer_note": "The wider Arab Spring is in 2010-arab-spring. CFR gives only the resignation date; start date from Amnesty. The Amnesty PDF was read via text extraction. \"Nearly three decades\" in importance rests on CFR dates 14 Oct 1981 to 11 Feb 2011.",
   "author": "historian-agent:o-s73",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
+        "span": "2011-01-25",
+        "action": "marker.pin { at: [30.0444, 31.2357], label: 'Tahrir Square' }",
+        "caption": "Egyptians take to the streets against President Hosni Mubarak.",
+        "source": "src-cfr",
+        "consequence": false
+      },
+      {
         "span": "2011-02-01",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "An estimated 2 million people protest in Tahrir Square on the \"March of a Million\" day.",
+        "action": "numbers.counter { value: 2, unit: 'million people, by estimate', lat: 30.04, lon: 31.24 }",
+        "caption": "A week later the square in Cairo is full.",
         "source": "src-amnesty",
         "consequence": false
       },
       {
         "span": "2011-02-11",
-        "action": "region.fill { radius_km: 150 }",
-        "caption": "Vice-President Suleiman announces Mubarak has resigned and handed power to the army.",
+        "action": "pulse { lat: 30.04, lon: 31.24, radius_km: 400, label: 'Mubarak resigns' }",
+        "caption": "After 18 days he is gone, and the army takes over.",
+        "source": "src-cfr",
+        "consequence": false
+      },
+      {
+        "span": "2011",
+        "action": "numbers.counter { value: 840, unit: 'dead, or more', lat: 30.04, lon: 31.24 }",
+        "caption": "More than 6,000 are injured.",
         "source": "src-amnesty",
         "consequence": true
       }
@@ -146,6 +160,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

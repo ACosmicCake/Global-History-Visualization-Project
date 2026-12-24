@@ -1,7 +1,7 @@
 {
   "id": "place-misliya-cave",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -149,7 +149,7 @@
   ],
   "reviewer_note": "Both opened sources are journalism summaries of the 2018 Science paper (Hershkovitz et al.), which I could not open (403). The age is stated as published; a later published comment questioning the uranium-series dates appeared in search results but was not opened, so the dispute is flagged without detail. Coordinates are from Wikidata.",
   "author": "historian-agent:o-s19",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:38:41.490Z",
   "changelog": [
     {
@@ -161,6 +161,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 185,000 years ago",
+        "action": "marker.pin { at: [32.7413, 34.9724], label: 'Misliya Cave' }",
+        "caption": "Someone dies in a cave on Mount Carmel in what is now Israel.",
+        "source": "src-harvard-misliya",
+        "consequence": false
+      },
+      {
+        "span": "2018",
+        "action": "numbers.counter { range: [177000, 194000], unit: 'years old, by three methods', lat: 32.74, lon: 34.97 }",
+        "caption": "An upper jaw with teeth is dated. It belongs to Homo sapiens.",
+        "source": "src-harvard-misliya",
+        "consequence": false
+      },
+      {
+        "span": "2018",
+        "action": "flow.arcs { from: [9, 40], to: [32.74, 34.97], labels: ['Out of Africa early'] }",
+        "caption": "Then people like us left Africa far earlier than was thought. Others doubt the date.",
+        "source": "src-ro-misliya",
+        "consequence": true
+      }
+    ]
+  }
 }

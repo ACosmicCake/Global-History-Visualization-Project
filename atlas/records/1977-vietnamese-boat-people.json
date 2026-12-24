@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1977-vietnamese-boat-people",
@@ -130,31 +130,38 @@
   ],
   "reviewer_note": "Least sure: death toll and span. The two sources give very different rates (10-15% vs 10-50%) and neither names its researchers; both are stated as the publishers' own claims, not consensus. The id year 1977 is a placeholder; neither page dates the start of the boat exodus precisely. Point is the sea centre, not a departure port.",
   "author": "historian-agent:o-s74",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "after 1975",
-        "action": "numbers.counter { range: [700000, 2500000] }",
-        "caption": "Encyclopedia.com cites an estimated 700,000 to 2.5 million people attempting to leave Vietnam by sea.",
+        "span": "1975",
+        "action": "marker.pin { at: [10.78, 106.7], label: 'Saigon' }",
+        "caption": "South Vietnam has lost the war. Many people flee in small boats.",
         "source": "src-gale-refugees",
         "consequence": false
       },
       {
         "span": "1977",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Australia's immigration minister announces a higher annual refugee intake as the crisis grows.",
-        "source": "src-naa-boat",
-        "consequence": true
+        "action": "flow.arcs { from: [10.0, 107.0], to: [9.0, 100.5, 5.3, 103.15, 3.2, 106.3, 22.3, 114.17], labels: ['Thailand', 'Malaysia', 'Indonesia', 'Hong Kong'] }",
+        "caption": "They try to reach the countries around the sea.",
+        "source": "src-gale-refugees",
+        "consequence": false
       },
       {
-        "span": "June 1979",
-        "action": "region.fill { radius_km: 400 }",
-        "caption": "Malaysia tows 2,500 Vietnamese back to sea; at least 500 documented drownings result.",
-        "source": "src-naa-boat",
+        "span": "1979",
+        "action": "pulse { lat: 6, lon: 104.5, radius_km: 400, label: 'Turned away' }",
+        "caption": "Malaysia tows 2,500 people back to sea. At least 500 drown.",
+        "source": "src-gale-refugees",
+        "consequence": false
+      },
+      {
+        "span": "1979",
+        "action": "numbers.counter { range: [700000, 2500000], unit: 'people set out by sea', lat: 12, lon: 111 }",
+        "caption": "Nobody knows how many died. Estimates run from one in ten to one in two.",
+        "source": "src-gale-refugees",
         "consequence": true
       }
     ]
@@ -169,6 +176,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T13:57:02.018Z"

@@ -1,7 +1,7 @@
 {
   "id": "1968-birth-of-reggae",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "movement",
@@ -108,7 +108,7 @@
   ],
   "reviewer_note": "Reggae as a sound emerged over time; this record dates only the 1968 naming record. Neither page says the song was recorded in Kingston; the pin is the band's home city as stated by the Recording Academy. No Bob Marley record exists in the atlas yet to link.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:45.526Z",
   "changelog": [
     {
@@ -120,23 +120,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1968",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1968 the Maytals, led by Toots Hibbert, released \"Do the Reggay\".",
-        "source": "src-bostonia"
+        "span": "1962",
+        "action": "marker.pin { at: [17.997, -76.7936], label: 'Kingston' }",
+        "caption": "In Kingston a band is formed, the Maytals. Toots Hibbert sings.",
+        "source": "src-bostonia",
+        "consequence": false
       },
       {
         "span": "1968",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Bostonia says Hibbert coined the term reggae with that hit, and the Recording Academy calls him the first known artist to use the word on a record.",
+        "action": "pulse { lat: 18, lon: -76.79, radius_km: 60, label: '“Do the Reggay”' }",
+        "caption": "They bring out a song with a new word in its title.",
+        "source": "src-grammy",
+        "consequence": false
+      },
+      {
+        "span": "1968",
+        "action": "pulse { lat: 18, lon: -76.79, radius_km: 2500, label: 'Reggae' }",
+        "caption": "The music now has a name.",
         "source": "src-bostonia",
         "consequence": true
       }

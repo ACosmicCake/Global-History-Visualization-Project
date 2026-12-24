@@ -1,7 +1,7 @@
 {
   "id": "-35my-chesapeake-bay-impact-crater",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -143,7 +143,7 @@
   ],
   "reviewer_note": "Least sure: sources disagree on size (USGS 90 km structure; ASU 25-mile diameter) and neither opened page gives coordinates, so the Wikidata point is used at 50 km. Other age estimates were not opened.",
   "author": "historian-agent:o-s83",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:55:10.208Z",
   "changelog": [
     {
@@ -155,6 +155,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 35 million years ago",
+        "action": "marker.pin { at: [37.2833, -76.0167], label: 'Impact' }",
+        "caption": "A comet or asteroid hits the shallow sea off what is now Virginia.",
+        "source": "src-usgs-cbic",
+        "consequence": false
+      },
+      {
+        "span": "c. 35 million years ago",
+        "action": "pulse { lat: 37.28, lon: -76.02, radius_km: 45, label: '90 kilometres across' }",
+        "caption": "It leaves the largest crater in the United States.",
+        "source": "src-usgs-cbic",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 1766, unit: 'metres deep: a hole drilled into the crater', lat: 37.28, lon: -76.02 }",
+        "caption": "The crater lies hidden under Chesapeake Bay. Only drilling shows it.",
+        "source": "src-usgs-cbic",
+        "consequence": true
+      }
+    ]
+  }
 }
