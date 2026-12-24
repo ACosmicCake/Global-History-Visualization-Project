@@ -1,6 +1,6 @@
 // Pins: which records show (visiblePins, riding their plates in deep time), sprite sizes, labels and their placement
 // each frame, and clustering of dense spots into one badge.
-import { LEVELS, domainOn, inLevel, minImportance, paleoOn, rankOf, wholeNow, windowNow } from './time.js';
+import { domainOn, inWindow, minImportance, paleoOn, rankOf, windowNow } from './time.js';
 import { state } from './state.js';
 import { CLOSE_AT, isMajor, pinTexture, standsOut } from './badges.js';
 import { GLOBE_R, globe, hoverId, render } from './main.js';
@@ -20,13 +20,13 @@ export function visiblePins() {
   if (state.game) return gamePins().map(placed); // the game shows no pins but its answer
   const win = windowNow(),
     mi = minImportance();
-  // the open record always shows (with its route), whatever the time scale, filters or zoom thinning: a sequence can
-  // move the time axis to a scale the record isn't classed at, and its pin must not vanish while it is being read
+  // the open record always shows (with its route), whatever the date or the filters: its pin must not vanish while it is
+  // being read
   return state.pins
     .filter(
       p =>
         p.lat != null &&
-        (p.id === state.selected || (inLevel(p) && domainOn(p) && rankOf(p) >= mi && p.until >= win.from && p.start <= win.to)),
+        (p.id === state.selected || (domainOn(p) && rankOf(p) >= mi && inWindow(p, win))),
     )
     .map(placed);
 }
@@ -93,9 +93,10 @@ export function placePinSprites() {
     lm = labelMin(),
     wanted = [];
   const win = windowNow(),
-    reach = LEVELS[state.level].key === 'event' || wholeNow() ? Infinity : (win.to - win.from) / 2;
+    ahead = Math.max(1e-6, win.to - state.t),
+    behind = Math.max(1e-6, state.t - win.from);
   const telling = !!window.Sequence?.playing && !state.film; // a sequence draws its own places and names: the other pins step back
-  const seen = { shown: 0, facing: 0, x: 0, y: 0, z: 0, behind: new Map() };
+  const seen = { shown: 0, facing: 0, inView: 0, x: 0, y: 0, z: 0, behind: new Map() };
   for (const entry of pinSprites.values()) {
     const { group, sprite, halo, label, p } = entry,
       pos = group.position,
@@ -111,12 +112,18 @@ export function placePinSprites() {
     seen.x += (pos.x / r) * wt;
     seen.y += (pos.y / r) * wt;
     seen.z += (pos.z / r) * wt;
-    if (facing > horizon + 0.05) seen.facing += n;
+    let onScreen = false;
+    if (facing > horizon + 0.05) {
+      seen.facing += n;
+      _v.copy(pos).project(cam);
+      onScreen = Math.abs(_v.x) < 0.95 && Math.abs(_v.y) < 0.9;
+    }
+    if (onScreen) seen.inView += n;
     else for (const q of p.cluster || [p]) seen.behind.set(q.region, (seen.behind.get(q.region) || 0) + (q.importance || 1) ** 2);
     sprite.visible = vis > 0.01;
     // a record fades and shrinks with its distance from the date shown, so what happened then reads first
     const special = p.id === state.selected || p.id === hoverId;
-    const far = special ? 0 : Math.min(1, Math.max(0, p.start - state.t, state.t - p.until) / reach);
+    const far = special ? 0 : Math.min(1, Math.max(0, (p.start - state.t) / ahead, (state.t - p.until) / behind));
     const big = special || standsOut(p, state.alt),
       tex = pinTexture(p, big);
     if (sprite.material.map !== tex) {
@@ -170,9 +177,9 @@ export function placePinSprites() {
   labelBoxes = shown;
 }
 export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (read by the smoke test)
-// how many of the shown pins face the camera, the importance-weighted centre of them all, and the regions of those
+// how many of the shown pins face the camera, how many of those are on the screen, the importance-weighted centre of them all, and the regions of those
 // out of view; measured each frame by placePinSprites
-export let pinsSeen = { shown: 0, facing: 0, x: 0, y: 0, z: 0, behind: new Map() };
+export let pinsSeen = { shown: 0, facing: 0, inView: 0, x: 0, y: 0, z: 0, behind: new Map() };
 // The screen's controls, as boxes the label placer treats as taken, so no name draws under the header, a panel or
 // the time console. Measured at most five times a second, not every frame.
 const CHROME = ['#masthead > div:first-child', '#masthead .search', '#legend', '#notice', '#mine', '#panel', '#time', '#vitals', '#cue', '#seqbar'];

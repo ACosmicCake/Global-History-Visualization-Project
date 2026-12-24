@@ -206,7 +206,7 @@ grip.onpointerup = grip.onpointercancel = e => {
 };
 // the height the sheet can take: the screen above the time console
 const cssPx = k => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k)) || 0;
-const room = () => document.documentElement.clientHeight - (cssPx('--time-top') || 120) - cssPx('--story-h');
+const room = () => document.documentElement.clientHeight - (cssPx('--time-top') || 160) - cssPx('--story-h');
 setSheet(sheetStep);
 // on a computer the column starts under the search and Layers, however tall the header wraps
 new ResizeObserver(() => {
@@ -214,12 +214,14 @@ new ResizeObserver(() => {
   if (under) document.documentElement.style.setProperty('--drawer-top', `${Math.round(under.getBoundingClientRect().bottom + 10)}px`);
 }).observe($('#masthead'));
 
+// the height of the globe's part of the screen: all of it above the strip of time
+export const stageH = () => document.documentElement.clientHeight - (cssPx('--time-top') || 160);
 // the part of the screen the drawer leaves to the globe, for framing a place in it: on a computer, right of the
 // column; on a phone, above the sheet
 export function openArea() {
   const r = panel.hidden ? null : panel.getBoundingClientRect(),
     W = innerWidth,
-    H = document.documentElement.clientHeight;
+    H = stageH();
   if (!r) return { left: 0, top: 0, right: W, bottom: H };
   return phone() ? { left: 0, top: 0, right: W, bottom: r.top } : { left: r.right, top: 0, right: W, bottom: H };
 }
@@ -229,6 +231,6 @@ export function openOffset() {
   if (phone() && sheetStep === SHEET.length - 1) return null;
   const a = openArea(),
     W = innerWidth,
-    H = document.documentElement.clientHeight;
+    H = stageH();
   return { dx: ((a.left + a.right) / 2 - W / 2) / W, dy: ((a.top + a.bottom) / 2 - H / 2) / H };
 }

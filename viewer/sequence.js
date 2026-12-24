@@ -499,7 +499,7 @@
   const _tp = new THREE.Vector3();
   function placeTags(ctx) {
     if (!tags.length) return;
-    const cam = ctx.globe.camera(), H = innerHeight, W = innerWidth, k = 2 * Math.tan(cam.fov * Math.PI / 360) / H, cd = cam.position.length(), taken = [];
+    const cam = ctx.globe.camera(), H = ctx.globe.height(), W = innerWidth, k = 2 * Math.tan(cam.fov * Math.PI / 360) / H, cd = cam.position.length(), taken = [];
     for (const t of [...tags].reverse()) {
       t.s.visible = false; if (!t.s.parent?.parent || t.beat < beatNo - 1) continue;   // names stay for the next beat, then make room
       t.s.getWorldPosition(_tp);
@@ -536,8 +536,8 @@
       if (!pass) c.addScaledVector(east, Math.tan((x0 + x1) / 2)).addScaledVector(north, Math.tan((y0 + y1) / 2)).normalize();
     }
     // high enough that all of it fits above the caption, and between the sides of a narrow screen
-    const t = Math.tan(ctx.globe.camera().fov * Math.PI / 360), fit = span < 1.2 ? Math.max(tall / (t * 0.5), wide / (t * 0.8 * innerWidth / innerHeight)) : 2.4;
-    const narrow = clamp(0.75 * innerHeight / innerWidth, 1, 1.5), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
+    const t = Math.tan(ctx.globe.camera().fov * Math.PI / 360), fit = span < 1.2 ? Math.max(tall / (t * 0.5), wide / (t * 0.8 * innerWidth / ctx.globe.height())) : 2.4;
+    const narrow = clamp(0.75 * ctx.globe.height() / innerWidth, 1, 1.5), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
     return { lat: g.lat, lng: g.lng, alt: alt == null ? clamp(fit, pts.length > 1 ? 0.14 : 0.3, 2.4) : clamp(alt * narrow, 0.1, 2.4) };
   }
   // borders shown for one time do not stay on the map once the story has moved far past it (or when a beat says keep: 0)
@@ -609,7 +609,7 @@
   // camera looks at then stands in the middle of the space above them. It eases up at the start and back down at the end.
   let raised = 0, raiseRun = 0, raiseCtx = null;
   const setRaise = k => {
-    raised = k; const cam = raiseCtx.globe.camera(), w = innerWidth, h = innerHeight;
+    raised = k; const cam = raiseCtx.globe.camera(), w = innerWidth, h = raiseCtx.globe.height();
     if (k > 0) cam.setViewOffset(w, h, 0, h * k, w, h); else cam.clearViewOffset();
   };
   function raise(to) {
@@ -805,7 +805,7 @@
       const a = K[i], b = K[Math.min(K.length - 1, i + 1)], e = smooth((t - a.s) / Math.max(0.001, b.s - a.s)), p = place(a), q = place(b), w = p.angleTo(q);
       if (w < 1e-4) aim.copy(q); else aim.copy(p).multiplyScalar(Math.sin((1 - e) * w)).addScaledVector(q, Math.sin(e * w)).divideScalar(Math.sin(w));
       // on a tall, narrow screen the camera stands further back, so the globe still fits across
-      return { dir: aim.clone().normalize(), alt: (a.alt + (b.alt - a.alt) * e) * clamp(0.66 * innerHeight / innerWidth, 1, 1.5) };
+      return { dir: aim.clone().normalize(), alt: (a.alt + (b.alt - a.alt) * e) * clamp(0.66 * ctx.globe.height() / innerWidth, 1, 1.5) };
     };
     let clock = 0, last = performance.now(), chapter = -2, fired = new Set(), dir = null, alt = 0, held = 0, pending = null, seekTimer = 0;
     const put = () => { const g = ctx.globe.toGeoCoords({ x: dir.x * R, y: dir.y * R, z: dir.z * R }); ctx.globe.pointOfView({ lat: g.lat, lng: g.lng, altitude: alt }, 0); };

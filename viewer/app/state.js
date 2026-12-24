@@ -3,14 +3,11 @@
 // The opening date: 500 BCE, which is astronomical year -499 (there is no year 0)
 export const DEFAULT_T = -499;
 export const state = {
-  level: 4,
-  span: 12026, // years on the clock's ruler; set from the scale at start (main.js)
   t: DEFAULT_T,
   fossils: true,
   plateEdges: false,
   vitals: true, // set from the visitor's last choice in vitals.js
   vitalCurve: 'temp',
-  whole: false,
   borders: true,
   paths: false,
   coastlines: false,
@@ -18,7 +15,7 @@ export const state = {
   realSun: false,
   pins: [],
   selected: null,
-  alt: 2.4,
+  alt: 1.9,
   off: new Set(),
   impOff: new Set(),
   regions: new Set(), // regions chosen in the legend; none chosen shows every region

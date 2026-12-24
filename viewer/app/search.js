@@ -4,7 +4,8 @@ import { fmtYear } from './time.js';
 import { find, fold, parseDate, readIndex } from './find.js';
 import { $, esc } from './dom.js';
 import { state } from './state.js';
-import { goTo, levelFor, setLevel } from './main.js';
+import { goTo } from './main.js';
+import { moveTo } from './strip.js';
 import { badgeURL } from './badges.js';
 import { back, closeDrawer, onClose, openCard, registerCard, stack, top } from './drawer.js';
 import { queueURL } from './url.js';
@@ -80,9 +81,9 @@ function fillResults(raw) {
     b.onclick = () => goTo(b.dataset.id);
   });
   list.querySelector('button[data-year]')?.addEventListener('click', e => {
-    state.t = +e.currentTarget.dataset.year;
-    setLevel(levelFor(state.t), true);
+    const y = +e.currentTarget.dataset.year;
     closeDrawer();
+    moveTo(y);
     $('#q').value = '';
     setSearching(false, false);
   });

@@ -3,9 +3,9 @@ import { NOW } from './time.js';
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
 import { closePanel } from './panel.js';
-import { PAUSE, PLAY, stopPlay, timer } from './timebar.js';
+import { PAUSE, PLAY, stopPlay, timer } from './strip.js';
 import { placed } from './pins.js';
-import { closeWelcome, deepTime, globe, levelFor, render, setLevel, updateSky } from './main.js';
+import { closeWelcome, deepTime, globe, render, sizeGlobe, updateSky } from './main.js';
 import { vitalAt, vitalText, vitals } from './vitals.js';
 
 // ---------- the film: the last billion years, played like a record's sequence, each caption drawn from the record it names
@@ -21,6 +21,7 @@ export function endFilm() {
   document.body.classList.remove('film');
   show($('#film'), false);
   globe.camera().clearViewOffset();
+  sizeGlobe();
   globe.controls().enabled = true;
   state.seqPaused = false;
   updateSky();
@@ -28,10 +29,6 @@ export function endFilm() {
 }
 // The plate model loads on demand; a pointer or focus on a way into deep time starts the download early.
 export const loadPaleo = () => window.Space?.loadPaleo?.() || Promise.resolve();
-export function prefetchIceAge(el) {
-  for (const ev of ['pointerenter', 'focus', 'touchstart'])
-    el.addEventListener(ev, () => window.Space?.loadIceAge?.(), { once: true, passive: true });
-}
 export function prefetchPaleo(el) {
   for (const ev of ['pointerenter', 'focus', 'touchstart']) el.addEventListener(ev, () => loadPaleo(), { once: true, passive: true });
 }
@@ -56,6 +53,7 @@ export async function startFilm() {
   $('#film-bar').style.width = '0';
   state.seqPaused = false;
   box.focus({ preventScroll: true });
+  sizeGlobe(); // the film has the whole screen
   globe.camera().setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.08, innerWidth, innerHeight);
   const chapter = c => {
     $('#film-text').classList.remove('on');
@@ -76,9 +74,7 @@ export async function startFilm() {
     getTime: () => state.t,
     setTime: y => {
       state.t = Math.min(y, NOW);
-      const lv = levelFor(state.t);
-      if (lv !== state.level && state.level !== 6) setLevel(lv, true);
-      else render();
+      render();
     },
     ride: ({ lat, lng }) => {
       const q = placed({ lat, lon: lng });
