@@ -1,7 +1,7 @@
 {
   "id": "1351-ayutthaya-kingdom",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -127,13 +127,53 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: UNESCO gives N14 20 52 E100 33 38 for the site, now cited directly. Angkor-capture claim dropped (UNESCO only says it filled the vacuum after Angkor fell); Ming and Malacca contemporary links dropped as non-causal. Summary rewritten from UNESCO and the Thai Fine Arts Department.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:39.825Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1350",
+        "action": "marker.pin { at: [14.34778, 100.56056], label: 'Ayutthaya' }",
+        "caption": "King Ramathibodi I founds a city on an island ringed by three rivers.",
+        "source": "src-unesco-576",
+        "consequence": false
+      },
+      {
+        "span": "1431",
+        "action": "flow.arcs { from: [13.41, 103.87], to: [14.35, 100.56], labels: ['After Angkor'] }",
+        "caption": "It fills the gap left by the fall of Angkor.",
+        "source": "src-unesco-576",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "pulse { lat: 14.35, lon: 100.56, radius_km: 900, label: 'East meets West' }",
+        "caption": "It becomes one of the largest cities in the world, where East and West meet to trade.",
+        "source": "src-unesco-576",
+        "consequence": false
+      },
+      {
+        "span": "1767",
+        "action": "flow.arcs { from: [21.86, 95.98], to: [14.35, 100.56], labels: ['Burmese army'] }",
+        "caption": "A Burmese army burns it to the ground. It is never rebuilt there.",
+        "source": "src-unesco-576",
+        "consequence": true
+      }
+    ]
+  }
 }

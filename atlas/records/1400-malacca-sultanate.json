@@ -1,7 +1,7 @@
 {
   "id": "1400-malacca-sultanate",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -137,13 +137,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: Parameswara and the Malay-lingua-franca claim dropped (not on the opened pages); summary rewritten from Encyclopedia.com and UNESCO. Coordinates from Wikidata (UNESCO XML not openable).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:40.693Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1400",
+        "action": "marker.pin { at: [2.188889, 102.251111], label: 'Melaka' }",
+        "caption": "A lineage that claims the heritage of Srivijaya founds a port on the strait.",
+        "source": "src-encyclopedia-melaka",
+        "consequence": false
+      },
+      {
+        "span": "1405",
+        "action": "flow.arcs { from: [32.06, 118.8], to: [2.19, 102.25], labels: ['Zheng He'] }",
+        "caption": "The first rulers travel to the Ming court. Admiral Zheng He makes Melaka one of his main bases.",
+        "source": "src-encyclopedia-melaka",
+        "consequence": false
+      },
+      {
+        "span": "1425",
+        "action": "flow.arcs { from: [15, 48, 27, 56, 21, 71], to: [2.19, 102.25], labels: ['Muslim merchants'] }",
+        "caption": "The court adopts Islam in the 1420s. Arab, Persian and Indian traders come.",
+        "source": "src-encyclopedia-melaka",
+        "consequence": false
+      },
+      {
+        "span": "1470",
+        "action": "pulse { lat: 2.2, lon: 102.3, radius_km: 700, label: 'Hub of the straits' }",
+        "caption": "Under Sultan Mansur it is the leading market of the straits.",
+        "source": "src-encyclopedia-melaka",
+        "consequence": false
+      },
+      {
+        "span": "1511",
+        "action": "flow.arcs { from: [15.5, 73.83], to: [2.19, 102.25], labels: ['Portuguese'] }",
+        "caption": "A Portuguese fleet under Albuquerque conquers it.",
+        "source": "src-encyclopedia-melaka",
+        "consequence": true
+      }
+    ]
+  }
 }

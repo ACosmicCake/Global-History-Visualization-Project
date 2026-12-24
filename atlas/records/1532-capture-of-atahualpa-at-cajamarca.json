@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "body": null,
   "paleo": null,
   "audience_note": null,
   "author": "historian-agent:o-s35",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1532-capture-of-atahualpa-at-cajamarca",
   "kind": "event",
   "title": "Capture of Atahualpa at Cajamarca",
@@ -133,6 +133,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1532-11-15",
+        "action": "flow.arcs { from: [-5.2, -80.6], to: [-7.1575, -78.5175], labels: ['Pizarro'] }",
+        "caption": "Francisco Pizarro leads a Spanish force into the Andes, to Cajamarca.",
+        "source": "src-ebsco-pizarro",
+        "consequence": false
+      },
+      {
+        "span": "1532-11-16",
+        "action": "marker.pin { at: [-7.1575, -78.5175], label: 'Cajamarca' }",
+        "caption": "The Inca ruler Atahualpa enters the town square with an unarmed escort. The Spanish attack.",
+        "source": "src-utexas-cajamarca",
+        "consequence": false
+      },
+      {
+        "span": "1533",
+        "action": "pulse { lat: -7.16, lon: -78.52, radius_km: 30, label: 'Gold and silver' }",
+        "caption": "Many of his men are killed. He is held for a ransom of gold and silver, and executed in 1533.",
+        "source": "src-ebsco-pizarro",
+        "consequence": false
+      },
+      {
+        "span": "1533",
+        "action": "pulse { lat: -10, lon: -76, radius_km: 900, label: 'Battle or betrayal?' }",
+        "caption": "Historians still disagree on what to call that day.",
+        "source": "src-utexas-cajamarca",
+        "consequence": true
+      }
+    ]
+  }
 }

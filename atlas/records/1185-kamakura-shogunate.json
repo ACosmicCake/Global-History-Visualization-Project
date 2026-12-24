@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1185-kamakura-shogunate",
@@ -128,13 +128,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: \"imperial loyalist uprisings\" and Zen claims replaced with what WHE and Encyclopedia.com state (Ashikaga takeover in 1333; Hojo regency). Encyclopedia.com dates the medieval period it began to 1185-1573. Yoritomo took the title shogun in 1192.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:36:34.370Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1185",
+        "action": "marker.pin { at: [33.96, 130.95], label: 'Dannoura' }",
+        "caption": "Minamoto no Yoritomo and his side defeat the Taira clan at Dannoura.",
+        "source": "src-whe-kamakura",
+        "consequence": false
+      },
+      {
+        "span": "1192",
+        "action": "marker.pin { at: [35.316667, 139.55], label: 'Kamakura' }",
+        "caption": "He rules through the first military government of Japan, the shogunate, from Kamakura. The emperor stays in Kyoto.",
+        "source": "src-whe-kamakura",
+        "consequence": false
+      },
+      {
+        "span": "1225",
+        "action": "pulse { lat: 35.32, lon: 139.55, radius_km: 60, label: 'Hojo regents' }",
+        "caption": "After his death the Hojo family holds the real power behind the shoguns.",
+        "source": "src-whe-kamakura",
+        "consequence": false
+      },
+      {
+        "span": "1281",
+        "action": "flow.arcs { from: [35.2, 128.6], to: [33.6, 130.4], labels: ['Mongol invasions'] }",
+        "caption": "The Mongols invade in 1274 and in 1281. The shogunate survives.",
+        "source": "src-whe-kamakura",
+        "consequence": false
+      },
+      {
+        "span": "1333",
+        "action": "pulse { lat: 35.3, lon: 139.5, radius_km: 500, label: 'The Ashikaga' }",
+        "caption": "It falls in 1333. The Ashikaga take over as shoguns.",
+        "source": "src-whe-kamakura",
+        "consequence": true
+      }
+    ]
+  }
 }

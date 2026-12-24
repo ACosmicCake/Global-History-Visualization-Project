@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-nicolaus-copernicus",
@@ -132,13 +132,60 @@
   ],
   "reviewer_note": "SEP gives no birthplace or death place; MacTutor gives Toruń and Frauenburg (Frombork). Part_of link is thematic.",
   "author": "historian-agent:essentials-a",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:33.137Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1473",
+        "action": "marker.pin { at: [53.01, 18.6], label: 'Toruń' }",
+        "caption": "Nicolaus Copernicus is born in Toruń.",
+        "source": "src-mactutor-copernicus",
+        "consequence": false
+      },
+      {
+        "span": "1496",
+        "action": "flow.arcs { from: [53.01, 18.6], to: [50.06, 19.94, 44.49, 11.34], labels: ['Kraków', 'Bologna'] }",
+        "caption": "He studies at Kraków and Bologna.",
+        "source": "src-sep-copernicus",
+        "consequence": false
+      },
+      {
+        "span": "1510",
+        "action": "marker.pin { at: [54.3583633, 19.6823701], label: 'Frombork' }",
+        "caption": "From 1510 he lives as a canon at Frombork for the rest of his life.",
+        "source": "src-mactutor-copernicus",
+        "consequence": false
+      },
+      {
+        "span": "1543",
+        "action": "flow.arcs { from: [49.45, 11.08], to: [54.36, 19.68], labels: ['His book arrives'] }",
+        "caption": "His book is printed in Nuremberg in 1543. A copy reaches him on his deathbed.",
+        "source": "src-mactutor-copernicus",
+        "consequence": false
+      },
+      {
+        "span": "1543",
+        "action": "pulse { lat: 50, lon: 12, radius_km: 1700, label: 'Sun at the centre' }",
+        "caption": "It puts the Sun, not Earth, at the centre.",
+        "source": "src-sep-copernicus",
+        "consequence": true
+      }
+    ]
+  }
 }
