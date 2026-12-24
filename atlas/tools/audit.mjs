@@ -170,7 +170,8 @@ const lines = [`# Atlas audit, ${out.date}`, '', `${out.records} records: ${out.
   ...backlog.slice(0, 40).map(b => `- ${b.id} (${b.score}/5, demand ${b.demand})`), '',
   '## Every issue', '', ...groupBy(issues, x => x.id).map(([id, xs]) => `- **${id}**\n${xs.map(x => `  - ${x.level === 'fix' ? '✗' : '?'} ${x.area}: ${x.msg}`).join('\n')}`)];
 if (opt('--md')) fs.writeFileSync(opt('--md'), lines.join('\n') + '\n');
-console.log(lines.slice(0, lines.indexOf('## Every issue')).join('\n'));
+if (only) { for (const [id, xs] of groupBy(issues, x => x.id)) { console.log(id); for (const x of xs) console.log(`  ${x.level === 'fix' ? '✗' : '?'} ${x.area}: ${x.msg}`); } if (!issues.length) console.log('no issues'); }
+else console.log(lines.slice(0, lines.indexOf('## Every issue')).join('\n'));
 
 function median(a) { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; }
 function groupBy(a, f) { const m = new Map(); for (const x of a) { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return [...m]; }

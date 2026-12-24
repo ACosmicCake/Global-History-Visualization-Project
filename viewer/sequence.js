@@ -169,7 +169,7 @@
   const flightTime = (ctx, lat, lng) => { const p = ctx.globe.pointOfView(); return clamp(700 + anchor(ctx, p.lat, p.lng, 0).normalize().angleTo(anchor(ctx, lat, lng, 0).normalize()) * 800, 800, 2200); };
   let filmOn = false;   // while the film plays the camera is the film's: scenes draw, but don't fly
   const fly = (ctx, lat, lng, altitude, ms) => { if (!filmOn) ctx.globe.pointOfView({ lat, lng, altitude }, reduced ? 0 : ms ?? flightTime(ctx, lat, lng)); };
-  const fmt = n => Math.round(n).toLocaleString();
+  const fmt = n => (Math.abs(n) < 100 && !Number.isInteger(n) ? +n.toFixed(1) : Math.round(n)).toLocaleString(); // 1.5–2.1%, not 2–2
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   // Camera heights (globe radii above the surface). A route is framed by its own extent, so a march across one
