@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-7000000-human-chimpanzee-divergence",
@@ -138,13 +138,46 @@
   ],
   "reviewer_note": "Estimates depend on mutation rates and generation times. The place of the split is unknown. The pin marks Toros-Menalla in Chad, the Sahelanthropus site, as a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:14.770Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 8 million years ago",
+        "action": "region.fill { lat: 5, lon: 20, radius_km: 1700, label: 'Africa' }",
+        "caption": "A population of apes lives in Africa. It is the last ancestor that people and chimpanzees share.",
+        "source": "src-si-genetics",
+        "consequence": false
+      },
+      {
+        "span": "c. 7 million years ago",
+        "action": "numbers.counter { range: [6, 8], unit: million years ago, lat: 5, lon: 20 }",
+        "caption": "DNA puts the split between 8 and 6 million years ago. Generation times in wild apes suggest 7 to 8 million or more.",
+        "source": "src-pnas-langergraber2012",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 1.2, unit: per cent difference in DNA, lat: 5, lon: 20 }",
+        "caption": "The parts of the two genomes that were compared differ by about 1.2 per cent.",
+        "source": "src-si-genetics",
+        "consequence": true
+      }
+    ]
+  }
 }

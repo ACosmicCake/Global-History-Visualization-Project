@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s17",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-335my-assembly-of-pangaea",
   "kind": "event",
   "title": "Assembly of Pangaea",
@@ -155,7 +155,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T06:07:24.636Z"
+  "published_at": "2026-10-22T06:07:24.636Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 335 million years ago",
+        "action": "flow.arcs { from: [5, 20], to: [38, -79], labels: ['Gondwana moves in'] }",
+        "caption": "The Rheic Ocean closes as Gondwana and Laurussia draw together.",
+        "source": "src-elements",
+        "consequence": false
+      },
+      {
+        "span": "c. 320 million years ago",
+        "action": "sites.show { at: [38, -79, 34.5, -94, 48, 7], labels: ['Alleghanian', 'Ouachita', 'Variscan'] }",
+        "caption": "Where the continents meet, mountain belts rise in what are now North America and Europe.",
+        "source": "src-nance",
+        "consequence": false
+      },
+      {
+        "span": "c. 290 million years ago",
+        "action": "pulse { lat: 38, lon: -79, radius_km: 1800, label: 'Pangaea' }",
+        "caption": "By about 290 million years ago the collision is complete. The continents are joined in one, Pangaea.",
+        "source": "src-elements",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "-1200-late-bronze-age-collapse",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "The pin is Ugarit as a marker for a region-wide process, hence the 1200 km uncertainty; it is not a single event site. Start date varies by source (c. 1250 vs 1225 BCE). Cause is not settled and the summary lists only factors named on the opened pages.",
   "author": "historian-agent:o-s37",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:45:42.271Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1300 BCE",
+        "action": "polity.show { names: [Hittites, New Kingdom of Egypt, Mycenaean Greece], as_of: -1300, keep: 0 }",
+        "caption": "Hittites, Egyptians and Mycenaeans rule the lands around the eastern Mediterranean.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1200 BCE",
+        "action": "sites.show { at: [40.02, 34.61, 37.03, 21.69], labels: ['Hattusa', 'Pylos'] }",
+        "caption": "Around 1200 BCE cities fall. Hattusa and Pylos are among those destroyed.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1190 BCE",
+        "action": "marker.pin { at: [35.601944, 35.785556], label: 'Ugarit' }",
+        "caption": "The port of Ugarit is destroyed too.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1150 BCE",
+        "action": "pulse { lat: 36.5, lon: 29, radius_km: 1100, label: 'A system falls' }",
+        "caption": "Sources name earthquakes, drought, invaders and broken trade. No single cause explains it.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

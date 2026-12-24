@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,12 +8,17 @@
   "scale": "civilization",
   "audience_note": null,
   "author": "historian-agent:m-6",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "place-jerusalem",
@@ -123,5 +128,40 @@
     }
   ],
   "reviewer_note": "Least sure of the start: the study dates the first settlement, with sparse evidence, to the 20th century BC; earlier activity is discussed in the literature but I did not open a source for it. Neutral wording used; no opened source covers the city's contested status, so it is left out. The pin is the UNESCO Old City point.",
-  "published_at": "2026-10-22T06:22:10.578Z"
+  "published_at": "2026-10-22T06:22:10.578Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1950 BCE",
+        "action": "marker.pin { at: [31.7731, 35.2362], label: 'Gihon spring' }",
+        "caption": "People settle a ridge in the Judean hills above the Gihon spring, radiocarbon dates show.",
+        "source": "src-radiocarbon-jer",
+        "consequence": false
+      },
+      {
+        "span": "1850 BCE",
+        "action": "pulse { lat: 31.774, lon: 35.2355, radius_km: 8, label: 'Public buildings' }",
+        "caption": "In the next century they put up the first public buildings.",
+        "source": "src-radiocarbon-jer",
+        "consequence": false
+      },
+      {
+        "span": "0691",
+        "action": "sites.show { at: [31.7767, 35.2345, 31.778, 35.2354, 31.7785, 35.2296], labels: ['Western Wall', 'Dome of the Rock', 'Holy Sepulchre'], alt: 0.03 }",
+        "caption": "The city becomes holy to Judaism, Christianity and Islam.",
+        "source": "src-unesco-148",
+        "consequence": false
+      },
+      {
+        "span": "1981",
+        "action": "marker.pin { at: [31.77778, 35.23167], label: 'Old City' }",
+        "caption": "The Old City and its walls are on the World Heritage List.",
+        "source": "src-unesco-148",
+        "consequence": true
+      }
+    ]
+  }
 }
