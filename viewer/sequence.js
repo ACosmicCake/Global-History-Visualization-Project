@@ -43,8 +43,19 @@
       if (/bp/.test(u)) return 1950 - n;                                 // BP counts back from 1950
       return n * mult < 1e5 ? 2000 - n * mult : -n * mult;               // "4,000 years ago" is about 2000 BCE
     }
-    const cen = low.match(/(\d{1,2})(?:st|nd|rd|th)\s+century\s*(bce|b\.?c\.?)?/);
-    if (cen) return cen[2] ? 1 - (+cen[1] * 100 - 50) : +cen[1] * 100 - 50; // middle of the century
+    // "early", "mid" and "late" move the year within the century, decade or millennium they qualify
+    const part = w => /early/.test(w || '') ? 0.2 : /late/.test(w || '') ? 0.8 : 0.5;
+    const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth', 'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth', 'twenty-first'];
+    const cenRe = new RegExp(`(early|mid|middle|late)?[-\\s]*(\\d{1,2}(?:st|nd|rd|th)|${ORD.join('|')})(?:\\s+(?:through|to|and|-|–)\\s+\\S+)?\\s+centur(?:y|ies)\\s*(bce|b\\.?c\\.?)?`);
+    const cen = low.match(cenRe);
+    if (cen) {
+      const k = /^\d/.test(cen[2]) ? parseInt(cen[2], 10) : ORD.indexOf(cen[2]) + 1, f = part(cen[1]);
+      return cen[3] ? 1 - Math.round((k - f) * 100) : Math.round((k - 1 + f) * 100);  // "14th century" is 1350, "early 1st century BCE" is -79
+    }
+    const mil = low.match(/(early|mid|middle|late)?[-\s]*(\d)(?:st|nd|rd|th)\s+millennium\s*(bce|b\.?c\.?)?/);
+    if (mil) { const k = +mil[2], f = part(mil[1]); return mil[3] ? 1 - Math.round((k - f) * 1000) : Math.round((k - 1 + f) * 1000); }
+    const dec = low.match(/(early|mid|middle|late)?[-\s]*\b(\d{2,3})(\d)0s\b/);   // "early 1500s", "1950s"
+    if (dec) { const base = +(dec[2] + dec[3] + '0'); return dec[3] === '0' ? base + Math.round(part(dec[1]) * 100) : base + Math.round(part(dec[1]) * 10); }
     // an astronomical year after a word ("c. -1699", "after -2502", "end of Troy VIh (c. -1299 / -1249)"), not just at the start
     const neg = low.match(/(?:^|[\s(~])(-\d{1,7})(?![\d.,])/);
     if (neg && !/(bce|b\.?\s?c\.?)(?![a-z])/.test(low)) return +neg[1];
