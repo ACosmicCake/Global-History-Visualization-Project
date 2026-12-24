@@ -3,15 +3,18 @@
 import { esc } from './dom.js';
 import { state } from './state.js';
 import { fmtYear } from './time.js';
-import { curveRange, setCurve, vitalAt, vitalText, vitals } from './vitals.js';
+import { curveRange, rowShown, setCurve, vitalAt, vitalText, vitals } from './vitals.js';
+import { flyTo } from './main.js';
 import { registerCard, repaint, top } from './drawer.js';
+import { citiesNow, openCity } from './people.js';
+import { fmtPeople } from './people-data.js';
 
 // the row in the list
 export function earthRow() {
   if (!vitals) return '';
   const ma = (1950 - state.t) / 1e6,
     say = k => vitalText(k, vitalAt(vitals.series[k], ma), ma),
-    bits = [[say('temp'), ''], [say('co2'), 'CO₂ '], [say('sea'), 'sea ']].filter(([v]) => v !== '—').map(([v, l]) => l + v);
+    bits = (vitals.series.people && rowShown('people') ? [[say('people'), '', ' people'], [say('temp'), '']] : [[say('temp'), ''], [say('co2'), 'CO₂ '], [say('sea'), 'sea ']]).filter(([v]) => v !== '—').map(([v, l, r = '']) => l + v + r);
   return `<button class="earth-row"><b>Earth then</b><span>${esc(bits.join(' · ') || 'What the planet was like')}</span></button>`;
 }
 registerCard('earth', {
@@ -23,11 +26,19 @@ registerCard('earth', {
     key = keyNow();
     const period = state.t < -11700 && periodAt(-state.t / 1e6),
       note = mapNote();
-    body.innerHTML = `<div class="d-list"><h2 class="d-title">Earth, ${esc(fmtYear(state.t))}</h2><p class="d-sub">Tap a sign to draw it along the strip of time.</p>${vitalRows()}${curveRange() ? `<p class="m-curve">${esc(curveRange())}</p>` : ''}${period ? periodNote(period) : ''}<div class="e-fossils"></div>${note ? `<h3>About this map</h3><p class="d-sub">${esc(note)}</p>` : ''}</div>`;
+    body.innerHTML = `<div class="d-list"><h2 class="d-title">Earth, ${esc(fmtYear(state.t))}</h2><p class="d-sub">Tap a sign to draw it along the strip of time.</p>${vitalRows()}${curveRange() ? `<p class="m-curve">${esc(curveRange())}</p>` : ''}${period ? periodNote(period) : ''}${cityRows()}<div class="e-fossils"></div>${note ? `<h3>About this map</h3><p class="d-sub">${esc(note)}</p>` : ''}</div>`;
     body.querySelectorAll('.m-vitals button').forEach(b => {
       b.onclick = () => {
         setCurve(b.dataset.k);
         repaint(c);
+      };
+    });
+    body.querySelectorAll('.e-city').forEach(b => {
+      b.onclick = () => {
+        const c = citiesNow().find(c => c.i === +b.dataset.i);
+        if (!c) return;
+        flyTo(c.lat, c.lon, Math.min(state.alt, 0.9));
+        openCity(c);
       };
     });
     fossilKey(body.querySelector('.e-fossils'));
@@ -36,7 +47,7 @@ registerCard('earth', {
 // called by render: redrawn a few times a second at most, and only when the date has changed
 let key = '',
   timer = 0;
-const keyNow = () => `${fmtYear(state.t)}|${state.vitals}|${state.vitalCurve}|${state.fossils}|${state.paleoMa != null}|${!!vitals}`;
+const keyNow = () => `${fmtYear(state.t)}|${state.vitals}|${state.vitalCurve}|${state.fossils}|${state.paleoMa != null}|${!!vitals}|${citiesNow().length}`;
 export function earthSoon() {
   if (top()?.type !== 'earth') return;
   timer ||= setTimeout(() => {
@@ -49,10 +60,19 @@ export function earthSoon() {
 function vitalRows() {
   if (!vitals) return '';
   const ma = (1950 - state.t) / 1e6,
-    rows = Object.entries(vitals.series).filter(([k]) => k === 'temp' || k === 'co2' || k === 'sea' || (k === 'life' && state.t < -10000) || ((k === 'day' || k === 'moon') && state.t < -1e6));
+    rows = Object.entries(vitals.series).filter(([k]) => rowShown(k));
   return `<div class="m-vitals" role="group" aria-label="Earth at this date. Choose the sign drawn along the strip">${rows
     .map(([k, s]) => `<button class="v-row" data-k="${k}" aria-pressed="${state.vitals && state.vitalCurve === k}" title="${esc(s.source)}"><span>${esc(s.label)}</span><b>${esc(vitalText(k, vitalAt(s, ma), ma))}</b></button>`)
     .join('')}</div>`;
+}
+
+// the largest cities with an estimate at the date
+function cityRows() {
+  const list = citiesNow().slice(0, 8);
+  if (!list.length) return '';
+  return `<h3>Largest cities with an estimate</h3><div class="m-vitals">${list
+    .map(c => `<button class="v-row e-city" data-i="${c.i}"><span>${esc(c.name)}</span><b>≈ ${esc(fmtPeople(c.n))}</b></button>`)
+    .join('')}</div><p class="d-sub">Rough historians’ estimates (Chandler, Modelski), thin for Africa, the Americas and South Asia. A city missing here may only be uncounted.</p>`;
 }
 
 // The geological period in view with a one-line general picture of it, plainly marked as background (not a sourced
