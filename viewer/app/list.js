@@ -14,6 +14,7 @@ import { closeDrawer, drawerOpen, openArea, openBase, openCard, phone, registerC
 import { queueURL } from './url.js';
 import { moveTo } from './strip.js';
 import { loadTours, startTour } from './tours.js';
+import { onVoice, setVoice, voiceOn, voiceReady } from './voice.js';
 import { prefetchPaleo, startFilm } from './film.js';
 import { startGame } from './game.js';
 import { earthRow } from './earth.js';
@@ -309,6 +310,15 @@ const loadRecent = () =>
   (recentP ||= fetch('api/recent.json')
     .then(r => (r.ok ? r.json() : []))
     .catch(() => []));
+// narration can be turned on before a tour starts; the player has the same switch
+function narrateButton() {
+  const b = $('#narrate');
+  if (!b) return;
+  show(b, voiceReady());
+  b.setAttribute('aria-pressed', voiceOn());
+  b.title = voiceOn() ? 'Tours and stories are read aloud' : 'Have tours and stories read aloud';
+}
+onVoice(narrateButton);
 async function toursView(box) {
   const [list, recent] = await Promise.all([loadTours(), loadRecent(), dataReady]);
   if (!box.isConnected) return;
@@ -317,12 +327,26 @@ async function toursView(box) {
     today = state.pins.filter(p => p.md === md).sort((a, b) => b.importance - a.importance || b.start - a.start).slice(0, 3),
     byId = new Map(state.pins.map(p => [p.id, p])),
     news = recent.map(r => byId.get(r.id)).filter(Boolean).slice(0, 4),
-    card = (attr, title, text) => `<button ${attr}><b>${esc(title)}</b><span>${esc(text)}</span></button>`;
-  box.innerHTML = `${head('Tours', 'Stories told across several entries')}<div class="shelf">
-    ${card('id="film-btn"', deepTime?.film.title || 'A billion years of Earth', 'A film of the moving continents')}
-    ${list.map(t => card(`data-tour="${esc(t.id)}"`, t.title, `${t.blurb} ${t.stops.length} stops.`)).join('')}
-    ${card('id="game-btn"', 'Where and when?', 'A game: five entries, guess the place and the date')}</div>
+    card = (attr, title, text) => `<button ${attr}><b>${esc(title)}</b><span>${esc(text)}</span></button>`,
+    shelf = (title, cards) => `<h3>${esc(title)}</h3><div class="shelf">${cards}</div>`,
+    groups = [...new Set(list.map(t => t.group))];
+  box.innerHTML = `${head('Tours', 'Stories told across several entries', `<button id="narrate" hidden>${$('#p-voice').innerHTML}Narration</button>`)}
+    ${groups
+      .map((g, i) =>
+        shelf(
+          g,
+          (i ? '' : card('id="film-btn"', deepTime?.film.title || 'A billion years of Earth', 'A film of the moving continents')) +
+            list
+              .filter(t => t.group === g)
+              .map(t => card(`data-tour="${esc(t.id)}"`, t.title, `${t.blurb} ${t.stops.length} stops.`))
+              .join(''),
+        ),
+      )
+      .join('')}
+    ${shelf('Play', card('id="game-btn"', 'Where and when?', 'A game: five entries, guess the place and the date'))}
     ${group('On this day', today)}${group('Recently added', news)}`;
+  box.querySelector('#narrate').onclick = () => setVoice(!voiceOn());
+  narrateButton();
   box.querySelectorAll('[data-tour]').forEach(b => {
     b.onclick = () => startTour(b.dataset.tour, 0, true);
   });
