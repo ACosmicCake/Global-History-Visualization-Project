@@ -1,0 +1,173 @@
+{
+  "id": "1861-weather-forecasting",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "tier": "outline",
+  "status": "outline",
+  "kind": "event",
+  "title": "The first public weather forecasts",
+  "summary": "After a storm on 26 October 1859 wrecked the Royal Charter and many other ships, Robert FitzRoy built a warning service in Britain. Stations on the coast sent him their readings by telegraph. The first storm warning went out in February 1861, and on 1 August 1861 The Times printed the first public weather forecast. After his death the forecasts stopped for years, but today every country has them.",
+  "when": {
+    "start": {
+      "year": 1861
+    },
+    "end": {
+      "year": 1861
+    },
+    "precision": "year",
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "Storm warnings from February 1861; public forecasts from 1 August 1861."
+    },
+    "as_recorded": [
+      {
+        "calendar": "As recorded in the source",
+        "value": "1 August 1861",
+        "source": "src-mo"
+      }
+    ],
+    "display": "February – August 1861"
+  },
+  "where": {
+    "lat": 51.5072,
+    "lon": -0.1275,
+    "elevation_m": null,
+    "modern_name": "London, United Kingdom (city-centre proxy)",
+    "historical_name": "London, United Kingdom",
+    "geometry": {
+      "type": "point"
+    },
+    "uncertainty_km": 5,
+    "coordinate_sources": [
+      "src-wd"
+    ]
+  },
+  "regions": [
+    "europe"
+  ],
+  "domains": [
+    "science_technology",
+    "geology_climate"
+  ],
+  "scale": "modern",
+  "importance": {
+    "score": 3,
+    "justification": "Began the public weather service on which shipping, farming, flying and disaster warning now depend."
+  },
+  "confidence": "established",
+  "audience_note": null,
+  "related": [
+    {
+      "id": "1837-electric-telegraph",
+      "type": "related"
+    },
+    {
+      "id": "1831-beagle-voyage",
+      "type": "related"
+    }
+  ],
+  "animation": {
+    "template": "process",
+    "spec_version": 1,
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "26 Oct 1859",
+        "action": "marker.pin { at: [53.35, -4.22], label: 'Moelfre' }",
+        "caption": "A terrible storm hits Britain. The Royal Charter breaks up on the rocks, and only 39 of 483 people survive.",
+        "source": "src-gw",
+        "consequence": false
+      },
+      {
+        "span": "Dec 1860",
+        "action": "flow.arcs { from: [57.15, -2.09], to: [51.5072, -0.1275], labels: ['By telegraph to London'] }",
+        "caption": "Robert FitzRoy collects reports from the coasts. The telegraph brings them faster than the wind.",
+        "source": "src-mo",
+        "consequence": false
+      },
+      {
+        "span": "6 Feb 1861",
+        "action": "flow.arcs { from: [51.5072, -0.1275], to: [57.15, -2.09, 53.74, -0.33, 52.61, 1.73, 51.13, 1.31], labels: ['Aberdeen', 'Hull', 'Yarmouth', 'Dover'] }",
+        "caption": "The first storm warning goes out to the ports. The storm comes the next day.",
+        "source": "src-gw",
+        "consequence": false
+      },
+      {
+        "span": "1 Aug 1861",
+        "action": "marker.pin { at: [51.5072, -0.1275], label: 'The Times' }",
+        "caption": "A newspaper prints the first weather forecast for everybody.",
+        "source": "src-mo",
+        "consequence": false
+      },
+      {
+        "span": "1879",
+        "action": "pulse { lat: 54.5, lon: -3, radius_km: 400, label: 'Back for good' }",
+        "caption": "After FitzRoy’s death the forecasts stop. In 1879 they return.",
+        "source": "src-mo",
+        "consequence": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-mo",
+      "url": "https://www.metoffice.gov.uk/research/library-and-archive/archive-hidden-treasures/robert-fitzroy",
+      "title": "Robert FitzRoy and the early Met Office",
+      "publisher": "Met Office",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gw",
+      "url": "https://www.guinnessworldrecords.com/news/2025/10/the-deadly-storm-that-inspired-the-first-weather-forecast",
+      "title": "The deadly storm that inspired the first weather forecast",
+      "publisher": "Guinness World Records",
+      "author": "Ben Hollingum",
+      "date_published": "2025-10-24",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd",
+      "url": "https://www.wikidata.org/wiki/Q84",
+      "title": "Wikidata item Q84 (London), coordinate location (P625)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    }
+  ],
+  "reviewer_note": "Least sure: which event counts as the first forecast; Guinness counts the storm warning of 6 February, the Met Office the public forecast of 1 August.",
+  "author": "claude-session",
+  "updated": "2026-12-24",
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "version": 1,
+      "change": "outline"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "1974-barcode",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "tier": "outline",
+  "status": "outline",
+  "kind": "event",
+  "title": "The barcode comes to the shop",
+  "summary": "On 26 June 1974 a cashier in a Marsh supermarket in Troy, Ohio, drew a pack of Wrigley’s chewing gum over a scanner. It was the first purchase with the Universal Product Code. A laser read the black and white lines, and a computer found the price. The code had been agreed by the grocery trade in the years before. Today barcodes follow goods through factories, ports, hospitals and shops all over the world.",
+  "when": {
+    "start": {
+      "year": 1974,
+      "month": 6,
+      "day": 26
+    },
+    "end": {
+      "year": 1974,
+      "month": 6,
+      "day": 26
+    },
+    "precision": "day",
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "The date is given by both sources."
+    },
+    "as_recorded": [
+      {
+        "calendar": "As recorded in the source",
+        "value": "26 June 1974",
+        "source": "src-si"
+      }
+    ],
+    "display": "26 June 1974"
+  },
+  "where": {
+    "lat": 40.039498,
+    "lon": -84.203554,
+    "elevation_m": null,
+    "modern_name": "Troy, Ohio, USA (public square as proxy)",
+    "historical_name": "Troy, Ohio, United States",
+    "geometry": {
+      "type": "point"
+    },
+    "uncertainty_km": 3,
+    "coordinate_sources": [
+      "src-tq"
+    ]
+  },
+  "regions": [
+    "northern_america",
+    "global"
+  ],
+  "domains": [
+    "science_technology",
+    "trade_exploration"
+  ],
+  "scale": "modern",
+  "importance": {
+    "score": 3,
+    "justification": "Made it possible to track nearly every product by computer; the basis of modern retail and supply chains."
+  },
+  "confidence": "established",
+  "audience_note": null,
+  "related": [
+    {
+      "id": "1960-05-16-first-laser",
+      "type": "related"
+    },
+    {
+      "id": "1916-supermarket",
+      "type": "related"
+    }
+  ],
+  "animation": {
+    "template": "process",
+    "spec_version": 1,
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1970",
+        "action": "pulse { lat: 40, lon: -83, radius_km: 700, label: 'One code for all' }",
+        "caption": "The food trade in the United States wants one code that every shop can read.",
+        "source": "src-si",
+        "consequence": false
+      },
+      {
+        "span": "26 June 1974",
+        "action": "marker.pin { at: [40.0395, -84.2036], label: 'Troy, Ohio' }",
+        "caption": "A cashier draws a pack of chewing gum over a glass plate. A laser reads the lines.",
+        "source": "src-gs1",
+        "consequence": false
+      },
+      {
+        "span": "26 June 1974",
+        "action": "numbers.counter { value: 67, unit: 'cents', lat: 40.0395, lon: -84.2036 }",
+        "caption": "The till shows the price by itself. This has never happened in a shop before.",
+        "source": "src-gs1",
+        "consequence": false
+      },
+      {
+        "span": "2014",
+        "action": "flow.arcs { from: [40.0395, -84.2036], to: [50.85, 4.35], labels: ['GS1 in Brussels'] }",
+        "caption": "An organisation in Brussels now looks after the codes in more than 110 countries.",
+        "source": "src-gs1",
+        "consequence": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-si",
+      "url": "https://si.edu/object/supermarket-scanner%3Anmah_892778",
+      "title": "Supermarket Scanner",
+      "publisher": "Smithsonian, National Museum of American History",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gs1",
+      "url": "https://www.gs1.org/articles/marsh-holds-place-honor-history-gs1-barcode",
+      "title": "Marsh holds place of honor in history of GS1 barcode",
+      "publisher": "GS1",
+      "author": null,
+      "date_published": "2014",
+      "accessed": "2026-12-24",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tq",
+      "url": "https://topoquest.com/place/ohio/park/troy-public-square/1069706",
+      "title": "Troy Public Square, Ohio",
+      "publisher": "TopoQuest",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    }
+  ],
+  "reviewer_note": "Least sure: the exact spot of the store in Troy; the pin marks the public square.",
+  "author": "claude-session",
+  "updated": "2026-12-24",
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "version": 1,
+      "change": "outline"
+    }
+  ]
+}
