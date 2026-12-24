@@ -4,7 +4,7 @@ import { REPO, RELATION_LABELS } from '../shared/labels.mjs';
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
 import { DOMAINS } from './badges.js';
-import { NOW, fmtSpan } from './time.js';
+import { NOW, fmtSpan, fmtYear } from './time.js';
 import { placed } from './pins.js';
 import { LIVE, deepTime, globe, goTo, render } from './main.js';
 import { playStory } from './story.js';
@@ -12,6 +12,7 @@ import { flash } from './url.js';
 import { back, closeDrawer, isTop, openCard, registerCard, top } from './drawer.js';
 import { inMine, mineFull, toggleMine } from './mytour.js';
 import { near, openPlace, rows } from './list.js';
+import { chainArcs, openChain } from './chain.js';
 
 // ---------- record panel (all record text is escaped: records are data written by agents)
 export const CONF_LABEL = { established: 'Established', probable: 'Probable', contested: 'Contested', legendary: 'Legendary' };
@@ -92,7 +93,7 @@ async function renderRecord(card, body) {
   card.rec = r;
   state.selected = id;
   state.openRec = r;
-  state.arcs = causalArcs(r);
+  state.arcs = state.chain ? chainArcs() : causalArcs(r);
   render();
   document.title = `${r.title} · Living Atlas`;
   const img = (r.media || []).find(m => m.type === 'image' || m.type === 'map');
@@ -106,7 +107,8 @@ async function renderRecord(card, body) {
   const relLabel = RELATION_LABELS;
   const num = n =>
     n.low === n.high ? Number(n.low).toLocaleString() : `${Number(n.low).toLocaleString()}–${Number(n.high).toLocaleString()}`;
-  const panel = body;
+  const panel = body,
+    others = (r.related || []).filter(x => !isCausal(x) || !known.has(x.id));
   panel.innerHTML = `
     <div class="p-intro">
       <div class="p-kicker">${esc((DOMAINS[r.domains?.[0]] || [r.kind])[0])} · ${esc(r.kind)}</div>
@@ -132,7 +134,8 @@ async function renderRecord(card, body) {
       ${r.how ? `<section><details><summary><h3>How it happened</h3></summary><div class="prose">${paras(r.how)}</div></details></section>` : ''}
       ${(r.perspectives || []).length ? `<section><h3>Perspectives</h3>${r.perspectives.map(p => `<div class="persp"><b>${esc(p.holder)}</b><span>${esc(p.account)}</span></div>`).join('')}</section>` : ''}
       ${(r.numbers || []).length ? `<section><h3>Numbers</h3><table class="nums">${r.numbers.map(n => `<tr><td>${esc(n.label || n.field)}</td><td>${esc(num(n))} ${esc(n.unit)}</td></tr>`).join('')}</table></section>` : ''}
-      ${(r.related || []).length ? `<section><h3>Connections</h3><div class="rel">${r.related.map(x => `<button data-id="${esc(x.id)}" ${known.has(x.id) ? '' : 'disabled title="Not written yet"'}><i>${esc(relLabel[x.type] || x.type)}</i>${esc(x.title || state.pins.find(p => p.id === x.id)?.title || x.id)}${x.because ? `<span class="because">${esc(x.because)}</span>` : ''}</button>`).join('')}</div></section>` : ''}
+      ${causesAndEffects(r)}
+      ${others.length ? `<section><h3>Connections</h3><div class="rel">${others.map(x => `<button data-id="${esc(x.id)}" ${known.has(x.id) ? '' : 'disabled title="Not written yet"'}><i>${esc(relLabel[x.type] || x.type)}</i>${esc(x.title || state.pins.find(p => p.id === x.id)?.title || x.id)}${x.because ? `<span class="because">${esc(x.because)}</span>` : ''}</button>`).join('')}</div></section>` : ''}
       ${meanwhile(r)}
       ${samePlace(r)}
       ${r.where?.paleo?.lat != null ? `<section><h3>Position then</h3><div class="prose"><p>${esc(r.where.paleo.lat)}°, ${esc(r.where.paleo.lon)}° at ${esc(r.where.paleo.age_ma)} million years ago (${esc(r.where.paleo.plate_model)}).</p></div></section>` : ''}
@@ -153,10 +156,11 @@ async function renderRecord(card, body) {
     if (hero.complete && !hero.naturalWidth) gone();
   }
   wireActions(panel, r);
-  panel.querySelectorAll('.rel button:not([disabled]), .rows button').forEach(b => {
+  panel.querySelectorAll('.rel button:not([disabled]), .why button, .rows button').forEach(b => {
     b.onclick = () => goTo(b.dataset.id);
   });
   if (r.wiki) wikiSummary(id, r.wiki);
+  offerParent(panel, r, card);
   if (!pin && first) frameRecord(r.where?.lat, r.where?.lon, r.where?.uncertainty_km);
   if (!first && pin) frameRecord(pin.lat, pin.lon, pin.unc);
 }
@@ -178,6 +182,40 @@ const placeName = r =>
     .split(/,|;| via /)[0]
     .trim()
     .slice(0, 48);
+// ---------- cause and effect: each entry this one came from or led to, with the reason, and two ways into the chain
+// (chain.js) that steps through them on the globe
+const isCausal = x => x.type === 'caused' || x.type === 'caused_by';
+const HAPPENS = new Set(['event', 'process', 'period', 'movement']);
+const startOf = r => r.when?.start?.year;
+// a cause that began after what it led to, such as a war and someone already alive: last in the entry's list, and not in
+// a chain, which runs forward in time only
+const late = (r, type, x) => (type === 'caused' ? x.pin.start < startOf(r) : x.pin.start > startOf(r));
+const linked = (r, type) => (r.related || [])
+    .filter(x => x.type === type)
+    .map(x => ({ ...x, pin: state.pins.find(p => p.id === x.id) }))
+    .filter(x => x.pin)
+    .sort((a, b) => late(r, type, a) - late(r, type, b) || a.pin.start - b.pin.start);
+const hasCauses = r => linked(r, 'caused_by').some(x => !late(r, 'caused_by', x));
+const hasEffects = r => linked(r, 'caused').some(x => !late(r, 'caused', x));
+function causesAndEffects(r) {
+  const row = x => `<li><button data-id="${esc(x.id)}"><small>${esc(fmtYear(x.pin.start))}</small>${esc(x.pin.title)}</button>${x.because ? `<p>${esc(x.because)}${x.source ? ` <a href="${esc(x.source)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}</p>` : ''}</li>`,
+    list = (title, all) =>
+      all.length ? `<section class="why"><h3>${title}</h3><ul>${all.slice(0, 6).map(row).join('')}</ul>${all.length > 6 ? `<details><summary>${all.length - 6} more</summary><ul>${all.slice(6).map(row).join('')}</ul></details>` : ''}</section>` : '';
+  return list(HAPPENS.has(r.kind) ? 'Why it happened' : 'What led to it', linked(r, 'caused_by')) + list('What it led to', linked(r, 'caused'));
+}
+const chainButton = (dir, text, id) => `<button class="p-act p-chain" data-dir="${dir}" data-id="${esc(id)}">${dir < 0 ? '<i aria-hidden="true">‹</i>' : ''}<span>${esc(text)}</span>${dir > 0 ? '<i aria-hidden="true">›</i>' : ''}</button>`;
+const wireChain = b => (b.onclick = () => openChain(b.dataset.id, +b.dataset.dir));
+// an entry with no causes of its own that is part of something larger offers the causes of that
+async function offerParent(panel, r, card) {
+  if (hasCauses(r)) return;
+  for (const x of linked(r, 'part_of')) {
+    const up = await fetchRecord(x.id).catch(() => null);
+    if (!isTop(card) || !panel.querySelector('#p-mine')) return;
+    if (!up || !hasCauses(up)) continue;
+    panel.querySelector('#p-mine').insertAdjacentHTML('beforebegin', chainButton(-1, `Causes of ${up.title.replace(/\s*\([^)]*\)$/, '')}`, up.id));
+    return wireChain(panel.querySelector('.p-chain[data-dir="-1"]'));
+  }
+}
 function actions(r) {
   const seq = hasStory(r),
     steps = (r.animation?.beats || []).length,
@@ -185,6 +223,7 @@ function actions(r) {
     wiki = r.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(r.wiki.title.replace(/ /g, '_'))}` : '';
   return `<div class="p-acts">
     ${seq ? `<button id="play-seq">${icon('play')}<b>${steps ? 'Play the story' : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}</b>${steps ? `<span>${steps} steps</span>` : ''}</button>` : ''}
+    ${hasCauses(r) ? chainButton(-1, HAPPENS.has(r.kind) ? 'Why did it happen?' : 'What led to it?', r.id) : ''}${hasEffects(r) ? chainButton(1, 'What did it lead to?', r.id) : ''}
     <button id="p-mine" class="p-act" aria-pressed="${saved}" title="Save it to your own list, to play or share">${icon(saved ? 'saved' : 'save')}<span>${saved ? 'Saved' : 'Save'}</span></button>
     <div class="p-more-wrap"><button id="p-more" class="p-act p-more" aria-label="More: copy link, Wikipedia, report a problem" aria-expanded="false" aria-controls="p-menu">${icon('more')}</button>
       <div id="p-menu" class="p-menu glass" hidden>
@@ -195,6 +234,7 @@ function actions(r) {
   </div>`;
 }
 function wireActions(panel, r) {
+  panel.querySelectorAll('.p-chain').forEach(wireChain);
   panel.querySelector('#play-seq')?.addEventListener('click', () => playStory(r));
   panel.querySelector('#p-here')?.addEventListener('click', () => {
     const q = placed({ lat: r.where.lat, lon: r.where.lon });

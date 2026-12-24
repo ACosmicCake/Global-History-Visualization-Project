@@ -80,11 +80,11 @@ export async function openTour(t, i = 0, play = false) {
   openPlayer(me);
   go();
 }
-// taking hold of the globe pauses a playing tour
+// taking hold of the globe pauses a playing tour, or a chain of causes (chain.js)
 export function initTours() {
   globe.controls().addEventListener('start', () => {
     const p = player();
-    if (p?.word !== 'Stop' || !p.playing) return;
+    if (!(p?.word === 'Stop' || state.chain) || !p?.playing || window.Sequence?.playing) return;
     p.playing = false;
     p.play(false);
     buttons();

@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, linkIndex, readLinks } from './api.mjs';
+import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, causesPayload, linkIndex, readLinks } from './api.mjs';
 import pinsFormat from './pins-format.js';
 import { recordPage, browsePage, coveragePage, sitemap, robots, recentPayload, feed } from './pages.mjs';
 import { execFileSync } from 'node:child_process';
@@ -29,6 +29,7 @@ fs.mkdirSync(path.join(OUT, 'r'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'api', 'pins.json'), JSON.stringify(pinsFormat.pack(pinsPayload(recs))));
 fs.writeFileSync(path.join(OUT, 'api', 'teasers.json'), JSON.stringify(teasersPayload(recs)));
 fs.writeFileSync(path.join(OUT, 'api', 'search.json'), JSON.stringify(searchPayload(recs)));
+fs.writeFileSync(path.join(OUT, 'api', 'causes.json'), JSON.stringify(causesPayload(recs)));
 for (const r of recs) {
   const pub = recordPayload(r.id, links, index);
   fs.writeFileSync(path.join(OUT, 'api', 'record', `${r.id}.json`), JSON.stringify(pub));

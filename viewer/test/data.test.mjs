@@ -155,6 +155,20 @@ test('linkIndex adds the other side of each link', () => {
   assert.ok(!(index.get('1066-battle-of-hastings') || []).some(x => x.id === '1086-domesday-book'), 'a link the record lists itself is not repeated');
 });
 
+test('linkIndex shows a researched cause on both sides, in place of a link that says less', () => {
+  const rec = (id, related) => ({ id, title: id, related }), recs = [rec('a-one', [{ id: 'b-two', type: 'related' }]), rec('b-two', [{ id: 'c-three', type: 'part_of' }]), rec('c-three', [])];
+  const extra = [{ cause: 'a-one', effect: 'b-two', because: 'One led to two.', source: 'https://example.org/' }, { cause: 'b-two', effect: 'c-three', because: 'x' }, { cause: 'gone', effect: 'b-two' }];
+  const causes = api.causalLinks(recs, extra), index = api.linkIndex(recs, causes);
+  assert.equal(causes.length, 2, 'a link to a record that is not live is left out');
+  assert.deepEqual(index.get('a-one'), [{ id: 'b-two', type: 'caused', because: 'One led to two.', source: 'https://example.org/' }]);
+  assert.deepEqual(index.get('b-two'), [{ id: 'a-one', type: 'caused_by', because: 'One led to two.', source: 'https://example.org/' }], 'part_of stands');
+});
+
+test('causalLinks gives each pair once, whichever record names it', () => {
+  const recs = [{ id: 'a', related: [{ id: 'b', type: 'caused' }] }, { id: 'b', related: [{ id: 'a', type: 'caused_by', because: 'why' }] }];
+  assert.deepEqual(api.causalLinks(recs, [{ cause: 'a', effect: 'b', because: 'later' }]), [{ cause: 'a', effect: 'b', because: 'why' }]);
+});
+
 test('linkIndex links records named word for word in a summary', () => {
   const index = api.linkIndex(api.published());
   assert.ok(index.get('1776-declaration-of-independence').some(x => x.id === '1066-battle-of-hastings' && x.type === 'mentions'));
