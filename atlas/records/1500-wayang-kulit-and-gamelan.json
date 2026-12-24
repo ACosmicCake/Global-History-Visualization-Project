@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1500-wayang-kulit-and-gamelan",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "The id says 1500 but neither source gives that date; I used the sourced early-11th-century first mention and flag the origin as unknown. The UNESCO page covers wayang puppet theatre, not gamelan; gamelan is from the Folkwang page. The pin is the island centre.",
   "author": "historian-agent:o-s94",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:19:28.988Z",
   "changelog": [
     {
@@ -126,6 +126,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1030",
+        "action": "marker.pin { at: [-7.4917, 110.0044], label: 'Java' }",
+        "caption": "A poem from Java speaks of shadow puppets. It is the first mention we know.",
+        "source": "src-folkwang",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "flow.arcs { from: [-7.4917, 110.0044], to: [-8.4, 115.2], labels: ['Also on Bali'] }",
+        "caption": "A puppeteer moves the figures. The people watch their shadows.",
+        "source": "src-folkwang",
+        "consequence": false
+      },
+      {
+        "span": "1800",
+        "action": "pulse { lat: -7.49, lon: 110.0, radius_km: 200, label: 'Gamelan' }",
+        "caption": "Behind him sits an orchestra of gongs and metal plates.",
+        "source": "src-folkwang",
+        "consequence": false
+      },
+      {
+        "span": "2003",
+        "action": "marker.pin { at: [-7.4917, 110.0044], label: 'World culture' }",
+        "caption": "UNESCO honours the puppet theatre as a masterpiece.",
+        "source": "src-unesco-wayang",
+        "consequence": true
+      }
+    ]
+  }
 }

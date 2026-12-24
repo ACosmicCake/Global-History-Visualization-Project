@@ -1,7 +1,7 @@
 {
   "id": "place-fogong-temple-pagoda",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -153,7 +153,7 @@
   ],
   "reviewer_note": "Shape tower. Height 67.31 m is in both the UNESCO tentative-list entry and China Daily; Chinabound gives 65.84 m for the same pagoda with the same 30.27 m base diameter, so the height is disputed and the UNESCO figure was used. The 30.27 m base diameter is from China Daily only. The 1195 renovation rests on Chinabound alone. Wooden material rests on China Daily's headline description (wooden pagoda, nailless).",
   "author": "historian-agent:m-10",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Pagoda with a 30.27 m base diameter inside Fogong Temple in the north-west corner of Yingxian old town. Taken from China Daily; no survey polygon was opened.",
@@ -242,6 +242,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1056",
+        "action": "marker.pin { at: [39.5653, 113.182], label: 'Yingxian' }",
+        "caption": "Under the Liao dynasty a pagoda is built of wood.",
+        "source": "src-unesco-tl5803",
+        "consequence": false
+      },
+      {
+        "span": "1195",
+        "action": "pulse { lat: 39.57, lon: 113.18, radius_km: 5, label: 'Repairs' }",
+        "caption": "It is repaired and strengthened.",
+        "source": "src-chinadaily-pagoda",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 67.31, unit: 'metres high', lat: 39.57, lon: 113.18 }",
+        "caption": "China calls it the oldest and highest wooden building with several floors in the world.",
+        "source": "src-unesco-tl5803",
+        "consequence": true
+      }
+    ]
+  }
 }

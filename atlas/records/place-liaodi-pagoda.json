@@ -1,7 +1,7 @@
 {
   "id": "place-liaodi-pagoda",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "No model: no base dimension on an opened page and the OSM service returned errors (rate limited) on repeated tries. Height conflict: China Daily 84.2 m vs the Singapore museum model record 109.7 m (that entry is confused about its subject); summary uses China Daily only. Both pages give 11 storeys, so a pagoda model is possible once a plan width is sourced.",
   "author": "historian-agent:m-25",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -127,7 +127,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T16:51:05.479Z"
+  "published_at": "2026-10-22T16:51:05.479Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1001",
+        "action": "marker.pin { at: [38.5102, 114.9966], label: 'Dingzhou' }",
+        "caption": "Emperor Zhenzong has a tower built near the border.",
+        "source": "src-roots-liaodi",
+        "consequence": false
+      },
+      {
+        "span": "1020",
+        "action": "flow.arcs { from: [43.97, 119.4], to: [38.5102, 114.9966], labels: ['Khitans'] }",
+        "caption": "It is to help in the defence against the Khitans in the north.",
+        "source": "src-roots-liaodi",
+        "consequence": false
+      },
+      {
+        "span": "1055",
+        "action": "numbers.counter { value: 84.2, unit: 'metres high', lat: 38.51, lon: 115.0 }",
+        "caption": "After more than 50 years it is finished. No other old brick or stone tower in China is higher.",
+        "source": "src-chinadaily-liaodi",
+        "consequence": true
+      }
+    ]
+  }
 }

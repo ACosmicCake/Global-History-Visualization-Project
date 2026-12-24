@@ -1,7 +1,7 @@
 {
   "id": "place-great-mosque-of-samarra",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -149,7 +149,7 @@
   ],
   "reviewer_note": "Shape tower for the Malwiya spiral minaret (the sources opened do not describe its profile beyond 'five circular layers rise forming a huge spiral tower'). ICOMOS: square base sides 32 m, tower 54 m high; a travel caption seen in search results gave 52 m and 33 m and was not opened. The 849-852 dates cover the mosque; ICOMOS does not date the minaret separately. UNESCO's property point (34.08, 43.92) is an area centre kilometres away; OSM objects were used, so the OSM objects and Wikidata were the coordinate sources.",
   "author": "historian-agent:m-10",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Square base 32 m on a side carrying a spiral tower of five circular layers, beside the 264 m by 159 m mosque enclosure. Taken from the ICOMOS evaluation; no survey polygon was opened.",
@@ -224,6 +224,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0849 CE",
+        "action": "marker.pin { at: [34.2072, 43.8803], label: 'Samarra' }",
+        "caption": "In the new capital of the Abbasids work begins on a huge mosque.",
+        "source": "src-icomos-276",
+        "consequence": false
+      },
+      {
+        "span": "0852 CE",
+        "action": "numbers.counter { value: 264, unit: 'metres long', lat: 34.21, lon: 43.88 }",
+        "caption": "No mosque in the Islamic world is larger at this time.",
+        "source": "src-icomos-276",
+        "consequence": false
+      },
+      {
+        "span": "0852 CE",
+        "action": "numbers.counter { value: 54, unit: 'metres high', lat: 34.21, lon: 43.88 }",
+        "caption": "Around its tower a ramp winds up to the top like a snail shell.",
+        "source": "src-unesco-276",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 34.21, lon: 43.88, radius_km: 10, label: 'Tower and walls' }",
+        "caption": "Ruins of the mosque are still standing.",
+        "source": "src-unesco-276",
+        "consequence": true
+      }
+    ]
+  }
 }

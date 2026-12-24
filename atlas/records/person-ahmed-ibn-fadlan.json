@@ -1,7 +1,7 @@
 {
   "id": "person-ahmed-ibn-fadlan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Ibn Fadlan's birth and death years are unknown; dates reflect his documented 921-925 embassy from Baghdad to the Volga River.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T14:01:29.790Z",
   "changelog": [
     {
@@ -143,6 +143,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0921 CE",
+        "action": "marker.pin { at: [33.3062, 44.3872], label: 'Baghdad' }",
+        "caption": "The caliph sends an embassy to the north. Ibn Fadlan travels with it.",
+        "source": "src-ucpress-fadlan",
+        "consequence": false
+      },
+      {
+        "span": "0922 CE",
+        "action": "flow.arcs { from: [33.3062, 44.3872], to: [54.98, 49.03], labels: ['To the Volga Bulgars'] }",
+        "caption": "After a long journey they reach the ruler of the Volga Bulgars.",
+        "source": "src-aramcoworld-fadlan",
+        "consequence": false
+      },
+      {
+        "span": "0922 CE",
+        "action": "pulse { lat: 54.98, lon: 49.03, radius_km: 100, label: 'The Rus' }",
+        "caption": "By the river he meets traders of the Rus. He watches as they burn a dead chief in his ship.",
+        "source": "src-ucpress-fadlan",
+        "consequence": false
+      },
+      {
+        "span": "0925 CE",
+        "action": "marker.pin { at: [33.3062, 44.3872], label: 'His report' }",
+        "caption": "His report is still one of the best sources on these peoples.",
+        "source": "src-ucpress-fadlan",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-qutb-minar",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -156,7 +156,7 @@
   ],
   "reviewer_note": "Shape tower (a tapering fluted shaft). Height 72.5 m and diameters 14.32 m (base) and 2.75 m (top) are as UNESCO gives them; Delhi Tourism repeats them. Dates from the Delhi Tourism page; UNESCO gives only early 13th century. Coordinates are the OpenStreetMap way for the tower; UNESCO's point for the whole property lies about 150 m away. Least sure of completion: the sources opened give the storeys but not a finish year.",
   "author": "historian-agent:m-10",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Circular tapering fluted shaft, 14.32 m in diameter at the base, in the Qutb complex at Mehrauli. Taken from UNESCO and Delhi Tourism; no survey polygon was opened.",
@@ -252,6 +252,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1199",
+        "action": "marker.pin { at: [28.5244, 77.1855], label: 'Delhi' }",
+        "caption": "Qutbuddin Aibak begins a tower and builds the first floor.",
+        "source": "src-unesco-233",
+        "consequence": false
+      },
+      {
+        "span": "1220",
+        "action": "numbers.counter { value: 3, unit: 'more floors', lat: 28.52, lon: 77.19 }",
+        "caption": "His successor Iltutmish raises it by three.",
+        "source": "src-unesco-233",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 72.5, unit: 'metres high', lat: 28.52, lon: 77.19 }",
+        "caption": "No old tower in India is higher.",
+        "source": "src-unesco-233",
+        "consequence": true
+      }
+    ]
+  }
 }

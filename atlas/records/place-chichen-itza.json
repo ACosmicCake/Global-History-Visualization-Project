@@ -1,7 +1,7 @@
 {
   "id": "place-chichen-itza",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -239,7 +239,7 @@
     "emphasis_label": "enlarged for visibility"
   },
   "author": "historian-agent:m-2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:34:34.353Z",
   "changelog": [
     {
@@ -251,6 +251,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0900 CE",
+        "action": "marker.pin { at: [20.6827, -88.5687], label: 'Chichén Itzá' }",
+        "caption": "In the north of Yucatán a pyramid stands at the centre of a Maya city.",
+        "source": "src-geofisica",
+        "consequence": false
+      },
+      {
+        "span": "0950 CE",
+        "action": "pulse { lat: 20.68, lon: -88.57, radius_km: 5, label: 'A pyramid over a pyramid' }",
+        "caption": "A larger one is built over it.",
+        "source": "src-isprs-castillo",
+        "consequence": false
+      },
+      {
+        "span": "1000 CE",
+        "action": "numbers.counter { value: 9, unit: 'terraces', lat: 20.68, lon: -88.57 }",
+        "caption": "This is El Castillo, also called the Temple of Kukulcan.",
+        "source": "src-exploratorium",
+        "consequence": false
+      },
+      {
+        "span": "1988",
+        "action": "marker.pin { at: [20.6827, -88.5687], label: 'World Heritage' }",
+        "caption": "The city becomes a World Heritage Site.",
+        "source": "src-unesco483",
+        "consequence": true
+      }
+    ]
+  }
 }

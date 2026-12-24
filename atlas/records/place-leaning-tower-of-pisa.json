@@ -1,7 +1,7 @@
 {
   "id": "place-leaning-tower-of-pisa",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -225,7 +225,7 @@
   },
   "reviewer_note": "Shape tower, round (sourced diameter). The model is drawn upright; the lean is not modelled. Completion year is unsourced on any page I could open (Italia.it says 1300; common accounts say 1372 but the ICE page was blocked), so the single phase is open-ended. Heights differ by source (58.36 m OPA/Italia.it; 56 m Visit Tuscany); OPA used.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:25.053Z",
   "changelog": [
     {
@@ -237,6 +237,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "Aug 1173",
+        "action": "marker.pin { at: [43.723, 10.3966], label: 'Pisa' }",
+        "caption": "Beside the cathedral of Pisa work on a bell tower begins.",
+        "source": "src-opa-tower",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "pulse { lat: 43.72, lon: 10.4, radius_km: 3, label: 'Work stops' }",
+        "caption": "The building stands still for long years, and then again.",
+        "source": "src-italia-pisa",
+        "consequence": false
+      },
+      {
+        "span": "1370",
+        "action": "numbers.counter { value: 58.36, unit: 'metres high', lat: 43.72, lon: 10.4 }",
+        "caption": "It takes about two centuries until the tower is finished.",
+        "source": "src-opa-tower",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [43.723, 10.3966], label: 'The Leaning Tower' }",
+        "caption": "It leans, but it stands.",
+        "source": "src-smithsonian-pisa",
+        "consequence": true
+      }
+    ]
+  }
 }

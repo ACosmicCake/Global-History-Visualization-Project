@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -115,7 +115,7 @@
   "model": null,
   "reviewer_note": "No model: neither page opened gives dimensions; the 49 m height in circulation comes from Wikipedia, which I did not use. UNESCO pages returned 403. Georgia Travel spells the architect Arsukidze; the Georgian Encyclopedia spells it Arsukisdze.",
   "author": "historian-agent:o-s116",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -126,7 +126,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:44:10.517Z"
+  "published_at": "2026-10-22T19:44:10.517Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0350 CE",
+        "action": "marker.pin { at: [41.8423, 44.721], label: 'A church of wood' }",
+        "caption": "In Mtskheta the first church of Georgia is built of wood.",
+        "source": "src-ge-svet",
+        "consequence": false
+      },
+      {
+        "span": "1010",
+        "action": "pulse { lat: 41.84, lon: 44.72, radius_km: 5, label: 'Arsukidze' }",
+        "caption": "The architect Arsukidze begins a new and much larger one.",
+        "source": "src-gt-svet",
+        "consequence": false
+      },
+      {
+        "span": "1029",
+        "action": "marker.pin { at: [41.8423, 44.721], label: 'Finished' }",
+        "caption": "It is finished after 19 years.",
+        "source": "src-gt-svet",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 41.84, lon: 44.72, radius_km: 30, label: 'Still standing' }",
+        "caption": "No old church in Georgia is larger.",
+        "source": "src-ge-svet",
+        "consequence": true
+      }
+    ]
+  }
 }

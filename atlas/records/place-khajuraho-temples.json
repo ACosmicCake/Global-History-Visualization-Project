@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:m-18",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-khajuraho-temples",
   "title": "Khajuraho temples",
   "summary": "Khajuraho in India was the main seat of the Chandella rulers, who built many temples there; local tradition lists 85 and 25 survive. The ASI names the Lakshmana temple, built under Yasovarman in AD 954, as the earliest dated, and the Kandariya Mahadeva, its largest and grandest, as King Ganda's work of AD 1017–29. World History Encyclopedia gives c. 1025 under Vidyadhara.",
@@ -131,6 +131,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0954 CE",
+        "action": "marker.pin { at: [24.8522, 79.9217], label: 'Lakshmana temple' }",
+        "caption": "The Chandella kings build temples at Khajuraho. This is the oldest one with a date.",
+        "source": "src-asi-khajuraho",
+        "consequence": false
+      },
+      {
+        "span": "1025",
+        "action": "marker.pin { at: [24.853, 79.9196], label: 'Kandariya Mahadeva' }",
+        "caption": "About 70 years later the largest and finest is built.",
+        "source": "src-asi-khajuraho",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "chart.bars { labels: ['Once, by tradition', 'Today'], values: [85, 25], unit: 'temples', lat: 24.85, lon: 79.92 }",
+        "caption": "25 of them are still standing.",
+        "source": "src-asi-khajuraho",
+        "consequence": true
+      }
+    ]
+  }
 }

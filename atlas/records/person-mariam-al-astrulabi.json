@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-mariam-al-astrulabi",
@@ -120,7 +120,7 @@
   "reviewer_note": "Thin sourcing: both opened pages are educational or popular (a university schools-outreach site and Google Arts & Culture / 1001 Inventions); no scholarly biography was reachable. Schools' Observatory gives \"~950 CE\" as a birth year; Google Arts gives only the century. Other pages say the name \"Mariam\" is absent from the historical sources, but that was not confirmed on a page used here.",
   "audience_note": null,
   "author": "historian-agent:o-s109",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:01:05.461Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0944 CE",
+        "action": "marker.pin { at: [36.1992, 37.1637], label: 'Aleppo' }",
+        "caption": "Sayf al-Dawla makes Aleppo the seat of his court.",
+        "source": "src-schools-obs-ijliya",
+        "consequence": false
+      },
+      {
+        "span": "0950 CE",
+        "action": "flow.arcs { from: [33.3153, 44.3661], to: [36.1992, 37.1637], labels: ['Knowledge from Baghdad'] }",
+        "caption": "Mariam learns to make astrolabes from her father. His teacher had worked in Baghdad.",
+        "source": "src-schools-obs-ijliya",
+        "consequence": false
+      },
+      {
+        "span": "0967 CE",
+        "action": "pulse { lat: 36.2, lon: 37.16, radius_km: 20, label: 'At the court' }",
+        "caption": "The ruler employs her. When she was born and died is not known.",
+        "source": "src-gac-astrolabe",
+        "consequence": true
+      }
+    ]
+  }
 }
