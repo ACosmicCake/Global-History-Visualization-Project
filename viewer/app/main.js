@@ -1,37 +1,20 @@
-// Living Atlas viewer: a rotatable globe with a nested-scale time axis (spec section 2), pins filtered by
-// time level and importance (spec 11.1), and routes for moving events.
+// Living Atlas viewer: a rotatable globe and one strip of time, pins filtered by date and importance (spec 11.1), and
+// routes for moving events.
 // Data comes from api/pins.json: live from server.mjs locally, refreshed every 15 seconds; a static file, fetched once, on the published site.
 // Libraries load as pinned UMD scripts in index.html: three@0.149.0, globe.gl@2.27.2.
 import './webgl-check.js'; // first: stops here, with a message, where the globe can't run
-import { KIND_LABELS, REGION_LABELS, SCALE_START } from '../shared/labels.mjs';
+import { KIND_LABELS, REGION_LABELS } from '../shared/labels.mjs';
 import { $, esc, show } from './dom.js';
 import { state } from './state.js';
 import './search.js';
-import {
-  EARTH,
-  EONS,
-  LEVELS,
-  NOW,
-  checkToday,
-  domainOn,
-  fmtSpan,
-  fmtYear,
-  inLevel,
-  minImportance,
-  levelForSpan,
-  paleoOn,
-  range,
-  rankOf,
-  scaleIndex,
-  wholeNow,
-  windowNow,
-} from './time.js';
+import { NOW, clampT } from './ages.js';
+import { domainOn, fmtSpan, fmtYear, minImportance, rankOf, windowNow } from './time.js';
 import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
-import { PAUSE, PLAY, closeJump, drawDensity, stopPlay, timer, zoomBy } from './timebar.js';
+import { PAUSE, PLAY, drawStrip, stepAge, stepBy, stopPlay, timer } from './strip.js';
 import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
 import { leaveTour, loadTours, playTour, startTour, stopPlaying, tourBar, tourPlaying, tourStep } from './tours.js';
-import { prefetchIceAge, prefetchPaleo, startFilm } from './film.js';
+import { prefetchPaleo, startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { curveRange, renderVitals, setCurve, vitalAt, vitalText, vitals } from './vitals.js';
 import { initCue } from './cue.js';
@@ -174,7 +157,7 @@ window.Fossils.init(globe, () => {
 });
 window.Coastlines.init(globe);
 window.Borders?.init(globe); // dated polity borders (borders.js)
-// deep-time visuals: scenes for records, names on the moving continents, marks on the time bar, the film (deeptime.json)
+// deep-time visuals: scenes for records, names on the moving continents, marks on the strip, the film (deeptime.json)
 export let deepTime = null;
 fetch('deeptime.json')
   .then(r => r.json())
@@ -318,10 +301,13 @@ setInterval(() => {
   const a = camAlt();
   if (Math.abs(a - state.alt) / state.alt > 0.05) cameraMoved(a);
 }, 250); // tweened fly-tos
-addEventListener('resize', () => {
-  globe.width(innerWidth).height(innerHeight);
-  drawDensity();
-});
+// the globe has the screen above the strip of time (all of it during the film), so its middle is the middle you see
+export function sizeGlobe() {
+  const h = innerHeight - (state.film ? 0 : $('#time').offsetHeight);
+  if (globe.width() !== innerWidth || globe.height() !== h) globe.width(innerWidth).height(h);
+}
+addEventListener('resize', sizeGlobe);
+new ResizeObserver(sizeGlobe).observe($('#time'));
 // Sea level through the ice ages (Spratt and Lisiecki 2016, thousand-year steps back to 798,000 years ago), how far below
 // today's it stood at the date shown. Fetched the first time the date is old enough to need it. Small values near the
 // present are within the study's margin, so nothing is drawn for them.
@@ -398,13 +384,6 @@ function yearToDate(y) {
   d.setUTCFullYear(Math.floor(y));
   return new Date(d.getTime() + (y - Math.floor(y)) * 365.2425 * 864e5);
 }
-function sunMoment() {
-  const now = new Date();
-  if (LEVELS[state.level].key !== 'event' || state.t <= -4000) return now;
-  const d = yearToDate(state.t);
-  d.setUTCHours(now.getUTCHours(), now.getUTCMinutes(), 0, 0);
-  return d;
-}
 export function updateSky() {
   const present = state.t >= NOW - 1,
     cloudBtn = $('#clouds'); // the cloud image is today's weather, so it shows only in the present day
@@ -414,7 +393,7 @@ export function updateSky() {
   }
   window.Space.update({
     date: state.t > -4000 ? yearToDate(state.t) : new Date(),
-    sunDate: sunMoment(),
+    sunDate: new Date(),
     sunMode: state.realSun ? 'real' : 'camera',
     nightLights: state.t >= 1900,
     clouds: state.clouds && present,
@@ -603,7 +582,7 @@ function periodNote([a, b, name, text]) {
 function nearest() {
   const win = windowNow(),
     mi = minImportance(),
-    cand = state.pins.filter(p => p.lat != null && inLevel(p) && domainOn(p) && rankOf(p) >= mi);
+    cand = state.pins.filter(p => p.lat != null && domainOn(p) && rankOf(p) >= mi);
   return [
     cand.filter(p => p.until < win.from).sort((x, y) => y.until - x.until)[0],
     cand.filter(p => p.start > win.to).sort((x, y) => x.start - y.start)[0],
@@ -650,7 +629,6 @@ let shownArcs = null,
 export function render() {
   tierKey = tier();
   updateSky();
-  checkToday();
   const shown = visiblePins();
   const pins = shown.filter(p => !p.global),
     planet = shown.filter(p => p.global); // planet-wide records get a chip, not a misleading pin
@@ -702,15 +680,8 @@ export function render() {
     globe.arcsData(arcs);
   }
 
-  const { from, to } = range(),
-    event = LEVELS[state.level].key === 'event';
-  const within = state.autoWhole ? ' across the ruler' : event ? '' : ` within ${fmtSpan((windowNow().to - windowNow().from) / 2)}`;
-  $('#now').innerHTML = `${esc(fmtYear(state.t))}<small>${pins.length} shown${esc(within)}</small>`;
-  $('#span').textContent = event ? `the year ${fmtYear(from)}` : `ruler: ${fmtSpan(to - from)}`;
-  $('#ruler').setAttribute('aria-valuetext', `${fmtYear(state.t)}, on a ruler of ${fmtSpan(to - from)}`);
-  $('#ruler').setAttribute('aria-valuenow', Math.round(((state.t - from) / (to - from)) * 1000));
-  $('#zoom-in').disabled = event;
-  $('#zoom-out').disabled = to - from >= NOW - EARTH - 1;
+  const win = windowNow();
+  $('#now').innerHTML = `${esc(fmtYear(state.t))}<small>${pins.length} shown within ${esc(fmtSpan(Math.max(1, (win.to - win.from) / 2)))}</small>`;
 
   const notice =
     state.paleoMa != null && -state.t / 1e6 > window.Space.PALEO_MAX
@@ -736,7 +707,7 @@ export function render() {
   if (top()?.type === 'list' && top().kind === 'moment') momentSoon();
   renderFilters();
   renderVitals();
-  drawDensity();
+  drawStrip();
   gameTick();
   renderChip();
   queueURL();
@@ -768,11 +739,6 @@ function renderFilters() {
     buildLegend();
     render();
   };
-}
-function buildChrome() {
-  // deep time's data starts loading as soon as the visitor reaches for the zoom-out button
-  prefetchPaleo($('#zoom-out'));
-  prefetchIceAge($('#zoom-out'));
 }
 function buildLegend() {
   const counts = {};
@@ -845,17 +811,6 @@ function buildLegend() {
       };
     });
 }
-// Zoom the clock: the ruler's span in years. The scale in force follows from it (time.js), and with it which records
-// exist at this zoom. setLevel zooms to a scale's own span, for tours, sequences, links and the film.
-export function setSpan(span) {
-  state.span = span;
-  state.level = levelForSpan(span);
-  $('#time').classList.toggle('deep', state.level === 0);
-  render();
-}
-export function setLevel(i) {
-  setSpan(LEVELS[i].span);
-}
 setInterval(() => {
   if (state.realSun) updateSky();
 }, 60000); // the real Sun keeps moving while the page sits still
@@ -876,27 +831,41 @@ for (const [id, key] of [
   };
 }
 
-// move the time axis to a record's own level and date
+// turn the globe to a place, no nearer than asked
+export const flyTo = (lat, lng, altitude, ms = 1200) => globe.pointOfView({ lat: Math.max(-70, Math.min(70, lat)), lng, altitude }, ms);
+// an age tapped on the strip: go to its first big story after it has got under way, and turn the globe to it, so an age
+// never opens on empty ocean
+export function goToAge(a) {
+  const from = a.from + (a.to - a.from) * 0.1,
+    best = state.pins
+      .filter(p => p.lat != null && !p.global && p.start >= from && p.start < a.to && p.importance >= 4 && domainOn(p))
+      .sort((p, q) => p.start - q.start)[0];
+  if (timer) stopPlay();
+  state.t = clampT(best ? best.start : from);
+  render();
+  if (!best || state.game) return;
+  // in deep time the place rides its plate, so wait for the plate model
+  Promise.resolve(state.t < -2e6 && window.Space?.loadPaleo?.()).then(() => {
+    const q = placed(best);
+    flyTo(q.lat * 0.7, q.lon, Math.max(1.8, state.alt));
+  });
+}
+// move the strip to a record's date
 export function jumpTo(id) {
   const p = state.pins.find(x => x.id === id);
   if (!p) return;
-  const lvl = Math.max(scaleIndex(p), p.start < -1e6 ? 0 : p.start < SCALE_START.civilization ? 3 : p.start < SCALE_START.modern ? 4 : 5);
-  state.t = Math.min(Math.max(p.start, LEVELS[lvl].from ?? p.start), NOW);
-  setLevel(Math.min(lvl, 5));
+  if (timer) stopPlay();
+  state.t = clampT(p.start);
+  render();
 }
-// jump the time axis to a record's date, then open it in the drawer
+// move the strip to a record's date, then open it in the drawer
 export async function goTo(id, opts) {
   await dataReady; // a jump requested before the records arrive waits for them
   jumpTo(id);
   return openRecord(id, opts);
 }
 
-// ---------- authored sequences (spec 6.2): the time axis locks to each beat; the panel steps aside while playing
-// the scale a date belongs to: the narrowest of Deep time to Modern that reaches back to it
-export function levelFor(y) {
-  const S = SCALE_START;
-  return y < S.life ? 0 : y < S.human_origins ? 1 : y < S.prehistory ? 2 : y < S.civilization ? 3 : y < S.modern ? 4 : 5;
-}
+// ---------- authored sequences (spec 6.2): the date follows each beat; the panel steps aside while playing
 // a small copy of a Wikimedia Commons file, whatever its format; any other picture as it is
 const thumbOf = (url, px) => {
   const name = url.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/)?.[1];
@@ -921,9 +890,7 @@ export function playSequence(r, onDone) {
     },
     setTime: y => {
       state.t = Math.min(y, NOW);
-      const lv = levelFor(state.t);
-      if (lv !== state.level && state.level !== 6) setLevel(lv);
-      else render();
+      render();
     },
     onStart: n => {
       state.seqPaused = false; // a sequence stopped while paused must not leave the next one showing Resume
@@ -995,7 +962,7 @@ function setSeqPauseButton() {
     ? PLAY.replace('12" height="12"', '11" height="11"')
     : PAUSE.replace('12" height="12"', '11" height="11"');
 }
-// ---------- the story player: one bar above the clock for a record's sequence and for a tour (Saved plays as a
+// ---------- the story player: one bar above the strip for a record's sequence and for a tour (Saved plays as a
 // tour). While a sequence plays, ‹ › step its beats and the drawer steps aside; in a tour, ‹ › step its stops and
 // the drawer shows the stop. Pause and ✕ work the same in both.
 let readAt = 0; // how far down the record was read when its sequence began
@@ -1049,9 +1016,9 @@ new ResizeObserver(() =>
 ).observe($('#seqbar'));
 
 state.arcs = [];
-// ---------- lists of pins, as cards in the drawer: a dense spot, This moment (everything at the date on the clock) and
+// ---------- lists of pins, as cards in the drawer: a dense spot, This moment (everything at the date shown) and
 // This place (everything at one spot, through all of time). Each is worked out when it is drawn, so Back to a list
-// shows it for the date on the clock now. A record opened from a list ends with "Next in this list".
+// shows it for the date shown now. A record opened from a list ends with "Next in this list".
 const pinRows = pins =>
   `<ul class="rows">${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
 // eras for grouping a place's records, oldest first: the geological eras, then the usual divisions of human history
@@ -1070,15 +1037,13 @@ const placeEra = y => PLACE_ERAS.find(([to]) => y < to)[1];
 const nowTitle = () =>
   state.t < -1e5
     ? `Earth ${fmtYear(state.t)}`
-    : LEVELS[state.level].key === 'event'
-      ? `The world on ${fmtYear(state.t)}`
-      : `The world in ${fmtYear(Math.round(state.t))}`;
-// Earth's vital signs at the date; a row picks the sign the curve along the clock draws
+    : `The world in ${fmtYear(Math.round(state.t))}`;
+// Earth's vital signs at the date; a row picks the sign the curve along the strip draws
 function vitalRows() {
   if (!vitals) return '';
   const ma = (1950 - state.t) / 1e6,
     rows = Object.entries(vitals.series).filter(([k]) => k === 'temp' || k === 'co2' || k === 'sea' || (k === 'life' && state.t < -10000) || ((k === 'day' || k === 'moon') && state.t < -1e6));
-  return `<div class="m-vitals" role="group" aria-label="Earth at this date. Choose the sign drawn along the clock">${rows
+  return `<div class="m-vitals" role="group" aria-label="Earth at this date. Choose the sign drawn along the strip">${rows
     .map(([k, s]) => `<button class="v-row" data-k="${k}" aria-pressed="${state.vitals && state.vitalCurve === k}" title="${esc(s.source)}"><span>${esc(s.label)}</span><b>${esc(vitalText(k, vitalAt(s, ma), ma))}</b></button>`)
     .join('')}</div>`;
 }
@@ -1086,7 +1051,7 @@ const LISTS = {
   // a dense spot: the records in its badge (kept on the card, since the clustering changes as the camera moves)
   cluster: c => ({ title: `${c.ids.length} records here`, pins: c.ids.map(id => state.pins.find(p => p.id === id)).filter(Boolean) }),
   // This moment: Earth at the date, what is planet-wide, the main records by region, then all that is shown. It follows
-  // the clock as it moves.
+  // the strip as it moves.
   moment: () => {
     const placedNow = shownNow.filter(p => !p.global).sort((a, b) => b.importance - a.importance || a.start - b.start),
       world = aroundTheWorld(state.t),
@@ -1102,14 +1067,14 @@ const LISTS = {
     return {
       title: nowTitle(),
       label: 'This moment',
-      sub: `${placedNow.length} record${placedNow.length === 1 ? '' : 's'} on the globe${LEVELS[state.level].key === 'event' ? '' : `, within ${fmtSpan((windowNow().to - windowNow().from) / 2)}`}`,
-      head: vitalRows() + (vitals && state.vitals && curveRange ? `<p class="m-curve">${esc(curveRange)}</p>` : '') + (period ? periodNote(period) : '') + gap,
+      sub: `${placedNow.length} record${placedNow.length === 1 ? '' : 's'} on the globe, within ${fmtSpan(Math.max(1, (windowNow().to - windowNow().from) / 2))}`,
+      head: vitalRows() + (vitals && curveRange() ? `<p class="m-curve">${esc(curveRange())}</p>` : '') + (period ? periodNote(period) : '') + gap,
       groups,
       all: placedNow.slice(0, 200),
       allCount: placedNow.length,
     };
   },
-  // This place: everything near one spot, in any era, oldest first and grouped by era. A choice moves the clock to it.
+  // This place: everything near one spot, in any era, oldest first and grouped by era. A choice moves the strip to it.
   here: c => {
     let near = recordsNear(c.lat, c.lon, c.km);
     const total = near.length,
@@ -1193,10 +1158,10 @@ registerCard('list', {
     }
   },
 });
-// This moment follows the clock: redrawn a few times a second at most, and only when what it says has changed
+// This moment follows the strip: redrawn a few times a second at most, and only when what it says has changed
 let momentKey = '',
   momentTimer = 0;
-const keyOfMoment = () => `${nowTitle()}|${shownNow.length}|${planetList.length}|${state.vitals}|${state.vitalCurve}|${curveRange}|${!!vitals}`;
+const keyOfMoment = () => `${nowTitle()}|${shownNow.length}|${planetList.length}|${state.vitals}|${state.vitalCurve}|${curveRange()}|${!!vitals}`;
 function momentSoon() {
   if (momentTimer) return;
   momentTimer = setTimeout(() => {
@@ -1211,7 +1176,7 @@ function openList(card) {
   if (t?.type === 'list' && t.kind === card.kind && card.kind !== 'here' && card.kind !== 'cluster') return back();
   openCard({ type: 'list', ...card });
 }
-// the clock's button and M toggle it; a record's This moment and "go to" only open it
+// the strip's button and M toggle it; a record's This moment and "go to" only open it
 export function openMoment(toggle = false) {
   const t = top();
   if (toggle || !(t?.type === 'list' && t.kind === 'moment')) openList({ kind: 'moment' });
@@ -1223,7 +1188,7 @@ function openCluster(c) {
 $('#moment-btn').onclick = () => openMoment(true);
 // ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
 // time" on a record, for every record placed near it in any era, oldest first, grouped by scale. A choice jumps the
-// time bar to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
+// strip to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
 export const hereRadius = alt => Math.round(Math.min(600, Math.max(25, alt * 300)));
 export function recordsNear(lat, lon, km) {
   return state.pins
@@ -1352,7 +1317,7 @@ async function renderHome(card, body) {
     row = (id, title, d) => `<li><button data-id="${esc(id)}"><b>${esc(title)}</b><span>${esc(d)}</span></button></li>`;
   body.innerHTML = `<div class="d-list home">
     <h2 class="d-title" tabindex="-1">Living Atlas</h2>
-    <p class="d-sub">Earth and human history, placed where and when it happened. Drag the globe. Drag the clock. Tap a pin to read its record and sources.</p>
+    <p class="d-sub">Earth and human history, placed where and when it happened. Turn the globe. Swipe the strip of time. Tap a pin to read its record and sources.</p>
     <div class="h-main">
       <button id="film-btn" class="w-choice"><b>Watch the film</b><span>${esc(deepTime?.film.title || 'A billion years of Earth')}</span></button>
       <button id="tours-btn" class="w-choice" aria-expanded="${!!card.tours}" aria-controls="w-tours"><b>Take a tour</b><span>${list.length} guided routes through the records</span></button>
@@ -1479,17 +1444,17 @@ const openLayers = () => (top()?.type === 'layers' ? back() : openCard({ type: '
 $('#legend-toggle').onclick = openLayers;
 $('#layers-btn').onclick = openLayers;
 // first-visit hint: fades on the first real interaction with the globe
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, openMoment, startGame, openCard, back, setLevel, setSpan }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, openMoment, startGame, openCard, back, goToAge, render }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
 // themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
 const SHORTCUTS = [
   ['Space', 'Play or pause time'],
-  ['← →', 'Step the date back or forward (hold Shift for bigger steps)'],
-  ['[ ]', 'Zoom the clock out or in'],
+  ['← →', 'Step along the strip of time (hold Shift for bigger steps)'],
+  ['[ ]', 'Go to the age before or after'],
   ['+ −', 'Zoom the globe in or out'],
   ['/', 'Search'],
-  ['M', 'This moment: the world at the date on the clock'],
+  ['M', 'This moment: the world at the date shown'],
   ['Esc', 'Close the open card, list or record'],
   ['?', 'Show these shortcuts'],
 ];
@@ -1524,14 +1489,11 @@ addEventListener('keydown', e => {
   if (k === 'ArrowLeft' || k === 'ArrowRight') {
     if (onControl(el)) return;
     e.preventDefault();
-    if (timer) stopPlay();
-    const { from, to } = range();
-    state.t = Math.min(to, Math.max(from, state.t + (k === 'ArrowRight' ? 1 : -1) * (to - from) * (e.shiftKey ? 0.1 : 0.01)));
-    return render();
+    return stepBy((k === 'ArrowRight' ? 1 : -1) * (e.shiftKey ? 100 : 10));
   }
   const act = {
-    '[': () => zoomBy(3),
-    ']': () => zoomBy(1 / 3),
+    '[': () => stepAge(-1),
+    ']': () => stepAge(1),
     '+': () => zoom(1 / 1.5),
     '=': () => zoom(1 / 1.5),
     '-': () => zoom(1.5),
@@ -1544,9 +1506,8 @@ addEventListener('keydown', e => {
   e.preventDefault();
   act();
 });
-buildChrome();
 initCue();
-setLevel(4);
+render();
 // Live refresh only against the local server, where records are being published; the static site's data changes
 // only with a new deploy, so it is fetched once (and can be cached).
 export const LIVE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);

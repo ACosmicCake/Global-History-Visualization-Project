@@ -94,7 +94,7 @@
   #game .g-actions a { margin-right: auto; font-size: 12px; color: var(--brass); }
   #game .g-actions button { height: 32px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--text); font-size: 13px; }
   #game .g-actions button:disabled { opacity: .4; border-color: var(--rule-strong); background: transparent; }
-  body.game #landmarks, body.game #planet-ring, body.game #cue { visibility: hidden; }
+  body.game .lm, body.game .age canvas, body.game #planet-ring, body.game #cue { visibility: hidden; }
   @media (max-width: 760px) {
     #game { padding: 0 16px 10px; }
     #game .g-note { display: none; }
@@ -197,8 +197,6 @@
     padding: 7px 14px; border-color: rgba(217,179,106,.5); color: var(--text); font-size: 13px; white-space: nowrap; }
   #cue[hidden] { display: none; }
   #cue:hover, #cue:focus-visible { border-color: var(--brass); color: var(--brass); }
-  #follow { flex: none; }
-  #follow:disabled { opacity: .4; }
   /* planet-wide records (no single place): a faint ring on the globe's edge; This moment lists them */
   #planet-ring { position: absolute; border-radius: 50%; pointer-events: none; z-index: 1; box-shadow: 0 0 0 1px rgba(217,179,106,.18), 0 0 18px rgba(217,179,106,.10); }
   #mine { display: flex; flex-direction: column; align-items: flex-start; }
@@ -258,75 +256,54 @@
     #v-chips::-webkit-scrollbar { display: none; }
     .f-chip { flex: none; }
   }
-  /* ---------- time console */
-  #time { position: absolute; left: var(--gut); right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(14px, env(safe-area-inset-bottom, 0px)); padding: 12px 16px 12px; z-index: 3; }
-  .time-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  /* the date: a button that opens "go to a year or an era" */
-  #now { display: flex; flex-direction: column; align-items: flex-start; padding: 2px 6px; margin: -2px -6px; border: 0; border-radius: 8px; background: transparent; color: var(--text); text-align: left;
-    font: 500 22px/1 var(--f-display); font-variant-numeric: tabular-nums; min-width: 9ch; }
+  /* ---------- the strip of time (app/strip.js) */
+  #time { position: absolute; left: 0; right: 0; bottom: 0; padding-bottom: env(safe-area-inset-bottom, 0px); z-index: 7; background: #080e19; border-top: 1px solid var(--rule); }
+  .time-top { display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 12px 0 16px; }
+  .round { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent; color: var(--text); display: grid; place-items: center; }
+  .round:hover { border-color: var(--brass); color: var(--brass); }
+  /* the date: a button that opens "go to a year" */
+  #now { flex: 0 1 auto; min-width: 0; margin: 0 auto 0 -8px; min-height: 40px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; color: var(--text); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font: 600 23px/1.2 var(--f-display); font-variant-numeric: lining-nums tabular-nums; }
   #now:hover, #now[aria-expanded="true"] { background: rgba(255,255,255,.05); }
-  #now small { display: block; font: 11px var(--f-mono); letter-spacing: .12em; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
-  .zoom { display: flex; gap: 4px; }
-  .zoom button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent; color: var(--soft); display: grid; place-items: center; }
-  .zoom button:hover:not(:disabled) { border-color: var(--brass); color: var(--brass); }
-  .zoom button:disabled { opacity: .35; cursor: default; }
-  #span { font: 11px var(--f-mono); color: var(--muted); white-space: nowrap; }
-  #speed { margin-left: auto; min-width: 38px; height: 26px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; color: var(--soft); font: 11px var(--f-mono); }
+  #now small { margin-left: 12px; font: 13px var(--f-ui); color: var(--muted); }
+  #speed { flex: none; min-width: 44px; height: 32px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; color: var(--soft); font-size: 14px; }
   #speed:hover { border-color: var(--brass); color: var(--brass); }
-  #play { margin-left: 6px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent; display: grid; place-items: center; }
-  #play:hover { border-color: var(--brass); }
-  /* named eras along the ruler: eons and geological periods in deep time. A click zooms the clock to one. */
-  #eras { position: relative; height: 16px; margin-top: 10px; overflow: hidden; border-radius: 3px; }
-  #eras:empty { display: none; }
-  #eras span, #eras button { position: absolute; top: 0; height: 16px; padding: 0 6px; border: 0; border-right: 1px solid rgba(4,7,12,.6); font: 10px/16px var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
-    color: rgba(255,255,255,.72); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: clip; cursor: zoom-in; }
-  #eras button:hover { color: #fff; filter: brightness(1.2); }
-  /* the ruler: drag it to move through time, scroll or pinch to zoom; the needle marks the date */
-  .track { position: relative; margin-top: 26px; touch-action: none; cursor: grab; border-radius: 4px; }
-  .track:active { cursor: grabbing; }
-  .track:focus-visible { outline-offset: 4px; }
-  #needle { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: #fff3d6; box-shadow: 0 0 0 1px var(--brass), 0 0 10px rgba(217,179,106,.9); pointer-events: none; z-index: 4; }
-  /* named landmarks: short labels above the density strip, each with a tick at its date */
-  #landmarks { position: absolute; left: 0; right: 0; top: -19px; height: 17px; z-index: 3; pointer-events: none; }
-  .lm { position: absolute; top: 0; height: 17px; max-width: 220px; padding: 0 5px; border: 0; border-left: 1px solid var(--brass); background: transparent;
-    font: 11px/17px var(--f-ui); color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: auto; }
-  .lm.r { border-left: 0; border-right: 1px solid var(--brass); }
-  .lm:hover, .lm:focus-visible { color: var(--brass); }
-  #density { display: block; width: 100%; height: 34px; }
-  #marks { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
-  .mark { position: absolute; top: 0; padding: 0; border: 0; background: none; }
-  button.mark { pointer-events: auto; cursor: pointer; }
-  .mark.ext { width: 11px; height: 9px; margin-left: -5px; }   /* only the top is clickable: below it the ruler can still be dragged */
-  .mark.ext::after { content: ''; position: absolute; left: 4px; top: 0; height: 34px; width: 3px; pointer-events: none; border-radius: 2px; background: #ef5a4a; box-shadow: 0 0 6px rgba(239,90,74,.8); }
-  .mark.ice { height: 6px; border-radius: 2px; background: rgba(170,215,245,.75); }
-  /* tick labels under the ruler, at round years for the zoom */
-  .ticks { position: relative; height: 15px; margin-top: 4px; font: 11px var(--f-mono); color: var(--muted); overflow: hidden; }
-  .ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
-  .ticks span.l { transform: none; } .ticks span.r { transform: translateX(-100%); }
+  .lane { position: relative; height: 68px; }
+  #tape { height: 68px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; cursor: grab; overscroll-behavior-x: contain; }
+  #tape:active { cursor: grabbing; }
+  #tape:focus-visible { outline-offset: -2px; }
+  #tape::-webkit-scrollbar, #ages::-webkit-scrollbar { display: none; }
+  /* half a screen of dark at each end, so the first and last dates can reach the needle and the end is plain to see */
+  #roll { position: relative; display: flex; height: 68px; user-select: none; -webkit-user-select: none; }
+  #roll::before, #roll::after { content: ""; flex: 0 0 50%; background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(190,205,230,.06) 7px 8px); }
+  .age { position: relative; flex: none; height: 68px; overflow: hidden; border-left: 1px solid #44536f; box-sizing: border-box; }
+  .age:nth-child(even) { background: #0d1626; }
+  .age canvas { position: absolute; left: 0; top: 22px; width: 100%; height: 28px; pointer-events: none; }
+  .age .pd { position: absolute; top: 22px; height: 28px; padding: 0 4px; font-size: 11px; line-height: 13px; color: rgba(255,255,255,.75); opacity: .8; white-space: nowrap; overflow: hidden; pointer-events: none; }
+  .age .tk { position: absolute; top: 50px; height: 18px; padding-left: 4px; border-left: 1px solid #3a4a69; font-size: 12px; line-height: 18px; color: #98a3b8; white-space: nowrap; pointer-events: none; }
+  .lm { position: absolute; top: 0; height: 22px; padding: 0 0 0 5px; border: 0; border-left: 2px solid var(--brass); background: transparent; font: 500 13px/20px var(--f-ui); color: var(--text); white-space: nowrap; }
+  .lm.r { padding: 0 5px 0 0; border-left: 0; border-right: 2px solid var(--brass); }
+  .lm:hover { color: var(--brass); }
+  .mark { position: absolute; padding: 0; border: 0; background: none; }
+  .mark.ext { top: 22px; width: 13px; height: 28px; margin-left: -6px; }
+  .mark.ext::after { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 3px; border-radius: 2px; background: #ef5a4a; }
+  .mark.ice { top: 22px; height: 4px; border-radius: 2px; background: rgba(170,215,245,.75); }
+  #rec-span { position: absolute; top: 22px; height: 28px; pointer-events: none; }
+  /* the needle, and round it the stretch of time whose records show */
+  #needle { position: absolute; left: 50%; top: 0; bottom: 0; width: 64px; transform: translateX(-50%); background: rgba(217,179,106,.13); pointer-events: none; }
+  #needle::after { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: #fff3d6; }
+  #ages { position: relative; display: flex; height: 40px; overflow-x: auto; scrollbar-width: none; padding: 0 8px; }
+  #ages button { flex: 1 0 auto; height: 40px; padding: 0 8px; border: 0; background: transparent; font-size: 13px; color: var(--soft); white-space: nowrap; }
+  #ages button:hover { color: var(--text); }
+  #ages button[aria-current="true"] { color: var(--brass); font-weight: 600; }
   /* go to a year or an era: a small card over the time console */
   #jump { position: absolute; left: 12px; bottom: calc(100% + 8px); z-index: 6; width: min(340px, calc(100vw - 48px)); padding: 10px; background: var(--glass-strong); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
   #jump-form { display: flex; gap: 6px; }
   #jump-form input { flex: 1; min-width: 0; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--rule-strong); background: rgba(255,255,255,.04); font-size: 16px; }
   #jump-form button { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--text); }
   #jump-form.bad input { border-color: var(--alert); }
-  #jump-moment { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; margin-top: 8px; min-height: 40px; padding: 8px 10px; border: 1px solid var(--brass); border-radius: 8px; background: var(--brass-dim); color: var(--text); font-size: 13px; text-align: left; }
-  #jump-moment span { color: var(--brass); font-size: 12px; white-space: nowrap; }
-  #jump-eras { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; }
-  #jump-eras button { padding: 7px 9px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; text-align: left; font-size: 13px; }
-  #jump-eras button:hover, #jump-eras button:focus-visible { border-color: var(--brass); }
-  #jump-eras small { display: block; font: 11px var(--f-mono); color: var(--muted); }
-  /* the speed menu (on a phone, the "more" menu, with List): six speeds to choose from */
-  #time-menu { position: absolute; right: 12px; bottom: calc(100% + 8px); z-index: 6; display: flex; flex-direction: column; gap: 6px; padding: 8px; background: var(--glass-strong); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
-  #time-menu:not(.from-more) #m-moment, #time-menu:not(.from-more) #m-follow { display: none !important; }
-  #m-follow[aria-pressed="true"] { border-color: var(--brass); color: var(--brass); background: var(--brass-dim); }
-  #m-moment, #m-follow { justify-content: flex-start; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; color: var(--text); font-size: 13px; }
-  .m-speed span { display: block; margin: 0 2px 4px; font: 500 11px var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  #speeds { display: flex; gap: 4px; }
-  #speeds button { min-width: 40px; height: 32px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--rule); background: transparent; color: var(--soft); font: 12px var(--f-mono); }
-  #speeds button:hover { border-color: var(--brass); color: var(--text); }
-  #speeds button[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #1a1305; font-weight: 600; }
+  #jump-today { margin-top: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 8px; background: transparent; color: var(--soft); font-size: 13px; }
 
-  /* ---------- record panel */
   /* ---------- the drawer (app/drawer.js): every card opens here. A column on the left on a computer, under the search
      and Layers; a sheet on the time console on a phone. */
   #panel { position: absolute; top: var(--drawer-top, 160px); left: var(--gut); bottom: calc(var(--time-top, 176px) + 10px); width: min(380px, calc(100vw - 32px)); z-index: 4; display: flex; flex-direction: column; overflow: hidden; background: var(--glass-strong); }
@@ -479,8 +456,8 @@
     .tagline { display: none; }
     .brand .count { display: none; }
     /* the drawer as a sheet standing on the time console, at one of three heights, so the date stays in view */
-    #panel { top: auto; left: 0; right: 0; width: 100%; bottom: calc(var(--time-top, 120px) - 4px + var(--story-h, 0px));
-      height: calc(var(--sheet, .56) * (100vh - var(--time-top, 120px) - var(--story-h, 0px))); height: var(--sheet-px, calc(var(--sheet, .56) * (100dvh - var(--time-top, 120px) - var(--story-h, 0px))));
+    #panel { top: auto; left: 0; right: 0; width: 100%; bottom: calc(var(--time-top, 160px) + var(--story-h, 0px));
+      height: calc(var(--sheet, .56) * (100vh - var(--time-top, 160px) - var(--story-h, 0px))); height: var(--sheet-px, calc(var(--sheet, .56) * (100dvh - var(--time-top, 160px) - var(--story-h, 0px))));
       border-radius: 16px 16px 0 0; border-bottom: 0; z-index: 6; box-shadow: 0 -12px 40px rgba(0,0,0,.5); transition: height .25s ease; }
     .d-bar { padding: 2px 8px 0 8px; }
     .d-back { max-width: 45%; height: 40px; margin-right: 0; }
@@ -491,30 +468,11 @@
     .p-intro { padding-top: 0; }
     .p-fig { order: 0; margin-top: 12px; }
     .p-hero { max-height: 28vh; }
-    /* the time console no taller than 120 px: the date (which opens "go to"), the zoom, more and play; then the eras in
-       deep time; then the ruler, taller here so the whole strip is easy to drag; then its round years */
-    #time { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "now zoom more play" "eras eras eras eras" "track track track track" "ticks ticks ticks ticks";
-      column-gap: 8px; align-items: center; padding: 5px 10px 4px; }
-    .time-top { display: contents; }
-    #now { grid-area: now; font-size: 18px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 4px 6px; min-height: 40px; justify-content: center; }
     #now small { display: none; }
-    .zoom { grid-area: zoom; }
-    .zoom button { width: 40px; height: 40px; }
-    #span { display: none; }
-    #more-btn { grid-area: more; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent; color: var(--soft); }
-    #play { grid-area: play; margin-left: 0; width: 40px; height: 40px; }
-    #moment-btn, #speed, #follow { display: none; }
-    #eras { grid-area: eras; height: 12px; margin-top: 2px; }
-    #eras span { height: 12px; line-height: 12px; font-size: 9px; }
-    .track { grid-area: track; margin-top: 4px; }
-    #density { height: 40px; }
-    .mark.ext::after { height: 40px; }
-    .ticks { grid-area: ticks; margin-top: 2px; height: 13px; font-size: 10px; }
-    #landmarks { top: 0; }
-    .lm { pointer-events: none; color: var(--text); text-shadow: 0 0 3px #000, 0 0 6px #000; }
-    #jump { left: 0; right: 0; width: auto; }
-    #time-menu { right: 8px; }
-    #speeds button { height: 40px; }
+    #ages { height: 44px; padding: 0 50%; }
+    #ages button { height: 44px; padding: 0 12px; font-size: 14px; }
+    #jump { left: 8px; right: 8px; width: auto; }
+    #jump-today { min-height: 44px; }
   }
   /* phones: the header is one row (title, a search button that opens the field in its place, Layers, Start here),
      and the legend opens as a sheet from the bottom of the screen */
@@ -541,9 +499,8 @@
   /* touch screens: every button is at least 40 px each way. The extinction marks on the time bar are left to the
      slider there (a tap on them moves the date); their records open from the keyboard, the lists and search. */
   @media (pointer: coarse) {
-    button:not(.mark) { min-height: 40px; min-width: 40px; }
+    button:not(.mark, .lm) { min-height: 40px; min-width: 40px; }
     .brand-links button, .seq-top button, .time-top button { flex: none; }   /* a minimum width would otherwise let them shrink below their text */
-    button.mark { pointer-events: none; }
     .badges { align-items: center; }
     .chips { display: flex; flex-wrap: wrap; gap: 4px; }
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; font-size: 12px; color: var(--soft); }
@@ -584,10 +541,10 @@
       <button class="toggle" id="paths" aria-pressed="false">Routes</button>
       <button class="toggle" id="fossils-toggle" aria-pressed="true" title="In deep time: places where fossils of eight groups have been found in rocks of the age shown (Paleobiology Database)">Fossils</button>
       <button class="toggle" id="coastlines" aria-pressed="false" title="In the Life period: today’s coastlines, carried back with the plates, to show where today’s continents were">Today’s coastlines</button>
-      <button class="toggle" id="vitals-toggle" aria-pressed="true" title="Temperature, CO₂, sea level, day length and the Moon’s distance at the date shown, with a curve along the time bar">Vital signs</button>
+      <button class="toggle" id="vitals-toggle" aria-pressed="true" title="Temperature, CO₂, sea level, day length and the Moon’s distance at the date shown, with a curve along the strip of time">Vital signs</button>
     </div></div>
     <div class="tg"><h3>Lighting</h3><div class="toggles">
-      <button class="toggle" id="realsun" aria-pressed="false" title="Light the Earth as the Sun stands right now, with a dark night side; on the One year scale, for the season shown">Real sunlight</button>
+      <button class="toggle" id="realsun" aria-pressed="false" title="Light the Earth as the Sun stands right now, with a dark night side">Real sunlight</button>
       <button class="toggle" id="clouds" aria-pressed="false">Clouds</button>
     </div></div>
     <a class="legend-about" href="about.html#globe">About the Moon, the Sun and the borders</a>
@@ -644,38 +601,22 @@
   <div id="v-fossils" hidden><h3>Fossil finds at this date</h3><div id="v-chips"></div><p id="v-caveat">Dots show where people have dug and rocks survive, not everywhere life lived. Paleobiology Database.</p></div>
 </section>
 
-<section id="time" class="glass" aria-label="Time">
+<section id="time" aria-label="Time">
   <div class="time-top">
-    <button id="now" aria-expanded="false" aria-controls="jump" title="Go to a year or an era"></button>
-    <div class="zoom" role="group" aria-label="Zoom the clock">
-      <button id="zoom-out" aria-label="Zoom the clock out: more years" title="Zoom out ([)"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8" stroke="currentColor" stroke-width="1.6"/></svg></button>
-      <button id="zoom-in" aria-label="Zoom the clock in: fewer years" title="Zoom in (])"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6 2v8" stroke="currentColor" stroke-width="1.6"/></svg></button>
-    </div>
-    <span id="span" aria-live="polite"></span>
+    <button id="now" aria-expanded="false" aria-controls="jump" title="Go to a year"></button>
     <button id="moment-btn" title="This moment: Earth, the planet-wide and what was under way in each region at this date (M)" aria-expanded="false" aria-controls="panel">This moment</button>
-    <button id="speed" aria-label="Playback speed" title="Playback speed" aria-expanded="false" aria-controls="time-menu">1×</button>
-    <button id="more-btn" class="phone-only" aria-label="More: this moment, follow, playback speed" aria-expanded="false" aria-controls="time-menu"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><circle cx="2" cy="2" r="1.6" fill="currentColor"/><circle cx="8" cy="2" r="1.6" fill="currentColor"/><circle cx="14" cy="2" r="1.6" fill="currentColor"/></svg></button>
-    <button class="toggle" id="follow" aria-pressed="false">Follow</button>
-    <button id="play" aria-label="Play through time"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
+    <button id="speed" hidden></button>
+    <button id="play" class="round" aria-label="Play through time"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
   </div>
-  <div id="time-menu" class="glass" hidden>
-    <button id="m-moment" class="phone-only">This moment: the world at this date</button>
-    <button id="m-follow" class="phone-only" aria-pressed="false">Follow: keep turning the globe toward what is shown</button>
-    <div class="m-speed"><span id="m-speed-label">Playback speed</span><div id="speeds" role="group" aria-labelledby="m-speed-label"></div></div>
+  <div id="jump" class="glass" hidden role="dialog" aria-label="Go to a year">
+    <form id="jump-form"><input id="jump-year" type="text" inputmode="text" autocomplete="off" placeholder="1066, 500 BCE, 66 million" aria-label="Go to a year"><button>Go</button></form>
+    <button id="jump-today">Go to today</button>
   </div>
-  <div id="jump" class="glass" hidden role="dialog" aria-label="Go to a year or an era">
-    <form id="jump-form"><input id="jump-year" type="text" inputmode="text" autocomplete="off" placeholder="A year: 1066, 500 BCE, 66 Ma" aria-label="Go to a year"><button>Go</button></form>
-    <div id="jump-eras"></div>
-    <button id="jump-moment">What was happening at this date<span>This moment ›</span></button>
-  </div>
-  <div id="eras" aria-hidden="true"></div>
-  <div class="track" id="ruler" role="slider" tabindex="0" aria-label="Date. Drag to move through time; scroll or pinch to zoom the clock" aria-valuemin="0" aria-valuemax="1000">
-    <canvas id="density" aria-hidden="true"></canvas>
-    <div id="marks"></div>
-    <div id="landmarks"></div>
+  <div class="lane">
+    <div id="tape" role="slider" tabindex="0" aria-label="Strip of time. Swipe it, or use the arrow keys" aria-valuemin="0" aria-valuemax="1000"><div id="roll"></div></div>
     <div id="needle" aria-hidden="true"></div>
   </div>
-  <div class="ticks" id="ticks" aria-hidden="true"></div>
+  <div id="ages" role="group" aria-label="Ages"></div>
 </section>
 
 <script>window.__errs = []; addEventListener("error", e => window.__errs.push(e.error && e.error.stack ? e.error.stack.slice(0, 400) : e.message));</script>

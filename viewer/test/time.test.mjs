@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { state } from '../app/state.js';
 import * as time from '../app/time.js';
 
-const fresh = { level: 4, span: 12026, t: -500, whole: false, autoWhole: false, alt: 2.4, pins: [], off: new Set(), impOff: new Set(), paleoMa: null };
+const fresh = { t: -500, alt: 2.4, pins: [], off: new Set(), impOff: new Set(), paleoMa: null };
 beforeEach(() => Object.assign(state, structuredClone({ ...fresh, off: [], impOff: [] }), { off: new Set(), impOff: new Set() }));
 
 test('fmtYear: deep time in Ga, Ma and ka', () => {
@@ -29,50 +29,22 @@ test('fmtYear: astronomical years become BCE, one off (year 0 is 1 BCE)', () => 
   assert.equal(time.fmtYear(null), '');
 });
 
-test('fmtYear: the One year scale shows a day', () => {
-  state.level = 6;
-  assert.equal(time.fmtYear(1945.5), '2 July 1945');
-  assert.equal(time.fmtYear(1945.5, true), '1945 CE');
-});
-
 test('fmtSpan', () => {
   assert.equal(time.fmtSpan(19e6), '19 million years');
   assert.equal(time.fmtSpan(303), '303 years');
+  assert.equal(time.fmtSpan(1), '1 year');
   assert.equal(time.fmtSpan(1234), '1,200 years');
 });
 
-test('range: the ruler is centred on the date, kept between the Earth forming and today; One year is the year of the date', () => {
-  state.span = 12026; state.t = -5000;
-  assert.deepEqual(time.range(), { from: -11013, to: 1013 });
-  state.t = 2000;
-  assert.deepEqual(time.range(), { from: time.NOW - 12026, to: time.NOW });
-  state.span = time.MAX_SPAN * 3; state.t = -2e9;
-  assert.deepEqual(time.range(), { from: time.EARTH, to: time.NOW });
-  state.level = 6; state.t = 1945.4;
-  assert.deepEqual(time.range(), { from: 1945, to: 1946 });
-});
-
-test('levelForSpan: the zoom picks the scale whose span it is closest to', () => {
-  for (let i = 0; i < 6; i++) assert.equal(time.levelForSpan(time.LEVELS[i].span), i);
-  assert.equal(time.levelForSpan(1), 6);
-  assert.equal(time.levelForSpan(time.MAX_SPAN), 0);
-});
-
-test('windowNow: a fixed share of the ruler either side of the date', () => {
-  state.span = 12026; state.t = -500;
+test('windowNow: the stretch under the lit band, wider in years where the strip covers more of them', () => {
+  state.t = -500;
   const w = time.windowNow();
-  assert.ok(Math.abs((w.to - w.from) / 2 - 12026 * time.WINDOW) < 1e-9);
-  assert.ok(Math.abs((w.to + w.from) / 2 + 500) < 1e-9);
-  state.span = 1000;
-  assert.ok(Math.abs((time.windowNow().to - time.windowNow().from) / 2 - 1000 * time.WINDOW) < 1e-9);
-});
-
-test('scaleIndex: modern records of note also show on Civilization; nothing is kept to One year', () => {
-  assert.equal(time.scaleIndex({ scale: 'modern', importance: 3, until: 1900 }), 5);
-  assert.equal(time.scaleIndex({ scale: 'modern', importance: 4, until: 1900 }), 4);
-  assert.equal(time.scaleIndex({ scale: 'event', importance: 1, until: 1900 }), 5);
-  assert.equal(time.scaleIndex({ scale: 'modern', importance: 1, until: 1400 }), 4);   // before 1500: not on Modern
-  assert.equal(time.scaleIndex({ scale: 'civilization', importance: 1, until: -2e5 }), 3);
+  assert.ok(w.from < -500 && w.to > -500 && w.to - w.from < 600);
+  assert.ok(time.inWindow({ start: -499, until: -490 }));
+  assert.ok(time.inWindow({ start: -3000, until: 100 }));   // under way at the date
+  assert.ok(!time.inWindow({ start: 1000, until: 1100 }));
+  state.t = -2e8;
+  assert.ok(time.windowNow().to - time.windowNow().from > 1e7);
 });
 
 test('domainOn: off when every domain is off, or its importance level is', () => {
@@ -86,21 +58,12 @@ test('domainOn: off when every domain is off, or its importance level is', () =>
   assert.equal(time.domainOn(p), false);
 });
 
-test('minImportance thins a whole period from afar, never past the filters', () => {
+test('minImportance: a crowded date thins the least important, never past the filters', () => {
+  const at = (n, importance) => Array.from({ length: n }, (_, i) => ({ id: `${importance}-${i}`, start: -500, until: -500, lat: 1, lon: 1, importance, domains: [] }));
+  state.pins = at(10, 1);
   assert.equal(time.minImportance(), 1);
-  state.whole = true; state.alt = 2.4;
-  assert.equal(time.minImportance(), 4);
-  state.alt = 0.5;
-  assert.equal(time.minImportance(), 1);
-  state.alt = 2.4; state.impOff.add(5); state.impOff.add(4);
+  state.pins = [...at(200, 1), ...at(200, 2), ...at(100, 3), ...at(20, 5)];
   assert.equal(time.minImportance(), 3);
-});
-
-test('checkToday opens a thin present out to the whole period', () => {
-  state.t = time.NOW; state.level = 5;
-  time.checkToday();
-  assert.equal(state.autoWhole, true);
-  state.t = 1900;
-  time.checkToday();
-  assert.equal(state.autoWhole, false);
+  state.impOff.add(5); state.impOff.add(4); state.impOff.add(3);
+  assert.equal(time.minImportance(), 2);
 });

@@ -67,7 +67,7 @@ export function renderChip() {
   const n = mine.stops.length,
     on = n > 0 && !state.game && !state.film,
     key = `${n}|${title()}|${on}`;
-  if (key === chipKey) return; // render calls this every frame while the time bar moves
+  if (key === chipKey) return; // render calls this every frame while the strip moves
   chipKey = key;
   chip.innerHTML = `<button class="pw-pill"  aria-expanded="${editing()}" aria-controls="panel" title="Your saved records: reorder them, play them as a tour, or share them"><span class="pw-dot"></span><span class="pw-lab">${esc(title())}</span><span class="pw-n">${n}</span></button>`;
   chip.querySelector('button').onclick = () => (editing() ? back() : openEditor());

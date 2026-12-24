@@ -1,5 +1,5 @@
 // Where and when?: a game of five rounds. Each round names a record; the player taps the globe where it happened and
-// drags the clock to when, then sees the answer, how far off they were, and a score (up to 1,000: half for the
+// swipes the strip of time to when, then sees the answer, how far off they were, and a score (up to 1,000: half for the
 // place, half for the date). Only well-placed, well-dated records of human history are asked, so a guess can be fair.
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
@@ -7,8 +7,8 @@ import { DEFAULT_T } from './state.js';
 import { NOW, fmtYear } from './time.js';
 import { DOMAINS } from './badges.js';
 import { closePanel, kmBetween } from './panel.js';
-import { stopPlay, timer } from './timebar.js';
-import { closeWelcome, globe, globeAt, render, setLevel } from './main.js';
+import { stopPlay, timer } from './strip.js';
+import { closeWelcome, globe, globeAt, render } from './main.js';
 import { closeDrawer, openCard, phone, registerCard, setSheet, top } from './drawer.js';
 
 const ROUNDS = 5,
@@ -86,8 +86,7 @@ function newRound() {
   g.guess = null;
   g.revealed = false;
   state.arcs = [];
-  state.t = DEFAULT_T; // every round starts from the same date, so the time bar gives nothing away
-  setLevel(4, true);
+  state.t = DEFAULT_T; // every round starts from the same date, so the strip gives nothing away
   draw();
   box.querySelector('h2')?.focus({ preventScroll: true });
 }
@@ -103,7 +102,7 @@ export function endGame() {
 export const gamePins = () => (state.game?.revealed ? [state.game.asked[state.game.i]] : []);
 // the guess, as a small circle on the globe
 export const gameMarks = () => (state.game?.guess ? [state.game.guess] : []);
-// called by render: the date on the card follows the time bar
+// called by render: the date on the card follows the strip
 export function gameTick() {
   if (!state.game || state.game.revealed) return;
   const y = box.querySelector('.g-year');
@@ -122,7 +121,7 @@ function guess() {
   state.arcs = [
     { id: p.id, title: p.title, label: 'Your guess', color: ['#8fb0e8', '#d9b36a'], a: g.guess.lat, b: g.guess.lon, c: p.lat, d: p.lon, game: true },
   ];
-  state.t = Math.min(p.start, NOW); // the time bar moves to the answer, which also brings its pin up to full strength
+  state.t = Math.min(p.start, NOW); // the strip moves to the answer, which also brings its pin up to full strength
   globe.pointOfView({ lat: p.lat, lng: p.lon, altitude: Math.max(0.9, Math.min(2.4, km / 2500)) }, 1200);
   draw();
 }
@@ -165,7 +164,7 @@ function draw() {
       <div class="g-actions"><a href="r/${esc(p.id)}.html" target="_blank" rel="noopener">Read the record ↗</a><button class="g-next">${g.i < g.asked.length - 1 ? 'Next' : 'See your score'}</button></div>`;
   } else {
     box.innerHTML = `${head}<div class="p-kicker">${esc((DOMAINS[p.domains?.[0]] || [p.kind])[0])} · ${esc(p.kind)}</div><h2 tabindex="-1">${esc(p.title)}</h2>
-      <p class="g-note">Tap the globe where it happened, then drag the clock to when.</p>
+      <p class="g-note">Tap the globe where it happened, then swipe the strip of time to when.</p>
       <dl class="g-now"><dt>Place</dt><dd class="g-place">${g.guess ? ll(g.guess.lat, g.guess.lon) : 'not chosen yet'}</dd><dt>Date</dt><dd class="g-year">${esc(fmtYear(Math.round(state.t)))}</dd></dl>
       <div class="g-actions"><button class="g-guess" ${g.guess ? '' : 'disabled'}>Guess</button></div>`;
   }

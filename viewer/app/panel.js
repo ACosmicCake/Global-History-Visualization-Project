@@ -8,7 +8,7 @@ import { NOW, fmtSpan, fmtYear } from './time.js';
 import { placed } from './pins.js';
 import { LIVE, deepTime, globe, goTo, openHere, openMoment, playSequence, render, stopSequence } from './main.js';
 import { flash, writeURL } from './url.js';
-import { back, closeDrawer, isTop, onClose, openCard, openOffset, registerCard, top } from './drawer.js';
+import { back, closeDrawer, isTop, onClose, openCard, openOffset, registerCard, stageH, top } from './drawer.js';
 import { leaveTour, stopPlaying, tourBar, tourNav } from './tours.js';
 import { inMine, mineFull, toggleMine } from './mytour.js';
 
@@ -48,7 +48,7 @@ export function frameRecord(lat, lon, unc) {
   // the camera's 50° view spans about 53° of globe from top to bottom at altitude 1, in proportion as it comes in
   // (and the screen's shape times that across)
   const tall = 53 * k,
-    wide = tall * (innerWidth / document.documentElement.clientHeight);
+    wide = tall * (innerWidth / stageH());
   if (o) globe.pointOfView({ lat: Math.max(-80, Math.min(80, lat + o.dy * tall)), lng: lon - o.dx * wide, altitude }, 1100);
 }
 document.addEventListener('sheet', () => {

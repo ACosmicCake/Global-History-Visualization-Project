@@ -1,11 +1,11 @@
-// Orientation toward history out of view: when most of the records shown at the date are on the far side of the
-// globe, a chip says where they are and turns the globe there. Follow, beside Play, keeps easing the globe toward the
-// importance-weighted centre of what is shown; a drag stops it, and it is off under reduced motion.
+// Orientation toward history out of view: when most of the records shown at the date are off the screen, a chip says
+// where they are and turns the globe there. While something plays, Follow keeps easing the globe toward the
+// importance-weighted centre of what is shown, until the visitor takes hold of the globe; it is off under reduced motion.
 import { REGION_LABELS } from '../shared/labels.mjs';
 import { $, show } from './dom.js';
 import { state } from './state.js';
 import { pinsSeen } from './pins.js';
-import { globe } from './main.js';
+import { flyTo, globe } from './main.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 // the importance-weighted centre of the shown records, and the region most of those out of view belong to
@@ -27,9 +27,9 @@ const busy = () =>
 const cue = $('#cue');
 let cueTo = null;
 function checkCue() {
-  const { shown, facing } = pinsSeen,
+  const { shown, inView } = pinsSeen,
     region = behindRegion(),
-    want = !busy() && !following && shown >= 5 && facing < shown / 4 && region;
+    want = !busy() && !following && shown > 0 && inView < shown / 4 && region;
   if (want) {
     const text = `Most of this is in ${REGION_LABELS[region] || region}`;
     if (cue.firstChild?.textContent !== text) cue.innerHTML = `<span>${text}</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 6h6M6.5 3L9.5 6l-3 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>`;
@@ -39,7 +39,7 @@ function checkCue() {
 }
 cue.onclick = () => {
   if (!cueTo) return;
-  globe.pointOfView({ ...cueTo, altitude: globe.pointOfView().altitude }, 1400);
+  flyTo(cueTo.lat, cueTo.lng, Math.max(1.6, globe.pointOfView().altitude));
   show(cue, false);
 };
 
@@ -59,7 +59,6 @@ function followStep() {
 }
 export function setFollow(on) {
   following = on && !reduced.matches;
-  for (const id of ['#follow', '#m-follow']) $(id).setAttribute('aria-pressed', following);
   clearInterval(followTimer);
   if (following) {
     followStep();
@@ -67,19 +66,9 @@ export function setFollow(on) {
     show(cue, false);
   }
 }
-$('#follow').onclick = () => setFollow(!following);
-$('#m-follow').onclick = () => setFollow(!following);
-const motion = () => {
-  for (const id of ['#follow', '#m-follow']) {
-    $(id).disabled = reduced.matches;
-    $(id).title = reduced.matches ? 'Off while your system asks for reduced motion' : 'Keep turning the globe toward what is shown';
-  }
-  if (reduced.matches) setFollow(false);
-};
 // called by main.js once the globe exists (this module is loaded before main.js runs)
 export function initCue() {
   globe.controls().addEventListener('start', () => following && setFollow(false)); // the visitor took the globe
-  reduced.addEventListener?.('change', motion);
-  motion();
+  reduced.addEventListener?.('change', () => reduced.matches && setFollow(false));
   setInterval(checkCue, 700);
 }
