@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s25",
-  "updated": "2026-10-22",
+  "record_version": 3,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-24",
   "id": "polity-qin-dynasty",
   "kind": "polity",
   "title": "Qin dynasty",
-  "summary": "The Qin dynasty (221-206 BCE) was the first imperial dynasty of China, founded by the king of Qin after he defeated the other states. It ruled from Xianyang, centralised government and standardised weights, coinage and writing, and fell to rebellion, after which the Han dynasty followed.",
+  "summary": "The Qin dynasty (221–206 BCE) was China’s first empire, created when the king of Qin conquered the last of six rival states and became First Emperor. It ruled from Xianyang through appointed officials and imposed one script, coinage and set of measures. Harsh laws and heavy labour brought revolt soon after his death in 210 BCE, but the Han kept its form of government.",
   "when": {
     "start": {
       "year": -220
@@ -18,18 +17,32 @@
     },
     "precision": "year",
     "uncertainty": {
-      "note": "Dynasty dated 221-206 BCE; one source (Columbia) gives 221-207."
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 1,
+      "end_plus_years": 0,
+      "note": "From the fall of Qi in 221 BCE to the surrender of Ziying in 206 BCE. The Stanford Encyclopedia ends the empire in 207 BCE. Years BCE are stored one higher (221 BCE is -220)."
     },
     "as_recorded": [
       {
-        "calendar": "Gregorian",
-        "value": "The Qin Dynasty (221-206 BCE)",
+        "calendar": "BCE",
+        "value": "221–206 BCE",
+        "source": "src-si-qin"
+      },
+      {
+        "calendar": "BCE (page text)",
+        "value": "Qi in 221 BCE",
         "source": "src-whe-qin"
       },
       {
-        "calendar": "Gregorian",
-        "value": "221–206 BCE",
-        "source": "src-si-qin"
+        "calendar": "BCE (Stanford Encyclopedia)",
+        "value": "221–207 BCE",
+        "source": "src-sep-legalism"
+      },
+      {
+        "calendar": "Qin regnal years of the First Emperor",
+        "value": "三十二年 (32nd year) campaign against the Hu; 三十三年 (33rd) 34 counties and river walls; 三十四年 (34th) unjust judicial officials sent to build the long wall; 三十六年 (36th) 30,000 households moved; 三十七年 (37th) the emperor dies (Shiji 6)",
+        "source": "src-shiji-6"
       }
     ],
     "display": "221–206 BCE"
@@ -47,14 +60,18 @@
     "coordinate_sources": [
       "src-gn-xianyang",
       "src-whe-qin"
-    ]
+    ],
+    "historical_geography_source": "src-whe-qin",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "eastern_asia"
   ],
   "domains": [
     "civilizations_empires",
-    "law_politics_rights"
+    "law_politics_rights",
+    "built_world"
   ],
   "scale": "civilization",
   "importance": {
@@ -74,11 +91,33 @@
     },
     {
       "id": "-0220-qin-great-wall",
+      "type": "has_part"
+    },
+    {
+      "id": "place-terracotta-army",
+      "type": "related"
+    },
+    {
+      "id": "-0212-qin-straight-road",
+      "type": "has_part"
+    },
+    {
+      "id": "-0214-qin-campaign-against-the-xiongnu",
+      "type": "has_part"
+    },
+    {
+      "id": "-0355-chinese-legalism",
+      "type": "caused_by",
+      "because": "Shang Yang’s reforms on these principles gave Qin the strength to conquer its rivals."
+    },
+    {
+      "id": "polity-zhou-dynasty",
       "type": "related"
     },
     {
       "id": "polity-han-dynasty",
-      "type": "related"
+      "type": "caused",
+      "because": "The collapse of Qin opened the civil war from which Liu Bang founded the Han."
     }
   ],
   "sources": [
@@ -101,22 +140,31 @@
     {
       "id": "src-si-qin",
       "url": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/explore-by-dynasty/qin-dynasty/",
-      "title": "Qin dynasty (221-206 BCE)",
-      "publisher": "Smithsonian National Museum of Asian Art",
+      "title": "Qin Dynasty (Teaching China with the Smithsonian)",
+      "publisher": "Smithsonian Institution, Asia Archive",
       "author": null,
       "date_published": null,
       "accessed": "2026-10-22",
       "class": "museum",
       "opened": true,
       "supports": [
-        "when",
-        "summary"
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "when.as_recorded",
+        "who",
+        "numbers.dynasty_length",
+        "perspectives",
+        "where.historical_geography_source",
+        "animation"
       ]
     },
     {
       "id": "src-gn-xianyang",
       "url": "https://www.geonames.org/search.html?q=Xianyang&country=CN",
-      "title": "GeoNames search results: Xianyang, Shaanxi, China (1790353)",
+      "title": "GeoNames: Xianyang",
       "publisher": "GeoNames",
       "author": null,
       "date_published": null,
@@ -126,15 +174,482 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-sep-legalism",
+      "url": "https://plato.stanford.edu/entries/chinese-legalism/",
+      "title": "Legalism in Chinese Philosophy",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": "Yuri Pines",
+      "date_published": null,
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "card",
+        "what",
+        "how",
+        "who",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-shiji-6",
+      "url": "https://zh.wikisource.org/wiki/%E5%8F%B2%E8%A8%98/%E5%8D%B7006",
+      "title": "Shiji, chapter 6: Basic Annals of the First Emperor of Qin (秦始皇本紀), Chinese text",
+      "publisher": "Chinese Wikisource (Shiji chapter 6)",
+      "author": "Sima Qian (with Jia Yi's essay on the faults of Qin quoted at the end)",
+      "date_published": "Western Han; online edition n.d.",
+      "accessed": "2026-10-21",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "when",
+        "when.as_recorded",
+        "how",
+        "who",
+        "numbers",
+        "perspectives",
+        "why_it_matters",
+        "where.historical_geography_source",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-uen-qin",
+      "url": "https://uen.pressbooks.pub/worldhistory1/chapter/the-qin-dynasty-and-the-transition-from-ancient-to-imperial-china/",
+      "title": "The Qin Dynasty and the Transition from Ancient to Imperial China",
+      "publisher": "Utah Education Network Pressbooks (Georgia Gwinnett College)",
+      "author": "Eugene Berger",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-met-qin",
+      "url": "https://www.metmuseum.org/essays/qin-dynasty-221-206-b-c",
+      "title": "Qin Dynasty (221–206 B.C.)",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": "Department of Asian Art",
+      "date_published": "2000-10",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-met-weight",
+      "url": "https://www.metmuseum.org/art/collection/search/695640",
+      "title": "Inscribed Weight (loan from Gansu Provincial Museum)",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": "Department of Asian Art",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ship-qin",
+      "url": "https://webspace.ship.edu/jkskaf/China-Traditional/a10aQinConquest.html",
+      "title": "Birth of Imperial China (lecture outline)",
+      "publisher": "Shippensburg University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-unesco-lingqu",
+      "url": "https://whc.unesco.org/en/tentativelists/5814",
+      "title": "Lingqu Canal",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": "Tentative List submission, China",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "where",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-unesco-441-maps",
+      "url": "https://whc.unesco.org/en/list/0441/maps/",
+      "title": "Mausoleum of the First Qin Emperor: maps",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": "UNESCO",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ebsco-tomb",
+      "url": "https://www.ebsco.com/research-starters/arts-and-entertainment/construction-qin-tomb",
+      "title": "Construction of the Qin Tomb",
+      "publisher": "EBSCO Research Starters",
+      "author": "EBSCO",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-cc-chen",
+      "url": "https://en.chinaculture.org/2008-02/07/content_448480.htm",
+      "title": "Chen Sheng-Wu Guang Uprising",
+      "publisher": "ChinaCulture.org (Ministry of Culture, P.R. China)",
+      "author": "ChinaCulture.org",
+      "date_published": "2008-02-07",
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Pin is modern Xianyang city; the ancient capital site lies nearby (radius 20 km).",
+  "reviewer_note": "Least sure of the 700,000 workers, which rests on ancient records reported by EBSCO, and of the date of the northern campaign, which two chapters of the Shiji give differently. Chen Sheng’s halting place is only given as Anhui, so its marker is schematic. The map’s border data show only part of the southern conquests. The dynasty’s end is 206 BCE here and 207 BCE in the Stanford Encyclopedia.",
   "published_at": "2026-10-22T07:22:33.594Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "Qin lasted only fifteen years, yet it gave China the outline of an imperial state. Its first emperor swept away the rival kingdoms, replaced hereditary lords with appointed officials, and imposed one script, one coinage and one set of measures. Armies pushed north into the Ordos and south past the Lingqu canal, while huge gangs of workers built walls, roads and his tomb. Revolt followed his death almost at once.",
+  "what": "The Qin dynasty ruled China from 221 to 206 BCE. It grew out of the state of Qin, one of many under the Zhou, whose rulers had been given land in the valley of Qin in the 9th century BCE. In the 4th century BCE the minister Shang Yang (died 338 BCE) replaced its hereditary aristocratic order with ranks earned by merit and organised its villages into groups of five families.\n\nKing Ying Zheng, who had come to the throne as a boy, conquered the other states one after another: Han in 230 BCE, Zhao in 228, Wei in 225, Chu in 223, Yan in 222 and Qi in 221. He then took the title Shi Huangdi, First Emperor. His capital was Xianyang, near modern Xi’an.\n\nThe empire was divided into commanderies, thirty-six at first and later forty-two, and these into counties, all under officials the centre appointed. An edict of 221 BCE, cast or cut on official weights, ordered one standard of measures for the whole realm. Script and currency were also made uniform; the coin was the half-ounce ban liang. More than 6,800 kilometres of road joined Xianyang to the provinces and the northern border.\n\nQin kept expanding. In 215–214 BCE the general Meng Tian took the lands inside the great bend of the Yellow River from the Xiongnu, and older walls in the north were joined into one line. In the south the Lingqu canal, finished in 214 BCE, carried grain for the conquest of Lingnan. In 213 BCE the chief minister Li Si launched an attack on private learning, and books were burned.\n\nThe First Emperor died in 210 BCE and was buried in the vast tomb guarded by the terracotta army. In 209 BCE Chen Sheng and Wu Guang, held up by rain on their way to garrison duty and facing death for lateness, led the first great rising. The Second Emperor was killed, and in 206 BCE the last ruler, Ziying, surrendered to Liu Bang, the later founder of the Han.",
+  "how": "Qin’s strength was built before the empire existed. Shang Yang’s ranks of merit gave ordinary people a way to rise through service, and because the ranks could not be fully inherited they kept society mobile and tied to the state. That let Qin put large armies in the field and defeat its rivals one at a time within ten years.\n\nVictory posed a new problem: how to hold together lands that had never been ruled as one. The answer was to extend Qin’s own methods to everyone. Commanderies had begun as military outposts and now became provinces, run jointly by civil and military officials who answered to the capital. One script let orders be read everywhere, one set of measures let taxes and rations be reckoned alike, and roads and canals moved troops, grain and messages.\n\nThe same machine wore people out. Ancient records speak of as many as 700,000 workers at the tomb alone, on top of the walls, roads and garrisons, and the law was severe. When Chen Sheng’s 900 men were stopped by floods in what is now Anhui they faced execution for arriving late, so revolt cost them nothing more. His army grew to more than 100,000, and though he was murdered by his own guard after about six months, other risings had begun. The Second Emperor, who had pressed on with his father’s tomb for two more years, was assassinated, and the armies of Xiang Yu and Liu Bang finished the dynasty.",
+  "why_it_matters": "Qin set the pattern of the Chinese empire: a single ruler, appointed officials, provinces and counties, one script and one set of standards. The Han kept much of it, and the methods for choosing and controlling officials that Qin’s thinkers had worked out stayed indispensable to Chinese government for some two thousand years. Its memory was much darker than its legacy. The burning of books turned the educated class against Qin and against the thinkers behind it, and later scholars were ashamed even to mention Shang Yang while the state went on using his ideas. Had the last of the rival kingdoms held out, or had the realm split for good after 209 BCE, a single Chinese state might have remained one short experiment among many.",
+  "who": [
+    {
+      "name": "Qin Shi Huang (Ying Zheng)",
+      "role": "king of Qin, then First Emperor; died 210 BCE",
+      "type": "person",
+      "record_id": "person-qin-shi-huang"
+    },
+    {
+      "name": "Shang Yang",
+      "role": "minister whose reforms remade the state of Qin; died 338 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Li Si",
+      "role": "chief minister; launched the attack on private learning in 213 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Meng Tian",
+      "role": "general who took the Ordos lands and commanded the northern frontier",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hu Hai (Second Emperor)",
+      "role": "son and successor of the First Emperor; assassinated",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Chen Sheng and Wu Guang",
+      "role": "leaders of the rising of 209 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ziying",
+      "role": "last Qin ruler; surrendered to Liu Bang in 206 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Workers and conscripts",
+      "role": "as many as 700,000 at the tomb, by ancient accounts",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Stanford Encyclopedia of Philosophy (Yuri Pines)",
+      "account": "Shang Yang’s ranks of merit were a daring piece of social engineering, and the thinkers behind Qin kept shaping Chinese government even though the book burning made them hated.",
+      "sources": [
+        "src-sep-legalism"
+      ]
+    },
+    {
+      "holder": "Smithsonian National Museum of Asian Art",
+      "account": "The First Emperor achieved a great deal but was a severe ruler, intolerant of threats and harsh in his laws.",
+      "sources": [
+        "src-si-qin"
+      ]
+    },
+    {
+      "holder": "Chinese Ministry of Culture account of the rising of 209 BCE",
+      "account": "Conscripts held up by rain faced a death sentence for lateness; the page blames Qin’s fall on fear and mistrust bred by its own despotism.",
+      "sources": [
+        "src-cc-chen"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "commanderies",
+      "label": "Commanderies",
+      "low": 36,
+      "high": 42,
+      "unit": "commanderies",
+      "estimate": false,
+      "as_of": "221–206 BCE",
+      "source": "src-ship-qin",
+      "note": "36 at first, later 42."
+    },
+    {
+      "field": "roads",
+      "label": "Roads built",
+      "low": 6800,
+      "high": 6800,
+      "unit": "kilometres (at least)",
+      "estimate": true,
+      "as_of": "221–210 BCE",
+      "source": "src-uen-qin",
+      "note": "At least; the source gives a single figure."
+    },
+    {
+      "field": "tomb_workers",
+      "label": "Workers at the First Emperor’s tomb",
+      "low": 700000,
+      "high": 700000,
+      "unit": "workers (at most, ancient records)",
+      "estimate": true,
+      "as_of": "to 210 BCE",
+      "source": "src-ebsco-tomb",
+      "note": "A figure from ancient records; it cannot be checked."
+    },
+    {
+      "field": "canal_length",
+      "label": "Length of the Lingqu canal",
+      "low": 36.4,
+      "high": 36.4,
+      "unit": "kilometres",
+      "estimate": false,
+      "as_of": "214 BCE",
+      "source": "src-unesco-lingqu",
+      "note": "A measured length, so no range."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Terracotta warriors in Pit 1 of the First Emperor's mausoleum (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Qin_Terracotta_Army%2C_Pit_1_04.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Qin_Terracotta_Army,_Pit_1_04.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "Gary Lee Todd",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Qin ban liang coin, 221–208 BCE (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/027_S-83_Qin_Ban_Liang%2C_221-208%2C_30mm.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:027_S-83_Qin_Ban_Liang,_221-208,_30mm.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "Gary Lee Todd",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Rubbing of an imperial edict plate on a Qin standard weight",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Edict_bronze_plate_on_iron_standard_weight_Qin_dynasty_Shangtong.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Edict_bronze_plate_on_iron_standard_weight_Qin_dynasty_Shangtong.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wen Wu (1974)",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Qin Empire",
+      "language": "en",
+      "transliteration": null,
+      "period": "221–206 BCE"
+    },
+    {
+      "name": "秦朝",
+      "language": "zh",
+      "transliteration": "Qín cháo",
+      "period": "221–206 BCE"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "politics",
+    "war"
+  ],
+  "parent_reconciliation": null,
+  "provisional": false,
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 135,
+    "beats": [
+      {
+        "span": "-0337",
+        "action": "polity.show { names: [Qin, Chu, Qi, Yan, Zhao, Wei, Han], as_of: -337 }",
+        "caption": "By 338 BCE Shang Yang has remade Qin, in the west. Rank is earned by merit, no longer simply inherited.",
+        "source": "src-sep-legalism",
+        "consequence": false
+      },
+      {
+        "span": "-0229",
+        "action": "polity.show { names: [Qin, Zhao, Yan, Wei, Qi, Chu], as_of: -229, keep: 0 }",
+        "caption": "230 BCE: Qin’s final wars begin. Han, the nearest rival, falls first.",
+        "source": "src-whe-qin",
+        "consequence": false
+      },
+      {
+        "span": "-0221",
+        "action": "polity.show { names: [Qin, Qi], as_of: -221, keep: 0 }",
+        "caption": "Zhao falls in 228, Wei in 225, Chu in 223 and Yan in 222. Only Qi, in the east, is left.",
+        "source": "src-whe-qin",
+        "consequence": false
+      },
+      {
+        "span": "-0220",
+        "action": "polity.show { names: [Qin Dynasty], as_of: -218, label: 'Qin empire', keep: 0 }",
+        "caption": "221 BCE: Qi falls. King Ying Zheng rules all the states and takes a new title, First Emperor.",
+        "source": "src-whe-qin",
+        "consequence": false
+      },
+      {
+        "span": "-0220",
+        "action": "numbers.counter { value: 36, unit: commanderies, lat: 34.33778, lon: 108.70261 }",
+        "caption": "The old kingdoms are abolished. Appointed officials run commanderies and counties for the court at Xianyang.",
+        "source": "src-ship-qin",
+        "consequence": false
+      },
+      {
+        "span": "-0220",
+        "action": "pulse { lat: 34.33778, lon: 108.70261, radius_km: 500, label: 'One standard' }",
+        "caption": "An edict orders one standard of measures for the whole empire and is written on the official weights. Script and coins are made uniform too.",
+        "source": "src-met-weight",
+        "consequence": false,
+        "media": 2
+      },
+      {
+        "span": "-0219",
+        "action": "flow.arcs { from: [34.33778, 108.70261], to: [39.60859776, 109.78157, 36.81028, 118.29639, 34.67345, 112.43684, 30.6, 114.3], labels: ['Northern border', 'Old Qi', 'Luoyang', 'Old Chu'], alt: 0.5 }",
+        "caption": "More than 6,800 km of road are laid to join the capital to every province and the northern border.",
+        "source": "src-uen-qin",
+        "consequence": false
+      },
+      {
+        "span": "-0214 / -0213",
+        "action": "flow.arcs { from: [34.33778, 108.70261], to: [39.81609, 109.97763], labels: ['Meng Tian, 300,000 troops'], alt: 0.35 }",
+        "caption": "215–214 BCE: Meng Tian drives the Xiongnu from the lands inside the Yellow River bend, and older walls are joined to guard them.",
+        "source": "src-shiji-6",
+        "consequence": false
+      },
+      {
+        "span": "-0213",
+        "action": "route.draw { points: [28.2, 112.97, 25.6028, 110.6861, 23.13, 113.26], labels: ['', 'Lingqu canal', Lingnan] }",
+        "caption": "214 BCE: the 36 km Lingqu canal is finished. It carries grain to the armies conquering the far south.",
+        "source": "src-unesco-lingqu",
+        "consequence": false
+      },
+      {
+        "span": "-0213",
+        "action": "polity.show { names: [Qin Dynasty], as_of: -210, label: 'Qin at its height', keep: 0 }",
+        "caption": "Qin armies take Lingnan, and the empire now reaches from the northern steppe into the far south.",
+        "source": "src-unesco-lingqu",
+        "consequence": false
+      },
+      {
+        "span": "-0212",
+        "action": "marker.pin { at: [34.33778, 108.70261], label: 'Xianyang' }",
+        "caption": "213 BCE: the chief minister Li Si attacks private learning. Histories and other books are burned.",
+        "source": "src-sep-legalism",
+        "consequence": false
+      },
+      {
+        "span": "-0209",
+        "action": "numbers.counter { value: 700000, prefix: up to, unit: workers at the tomb, lat: 34.3814, lon: 109.2537 }",
+        "caption": "210 BCE: the First Emperor dies. Ancient records speak of 700,000 workers on his tomb, where a clay army stands guard.",
+        "source": "src-ebsco-tomb",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "-0208",
+        "action": "pulse { lat: 33.4, lon: 117, radius_km: 130, label: '900 conscripts rebel' }",
+        "caption": "209 BCE: floods stop 900 conscripts in what is now Anhui. Lateness means death, so Chen Sheng leads them in revolt.",
+        "source": "src-cc-chen",
+        "consequence": false
+      },
+      {
+        "span": "-0205",
+        "action": "flow.arcs { from: [33.4, 117], to: [34.33778, 108.70261], labels: ['Xianyang surrenders'], alt: 0.4 }",
+        "caption": "206 BCE: revolt has spread. The last Qin ruler, Ziying, surrenders to the rebel commander Liu Bang.",
+        "source": "src-whe-qin",
+        "consequence": false
+      },
+      {
+        "span": "-0200",
+        "action": "polity.show { names: [Han Dynasty], as_of: -200, label: 'Han empire', keep: 0 }",
+        "caption": "Liu Bang’s Han dynasty takes over the realm. Qin’s way of ruling through officials lasts some two thousand years.",
+        "source": "src-sep-legalism",
+        "consequence": true
+      }
+    ]
+  }
 }
