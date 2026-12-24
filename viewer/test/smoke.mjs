@@ -35,6 +35,13 @@ async function run(name, opts, budget) {
   console.log(name);
   const ctx = await browser.newContext(opts);
   await ctx.route(u => !u.href.startsWith(BASE), r => r.abort());
+  // a stand-in voice: it writes down what it is asked to read, and finishes only when told to
+  await ctx.addInitScript(() => {
+    const said = (window.__said = []), queue = [];
+    window.__spoken = () => { while (queue.length) { const u = queue.shift(); u.onend?.({}); } };
+    Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [{ name: 'Test', lang: 'en-GB', voiceURI: 'test', default: true }], speak: u => { if (u.text.trim()) { said.push(u.text); queue.push(u); } }, cancel: () => { queue.length = 0; }, addEventListener() {} } });
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  });
   const page = await ctx.newPage(), pageErrors = [];
   page.on('pageerror', e => pageErrors.push(String(e.stack || e).slice(0, 400)));
   const loaded = [];   // [path, bytes] of every response from the site
@@ -306,6 +313,33 @@ async function run(name, opts, budget) {
   check(await soon(() => !window.Sequence.playing && document.body.dataset.player === '1' && /^Stop/.test(document.querySelector('#step-n').textContent)), 'closing it returns to the tour');
   await page.click('#p-close');
   check(await soon(() => document.body.dataset.player === '0' && document.querySelector('#panel').dataset.card === 'browse' && document.querySelector('[data-tab="tours"]').getAttribute('aria-selected') === 'true' && window.atlas.state.t === 1500 && !location.hash.includes('tour=')), 'closing the tour returns to Tours, at the date it was started from');
+  // narration: switched on in Tours, it reads each card, and neither a tour nor a story moves on before it has finished
+  const step = () => page.evaluate(() => document.querySelector('#step-n').textContent), saying = re => soon(r => new RegExp(r).test(window.__said.join(' ')), re);
+  check(await page.evaluate(() => !window.__said.length && document.querySelector('#narrate')?.getAttribute('aria-pressed') === 'false' && !document.querySelector('#narrate').hidden), 'narration is offered in Tours, and is off until asked for');
+  await page.click('#narrate');
+  await page.evaluate(() => { window.atlas.state.tourPace = 0.01; window.atlas.startTour('africa', 0, true); });
+  check(await saying('^Kingdom of Aksum\\. In northern Ethiopia'), 'a tour is read aloud');
+  await page.waitForTimeout(1500);
+  check(/^Stop 1 /.test(await step()), 'the tour waits for the voice');
+  await page.evaluate(() => window.__spoken());
+  check(await saying('Ghana Empire\\.') && /^Stop 2 /.test(await step()), 'and goes on when it has finished');
+  await page.click('#play');
+  await page.evaluate(() => { window.__said.length = 0; window.__spoken(); });
+  await page.waitForTimeout(1200);
+  check(/^Stop 2 /.test(await step()) && await page.evaluate(() => !window.__said.length), 'pausing the tour quiets it');
+  await page.click('.step[aria-current="true"] .s-more');
+  check(await saying('^A city-state grows'), 'a story is read aloud');
+  await page.waitForTimeout(12000);
+  check(/^Step 1 /.test(await step()), 'the story waits for the voice');
+  await page.evaluate(() => window.__spoken());
+  check(await soon(() => /^Step 2 /.test(document.querySelector('#step-n').textContent)), 'and goes on when it has finished');
+  await page.click('#p-voice');
+  check(await page.evaluate(() => document.querySelector('#p-voice').getAttribute('aria-pressed') === 'false' && localStorage.getItem('atlas.narration') === '0'), 'the player’s button turns narration off, and it is remembered');
+  await page.evaluate(() => { delete window.atlas.state.tourPace; });
+  await page.click('#p-close');
+  await soon(() => document.body.dataset.player === '1');
+  await page.click('#p-close');
+  await soon(() => document.body.dataset.player === '0');
   await page.fill('#q', 'world war 2');
   check(await soon(() => / for “world war 2”$/.test(document.querySelector('.b-head h2')?.textContent || '') && document.querySelectorAll('#d-body .rows button[data-id]').length > 0), 'searching "world war 2" returns a result');
   await page.press('#q', 'Enter');

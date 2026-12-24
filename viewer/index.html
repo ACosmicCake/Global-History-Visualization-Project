@@ -384,6 +384,11 @@
   .when { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   #step-n { font-size: 13px; line-height: 1.2; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.playing #now { min-height: 0; margin: 0; padding: 0; font-size: 20px; }
+  /* narration: the voice that reads the cards (app/voice.js) */
+  #p-voice[aria-pressed="true"], #narrate[aria-pressed="true"] { border-color: var(--brass); background: var(--brass-dim); color: var(--text); }
+  [aria-pressed="false"] > svg > .waves, [aria-pressed="true"] > svg > .mute { display: none; }
+  #narrate { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; color: var(--soft); font-size: 13px; }
+  #narrate:hover { border-color: var(--brass); color: var(--text); }
   .round:disabled { opacity: .3; border-color: var(--rule); color: var(--soft); }
   #p-bar { position: absolute; top: -1px; left: 0; right: 0; height: 2px; }
   #p-bar i { display: block; height: 100%; width: 0; background: var(--brass); transition: width .3s; }
@@ -397,8 +402,12 @@
   @keyframes grow { from { transform: scaleX(0); } }
   @media (min-width: 761px) { #p-extra { left: calc(50% + 200px); } }
   @media (max-width: 760px) {
-    #steps { height: 112px; padding: 0 12px 8px; }
-    .step { height: 104px; width: calc(100% - 24px); }
+    /* four lines of text, and a fifth under a long title; the strip's place grows to hold them */
+    body.playing .lane { height: 104px; }
+    #steps { height: 148px; padding: 0 12px 8px; }
+    .step { height: 140px; width: calc(100% - 24px); }
+    /* the date keeps its room: with the narration button there, a swipe or a tap on the card before goes back */
+    #p-voice:not([hidden]) + #p-prev { display: none; }
     #p-extra { bottom: calc(var(--time-top, 160px) + var(--sheet, 128px) + 10px); }
     #p-extra img { max-height: 110px; }
     /* the globe has the screen; what is playing says its name in the sheet's peek */
@@ -534,6 +543,7 @@
   <div class="time-top">
     <div class="when"><button id="now" aria-expanded="false" aria-controls="jump" title="Go to a year"></button><span id="step-n" hidden></span></div>
     <button id="speed" hidden></button>
+    <button id="p-voice" class="round" aria-label="Narration" aria-pressed="false" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="waves" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="mute" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
     <button id="p-prev" class="round" aria-label="Previous step" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M9 2 4 7l5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
     <button id="play" class="round" aria-label="Play through time"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg></button>
     <button id="p-next" class="round" aria-label="Next step" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="m5 2 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
