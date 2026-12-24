@@ -58,7 +58,7 @@
     earthMat = new THREE.ShaderMaterial({
       extensions: { derivatives: true }, defines: globe.renderer().capabilities.isWebGL2 ? { DEEP3D: 1 } : {},
       uniforms: {
-        detail: { value: 1 }, rockIds: { value: null }, rotMap: { value: null }, rockOn: { value: 0 }, worldMap: { value: null }, flowMap: { value: null }, worldA: { value: 0 }, worldB: { value: 0 }, worldMix: { value: 0 }, flowZ: { value: 0 }, worldOn: { value: 0 }, veg: { value: 1 }, flora: { value: new THREE.Vector3(0.25, 0.36, 0.18) }, warm: { value: 0 }, aridity: { value: 0 },
+        detail: { value: 1 }, rockIds: { value: null }, rotMap: { value: null }, rockOn: { value: 0 }, crustMap: { value: null }, crustOn: { value: 0 }, worldMap: { value: null }, flowMap: { value: null }, worldA: { value: 0 }, worldB: { value: 0 }, worldMix: { value: 0 }, flowZ: { value: 0 }, worldOn: { value: 0 }, veg: { value: 1 }, flora: { value: new THREE.Vector3(0.25, 0.36, 0.18) }, warm: { value: 0 }, aridity: { value: 0 },
         dayMap: { value: loader.load('assets/earth-day.webp') }, nightMap: { value: loader.load('assets/earth-night.webp') },
         waterMap: { value: loader.load('assets/earth-water.png') }, topoMap: { value: topo }, sunDir: { value: sunDir.clone() },
         nightFloor: { value: 0.24 }, nightLights: { value: 0 }, relief: { value: 0.0 },   // 0: NASA imagery as photographed, no added relief
@@ -77,9 +77,9 @@
         uniform sampler2D iceA; uniform sampler2D iceB; uniform float iceMix; uniform float iceOn; uniform float iceAge; uniform float humid;
         uniform float paleoOn; uniform float early; uniform float ageGa; uniform float iceLat; uniform float iceSouth; uniform float studio;
         #ifdef DEEP3D
-        uniform highp sampler3D worldMap; uniform highp sampler3D flowMap; uniform highp sampler3D rockIds; uniform highp sampler2D rotMap;
+        uniform highp sampler3D worldMap; uniform highp sampler3D flowMap; uniform highp sampler3D rockIds; uniform highp sampler2D rotMap; uniform highp sampler3D crustMap;
         #endif
-        uniform float rockOn; uniform float worldA; uniform float worldB; uniform float worldMix; uniform float flowZ; uniform float worldOn; uniform float detail; uniform float veg; uniform vec3 flora; uniform float warm; uniform float aridity;
+        uniform float crustOn; uniform float rockOn; uniform float worldA; uniform float worldB; uniform float worldMix; uniform float flowZ; uniform float worldOn; uniform float detail; uniform float veg; uniform vec3 flora; uniform float warm; uniform float aridity;
         varying vec2 vUv; varying vec3 vN; varying vec3 vW;
         float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
         float noise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -187,6 +187,16 @@
               vec2 shift = vec2(wob.x * wander / (6.2831853 * cosL), -wob.y * wander / 3.14159265);
               vec3 qa = vec3(pa + shift, worldA), qb = vec3(pb + shift, worldB);
               float height = mix(texture(worldMap, qa).r, texture(worldMap, qb).r, worldMix), soft = mix(smooth3(worldMap, qa, vec2(360.0, 180.0)), smooth3(worldMap, qb, vec2(360.0, 180.0)), worldMix);
+              // Older than the plate model the continents hold where they stood at its oldest age, and crust that hadn't formed yet gives way to sea (paleo-crust.png, its age in units of 20 My;
+              // atlas/tools/build-crust.mjs). Each piece fades over the 80 million years before it formed, with a ragged edge, so the land wears away rather than blinking out.
+              if (crustOn > 0.0) {
+                // which of the four nearest cells have crust by now, blended by distance, then cut with a ragged edge: a smooth coast rather than the cells' squares
+                vec2 cp = (pa + shift) * vec2(360.0, 180.0) - 0.5, cf = fract(cp); ivec2 c0 = ivec2(floor(cp)); float ma = ageGa * 1000.0, have = 0.0;
+                for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1), c = ivec2((c0.x + o.x + 360) % 360, clamp(c0.y + o.y, 0, 179)); float formed = texelFetch(crustMap, ivec3(c, 0), 0).r * 255.0 * 20.0;
+                  have += (o.x == 1 ? cf.x : 1.0 - cf.x) * (o.y == 1 ? cf.y : 1.0 - cf.y) * (formed > 0.0 ? smoothstep(0.0, 80.0, formed - ma + 80.0) : 0.0); }
+                float keep = smoothstep(0.38, 0.62, have + (broad - 0.5) * 0.35 + wob.x * 0.6);
+                keep = mix(1.0, keep, crustOn); height = mix(min(height, 0.36), height, keep); soft = mix(min(soft, 0.36), soft, keep);
+              }
               float dry = landDry(height, rough - roughMean(px), grain, px);
               // the sea floor from the same maps: pale over the shelves, blue down the slope, dark in the deep ocean
               float s = max(0.0, 0.5 - soft) / 0.5, depth = s * s * 6000.0;
@@ -209,20 +219,14 @@
             float seaIce = smoothstep(iceLat - 3.0, iceLat + 3.0, lat0 + (noise(n0 * 7.0) - 0.5) * 10.0) * paleoOn * (n0.y < 0.0 ? 1.0 : 1.0 - iceSouth);
             day = mix(day, vec3(0.80, 0.86, 0.92), seaIce); water *= 1.0 - seaIce;
           }
-          // Before the plate model (older than 1 billion years) nobody can map the continents, so the globe shows an
-          // artist's impression of the eon instead, plainly labelled as such by the viewer: a molten, cratered
-          // Hadean; an Archean water world with a few small islands under an orange haze; Proterozoic land of unknown
-          // shape, iced over in the Huronian glaciation (c. 2.4-2.1 Ga).
+          // Older than the plate model (1,800 Ma) the land is the crust that had formed by then, held where it stood at 1,800 Ma (above). Over it go the eon's schematic effects, which the viewer
+          // labels as such: the Huronian glaciation (c. 2.4-2.1 Ga), the Archean's orange, oxygen-poor haze, and a molten, cratered Hadean, older than any crust that survives.
           float glow = 0.0; vec3 haze = vec3(0.0);
           if (early > 0.0) {
             vec3 p = n0 * 2.2;
-            float f = fbm(p * 1.6), g = fbm(p * 6.0 + 3.0);
+            float g = fbm(p * 6.0 + 3.0);
             float hadean = smoothstep(3.95, 4.15, ageGa), proto = 1.0 - smoothstep(2.4, 2.6, ageGa);
-            float landAmt = mix(0.70, 0.60, proto);                       // a few islands, later larger land of unknown shape
-            float isLand = smoothstep(landAmt - 0.03, landAmt + 0.03, f);
-            vec3 sea = mix(vec3(0.03, 0.10, 0.16), vec3(0.03, 0.12, 0.24), proto);
-            vec3 rock = mix(vec3(0.24, 0.22, 0.20), vec3(0.38, 0.33, 0.28), proto) * (0.8 + 0.4 * g);
-            vec3 c = mix(sea, rock, isLand); float w = 1.0 - isLand;
+            vec3 c = day; float w = water;
             float ice = smoothstep(2.15, 2.22, ageGa) * (1.0 - smoothstep(2.4, 2.47, ageGa));   // Huronian glaciation window
             c = mix(c, vec3(0.86, 0.90, 0.95), ice * smoothstep(0.55, 0.75, fbm(p * 3.0 + 7.0) * 0.6 + abs(n0.y) * 0.7)); w *= 1.0 - ice * 0.7;
             // Hadean: dark crust split by glowing magma and scarred by impacts
@@ -468,10 +472,10 @@
       return clamp(1.0 + (dot(bumped, l) / max(dot(n, l), 0.3) - 1.0) * 1.35, 0.55, 1.38);
     }
   `;
-  // ---------- deep time: the rotations everything rides on (paleo/morph.json; atlas/tools/build-world.mjs), PALEOMAP to 580 Ma, turning into MERDITH2021 by 680 Ma. They are
+  // ---------- deep time: the rotations everything rides on (paleo/morph.json; atlas/tools/build-world.mjs), PALEOMAP to 580 Ma, turning into CAO2024 by 680 Ma and reaching 1,800 Ma. They are
   // interpolated between 10 Ma steps each frame, for pins, names and fossils. The surface itself is in the globe's shader. Today's coastlines, turned by these rotations in a mesh
   // whose vertices carry their plate, remain only for browsers without WebGL2.
-  const PALEO_MAX = 1000;
+  const PALEO_MAX = 1800;
   let morph = null, morphLoad = null, land = null, landMat = null, rotTex = null, rotData = null, paleoMa = null, shownMa = null;
   function slerp(a, b, f) {
     const d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
@@ -604,14 +608,15 @@
       return t;
     });
   }
-  // frames are 5 million years apart back to 540 Ma and 10 million years apart from there to 1,000 Ma
-  const WORLD_FRAMES = 155, worldFrame = ma => (ma <= 540 ? ma / 5 : 108 + (ma - 540) / 10);
+  // frames are 5 million years apart back to 540 Ma and 10 million years apart from there to PALEO_MAX
+  const WORLD_FRAMES = 109 + (PALEO_MAX - 540) / 10, worldFrame = ma => (ma <= 540 ? ma / 5 : 108 + (ma - 540) / 10);
   let volumesStarted = false;
   function startVolumes() {
     if (volumesStarted || !globe.renderer().capabilities.isWebGL2) return;
     volumesStarted = true;
     const u = earthMat.uniforms;
     loadVolume('assets/paleo-rock.png', 180, 90, 11, WORLD_FRAMES, 2).then(t => { u.rockIds.value = t; u.rockOn.value = 1; }).catch(err => console.error('deep-time rock', err));
+    loadVolume('assets/paleo-crust.png', 360, 180, 1, 1, 1).then(t => { u.crustMap.value = t; if (paleoMa != null) setPaleo(shownMa); }).catch(err => console.error('deep-time crust', err));
     Promise.all([loadVolume('assets/paleo-world.png', 360, 180, 11, WORLD_FRAMES, 1), loadVolume('assets/paleo-flow.png', 180, 90, 11, WORLD_FRAMES - 1, 2)])
       .then(([world, flow]) => { u.worldMap.value = world; u.flowMap.value = flow; setDeepFrames(rockAge(paleoMa)); })
       .catch(err => console.error('deep-time images', err));
@@ -743,15 +748,16 @@
     const u = earthMat.uniforms;
     if (ma == null || ma < 2) { paleoMa = null; u.paleoOn.value = 0; u.early.value = 0; u.worldOn.value = 0; if (land) land.visible = false; setPlateLines(null); return null; }
     paleoMa = Math.min(ma, PALEO_MAX); shownMa = ma;
-    // past the model's reach the land fades away (no continents are invented) and the eon's artist's impression fades in
-    const beyond = Math.min(1, Math.max(0, (PALEO_MAX + 100 - ma) / 100));
-    u.early.value = 1 - beyond; u.ageGa.value = ma / 1000;
+    // Past the model's reach the continents hold where they stood at its oldest age and the crust that hadn't formed yet wears away (the shader, paleo-crust.png); the eon's schematic effects fade in.
+    // A browser without WebGL2 has no crust ages, so there the land fades away instead: no continents are invented.
+    const deep3d = globe.renderer().capabilities.isWebGL2, crust = deep3d && !!u.crustMap.value, beyond = crust ? 1 : Math.min(1, Math.max(0, (PALEO_MAX + 100 - ma) / 100));
+    u.early.value = Math.min(1, Math.max(0, (ma - PALEO_MAX) / 100)); u.ageGa.value = ma / 1000; u.crustOn.value = crust && ma > PALEO_MAX ? 1 : 0;
     const apply = () => {
       if (paleoMa == null || !land) return;
       const fade = Math.min(1, (ma - 2) / 13), on = fade * fade * (3 - 2 * fade);   // today's imagery gives way to the maps between 2 and 15 Ma
       u.paleoOn.value = on; meshOpacity = on * beyond;
       applyPaleo();
-      if (beyond <= 0) setPlateLines(null);
+      if (beyond <= 0 || ma > PALEO_MAX) setPlateLines(null);
     };
     // once the plate data is loaded the update is immediate, so pins placed right after this call ride the same rotation
     if (morph) apply(); else loadMorph().then(() => { apply(); window.dispatchEvent(new Event('paleo-ready')); });
@@ -788,7 +794,7 @@
   // where a present-day point stood at the age now shown, turned with its plate (the same rotation as the land);
   // null when the plate has no reconstruction at that age or the point is not on a plate
   function platePos(lat, lon) {
-    if (!morph || paleoMa == null || !rotData || shownMa > PALEO_MAX) return null;
+    if (!morph || paleoMa == null || !rotData || (shownMa > PALEO_MAX && !earthMat.uniforms.crustOn.value)) return null;   // past the model, with crust shown, places stay where they stood at its oldest age
     const k = plateOf(lat, lon); if (k == null) return null;
     const w = rotData[k * 4], qx = rotData[k * 4 + 1], qy = rotData[k * 4 + 2], qz = rotData[k * 4 + 3];
     if (w * w + qx * qx + qy * qy + qz * qz < 0.5) return null;
