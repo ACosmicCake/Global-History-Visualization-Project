@@ -10,17 +10,19 @@ import { fmtYear } from './time.js';
 import { PAUSE, PLAY, stopPlay, timer } from './strip.js';
 import { globe, render } from './main.js';
 import { closeFilm } from './film.js';
+import { hush, onVoice, say, setVoice, voiceOn, voiceReady } from './voice.js';
 import { closeDrawer, note, phone, setSheet, sheetStep, top } from './drawer.js';
 
 const players = []; // the tour, then the story opened from it
 const row = $('#steps');
 export const player = () => players[players.length - 1] || null;
 
-// { name, word: 'Step' | 'Stop', cards: [{ year, title, tag, text, more }], i, playing,
-//   step(i), play(on): what the bar's buttons do; extra(): what stands above the cards; prev, next, close: names for
-//   ‹ › ✕; owns(card): drawer cards that belong to it; end(): what it cleans up }
+// { name, word: 'Step' | 'Stop', cards: [{ year, title, tag, spoken, text, more }], i, playing,
+//   step(i), play(on): what the bar's buttons do; read(): what turning narration on or off does; extra(): what stands
+//   above the cards; prev, next, close: names for ‹ › ✕; owns(card): drawer cards that belong to it; end(): what it cleans up }
 export function openPlayer(p) {
   const under = player();
+  hush();
   if (timer) stopPlay();
   if (under?.playing) {
     under.playing = false; // a tour waits while a story plays over it
@@ -44,7 +46,9 @@ function draw() {
   const p = player(),
     on = !!p;
   document.body.classList.toggle('playing', on);
+  document.body.classList.toggle('chain', !!p?.prev);
   for (const b of ['#p-prev', '#p-next', '#p-close', '#step-n', '#p-bar', '#steps']) show($(b), on);
+  voiceButton();
   $('.lane').inert = $('#ages').inert = $('#now').inert = on;
   extra();
   if (!on) {
@@ -102,6 +106,19 @@ export function extra({ chart, unit, image, choices } = {}) {
   img.onload = () => img.isConnected && show(box, true);
   img.onerror = () => img.remove();
 }
+// narration: a card's words, and the button that turns the voice on or off
+export const readCard = (p, done) => say([p.cards[p.i].title, p.cards[p.i].spoken, p.cards[p.i].text].filter(Boolean).join(' '), done);
+function voiceButton() {
+  const b = $('#p-voice');
+  show(b, !!player() && voiceReady());
+  b.setAttribute('aria-pressed', voiceOn());
+  b.title = voiceOn() ? 'Turn narration off' : 'Read aloud';
+}
+onVoice(voiceButton);
+$('#p-voice').onclick = () => {
+  setVoice(!voiceOn());
+  player()?.read();
+};
 export function buttons() {
   const p = player();
   if (!p) return;
@@ -171,6 +188,7 @@ row.onclick = e => {
 export function closePlayer() {
   const p = players.pop();
   if (!p) return;
+  hush();
   p.end?.();
   document.body.dataset.player = players.length;
   if (p.word === 'Stop') closeDrawer(true);
@@ -201,6 +219,7 @@ export function playersTo(n) {
 // keeps its own date and view
 export function dropPlayers() {
   if (!players.length) return;
+  hush();
   while (players.length) players.pop().end?.();
   document.body.dataset.player = 0;
   draw();

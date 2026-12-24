@@ -690,6 +690,9 @@
         cur = i;
         await runBeat(i);
         if (id !== run) return;
+        // the narrator is still reading this step
+        while ((paused || ctx.telling?.()) && id === run && seekTo == null) await new Promise(requestAnimationFrame);
+        if (id !== run) return;
         // reached by hand: this step waits here to be read, rather than run on to the next
         while (holding && id === run && seekTo == null) await new Promise(requestAnimationFrame);
         if (id !== run) return;

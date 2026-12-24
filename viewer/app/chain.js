@@ -6,7 +6,8 @@
 import { branches, causeGraph, chainThrough, holds, turn } from '../shared/causes.mjs';
 import { state } from './state.js';
 import { dataReady, goTo, jumpTo, loadTeasers, render } from './main.js';
-import { buttons, extra, mark, openPlayer, player, recard } from './player.js';
+import { buttons, extra, mark, openPlayer, player, readCard, recard } from './player.js';
+import { hush } from './voice.js';
 import { drawerOpen, top } from './drawer.js';
 import { causalArcs, fetchRecord, hasStory } from './panel.js';
 import { playStory } from './story.js';
@@ -37,20 +38,27 @@ export async function openChain(from, dir, at) {
   let ids = at?.ids || chainThrough(g, from);
   if (ids.length < 2) return;
   if (!pinOf(from).summary) await loadTeasers();
+  const how = (i, o) => (i < o ? `Led to ${short(ids[i + 1])}:` : i > o ? `After ${short(ids[i - 1])}:` : '');
   const cards = () => {
     const o = ids.indexOf(from);
     return ids.map((id, i) => ({
       year: pinOf(id).start,
       title: `${short(id)}.`,
-      tag: i < o ? `Led to ${short(ids[i + 1])}:` : i > o ? `After ${short(ids[i - 1])}:` : '',
+      tag: how(i, o),
+      spoken: how(i, o),
       text: (i < o ? g.because(id, ids[i + 1]) : i > o ? g.because(ids[i - 1], id) : pinOf(id).summary) || '',
       more: pinOf(id).steps ? `▶ Its story, ${pinOf(id).steps} steps` : '',
     }));
   };
   let timer = 0;
-  const wait = () => {
-      clearTimeout(timer);
+  const later = () => {
       if (me.playing) timer = setTimeout(next, (3500 + me.cards[me.i].text.length * 55) * (state.tourPace ?? 1));
+    },
+    // as in a tour (tours.js): a card stays for as long as it takes to read, or to hear
+    wait = (aloud = me.playing) => {
+      clearTimeout(timer);
+      hush();
+      if (!aloud || !readCard(me, heard => (heard ? next() : later()))) later();
     },
     next = () => {
       if (!me.playing || player() !== me) return;
@@ -67,7 +75,7 @@ export async function openChain(from, dir, at) {
       jumpTo(ids[me.i]);
       goTo(ids[me.i], { replace: drawerOpen(), entry: false });
       me.extra();
-      wait();
+      wait(true);
     },
     home = top(),
     under = state.chain, // a chain opened from an entry of another returns to that one
@@ -82,6 +90,7 @@ export async function openChain(from, dir, at) {
       cards: cards(),
       step: go,
       play: wait,
+      read: () => wait(true),
       extra: () => {
         const o = ids.indexOf(from),
           ways = branches(g, ids, from, me.i);
@@ -90,7 +99,7 @@ export async function openChain(from, dir, at) {
       more: async i => {
         if (me.i !== i) mark(i), go();
         me.playing = false;
-        wait();
+        wait(false);
         buttons();
         const r = await fetchRecord(ids[i]);
         if (r && hasStory(r) && player() === me) playStory(r);
