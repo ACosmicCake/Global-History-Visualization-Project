@@ -1,7 +1,7 @@
 {
   "id": "2008-russo-georgian-war",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -145,7 +145,7 @@
   ],
   "reviewer_note": "Pin is Tskhinvali as proxy; war also covered Abkhazia and other Georgian cities. Sources differ on start (1 vs 7 August) and on responsibility; coordinates from a commercial gazetteer.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:42.894Z",
   "changelog": [
     {
@@ -162,24 +162,44 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "2008",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "In August 2008 Russia, together with South Ossetian and Abkhaz forces, fought Georgia after fighting around Tskhinvali in South Ossetia escalated into open warfare on 7 August.",
-        "source": "src-pace"
+        "span": "2008-08-07",
+        "action": "marker.pin { at: [42.2276, 43.9686], label: 'Tskhinvali' }",
+        "caption": "South Ossetia has broken away from Georgia. Fighting there turns into open war.",
+        "source": "src-osu",
+        "consequence": false
       },
       {
-        "span": "2008",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "A ceasefire was signed on 12 August, and about 192,000 people were displaced.",
+        "span": "2008-08-08",
+        "action": "flow.arcs { from: [43.02, 44.68], to: [42.228, 43.969], labels: ['Russian troops'] }",
+        "caption": "Russia joins in against Georgia, with South Ossetian and Abkhaz forces.",
         "source": "src-pace",
+        "consequence": false
+      },
+      {
+        "span": "2008-08-12",
+        "action": "numbers.counter { value: 192000, unit: 'people flee, about', lat: 42.2, lon: 43.9 }",
+        "caption": "After five days there is a ceasefire.",
+        "source": "src-pace",
+        "consequence": false
+      },
+      {
+        "span": "2008-08-26",
+        "action": "sites.show { at: [42.23, 43.97, 43.0, 41.02], labels: ['South Ossetia', 'Abkhazia'] }",
+        "caption": "Russia recognises both regions as states.",
+        "source": "src-osu",
         "consequence": true
       }
     ],

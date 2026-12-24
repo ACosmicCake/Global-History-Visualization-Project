@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1960-valdivia-earthquake",
@@ -127,35 +127,35 @@
   ],
   "reviewer_note": "The epicentre coordinates were not found on any opened page (USGS event pages did not render; a USGS value seen only in a search snippet was not used), so the point is the OSM reference point for Valdivia city and uncertainty is set to 150 km; the rupture was much longer. Death tolls conflict: NOAA NCEI says 490 to 5,700 in Chile and at least 122 in the tsunami at Maullin, Quenuir and La Pasada; NOAA Science On a Sphere says an estimated 2,000 in Chile and 2,223 in total; History.com says 5,000 and a main quake at 3:11 p.m. on May 22 after a May 21 foreshock. Hawaii 61 deaths is NCEI. The NCEI page also says the shaking destroyed over 58,000 houses.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 24,
     "beats": [
       {
         "span": "1960-05-22",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "At 3:11 p.m. on 22 May 1960 a magnitude 9.5 earthquake strikes near Valdivia.",
-        "source": "src-noaa-sos",
-        "consequence": false
-      },
-      {
-        "span": "1960-05-22",
-        "action": "region.fill { radius_km: 300 }",
-        "caption": "The tsunami becomes the first globally recorded, with damaging waves around the Pacific, including Hawaii, Japan and the Philippines.",
+        "action": "marker.pin { at: [-39.8141, -73.246], label: 'Magnitude 9.5' }",
+        "caption": "In the south of Chile the strongest earthquake ever measured strikes.",
         "source": "src-ncei",
         "consequence": false
       },
       {
         "span": "1960-05-22",
-        "action": "numbers.counter { range: [490, 5700] }",
-        "caption": "NOAA estimates the Chilean death toll between 490 and 5,700.",
+        "action": "flow.arcs { from: [-39.5, -74.5], to: [19.73, -155.09, 39.27, 141.89, 13.4, 123.9], labels: ['Hawaii', 'Japan', 'Philippines'] }",
+        "caption": "A tsunami crosses the whole Pacific. In Hawaii 61 people die.",
+        "source": "src-noaa-sos",
+        "consequence": false
+      },
+      {
+        "span": "1960-05",
+        "action": "numbers.counter { range: [490, 5700], unit: 'dead in Chile', lat: -39.8, lon: -73.2 }",
+        "caption": "Nearly two million people have no home.",
         "source": "src-ncei",
         "consequence": true
       }
     ]
   },
   "author": "historian-agent:o-s64",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:16:09.230Z",
   "changelog": [
     {
@@ -167,6 +167,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

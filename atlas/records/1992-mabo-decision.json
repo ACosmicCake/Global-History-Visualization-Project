@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1992-mabo-decision",
@@ -143,35 +143,42 @@
   ],
   "reviewer_note": "Pin is on Mer, the land at issue; the judgment itself was delivered by the High Court of Australia (location not pinned). Eddie Mabo is described by the Museum of Australian Democracy as having led the legal action for the Meriam people. The 1993 Act is named by the MoAD and ANU pages.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 26,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1982-05-20",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "Eddie Mabo and four other Meriam plaintiffs begin legal proceedings against Queensland and the Commonwealth over their ancestral land.",
+        "span": "1982",
+        "action": "marker.pin { at: [-9.9172, 144.0516], label: 'Mer' }",
+        "caption": "On the island of Mer Eddie Mabo and four others go to court. They want their right to their land.",
         "source": "src-qsa",
         "consequence": false
       },
       {
         "span": "1992-06-03",
-        "action": "region.fill { radius_km: 30 }",
-        "caption": "The High Court rules that terra nullius should not have been applied; the Meriam people hold native title to their land.",
+        "action": "marker.pin { at: [-35.299, 149.136], label: 'High Court, Canberra' }",
+        "caption": "The High Court agrees by six to one.",
+        "source": "src-moadoph",
+        "consequence": false
+      },
+      {
+        "span": "1992-06-03",
+        "action": "region.fill { lat: -25, lon: 134, radius_km: 1600, label: 'Not no one’s land' }",
+        "caption": "Britain had treated Australia as land that belonged to nobody. That was wrong, says the court.",
         "source": "src-anu",
         "consequence": false
       },
       {
         "span": "1993",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "The Native Title Act 1993 follows the decision, letting First Nations communities claim native title over traditional homelands.",
-        "source": "src-anu",
+        "action": "pulse { lat: -25, lon: 134, radius_km: 1600, label: 'Native Title Act' }",
+        "caption": "A new law lets First Nations claim their land.",
+        "source": "src-moadoph",
         "consequence": true
       }
     ]
   },
   "author": "historian-agent:o-s59",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:39:18.792Z",
   "changelog": [
     {
@@ -183,6 +190,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

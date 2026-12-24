@@ -1,7 +1,7 @@
 {
   "id": "1988-cuito-cuanavale",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,30 +138,37 @@
   ],
   "reviewer_note": "Contested outcome stated as such: the Angolan government, Cuba and the ANC say South Africa was decisively defeated; many South African veterans reject that; The Conversation describes a tactical stalemate. Casualty figures are left out of the summary: The Conversation lists 79 South African dead as admitted by South Africa; DefenceWeb notes SADF claims of 500 Angolan and 32 Cuban casualties at Chambinga on 14 February 1988 and says figures vary. Pin is the town; engagements were spread along the Lomba River and nearby.",
   "author": "historian-agent:o-s22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1987-03",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "Fighting begins in southern Angola: government forces with Cuban and Soviet backing against UNITA, supported by South African forces.",
+        "span": "1987",
+        "action": "flow.arcs { from: [-8.84, 13.23], to: [-15.164, 19.173], labels: ['Angola and Cuba'] }",
+        "caption": "Angolan and Cuban troops with Soviet advisers fight the rebels of UNITA in the south of Angola.",
         "source": "src-conversation",
         "consequence": false
       },
       {
-        "span": "1988-01",
-        "action": "region.fill { radius_km: 60 }",
-        "caption": "South African and UNITA forces besiege Cuito Cuanavale from January to the end of March 1988.",
+        "span": "1987-10",
+        "action": "flow.arcs { from: [-17.9, 19.8], to: [-15.164, 19.173], labels: ['South Africa'] }",
+        "caption": "South Africa sends soldiers to help UNITA.",
         "source": "src-conversation",
+        "consequence": false
+      },
+      {
+        "span": "1988-03",
+        "action": "marker.pin { at: [-15.1639, 19.1731], label: 'Cuito Cuanavale' }",
+        "caption": "The town is besieged for months. Both sides claim to have won.",
+        "source": "src-defenceweb",
         "consequence": false
       },
       {
         "span": "1990-03",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "A ceasefire and a timetable for UN-supervised elections follow, and Namibia becomes independent in March 1990.",
+        "action": "marker.pin { at: [-22.57, 17.0836], label: 'Namibia' }",
+        "caption": "A ceasefire follows. Namibia becomes independent.",
         "source": "src-conversation",
         "consequence": true
       }
@@ -178,6 +185,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

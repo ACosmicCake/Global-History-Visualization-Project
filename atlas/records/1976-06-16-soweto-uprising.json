@@ -1,7 +1,7 @@
 {
   "id": "1976-06-16-soweto-uprising",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -120,23 +120,38 @@
   ],
   "reviewer_note": "Deaths: 176 after police opened fire and closer to 700 as protests spread (Africanews); about 566 schoolchildren killed during the protests (SAHO). Hector Pieterson is 12 per SAHO and 13 per Africanews. Pin is the township centre, not a single street.",
   "author": "historian-agent:o-s18",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1976-06-16",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "Students in Soweto protested the use of Afrikaans as a language of instruction; police opened fire.",
-        "source": "src-africanews"
+        "action": "marker.pin { at: [-26.2678, 27.8586], label: 'Soweto' }",
+        "caption": "Black schoolchildren march. They do not want to be taught in Afrikaans.",
+        "source": "src-saho",
+        "consequence": false
+      },
+      {
+        "span": "1976-06-16",
+        "action": "pulse { lat: -26.27, lon: 27.86, radius_km: 8, label: 'Police open fire' }",
+        "caption": "Police shoot at the children.",
+        "source": "src-africanews",
+        "consequence": false
+      },
+      {
+        "span": "1976",
+        "action": "region.fill { lat: -29, lon: 25, radius_km: 650, label: 'Across the country' }",
+        "caption": "Protests spread through South Africa. By one report the dead come to almost 700.",
+        "source": "src-africanews",
+        "consequence": false
       },
       {
         "span": "1977",
-        "action": "region.fill { radius_km: 80 }",
-        "caption": "Condemnation of the police action grew; within a year the UN Security Council imposed an arms embargo on South Africa.",
-        "source": "src-africanews",
+        "action": "marker.pin { at: [40.7489, -73.968], label: 'Arms embargo' }",
+        "caption": "The United Nations forbid the sale of arms to South Africa.",
+        "source": "src-saho",
         "consequence": true
       }
     ]
@@ -152,6 +167,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

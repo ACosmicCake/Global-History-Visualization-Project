@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1980-iran-iraq-war",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is a proxy at Khorramshahr (coordinates from a GeoNames-derived site). Britannica blocks spotcheck (403) though I read it via fetch. Sources differ on ceasefire date (8 vs 20 August 1988) and on deaths.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:49:59.112Z",
   "changelog": [
     {
@@ -126,24 +126,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1980",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Iraq attacked Iran on 22 September 1980, beginning an eight-year war between the two neighbours.",
-        "source": "src-britannica"
+        "span": "1980-09-22",
+        "action": "flow.arcs { from: [33.31, 44.37], to: [30.441, 48.184, 35.69, 51.39], labels: ['Khorramshahr', 'Tehran'] }",
+        "caption": "Iraq attacks Iran.",
+        "source": "src-britannica",
+        "consequence": false
       },
       {
-        "span": "1988",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "A UN-brokered ceasefire ended the fighting in August 1988, and estimates of the dead reach about a million or more.",
+        "span": "1984",
+        "action": "route.draw { points: [30.3, 48.2, 32.0, 47.6, 33.6, 45.8, 35.5, 46.0], labels: ['', 'The front', '', ''] }",
+        "caption": "The war drags on for years. Chemical weapons are used and cities are shelled.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1987",
+        "action": "pulse { lat: 27, lon: 51.5, radius_km: 350, label: 'Tankers in the Gulf' }",
+        "caption": "Ships in the Gulf are attacked as well.",
         "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "1988-08",
+        "action": "numbers.counter { value: 1, unit: 'million dead, or more, by some estimates', lat: 32.5, lon: 47.5 }",
+        "caption": "The United Nations arrange a ceasefire.",
+        "source": "src-ebsco",
         "consequence": true
       }
     ],

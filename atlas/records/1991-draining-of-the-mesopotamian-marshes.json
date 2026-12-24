@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1991-draining-of-the-mesopotamian-marshes",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Least sure of the end year and area figures: NASA says about 85 percent area lost and HRW about 90 percent, and UNEP attributes part of the loss to upstream dams. The pin is a single point for a region about 100 km across.",
   "author": "historian-agent:o-s5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:43:28.863Z",
   "changelog": [
     {
@@ -141,24 +141,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1991",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "After the failed 1991 uprising in southern Iraq, the government turned a limited drainage scheme into a systematic effort to dry the marshes at the Tigris–Euphrates confluence.",
-        "source": "src-rferl"
+        "action": "marker.pin { at: [30.7716, 47.0422], label: 'The marshes' }",
+        "caption": "Where Tigris and Euphrates meet, the Marsh Arabs live among reeds. An uprising in the south of Iraq fails.",
+        "source": "src-hrw2003",
+        "consequence": false
+      },
+      {
+        "span": "1992",
+        "action": "flow.arcs { from: [33.31, 44.37], to: [30.77, 47.04], labels: ['Orders from Baghdad'] }",
+        "caption": "The government has the marshes drained.",
+        "source": "src-hrw2003",
+        "consequence": false
+      },
+      {
+        "span": "2000",
+        "action": "region.fill { lat: 31, lon: 47.1, radius_km: 110, label: 'Dry land' }",
+        "caption": "Pictures from space show that most of the water has gone.",
+        "source": "src-nasa-svs",
+        "consequence": false
       },
       {
         "span": "2003",
-        "action": "pulse { radius_km: 128 }",
-        "caption": "The Maʿdān, or Marsh Arabs, about 250,000 in 1991, were killed, expelled or made refugees, with under 40,000 left in their homeland by 2003.",
-        "source": "src-rferl",
+        "action": "chart.bars { labels: ['1991', '2003'], values: [250000, 40000], unit: 'Marsh Arabs in their homeland, at most', lat: 30.77, lon: 47.04 }",
+        "caption": "The people have been killed or driven out.",
+        "source": "src-hrw2003",
         "consequence": true
       }
     ],

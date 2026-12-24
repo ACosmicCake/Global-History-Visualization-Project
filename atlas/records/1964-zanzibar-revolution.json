@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1964-zanzibar-revolution",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is a proxy: UNESCO's Stone Town centre point converted from degrees-minutes-seconds. Summary details beyond the date (Karume, April union, disputed toll) rest on the Wikipedia FA only. Death toll deliberately not given as a single figure.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:00:54.366Z",
   "changelog": [
     {
@@ -126,24 +126,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1964",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 12 January 1964 armed insurgents on Unguja, the main island of Zanzibar, overthrew the Sultan, Jamshid bin Abdullah, and his mainly Arab government.",
-        "source": "src-wiki"
+        "span": "1964-01-12",
+        "action": "marker.pin { at: [-6.1631, 39.1892], label: 'Zanzibar' }",
+        "caption": "Armed rebels overthrow the sultan and his mostly Arab government.",
+        "source": "src-usna",
+        "consequence": false
       },
       {
-        "span": "1964",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Abeid Karume became president, and in April a union with Tanganyika to form Tanzania was announced.",
-        "source": "src-wiki",
+        "span": "1964-01",
+        "action": "region.fill { lat: -6.1, lon: 39.35, radius_km: 45, label: 'Violence on Unguja' }",
+        "caption": "Arab and South Asian civilians are attacked. How many died is disputed.",
+        "source": "src-usna",
+        "consequence": false
+      },
+      {
+        "span": "1964-04",
+        "action": "flow.arcs { from: [-6.163, 39.189], to: [-6.82, 39.27], labels: ['Tanzania'] }",
+        "caption": "Abeid Karume is president. The islands join Tanganyika, and Tanzania is born.",
+        "source": "src-usna",
         "consequence": true
       }
     ],

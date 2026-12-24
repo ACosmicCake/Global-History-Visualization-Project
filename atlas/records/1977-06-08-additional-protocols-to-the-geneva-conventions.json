@@ -1,7 +1,7 @@
 {
   "id": "1977-06-08-additional-protocols-to-the-geneva-conventions",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -128,29 +128,31 @@
   ],
   "reviewer_note": "The ICRC treaty database page (ihl-databases.icrc.org) is JavaScript-driven and could not be read, so dates rest on the UN legal library and the ICRC blog. States-party counts (174 and 169) are as of October 2020 per the UN page. The pin is Geneva, not the conference venue.",
   "author": "historian-agent:o-s8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 24,
     "beats": [
       {
         "span": "1977-06-08",
-        "action": "pulse { radius_km: 15 }",
-        "caption": "A diplomatic conference in Geneva adopted Protocols I and II, supplementing the four 1949 Geneva Conventions.",
-        "source": "src-un"
+        "action": "marker.pin { at: [46.2, 6.15], label: 'Geneva' }",
+        "caption": "States add two protocols to the Geneva Conventions of 1949.",
+        "source": "src-un",
+        "consequence": false
       },
       {
         "span": "1978-12-07",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Both Protocols entered into force, with rules on conduct of hostilities and on civil wars.",
-        "source": "src-un"
+        "action": "pulse { lat: 46.2, lon: 6.15, radius_km: 3000, label: 'In force' }",
+        "caption": "The first is about wars between states, the second about civil wars. Civilians get more protection.",
+        "source": "src-icrc",
+        "consequence": false
       },
       {
-        "span": "2020",
-        "action": "numbers.counter { range: [169, 174] }",
-        "caption": "By October 2020, 174 states were party to Protocol I and 169 to Protocol II, extending civilian protection in war.",
-        "source": "src-un",
+        "span": "2020-10",
+        "action": "chart.bars { labels: ['Protocol I', 'Protocol II'], values: [174, 169], unit: 'states', lat: 46.2, lon: 6.15 }",
+        "caption": "Most states of the world have joined.",
+        "source": "src-icrc",
         "consequence": true
       }
     ]
@@ -166,6 +168,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1948-04-03-jeju-uprising",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -146,29 +146,38 @@
   ],
   "reviewer_note": "Least sure of the toll: the 2003 commission figure is 25,000-30,000 civilians (Korea JoongAng Daily, 2003); Project MUSE and Korea.net say about 30,000. The Korea.net page contains an obvious date typo for the start (1941) which is ignored. The Jeju 4.3 Peace Foundation site could not be opened. Pin is the island centre.",
   "author": "historian-agent:o-s8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1948-04-03",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "An armed uprising began on Jeju on 3 April 1948 against the establishment of a separate government in the south.",
-        "source": "src-joongang"
+        "action": "marker.pin { at: [33.38, 126.55], label: 'Jeju' }",
+        "caption": "On the island of Jeju people take up arms against a separate state in the south of Korea.",
+        "source": "src-joongang",
+        "consequence": false
+      },
+      {
+        "span": "1949",
+        "action": "flow.arcs { from: [37.57, 126.98], to: [33.5, 126.53], labels: ['Police and army'] }",
+        "caption": "Police, army and armed gangs hit back. Civilians are arrested, moved by force and killed.",
+        "source": "src-muse",
+        "consequence": false
       },
       {
         "span": "1954-09-21",
-        "action": "region.fill { radius_km: 40 }",
-        "caption": "Counterinsurgency by police, military and paramilitaries, with mass arrests and relocations, continued until 21 September 1954, when the Hallasan lockdown was lifted.",
-        "source": "src-korea"
+        "action": "pulse { lat: 33.36, lon: 126.53, radius_km: 40, label: 'The mountain opens' }",
+        "caption": "After six years the ban on Mount Halla is lifted.",
+        "source": "src-joongang",
+        "consequence": false
       },
       {
-        "span": "2003-03-31",
-        "action": "numbers.counter { range: [25000, 30000] }",
-        "caption": "A 2003 government commission found excessive force and estimated 25,000 to 30,000 civilians killed on Jeju.",
-        "source": "src-joongang",
+        "span": "2003",
+        "action": "numbers.counter { range: [25000, 30000], unit: 'civilians killed', lat: 33.38, lon: 126.55 }",
+        "caption": "A government commission finds that far too much force was used.",
+        "source": "src-korea",
         "consequence": true
       }
     ]
@@ -184,6 +193,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

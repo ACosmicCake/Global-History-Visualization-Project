@@ -1,7 +1,7 @@
 {
   "id": "2022-siege-of-mariupol",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "Sources give no explicit start or end date for the siege; the Wikidata dates of 25 February to 20 May 2022 are not confirmed by them. The sources show the siege was ongoing on 19 March and 1 May 2022 only. The 20,000 civilian death figure is a mayor's report and is not in the summary. (Drafted by the Wikipedia pipeline from president.gov.ua, news.un.org; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:58:22.630Z",
   "changelog": [
     {
@@ -112,23 +112,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "2022",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "During Russia's 2022 invasion of Ukraine, the port city of Mariupol was besieged and bombarded.",
-        "source": "src-ref1"
+        "span": "2022-02",
+        "action": "marker.pin { at: [47.0975, 37.61], label: 'Mariupol' }",
+        "caption": "Russia invades Ukraine. It surrounds the port of Mariupol and shells it.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "2022",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Civilians were trapped, and a drama theater sheltering them was destroyed.",
+        "span": "2022-03",
+        "action": "pulse { lat: 47.096, lon: 37.549, radius_km: 3, label: 'The theatre' }",
+        "caption": "Civilians have taken shelter in a theatre. It is destroyed.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "2022-05-01",
+        "action": "marker.pin { at: [47.0975, 37.61], label: 'Azovstal' }",
+        "caption": "The last defenders hold out in a steelworks. The United Nations and the Red Cross bring civilians out.",
         "source": "src-ref1",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1991-eruption-of-mount-pinatubo",
@@ -138,27 +138,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1991-06-15",
-        "action": "pulse { radius_km: 14 }",
-        "caption": "Mount Pinatubo erupted on 15 June 1991; 15,000 nonessential personnel and dependents had been evacuated from Clark Air Base, 14 km east.",
-        "source": "src-usgs-25yr"
-      },
-      {
-        "span": "1991-06-15",
-        "action": "region.fill { radius_km: 35 }",
-        "caption": "The ash cloud rose 35 kilometers, and the summit collapsed into a caldera 2.5 kilometers across.",
-        "source": "src-usgs-fs113"
-      },
-      {
-        "span": "1993",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Sulfur dioxide spread worldwide and lowered global temperatures by about 0.5 C during 1991 through 1993.",
+        "span": "1991-06",
+        "action": "flow.arcs { from: [15.19, 120.56], to: [14.79, 120.27], labels: ['Evacuation of Clark Air Base'] }",
+        "caption": "Scientists warn of an eruption. 15,000 people leave the American base nearby.",
         "source": "src-usgs-fs113",
+        "consequence": false
+      },
+      {
+        "span": "1991-06-15",
+        "action": "marker.pin { at: [15.13, 120.35], label: 'Pinatubo' }",
+        "caption": "The volcano explodes. The cloud rises 35 kilometres.",
+        "source": "src-usgs-fs113",
+        "consequence": false
+      },
+      {
+        "span": "1991-06",
+        "action": "numbers.counter { range: [300, 840], unit: 'dead', lat: 15.13, lon: 120.35 }",
+        "caption": "The warning saves at least 5,000 lives.",
+        "source": "src-usgs-25yr",
+        "consequence": false
+      },
+      {
+        "span": "1992",
+        "action": "numbers.counter { value: 0.5, unit: 'degrees cooler, all over the Earth', lat: 15.13, lon: 120.35 }",
+        "caption": "Sulphur from the volcano spreads around the world and dims the sun.",
+        "source": "src-usgs-25yr",
         "consequence": true
       }
     ]
@@ -166,7 +175,7 @@
   "reviewer_note": "Sources conflict: ash cloud 35 km (USGS fact sheet, Earth magazine) vs 40 km (USGS news); deaths 300-400 (Earth magazine) vs more than 840 from roof collapses alone (USGS news). Summary reports both.",
   "audience_note": null,
   "author": "historian-agent:o-s60",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:36:56.274Z",
   "changelog": [
     {
@@ -178,6 +187,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }
