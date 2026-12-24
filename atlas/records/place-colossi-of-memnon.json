@@ -1,7 +1,7 @@
 {
   "id": "place-colossi-of-memnon",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Outline only, no model: no plan or pedestal dimension on a page I opened. Height conflicts: University of Memphis 19.6 m (64 feet), Smithsonian more than 40 feet. Dating is by the king's reign, not a sourced carving date. The count of two is from the Smithsonian page.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:28.316Z",
   "changelog": [
     {
@@ -128,6 +128,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1390 BCE",
+        "action": "marker.pin { at: [25.7206, 32.6106], label: 'Thebes, west bank' }",
+        "caption": "King Amenhotep III builds a temple for his cult after death.",
+        "source": "src-memphis-colossi",
+        "consequence": false
+      },
+      {
+        "span": "1360 BCE",
+        "action": "numbers.counter { value: 19.6, unit: 'metres high', lat: 25.72, lon: 32.61 }",
+        "caption": "Two huge statues of the seated king guard the entrance.",
+        "source": "src-memphis-colossi",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 25.72, lon: 32.61, radius_km: 10, label: 'Two giants remain' }",
+        "caption": "An earthquake has damaged them, but they are still standing.",
+        "source": "src-smithsonian-colossi",
+        "consequence": true
+      }
+    ]
+  }
 }

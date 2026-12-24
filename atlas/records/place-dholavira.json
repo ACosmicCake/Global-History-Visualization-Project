@@ -1,7 +1,7 @@
 {
   "id": "place-dholavira",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "No model: the opened pages give the walled area (771.1 x 616.9 m in the arXiv table of the excavator's figures, 771.10 x 616.85 m on Abhijna) but no sourced height, and wall heights in search results came only from slide decks and travel pages. Wall thickness figures (13-18 m) are from a Current Science note and were not used. UNESCO's English text calls the settlement a \"city\" and says occupation began about 3000 BCE.",
   "author": "historian-agent:m-13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:17:29.076Z",
   "changelog": [
     {
@@ -138,6 +138,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "3000 BCE",
+        "action": "marker.pin { at: [23.8889, 70.2115], label: 'Dholavira' }",
+        "caption": "On a dry island in Gujarat a city of the Indus civilisation begins to grow.",
+        "source": "src-unesco-dholavira",
+        "consequence": false
+      },
+      {
+        "span": "2500 BCE",
+        "action": "numbers.counter { value: 771, unit: 'metres, length of the outer wall', lat: 23.89, lon: 70.21 }",
+        "caption": "Strong walls enclose a castle, streets, houses and a field for ceremonies.",
+        "source": "src-abhijna-dholavira",
+        "consequence": false
+      },
+      {
+        "span": "2400 BCE",
+        "action": "pulse { lat: 23.89, lon: 70.21, radius_km: 20, label: 'Saving water' }",
+        "caption": "Water is scarce. The people plan carefully how to collect and store it.",
+        "source": "src-unesco-dholavira",
+        "consequence": false
+      },
+      {
+        "span": "1500 BCE",
+        "action": "marker.pin { at: [23.8889, 70.2115], label: 'The city is empty' }",
+        "caption": "After about 1,500 years the city is given up.",
+        "source": "src-unesco-dholavira",
+        "consequence": true
+      }
+    ]
+  }
 }

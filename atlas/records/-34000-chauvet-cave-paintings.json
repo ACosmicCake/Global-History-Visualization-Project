@@ -1,7 +1,7 @@
 {
   "id": "-34000-chauvet-cave-paintings",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "work",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "The two sources disagree on the age (36,000 vs about 33,000-30,000 years ago); both are kept. Years are rounded conversions of \"years ago\" figures.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:42.619Z",
   "changelog": [
     {
@@ -128,6 +128,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 36,000 years ago",
+        "action": "marker.pin { at: [44.3876, 4.4141], label: 'Chauvet Cave' }",
+        "caption": "People paint the walls of a cave in the south of France.",
+        "source": "src-cnrs",
+        "consequence": false
+      },
+      {
+        "span": "c. 35,000 years ago",
+        "action": "pulse { lat: 44.39, lon: 4.41, radius_km: 20, label: 'By a stone arch' }",
+        "caption": "The cave lies beside a natural stone bridge over the Ardèche.",
+        "source": "src-cnrs",
+        "consequence": false
+      },
+      {
+        "span": "c. 30,000 years ago",
+        "action": "numbers.counter { range: [30000, 36000], unit: 'years old', lat: 44.39, lon: 4.41 }",
+        "caption": "French researchers say 36,000 years. Other accounts give a later date.",
+        "source": "src-whe-chauvet",
+        "consequence": true
+      }
+    ]
+  }
 }

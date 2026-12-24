@@ -1,7 +1,7 @@
 {
   "id": "-1550-egyptian-book-of-the-dead",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "work",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Luxor is where the Fitzwilliam says the Senneferi shroud was found; neither source names where the compilation arose. The earliest date is a rounded \"around 1550 BCE\" for papyrus; Getty and Fitzwilliam differ slightly (the Getty cites Webennesre papyrus about 1479-1400 BCE).",
   "author": "historian-agent:o-s97",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:44:02.197Z",
   "changelog": [
     {
@@ -129,6 +129,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1550 BCE",
+        "action": "marker.pin { at: [25.6967, 32.6444], label: 'Thebes' }",
+        "caption": "In Egypt spells for the dead are written on the linen they are wrapped in.",
+        "source": "src-fitz",
+        "consequence": false
+      },
+      {
+        "span": "1450 BCE",
+        "action": "pulse { lat: 25.7, lon: 32.64, radius_km: 100, label: 'On papyrus' }",
+        "caption": "About a century later they are also written on papyrus.",
+        "source": "src-getty",
+        "consequence": false
+      },
+      {
+        "span": "1400 BCE",
+        "action": "numbers.counter { value: 200, unit: 'spells, about', lat: 25.7, lon: 32.64 }",
+        "caption": "Many of them come from much older texts in pyramids and coffins.",
+        "source": "src-getty",
+        "consequence": false
+      },
+      {
+        "span": "1300 BCE",
+        "action": "pulse { lat: 25.7, lon: 32.64, radius_km: 200, label: 'Spell 125' }",
+        "caption": "In one of them the dead person stands before a court.",
+        "source": "src-getty",
+        "consequence": true
+      }
+    ]
+  }
 }

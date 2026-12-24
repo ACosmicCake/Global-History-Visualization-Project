@@ -1,7 +1,7 @@
 {
   "id": "-2565-diary-of-merer",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "The point is the pyramid site. The route is Tura to Akhet-Khufu in day-by-day entries without calendar dates, so no path animation was written. Wadi al-Jarf is where the papyri were found, not a stop in the log.",
   "author": "historian-agent:o-s23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:01:39.941Z",
   "changelog": [
     {
@@ -135,6 +135,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2565 BCE",
+        "action": "marker.pin { at: [29.93, 31.29], label: 'Tura quarries' }",
+        "caption": "Inspector Merer and about 40 men load blocks of fine limestone.",
+        "source": "src-tallet2017",
+        "consequence": false
+      },
+      {
+        "span": "2565 BCE",
+        "action": "flow.arcs { from: [29.93, 31.29], to: [29.979, 31.134], labels: ['By boat to Giza'] }",
+        "caption": "They bring the stone by boat to the Great Pyramid, which is almost finished.",
+        "source": "src-tallet2017",
+        "consequence": false
+      },
+      {
+        "span": "2565 BCE",
+        "action": "pulse { lat: 29.979, lon: 31.134, radius_km: 10, label: 'Notes on every trip' }",
+        "caption": "Merer writes everything down in his logbook, day by day.",
+        "source": "src-tallet2017",
+        "consequence": false
+      },
+      {
+        "span": "2013",
+        "action": "marker.pin { at: [28.8888, 32.6815], label: 'Wadi al-Jarf' }",
+        "caption": "The papyri are found on the Red Sea coast. They are the oldest archive known from Egypt.",
+        "source": "src-tallet2017",
+        "consequence": true
+      }
+    ]
+  }
 }

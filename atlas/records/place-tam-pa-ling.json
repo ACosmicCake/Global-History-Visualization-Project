@@ -1,7 +1,7 @@
 {
   "id": "place-tam-pa-ling",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Least sure of the pin: no opened page gave coordinates, and the Wikidata point may not match the province named in the paper (northeast), so uncertainty is set wide. The 86,000 figure is the deposit span from one summary, not a fossil age. The paper text was read only to 100,000 characters.",
   "author": "historian-agent:o-s11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:44:59.584Z",
   "changelog": [
     {
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 77,000 years ago",
+        "action": "marker.pin { at: [20.2086, 103.4097], label: 'Tam Pà Ling' }",
+        "caption": "A person dies in the hills of what is now Laos. Water washes a leg bone into a cave.",
+        "source": "src-flinders",
+        "consequence": false
+      },
+      {
+        "span": "c. 70,000 years ago",
+        "action": "pulse { lat: 20.21, lon: 103.41, radius_km: 60, label: 'Skull bone' }",
+        "caption": "Later a piece of skull follows. Over thousands of years the cave fills with earth.",
+        "source": "src-flinders",
+        "consequence": false
+      },
+      {
+        "span": "c. 30,000 years ago",
+        "action": "numbers.counter { value: 77000, unit: 'years, age of the oldest bone', lat: 20.21, lon: 103.41 }",
+        "caption": "The bones show that our species came to this region early. Perhaps these people left no descendants.",
+        "source": "src-flinders",
+        "consequence": true
+      }
+    ]
+  }
 }

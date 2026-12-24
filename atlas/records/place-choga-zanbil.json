@@ -1,7 +1,7 @@
 {
   "id": "place-choga-zanbil",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -155,7 +155,7 @@
   ],
   "reviewer_note": "Shape ziggurat. The 105.2 m side and about 53 m height are UNESCO's figures for the ziggurat as originally built; the 53 m is an estimate, since UNESCO says the ruin now stands only 24.75 m high. The ICOMOS evaluation (poorly OCRed) gives the c. 1250 BC foundation and reign dates of 1265-1245 BC for Untash-Napirisha, which differ from UNESCO's 1275-1240.",
   "author": "historian-agent:m-10",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Square five-level ziggurat, 105.2 m on each side, in the innermost of three concentric enclosure walls. Taken from the UNESCO description; no survey polygon was opened.",
@@ -244,6 +244,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1250 BCE",
+        "action": "marker.pin { at: [32.0086, 48.5221], label: 'Chogha Zanbil' }",
+        "caption": "King Untash-Napirisha founds a holy city for the kingdom of Elam.",
+        "source": "src-unesco-113",
+        "consequence": false
+      },
+      {
+        "span": "1240 BCE",
+        "action": "numbers.counter { value: 53, unit: 'metres high once, about', lat: 32.01, lon: 48.52 }",
+        "caption": "In the middle rises a tower of five steps, 105 m long on each side.",
+        "source": "src-unesco-113",
+        "consequence": false
+      },
+      {
+        "span": "0640 BCE",
+        "action": "flow.arcs { from: [36.36, 43.15], to: [32.0086, 48.5221], labels: ['Ashurbanipal'] }",
+        "caption": "The Assyrian king Ashurbanipal destroys the city. It was never finished.",
+        "source": "src-unesco-113",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s80",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "place-sulawesi-cave-art",
@@ -131,5 +136,33 @@
     }
   ],
   "reviewer_note": "Dates are minimum ages. The pin is the centre of Maros Regency, not a cave; the article gives no coordinates and the karst spans Maros and Pangkep. Leang Bulu' Sipong 4 is given as about 48,000 years in the main text and 50.2 ka in the abstract, so the summary uses the Griffith figure. Leang Tedongnge (45.5 ka) is left out because it was seen only in search snippets.",
-  "published_at": "2026-10-22T15:30:10.317Z"
+  "published_at": "2026-10-22T15:30:10.317Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 51,200 years ago",
+        "action": "marker.pin { at: [-5.0165, 119.5745], label: 'Leang Karampuang' }",
+        "caption": "Someone paints three human-like figures and a wild pig on the wall of a cave.",
+        "source": "src-griffith",
+        "consequence": false
+      },
+      {
+        "span": "c. 51,000 years ago",
+        "action": "pulse { lat: -5.02, lon: 119.57, radius_km: 30, label: 'Mineral crust' }",
+        "caption": "Slowly a crust of minerals grows over the picture. It can be dated.",
+        "source": "src-nature-pmc",
+        "consequence": false
+      },
+      {
+        "span": "2024",
+        "action": "numbers.counter { value: 51200, unit: 'years old at least', lat: -5.02, lon: 119.57 }",
+        "caption": "The crust gives the least age of the painting. It is one of the oldest pictures of something real.",
+        "source": "src-griffith",
+        "consequence": true
+      }
+    ]
+  }
 }

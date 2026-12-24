@@ -1,7 +1,7 @@
 {
   "id": "place-tilaurakot",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -148,7 +148,7 @@
   ],
   "reviewer_note": "Identification with Kapilavastu is contested (Piprahwa is the rival). Durham says the citadel is about 500 by 400 m and the site is 3 km north of Taulihawa; Wikidata supplies the point. \"Shakya capital\" is tradition, as is the Mahapajapati link (the Buddha's stepmother).",
   "author": "historian-agent:o-s19",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:38:39.912Z",
   "changelog": [
     {
@@ -160,6 +160,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0750 BCE",
+        "action": "marker.pin { at: [27.5765, 83.055], label: 'Tilaurakot' }",
+        "caption": "People settle in the plain at the foot of the Himalayas in Nepal.",
+        "source": "src-durham-tilaurakot",
+        "consequence": false
+      },
+      {
+        "span": "0550 BCE",
+        "action": "pulse { lat: 27.58, lon: 83.05, radius_km: 10, label: 'A fortified town' }",
+        "caption": "The place is given a wall and becomes a town.",
+        "source": "src-durham-tilaurakot",
+        "consequence": false
+      },
+      {
+        "span": "0500 BCE",
+        "action": "sites.show { at: [27.5765, 83.055, 27.44, 83.13], labels: ['Tilaurakot', 'Piprahwa'] }",
+        "caption": "Was this Kapilavastu, where the Buddha grew up? A place in India makes the same claim.",
+        "source": "src-wh-kapilavastu",
+        "consequence": false
+      },
+      {
+        "span": "0400 CE",
+        "action": "marker.pin { at: [27.5765, 83.055], label: 'Centre abandoned' }",
+        "caption": "The people give up the centre of the town.",
+        "source": "src-durham-tilaurakot",
+        "consequence": true
+      }
+    ]
+  }
 }

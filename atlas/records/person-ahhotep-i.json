@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s88",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-ahhotep-i",
   "kind": "person",
   "title": "Ahhotep I",
@@ -133,6 +133,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1570 BCE",
+        "action": "marker.pin { at: [25.74, 32.62], label: 'Thebes' }",
+        "caption": "Queen Ahhotep lives in Thebes while the Hyksos rule the north of Egypt.",
+        "source": "src-teamqueens-ahh",
+        "consequence": false
+      },
+      {
+        "span": "1550 BCE",
+        "action": "flow.arcs { from: [25.74, 32.62], to: [30.79, 31.82], labels: ['War against the Hyksos'] }",
+        "caption": "Her son Ahmose fights them. On a stone at Karnak he praises what his mother did in the war.",
+        "source": "src-teamqueens-ahh",
+        "consequence": false
+      },
+      {
+        "span": "1530 BCE",
+        "action": "marker.pin { at: [25.737, 32.6214], label: 'Dra Abu el-Naga' }",
+        "caption": "A queen of this name is buried with jewellery and weapons.",
+        "source": "src-arch-ahh",
+        "consequence": false
+      },
+      {
+        "span": "1859",
+        "action": "pulse { lat: 25.74, lon: 32.62, radius_km: 20, label: 'One queen or two?' }",
+        "caption": "Her golden coffin is found. Scholars still ask if there were two queens called Ahhotep.",
+        "source": "src-arch-ahh",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-30ka-venus-of-willendorf",
@@ -111,7 +111,7 @@
   ],
   "reviewer_note": "Least sure of the age: the museum reportedly states about 29,500 years but I could not open that page; the dating here rests on the 2022 paper. The museum page only confirms the Venus is among its prehistory highlights.",
   "author": "historian-agent:deep-c",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T06:41:22.737Z",
   "changelog": [
     {
@@ -123,6 +123,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 30,000 years ago",
+        "action": "marker.pin { at: [48.3232, 15.4042], label: 'Willendorf' }",
+        "caption": "On the Danube people leave a small stone figure of a woman without a face.",
+        "source": "src-nhm",
+        "consequence": false
+      },
+      {
+        "span": "c. 30,000 years ago",
+        "action": "flow.arcs { from: [45.7, 10.8], to: [48.3232, 15.4042], labels: ['Stone from Italy?'] }",
+        "caption": "The stone does not come from here. It matches rock near Lake Garda.",
+        "source": "src-sr",
+        "consequence": false
+      },
+      {
+        "span": "1908",
+        "action": "numbers.counter { value: 11, unit: 'cm tall', lat: 48.32, lon: 15.4 }",
+        "caption": "The figure is found during a dig. Today it is in Vienna.",
+        "source": "src-nhm",
+        "consequence": true
+      }
+    ]
+  }
 }

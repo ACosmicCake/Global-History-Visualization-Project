@@ -1,7 +1,7 @@
 {
   "id": "place-gorhams-cave",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -145,7 +145,7 @@
   ],
   "reviewer_note": "Least sure of the occupation span: sources give different last dates (about 28,000 radiocarbon years, about 32,000 years ago). The pin is the cave itself per Wikidata; the Gibraltar Museum page gives no coordinates and the UNESCO page could not be fetched. The 2006 dates are uncalibrated radiocarbon and a cited archaeologist cautions they may be too young.",
   "author": "historian-agent:o-s45",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:27:45.027Z",
   "changelog": [
     {
@@ -157,6 +157,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 100,000 years ago",
+        "action": "marker.pin { at: [36.1208, -5.3424], label: 'Gorham’s Cave' }",
+        "caption": "Neanderthals live in four caves at the foot of the Rock of Gibraltar.",
+        "source": "src-gibmuseum",
+        "consequence": false
+      },
+      {
+        "span": "c. 32,000 years ago",
+        "action": "pulse { lat: 36.1208, lon: -5.3424, radius_km: 60, label: 'Last Neanderthals?' }",
+        "caption": "Did the last of them live here? Researchers still argue about when they disappeared.",
+        "source": "src-nature2006",
+        "consequence": false
+      },
+      {
+        "span": "2006",
+        "action": "numbers.counter { value: 28000, unit: 'years, age of most dated finds', lat: 36.12, lon: -5.34 }",
+        "caption": "An excavation report puts most of the dated finds at about 28,000 years.",
+        "source": "src-nature2006",
+        "consequence": false
+      },
+      {
+        "span": "2016",
+        "action": "marker.pin { at: [36.1208, -5.3424], label: 'World Heritage' }",
+        "caption": "The caves become a World Heritage Site.",
+        "source": "src-ebsco-gorham",
+        "consequence": true
+      }
+    ]
+  }
 }

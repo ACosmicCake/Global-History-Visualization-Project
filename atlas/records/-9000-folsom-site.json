@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-9000-folsom-site",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "The NPS record restricts the address, so the pin is the GeoNames historical marker at Folsom, a proxy with 20 km uncertainty; the magazine places the site about 30 miles east of Raton. The magazine says 16 spearpoints and 32 bison. Date ranges differ (about 10,000 years vs 7000-8999 BC).",
   "author": "historian-agent:o-s94",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:19:33.085Z",
   "changelog": [
     {
@@ -130,6 +130,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 10,000 years ago",
+        "action": "marker.pin { at: [36.8817, -104.0711], label: 'Folsom' }",
+        "caption": "Hunters kill a herd of bison in a valley in New Mexico.",
+        "source": "src-nps-folsom",
+        "consequence": false
+      },
+      {
+        "span": "1908",
+        "action": "pulse { lat: 36.88, lon: -104.07, radius_km: 20, label: 'George McJunkin' }",
+        "caption": "After a flood the cowboy George McJunkin sees large old bones in the bank.",
+        "source": "src-nmmag-folsom",
+        "consequence": false
+      },
+      {
+        "span": "1926",
+        "action": "marker.pin { at: [36.8817, -104.0711], label: 'Point between ribs' }",
+        "caption": "Diggers find a stone point between two ribs. People and these animals lived at the same time.",
+        "source": "src-nmmag-folsom",
+        "consequence": false
+      },
+      {
+        "span": "1926",
+        "action": "numbers.counter { value: 6000, unit: 'years further back', lat: 36.88, lon: -104.07 }",
+        "caption": "People had been in North America far longer than was thought.",
+        "source": "src-nmmag-folsom",
+        "consequence": true
+      }
+    ]
+  }
 }

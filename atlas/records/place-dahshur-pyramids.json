@@ -1,7 +1,7 @@
 {
   "id": "place-dahshur-pyramids",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -168,7 +168,7 @@
   ],
   "reviewer_note": "Model is the Red Pyramid only (shape: pyramid, true smooth-sided form), taken from Magli's published figures (104.4 m tall, base 218.5 by 221.5 m); other sources give 104-105 m and about 220 m, and the Ministry pages give no numbers. Construction phase is derived: reign start -2612 + year 13, +10 years. Magli is an arXiv preprint (class scholarly), not a museum or heritage body. Record covers both pyramids but the pin and model are the Red Pyramid.",
   "author": "historian-agent:m-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Square base of about 218.5 by 221.5 m (Magli 2009); the pyramid stands at the north end of the Dahshur pyramid field, about 1.85 km north of the Bent Pyramid.",
@@ -261,6 +261,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2613 BCE",
+        "action": "marker.pin { at: [29.79, 31.209], label: 'Bent Pyramid' }",
+        "caption": "King Sneferu has a steep pyramid built at Dahshur.",
+        "source": "src-mota-bent",
+        "consequence": false
+      },
+      {
+        "span": "2600 BCE",
+        "action": "pulse { lat: 29.79, lon: 31.209, radius_km: 5, label: 'A bend halfway up' }",
+        "caption": "Partway up the builders make the slope less steep. The pyramid gets its bend.",
+        "source": "src-mota-bent",
+        "consequence": false
+      },
+      {
+        "span": "2595 BCE",
+        "action": "marker.pin { at: [29.8083, 31.2058], label: 'Red Pyramid' }",
+        "caption": "Nearby he tries again. This time the sides are straight from bottom to top.",
+        "source": "src-mota-redpyramid",
+        "consequence": false
+      },
+      {
+        "span": "2589 BCE",
+        "action": "numbers.counter { value: 3, unit: 'rd largest pyramid in Egypt', lat: 29.81, lon: 31.21 }",
+        "caption": "It is generally seen as the first true pyramid that succeeded.",
+        "source": "src-mota-redpyramid",
+        "consequence": true
+      }
+    ]
+  }
 }
