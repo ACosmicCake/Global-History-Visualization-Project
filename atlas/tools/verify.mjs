@@ -68,7 +68,22 @@ function forms(n) {
   }
   return [...out].map(f => f.toLowerCase());
 }
-const has = (text, n) => { const t = text.toLowerCase(); return forms(n).some(f => t.includes(f)); };
+// the lower end of a written range shares the scale word with the upper end: "3.3 to 3.6 billion", "400 or 500 thousand",
+// "between two and four million"; and a few idioms: "half a million", "one-and-a-half million"
+function rangeForms(n) {
+  const W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const out = [];
+  for (const [d, w] of [[1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']]) if (Math.abs(n) >= d / 2) {
+    const v = n / d;
+    const heads = [0, 1, 2].map(p => v.toFixed(p)).filter(x => Math.abs(+x - v) < 1e-9);
+    if (Number.isInteger(v) && v <= 10) heads.push(W[v]);
+    for (const h of heads) out.push(new RegExp(`(^|[^\\d.])${h.replace('.', '\\.')}\\s*(to|or|and|–|-)\\s*[\\w.]+\\s+${w}`));
+    if (v === 0.5) out.push(new RegExp(`half a ${w}`));
+    if (v === 1.5) out.push(new RegExp(`one[- ]and[- ]a[- ]half ${w}`));
+  }
+  return out;
+}
+const has = (text, n) => { const t = text.toLowerCase(); return forms(n).some(f => t.includes(f)) || rangeForms(n).some(re => re.test(t)); };
 
 for (const id of process.argv.slice(2)) {
   const r = load(id); const src = Object.fromEntries((r.sources || []).map(s => [s.id, s]));
