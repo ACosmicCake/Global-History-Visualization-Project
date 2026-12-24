@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "id": "place-rome",
   "kind": "place",
   "title": "Rome",
-  "summary": "Rome is a historic city on the Tiber River in central Italy, traditionally founded on the Palatine Hill in 753 BCE. Serving successively as the heart of the Roman Kingdom, Republic, and Empire, the city became the administrative and monumental center of the Mediterranean world. Later emerging as the spiritual seat of western Christianity and the modern capital of unified Italy, Rome has exerted lasting influence on architecture, urbanism, and civil law.",
+  "summary": "Rome grew from huts above the Tiber into the largest city of the ancient Mediterranean, with perhaps a million people. After the empire fell it shrank to a small town among its ruins. The popes rebuilt it, and Italy made it its capital.",
   "when": {
     "start": {
       "year": -752
@@ -47,8 +46,12 @@
     },
     "uncertainty_km": 1,
     "coordinate_sources": [
-      "src-geonames-rome"
-    ]
+      "src-geonames-rome",
+      "src-pleiades"
+    ],
+    "historical_geography_source": "src-unesco-91",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "europe"
@@ -60,7 +63,7 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "Capital of the Roman Republic and Empire, seat of the Papacy, and cradle of Western legal and architectural traditions."
+    "justification": "Capital of the Roman Republic and Empire, seat of the papacy, and a model for cities, law and building across the West."
   },
   "confidence": "established",
   "audience_note": null,
@@ -70,12 +73,48 @@
       "type": "related"
     },
     {
+      "id": "polity-roman-republic",
+      "type": "related"
+    },
+    {
       "id": "polity-roman-empire",
       "type": "related"
     },
     {
       "id": "place-colosseum",
       "type": "has_part"
+    },
+    {
+      "id": "place-pantheon-rome",
+      "type": "has_part"
+    },
+    {
+      "id": "-0312-roman-roads",
+      "type": "related"
+    },
+    {
+      "id": "0410-sack-of-rome-by-alaric",
+      "type": "related"
+    },
+    {
+      "id": "0455-vandal-sack-of-rome",
+      "type": "related"
+    },
+    {
+      "id": "0400-catholic-church-and-papacy",
+      "type": "related"
+    },
+    {
+      "id": "place-st-peters-basilica",
+      "type": "related"
+    },
+    {
+      "id": "place-vatican-city",
+      "type": "related"
+    },
+    {
+      "id": "1861-unification-of-italy",
+      "type": "related"
     },
     {
       "id": "person-julius-caesar",
@@ -133,17 +172,810 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-polybius",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/1*.html",
+      "title": "Polybius, The Histories, Book I (Loeb Classical Library, vol. I, 1922)",
+      "publisher": "LacusCurtius (Bill Thayer, University of Chicago), public-domain Loeb text",
+      "author": "Polybius; Loeb translation (translator not named on the page)",
+      "date_published": "1922 (web edition n.d.)",
+      "accessed": "2026-10-21",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "when.as_recorded",
+        "why_it_matters",
+        "where.geometry",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-met-republic",
+      "url": "https://www.metmuseum.org/essays/the-roman-republic",
+      "title": "The Roman Republic (Heilbrunn Timeline of Art History)",
+      "publisher": "The Metropolitan Museum of Art, Department of Greek and Roman Art",
+      "author": "Department of Greek and Roman Art",
+      "date_published": "2000-10",
+      "accessed": "2026-10-21",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "when",
+        "when.as_recorded",
+        "what",
+        "how",
+        "where.geometry",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pleiades",
+      "url": "https://pleiades.stoa.org/places/423025",
+      "title": "Roma: a Pleiades place resource (JSON record; Barrington Atlas 43 B2)",
+      "publisher": "Pleiades gazetteer (ISAW, New York University)",
+      "author": "Pleiades contributors (Brady Kiesling, Sean Gillies, Rosemary Selth et al.)",
+      "date_published": "n.d.",
+      "accessed": "2026-10-21",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources",
+        "where.historical_name",
+        "aliases"
+      ]
+    },
+    {
+      "id": "src-whe-roman-empire",
+      "url": "https://www.worldhistory.org/Roman_Empire/",
+      "title": "Roman Empire",
+      "publisher": "World History Encyclopedia",
+      "author": "Donald L. Wasson",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "when.as_recorded"
+      ]
+    },
+    {
+      "id": "src-tgs-roman",
+      "url": "https://transportgeography.org/contents/chapter1/emergence-of-mechanized-transportation-systems/roman-empire-c125ce/",
+      "title": "The Roman Empire, c125 CE (The Geography of Transport Systems)",
+      "publisher": "The Geography of Transport Systems (Jean-Paul Rodrigue, Hofstra University)",
+      "author": "Jean-Paul Rodrigue",
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "when.as_recorded",
+        "summary"
+      ]
+    },
+    {
+      "id": "src-met-empire",
+      "url": "https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d",
+      "title": "The Roman Empire (27 B.C.–393 A.D.)",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": "Christopher S. Lightfoot",
+      "date_published": "2000-10",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-procopius-vandal-1a",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/3A*.html",
+      "title": "Procopius, History of the Wars, Book III: The Vandalic War",
+      "publisher": "LacusCurtius (Bill Thayer, University of Chicago)",
+      "author": "Procopius; translated by H. B. Dewing",
+      "date_published": "1916",
+      "accessed": "2026-10-22",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "where",
+        "what",
+        "when.as_recorded",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-procopius-vandal-1b",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/3B*.html",
+      "title": "Procopius, History of the Wars, Book III: The Vandalic War (Part 2)",
+      "publisher": "LacusCurtius (Bill Thayer, University of Chicago)",
+      "author": "Procopius; translated by H. B. Dewing",
+      "date_published": "1916",
+      "accessed": "2026-10-22",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "where",
+        "what",
+        "when.as_recorded",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-turismoroma",
+      "url": "https://turismoroma.it/en/node/1155",
+      "title": "The Flavian Amphitheatre (The Colosseum)",
+      "publisher": "Roma Capitale, Turismo Roma (city tourism office)",
+      "author": "Roma Capitale, Turismo Roma (city tourism office)",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "when",
+        "where",
+        "model"
+      ]
+    },
+    {
+      "id": "src-unesco-286",
+      "url": "https://whc.unesco.org/en/list/286/",
+      "title": "Vatican City",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": "UNESCO World Heritage Centre",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "when",
+        "summary"
+      ]
+    },
+    {
+      "id": "src-storey",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0003598X00085859",
+      "title": "The population of ancient Rome",
+      "publisher": "Antiquity",
+      "author": "Glenn R. Storey",
+      "date_published": "1997",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cup-metropolis",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/6248904FDF5D1A1D83AB182CF5A3101B/9781107029897c3_25-47.pdf/city_of_rome_scene_of_politics_and_growing_metropolis.pdf",
+      "title": "The City of Rome: Scene of Politics and Growing Metropolis (chapter 3 of Rome and the Making of a World State, 150 BCE – 200 CE)",
+      "publisher": "Cambridge University Press",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osborne",
+      "url": "https://assets.cambridge.org/97811088/34582/excerpt/9781108834582_excerpt.pdf",
+      "title": "Rome in the Eighth Century, chapter 1: Rome in 700 (excerpt)",
+      "publisher": "Cambridge University Press (Rome in the Eighth Century)",
+      "author": "John Osborne",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bury-18",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/BURLAT/18C*.html",
+      "title": "History of the Later Roman Empire, chapter 18 (the siege of Rome)",
+      "publisher": "LacusCurtius (Bill Thayer, University of Chicago)",
+      "author": "J. B. Bury",
+      "date_published": "1923",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bury-19",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/BURLAT/19B*.html",
+      "title": "History of the Later Roman Empire, chapter 19 (Totila takes Rome)",
+      "publisher": "LacusCurtius (Bill Thayer, University of Chicago)",
+      "author": "J. B. Bury",
+      "date_published": "1923",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-turismo-walls",
+      "url": "https://turismoroma.it/en/places/aurelian-walls",
+      "title": "The Aurelian Walls",
+      "publisher": "Roma Capitale, Turismo Roma (city tourist office)",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gale-ren",
+      "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/rome",
+      "title": "Rome (Renaissance: An Encyclopedia for Students)",
+      "publisher": "Gale (Encyclopedia.com)",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-davis-rome",
+      "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/rome-1",
+      "title": "Rome (Encyclopedia of Modern Europe: Europe 1789–1914)",
+      "publisher": "Gale (Encyclopedia.com)",
+      "author": "John A. Davis",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-painter-rome",
+      "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/rome-0",
+      "title": "Rome (Encyclopedia of Modern Europe: Europe Since 1914)",
+      "publisher": "Gale (Encyclopedia.com)",
+      "author": "Borden Painter",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-schaff",
+      "url": "https://ccel.org/ccel/schaff/hcc6.iii.ii.x.html",
+      "title": "History of the Christian Church, volume VI (Gregory XI and the return to Rome)",
+      "publisher": "Christian Classics Ethereal Library",
+      "author": "Philip Schaff",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ency-papal",
+      "url": "https://encyclopedia.com/history/modern-europe/italian-history/papal-states",
+      "title": "Papal States",
+      "publisher": "Encyclopedia.com",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the earliest urban consolidation date: the 753 BCE founding date is legendary, whereas archaeological traces of settlement go back to at least the 10th–9th centuries BCE.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "reviewer_note": "Least sure of every population figure before 1871: they are estimates, and scholars differ by a factor of two or three for both the ancient peak and the 6th century. The dates 753 and 509 BCE are traditional.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:31.524Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "No great city has fallen so far and come back. Rome ruled the Mediterranean, drew its water over miles of arches and ate grain shipped from Egypt. In the sixth century war, hunger and broken aqueducts all but emptied it. The popes made it the centre of a church, then of the Renaissance and Baroque, and Italy made it a capital again.",
+  "what": "Tradition says that Romulus founded Rome in 753 BCE. Archaeology finds something humbler: a cluster of wattle-and-daub huts on the Palatine Hill, dated from the 10th to the 8th century BCE. By the traditional chronology the last king was driven out in 509 BCE and the city became a republic. Over the next two and a half centuries it took control of most of Italy.\n\nAbout 150 BCE Rome may have had 250,000 people. A century later it perhaps had a million, though the figure is disputed and one study argues for about 450,000. The Aqua Marcia, begun in 144 BCE, brought water more than 56 miles. Under the emperors came the Colosseum, begun in 70 CE, and much else. In 271 Aurelian began a wall of about 19 kilometres around the city.\n\nRome then lost its place. Constantine moved the centre of power to the Bosporus in 330. The Visigoths plundered the city for three days in 410 and the Vandals for fourteen days in 455. In the wars between the Goths and the eastern empire, the aqueducts were cut in 537, and in 546 only about 500 civilians were left when Totila took the city. One estimate puts the population in the middle of the century at 30,000. Others prefer 50,000 or more.\n\nThe popes led its slow return, and from 756 they ruled a state of their own. When they left for Avignon in 1309 the city lost its ruler again, and in 1350 it was an agricultural town of about 30,000. The papal court came back in 1377. The new St Peter’s was begun in 1506. Imperial troops sacked Rome in May 1527 and stayed until the next February, yet by 1600 it had 100,000 people. Sixtus V, pope from 1585 to 1590, laid out great streets.\n\nItalian troops broke through the walls near Porta Pia on 20 September 1870 and Rome became the capital of Italy. Allied troops freed it on 4 June 1944. Its population passed that of the ancient city in the 20th century and peaked at 2.85 million in 1981.",
+  "how": "Rome’s size followed its power. As the Republic conquered, wealth, slaves and migrants flowed to the city, and cheap grain, given to citizens from the 120s BCE, probably drew more. No city that large could live on its own fields. Ships brought grain from Egypt, because the sea was cheaper than carting it from inland Italy, and aqueducts carried water across the plain on arches.\n\nThat made the city fragile. When the emperors settled elsewhere, the money went too. When the Goths cut the aqueducts, the mills that ground the city’s flour stopped, and Belisarius had to set mills on boats in the Tiber. J. B. Bury, an older historian, wrote that the Romans went back to drawing water from the river and wells for a thousand years. The walls now stood far outside the shrunken settlement.\n\nWhat remained was the church. The bishop of Rome claimed the authority of the apostle Peter, and under Gregory I, around 600, the popes took a growing part in public affairs. Pilgrims and papal revenue gave the city a reason to exist without an empire. Builders took their stone, their sites and often whole buildings from the ancient city, and the new Rome rose on top of the old.\n\nFrom the 15th century the popes remade the city to show their power, with new churches, squares and straight streets. The kingdom of Italy, and then Mussolini, did the same for their own ends. Mussolini opened a wide road, the Via dell’Impero, in 1932.",
+  "why_it_matters": "Rome has been the centre of two different worlds: an empire that ringed the Mediterranean and a church that spread across the globe. Its law, its language and its ways of building passed into cities that its rulers never saw. It is also a striking case of a great city that nearly died. The fall from perhaps a million people to a few tens of thousands shows how much a metropolis depends on distant grain, water and political power, and how quickly it can shrink when they fail. The ruins that were left taught later builders, and later rulers used them to claim the empire’s glory for themselves. Without the papacy to draw pilgrims and money, Rome might have dwindled like other ruined cities of the ancient world.",
+  "who": [
+    {
+      "name": "Romulus",
+      "role": "legendary founder",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Aurelian",
+      "role": "emperor who began the city walls",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Alaric",
+      "role": "Visigothic king who plundered the city in 410",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Belisarius",
+      "role": "general who held the city against the Goths",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Totila",
+      "role": "Gothic king who took the city in 546",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gregory XI",
+      "role": "pope who brought the court back from Avignon",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Sixtus V",
+      "role": "pope who laid out new streets",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Glenn Storey, archaeologist of Roman cities",
+      "account": "The ancient city had roughly 450,000 people, not the million that is often repeated.",
+      "sources": [
+        "src-storey"
+      ]
+    },
+    {
+      "holder": "Rome and the Making of a World State (Cambridge)",
+      "account": "Counting the people behind the free grain lists, a population of about a million by 50 BCE is possible.",
+      "sources": [
+        "src-cup-metropolis"
+      ]
+    },
+    {
+      "holder": "John Osborne, historian of medieval Rome",
+      "account": "By the early 7th century daily life would have been unrecognisable to anyone who had known the city before 500, yet a new city slowly emerged from the ashes.",
+      "sources": [
+        "src-osborne"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "population_ancient",
+      "label": "People in the ancient city at its height",
+      "low": 450000,
+      "high": 1000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "c. 50 BCE to the early empire",
+      "source": "src-storey",
+      "note": "Storey argues for about 450,000 against the usual figure of a million."
+    },
+    {
+      "field": "population_550",
+      "label": "People in the mid-6th century",
+      "low": 30000,
+      "high": 100000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "c. 550 CE",
+      "source": "src-osborne",
+      "note": "Krautheimer estimated 30,000, Santangeli Valenzani 50,000 to 60,000, and Gatto no fewer than 100,000."
+    },
+    {
+      "field": "walls",
+      "label": "Length of the Aurelian Walls",
+      "low": 19,
+      "high": 19,
+      "unit": "kilometres (about)",
+      "estimate": true,
+      "as_of": "271–282 CE",
+      "source": "src-turismo-walls",
+      "note": "The city’s own figure."
+    },
+    {
+      "field": "population_1981",
+      "label": "People at the modern peak",
+      "low": 2850000,
+      "high": 2850000,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "1981",
+      "source": "src-painter-rome",
+      "note": "The figure had fallen to 2,650,000 by 1997."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "View over the Forum Romanum, Rome (photograph, 2005)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Forum_Romanum_Rom.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Forum_Romanum_Rom.jpg",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "credit": "Stefan Bauer, http://www.ferras.at / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Marble statue of Augustus (photograph, 2007)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Statue-Augustus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Till Niermann / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Le Sac de Rome par les Barbares en 410, painting by Joseph-Noël Sylvestre, 1890 (19th-century imaginative depiction, not a record)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Sylvestre_Le_Sac_de_Rome_1890.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sylvestre_Le_Sac_de_Rome_1890.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Joseph-Noël Sylvestre / Photo: Jean Lepage; La Tribune de l'Art",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Genseric's Invasion of Rome (the Vandal sack of 455), painting by Karl Bryullov, 1833–1836, State Tretyakov Gallery (19th-century imaginative depiction)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Genseric_sacking_Rome_455_The_Sack_of_Rome%2C_Karl_Briullov%2C_1833-1836.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Genseric_sacking_Rome_455_The_Sack_of_Rome,_Karl_Briullov,_1833-1836.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Karl Bryullov / http://www.art-catalog.ru/picture.php?id_picture=3761",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Roma",
+      "language": "la",
+      "transliteration": null,
+      "period": "antiquity to today"
+    },
+    {
+      "name": "The Eternal City",
+      "language": "en",
+      "transliteration": null,
+      "period": "modern"
+    }
+  ],
+  "model": {
+    "footprint": {
+      "description": "Historic Centre of Rome (WHC 91), 1,469.7 ha within the 17th-century walls of Urban VIII, with the basilica of St Paul’s Outside the Walls.",
+      "source": "src-unesco-91",
+      "method": "register"
+    },
+    "geometry": {
+      "type": "procedural",
+      "author": "Living Atlas procedural model from register footprint and published measurements",
+      "asset_url": null,
+      "license": "n/a (procedural; no third-party asset)",
+      "source": "src-turismo-walls",
+      "measurements": [
+        {
+          "part": "Aurelian Walls length",
+          "value": 19,
+          "unit": "km (about)",
+          "source": "src-turismo-walls"
+        },
+        {
+          "part": "Aurelian Walls first height",
+          "value": 6,
+          "unit": "m (about; doubled in 401–402)",
+          "source": "src-turismo-walls"
+        },
+        {
+          "part": "Aurelian Walls thickness",
+          "value": 3.5,
+          "unit": "m (about)",
+          "source": "src-turismo-walls"
+        },
+        {
+          "part": "spacing of square towers",
+          "value": 30,
+          "unit": "m (about)",
+          "source": "src-turismo-walls"
+        },
+        {
+          "part": "World Heritage property area",
+          "value": 1469.7,
+          "unit": "ha",
+          "source": "src-unesco-91"
+        }
+      ]
+    },
+    "lod": [
+      {
+        "level": "space",
+        "representation": "lit marker on the Tiber"
+      },
+      {
+        "level": "regional",
+        "representation": "register footprint of the walled city"
+      },
+      {
+        "level": "local",
+        "representation": "ring of the Aurelian Walls with the Colosseum, Pantheon and St Peter’s as separate models"
+      }
+    ],
+    "phases": [
+      {
+        "start_year": -949,
+        "end_year": -700,
+        "state": "construction",
+        "description": "Hut settlement on the Palatine.",
+        "source": "src-met-republic"
+      },
+      {
+        "start_year": -143,
+        "end_year": 270,
+        "state": "intact",
+        "description": "Metropolis of the late Republic and the empire.",
+        "source": "src-cup-metropolis"
+      },
+      {
+        "start_year": 271,
+        "end_year": 536,
+        "state": "intact",
+        "description": "City ringed by the Aurelian Walls.",
+        "source": "src-turismo-walls"
+      },
+      {
+        "start_year": 537,
+        "end_year": 1376,
+        "state": "altered",
+        "description": "Shrunken settlement inside the old walls after the Gothic wars.",
+        "source": "src-osborne"
+      },
+      {
+        "start_year": 1377,
+        "end_year": 1869,
+        "state": "restored",
+        "description": "Papal Rome, renewed from the 15th century.",
+        "source": "src-unesco-91"
+      },
+      {
+        "start_year": 1870,
+        "end_year": null,
+        "state": "intact",
+        "description": "Capital of Italy.",
+        "source": "src-painter-rome"
+      }
+    ],
+    "materials": [
+      {
+        "material": "wattle and daub (earliest huts)",
+        "source": "src-met-republic"
+      }
+    ]
+  },
+  "layers": [
+    "places"
+  ],
+  "parent_reconciliation": null,
+  "provisional": false,
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 178,
+    "beats": [
+      {
+        "span": "-0800",
+        "action": "marker.pin { at: [41.89193, 12.51133], label: 'Huts on the Palatine' }",
+        "caption": "A cluster of wattle-and-daub huts stands on a hill above the Tiber. Legend will turn it into the city of Romulus, founded in 753 BCE.",
+        "source": "src-met-republic",
+        "consequence": false
+      },
+      {
+        "span": "-0499",
+        "action": "polity.show { names: [Roman Republic], as_of: -499, label: 'Roman Republic', alt: 0.3 }",
+        "caption": "By tradition the last king is gone by 509 BCE. The young republic is one small state among many.",
+        "source": "src-met-republic",
+        "consequence": false
+      },
+      {
+        "span": "-0272",
+        "action": "polity.show { names: [Roman Republic], as_of: -272, label: 'Mistress of Italy', keep: 0 }",
+        "caption": "War by war the city makes most of Italy its subject.",
+        "source": "src-polybius",
+        "consequence": false
+      },
+      {
+        "span": "-0143",
+        "action": "numbers.counter { value: 250000, unit: people (estimate), lat: 41.89193, lon: 12.51133 }",
+        "caption": "By 150 BCE conquest has swollen the city, and two aqueducts in bad repair cannot serve it. In 144 it begins a third, more than 56 miles long.",
+        "source": "src-cup-metropolis",
+        "consequence": false
+      },
+      {
+        "span": "-0049",
+        "action": "numbers.counter { range: [450000, 1000000], unit: people (estimates differ), lat: 41.89193, lon: 12.51133 }",
+        "caption": "A century later it is a city without equal. Some historians count a million people, others fewer than half that.",
+        "source": "src-storey",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "80",
+        "action": "marker.pin { at: [41.889373, 12.492438], label: Colosseum }",
+        "caption": "The Colosseum opens. Some 50,000 people can watch men fight and animals die.",
+        "source": "src-turismoroma",
+        "consequence": false
+      },
+      {
+        "span": "100",
+        "action": "flow.arcs { from: [31.1975, 29.8925], to: [41.89193, 12.51133], labels: ['Grain from Egypt'] }",
+        "caption": "So large a city cannot feed itself. Ships carry its bread across the sea from Egypt.",
+        "source": "src-tgs-roman",
+        "consequence": false
+      },
+      {
+        "span": "117",
+        "action": "polity.show { names: [Roman Empire], as_of: 117, label: 'The empire of one city', keep: 0 }",
+        "caption": "At its widest reach, the empire governed from Rome stretches from Britain to Mesopotamia.",
+        "source": "src-whe-roman-empire",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "271",
+        "action": "region.fill { lat: 41.89193, lon: 12.51133, radius_km: 5, label: 'Aurelian Walls' }",
+        "caption": "The frontiers no longer feel safe. Aurelian rings the capital with about 19 kilometres of wall.",
+        "source": "src-turismo-walls",
+        "consequence": false
+      },
+      {
+        "span": "330",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [41.01384, 28.94966], labels: [Constantinople], alt: 0.5 }",
+        "caption": "Constantine moves the centre of power east. Rome keeps its fame and loses its emperors.",
+        "source": "src-met-empire",
+        "consequence": false
+      },
+      {
+        "span": "410",
+        "action": "pulse { lat: 41.89193, lon: 12.51133, radius_km: 120, label: 'Plundered by Visigoths' }",
+        "caption": "Alaric’s Visigoths enter by the Salarian Gate and plunder the city for three days.",
+        "source": "src-procopius-vandal-1a",
+        "consequence": false,
+        "media": 2
+      },
+      {
+        "span": "455",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [36.853056, 10.323056], labels: ['To Carthage'] }",
+        "caption": "The Vandals strip it for fourteen days and ship the treasure to Carthage.",
+        "source": "src-procopius-vandal-1b",
+        "consequence": false,
+        "media": 3
+      },
+      {
+        "span": "537",
+        "action": "flow.arcs { from: [41.98, 12.75, 41.78, 12.68, 41.75, 12.6], to: [41.89193, 12.51133], labels: ['Aqueducts cut'], color: '#d9705a', alt: 0.12 }",
+        "caption": "The Goths besiege Rome and cut its aqueducts. The flour mills stop. Belisarius grinds the city’s grain on boats in the Tiber.",
+        "source": "src-bury-18",
+        "consequence": false
+      },
+      {
+        "span": "546",
+        "action": "numbers.counter { value: 500, unit: civilians left, prefix: about, lat: 41.89193, lon: 12.51133 }",
+        "caption": "When Totila takes the starving city, almost everyone has fled.",
+        "source": "src-bury-19",
+        "consequence": false
+      },
+      {
+        "span": "756",
+        "action": "polity.show { names: [Papal States], as_of: 800, keep: 0 }",
+        "caption": "A smaller Rome gathers around its bishop. In 756 the Franks hand lands to the pope, who now rules a state from the city.",
+        "source": "src-ency-papal",
+        "consequence": false
+      },
+      {
+        "span": "1309",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [43.94834, 4.80892], labels: [Avignon] }",
+        "caption": "The popes leave for Avignon. By 1350 the old capital of the world is a farming town of about 30,000.",
+        "source": "src-gale-ren",
+        "consequence": false
+      },
+      {
+        "span": "1377",
+        "action": "flow.arcs { from: [43.94834, 4.80892], to: [41.89193, 12.51133], labels: ['The papal court returns'] }",
+        "caption": "Gregory XI brings the court home and settles in the Vatican. Pilgrims and money follow.",
+        "source": "src-schaff",
+        "consequence": false
+      },
+      {
+        "span": "1506",
+        "action": "marker.pin { at: [41.90222, 12.45342], label: 'New St Peter’s' }",
+        "caption": "Julius II begins a new St Peter’s. For more than a century popes rebuild the city to show their power.",
+        "source": "src-unesco-286",
+        "consequence": false
+      },
+      {
+        "span": "1527",
+        "action": "pulse { lat: 41.89193, lon: 12.51133, radius_km: 120, label: 'Sacked again' }",
+        "caption": "In May imperial troops storm Rome. They do not leave the ruined city until the next February.",
+        "source": "src-gale-ren",
+        "consequence": false
+      },
+      {
+        "span": "1870",
+        "action": "marker.pin { at: [41.9055, 12.5007], label: 'Porta Pia breached' }",
+        "caption": "On 20 September Italian troops break through the ancient walls. The pope loses his city, and Italy gains its capital.",
+        "source": "src-davis-rome",
+        "consequence": false
+      },
+      {
+        "span": "1872",
+        "action": "polity.show { names: [Kingdom of Italy], as_of: 1872, label: 'Capital of Italy', keep: 0 }",
+        "caption": "Rome becomes the capital of the kingdom, over the protests of Pope Pius IX.",
+        "source": "src-painter-rome",
+        "consequence": false
+      },
+      {
+        "span": "1981",
+        "action": "chart.bars { labels: ['50 BCE (high estimate)', '550 (low estimate)', '1350', '1600', '1871', '1981'], values: [1000000, 30000, 30000, 100000, 212000, 2850000], unit: people, lat: 41.89193, lon: 12.51133, alt: 0.4 }",
+        "caption": "One city, almost lost and found again. Not until the 20th century does it outgrow the Rome of the Caesars.",
+        "source": "src-painter-rome",
+        "consequence": true
+      }
+    ]
+  }
 }

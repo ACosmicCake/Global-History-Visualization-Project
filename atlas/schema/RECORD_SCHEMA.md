@@ -113,7 +113,7 @@ Stable, lowercase, ASCII, hyphenated. Never change or delete a published id.
 
 | Action | Draws |
 | --- | --- |
-| `polity.show { names: [Roman Republic], as_of: -264, label: 'Rome', keep: 0 }` | real dated borders from Cliopatria; `keep: 0` clears earlier ones; names must match the dataset at that year |
+| `polity.show { names: [Roman Republic], as_of: -264, label: 'Rome', keep: 0 }` | real dated borders from Cliopatria; `keep: 0` clears earlier ones (it works on any verb, and borders also go by themselves once a later beat is more than 150 years away); names must match the dataset at that year |
 | `flow.arcs { from: [lat, lon], to: [lat, lon, lat, lon], labels: [A, B] }` | something spreading to places; several `from` pairs with one `to` gather in |
 | `route.draw { points: [lat, lon, ...], labels: [...] }` | one journey or line, in order |
 | `sites.show { at: [lat, lon, ...], labels: [...] }` | places lighting up one after another |
