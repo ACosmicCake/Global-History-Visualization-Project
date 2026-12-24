@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-mount-olympus",
@@ -150,7 +150,7 @@
   ],
   "reviewer_note": "Pin is a generic gazetteer point for the massif (proxy, not verified summit). 1938 is a protection date; only a refuge-operator site was spotcheck-confirmed. UNESCO's page also says National Forest 1938, but the spotcheck tool could not fetch it fully.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T00:04:37.712Z",
   "changelog": [
     {
@@ -162,6 +162,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0700 BCE",
+        "action": "marker.pin { at: [40.0833, 22.35], label: 'Mount Olympus' }",
+        "caption": "The Greeks believe that their gods live on this mountain.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "1938",
+        "action": "pulse { lat: 40.08, lon: 22.35, radius_km: 15, label: 'National park' }",
+        "caption": "It becomes the first national park of Greece.",
+        "source": "src-unesco-tl",
+        "consequence": false
+      },
+      {
+        "span": "2026",
+        "action": "marker.pin { at: [40.0833, 22.35], label: 'World Heritage' }",
+        "caption": "UNESCO puts the area on its list.",
+        "source": "src-unesco-wh",
+        "consequence": true
+      }
+    ]
+  }
 }

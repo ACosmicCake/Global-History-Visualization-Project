@@ -1,7 +1,7 @@
 {
   "id": "1961-parkes-observatory",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "CSIRO supplies three of four pages (same organisation); only Engineers Australia is independent, and it gives just 'commissioned in 1961'. Pin is the observatory site per CSIRO guide.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:24:58.854Z",
   "changelog": [
     {
@@ -143,6 +143,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "31 Oct 1961",
+        "action": "numbers.counter { value: 64, unit: 'metres, width of the dish', lat: -33.0, lon: 148.26 }",
+        "caption": "In Australia a giant radio telescope is opened.",
+        "source": "src-csiro-heritage",
+        "consequence": false
+      },
+      {
+        "span": "July 1969",
+        "action": "marker.pin { at: [-32.9984, 148.2635], label: 'Pictures from the Moon' }",
+        "caption": "People walk on the Moon. Most of the television pictures reach the Earth here.",
+        "source": "src-csiro-apollo",
+        "consequence": false
+      },
+      {
+        "span": "July 1969",
+        "action": "pulse { lat: -33, lon: 148.3, radius_km: 2500, label: 'The world watches' }",
+        "caption": "The pictures go out to television sets around the world.",
+        "source": "src-csiro-apollo",
+        "consequence": true
+      }
+    ]
+  }
 }

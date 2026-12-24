@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-kuwait-towers",
@@ -99,7 +99,7 @@
   ],
   "reviewer_note": "Opening date conflicts across sources (UNESCO says 26 Feb 1977; Wikipedia lead says 1979, not citable). ACA spotcheck returned HTTP 500 though I read the page earlier. Pin from UNESCO coordinates N29 23 24 E48 00 11 converted to decimal.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:17.380Z",
   "changelog": [
     {
@@ -111,6 +111,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1969",
+        "action": "marker.pin { at: [29.39, 48.0031], label: 'Kuwait City' }",
+        "caption": "In the desert land of Kuwait a new water supply is built.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1977",
+        "action": "numbers.counter { value: 9000, unit: 'cubic metres of water in two towers', lat: 29.39, lon: 48.0 }",
+        "caption": "Three thin towers with round balls are opened.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 29.39, lon: 48.0, radius_km: 3, label: 'Sign of the country' }",
+        "caption": "They have become the sign of Kuwait.",
+        "source": "src-aca",
+        "consequence": true
+      }
+    ]
+  }
 }

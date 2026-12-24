@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-ellen-johnson-sirleaf",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Pin is Monrovia, a city proxy for her birthplace and the capital where the inauguration was held (SAHO caption names the Capitol Building). Dates on the pin span birth to inauguration, not a lifespan.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:36.860Z",
   "changelog": [
     {
@@ -141,6 +141,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1938",
+        "action": "marker.pin { at: [6.3005, -10.7969], label: 'Monrovia' }",
+        "caption": "Ellen Johnson Sirleaf is born in Liberia.",
+        "source": "src-saho",
+        "consequence": false
+      },
+      {
+        "span": "16 Jan 2006",
+        "action": "pulse { lat: 6.45, lon: -9.4, radius_km: 200, label: 'President' }",
+        "caption": "She becomes president. She is the first woman in Africa elected head of state.",
+        "source": "src-nobel",
+        "consequence": false
+      },
+      {
+        "span": "2011",
+        "action": "marker.pin { at: [59.9139, 10.7522], label: 'Nobel Peace Prize' }",
+        "caption": "She shares the Nobel Peace Prize. In the same year she is elected again.",
+        "source": "src-nobel",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-ha-long-bay",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "The place has no single founding date, so the dates chosen are World Heritage recognition (1994) and the Cat Ba extension (2023). Sources differ on island counts (1,133 per UNESCO versus some 3,000 per Britannica) and on the size of the area. Britannica also mentions dragon legends and Hoabinhian culture, which are not used in the summary. (Drafted by the Wikipedia pipeline from UNESCO, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:41.953Z",
   "changelog": [
     {
@@ -112,6 +112,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1994",
+        "action": "marker.pin { at: [20.9, 107.2], label: 'Ha Long Bay' }",
+        "caption": "In Vietnam steep islands of limestone stand in the sea. The bay becomes a World Heritage Site.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "2000",
+        "action": "pulse { lat: 20.9, lon: 107.2, radius_km: 30, label: 'Drowned mountains' }",
+        "caption": "The sea has flooded a landscape of stone towers. No other of this kind is larger.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "2023",
+        "action": "pulse { lat: 20.8, lon: 107.0, radius_km: 15, label: 'Cát Bà' }",
+        "caption": "The islands of Cát Bà are added.",
+        "source": "src-ref1",
+        "consequence": true
+      }
+    ]
+  }
 }

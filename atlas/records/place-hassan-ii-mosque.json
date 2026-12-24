@@ -1,7 +1,7 @@
 {
   "id": "place-hassan-ii-mosque",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "No model: no opened institutional page gives a plan dimension (Bouygues and the Met pages were blocked; some travel pages give 200 m by 100 m and 200 m for the minaret, not used). Shape would be tower for the minaret. 210 m is from the DLIFLC guide only; Bouygues is said by a search snippet to give 200 m, not verified.",
   "author": "historian-agent:m-16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:56:05.966Z",
   "changelog": [
     {
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1986",
+        "action": "marker.pin { at: [33.6082, -7.6325], label: 'Casablanca' }",
+        "caption": "By the sea King Hassan II has a huge mosque built.",
+        "source": "src-aljazeera-hassan",
+        "consequence": false
+      },
+      {
+        "span": "1993",
+        "action": "numbers.counter { value: 210, unit: 'metres, height of the minaret', lat: 33.61, lon: -7.63 }",
+        "caption": "It is finished, four years later than planned.",
+        "source": "src-dliflc-morocco",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 25000, unit: 'people in the hall, about', lat: 33.61, lon: -7.63 }",
+        "caption": "So many people can pray here.",
+        "source": "src-dliflc-morocco",
+        "consequence": true
+      }
+    ]
+  }
 }

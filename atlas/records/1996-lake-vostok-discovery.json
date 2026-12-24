@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s108",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1996-lake-vostok-discovery",
   "kind": "event",
   "title": "Discovery of Lake Vostok",
@@ -129,6 +129,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1996",
+        "action": "marker.pin { at: [-77.5, 106], label: 'Lake Vostok' }",
+        "caption": "Under the ice of Antarctica researchers find a huge lake.",
+        "source": "src-nasa-vostok",
+        "consequence": false
+      },
+      {
+        "span": "1996",
+        "action": "pulse { lat: -77.5, lon: 106, radius_km: 130, label: 'Radar from space' }",
+        "caption": "The radar of a satellite shows how large it is.",
+        "source": "src-nasa-vostok",
+        "consequence": false
+      },
+      {
+        "span": "1996",
+        "action": "numbers.counter { value: 500, unit: 'metres deep, at least', lat: -77.5, lon: 106 }",
+        "caption": "It is the largest known lake under the ice of Antarctica.",
+        "source": "src-siegert2016",
+        "consequence": true
+      }
+    ]
+  }
 }

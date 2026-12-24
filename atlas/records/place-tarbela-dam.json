@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-tarbela-dam",
@@ -110,7 +110,7 @@
   ],
   "reviewer_note": "Pin is the NASA photo-centre point (34.09 N, 72.70 E), a proxy, not a surveyed dam point. Completion year differs: WAPDA 1976, NASA 1977. The 143 m height lead was not confirmed on an opened institutional page (WAPDA 147.82 m, NASA 147 m), so height is omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:33.089Z",
   "changelog": [
     {
@@ -122,6 +122,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1960",
+        "action": "pulse { lat: 33, lon: 72.5, radius_km: 350, label: 'Water of the Indus' }",
+        "caption": "India and Pakistan sign a treaty about the water of the Indus.",
+        "source": "src-wapda",
+        "consequence": false
+      },
+      {
+        "span": "May 1968",
+        "action": "marker.pin { at: [34.09, 72.7], label: 'Tarbela' }",
+        "caption": "The contract for a giant dam is given.",
+        "source": "src-wapda",
+        "consequence": false
+      },
+      {
+        "span": "1976",
+        "action": "pulse { lat: 34.2, lon: 72.75, radius_km: 35, label: 'A dam of earth and rock' }",
+        "caption": "The dam is finished about now.",
+        "source": "src-nasa",
+        "consequence": true
+      }
+    ]
+  }
 }

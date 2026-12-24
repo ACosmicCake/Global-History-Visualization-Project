@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1955-austrian-state-treaty",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is the Belvedere complex coordinate from latitude.to (weak aggregator), a proxy for the Upper Belvedere; verify. Entry into force (27 July 1955) not sourced from a non-Wikipedia page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:08:05.243Z",
   "changelog": [
     {
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1945",
+        "action": "pulse { lat: 47.6, lon: 14.2, radius_km: 250, label: 'Austria is occupied' }",
+        "caption": "After the war foreign troops are in Austria.",
+        "source": "src-state",
+        "consequence": false
+      },
+      {
+        "span": "15 May 1955",
+        "action": "marker.pin { at: [48.1914, 16.3808], label: 'Belvedere' }",
+        "caption": "In a palace in Vienna four powers sign a treaty. Austria is free again.",
+        "source": "src-belvedere",
+        "consequence": false
+      },
+      {
+        "span": "Oct 1955",
+        "action": "pulse { lat: 47.6, lon: 14.2, radius_km: 250, label: 'Neutral' }",
+        "caption": "The troops leave, and Austria declares itself neutral.",
+        "source": "src-state",
+        "consequence": true
+      }
+    ]
+  }
 }

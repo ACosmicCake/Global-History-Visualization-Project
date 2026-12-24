@@ -1,7 +1,7 @@
 {
   "id": "1960-abebe-bikila-rome-marathon",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -109,7 +109,7 @@
   ],
   "reviewer_note": "The pin is the city of Rome; the course ran from the Baths of Caracalla along the Appian Way to the Arch of Constantine. The \"world record\" claim on the Marathons.com page is not used.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:47.465Z",
   "changelog": [
     {
@@ -121,6 +121,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "10 Sept 1960",
+        "action": "marker.pin { at: [41.8933, 12.4829], label: 'Rome' }",
+        "caption": "In Rome the Olympic marathon starts. Abebe Bikila from Ethiopia runs without shoes.",
+        "source": "src-olympedia",
+        "consequence": false
+      },
+      {
+        "span": "10 Sept 1960",
+        "action": "pulse { lat: 41.85, lon: 12.53, radius_km: 6, label: 'Appian Way' }",
+        "caption": "The way leads along the ancient Appian Way. It is getting dark.",
+        "source": "src-marathons",
+        "consequence": false
+      },
+      {
+        "span": "10 Sept 1960",
+        "action": "marker.pin { at: [41.8898, 12.4906], label: 'Arch of Constantine' }",
+        "caption": "He wins in 2 hours, 15 minutes and 16 seconds.",
+        "source": "src-olympedia",
+        "consequence": true
+      }
+    ]
+  }
 }

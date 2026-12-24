@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "place-sheikh-zayed-grand-mosque",
@@ -195,7 +195,7 @@
   },
   "reviewer_note": "Minaret height differs by source: 107 m (Google Arts & Culture) vs 106 m (re-thinkingthefuture, not cited). Coordinates from a coordinate aggregator, approximate mosque centre.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:41:11.088Z",
   "changelog": [
     {
@@ -212,6 +212,39 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "5 Nov 1996",
+        "action": "marker.pin { at: [24.4128, 54.4746], label: 'Abu Dhabi' }",
+        "caption": "The building of a great mosque begins. Sheikh Zayed, the founder of the country, wanted it.",
+        "source": "src-szgmc",
+        "consequence": false
+      },
+      {
+        "span": "2007",
+        "action": "numbers.counter { value: 107, unit: 'metres, height of the minarets', lat: 24.41, lon: 54.47 }",
+        "caption": "At a great festival it is opened for prayer.",
+        "source": "src-gac",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 24.41, lon: 54.47, radius_km: 4, label: 'Four minarets' }",
+        "caption": "A minaret stands at each corner.",
+        "source": "src-szgmc-minarets",
+        "consequence": true
+      }
+    ]
+  }
 }
