@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1968-tet-offensive",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is Saigon (US Embassy); the attacks covered many cities, so uncertainty is set to 400 km. Sources differ slightly on the start (30 vs 31 January); both are recorded.",
   "author": "historian-agent:o-s96",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:40.920Z",
   "changelog": [
     {
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1968-01-30",
+        "action": "sites.show { at: [10.776, 106.702, 16.463, 107.59], labels: ['Saigon', 'Huế'] }",
+        "caption": "North Vietnamese and National Liberation Front forces strike all over South Vietnam.",
+        "source": "src-histstate",
+        "consequence": false
+      },
+      {
+        "span": "1968-01-31",
+        "action": "marker.pin { at: [10.783, 106.7], label: 'US Embassy' }",
+        "caption": "In Saigon they break through the outer wall of the American embassy.",
+        "source": "src-historycom",
+        "consequence": false
+      },
+      {
+        "span": "1968-02",
+        "action": "pulse { lat: 14, lon: 108, radius_km: 600, label: 'Lost and won' }",
+        "caption": "American and South Vietnamese forces take back the ground. But at home in the United States support for the war falls.",
+        "source": "src-histstate",
+        "consequence": true
+      }
+    ]
+  }
 }

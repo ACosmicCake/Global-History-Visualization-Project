@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1967-12-03-first-heart-transplant",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Recipient age is 53 (PMC) or 55 (PBS), so the summary omits it. Date is the night of 2/3 December.",
   "author": "historian-agent:o-s115",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:33:01.608Z",
   "changelog": [
     {
@@ -150,6 +150,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1967-12-02",
+        "action": "marker.pin { at: [-33.9412, 18.4626], label: 'Groote Schuur Hospital' }",
+        "caption": "In Cape Town a car hits a young woman, Denise Darvall. She cannot be saved.",
+        "source": "src-pbs-barnard",
+        "consequence": false
+      },
+      {
+        "span": "1967-12-03",
+        "action": "pulse { lat: -33.94, lon: 18.46, radius_km: 10, label: 'A new heart' }",
+        "caption": "During the night the team of Christiaan Barnard gives her heart to Louis Washkansky.",
+        "source": "src-pmc-barnard",
+        "consequence": false
+      },
+      {
+        "span": "1967-12-21",
+        "action": "numbers.counter { value: 18, unit: 'days with a new heart', lat: -33.94, lon: 18.46 }",
+        "caption": "He dies of a severe infection of the lungs.",
+        "source": "src-ebsco-barnard",
+        "consequence": true
+      }
+    ]
+  }
 }

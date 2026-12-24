@@ -1,7 +1,7 @@
 {
   "id": "place-western-ghats",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "The range's formation dates are only given as geological periods, so the year 2012 reflects the UNESCO inscription. Sources differ on area (160,000 km2 in Wikipedia vs around 140,000 km² in UNESCO) and on the Jurassic timing (Late Jurassic/Early Cretaceous vs early Jurassic Gondwana breakup).) (Drafted by the Wikipedia pipeline from Wikipedia, UNESCO; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:42.567Z",
   "changelog": [
     {
@@ -113,6 +113,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 150 million years ago",
+        "action": "region.fill { lat: 14, lon: 75, radius_km: 600, label: 'Gondwana breaks up' }",
+        "caption": "An old continent falls apart. In that time these mountains rise on the west coast of India.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "2012",
+        "action": "route.draw { points: [21, 73.9, 17.9, 73.7, 14, 74.9, 11.4, 76.6, 8.6, 77.2], labels: ['Tapti', '', '', 'Nilgiri', 'Kerala'] }",
+        "caption": "The range is 1,600 kilometres long. It shapes the monsoon and feeds rivers for almost 40 per cent of the land.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "2012",
+        "action": "numbers.counter { value: 325, unit: 'threatened species, or more', lat: 10.17, lon: 77.06 }",
+        "caption": "It is a World Heritage site for its plants and animals.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1975-helsinki-accords",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is a proxy: UNESCO's Helsinki Harbour (Suomenlinna) coordinates, a few km from the centre; signing venue not confirmed. Britannica gives 35 signatories; I did not recount them in the Final Act.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:31:27.796Z",
   "changelog": [
     {
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1975-08-01",
+        "action": "flow.arcs { from: [38.9, -77.04, 45.42, -75.7, 55.75, 37.62], to: [60.171, 24.938], labels: ['Helsinki'] }",
+        "caption": "Leaders from East and West meet in Helsinki.",
+        "source": "src-csce",
+        "consequence": false
+      },
+      {
+        "span": "1975-08-01",
+        "action": "numbers.counter { value: 35, unit: 'states', lat: 60.17, lon: 24.94 }",
+        "caption": "They accept the borders of Europe as they are since the war. They promise to respect human rights.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "pulse { lat: 60.17, lon: 24.94, radius_km: 1800, label: 'Not a treaty' }",
+        "caption": "The promises are not binding in law.",
+        "source": "src-csce",
+        "consequence": true
+      }
+    ]
+  }
 }

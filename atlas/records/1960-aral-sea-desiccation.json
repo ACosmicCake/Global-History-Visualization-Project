@@ -1,7 +1,7 @@
 {
   "id": "1960-aral-sea-desiccation",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -137,7 +137,7 @@
   ],
   "reviewer_note": "Figures differ by year and source: USGS says the sea once covered about 68,000 sq km and is now about 10% of its 1960 size; NASA/Micklin gives 88% area and 92% volume lost (2010); UN Chronicle says only that it shrank to half its size (1999 text). The UNEP foresight brief (area halved and volume down 75% by the late 1980s, over 90% total) could not be fetched, so is not cited. No animation added: NASA attributes its figures to one expert.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:26.012Z",
   "changelog": [
     {
@@ -149,6 +149,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1960",
+        "action": "route.draw { points: [37.1, 68.3, 41.5, 60.5, 43.7, 59.0], labels: ['Amu Darya', '', 'Aral Sea'] }",
+        "caption": "The Soviet Union wants cotton. It leads water from the Amu Darya and the Syr Darya to the fields.",
+        "source": "src-un-chronicle-aral",
+        "consequence": false
+      },
+      {
+        "span": "1960",
+        "action": "region.fill { lat: 45, lon: 60, radius_km: 170, label: 'Aral Sea' }",
+        "caption": "The lake that they feed starts to shrink.",
+        "source": "src-nasa-aral",
+        "consequence": false
+      },
+      {
+        "span": "2010",
+        "action": "chart.bars { labels: ['Area lost', 'Volume lost'], values: [88, 92], unit: 'per cent since 1960', lat: 45, lon: 60 }",
+        "caption": "After fifty years most of the lake is gone.",
+        "source": "src-nasa-aral",
+        "consequence": true
+      }
+    ]
+  }
 }

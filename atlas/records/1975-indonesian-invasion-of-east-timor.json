@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1975-indonesian-invasion-of-east-timor",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "The CAVR figure is a minimum (102,800, about 18,600 killed or disappeared and about 84,200 from hunger and illness), per HRDAG, which worked with the commission; HRDAG also describes an upper-bound 183,000 for hunger and illness deaths. Other pages quote 200,000+; not used. Dili is where the IPS witness saw the attack, not necessarily the only landing.",
   "author": "historian-agent:o-s96",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:42.500Z",
   "changelog": [
     {
@@ -142,6 +142,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1975-12-07",
+        "action": "flow.arcs { from: [-6.2, 106.82], to: [-8.554, 125.578], labels: ['Invasion'] }",
+        "caption": "Indonesia invades East Timor. Paratroopers and warships attack Dili.",
+        "source": "src-ips",
+        "consequence": false
+      },
+      {
+        "span": "1975-12-07",
+        "action": "marker.pin { at: [-8.5536, 125.5783], label: 'Dili' }",
+        "caption": "A witness sees the landing near the port.",
+        "source": "src-ips",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "numbers.counter { value: 102800, unit: 'dead because of the conflict, at least', lat: -8.8, lon: 125.9 }",
+        "caption": "A truth commission later counts the dead of the years from 1974 to 1999.",
+        "source": "src-hrdag",
+        "consequence": true
+      }
+    ]
+  }
 }

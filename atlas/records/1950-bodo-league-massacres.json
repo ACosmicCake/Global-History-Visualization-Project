@@ -1,11 +1,11 @@
 {
   "id": "1950-bodo-league-massacres",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "kind": "event",
   "title": "Bodo League massacres",
   "summary": "During the opening months of the Korean War in mid-1950, South Korean military, police, and paramilitary groups executed tens of thousands of suspected leftists, political prisoners, and civilian members of the National Guidance Alliance (Bodo League) without charge or trial. Fearing they would aid the North Korean offensive, authorities conducted summary executions nationwide, burying victims in trenches and abandoned mines. Heavily censored for decades, the atrocities were formally investigated and verified by South Korea's Truth and Reconciliation Commission.",
@@ -138,6 +138,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1950-06",
+        "action": "flow.arcs { from: [39.03, 125.75], to: [37.57, 126.98], labels: ['North Korea attacks'] }",
+        "caption": "North Korea attacks the South. The authorities in the South fear that leftists will help the enemy.",
+        "source": "src-cbs-ap-korean-massacres",
+        "consequence": false
+      },
+      {
+        "span": "1950-07",
+        "action": "marker.pin { at: [36.3491, 127.3849], label: 'Daejeon' }",
+        "caption": "Prisoners and members of the Bodo League are shot without trial. One of the main places is Daejeon.",
+        "source": "src-aas-taejon-massacre",
+        "consequence": false
+      },
+      {
+        "span": "1950",
+        "action": "pulse { lat: 36.3, lon: 127.8, radius_km: 220, label: 'Mass graves' }",
+        "caption": "Tens of thousands are killed all over the country.",
+        "source": "src-cbs-ap-korean-massacres",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2012-higgs-boson-discovery",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "CERN labelled the July 2012 results preliminary and described the particle as consistent with the Higgs boson. The Nobel press release later treated the discovery as confirmed. The Standard Model is not the final theory of nature.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:53:38.255Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2012-07-04",
+        "action": "marker.pin { at: [46.233, 6.0555], label: 'CERN' }",
+        "caption": "At CERN near Geneva two teams, ATLAS and CMS, show their results.",
+        "source": "src-cern-press-release",
+        "consequence": false
+      },
+      {
+        "span": "2012-07-04",
+        "action": "numbers.counter { range: [125, 126], unit: 'GeV: the mass of a new particle', lat: 46.23, lon: 6.06 }",
+        "caption": "They have found a new particle. It looks like the Higgs boson, long searched for.",
+        "source": "src-cern-press-release",
+        "consequence": false
+      },
+      {
+        "span": "2013",
+        "action": "flow.arcs { from: [46.23, 6.06], to: [59.33, 18.07], labels: ['Nobel Prize'] }",
+        "caption": "François Englert and Peter Higgs receive the Nobel Prize for the theory.",
+        "source": "src-nobel-physics-2013",
+        "consequence": true
+      }
+    ]
+  }
 }

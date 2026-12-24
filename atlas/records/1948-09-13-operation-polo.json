@@ -1,7 +1,7 @@
 {
   "id": "1948-09-13-operation-polo",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Death toll is contested: the 27,000–40,000 figure is reported through a book review by a critic of the operation; official figures are lower and I did not open them. Pin is the capital city; the fighting covered the state border.",
   "author": "historian-agent:o-s4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:40:35.705Z",
   "changelog": [
     {
@@ -127,6 +127,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1948-09-13",
+        "action": "flow.arcs { from: [17.66, 75.91, 16.51, 80.65], to: [17.36, 78.47], labels: ['The Indian Army'] }",
+        "caption": "The Nizam rules the state of Hyderabad in the middle of India. Indian troops march in.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1948-09-18",
+        "action": "marker.pin { at: [17.3617, 78.4747], label: 'Hyderabad' }",
+        "caption": "His forces surrender within days.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1948-09-23",
+        "action": "region.fill { lat: 17.5, lon: 77.8, radius_km: 250, label: 'Part of India' }",
+        "caption": "India announces that the state is now part of the Union.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1948",
+        "action": "numbers.counter { range: [27000, 40000], unit: 'dead, as reported by a mission', lat: 17.5, lon: 77.8 }",
+        "caption": "Many are killed in violence between communities during and after the operation.",
+        "source": "src-dawn",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1945-battle-of-okinawa",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Summary rests mainly on the museum page; the Marine Corps monograph was only skimmed for planning context. Pin is an island-centre proxy from a non-institutional coordinate site.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:25.066Z",
   "changelog": [
     {
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1945-04-01",
+        "action": "flow.arcs { from: [10.2, 145], to: [26.4, 127.72], labels: ['American landing'] }",
+        "caption": "American troops land on Okinawa. The island is about 340 miles from the main islands of Japan.",
+        "source": "src-usmc",
+        "consequence": false
+      },
+      {
+        "span": "1945-05",
+        "action": "marker.pin { at: [26.5, 127.9333], label: 'Okinawa' }",
+        "caption": "No battle of the Pacific War is larger. It lasts almost three months.",
+        "source": "src-nww2",
+        "consequence": false
+      },
+      {
+        "span": "1945-06-22",
+        "action": "pulse { lat: 26.5, lon: 127.93, radius_km: 600, label: 'The last great battle' }",
+        "caption": "It ends in June. It is the last major battle of the war.",
+        "source": "src-nww2",
+        "consequence": true
+      }
+    ]
+  }
 }
