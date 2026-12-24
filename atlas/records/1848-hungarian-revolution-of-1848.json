@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1848-hungarian-revolution-of-1848",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Pin is Budapest as a proxy for Pest, where the 15 March rising occurred. Ohio page gives only 'March 15' for the Pest rising, with 1848-1849 elsewhere on the page. Habsburger.net's institutional status is not stated on the page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:20:26.714Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1848-03-03",
+        "action": "marker.pin { at: [48.14, 17.11], label: 'The Diet' }",
+        "caption": "A speech by Kossuth in the Diet sets things in motion.",
+        "source": "src-habsburger",
+        "consequence": false
+      },
+      {
+        "span": "1848-03-15",
+        "action": "marker.pin { at: [47.498, 19.0399], label: 'Pest' }",
+        "caption": "In Pest the poet Petőfi leads a crowd. Hungary rises.",
+        "source": "src-ohio",
+        "consequence": false
+      },
+      {
+        "span": "1849",
+        "action": "flow.arcs { from: [48.21, 16.37, 50.45, 30.52], to: [47.5, 19.04], labels: ['Austria and Russia'] }",
+        "caption": "Austria fights back with the help of Russia.",
+        "source": "src-habsburger",
+        "consequence": false
+      },
+      {
+        "span": "1849-08-13",
+        "action": "marker.pin { at: [46.27, 21.6], label: 'Világos' }",
+        "caption": "The Hungarian army lays down its arms.",
+        "source": "src-ohio",
+        "consequence": true
+      }
+    ]
+  }
 }

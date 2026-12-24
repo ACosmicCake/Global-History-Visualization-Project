@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "scale": "civilization",
   "author": "historian-agent:m-3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-shwedagon-pagoda",
   "title": "Shwedagon Pagoda",
   "summary": "The Shwedagon Pagoda is the gilded stupa crowning Singuttara Hill in Yangon, Myanmar, and the country's most revered Buddhist shrine. Legend dates it to the Buddha's lifetime, but research suggests it was first built between the 6th and 10th centuries CE. Rulers raised it in stages to 99 m by 1774, and a new umbrella in 1871 brought it to 112 m.",
@@ -152,6 +152,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -244,5 +249,33 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0800",
+        "action": "marker.pin { at: [16.7984, 96.1497], label: 'Shwedagon' }",
+        "caption": "A stupa is built on a hill in what is now Yangon. Legend says that it is as old as the Buddha.",
+        "source": "src-niu-shwedagon",
+        "consequence": false
+      },
+      {
+        "span": "1774",
+        "action": "numbers.counter { value: 99, unit: 'metres high', lat: 16.8, lon: 96.15 }",
+        "caption": "One ruler after another makes it higher.",
+        "source": "src-encrel-shwedagon",
+        "consequence": false
+      },
+      {
+        "span": "1871",
+        "action": "numbers.counter { value: 112, unit: 'metres with its new umbrella', lat: 16.8, lon: 96.15 }",
+        "caption": "A new umbrella crowns the top. No shrine in Myanmar is holier.",
+        "source": "src-unesco-tl-shwedagon",
+        "consequence": true
+      }
+    ]
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1945-potsdam-declaration",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -106,7 +106,7 @@
   ],
   "reviewer_note": "Pin is a proxy (conference venue); coordinates come from Wikidata of the conference item. Soviet non-signature rests on the State Dept page only.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:00:53.706Z",
   "changelog": [
     {
@@ -118,6 +118,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1945-07-26",
+        "action": "marker.pin { at: [52.4192, 13.0708], label: 'Potsdam' }",
+        "caption": "The United States, Britain and China tell Japan on what terms it must surrender. The Soviet Union does not sign.",
+        "source": "src-ndl",
+        "consequence": false
+      },
+      {
+        "span": "1945-07-26",
+        "action": "flow.arcs { from: [52.42, 13.07], to: [35.68, 139.76], labels: ['To Japan'] }",
+        "caption": "All Japanese forces must lay down their arms. Otherwise the country faces “prompt and utter destruction”.",
+        "source": "src-ndl",
+        "consequence": false
+      },
+      {
+        "span": "1945-07-26",
+        "action": "sites.show { at: [43, 142.5, 36, 138, 33.75, 133.5, 32.5, 131], labels: ['Hokkaido', 'Honshu', 'Shikoku', 'Kyushu'] }",
+        "caption": "Japan is to keep only its four main islands.",
+        "source": "src-fo",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "0493-ostrogothic-kingdom-of-italy",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -137,28 +137,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "493-03-15",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "Theodoric assassinates King Odoacer during a banquet at Ravenna, ending the three-year siege and civil war.",
-        "source": "src-whe-theodoric"
+        "span": "0490",
+        "action": "marker.pin { at: [44.4178, 12.1978], label: 'Ravenna' }",
+        "caption": "Theodoric, king of the Ostrogoths, besieges King Odoacer in Ravenna for three years.",
+        "source": "src-anonymus-valesianus-2",
+        "consequence": false
       },
       {
-        "span": "493",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Theodoric establishes the Ostrogothic Kingdom in Italy, inaugurating over three decades of political stability and civic restoration.",
+        "span": "0493-03-15",
+        "action": "pulse { lat: 44.42, lon: 12.2, radius_km: 8, label: 'Murder at a banquet' }",
+        "caption": "At a banquet Theodoric kills Odoacer and takes Italy.",
         "source": "src-anonymus-valesianus-2",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "region.fill { lat: 43, lon: 12.5, radius_km: 450, label: 'Kingdom of the Ostrogoths' }",
+        "caption": "Theodoric rules Italy. Romans keep their laws and their Senate, and Goths are the soldiers.",
+        "source": "src-whe-theodoric",
+        "consequence": false
+      },
+      {
+        "span": "0526",
+        "action": "marker.pin { at: [44.4178, 12.1978], label: 'His death' }",
+        "caption": "He dies in 526, after decades of peace.",
+        "source": "src-whe-theodoric",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Dating to 15 March 493 CE follows contemporary chroniclers recording the banquet of Ravenna ten days after Theodoric's entry into the city. Coordinates pinpoint Ravenna, Theodoric's royal capital and burial site.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:54:26.602Z",
   "changelog": [
     {
@@ -170,6 +185,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

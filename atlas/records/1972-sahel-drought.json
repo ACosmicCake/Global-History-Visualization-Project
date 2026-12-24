@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1972-sahel-drought",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Death estimates differ across sources; I use only the EBSCO figure (100,000 to 200,000 people, as many as four million cattle). The 20-25 million figure is the memo count of people facing starvation, not deaths. Pin is the GeoNames Sahel centroid with wide uncertainty.",
   "author": "historian-agent:o-s94",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:19:30.968Z",
   "changelog": [
     {
@@ -128,6 +128,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1972",
+        "action": "region.fill { lat: 15.5, lon: 2, radius_km: 1200, label: 'The Sahel' }",
+        "caption": "The rains are poor across the south edge of the Sahara.",
+        "source": "src-frus-sahel",
+        "consequence": false
+      },
+      {
+        "span": "1973",
+        "action": "sites.show { at: [18, -12, 14.7, -15, 17, -3, 12.5, -1.5, 17, 9, 15, 18, 13.4, -15.5], labels: ['Mauritania', 'Senegal', 'Mali', 'Upper Volta', 'Niger', 'Chad', 'The Gambia'] }",
+        "caption": "They fail again. Seven countries are hit, and 20 to 25 million people face hunger.",
+        "source": "src-frus-sahel",
+        "consequence": false
+      },
+      {
+        "span": "1973",
+        "action": "numbers.counter { range: [100000, 200000], unit: 'people dead', lat: 15.5, lon: 2 }",
+        "caption": "One estimate also counts up to four million dead cattle.",
+        "source": "src-ebsco-droughts",
+        "consequence": true
+      }
+    ]
+  }
 }

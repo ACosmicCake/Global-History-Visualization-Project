@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0624-battle-of-badr",
@@ -146,7 +146,7 @@
   ],
   "reviewer_note": "Religious tradition reported neutrally. Foreign Exchanges notes weak sources and doubts the Meccan numbers. Casualty figures are on Islamic Chronicles only, so left out. Britannica blocked; Met unopened (429).",
   "author": "historian-agent:o-s31",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:35:56.602Z",
   "changelog": [
     {
@@ -158,6 +158,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0624-03",
+        "action": "flow.arcs { from: [21.42, 39.83, 24.47, 39.61], to: [23.783, 38.79], labels: ['Badr'] }",
+        "caption": "An army from Mecca and the men of Muhammad from Medina meet at the wells of Badr.",
+        "source": "src-foreignexchanges-badr",
+        "consequence": false
+      },
+      {
+        "span": "0624-03-13",
+        "action": "chart.bars { labels: ['Medina', 'Mecca'], values: [300, 1000], unit: 'men, at most', lat: 23.78, lon: 38.79 }",
+        "caption": "The Muslims are outnumbered three to one.",
+        "source": "src-foreignexchanges-badr",
+        "consequence": false
+      },
+      {
+        "span": "0624-03-13",
+        "action": "marker.pin { at: [23.7829, 38.7905], label: 'Victory' }",
+        "caption": "They win all the same. The Quran mentions the battle.",
+        "source": "src-islamicrelief-badr",
+        "consequence": false
+      },
+      {
+        "span": "0624",
+        "action": "pulse { lat: 24.47, lon: 39.61, radius_km: 60, label: 'Medina' }",
+        "caption": "The victory makes Muhammad's position in Medina stronger.",
+        "source": "src-islamicchronicles-badr",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-tycho-brahe",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Pin is the Uraniborg site on Hven, a proxy for his life (he died in Prague). Death date rests on World History Encyclopedia alone.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:55:45.320Z",
   "changelog": [
     {
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1576",
+        "action": "marker.pin { at: [55.9079, 12.6966], label: 'Ven' }",
+        "caption": "The Danish nobleman Tycho Brahe is given an island. He builds the observatory Uraniborg.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1580",
+        "action": "pulse { lat: 55.91, lon: 12.7, radius_km: 30, label: 'Without a telescope' }",
+        "caption": "With large instruments and the naked eye he measures the sky more exactly than anyone before.",
+        "source": "src-lh",
+        "consequence": false
+      },
+      {
+        "span": "1597",
+        "action": "flow.arcs { from: [55.91, 12.7], to: [50.09, 14.42], labels: ['To Prague'] }",
+        "caption": "He leaves the island and later goes to Prague.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1601-10",
+        "action": "marker.pin { at: [50.0875, 14.421], label: 'Prague' }",
+        "caption": "He dies in Prague.",
+        "source": "src-whe",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1939-battles-of-khalkhin-gol",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is a battlefield proxy from a coordinate aggregator only (50 km); no institutional gazetteer opened. Day-level start date dropped because the one source giving 11 May could not be re-verified by spotcheck.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:21:39.083Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1939-05",
+        "action": "marker.pin { at: [47.7248, 118.5873], label: 'Khalkhin Gol' }",
+        "caption": "Soviet and Japanese forces fight over the border on a river in Mongolia.",
+        "source": "src-encyclopedia",
+        "consequence": false
+      },
+      {
+        "span": "1939-08-20",
+        "action": "flow.arcs { from: [47.95, 118.3, 47.5, 118.3], to: [47.72, 118.75], labels: ['From two sides'] }",
+        "caption": "The Japanese attacks have stalled. General Zhukov strikes from both sides at once.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1939-09",
+        "action": "pulse { lat: 47.72, lon: 118.59, radius_km: 60, label: 'The end' }",
+        "caption": "The fighting ends in September.",
+        "source": "src-encyclopedia",
+        "consequence": true
+      }
+    ]
+  }
 }

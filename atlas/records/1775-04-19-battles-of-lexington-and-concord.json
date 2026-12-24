@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1775-04-19-battles-of-lexington-and-concord",
@@ -162,7 +162,7 @@
   ],
   "reviewer_note": "Casualty counts differ between the two pages (seven versus eight militiamen killed at Lexington), so none is given. Pin is the Lexington green plus an Old North Bridge region; 10 km covers the pair.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:44:05.966Z",
   "changelog": [
     {
@@ -174,6 +174,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1775-04-19",
+        "action": "route.draw { points: [42.36, -71.06, 42.449, -71.231, 42.469, -71.351], labels: ['Boston', 'Lexington', 'Concord'] }",
+        "caption": "British troops march from Boston to seize the weapons of the militia in Concord.",
+        "source": "src-nara-lc",
+        "consequence": false
+      },
+      {
+        "span": "1775-04-19",
+        "action": "marker.pin { at: [42.4494, -71.2314], label: 'Lexington' }",
+        "caption": "On the village green shots are fired.",
+        "source": "src-abt-lc",
+        "consequence": false
+      },
+      {
+        "span": "1775-04-19",
+        "action": "marker.pin { at: [42.469, -71.351], label: 'Old North Bridge' }",
+        "caption": "At the bridge in Concord they fight again.",
+        "source": "src-abt-lc",
+        "consequence": false
+      },
+      {
+        "span": "1775-04-19",
+        "action": "flow.arcs { from: [42.469, -71.351], to: [42.36, -71.06], labels: ['Retreat to Boston'] }",
+        "caption": "Militia fire on the column all the way back. The American Revolution has begun.",
+        "source": "src-nara-lc",
+        "consequence": true
+      }
+    ]
+  }
 }

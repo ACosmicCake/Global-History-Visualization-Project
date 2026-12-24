@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2003-sars-outbreak",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "WHO/CDC give 8,098 probable cases; the WPSAR article and History.com say 8,096. Pin is a provincial-centre proxy; Hong Kong was the hub of international spread.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:22.573Z",
   "changelog": [
     {
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2002-11",
+        "action": "marker.pin { at: [23.3333, 113.5], label: 'Guangdong' }",
+        "caption": "A new and serious illness of the lungs appears in the south of China.",
+        "source": "src-who-wpsar",
+        "consequence": false
+      },
+      {
+        "span": "2003-02",
+        "action": "flow.arcs { from: [23.13, 113.26], to: [22.3, 114.17], labels: ['A hotel in Hong Kong'] }",
+        "caption": "A traveller brings it to a hotel in Hong Kong. Guests carry it to other countries.",
+        "source": "src-cdc-faq",
+        "consequence": false
+      },
+      {
+        "span": "2003-03-12",
+        "action": "marker.pin { at: [46.23, 6.13], label: 'World alert' }",
+        "caption": "The World Health Organization warns the world.",
+        "source": "src-who-wpsar",
+        "consequence": false
+      },
+      {
+        "span": "2003-07",
+        "action": "numbers.counter { value: 774, unit: 'dead of 8,098 cases', lat: 23.33, lon: 113.5 }",
+        "caption": "By July the outbreak is over.",
+        "source": "src-who-wpsar",
+        "consequence": true
+      }
+    ]
+  }
 }

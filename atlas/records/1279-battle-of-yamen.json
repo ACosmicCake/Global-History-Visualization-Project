@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Details a naval defeat, the drowning of a child emperor and, per one source, thousands of drownings.",
   "confidence": "established",
   "author": "historian-agent:o-s110",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1279-battle-of-yamen",
   "kind": "event",
   "title": "Battle of Yamen",
@@ -148,23 +148,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
+        "span": "1276",
+        "action": "flow.arcs { from: [30.27, 120.15], to: [22.302, 113.051], labels: ['The Song flee south'] }",
+        "caption": "The Mongols have taken most of China. The last followers of the Song hold out in the far south.",
+        "source": "src-whe-song",
+        "consequence": false
+      },
+      {
         "span": "1279-03-19",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 19 March 1279 the Mongol-led Yuan forces won a naval victory at Yamen (Yaishan), near Xinhui in Guangdong, over the last Southern Song loyalists.",
-        "source": "src-whe-song"
+        "action": "marker.pin { at: [22.3017, 113.051], label: 'Yamen' }",
+        "caption": "The Mongol fleet defeats them in a sea battle.",
+        "source": "src-chinaknowledge-song",
+        "consequence": false
+      },
+      {
+        "span": "1279-03-19",
+        "action": "pulse { lat: 22.3, lon: 113.05, radius_km: 10, label: 'The child emperor' }",
+        "caption": "The minister Lu Xiufu jumps into the sea with the young emperor in his arms.",
+        "source": "src-roc-yamen",
+        "consequence": false
       },
       {
         "span": "1279",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The sources treat this as the end of the Song dynasty and the completion of the Mongol conquest of China.",
+        "action": "region.fill { lat: 33, lon: 110, radius_km: 1300, label: 'All of China' }",
+        "caption": "The Song dynasty is over. The Mongols rule all of China.",
         "source": "src-whe-song",
         "consequence": true
       }

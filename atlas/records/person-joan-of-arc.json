@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-joan-of-arc",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Sources differ on her arrival (28/29 April 1429, per EBSCO). Pinned to Orléans; Rouen (trial and execution) is the alternative. World History Encyclopedia gives birth 6 January 1412; EBSCO says only c. 1412.",
   "author": "historian-agent:o-s81",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:47:59.669Z",
   "changelog": [
     {
@@ -135,6 +135,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1412",
+        "action": "marker.pin { at: [48.442, 5.674], label: 'Domrémy' }",
+        "caption": "Joan is born in the village of Domrémy, in the middle of a long war with England.",
+        "source": "src-wh-joan",
+        "consequence": false
+      },
+      {
+        "span": "1429-04",
+        "action": "flow.arcs { from: [48.44, 5.67], to: [47.9027, 1.9086], labels: ['Orléans'] }",
+        "caption": "She enters Orléans, which the English have besieged for half a year.",
+        "source": "src-ebsco-joan",
+        "consequence": false
+      },
+      {
+        "span": "1429-05-08",
+        "action": "marker.pin { at: [47.9027, 1.9086], label: 'The siege is broken' }",
+        "caption": "Within days of her coming the English leave.",
+        "source": "src-ebsco-joan",
+        "consequence": false
+      },
+      {
+        "span": "1430-05",
+        "action": "marker.pin { at: [49.418, 2.826], label: 'Compiègne' }",
+        "caption": "A year later she is captured.",
+        "source": "src-ebsco-joan",
+        "consequence": false
+      },
+      {
+        "span": "1431-05",
+        "action": "marker.pin { at: [49.443, 1.099], label: 'Rouen' }",
+        "caption": "A Church court sentences her. She is burned at about nineteen.",
+        "source": "src-wh-joan",
+        "consequence": true
+      }
+    ]
+  }
 }

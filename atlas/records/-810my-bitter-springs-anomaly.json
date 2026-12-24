@@ -1,7 +1,7 @@
 {
   "id": "-810my-bitter-springs-anomaly",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Least sure of the pin: it is a Northern Territory gazetteer spring named Bitter Springs, used only as a proxy for the Amadeus Basin; no opened page ties it to the formation's type section. Onset age differs between sources (810 vs ca. 811 Ma). Id says 810 Ma; start year uses that.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:25:15.135Z",
   "changelog": [
     {
@@ -141,24 +141,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-810000000",
-        "action": "pulse { radius_km: 250 }",
-        "caption": "The Bitter Springs Anomaly was a long-lived negative swing in the carbon-isotope ratio of seawater carbonates in the Tonian Period, dated to about 810–800 million years ago.",
-        "source": "src-gpl"
+        "span": "c. 810 million years ago",
+        "action": "marker.pin { at: [-23.5427, 134.4572], label: 'Amadeus Basin' }",
+        "caption": "Limestone forms on an ancient sea floor in what is now Australia. The mix of carbon in it suddenly changes.",
+        "source": "src-pmc",
+        "consequence": false
       },
       {
-        "span": "-800000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Its best-known record is in the Amadeus Basin of central Australia, and it has also been found in Svalbard.",
+        "span": "c. 805 million years ago",
+        "action": "sites.show { at: [-23.54, 134.46, 78.5, 17], labels: ['Australia', 'Svalbard'] }",
+        "caption": "The same change shows up in Svalbard. So the whole ocean was affected.",
         "source": "src-gpl",
+        "consequence": false
+      },
+      {
+        "span": "c. 800 million years ago",
+        "action": "numbers.counter { value: 10, unit: 'million years, about', lat: -23.54, lon: 134.46 }",
+        "caption": "Then the carbon goes back to normal. In that time oxygen in sea and air was rising.",
+        "source": "src-anu",
         "consequence": true
       }
     ],

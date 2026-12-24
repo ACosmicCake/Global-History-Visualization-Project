@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-lise-meitner",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Least sure of the pin: it is central Berlin with a 15 km radius, because the pages read name the institute in Berlin but not its district. Life dates rest on one page.",
   "author": "historian-agent:o-s42",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:07:07.804Z",
   "changelog": [
     {
@@ -130,6 +130,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1878-11-07",
+        "action": "marker.pin { at: [48.21, 16.37], label: 'Vienna' }",
+        "caption": "Lise Meitner is born in Vienna.",
+        "source": "src-mpic-fission",
+        "consequence": false
+      },
+      {
+        "span": "1937",
+        "action": "marker.pin { at: [52.5167, 13.3833], label: 'Berlin' }",
+        "caption": "In Berlin she leads a department for the physics of radioactivity.",
+        "source": "src-ahf-meitner",
+        "consequence": false
+      },
+      {
+        "span": "1938",
+        "action": "pulse { lat: 52.52, lon: 13.38, radius_km: 500, label: 'She leaves Germany' }",
+        "caption": "She has to leave Germany.",
+        "source": "src-mpic-fission",
+        "consequence": false
+      },
+      {
+        "span": "1939-01",
+        "action": "numbers.counter { value: 2, unit: 'parts: the uranium nucleus splits', lat: 52.52, lon: 13.38 }",
+        "caption": "With Otto Frisch she explains what Hahn and Straßmann have found in Berlin: nuclear fission.",
+        "source": "src-ahf-meitner",
+        "consequence": true
+      }
+    ]
+  }
 }

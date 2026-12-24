@@ -1,7 +1,7 @@
 {
   "id": "place-brasilia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -210,7 +210,7 @@
   ],
   "reviewer_note": "The record is the city (UNESCO Pilot Plan), but the model describes ONE structure, the Metropolitan Cathedral, so the pin sits on the cathedral. Shape: dome (closest available to the hyperboloid of 16 members; mention for the reviewer). Height 40 m is from the Ministry of Tourism; a UnB thesis seen in search results gave 30 m but was not opened, so treat height as less sure than the 70 m diameter. Inauguration date conflicts: 1967 (Ministry of Tourism) versus 31 May 1970 (Arquivo Público DF); 1970 is used. The National Congress towers were not modelled because no opened page gave their height.",
   "author": "historian-agent:m-13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:17:28.402Z",
   "changelog": [
     {
@@ -222,6 +222,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1956",
+        "action": "marker.pin { at: [-15.7983, -47.8755], label: 'Brasília' }",
+        "caption": "Brazil starts to build a new capital in the empty centre of the country.",
+        "source": "src-unesco-brasilia",
+        "consequence": false
+      },
+      {
+        "span": "1960",
+        "action": "flow.arcs { from: [-22.91, -43.17], to: [-15.798, -47.876], labels: ['The capital moves'] }",
+        "caption": "Lucio Costa has planned the city and Oscar Niemeyer its buildings. After four years it is the capital.",
+        "source": "src-unesco-brasilia",
+        "consequence": false
+      },
+      {
+        "span": "1970",
+        "action": "numbers.counter { value: 16, unit: 'columns hold up the cathedral', lat: -15.8, lon: -47.88 }",
+        "caption": "The cathedral is finished.",
+        "source": "src-visitebrasilia-brasilia",
+        "consequence": true
+      }
+    ]
+  }
 }

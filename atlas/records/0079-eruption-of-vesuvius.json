@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0079-eruption-of-vesuvius",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Least sure of the day. The sources conflict on the Pompeii park's stance: History.com says the park said in 2024 that Pliny may have been wrong, while National Geographic says the park withdrew the October reading; the summary avoids attributing a position to the park. Sources: World History Encyclopedia (reference) with two journalism pages. No Pompeii record exists to link.",
   "author": "historian-agent:o-s112",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -146,25 +146,45 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T19:12:15.188Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "79",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The eruption of Mount Vesuvius in 79 CE buried Pompeii in ash and pumice, and waves of superheated ash killed the remaining townspeople.",
-        "source": "src-wh-pompeii"
+        "span": "0079",
+        "action": "marker.pin { at: [40.8214, 14.4262], label: 'Vesuvius' }",
+        "caption": "Mount Vesuvius erupts.",
+        "source": "src-history-vesuvius",
+        "consequence": false
       },
       {
-        "span": "79",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "A charcoal inscription dated 17 October found in 2018, and other finds, have led some to argue for autumn; the day remains disputed.",
+        "span": "0079",
+        "action": "marker.pin { at: [40.75, 14.486], label: 'Pompeii' }",
+        "caption": "Ash and pumice bury the town of Pompeii.",
         "source": "src-wh-pompeii",
+        "consequence": false
+      },
+      {
+        "span": "0079",
+        "action": "pulse { lat: 40.78, lon: 14.46, radius_km: 15, label: 'Waves of hot ash' }",
+        "caption": "Waves of hot ash race down the mountain. They kill those who are still there.",
+        "source": "src-wh-pompeii",
+        "consequence": false
+      },
+      {
+        "span": "2018",
+        "action": "marker.pin { at: [40.75, 14.486], label: 'August or October?' }",
+        "caption": "Pliny’s letters give 24 August. A line in charcoal dated 17 October makes some think of autumn.",
+        "source": "src-natgeo-vesuvius",
         "consequence": true
       }
     ],

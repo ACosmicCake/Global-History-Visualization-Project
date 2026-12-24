@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s9",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0562-defeat-of-tikal-star-war",
   "kind": "event",
   "title": "Defeat of Tikal in the \"star war\" of 562 CE",
@@ -126,27 +126,36 @@
   ],
   "reviewer_note": "The victor is unresolved (Martin: unknown; the Snake kingdom is a candidate, Caracol's king is discounted). Long Count requested but unconfirmed, so absent. Tikal ruler's fate is not stated in the sources I opened.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "562",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "Caracol Altar 21, dedicated in AD 633, records a \"star war\" defeat of the Holy Lord of Tikal.",
-        "source": "src-pari"
-      },
-      {
-        "span": "562",
-        "action": "pulse { radius_km: 35 }",
-        "caption": "The attacker's name is damaged; Martin finds no basis for Caracol's king and suggests the Snake kingdom.",
-        "source": "src-pari"
-      },
-      {
-        "span": "562",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "The defeat coincides with the start of a roughly 130-year lacuna in monument dedications at Tikal.",
+        "span": "0562",
+        "action": "marker.pin { at: [17.2221, -89.6236], label: 'Tikal' }",
+        "caption": "The great Maya city of Tikal is defeated in a “star war”.",
         "source": "src-pari",
+        "consequence": false
+      },
+      {
+        "span": "0562",
+        "action": "sites.show { at: [16.763, -89.118, 18.105, -89.81], labels: ['Caracol', 'Kaan'] }",
+        "caption": "Who did it? The name on the stone is damaged. Perhaps it was Caracol, more likely the Snake kingdom.",
+        "source": "src-pari",
+        "consequence": false
+      },
+      {
+        "span": "0633",
+        "action": "marker.pin { at: [16.763, -89.118], label: 'Altar 21' }",
+        "caption": "We know of it from an altar in Caracol.",
+        "source": "src-pari",
+        "consequence": false
+      },
+      {
+        "span": "0692",
+        "action": "numbers.counter { value: 130, unit: 'years without a new monument, about', lat: 17.22, lon: -89.62 }",
+        "caption": "In Tikal no monument is put up for a long time.",
+        "source": "src-decipher",
         "consequence": true
       }
     ]
@@ -162,6 +171,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

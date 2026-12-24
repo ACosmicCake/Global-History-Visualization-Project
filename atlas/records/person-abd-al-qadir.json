@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-abd-al-qadir",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Birth year 1807 vs 1808 and surrender day (21 Dec per EBSCO; 23 Dec per an unused web article) disagree. Pin is a proxy at Mascara town, not the exact birthplace.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:18.726Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1832",
+        "action": "marker.pin { at: [35.3966, 0.1403], label: 'Mascara' }",
+        "caption": "Abd al-Qadir comes from a Sufi family near Mascara. He leads the fight against the French in Algeria.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1847-12",
+        "action": "numbers.counter { value: 15, unit: 'years of resistance', lat: 35.4, lon: 0.14 }",
+        "caption": "After some fifteen years his followers leave him. He surrenders.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1852",
+        "action": "flow.arcs { from: [47.41, 0.98], to: [33.51, 36.29], labels: ['From France to Damascus'] }",
+        "caption": "He is held in France until 1852. Then he settles in Damascus.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1883-05-26",
+        "action": "marker.pin { at: [33.51, 36.29], label: 'Damascus' }",
+        "caption": "He dies in Damascus.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

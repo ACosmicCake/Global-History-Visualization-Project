@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1940-battle-of-dunkirk",
@@ -108,7 +108,7 @@
   ],
   "reviewer_note": "Pin is the town centre of Dunkirk (a proxy for the perimeter and beaches). Coordinates come from a non-institutional site. UK Parliament page returned 403 to spotcheck, though it was read in fetch.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:21:35.766Z",
   "changelog": [
     {
@@ -120,6 +120,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1940-05",
+        "action": "flow.arcs { from: [50.78, 6.08], to: [51.034, 2.377], labels: ['The German advance'] }",
+        "caption": "German armies push British, French and Belgian troops back to the sea at Dunkirk.",
+        "source": "src-iwm",
+        "consequence": false
+      },
+      {
+        "span": "1940-05-26",
+        "action": "flow.arcs { from: [51.034, 2.377], to: [51.13, 1.31], labels: ['Across the Channel'] }",
+        "caption": "The Royal Navy begins Operation Dynamo and brings them out.",
+        "source": "src-iwm",
+        "consequence": false
+      },
+      {
+        "span": "1940-06-04",
+        "action": "numbers.counter { value: 338000, unit: 'troops rescued, about', lat: 51.03, lon: 2.38 }",
+        "caption": "It ends on 4 June.",
+        "source": "src-parl",
+        "consequence": true
+      }
+    ]
+  }
 }

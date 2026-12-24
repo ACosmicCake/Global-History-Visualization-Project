@@ -1,7 +1,7 @@
 {
   "id": "place-eiffel-tower",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -220,7 +220,7 @@
     "emphasis_label": "enlarged for visibility"
   },
   "author": "historian-agent:m-2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:34:37.928Z",
   "changelog": [
     {
@@ -232,6 +232,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1887-01",
+        "action": "marker.pin { at: [48.8584, 2.2945], label: 'Champ de Mars, Paris' }",
+        "caption": "Gustave Eiffel's company begins to build an iron tower for a world's fair.",
+        "source": "src-asce-eiffel",
+        "consequence": false
+      },
+      {
+        "span": "1889-03",
+        "action": "numbers.counter { value: 300, unit: 'metres high', lat: 48.86, lon: 2.29 }",
+        "caption": "After just over two years it is ready. It is the tallest structure in the world.",
+        "source": "src-history-eiffel",
+        "consequence": false
+      },
+      {
+        "span": "1930",
+        "action": "pulse { lat: 48.86, lon: 2.29, radius_km: 60, label: 'No longer the tallest' }",
+        "caption": "It keeps the record until 1930. By then it stands for Paris.",
+        "source": "src-ebsco-eiffel",
+        "consequence": true
+      }
+    ]
+  }
 }

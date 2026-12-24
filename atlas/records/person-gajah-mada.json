@@ -1,7 +1,7 @@
 {
   "id": "person-gajah-mada",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Least sure of the birth year, which no opened source gives, so the dates mark his recorded career. The Palapa oath date is debated (Aoyama places the oath at his appointment after about 1331) and is left undated. The pin is a proxy at Trowulan, the former capital area; no opened source says where he lived.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:54.392Z",
   "changelog": [
     {
@@ -150,6 +150,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1319",
+        "action": "marker.pin { at: [-7.5569, 112.3833], label: 'Majapahit' }",
+        "caption": "In Java Gajah Mada puts down a rebellion and rises to be chief minister of Majapahit.",
+        "source": "src-aoyama",
+        "consequence": false
+      },
+      {
+        "span": "1336",
+        "action": "pulse { lat: -7.56, lon: 112.38, radius_km: 60, label: 'The palapa oath' }",
+        "caption": "He swears to do without palapa until the outer islands obey Majapahit.",
+        "source": "src-aoyama",
+        "consequence": false
+      },
+      {
+        "span": "1343",
+        "action": "flow.arcs { from: [-7.56, 112.38], to: [-8.5, 115.2, -8.5, 118.3], labels: ['Bali', 'Sumbawa'] }",
+        "caption": "Fleets sail to Bali and Sumbawa.",
+        "source": "src-aoyama",
+        "consequence": false
+      },
+      {
+        "span": "1364",
+        "action": "marker.pin { at: [-7.5569, 112.3833], label: 'His death' }",
+        "caption": "He dies in 1364.",
+        "source": "src-unesco-nag",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-borobudur",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -234,7 +234,7 @@
   },
   "reviewer_note": "Shape stupa: UNESCO calls the main temple 'a stupa built in three tiers', so stupa fits better than stepped_pyramid. Least sure of the dates (UNESCO gives only 'the 8th and 9th centuries'; 701 and 900 are the span, not claims) and of the 900-1970 'ruined' phase, whose start is unsourced; it is bridged only because the 1814 discovery of ruins shows it stood. Base 120 m a side is JAXA's; an e-museum copy of a UNESCO publication gives 113 m (123 m overall with projections) and 'nearly 35 m' high, which agrees on height. The 1814 reference appears only in the Japanese text of UNESCO's page.",
   "author": "historian-agent:m-1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:35:36.719Z",
   "changelog": [
     {
@@ -246,6 +246,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0780",
+        "action": "marker.pin { at: [-7.608, 110.2038], label: 'Borobudur' }",
+        "caption": "On Java the Syailendra kings build a mountain of stone for the Buddha.",
+        "source": "src-unesco-592",
+        "consequence": false
+      },
+      {
+        "span": "0830",
+        "action": "numbers.counter { value: 72, unit: 'small stupas, each with a Buddha inside', lat: -7.61, lon: 110.2 }",
+        "caption": "Pilgrims climb five square terraces, past walls full of carved stories, up to three round ones.",
+        "source": "src-unesco-592",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "pulse { lat: -7.61, lon: 110.2, radius_km: 40, label: 'Saved' }",
+        "caption": "In the 1970s it is restored with the help of UNESCO.",
+        "source": "src-unesco-592",
+        "consequence": true
+      }
+    ]
+  }
 }

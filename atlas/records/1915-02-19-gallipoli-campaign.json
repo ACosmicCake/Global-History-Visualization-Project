@@ -1,7 +1,7 @@
 {
   "id": "1915-02-19-gallipoli-campaign",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "Least sure of the end date: IWM gives 9 January 1916 and 'mid-January 1916' on the same page, while the Australian War Memorial gives 19–20 December for the evacuation of the Australians; the record uses IWM. The pin is the peninsula (GeoNames), though the 19 February action was at the Dardanelles forts at its tip. Only IWM and AWM casualty figures were opened, so no per-nation Ottoman or Allied totals are given.",
   "author": "historian-agent:o-s48",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:41:25.448Z",
   "changelog": [
     {
@@ -129,6 +129,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1915-02-19",
+        "action": "flow.arcs { from: [39.9, 25.2], to: [40.15, 26.4], labels: ['Allied warships'] }",
+        "caption": "British and French ships attack the Dardanelles. They want to open the way to Constantinople.",
+        "source": "src-iwm",
+        "consequence": false
+      },
+      {
+        "span": "1915-04-25",
+        "action": "marker.pin { at: [40.3333, 26.5], label: 'Gallipoli' }",
+        "caption": "The ships do not get through. Troops land on the peninsula.",
+        "source": "src-awm",
+        "consequence": false
+      },
+      {
+        "span": "1915-08",
+        "action": "numbers.counter { value: 500000, unit: 'dead, wounded and sick on all sides, or more', lat: 40.33, lon: 26.5 }",
+        "caption": "They hold only a strip of land. The losses are terrible.",
+        "source": "src-iwm",
+        "consequence": false
+      },
+      {
+        "span": "1916-01-09",
+        "action": "pulse { lat: 40.33, lon: 26.5, radius_km: 40, label: 'Gone' }",
+        "caption": "The last Allied soldiers are taken off.",
+        "source": "src-iwm",
+        "consequence": true
+      }
+    ]
+  }
 }

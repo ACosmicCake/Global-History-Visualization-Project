@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s25",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0695-tikal-victory-over-calakmul",
   "kind": "event",
   "title": "Tikal's victory over Calakmul (695)",
@@ -140,6 +140,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0690",
+        "action": "sites.show { at: [17.222, -89.624, 18.105, -89.81], labels: ['Tikal', 'Calakmul'] }",
+        "caption": "Two Maya cities have fought each other for a long time.",
+        "source": "src-penn",
+        "consequence": false
+      },
+      {
+        "span": "0695",
+        "action": "flow.arcs { from: [17.222, -89.624], to: [18.105, -89.81], labels: ['Jasaw Chan K’awiil'] }",
+        "caption": "King Jasaw Chan Kʼawiil of Tikal defeats Calakmul.",
+        "source": "src-penn",
+        "consequence": false
+      },
+      {
+        "span": "0700",
+        "action": "pulse { lat: 17.22, lon: -89.62, radius_km: 120, label: 'Tikal on top' }",
+        "caption": "The battle changes the course of Maya history.",
+        "source": "src-penn",
+        "consequence": true
+      }
+    ]
+  }
 }

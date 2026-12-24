@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 4,
+  "record_version": 5,
   "tier": "outline",
   "status": "outline",
   "id": "1989-velvet-revolution",
@@ -111,7 +111,7 @@
   ],
   "reviewer_note": "Pin is Národní Street, where the 17 November 1989 confrontation took place, a proxy for a nationwide event. Wilson Center says six weeks to 29 December; Prague City Tourism supplies pin and start date only.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:58:36.538Z",
   "changelog": [
     {
@@ -133,6 +133,39 @@
       "date": "2026-11-04",
       "version": 4,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 5,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1989-11-17",
+        "action": "marker.pin { at: [50.0815, 14.4162], label: 'Národní Street' }",
+        "caption": "In Prague the police beat students who are marching.",
+        "source": "src-prague",
+        "consequence": false
+      },
+      {
+        "span": "1989-11",
+        "action": "pulse { lat: 49.8, lon: 15.5, radius_km: 300, label: 'Strikes and crowds' }",
+        "caption": "Strikes and huge protests follow all over Czechoslovakia.",
+        "source": "src-wilson",
+        "consequence": false
+      },
+      {
+        "span": "1989-12-29",
+        "action": "marker.pin { at: [50.0909, 14.4005], label: 'President Havel' }",
+        "caption": "In six weeks the Communist rule is gone, without bloodshed. The writer Václav Havel is elected president.",
+        "source": "src-wilson",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1995-12-16-truth-and-reconciliation-commission",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "The pin is Cape Town, where the first meeting took place; the hearings were held at many venues. I could not open a page giving the date and place of the first public hearing, so the record covers the establishment date and overall hearing numbers only.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:44:09.429Z",
   "changelog": [
     {
@@ -144,6 +144,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1995-12-16",
+        "action": "marker.pin { at: [-33.9253, 18.4239], label: 'Cape Town' }",
+        "caption": "The commission holds its first meeting in the home of Archbishop Desmond Tutu.",
+        "source": "src-mg-trc",
+        "consequence": false
+      },
+      {
+        "span": "1996",
+        "action": "numbers.counter { value: 21000, unit: 'victims are heard, about', lat: -33.93, lon: 18.42 }",
+        "caption": "People tell what was done to them. There are more than 2,500 hearings.",
+        "source": "src-doj-trc",
+        "consequence": false
+      },
+      {
+        "span": "1998",
+        "action": "region.fill { lat: -29, lon: 25, radius_km: 700, label: '1960 to 1994' }",
+        "caption": "It looks into the worst crimes between March 1960 and May 1994.",
+        "source": "src-doj-trc",
+        "consequence": true
+      }
+    ]
+  }
 }

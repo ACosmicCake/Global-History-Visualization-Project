@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1400-zeami-and-noh-theatre",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "The two sources disagree on the date of Fushikaden (1400-1402 vs 1418), and the-NOH.com places the meeting with Yoshimitsu at Imakumano without a year. Pin is a city-centroid proxy; no source gives a single site. Kind and date range are my framing of a person/work.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -128,25 +128,38 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T18:09:27.361Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1400",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Zeami, the son of the sarugaku performer Kan'ami, gained the patronage of the shogun Ashikaga Yoshimitsu after Yoshimitsu saw their troupe perform near Kyoto in 1374.",
-        "source": "src-ebsco-zeami"
+        "span": "1374",
+        "action": "marker.pin { at: [35.0116, 135.7681], label: 'Kyoto' }",
+        "caption": "The shogun Yoshimitsu sees a troupe of actors and becomes its patron. One of them is Zeami, son of the leader.",
+        "source": "src-noh-zeami",
+        "consequence": false
       },
       {
-        "span": "1418",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "His first treatise on the aesthetics of Noh, the Fushikaden, is dated 1400–1402 by one source, while another says it was completed in 1418.",
+        "span": "1400",
+        "action": "pulse { lat: 35.01, lon: 135.77, radius_km: 60, label: 'The Fushikaden' }",
+        "caption": "Zeami begins to write about the art of Noh. His first book is the Fushikaden.",
         "source": "src-ebsco-zeami",
+        "consequence": false
+      },
+      {
+        "span": "1434",
+        "action": "flow.arcs { from: [35.01, 135.77], to: [38.02, 138.37], labels: ['Sado'] }",
+        "caption": "He is sent into exile on the island of Sado.",
+        "source": "src-noh-zeami",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1911-wu-lien-teh-manchurian-plague",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Toll is \"about 60,000\" (SMJ) vs \"more than 60,000\" (Infez Med). Pin is the Harbin city centroid; Manzhouli (first case) and Mukden are other sites. The SMJ article gives 19 December 1910 as Wu's instruction date.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -130,7 +130,54 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T18:09:26.933Z"
+  "published_at": "2026-10-22T18:09:26.933Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1910-10",
+        "action": "flow.arcs { from: [49.6, 117.43], to: [45.759, 126.628], labels: ['Manzhouli to Harbin'] }",
+        "caption": "A plague of the lungs breaks out in Manzhouli. It reaches Harbin and other cities.",
+        "source": "src-michaleas-plague",
+        "consequence": false
+      },
+      {
+        "span": "1910-12",
+        "action": "marker.pin { at: [45.7594, 126.6276], label: 'Harbin' }",
+        "caption": "The doctor Wu Lien-teh is sent to lead the fight.",
+        "source": "src-lee-wu",
+        "consequence": false
+      },
+      {
+        "span": "1911-01-31",
+        "action": "pulse { lat: 45.76, lon: 126.63, radius_km: 20, label: 'The dead are burned' }",
+        "caption": "With his support mass cremation begins.",
+        "source": "src-lee-wu",
+        "consequence": false
+      },
+      {
+        "span": "1911-03-01",
+        "action": "numbers.counter { value: 60000, unit: 'dead, or more', lat: 45.76, lon: 126.63 }",
+        "caption": "The last case is recorded.",
+        "source": "src-michaleas-plague",
+        "consequence": false
+      },
+      {
+        "span": "1911-04",
+        "action": "marker.pin { at: [41.8, 123.43], label: 'Mukden' }",
+        "caption": "He leads an international conference on the plague.",
+        "source": "src-lee-wu",
+        "consequence": true
+      }
+    ]
+  }
 }

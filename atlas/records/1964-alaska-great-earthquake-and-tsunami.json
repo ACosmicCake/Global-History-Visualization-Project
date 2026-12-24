@@ -1,7 +1,7 @@
 {
   "id": "1964-alaska-great-earthquake-and-tsunami",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -94,7 +94,7 @@
   ],
   "reviewer_note": "The ISC origin time is 28 March 03:36 UTC, which corresponds to 27 March local time; I used 27 March as in Britannica. Location is given only as south-central Alaska, so the uncertainty is approximate. (Drafted by the Wikipedia pipeline from isc.ac.uk, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:55:16.901Z",
   "changelog": [
     {
@@ -106,6 +106,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1964-03-27",
+        "action": "marker.pin { at: [61.02, -147.65], label: 'Magnitude 9.2' }",
+        "caption": "An enormous earthquake shakes the south of Alaska.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1964-03-27",
+        "action": "pulse { lat: 61.02, lon: -147.65, radius_km: 640, label: 'Felt over 502,000 square miles' }",
+        "caption": "Wide areas are tilted or lifted. Land slides into the sea.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1964-03-28",
+        "action": "flow.arcs { from: [59.5, -147], to: [41.755, -124.2], labels: ['Crescent City'] }",
+        "caption": "Tsunamis run along the coast as far as California.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1964",
+        "action": "numbers.counter { value: 131, unit: 'dead', lat: 61.02, lon: -147.65 }",
+        "caption": "The death toll is 131, but the damage is great.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

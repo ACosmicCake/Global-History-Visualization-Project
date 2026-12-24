@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s26",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0009-xin-dynasty-of-wang-mang",
   "kind": "period",
   "title": "Xin dynasty of Wang Mang",
@@ -125,21 +125,36 @@
   ],
   "reviewer_note": "Pin is modern Xi'an (Chang'an); the capital is named in the EBSCO page only in passing. Sources differ on whether the Xin counts as a legitimate dynasty; the framing is neutral.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "9",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 9 CE Wang Mang, a relative of the Han empress dowager, ended Han rule and proclaimed the Xin dynasty, claiming to revive Zhou institutions.",
-        "source": "src-ebsco-wm"
+        "span": "0009",
+        "action": "marker.pin { at: [34.3083, 108.8583], label: 'Chang'an' }",
+        "caption": "Wang Mang, a relative of the empress dowager, ends the rule of the Han. He founds the Xin dynasty.",
+        "source": "src-ebsco-wm",
+        "consequence": false
       },
       {
-        "span": "23",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "His land, currency and monopoly reforms largely failed, and he was killed in 23 CE.",
+        "span": "0010",
+        "action": "region.fill { lat: 34, lon: 112, radius_km: 800, label: 'Reforms' }",
+        "caption": "He gives new orders for land, money and trade. He says that he is bringing back the old ways of the Zhou.",
+        "source": "src-libre-wm",
+        "consequence": false
+      },
+      {
+        "span": "0023",
+        "action": "pulse { lat: 34.31, lon: 108.86, radius_km: 30, label: 'Killed' }",
+        "caption": "Most of his reforms fail. He is killed.",
         "source": "src-ebsco-wm",
+        "consequence": false
+      },
+      {
+        "span": "0025",
+        "action": "flow.arcs { from: [34.31, 108.86], to: [34.73, 112.6], labels: ['Eastern Han'] }",
+        "caption": "The Han return. They rule from the east.",
+        "source": "src-libre-wm",
         "consequence": true
       }
     ],
@@ -156,6 +171,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

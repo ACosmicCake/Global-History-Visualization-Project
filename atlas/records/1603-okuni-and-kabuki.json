@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1603-okuni-and-kabuki",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "The Kyoto National Museum entry says the screen dates to the 17th century and depicts a 1603 performance; EBSCO says many details are uncertain. Pin is the OSM node at the shrine entrance, not a performance spot on the Kamo river.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -124,7 +124,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T18:09:27.794Z"
+  "published_at": "2026-10-22T18:09:27.794Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1603",
+        "action": "marker.pin { at: [35.0281, 135.7361], label: 'Kitano Tenmangu' }",
+        "caption": "The dancer Okuni performs at a shrine in Kyoto.",
+        "source": "src-gac-okuni",
+        "consequence": false
+      },
+      {
+        "span": "1603",
+        "action": "pulse { lat: 35.01, lon: 135.77, radius_km: 8, label: 'By the Kamo River' }",
+        "caption": "She also plays on the river bank. Her new style is called kabuki.",
+        "source": "src-ebsco-okuni",
+        "consequence": false
+      },
+      {
+        "span": "1629",
+        "action": "region.fill { lat: 35.5, lon: 136.5, radius_km: 350, label: 'Women banned' }",
+        "caption": "The authorities forbid actresses on the stage.",
+        "source": "src-ebsco-okuni",
+        "consequence": true
+      }
+    ]
+  }
 }

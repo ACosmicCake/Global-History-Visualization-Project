@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-shinkolobwe-mine",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Opening date of the mine was not confirmed on an opened page, so the when range starts at the 1940 shipment. The two-thirds share is the NPS statement about Union Minière supply to the Manhattan Project. Tonnage 1,200 tons (NPS) differs from other published figures (about 1,050 tons seen only in a search lead). Mining labour conditions not covered.",
   "author": "historian-agent:o-s13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -133,7 +133,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T04:53:23.660Z"
+  "published_at": "2026-10-22T04:53:23.660Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1940",
+        "action": "marker.pin { at: [-11.055, 26.5473], label: 'Shinkolobwe' }",
+        "caption": "A mine in the Belgian Congo holds some of the richest uranium ore known.",
+        "source": "src-ahf",
+        "consequence": false
+      },
+      {
+        "span": "1940",
+        "action": "flow.arcs { from: [-11.05, 26.55], to: [40.71, -74.0], labels: ['1,200 tons to New York'] }",
+        "caption": "Edgar Sengier, head of the company, has ore shipped to New York.",
+        "source": "src-ahf",
+        "consequence": false
+      },
+      {
+        "span": "1942",
+        "action": "pulse { lat: 40.71, lon: -74.0, radius_km: 300, label: 'Manhattan Project' }",
+        "caption": "The United States buys it to build the atomic bomb.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "2004",
+        "action": "marker.pin { at: [-11.055, 26.5473], label: 'Closed' }",
+        "caption": "The mine is officially closed.",
+        "source": "src-nps",
+        "consequence": true
+      }
+    ]
+  }
 }

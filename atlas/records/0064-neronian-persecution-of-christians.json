@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Describes torture and execution of civilians.",
   "author": "historian-agent:o-s44",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0064-neronian-persecution-of-christians",
   "kind": "event",
   "title": "Nero's persecution of Christians after the fire of Rome",
@@ -144,24 +144,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "64",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After a fire in 64 destroyed most of Rome, Tacitus reports that Nero blamed a group the people called Christians and punished them with severe tortures.",
-        "source": "src-livius-tacitus"
+        "span": "0064-07",
+        "action": "marker.pin { at: [41.8919, 12.5113], label: 'Rome' }",
+        "caption": "Fire destroys most of Rome.",
+        "source": "src-ect-tacitus",
+        "consequence": false
       },
       {
-        "span": "64",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Victims were covered in animal skins and torn by dogs, nailed to crosses, or burned as night lighting.",
+        "span": "0064",
+        "action": "pulse { lat: 41.89, lon: 12.49, radius_km: 6, label: 'Someone to blame' }",
+        "caption": "The historian Tacitus reports that Nero blames the people called Christians.",
         "source": "src-livius-tacitus",
+        "consequence": false
+      },
+      {
+        "span": "0064",
+        "action": "marker.pin { at: [41.9022, 12.4539], label: 'Tortured and killed' }",
+        "caption": "Some are torn by dogs, some nailed to crosses, some burned as torches at night.",
+        "source": "src-perseus-tacitus",
         "consequence": true
       }
     ],

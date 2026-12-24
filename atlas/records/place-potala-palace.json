@@ -1,7 +1,7 @@
 {
   "id": "place-potala-palace",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -216,7 +216,7 @@
   },
   "reviewer_note": "Shape block. UNESCO's 'more than 110 m' is the only opened height; other pages give 117 m. The plan dimensions are for the White Palace, not the whole complex, so the model understates the red central block's footprint. Least sure of the dimension mix and of the 'intact' phase (bridged).",
   "author": "historian-agent:m-4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -227,7 +227,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T05:13:00.887Z"
+  "published_at": "2026-10-22T05:13:00.887Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1645",
+        "action": "marker.pin { at: [29.6576, 91.117], label: 'Red Mountain, Lhasa' }",
+        "caption": "The government of the Fifth Dalai Lama starts to rebuild a palace on a hill where one stood in the 7th century.",
+        "source": "src-unesco-707",
+        "consequence": false
+      },
+      {
+        "span": "1648",
+        "action": "pulse { lat: 29.66, lon: 91.12, radius_km: 10, label: 'White Palace' }",
+        "caption": "The White Palace is ready after three years.",
+        "source": "src-icomos-potala",
+        "consequence": false
+      },
+      {
+        "span": "1694",
+        "action": "numbers.counter { value: 110, unit: 'metres high, or more', lat: 29.66, lon: 91.12 }",
+        "caption": "The Red Palace is finished.",
+        "source": "src-unesco-707",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 3700, unit: 'metres above the sea', lat: 29.66, lon: 91.12 }",
+        "caption": "It still stands above Lhasa.",
+        "source": "src-unesco-707",
+        "consequence": true
+      }
+    ]
+  }
 }

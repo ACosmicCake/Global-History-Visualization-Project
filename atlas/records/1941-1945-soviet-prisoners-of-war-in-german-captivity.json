@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1941-1945-soviet-prisoners-of-war-in-german-captivity",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Pin is the mean of three camps named by USHMM, not one event site; real extent is camps and transit across German-held Europe. Encyclopedia.com says nearly two million died by end of 1941; USHMM says about 2,000,000 by February 1942; both reported as stated.",
   "author": "historian-agent:o-s46",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:24:09.629Z",
   "changelog": [
     {
@@ -147,6 +147,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1941",
+        "action": "region.fill { lat: 52, lon: 27, radius_km: 700, label: 'Millions captured' }",
+        "caption": "Germany invades the Soviet Union and takes millions of prisoners.",
+        "source": "src-ency",
+        "consequence": false
+      },
+      {
+        "span": "1942-02",
+        "action": "numbers.counter { value: 2000000, unit: 'dead, about', lat: 52, lon: 24 }",
+        "caption": "By February 1942 most of them are already dead. They die of hunger and cold.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1943",
+        "action": "sites.show { at: [50.04, 19.18, 48.26, 14.5, 51.0, 16.28], labels: ['Auschwitz', 'Mauthausen', 'Gross-Rosen'] }",
+        "caption": "Prisoners are also held in concentration camps.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1945",
+        "action": "numbers.counter { range: [2530000, 3300000], unit: 'dead', lat: 52, lon: 24 }",
+        "caption": "Of 5.7 million prisoners, about half do not survive.",
+        "source": "src-ency",
+        "consequence": true
+      }
+    ]
+  }
 }

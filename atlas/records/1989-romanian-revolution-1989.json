@@ -1,7 +1,7 @@
 {
   "id": "1989-romanian-revolution-1989",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Pin is Timișoara (where the revolt began), a proxy for a nationwide event that also centred on Bucharest; coordinates are from a general site. ENRS is the only non-commercial source.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:31:26.320Z",
   "changelog": [
     {
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1989-12-16",
+        "action": "marker.pin { at: [45.7607, 21.2268], label: 'Timișoara' }",
+        "caption": "The authorities want to evict the pastor László Tőkés. People gather to protect him, and a protest begins.",
+        "source": "src-enrs",
+        "consequence": false
+      },
+      {
+        "span": "1989-12-22",
+        "action": "flow.arcs { from: [45.76, 21.23], to: [44.44, 26.1], labels: ['To Bucharest'] }",
+        "caption": "The protest reaches the whole country. The army changes sides, and Nicolae and Elena Ceaușescu flee by helicopter.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1989-12-25",
+        "action": "pulse { lat: 44.9, lon: 25.4, radius_km: 120, label: 'Tried and shot' }",
+        "caption": "They are caught, tried and executed.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1989",
+        "action": "numbers.counter { value: 1000, unit: 'dead, or more', lat: 45.5, lon: 24.5 }",
+        "caption": "More than a thousand people have died.",
+        "source": "src-enrs",
+        "consequence": true
+      }
+    ]
+  }
 }

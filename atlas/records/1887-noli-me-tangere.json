@@ -1,7 +1,7 @@
 {
   "id": "1887-noli-me-tangere",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "work",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "The pin is Berlin as the place of printing, not the Philippines where the story is set. The NLP page gives March 1887 for the print run; the exact publication day was not confirmed on an opened page.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:57.273Z",
   "changelog": [
     {
@@ -136,6 +136,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1887",
+        "action": "marker.pin { at: [52.5167, 13.3833], label: 'Berlin' }",
+        "caption": "The young Filipino José Rizal finishes a novel in Berlin.",
+        "source": "src-nlp-noli",
+        "consequence": false
+      },
+      {
+        "span": "1887-03",
+        "action": "numbers.counter { value: 2000, unit: 'copies', lat: 52.52, lon: 13.38 }",
+        "caption": "His friend Máximo Viola lends him 300 pesos for the printer.",
+        "source": "src-nlp-noli",
+        "consequence": false
+      },
+      {
+        "span": "1887",
+        "action": "flow.arcs { from: [52.52, 13.38], to: [14.6, 120.98], labels: ['The Philippines'] }",
+        "caption": "The book mocks the Spanish friars and shows the abuses of colonial rule.",
+        "source": "src-ebsco-rizal",
+        "consequence": true
+      }
+    ]
+  }
 }

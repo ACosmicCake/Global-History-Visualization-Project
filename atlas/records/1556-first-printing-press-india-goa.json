@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "audience_note": null,
   "id": "1556-first-printing-press-india-goa",
   "kind": "event",
@@ -127,24 +127,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1556",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Jesuits brought the first printing press to India in 1556, setting it up at St Paul's College in Old Goa.",
-        "source": "src-printweek"
+        "span": "1556-09",
+        "action": "flow.arcs { from: [38.71, -9.14], to: [15.444, 73.886], labels: ['A press from Portugal'] }",
+        "caption": "Jesuits bring a printing press to Goa. It is the first in India.",
+        "source": "src-goan",
+        "consequence": false
       },
       {
-        "span": "1556",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The first known imprint appeared in November 1556; earlier prints, likely catechisms or pamphlets, are now lost.",
+        "span": "1556-10",
+        "action": "marker.pin { at: [15.4438, 73.8857], label: 'St Paul's College' }",
+        "caption": "They set it up in their college. The Spaniard Juan de Bustamante is the printer.",
         "source": "src-printweek",
+        "consequence": false
+      },
+      {
+        "span": "1556-11",
+        "action": "pulse { lat: 15.44, lon: 73.89, radius_km: 400, label: 'The first print' }",
+        "caption": "The first known print appears in November.",
+        "source": "src-goan",
         "consequence": true
       }
     ],

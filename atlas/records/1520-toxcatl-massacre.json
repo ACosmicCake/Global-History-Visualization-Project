@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1520-toxcatl-massacre",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Least sure of the day: Kruell says 23 May while other accounts give 20–22 May; the Spanish justification (an alleged plot) is contested and not assessed here.",
   "author": "historian-agent:o-s5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:43:29.312Z",
   "changelog": [
     {
@@ -132,6 +132,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1520-05",
+        "action": "flow.arcs { from: [19.435, -99.131], to: [19.2, -96.13], labels: ['Cortés to the coast'] }",
+        "caption": "Hernán Cortés leaves Tenochtitlan for the coast. Pedro de Alvarado stays behind with some of the men.",
+        "source": "src-kruell",
+        "consequence": false
+      },
+      {
+        "span": "1520-05",
+        "action": "marker.pin { at: [19.435, -99.1314], label: 'Templo Mayor' }",
+        "caption": "At the feast of Toxcatl the nobles dance unarmed. Alvarado has them killed.",
+        "source": "src-doaks",
+        "consequence": false
+      },
+      {
+        "span": "1520-06",
+        "action": "pulse { lat: 19.44, lon: -99.13, radius_km: 20, label: 'The city rises' }",
+        "caption": "The people attack the Spaniards. In these days Moctezuma dies.",
+        "source": "src-doaks",
+        "consequence": false
+      },
+      {
+        "span": "1520-06-30",
+        "action": "flow.arcs { from: [19.435, -99.131], to: [19.46, -99.19], labels: ['Noche Triste'] }",
+        "caption": "The Spaniards flee the city by night.",
+        "source": "src-doaks",
+        "consequence": true
+      }
+    ]
+  }
 }

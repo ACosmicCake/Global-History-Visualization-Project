@@ -1,7 +1,7 @@
 {
   "id": "person-ban-zhao",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Least sure of the pin and death date. The sources say she worked in the imperial library at \"the capital\" (Dongguan Imperial Library) but do not name Luoyang; identifying the Later Han capital as Luoyang is reference knowledge. Death is given as 116 or 120.",
   "author": "historian-agent:o-s6",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:55:52.686Z",
   "changelog": [
     {
@@ -132,6 +132,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0045",
+        "action": "marker.pin { at: [34.6587, 112.4245], label: 'Luoyang' }",
+        "caption": "Ban Zhao grows up in a family of historians. Her father and her brother write the history of the Han.",
+        "source": "src-whc-ban",
+        "consequence": false
+      },
+      {
+        "span": "0092",
+        "action": "pulse { lat: 34.66, lon: 112.42, radius_km: 30, label: 'The imperial library' }",
+        "caption": "Her brother dies with the book unfinished. The emperor calls her to the library to complete it.",
+        "source": "src-whc-ban",
+        "consequence": false
+      },
+      {
+        "span": "0106",
+        "action": "numbers.counter { value: 8, unit: 'tables of the Book of Han are her work', lat: 34.66, lon: 112.42 }",
+        "caption": "She adds what is missing.",
+        "source": "src-ucla-ban",
+        "consequence": false
+      },
+      {
+        "span": "0110",
+        "action": "marker.pin { at: [34.6587, 112.4245], label: 'Lessons for Women' }",
+        "caption": "She also writes Lessons for Women. The book has a long influence.",
+        "source": "src-ucla-ban",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
   "audience_note": null,
   "confidence": "probable",
   "author": "historian-agent:m-8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-tiwanaku",
   "title": "Tiwanaku",
   "summary": "Tiwanaku, on the Altiplano near Lake Titicaca at 3,850 m, grew from a small settlement into a planned ceremonial city between about 400 and 900 CE. Its stone monuments include the Akapana pyramid, the Kalasasaya temple and the Gate of the Sun. Excavators report that around 700 CE earlier monuments were pulled down to build the Akapana, which was left unfinished when monumental building ended by about 950.",
@@ -242,6 +242,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0400",
+        "action": "marker.pin { at: [-16.5559, -68.6729], label: 'Tiwanaku' }",
+        "caption": "On the high plain near Lake Titicaca a small settlement grows into a sacred city.",
+        "source": "src-unesco-567",
+        "consequence": false
+      },
+      {
+        "span": "0600",
+        "action": "numbers.counter { value: 3850, unit: 'metres above the sea', lat: -16.56, lon: -68.67 }",
+        "caption": "Among its stone buildings are the Kalasasaya temple and the Gate of the Sun.",
+        "source": "src-unesco-567",
+        "consequence": false
+      },
+      {
+        "span": "0700",
+        "action": "pulse { lat: -16.56, lon: -68.67, radius_km: 30, label: 'The Akapana' }",
+        "caption": "Older monuments are torn down to build a huge pyramid. It is never finished.",
+        "source": "src-aia-akapana",
+        "consequence": false
+      },
+      {
+        "span": "0950",
+        "action": "marker.pin { at: [-16.5559, -68.6729], label: 'Building ends' }",
+        "caption": "By about 950 no more monuments are built.",
+        "source": "src-aia-akapana",
+        "consequence": true
+      }
+    ]
+  }
 }

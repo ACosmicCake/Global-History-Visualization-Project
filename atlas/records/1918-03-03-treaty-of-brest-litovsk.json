@@ -1,7 +1,7 @@
 {
   "id": "1918-03-03-treaty-of-brest-litovsk",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -143,7 +143,7 @@
   ],
   "reviewer_note": "Pin is the Brest Fortress; the Avalon text says only that the treaty was executed at Brest-Litovsk. Least sure of the territorial loss figure, which is World History Encyclopedia's alone.",
   "author": "historian-agent:o-s50",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:40:17.977Z",
   "changelog": [
     {
@@ -155,6 +155,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1918-03-03",
+        "action": "marker.pin { at: [52.0871, 23.6547], label: 'Brest-Litovsk' }",
+        "caption": "Soviet Russia makes a separate peace with Germany and its allies.",
+        "source": "src-avalon-brest",
+        "consequence": false
+      },
+      {
+        "span": "1918-03-03",
+        "action": "region.fill { lat: 52, lon: 27, radius_km: 650, label: 'Lands lost' }",
+        "caption": "Russia gives up wide lands in the west and has to make peace with Ukraine.",
+        "source": "src-avalon-brest",
+        "consequence": false
+      },
+      {
+        "span": "1918-03-03",
+        "action": "numbers.counter { value: 290000, unit: 'square miles lost', lat: 52, lon: 27 }",
+        "caption": "The loss is enormous.",
+        "source": "src-wh-brest",
+        "consequence": false
+      },
+      {
+        "span": "1918-11",
+        "action": "pulse { lat: 52.09, lon: 23.65, radius_km: 300, label: 'Void' }",
+        "caption": "After the armistice in November the Allies treat the treaty as void.",
+        "source": "src-nam-brest",
+        "consequence": true
+      }
+    ]
+  }
 }

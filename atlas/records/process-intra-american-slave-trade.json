@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s9",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "process-intra-american-slave-trade",
   "kind": "process",
   "title": "Intra-American slave trade",
@@ -113,26 +113,35 @@
   ],
   "reviewer_note": "No aggregate captive total was found on opened pages; the Emory 2019 article cites \"some 92,000 Africans\" in a sentence whose scope is unclear, so I omit it. Voyage counts are database figures, not the numbers of people moved. Pin is a Caribbean reference point for a hemisphere-wide process.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1500",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "In the sixteenth century captives were first moved from Caribbean islands to the American mainland.",
-        "source": "src-sv"
+        "span": "1520",
+        "action": "flow.arcs { from: [18.47, -69.9], to: [9.55, -79.65], labels: ['From island to mainland'] }",
+        "caption": "Enslaved people are shipped not only from Africa. They are also taken from the Caribbean to the mainland.",
+        "source": "src-sv",
+        "consequence": false
       },
       {
-        "span": "1831",
-        "action": "pulse { radius_km: 600 }",
-        "caption": "Over 3,200 coastwise voyages carried enslaved people to New Orleans (1820-1860); over 12,000 voyages reached Rio de Janeiro (1831-1860).",
-        "source": "src-sv"
+        "span": "1840",
+        "action": "flow.arcs { from: [37.54, -77.43, 32.78, -79.93], to: [29.95, -90.07], labels: ['New Orleans'] }",
+        "caption": "Between 1820 and 1860 more than 3,200 voyages along the coast bring captives to New Orleans.",
+        "source": "src-emory",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "flow.arcs { from: [-12.97, -38.5, -8.05, -34.88], to: [-22.91, -43.17], labels: ['Rio de Janeiro'] }",
+        "caption": "More than 12,000 voyages reach Rio de Janeiro.",
+        "source": "src-emory",
+        "consequence": false
       },
       {
         "span": "2022",
-        "action": "numbers.counter { range: [11521, 27680] }",
-        "caption": "The database grew from 11,521 listed voyages in 2019 to 27,680 in 2022; up to a fifth of Africans sailed on again.",
+        "action": "numbers.counter { value: 27680, unit: 'voyages in the database', lat: 15, lon: -75 }",
+        "caption": "Researchers have listed them. Up to a fifth of the Africans were shipped on again.",
         "source": "src-sv",
         "consequence": true
       }
@@ -149,6 +158,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

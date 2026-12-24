@@ -1,7 +1,7 @@
 {
   "id": "person-mau-piailug",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -144,7 +144,7 @@
   ],
   "reviewer_note": "The 1976 voyage length is quoted differently (about 2,300 miles on the voyaging society page, about 2,500 miles in a news report), so no distance is stated. The death date comes from a headline in the society tribute list. The pin is the island of Satawal, to within a few kilometres.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:55.232Z",
   "changelog": [
     {
@@ -156,6 +156,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1932",
+        "action": "marker.pin { at: [7.382, 147.032], label: 'Satawal' }",
+        "caption": "Mau Piailug is born on a small island in Micronesia. He becomes a master navigator.",
+        "source": "src-doi-oia",
+        "consequence": false
+      },
+      {
+        "span": "1976",
+        "action": "flow.arcs { from: [21.3, -157.86], to: [-17.53, -149.57], labels: ['Hawaiʻi to Tahiti'] }",
+        "caption": "He guides the canoe Hōkūleʻa to Tahiti without instruments. Nobody had done this for over 600 years.",
+        "source": "src-pvs-2007",
+        "consequence": false
+      },
+      {
+        "span": "2007",
+        "action": "pulse { lat: 21, lon: -157.5, radius_km: 300, label: 'He teaches' }",
+        "caption": "He teaches Hawaiian navigators what he knows.",
+        "source": "src-pvs-tributes",
+        "consequence": false
+      },
+      {
+        "span": "2010-07-12",
+        "action": "marker.pin { at: [7.382, 147.032], label: 'His death' }",
+        "caption": "He dies on Satawal, aged 78.",
+        "source": "src-doi-oia",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-hoover-dam",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -201,7 +201,7 @@
   ],
   "reviewer_note": "Shape wall with linear true (the dam is drawn as a path). Height 726.4 ft is the Bureau of Reclamation figure (ASCE: 726 ft); lengths converted from feet to metres. Dates: the Bureau gives a start as the contract date; ASCE gives completion as 1935 and dedication 30 September 1935, the Bureau gives all features complete 1 March 1936; 1936 used as the end. The OSM way is on the dam.",
   "author": "historian-agent:m-16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:56:08.795Z",
   "changelog": [
     {
@@ -213,6 +213,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1931-04-20",
+        "action": "marker.pin { at: [36.0157, -114.7375], label: 'Black Canyon' }",
+        "caption": "Work starts on a giant dam in the Colorado River. The builders have seven years.",
+        "source": "src-usbr-hoover",
+        "consequence": false
+      },
+      {
+        "span": "1933-06-06",
+        "action": "pulse { lat: 36.02, lon: -114.74, radius_km: 10, label: 'Concrete' }",
+        "caption": "The first concrete is poured.",
+        "source": "src-usbr-hoover",
+        "consequence": false
+      },
+      {
+        "span": "1936-03-01",
+        "action": "numbers.counter { value: 726.4, unit: 'feet high', lat: 36.02, lon: -114.74 }",
+        "caption": "The dam is finished two years early.",
+        "source": "src-usbr-hoover",
+        "consequence": true
+      }
+    ]
+  }
 }

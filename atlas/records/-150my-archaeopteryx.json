@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-150my-archaeopteryx",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Pin is the IUGS serial-site coordinate (48°53'25\"N, 10°58'05\"E), a proxy for the Solnhofen-Eichstätt area, not a single find spot. 150 Ma is approximate. Sources differ on whether the 1861 find was a feather or skeleton.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:25:07.514Z",
   "changelog": [
     {
@@ -134,24 +134,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-150000000",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Archaeopteryx was an early feathered, bird-like animal that lived around 150 million years ago in the Late Jurassic, in the lagoon deposits of the Solnhofen area of Bavaria.",
-        "source": "src-nhmu"
+        "span": "c. 150 million years ago",
+        "action": "marker.pin { at: [48.8903, 10.9681], label: 'Solnhofen' }",
+        "caption": "Lagoons cover the south of what is now Germany. A small animal with feathers lives there, much like a bird.",
+        "source": "src-nhmu",
+        "consequence": false
       },
       {
-        "span": "-150000000",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Its first fossil, a feather, turned up in 1861, and all 12 known specimens come from that area.",
-        "source": "src-nhmu",
+        "span": "1861",
+        "action": "pulse { lat: 48.89, lon: 10.97, radius_km: 30, label: 'A feather' }",
+        "caption": "In a quarry someone finds the print of a single feather in the stone.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 12, unit: 'specimens known', lat: 48.89, lon: 10.97 }",
+        "caption": "All of them come from this one area.",
+        "source": "src-iugs",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1314-battle-of-bannockburn",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Exact battlefield is debated (HES: day-two sites over 4 km apart); pin is the town of Bannockburn, a proxy. Coordinates come from a non-institutional gazetteer; HES gives only an OS grid reference.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:58:26.518Z",
   "changelog": [
     {
@@ -140,6 +140,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1314-06",
+        "action": "flow.arcs { from: [55.77, -2.0], to: [56.09, -3.915], labels: ['Edward II'] }",
+        "caption": "King Edward II of England marches north with a large army. He wants to free Stirling Castle from a siege.",
+        "source": "src-hes-blog",
+        "consequence": false
+      },
+      {
+        "span": "1314-06-24",
+        "action": "marker.pin { at: [56.091, -3.9145], label: 'Bannockburn' }",
+        "caption": "Robert the Bruce beats him in two days of fighting.",
+        "source": "src-hes-inv",
+        "consequence": false
+      },
+      {
+        "span": "1314-06",
+        "action": "pulse { lat: 56.12, lon: -3.94, radius_km: 30, label: 'Stirling' }",
+        "caption": "Edward escapes by boat. Bruce now controls Scotland.",
+        "source": "src-hes-blog",
+        "consequence": false
+      },
+      {
+        "span": "1328",
+        "action": "numbers.counter { value: 14, unit: 'more years of war', lat: 56.09, lon: -3.91 }",
+        "caption": "The war still goes on for a long time.",
+        "source": "src-bt",
+        "consequence": true
+      }
+    ]
+  }
 }

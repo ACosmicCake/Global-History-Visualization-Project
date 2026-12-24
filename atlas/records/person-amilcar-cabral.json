@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-amilcar-cabral",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "Pin is Bafatá (birthplace), a proxy. BlackPast dates open war to 23 January 1963; Britannica says armed campaign launched 1963. Assassination perpetrators differ across sources, so omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:35.708Z",
   "changelog": [
     {
@@ -152,6 +152,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1924",
+        "action": "marker.pin { at: [12.1658, -14.6617], label: 'Bafatá' }",
+        "caption": "Amílcar Cabral is born in Portuguese Guinea.",
+        "source": "src-brit-bio",
+        "consequence": false
+      },
+      {
+        "span": "1963",
+        "action": "region.fill { lat: 12, lon: -15, radius_km: 150, label: 'War against Portugal' }",
+        "caption": "He has founded the PAIGC to free Guinea and Cape Verde. Now it takes up arms.",
+        "source": "src-brit-paigc",
+        "consequence": false
+      },
+      {
+        "span": "1973-01-20",
+        "action": "marker.pin { at: [9.54, -13.68], label: 'Conakry' }",
+        "caption": "He is murdered in Conakry.",
+        "source": "src-blackpast",
+        "consequence": false
+      },
+      {
+        "span": "1973",
+        "action": "pulse { lat: 12, lon: -15, radius_km: 200, label: 'Independence declared' }",
+        "caption": "In the same year Guinea-Bissau declares its independence.",
+        "source": "src-brit-paigc",
+        "consequence": true
+      }
+    ]
+  }
 }

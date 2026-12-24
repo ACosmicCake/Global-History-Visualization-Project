@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2011-tohoku-earthquake-and-tsunami",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Magnitude differs: NOAA 9.1, IRIS/Smithsonian 9.0. Pin is IRIS epicentre (offshore), not a coastal site. NOAA death toll text is 'over 18,000'.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:10:08.056Z",
   "changelog": [
     {
@@ -133,6 +133,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2011-03-11",
+        "action": "marker.pin { at: [38.322, 142.369], label: 'Magnitude 9' }",
+        "caption": "The sea floor breaks at the Japan Trench.",
+        "source": "src-ncei",
+        "consequence": false
+      },
+      {
+        "span": "2011-03-11",
+        "action": "flow.arcs { from: [38.32, 142.9], to: [39.27, 141.89, 38.43, 141.3, 37.42, 141.03], labels: ['Kamaishi', 'Ishinomaki', 'Fukushima'] }",
+        "caption": "Within 30 minutes a tsunami reaches the coast. It runs over the sea walls.",
+        "source": "src-iris",
+        "consequence": false
+      },
+      {
+        "span": "2011-03",
+        "action": "numbers.counter { value: 18000, unit: 'dead, or more', lat: 38.4, lon: 141.4 }",
+        "caption": "More than 18,000 people die.",
+        "source": "src-ncei",
+        "consequence": false
+      },
+      {
+        "span": "2011-03",
+        "action": "marker.pin { at: [37.4231, 141.0331], label: 'Fukushima Daiichi' }",
+        "caption": "At the coast the wave also knocks out three reactors.",
+        "source": "src-ncei",
+        "consequence": true
+      }
+    ]
+  }
 }

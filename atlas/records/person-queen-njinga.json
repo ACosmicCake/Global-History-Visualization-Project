@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-queen-njinga",
@@ -147,7 +147,7 @@
   ],
   "reviewer_note": "Dates differ slightly across pages (1624 versus c. 1625 accession; 1657 peace). Sources are thin: no museum or university page opened, so check against a scholarly biography. The pin is Luanda, not a kingdom seat.",
   "author": "historian-agent:o-s34",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:04:54.822Z",
   "changelog": [
     {
@@ -159,6 +159,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1622",
+        "action": "marker.pin { at: [-8.8383, 13.2344], label: 'Luanda' }",
+        "caption": "Njinga of Ndongo is sent to Luanda to negotiate with the Portuguese.",
+        "source": "src-ahe-njinga",
+        "consequence": false
+      },
+      {
+        "span": "1626",
+        "action": "region.fill { lat: -8.5, lon: 16.5, radius_km: 250, label: 'Matamba' }",
+        "caption": "The Portuguese push inland. She retreats and rules from Matamba.",
+        "source": "src-historyhit-nzinga",
+        "consequence": false
+      },
+      {
+        "span": "1641",
+        "action": "flow.arcs { from: [52.37, 4.9], to: [-8.84, 13.23], labels: ['The Dutch'] }",
+        "caption": "She allies with the Dutch. She pays for her wars partly by selling captives.",
+        "source": "src-gac-nzinga",
+        "consequence": false
+      },
+      {
+        "span": "1657",
+        "action": "pulse { lat: -8.84, lon: 13.23, radius_km: 250, label: 'Peace' }",
+        "caption": "She signs a peace treaty with Portugal. She dies in 1663, still a queen.",
+        "source": "src-ahe-njinga",
+        "consequence": true
+      }
+    ]
+  }
 }

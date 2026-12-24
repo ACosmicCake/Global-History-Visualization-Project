@@ -1,7 +1,7 @@
 {
   "id": "0732-battle-of-tours",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Exact battlefield unknown; pin is Moussais-la-Bataille, a presumed site, with a wide uncertainty. Day (10 October) not confirmed on an opened source.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:35.065Z",
   "changelog": [
     {
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0732-10",
+        "action": "flow.arcs { from: [41, -3], to: [46.58, 0.34], labels: ['From Spain to Poitiers'] }",
+        "caption": "An army from Muslim Spain under Abd al-Rahman comes north through Gaul.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "0732-10",
+        "action": "flow.arcs { from: [49.0, 2.3], to: [46.737, 0.488], labels: ['Charles Martel'] }",
+        "caption": "The Frankish ruler Charles Martel blocks the road to Tours.",
+        "source": "src-britannica",
+        "consequence": false
+      },
+      {
+        "span": "0732-10",
+        "action": "marker.pin { at: [46.7367, 0.4879], label: 'Between Tours and Poitiers' }",
+        "caption": "He wins. The exact place is not known.",
+        "source": "src-tourisme-vienne",
+        "consequence": false
+      },
+      {
+        "span": "0740",
+        "action": "pulse { lat: 35, lon: -4, radius_km: 600, label: 'Berber revolts' }",
+        "caption": "Did the battle save the West? Many historians say that revolts of the Berbers did more to stop the advance.",
+        "source": "src-harvard",
+        "consequence": true
+      }
+    ]
+  }
 }

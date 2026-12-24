@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1978-alma-ata-declaration",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Pin is modern Almaty city centre as proxy for the conference venue. The 2000 goal wording comes from PAHO's summary and EBSCO; the declaration's own text was read only via the PAHO page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:24:53.843Z",
   "changelog": [
     {
@@ -141,6 +141,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1978-09-06",
+        "action": "marker.pin { at: [43.2525, 76.9115], label: 'Alma-Ata' }",
+        "caption": "The World Health Organization and UNICEF hold a conference in Soviet Kazakhstan.",
+        "source": "src-paho-page",
+        "consequence": false
+      },
+      {
+        "span": "1978-09-12",
+        "action": "pulse { lat: 43.25, lon: 76.91, radius_km: 2500, label: 'Health is a human right' }",
+        "caption": "The conference declares that health is a fundamental human right.",
+        "source": "src-paho-decl",
+        "consequence": false
+      },
+      {
+        "span": "2000",
+        "action": "marker.pin { at: [43.2525, 76.9115], label: 'Health for all by 2000' }",
+        "caption": "By this year all people were to have an acceptable level of health, through simple care close to home.",
+        "source": "src-paho-decl",
+        "consequence": true
+      }
+    ]
+  }
 }

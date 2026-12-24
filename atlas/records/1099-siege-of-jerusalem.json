@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1099-siege-of-jerusalem",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Pin is the UNESCO Old City point, a proxy for the besieged city. Start date 7 June is the arrival date per World History Encyclopedia; Fordham page gives only the capture date.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:09:35.232Z",
   "changelog": [
     {
@@ -139,6 +139,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1099-06-07",
+        "action": "flow.arcs { from: [36.2, 36.16], to: [31.778, 35.232], labels: ['Crusaders'] }",
+        "caption": "The army of the First Crusade reaches Jerusalem. The city belongs to the Fatimids of Egypt.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1099-06-13",
+        "action": "marker.pin { at: [31.7778, 35.2317], label: 'A failed attack' }",
+        "caption": "The first attack on the walls fails.",
+        "source": "src-fordham",
+        "consequence": false
+      },
+      {
+        "span": "1099-07",
+        "action": "flow.arcs { from: [32.05, 34.75], to: [31.778, 35.232], labels: ['Timber by way of Jaffa'] }",
+        "caption": "Wood arrives through the port of Jaffa. The attackers build siege towers.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1099-07-15",
+        "action": "marker.pin { at: [31.7778, 35.2317], label: 'Massacre' }",
+        "caption": "They break in on 15 July and kill the people of the city.",
+        "source": "src-fordham",
+        "consequence": true
+      }
+    ]
+  }
 }

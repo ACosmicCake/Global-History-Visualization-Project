@@ -1,7 +1,7 @@
 {
   "id": "person-sayyid-said-of-oman",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -144,7 +144,7 @@
   ],
   "reviewer_note": "Capital-move date disputed: 1840 (Encyclopedia.com, Siyabona) vs 1832 (ICWA). Birth year 1790 per Encyclopedia.com; Britannica (not opened) says 1791. Pin is Stone Town, a proxy. Sources are largely popular/reference.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:19.638Z",
   "changelog": [
     {
@@ -156,6 +156,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1806",
+        "action": "marker.pin { at: [23.614, 58.592], label: 'Muscat' }",
+        "caption": "Said becomes sultan of Oman.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1840",
+        "action": "flow.arcs { from: [23.61, 58.59], to: [-6.163, 39.189], labels: ['The court moves'] }",
+        "caption": "He moves his capital to the island of Zanzibar. One source dates this to 1832.",
+        "source": "src-icwa",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "marker.pin { at: [-6.1631, 39.1892], label: 'Cloves' }",
+        "caption": "He promotes the growing of cloves on the island.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1856",
+        "action": "pulse { lat: -6.16, lon: 39.19, radius_km: 150, label: 'His death' }",
+        "caption": "He rules until his death.",
+        "source": "src-encyc",
+        "consequence": true
+      }
+    ]
+  }
 }

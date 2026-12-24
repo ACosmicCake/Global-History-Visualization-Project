@@ -1,7 +1,7 @@
 {
   "id": "place-itaipu-dam",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -186,7 +186,7 @@
   ],
   "reviewer_note": "Shape wall with model.linear true as instructed. Length 7,919 m is the plant's own \"Total length: 7.919 meters\" (a dot thousands separator); IEEE gives only the river width, 7.9 km. Wikipedia-derived dates of 1971 were not used. Point is a way on the dam from OpenStreetMap; the dam is nearly 8 km long so the point lies on it, not at its centre. No geometry path: neither source names end points.",
   "author": "historian-agent:m-13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:17:28.095Z",
   "changelog": [
     {
@@ -198,6 +198,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1973",
+        "action": "flow.arcs { from: [-15.8, -47.88, -25.28, -57.63], to: [-25.408, -54.589], labels: ['Brazil and Paraguay'] }",
+        "caption": "Brazil and Paraguay agree to build a dam together. Each will own half.",
+        "source": "src-ieee-itaipu",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "marker.pin { at: [-25.4081, -54.5886], label: 'Itaipu' }",
+        "caption": "Work begins on the Paraná River.",
+        "source": "src-ieee-itaipu",
+        "consequence": false
+      },
+      {
+        "span": "1984",
+        "action": "numbers.counter { value: 12.3, unit: 'million cubic metres of concrete', lat: -25.41, lon: -54.59 }",
+        "caption": "It is finished: 196 metres high and almost 8 kilometres long.",
+        "source": "src-itaipu-tourism",
+        "consequence": true
+      }
+    ]
+  }
 }

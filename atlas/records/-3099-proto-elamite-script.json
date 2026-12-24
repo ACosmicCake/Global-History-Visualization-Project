@@ -1,7 +1,7 @@
 {
   "id": "-3099-proto-elamite-script",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "The two sources differ by about two centuries; I kept the Oxford range and showed both. The pin is the modern town centroid, not the Acropole mound. The causal link to proto-cuneiform is not claimed here.",
   "author": "historian-agent:o-s11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:45:01.497Z",
   "changelog": [
     {
@@ -132,23 +132,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-3099",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The proto-Elamite script, used for accounting, appeared in Iran around 3100 BCE.",
-        "source": "src-dahl"
+        "span": "3100 BCE",
+        "action": "marker.pin { at: [32.1942, 48.2436], label: 'Susa' }",
+        "caption": "In Susa in Iran scribes press signs into clay. They keep accounts.",
+        "source": "src-dahl",
+        "consequence": false
       },
       {
-        "span": "-2899",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Entries use decimal number signs and logograms; the language behind them is unknown and the script remains undeciphered.",
+        "span": "3000 BCE",
+        "action": "numbers.counter { value: 1400, unit: 'tablets and pieces from Susa, or more', lat: 32.19, lon: 48.24 }",
+        "caption": "The signs are numbers and pictures for goods.",
+        "source": "src-dahl",
+        "consequence": false
+      },
+      {
+        "span": "2900 BCE",
+        "action": "pulse { lat: 31, lon: 52, radius_km: 600, label: 'Across Iran' }",
+        "caption": "The script is found at other places in Iran as well.",
+        "source": "src-penn-pe",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [32.1942, 48.2436], label: 'Not yet read' }",
+        "caption": "Nobody knows the language behind it. The script still cannot be read.",
         "source": "src-dahl",
         "consequence": true
       }

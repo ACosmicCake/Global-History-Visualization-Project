@@ -1,7 +1,7 @@
 {
   "id": "1964-rivonia-trial",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -150,7 +150,7 @@
   ],
   "reviewer_note": "Least sure of the start date (inferred from trial length) and the count of accused: UCT says eleven accused with all but two convicted; the Foundation names eight sentenced and Rusty Bernstein acquitted on 11 June.",
   "author": "historian-agent:o-s20",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:40:49.240Z",
   "changelog": [
     {
@@ -162,6 +162,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1963",
+        "action": "marker.pin { at: [-26.05, 28.06], label: 'Liliesleaf Farm, Rivonia' }",
+        "caption": "Leaders of the fight against apartheid are arrested on a farm.",
+        "source": "src-nmf",
+        "consequence": false
+      },
+      {
+        "span": "1963-10",
+        "action": "marker.pin { at: [-25.7464, 28.1881], label: 'Palace of Justice, Pretoria' }",
+        "caption": "They are charged with sabotage. The trial lasts about eight months.",
+        "source": "src-uct",
+        "consequence": false
+      },
+      {
+        "span": "1964-06-12",
+        "action": "numbers.counter { value: 8, unit: 'men sentenced to life in prison', lat: -25.75, lon: 28.19 }",
+        "caption": "They had expected to be hanged. Nelson Mandela is one of them.",
+        "source": "src-nmf-50",
+        "consequence": false
+      },
+      {
+        "span": "1964-06",
+        "action": "flow.arcs { from: [-25.75, 28.19], to: [-33.806, 18.366], labels: ['Robben Island'] }",
+        "caption": "The Black prisoners are flown to Robben Island.",
+        "source": "src-nmf",
+        "consequence": true
+      }
+    ]
+  }
 }

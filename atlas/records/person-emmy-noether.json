@@ -1,7 +1,7 @@
 {
   "id": "person-emmy-noether",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Pin is Göttingen city centre (her career base), a proxy for a life; coordinates from a lat-long site since Wikidata was unreachable. Theorem year 1918 only on Famous Scientists, so left out of summary.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:39.160Z",
   "changelog": [
     {
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1882",
+        "action": "marker.pin { at: [49.6, 11.0], label: 'Erlangen' }",
+        "caption": "Emmy Noether is born in Erlangen.",
+        "source": "src-mactutor",
+        "consequence": false
+      },
+      {
+        "span": "1915",
+        "action": "flow.arcs { from: [49.6, 11.0], to: [51.545, 9.906], labels: ['Göttingen'] }",
+        "caption": "She is invited to Göttingen. Only in 1919 is she allowed to teach there as a lecturer.",
+        "source": "src-mactutor",
+        "consequence": false
+      },
+      {
+        "span": "1933-04",
+        "action": "marker.pin { at: [51.5455, 9.9056], label: 'Dismissed' }",
+        "caption": "She is one of the leading mathematicians in algebra. She is dismissed because she is Jewish.",
+        "source": "src-famous",
+        "consequence": false
+      },
+      {
+        "span": "1935",
+        "action": "marker.pin { at: [40.03, -75.31], label: 'Bryn Mawr' }",
+        "caption": "She moves to Bryn Mawr College in the United States. She dies there in 1935.",
+        "source": "src-mactutor",
+        "consequence": true
+      }
+    ]
+  }
 }

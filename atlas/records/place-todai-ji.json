@@ -1,7 +1,7 @@
 {
   "id": "place-todai-ji",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -255,7 +255,7 @@
   },
   "reviewer_note": "Shape block. The model uses the present (1709) hall's official dimensions; the earlier halls were about a third wider (eleven bays) with the same height and depth, which the viewer could draw as an outline. Start 745 is ICOMOS's founding year; the hall was completed in 751 and consecrated in 752 (Tōdai-ji). Least sure of the exact end of the 1195 rebuild phase and the 1180-1195 'destroyed' gap, whose end is the rebuilding year on the hall page.",
   "author": "historian-agent:m-4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -266,7 +266,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T05:13:01.413Z"
+  "published_at": "2026-10-22T05:13:01.413Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0745",
+        "action": "marker.pin { at: [34.6835, 135.8407], label: 'Tōdai-ji' }",
+        "caption": "Emperor Shōmu starts to build a temple in Nara. It is to be the head of all the temples of the provinces.",
+        "source": "src-todaiji-history",
+        "consequence": false
+      },
+      {
+        "span": "0752",
+        "action": "pulse { lat: 34.69, lon: 135.84, radius_km: 20, label: 'The Great Buddha' }",
+        "caption": "The giant statue of the Buddha is dedicated.",
+        "source": "src-todaiji-8th",
+        "consequence": false
+      },
+      {
+        "span": "1180",
+        "action": "marker.pin { at: [34.6835, 135.8407], label: 'Fire' }",
+        "caption": "The hall burns down in 1180, and again in 1567.",
+        "source": "src-todaiji-hall",
+        "consequence": false
+      },
+      {
+        "span": "1709",
+        "action": "chart.bars { labels: ['Height', 'Width'], values: [49, 57], unit: 'metres: the hall of today', lat: 34.68, lon: 135.84 }",
+        "caption": "The new hall has only about sixty per cent of the width of the first.",
+        "source": "src-todaiji-hall",
+        "consequence": true
+      }
+    ]
+  }
 }

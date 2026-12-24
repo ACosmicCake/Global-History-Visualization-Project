@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0040-trung-sisters-rebellion",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Least sure of the end date and fate: the pages disagree on detail (EBSCO: 6 Feb 43 traditional; National Geographic: more than two years to defeat). The Han general is named differently by the two pages, so he is left out. The earliest source, Fan Ye, wrote about four centuries later (National Geographic). Pin is modern Me Linh, a village in Hanoi, not a surveyed ancient site.",
   "author": "historian-agent:o-s56",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:05:15.053Z",
   "changelog": [
     {
@@ -139,6 +139,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0040",
+        "action": "marker.pin { at: [21.1569, 105.7334], label: 'Me Linh' }",
+        "caption": "China rules the north of Vietnam and raises new taxes. The sisters Trung Trac and Trung Nhi call for revolt.",
+        "source": "src-ebsco-trung",
+        "consequence": false
+      },
+      {
+        "span": "0041",
+        "action": "region.fill { lat: 20.9, lon: 105.9, radius_km: 150, label: 'Red River' }",
+        "caption": "The Han officials are driven out. Trung Trac holds court at Me Linh.",
+        "source": "src-ebsco-trung",
+        "consequence": false
+      },
+      {
+        "span": "0043",
+        "action": "flow.arcs { from: [34.66, 112.42], to: [21.16, 105.73], labels: ['Han army'] }",
+        "caption": "The emperor sends an army, which defeats them.",
+        "source": "src-ebsco-trung",
+        "consequence": false
+      },
+      {
+        "span": "0043",
+        "action": "marker.pin { at: [21.1569, 105.7334], label: 'The end of the sisters' }",
+        "caption": "Some say that they drowned themselves, others that they were beheaded.",
+        "source": "src-natgeo-trung",
+        "consequence": true
+      }
+    ]
+  }
 }

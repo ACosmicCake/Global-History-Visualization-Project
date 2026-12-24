@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -11,7 +11,7 @@
     "built_world"
   ],
   "author": "historian-agent:m-15",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-pantheon-rome",
   "title": "Pantheon, Rome",
   "summary": "The Pantheon in Rome is a circular building with a granite-columned portico, topped by a concrete dome that remains the world's largest unreinforced concrete dome. A source credits Agrippa with building it in 27 BCE; it was rebuilt under Hadrian around 118–125 CE, and consecrated as a church in 609.",
@@ -236,6 +236,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0027 BCE",
+        "action": "marker.pin { at: [41.8986, 12.4768], label: 'Pantheon' }",
+        "caption": "Agrippa has a first building put up here.",
+        "source": "src-ttu-pantheon",
+        "consequence": false
+      },
+      {
+        "span": "0125",
+        "action": "pulse { lat: 41.9, lon: 12.48, radius_km: 20, label: 'The dome' }",
+        "caption": "Under Hadrian it is built anew. Its dome of concrete is still the largest in the world without steel.",
+        "source": "src-italia-pantheon",
+        "consequence": false
+      },
+      {
+        "span": "0609",
+        "action": "marker.pin { at: [41.8986, 12.4768], label: 'A church' }",
+        "caption": "It becomes a church.",
+        "source": "src-italia-pantheon",
+        "consequence": true
+      }
+    ]
+  }
 }

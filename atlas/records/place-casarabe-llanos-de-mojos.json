@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -115,7 +115,7 @@
   "model": null,
   "reviewer_note": "Pin is the OSM village of Casarabe, Beni, as a rough centre of a culture area of about 4,500 km2; the paper gives no coordinates for Cotoca or Landívar (I did not find them), so uncertainty is set at 60 km. No model: it is a region of sites, not one structure. The paper says one site controls about 500 km2, which does not match the hectare figures, and gives Cotoca's core earth volume inconsistently.",
   "author": "historian-agent:o-s116",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -126,7 +126,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:44:15.355Z"
+  "published_at": "2026-10-22T19:44:15.355Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0500",
+        "action": "marker.pin { at: [-14.8706, -64.4802], label: 'Casarabe' }",
+        "caption": "In the wet plains of Bolivia people raise platforms and pyramids of earth.",
+        "source": "src-nature-casarabe",
+        "consequence": false
+      },
+      {
+        "span": "0900",
+        "action": "chart.bars { labels: ['Larger site', 'Smaller site'], values: [315, 147], unit: 'hectares', lat: -14.87, lon: -64.48 }",
+        "caption": "Two large towns are the centres of a net of smaller places. Causeways and canals link them.",
+        "source": "src-nature-casarabe",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "pulse { lat: -14.87, lon: -64.48, radius_km: 80, label: 'Left to the forest' }",
+        "caption": "Around 1400 the culture comes to an end.",
+        "source": "src-nature-casarabe",
+        "consequence": false
+      },
+      {
+        "span": "2022",
+        "action": "numbers.counter { value: 22, unit: 'metres: the highest pyramid', lat: -14.87, lon: -64.48 }",
+        "caption": "Laser beams from the air look through the trees and find the towns.",
+        "source": "src-dai-casarabe",
+        "consequence": true
+      }
+    ]
+  }
 }

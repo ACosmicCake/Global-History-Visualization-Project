@@ -1,7 +1,7 @@
 {
   "id": "1150-champagne-fairs",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -108,7 +108,7 @@
   ],
   "reviewer_note": "The id year 1150 is only a lookup key; sources opened give only \"12th and 13th centuries\". Pin is Troyes as proxy for four towns.",
   "author": "historian-agent:o-s111",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -119,7 +119,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:04:56.619Z"
+  "published_at": "2026-10-22T19:04:56.619Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1150",
+        "action": "sites.show { at: [48.3, 4.08, 48.56, 3.3, 48.88, 2.71, 48.23, 4.71], labels: ['Troyes', 'Provins', 'Lagny', 'Bar-sur-Aube'] }",
+        "caption": "Four towns of Champagne take turns in holding great fairs. The counts protect the merchants and tax the goods.",
+        "source": "src-bnf-fairs",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "flow.arcs { from: [51.2, 3.2, 44.4, 8.93, 43.77, 11.25], to: [48.3, 4.08], labels: ['From north and south'] }",
+        "caption": "Merchants come from many lands. The fairs rule the trade of Europe.",
+        "source": "src-whe-trade",
+        "consequence": false
+      },
+      {
+        "span": "1320",
+        "action": "pulse { lat: 48.3, lon: 4.08, radius_km: 150, label: 'Decline' }",
+        "caption": "In the early 14th century they lose their importance.",
+        "source": "src-bnf-fairs",
+        "consequence": true
+      }
+    ]
+  }
 }

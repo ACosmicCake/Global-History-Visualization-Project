@@ -1,7 +1,7 @@
 {
   "id": "1900-uganda-sleeping-sickness-epidemic",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Discovery lead of 250,000 deaths for 1900–1906 not confirmed: CDC says 250,000+ over 1900–1920; Headrick says 200,000+ by 1905. Pin is Entebbe as proxy. Bruce identification credited with Castellani priority dispute (Headrick).",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:21.595Z",
   "changelog": [
     {
@@ -132,6 +132,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1900",
+        "action": "region.fill { lat: 0.2, lon: 33, radius_km: 120, label: 'Shores of Lake Victoria' }",
+        "caption": "A deadly illness spreads along the lake and on its islands.",
+        "source": "src-cdc",
+        "consequence": false
+      },
+      {
+        "span": "1903",
+        "action": "marker.pin { at: [0.0562, 32.4795], label: 'Entebbe' }",
+        "caption": "A commission led by David Bruce finds the carrier: a tsetse fly.",
+        "source": "src-plos",
+        "consequence": false
+      },
+      {
+        "span": "1905",
+        "action": "numbers.counter { value: 200000, unit: 'dead, or more', lat: 0.2, lon: 33 }",
+        "caption": "By 1905 more than 200,000 people have died, according to one study.",
+        "source": "src-plos",
+        "consequence": false
+      },
+      {
+        "span": "1920",
+        "action": "numbers.counter { value: 250000, unit: 'dead, or more', lat: 0.2, lon: 33 }",
+        "caption": "Another study counts over 250,000 deaths up to 1920.",
+        "source": "src-cdc",
+        "consequence": true
+      }
+    ]
+  }
 }

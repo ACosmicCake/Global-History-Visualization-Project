@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1998-international-space-station",
@@ -152,7 +152,7 @@
   ],
   "reviewer_note": "Pin is a proxy: the Zarya launch site (Baikonur), since the station orbits; coordinates as given (0.1 degree) by the heritage source. End year marks occupation start, not station end.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T06:38:43.373Z",
   "changelog": [
     {
@@ -164,6 +164,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1998-11-20",
+        "action": "marker.pin { at: [45.9, 63.3], label: 'Baikonur' }",
+        "caption": "A Proton rocket carries Zarya into space, the first part of the station.",
+        "source": "src-nasa",
+        "consequence": false
+      },
+      {
+        "span": "1998",
+        "action": "sites.show { at: [29.56, -95.09, 55.88, 38.1, 45.52, -73.39, 36.06, 140.13, 48.85, 2.3], labels: ['United States', 'Russia', 'Canada', 'Japan', 'Europe'] }",
+        "caption": "Five partners build it together.",
+        "source": "src-nasa-coop",
+        "consequence": false
+      },
+      {
+        "span": "2000-11-02",
+        "action": "pulse { lat: 45.9, lon: 63.3, radius_km: 2500, label: 'The first crew' }",
+        "caption": "The first crew arrives. Since then someone has always been living there.",
+        "source": "src-isnl",
+        "consequence": true
+      }
+    ]
+  }
 }

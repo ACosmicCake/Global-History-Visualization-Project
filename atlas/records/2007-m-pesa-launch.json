@@ -1,7 +1,7 @@
 {
   "id": "2007-m-pesa-launch",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Least sure: the pin. Sources say Kenya and a nationwide launch, not a venue; Nairobi is used as the national centre. The first-year user counts come from Safaricom’s own newsroom.",
   "author": "historian-agent:o-s70",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:10:27.707Z",
   "changelog": [
     {
@@ -144,6 +144,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2007-03-06",
+        "action": "marker.pin { at: [-1.2833, 36.8167], label: 'Nairobi' }",
+        "caption": "Safaricom starts M-PESA in Kenya. People can send money by mobile phone.",
+        "source": "src-safaricom-mpesa",
+        "consequence": false
+      },
+      {
+        "span": "2007-11",
+        "action": "chart.bars { labels: ['After a month', 'November 2007'], values: [19671, 1041522], unit: 'active users', lat: -1.28, lon: 36.82 }",
+        "caption": "Within months there are more than a million users.",
+        "source": "src-safaricom-mpesa",
+        "consequence": false
+      },
+      {
+        "span": "2010",
+        "action": "numbers.counter { value: 40, unit: 'per cent of adults, about', lat: 0.3, lon: 37.8 }",
+        "caption": "The World Bank counts nine million customers in Kenya.",
+        "source": "src-wb-mpesa",
+        "consequence": true
+      }
+    ]
+  }
 }

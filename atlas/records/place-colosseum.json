@@ -1,7 +1,7 @@
 {
   "id": "place-colosseum",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -249,7 +249,7 @@
   },
   "reviewer_note": "Shape arena. Least sure of the start year (70 AD per Roma Capitale, 75 per Texas Tech) and the arena size (76 x 46 m vs 86 x 54 m; the wooden floor is lost, so both are reconstructions). Height 48 m is the lower figure; Texas Tech gives 48.5 m. Material span for the cavea and wooden floor is limited to the period of use (80-438) because later survival is not sourced. Coordinates are the POINT printed on the Turismo Roma page, matching UNESCO's Italian component point.",
   "author": "historian-agent:m-1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:35:34.214Z",
   "changelog": [
     {
@@ -261,6 +261,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0070",
+        "action": "marker.pin { at: [41.8894, 12.4924], label: 'Colosseum' }",
+        "caption": "In the middle of Rome the emperor Vespasian starts to build a giant arena.",
+        "source": "src-turismoroma",
+        "consequence": false
+      },
+      {
+        "span": "0080",
+        "action": "numbers.counter { value: 50000, unit: 'spectators', lat: 41.89, lon: 12.49 }",
+        "caption": "His son Titus opens it. The crowd watches gladiators and hunts of wild animals.",
+        "source": "src-turismoroma",
+        "consequence": false
+      },
+      {
+        "span": "0438",
+        "action": "marker.pin { at: [41.8894, 12.4924], label: 'Games banned' }",
+        "caption": "The fights of gladiators are forbidden.",
+        "source": "src-ttu-colosseum",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "pulse { lat: 41.89, lon: 12.49, radius_km: 20, label: 'A quarry' }",
+        "caption": "In the Middle Ages the ruin supplies the city with stone.",
+        "source": "src-ttu-colosseum",
+        "consequence": true
+      }
+    ]
+  }
 }

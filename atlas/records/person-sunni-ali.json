@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-sunni-ali",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "World History Encyclopedia says Songhai held Timbuktu \"by 1469\" and Djenné \"by 1473\"; EBSCO gives 1468 for Timbuktu. Pin is a proxy: Gao is named as the empire capital but the sources do not date its status to his reign.",
   "author": "historian-agent:o-s115",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:32:55.224Z",
   "changelog": [
     {
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1464",
+        "action": "marker.pin { at: [16.2788, -0.0412], label: 'Gao' }",
+        "caption": "Sonni Ali becomes ruler of Songhai on the Niger. He spends most of his life at war.",
+        "source": "src-ebsco-sonni",
+        "consequence": false
+      },
+      {
+        "span": "1468",
+        "action": "flow.arcs { from: [16.28, -0.04], to: [16.773, -3.009], labels: ['Timbuktu'] }",
+        "caption": "He takes Timbuktu.",
+        "source": "src-wh-songhai",
+        "consequence": false
+      },
+      {
+        "span": "1473",
+        "action": "flow.arcs { from: [16.77, -3.01], to: [13.906, -4.555], labels: ['Jenne'] }",
+        "caption": "After a long siege he takes Jenne as well. Tradition speaks of seven years.",
+        "source": "src-wh-songhai",
+        "consequence": false
+      },
+      {
+        "span": "1492-11",
+        "action": "pulse { lat: 15, lon: -1.5, radius_km: 300, label: 'His death' }",
+        "caption": "He dies in 1492. Some say that he drowned in a river, others that he was betrayed.",
+        "source": "src-ebsco-sonni",
+        "consequence": true
+      }
+    ]
+  }
 }

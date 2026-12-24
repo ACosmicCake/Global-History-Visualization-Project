@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-san-cristobal-de-la-laguna",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Founding year differs between sources (1496 vs 1497); Wonderful Tenerife's publisher is unclear. Pin is the GeoNames La Laguna point, a proxy for the town.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T00:36:36.886Z",
   "changelog": [
     {
@@ -137,6 +137,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1496",
+        "action": "marker.pin { at: [28.4853, -16.3201], label: 'La Laguna' }",
+        "caption": "On Tenerife the governor Alonso Fernández de Lugo founds a town by a lagoon.",
+        "source": "src-wt",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "pulse { lat: 28.49, lon: -16.32, radius_km: 20, label: 'Streets on a grid' }",
+        "caption": "The Lower Town is laid out with straight streets, like a chessboard.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "marker.pin { at: [28.4853, -16.3201], label: 'World Heritage' }",
+        "caption": "The old town is a World Heritage site.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

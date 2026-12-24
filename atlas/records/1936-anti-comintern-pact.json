@@ -1,7 +1,7 @@
 {
   "id": "1936-anti-comintern-pact",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Britannica gives the signing place implicitly via Hansard (Berlin). Italy's accession (6 Nov 1937, Rome) is treated as a later extension, not the start date.  The 1936 text itself is not in the sources.  Both sources agree on dates.  ID year is lookup only.  Britannica's phrase 'opening war against China' is not used in the summary.  No disagreements found.  , (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, UK Parliament (Hansard); quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:45:53.104Z",
   "changelog": [
     {
@@ -118,6 +118,46 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1936-11-25",
+        "action": "flow.arcs { from: [35.68, 139.76], to: [52.517, 13.383], labels: ['Japan and Germany'] }",
+        "caption": "In Berlin Germany and Japan sign a pact against the Communist International.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1936-11-25",
+        "action": "pulse { lat: 55.75, lon: 37.62, radius_km: 900, label: 'The real target' }",
+        "caption": "It is really aimed at the Soviet Union.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1937-11-06",
+        "action": "flow.arcs { from: [41.9, 12.5], to: [52.517, 13.383], labels: ['Italy joins'] }",
+        "caption": "Italy joins.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1940",
+        "action": "sites.show { at: [52.52, 13.38, 41.9, 12.5, 35.68, 139.76], labels: ['Berlin', 'Rome', 'Tokyo'] }",
+        "caption": "After a break in 1939 Japan enters the Tripartite Pact.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

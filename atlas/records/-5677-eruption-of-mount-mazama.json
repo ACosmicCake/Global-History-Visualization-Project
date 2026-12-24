@@ -1,7 +1,7 @@
 {
   "id": "-5677-eruption-of-mount-mazama",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -110,28 +110,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "7,700 years ago",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "A towering column of pumice and ash begins the eruption that destroys the Mount Mazama volcanic cluster.",
+        "span": "c. 7,700 years ago",
+        "action": "marker.pin { at: [42.9165, -122.0845], label: 'Mount Mazama' }",
+        "caption": "A high volcano in what is now Oregon explodes.",
         "source": "src-usgs-mazama",
         "consequence": false
       },
       {
-        "span": "7,700 years ago",
-        "action": "numbers.counter { range: [0, 1700000] }",
-        "caption": "Ash settles over the western United States and southwestern Canada, blanketing about 1.7 million square kilometres.",
+        "span": "c. 7,700 years ago",
+        "action": "numbers.counter { value: 1.7, unit: 'million square kilometres under ash', lat: 42.92, lon: -122.08 }",
+        "caption": "Ash falls over the west of the United States and the south-west of Canada.",
+        "source": "src-usgs-mazama",
+        "consequence": false
+      },
+      {
+        "span": "c. 7,700 years ago",
+        "action": "pulse { lat: 42.94, lon: -122.1, radius_km: 8, label: 'The summit falls in' }",
+        "caption": "So much melted rock has left that the top of the mountain collapses.",
         "source": "src-nps-mazama",
         "consequence": false
       },
       {
-        "span": "-5676",
-        "action": "region.fill { radius_km: 10 }",
-        "caption": "The summit collapses into a caldera that fills with water as Crater Lake; the ash becomes a stratigraphic marker.",
+        "span": "2025",
+        "action": "marker.pin { at: [42.9446, -122.109], label: 'Crater Lake' }",
+        "caption": "Water fills the hole. It is now the deepest lake in the United States.",
         "source": "src-nps-mazama",
         "consequence": true
       }
@@ -150,6 +157,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T17:11:05.419Z"
