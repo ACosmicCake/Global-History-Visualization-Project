@@ -205,7 +205,8 @@
     const g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
     return { lat: g.lat, lng: g.lng, overview: clamp(span * 2.1, 0.3, 1.05), follow: clamp(span * 1.1, 0.22, 0.6) };
   }
-  const pointAlt = km => clamp(km / 450, 0.18, 0.6);
+  // the height to view a place from: close for a town, and high enough to take in the whole of a wide area
+  const pointAlt = km => clamp(Math.max(Math.min(km / 450, 0.6), km / 1600), 0.18, 2.4);
 
   // Smooth follow: each frame the camera direction eases toward the target with a time constant, instead of
   // snapping to the newest vertex (which stutters), and the target itself is interpolated between vertices.
