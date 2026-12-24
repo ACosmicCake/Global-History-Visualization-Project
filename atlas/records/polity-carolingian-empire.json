@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-carolingian-empire",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "The end date is the 843 partition; later dates such as 888 are also used. The pin is Aachen, Charlemagne's capital.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:39:20.866Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0768",
+        "action": "marker.pin { at: [50.774747, 6.08392], label: 'Aachen' }",
+        "caption": "Charlemagne becomes king of the Franks. Aachen will be his capital.",
+        "source": "src-whe-charlemagne",
+        "consequence": false
+      },
+      {
+        "span": "0800-12-25",
+        "action": "marker.pin { at: [41.9022, 12.4539], label: 'Crowned in Rome' }",
+        "caption": "On Christmas Day Pope Leo III crowns him emperor.",
+        "source": "src-whe-charlemagne",
+        "consequence": false
+      },
+      {
+        "span": "0814",
+        "action": "polity.show { names: [Kingdom of the Franks], as_of: 814, label: 'Carolingian Empire', keep: 0 }",
+        "caption": "His rule covers modern France, northern Spain, northern Italy and Germany.",
+        "source": "src-whe-charlemagne",
+        "consequence": false
+      },
+      {
+        "span": "0843",
+        "action": "sites.show { at: [48.5, 0.5, 47.5, 6.5, 50.5, 10.5], labels: ['West', 'Middle', 'East'], style: seat }",
+        "caption": "His grandsons fight over it. The Treaty of Verdun divides the empire.",
+        "source": "src-whe-charlemagne",
+        "consequence": true
+      }
+    ]
+  }
 }

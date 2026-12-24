@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0863-slavic-alphabets-cyril-and-methodius",
@@ -129,13 +129,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: summary rewritten to WHE and Encyclopedia.com (Gale) pages; the draft claim that Cyrillic was developed in Bulgaria is not on WHE, which credits Methodius or Clement of Ohrid. Mikulcice is a stand-in pin for Great Moravia; the sources name no town. Encyclopedia.com gives Methodius c. 815-844, an evident typo for 885.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:37.729Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0863",
+        "action": "flow.arcs { from: [41.01, 28.98], to: [48.8165, 17.051], labels: ['Great Moravia'] }",
+        "caption": "Prince Rastislav of Great Moravia asks for teachers. The emperor sends two brothers, Cyril and Methodius.",
+        "source": "src-whe-cyril",
+        "consequence": false
+      },
+      {
+        "span": "0863",
+        "action": "marker.pin { at: [48.8165, 17.051], label: 'Mikulčice' }",
+        "caption": "Slavic has no written form. Cyril makes one for it, the Glagolitic alphabet.",
+        "source": "src-encyclopedia-cyril",
+        "consequence": false
+      },
+      {
+        "span": "0870",
+        "action": "pulse { lat: 48.8, lon: 17, radius_km: 250, label: 'Mass in Slavic' }",
+        "caption": "They translate the liturgy, the Gospels and the Psalms. Latin clergy oppose them.",
+        "source": "src-whe-cyril",
+        "consequence": false
+      },
+      {
+        "span": "0893",
+        "action": "marker.pin { at: [41.117, 20.802], label: 'Ohrid' }",
+        "caption": "A simpler alphabet based on Greek follows, made by Methodius or by his pupil Clement of Ohrid.",
+        "source": "src-whe-cyril",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "sites.show { at: [55.75, 37.62, 42.7, 23.32, 44.8, 20.46, 42, 21.43], labels: ['Russian', 'Bulgarian', 'Serbian', 'Macedonian'], style: seat }",
+        "caption": "This is Cyrillic. Several languages are written with it today.",
+        "source": "src-encyclopedia-cyril",
+        "consequence": true
+      }
+    ]
+  }
 }

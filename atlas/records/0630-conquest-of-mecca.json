@@ -1,7 +1,7 @@
 {
   "id": "0630-conquest-of-mecca",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -156,13 +156,53 @@
   ],
   "reviewer_note": "Details (amnesty, idols removed) rest on Muslim tradition from a religious-site page and a short unsigned news piece; I left out idol counts. Exact date uncertain (Dec 629 / Jan 630). Lumen Islam Ascendant gives the 10,000-strong army and little bloodshed but no date.",
   "author": "historian-agent:o-s37",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:45:45.711Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0630-01",
+        "action": "flow.arcs { from: [24.47, 39.61], to: [21.4225, 39.8261], labels: ['10,000 men'] }",
+        "caption": "A truce with the Quraysh has broken down. Muhammad leads about ten thousand men to Mecca.",
+        "source": "src-ifinder",
+        "consequence": false
+      },
+      {
+        "span": "0630-01",
+        "action": "marker.pin { at: [21.4225, 39.8261], label: 'Mecca' }",
+        "caption": "By Muslim tradition the city falls with little bloodshed, and Muhammad grants a general amnesty.",
+        "source": "src-lumen2",
+        "consequence": false
+      },
+      {
+        "span": "0630-01",
+        "action": "pulse { lat: 21.4225, lon: 39.8261, radius_km: 5, label: 'The Kaaba' }",
+        "caption": "The idols are taken out of the Kaaba.",
+        "source": "src-lumen2",
+        "consequence": false
+      },
+      {
+        "span": "0632",
+        "action": "region.fill { lat: 23.5, lon: 44, radius_km: 900, label: 'Arabia' }",
+        "caption": "Mecca now belongs to the Muslim community. Sources differ on the exact date.",
+        "source": "src-ifinder",
+        "consequence": true
+      }
+    ]
+  }
 }

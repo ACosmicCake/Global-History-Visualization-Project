@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Details a civil war with mass death by war, repression and famine; reported tolls run to tens of millions and are disputed.",
   "confidence": "established",
   "author": "historian-agent:o-s110",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0755-an-lushan-rebellion",
   "kind": "event",
   "title": "An Lushan Rebellion",
@@ -140,6 +140,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0755-12",
+        "action": "flow.arcs { from: [39.9, 116.4], to: [34.62, 112.45], labels: ['Luoyang'] }",
+        "caption": "General An Lushan rebels against the Tang and marches from Hebei to take Luoyang.",
+        "source": "src-ebsco-lushan",
+        "consequence": false
+      },
+      {
+        "span": "0756",
+        "action": "flow.arcs { from: [34.62, 112.45], to: [34.27, 108.95], labels: [\"Chang'an\"] }",
+        "caption": "Then he takes the capital, Chang'an.",
+        "source": "src-ebsco-lushan",
+        "consequence": false
+      },
+      {
+        "span": "0763",
+        "action": "pulse { lat: 35, lon: 113, radius_km: 700, label: 'Eight years of war' }",
+        "caption": "The war lasts until 763.",
+        "source": "src-ebsco-lushan",
+        "consequence": false
+      },
+      {
+        "span": "0764",
+        "action": "chart.bars { labels: ['Counted in 754', 'Counted in 764'], values: [53, 17], unit: million people, lat: 34.5, lon: 111 }",
+        "caption": "The recorded population falls from 53 to 17 million. Another source says that a toll of 36 million is too high.",
+        "source": "src-ebsco-lushan",
+        "consequence": true
+      }
+    ]
+  }
 }

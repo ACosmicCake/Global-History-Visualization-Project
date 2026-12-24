@@ -1,16 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s30",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "polity-gupta-empire",
@@ -129,5 +134,40 @@
     }
   ],
   "reviewer_note": "End date varies (550 vs 500 CE). The pin is modern Patna, not an excavated Pataliputra site; the empire's extent is much larger than a point.",
-  "published_at": "2026-10-22T08:21:36.863Z"
+  "published_at": "2026-10-22T08:21:36.863Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0320",
+        "action": "marker.pin { at: [25.61, 85.141389], label: 'Pataliputra' }",
+        "caption": "Chandragupta I becomes the first sovereign ruler of the Gupta line.",
+        "source": "src-whe-gupta",
+        "consequence": false
+      },
+      {
+        "span": "0400",
+        "action": "polity.show { names: [Gupta Empire], as_of: 400, label: 'Gupta Empire', keep: 0 }",
+        "caption": "The empire stretches across northern and central India, and into parts of the south.",
+        "source": "src-whe-gupta",
+        "consequence": false
+      },
+      {
+        "span": "0450",
+        "action": "pulse { lat: 25.6, lon: 82, radius_km: 700, label: 'Golden Age' }",
+        "caption": "It is remembered as a Golden Age.",
+        "source": "src-columbia-gupta",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "flow.arcs { from: [34.5, 69], to: [27, 79], labels: ['Huns'] }",
+        "caption": "Invasions by the Huns bring it down, between about 500 and 550.",
+        "source": "src-columbia-gupta",
+        "consequence": true
+      }
+    ]
+  }
 }

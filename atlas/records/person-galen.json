@@ -1,7 +1,7 @@
 {
   "id": "person-galen",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -153,13 +153,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: claims checked on SEP, Livius and Missouri pages; summary reworded and the unsourced span of his dominance dropped. Death c. 200 (SEP) or 216 (Livius, Missouri); both shown.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:51.799Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0129",
+        "action": "marker.pin { at: [39.1306, 27.1845], label: 'Pergamon' }",
+        "caption": "Galen is born in Pergamon, a Greek city in Asia Minor.",
+        "source": "src-sep-galen",
+        "consequence": false
+      },
+      {
+        "span": "0157",
+        "action": "pulse { lat: 39.13, lon: 27.18, radius_km: 10, label: 'Doctor to the gladiators' }",
+        "caption": "In 157 he becomes doctor to the gladiators there.",
+        "source": "src-livius-galen",
+        "consequence": false
+      },
+      {
+        "span": "0162",
+        "action": "flow.arcs { from: [39.13, 27.18], to: [41.89, 12.49], labels: ['Rome'] }",
+        "caption": "He moves to Rome and serves several emperors as physician.",
+        "source": "src-sep-galen",
+        "consequence": false
+      },
+      {
+        "span": "0180",
+        "action": "pulse { lat: 41.89, lon: 12.49, radius_km: 60, label: 'Anatomy first' }",
+        "caption": "He teaches that medicine rests on anatomy. He dissects animals.",
+        "source": "src-missouri-galen",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "flow.arcs { from: [41.89, 12.49], to: [41.01, 28.98, 33.32, 44.37], labels: ['Byzantium', 'Arab world'] }",
+        "caption": "His books are read in Byzantium and the Arab world. Ibn Sina and Vesalius build on them.",
+        "source": "src-missouri-galen",
+        "consequence": true
+      }
+    ]
+  }
 }

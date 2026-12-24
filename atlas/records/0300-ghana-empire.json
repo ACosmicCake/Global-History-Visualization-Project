@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0300-ghana-empire",
@@ -131,13 +131,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from Encyclopedia.com and WHE; coordinates corrected to the GeoNames point cited (15.76684, -7.97693). Koumbi Saleh is \"most likely\" the capital per WHE. End 1240: Sundiata seized the old capital (WHE).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:37.404Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0350",
+        "action": "pulse { lat: 15.5, lon: -8.5, radius_km: 250, label: 'Wagadu' }",
+        "caption": "A city-state grows in the grassland between the Senegal and Niger rivers. Soninke tradition calls it Wagadu.",
+        "source": "src-whe-ghana",
+        "consequence": false
+      },
+      {
+        "span": "0800",
+        "action": "marker.pin { at: [15.76684, -7.97693], label: 'Koumbi Saleh' }",
+        "caption": "Its kings probably rule from Koumbi Saleh.",
+        "source": "src-whe-ghana",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "flow.arcs { from: [31.28, -4.28], to: [15.77, -7.98], labels: ['Salt, horses, cloth'] }",
+        "caption": "They grow rich on gold. Arab and Berber merchants bring salt, horses and cloth for it.",
+        "source": "src-encyclopedia-ghana",
+        "consequence": false
+      },
+      {
+        "span": "1076",
+        "action": "flow.arcs { from: [17.5, -11.5], to: [15.77, -7.98], labels: ['Almoravids'] }",
+        "caption": "A defeat by the Almoravids in 1076 and an attack by the Susu in 1203 weaken it.",
+        "source": "src-encyclopedia-ghana",
+        "consequence": false
+      },
+      {
+        "span": "1240",
+        "action": "flow.arcs { from: [11.38, -8.38], to: [15.77, -7.98], labels: ['Mali'] }",
+        "caption": "By 1240 what is left belongs to Mali.",
+        "source": "src-whe-ghana",
+        "consequence": true
+      }
+    ]
+  }
 }

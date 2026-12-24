@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-eastern-roman-empire",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Start date is a convention: the World History Encyclopedia page dates the empire from 330 and notes some scholars start it at 476, 565 or c. 650; this record uses the 395 division. Least sure of the start date.",
   "author": "historian-agent:o-s33",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:54:10.253Z",
   "changelog": [
     {
@@ -144,6 +144,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0395",
+        "action": "marker.pin { at: [41.0122, 28.976], label: 'Constantinople' }",
+        "caption": "When Theodosius I dies, his two sons divide the empire. Arcadius takes the east.",
+        "source": "src-luc-arcadius",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "polity.show { names: [Eastern Roman Empire], as_of: 500, label: 'Eastern Roman Empire', keep: 0 }",
+        "caption": "The eastern half lives on. Later it is called the Byzantine Empire.",
+        "source": "src-wh-byzantine",
+        "consequence": false
+      },
+      {
+        "span": "0560",
+        "action": "polity.show { names: [Eastern Roman Empire], as_of: 560, label: 'Eastern Roman Empire', keep: 0 }",
+        "caption": "Under Justinian I it wins back land in North Africa, Spain and Italy.",
+        "source": "src-wh-byzantine",
+        "consequence": false
+      },
+      {
+        "span": "1453-05-29",
+        "action": "marker.pin { at: [41.0122, 28.976], label: 'Constantinople' }",
+        "caption": "Sultan Mehmed II conquers Constantinople, and the empire ends.",
+        "source": "src-wh-byzantine",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "0301-armenia-adopts-christianity",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "301 is the traditional date and is marked as tradition. The place is a proxy pin: EBSCO places the church headquarters at Vagharshapat, then-capital; no opened page says where the conversion itself occurred. The 314 date and the 302 baptism date conflict with 301.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:52.747Z",
   "changelog": [
     {
@@ -147,6 +147,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0301",
+        "action": "marker.pin { at: [40.172778, 44.2925], label: 'Vagharshapat' }",
+        "caption": "By tradition Gregory the Illuminator heals King Tiridates III of Armenia in 301.",
+        "source": "src-ebsco-armenia",
+        "consequence": false
+      },
+      {
+        "span": "0301",
+        "action": "region.fill { lat: 39.8, lon: 44, radius_km: 250, label: 'Armenia' }",
+        "caption": "The king makes Christianity the religion of the whole nation. No nation did so earlier.",
+        "source": "src-whe-armenia",
+        "consequence": false
+      },
+      {
+        "span": "0314",
+        "action": "pulse { lat: 40.17, lon: 44.29, radius_km: 200, label: 'Or about 314' }",
+        "caption": "Modern historians prefer a date of about 314.",
+        "source": "src-ebsco-armenia",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [40.1618, 44.291], label: 'Etchmiadzin' }",
+        "caption": "The Armenian church still has its seat here.",
+        "source": "src-whe-armenia",
+        "consequence": true
+      }
+    ]
+  }
 }

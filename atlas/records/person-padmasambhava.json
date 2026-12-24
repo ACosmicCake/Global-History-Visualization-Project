@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-padmasambhava",
@@ -119,13 +119,46 @@
   ],
   "reviewer_note": "Pin is a proxy: Samye monastery, not his birthplace (Oddiyana in tradition) or death place. Life dates unknown; coordinates from a travel site, not a gazetteer.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:28:49.870Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0770",
+        "action": "flow.arcs { from: [27, 83], to: [29.33, 91.5], labels: ['To Tibet'] }",
+        "caption": "By tradition King Trisong Detsen invites the Indian master Padmasambhava to Tibet.",
+        "source": "src-met",
+        "consequence": false
+      },
+      {
+        "span": "0775",
+        "action": "marker.pin { at: [29.3273, 91.5025], label: 'Samye' }",
+        "caption": "He helps with the founding of the monastery of Samye, around 775.",
+        "source": "src-sacred",
+        "consequence": false
+      },
+      {
+        "span": "0800",
+        "action": "pulse { lat: 30, lon: 90, radius_km: 800, label: 'Tantric Buddhism' }",
+        "caption": "He is revered as the one who spread tantric Buddhism in Tibet, and as founder of the Nyingma order.",
+        "source": "src-met",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "person-al-khwarizmi",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -122,13 +122,53 @@
   ],
   "reviewer_note": "Least sure of birth place and year: MacTutor says possibly Baghdad and notes the Khwarizm epithet may refer to ancestors; Encyclopedia.com says probably Iraq. The algebra treatise date (roughly 825-830 per Encyclopedia.com) is not pinned. The pin is Baghdad, where he worked, not his birthplace.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:26.308Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0820",
+        "action": "marker.pin { at: [33.3153, 44.3661], label: 'House of Wisdom' }",
+        "caption": "Al-Khwarizmi works in Baghdad under Caliph al-Mamun.",
+        "source": "src-mactutor-khwarizmi",
+        "consequence": false
+      },
+      {
+        "span": "0825",
+        "action": "pulse { lat: 33.3, lon: 44.4, radius_km: 60, label: 'Al-jabr' }",
+        "caption": "His book on al-jabr gives algebra its name.",
+        "source": "src-mactutor-khwarizmi",
+        "consequence": false
+      },
+      {
+        "span": "0830",
+        "action": "flow.arcs { from: [25, 76], to: [33.32, 44.37], labels: ['Hindu numerals'] }",
+        "caption": "He explains the numerals of India. The Latin version of this book gives us the word algorithm.",
+        "source": "src-encyc-khwarizmi",
+        "consequence": false
+      },
+      {
+        "span": "0840",
+        "action": "pulse { lat: 33.3, lon: 44.4, radius_km: 1500, label: 'Sky and Earth' }",
+        "caption": "He also compiles tables of the stars and a book of geography.",
+        "source": "src-encyc-khwarizmi",
+        "consequence": true
+      }
+    ]
+  }
 }
