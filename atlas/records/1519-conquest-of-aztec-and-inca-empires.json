@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1519-conquest-of-aztec-and-inca-empires",
   "kind": "event",
   "title": "The Spanish conquest of the Aztec and Inca empires",
-  "summary": "Between 1519 and 1533, small Spanish forces overthrew the two great empires of the Americas. Hernán Cortés took the Aztec capital Tenochtitlan in 1521, helped by Tlaxcalans and other peoples keen to see the Aztecs fall. In 1532 Francisco Pizarro seized the Inca ruler Atahualpa at Cajamarca during a civil war over the throne, and in 1533 took Cuzco. European diseases had already struck the Incas. Spanish colonial rule replaced both empires.",
+  "summary": "Between 1519 and 1533 a few hundred Spaniards brought down the two largest empires of the Americas. They could do it because tens of thousands of local people fought on their side, and because smallpox was killing the others. Three centuries of colonial rule followed.",
   "when": {
     "start": {
       "year": 1519
@@ -57,8 +56,10 @@
     },
     "uncertainty_km": 3500,
     "coordinate_sources": [
-      "src-geonames-mexicocity"
-    ]
+      "src-geonames-mexicocity",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-whe-cortes"
   },
   "regions": [
     "latin_america_caribbean"
@@ -71,17 +72,17 @@
   "scale": "event",
   "importance": {
     "score": 5,
-    "justification": "The fall of the two largest states of the Americas opened the way to Spanish colonial rule over Mesoamerica and the Andes."
+    "justification": "Ended the two largest states of the Americas and began three centuries of Spanish rule over much of the continent."
   },
   "confidence": "established",
-  "audience_note": "Contains accounts of brutal warfare, executions of Indigenous monarchs, massacres, and catastrophic epidemic mortality during the Spanish conquest of the Americas.",
+  "audience_note": "This record describes massacres, epidemics and forced labour.",
   "related": [
     {
-      "id": "1492-spanish-empire",
-      "type": "part_of"
+      "id": "1519-cortes-march-to-tenochtitlan",
+      "type": "has_part"
     },
     {
-      "id": "1519-cortes-march-to-tenochtitlan",
+      "id": "1520-smallpox-epidemic-in-mexico",
       "type": "has_part"
     },
     {
@@ -93,8 +94,26 @@
       "type": "has_part"
     },
     {
-      "id": "1533-spanish-capture-of-cusco",
-      "type": "has_part"
+      "id": "1492-columbus-first-voyage",
+      "type": "caused_by",
+      "because": "The voyage opened the way for Spanish settlements in the Caribbean, from which Cortés set out"
+    },
+    {
+      "id": "1545-silver-of-potosi",
+      "type": "caused",
+      "because": "The conquest of Peru put the Andes and their silver under Spanish control"
+    },
+    {
+      "id": "1493-columbian-exchange",
+      "type": "related"
+    },
+    {
+      "id": "place-tenochtitlan",
+      "type": "related"
+    },
+    {
+      "id": "1428-aztec-triple-alliance",
+      "type": "related"
     }
   ],
   "sources": [
@@ -155,19 +174,11 @@
       "date_published": "n.d.",
       "accessed": "2026-11-11",
       "opened": true,
-      "supports": "Fall of Tenochtitlan and Tlaxcalan allies"
-    },
-    {
-      "id": "src-ebsco-pizarro",
-      "class": "reference",
-      "publisher": "EBSCO",
-      "title": "Pizarro conquers the Incas of Peru",
-      "url": "https://www.ebsco.com/research-starters/history/pizarro-conquers-incas-peru/",
-      "author": "EBSCO Research Starters",
-      "date_published": "n.d.",
-      "accessed": "2026-11-11",
-      "opened": true,
-      "supports": "Civil war, capture of Atahualpa and Cuzco"
+      "supports": [
+        "what",
+        "animation",
+        "summary"
+      ]
     },
     {
       "id": "src-whe-spanish-timeline",
@@ -179,11 +190,105 @@
       "date_published": "n.d.",
       "accessed": "2026-11-11",
       "opened": true,
-      "supports": "Pizarro takes Cuzco in 1533"
+      "supports": [
+        "what",
+        "animation",
+        "summary"
+      ]
+    },
+    {
+      "id": "src-loc",
+      "url": "https://loc.gov/exhibits/exploring-the-early-americas/conquest-of-mexico-paintings.html",
+      "title": "Conquest of Mexico Paintings",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-schw",
+      "url": "https://cambridge.org/core/journals/americas/article/broken-spears-or-broken-bones-evolution-of-the-most-famous-line-in-nahuatl/0D670B271A4C1C0C3B18597938559BB7",
+      "title": "Broken Spears or Broken Bones: Evolution of the Most Famous Line in Nahuatl",
+      "publisher": "The Americas (Cambridge University Press)",
+      "author": "John F. Schwaller and Miguel León-Portilla",
+      "date_published": "2009-10",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-rest",
+      "url": "https://pure.psu.edu/en/publications/seven-myths-of-the-spanish-conquest/",
+      "title": "Seven Myths of the Spanish Conquest",
+      "publisher": "Penn State University",
+      "author": "Matthew Restall",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/mexico/mexico-city",
+      "title": "Mexico City geographic coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-march",
+      "url": "https://www.publiconsulting.com/wordpress/hernancortes/chapter/1519-timeline-from-16-august-leaving-veracruz-to-31-october-paso-de-cortes/",
+      "title": "1519 Timeline from 16 August (leaving Veracruz) to 31 October (Paso de Cortés)",
+      "publisher": "PBC (Pressbooks online book Hernan Cortes)",
+      "author": "PBC (Pressbooks online book Hernan Cortes)",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pot",
+      "url": "https://www.encyclopedia.com/places/latin-america-and-caribbean/south-american-political-geography/potosi",
+      "title": "Potosi",
+      "publisher": "Encyclopedia.com",
+      "author": "Encyclopedia.com",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The record joins two separate campaigns, in Mexico and in the Andes, as one turning point. The pin at Mexico City, on the site of Tenochtitlan, is a stand-in for both.",
-  "author": "historian-agent:gemini-flash-outline",
+  "reviewer_note": "Numbers of allies and dead rest mostly on Spanish reports. The last passage of why it matters is a judgement.",
+  "author": "claude-coordinator",
   "updated": "2026-12-24",
   "published_at": "2026-11-11T16:29:47.902Z",
   "changelog": [
@@ -196,49 +301,266 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 40,
+    "duration_s": 172,
     "beats": [
       {
-        "span": "1519",
-        "action": "polity.show { names: [Aztec Triple Alliance, Inca Empire], as_of: 1519, keep: 0 }",
-        "caption": "Two great empires rule in the Americas, the Aztec and the Inca.",
-        "source": "src-whe-spanish-timeline",
-        "consequence": false
-      },
-      {
-        "span": "1519",
-        "action": "route.draw { points: [23.1, -82.4, 19.2, -96.1, 19.32, -98.24, 19.4326, -99.1332], labels: [Cuba, Veracruz, Tlaxcala, Tenochtitlan] }",
-        "caption": "Hernán Cortés lands with a small force. The Tlaxcalans and others who want the Aztecs to fall join him.",
+        "span": "1519-03",
+        "action": "marker.pin { at: [18.53, -92.64], label: 'Potonchan' }",
+        "caption": "Cortés lands in Mexico with 500 soldiers. Malintzin, a Maya woman, becomes his voice among the peoples of the land.",
         "source": "src-whe-cortes",
         "consequence": false
       },
       {
-        "span": "1521",
-        "action": "pulse { lat: 19.4326, lon: -99.1332, radius_km: 120, label: 'Tenochtitlan falls' }",
-        "caption": "In 1521 he takes the Aztec capital.",
+        "span": "1519-09-23",
+        "action": "route.draw { points: [19.45, -96.40, 19.32, -98.24], labels: ['Cempoala', 'Tlaxcala'] }",
+        "caption": "The Tlaxcalans first fight him. Then they become his allies against the Aztecs.",
+        "source": "src-march",
+        "consequence": false
+      },
+      {
+        "span": "1519-10-18",
+        "action": "marker.pin { at: [19.06, -98.31], label: 'Cholula' }",
+        "caption": "In Cholula his men kill a great many people in the courtyard of a temple.",
+        "source": "src-march",
+        "consequence": false
+      },
+      {
+        "span": "1519-11-08",
+        "action": "marker.pin { at: [19.435, -99.131], label: 'Tenochtitlan' }",
+        "caption": "Moctezuma receives the strangers in his city on the lake. Six days later he is their prisoner.",
         "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1520-06-30",
+        "action": "route.draw { points: [19.435, -99.131, 19.70, -98.75, 19.32, -98.24], labels: ['', 'Otumba', 'Tlaxcala'] }",
+        "caption": "After a massacre at a festival the city drives the Spaniards out. Half of them die in the night.",
+        "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1520-10",
+        "action": "pulse { lat: 19.4, lon: -99.1, radius_km: 250, label: 'Smallpox' }",
+        "caption": "Smallpox comes to the city. The new ruler Cuitláhuac dies of it, and with him up to half the people.",
+        "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1521-04-28",
+        "action": "numbers.counter { value: 100000, unit: 'allies from Tlaxcala', lat: 19.435, lon: -99.131 }",
+        "caption": "Cortés returns with fewer than 1,000 Spaniards, 13 ships for the lake, and a huge army of allies.",
+        "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1521-08-13",
+        "action": "marker.pin { at: [19.435, -99.131], label: 'The city falls' }",
+        "caption": "After 93 days Cuauhtémoc is caught in a canoe. The city lies in ruins.",
+        "source": "src-loc",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1528",
+        "action": "flow.arcs { from: [-0.2, -78.5], to: [-13.52, -71.97], labels: ['Cuzco'] }",
+        "caption": "In the Andes an epidemic kills the Inca Huayna Capac. His sons fight over the empire, one in Quito, one in Cuzco.",
+        "source": "src-whe-inca-conquest",
         "consequence": false
       },
       {
         "span": "1532",
-        "action": "marker.pin { at: [-7.16, -78.51], label: Cajamarca }",
-        "caption": "Francisco Pizarro finds the Incas weakened by European disease and civil war. At Cajamarca he seizes the ruler, Atahualpa.",
-        "source": "src-utexas-cajamarca",
+        "action": "route.draw { points: [-3.57, -80.46, -5.19, -80.63, -7.16, -78.52], labels: ['', 'Piura', 'Cajamarca'] }",
+        "caption": "Pizarro marches into the mountains with 260 men.",
+        "source": "src-whe-inca-conquest",
         "consequence": false
       },
       {
-        "span": "1533",
-        "action": "route.draw { points: [-7.16, -78.51, -13.52, -71.97], labels: [Cajamarca, Cuzco] }",
-        "caption": "The next year he takes Cuzco. Spanish colonial rule replaces both empires.",
+        "span": "1532-11-16",
+        "action": "marker.pin { at: [-7.16, -78.52], label: 'Atahualpa' }",
+        "caption": "He invites the victor, Atahualpa, to the square of Cajamarca. Then cannons fire. About 7,000 people die.",
+        "source": "src-whe-inca-conquest",
+        "consequence": false
+      },
+      {
+        "span": "1533-07-26",
+        "action": "numbers.counter { value: 2.5, unit: 'metres high: a room full of gold', lat: -7.16, lon: -78.52 }",
+        "caption": "Atahualpa fills a room with gold for his freedom. The Spaniards take it and kill him all the same.",
+        "source": "src-whe-inca-conquest",
+        "consequence": false
+      },
+      {
+        "span": "1533-11-15",
+        "action": "route.draw { points: [-7.16, -78.52, -11.78, -75.5, -13.65, -73.95, -13.52, -71.97], labels: ['', 'Jauja', '', 'Cuzco'] }",
+        "caption": "They reach Cuzco. The gold of the temples is melted down.",
+        "source": "src-whe-inca-conquest",
+        "consequence": false
+      },
+      {
+        "span": "1536",
+        "action": "flow.arcs { from: [-13.52, -71.97], to: [-12.05, -77.04, -12.9, -73.2], labels: ['Lima', 'Vilcabamba'] }",
+        "caption": "Manco Inca, their puppet, rises against them. He besieges Cuzco and Lima, then withdraws to the forest.",
+        "source": "src-whe-inca-conquest",
+        "consequence": false
+      },
+      {
+        "span": "1545",
+        "action": "flow.arcs { from: [-19.59, -65.75], to: [40.4, -3.7], labels: ['Spain'] }",
+        "caption": "At Potosí a mountain of silver is found. People are forced to dig it out for Spain.",
+        "source": "src-pot",
+        "consequence": true
+      },
+      {
+        "span": "1572",
+        "action": "marker.pin { at: [-13.52, -71.97], label: 'Túpac Amaru' }",
+        "caption": "In Cuzco the Spaniards execute the last Inca ruler, Túpac Amaru.",
         "source": "src-whe-inca-conquest",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "At the siege of Tenochtitlan there were fewer than a thousand Spaniards and at least 100,000 warriors from Tlaxcala. For them it was their own war against an old enemy.",
+  "what": "In March 1519 Hernán Cortés landed on the coast of Mexico with about 500 soldiers. A Maya woman, Malintzin, spoke both Maya and Nahuatl. Through her he learned that many peoples hated the Aztecs, to whom they had to pay tribute. The Tlaxcalans first fought him and then became his allies.\n\nOn 8 November he stood in Tenochtitlan, a city on an island in a lake. The ruler Moctezuma received him, and a few days later was his prisoner. In May 1520 the Spaniards massacred nobles at a festival. The city rose and drove them out. Then smallpox came. Up to half the people died. In 1521 Cortés returned with ships and with a huge army of allies. After 93 days the city fell.\n\nEleven years later Francisco Pizarro marched into the Andes. The Incas had just fought a civil war over the throne. At Cajamarca he invited the victor Atahualpa to the main square and had his men open fire. About 7,000 people died. Atahualpa filled a room with gold to buy his freedom. The Spaniards took the gold and killed him.\n\nIn November 1533 they entered Cuzco. In the mountains of Vilcabamba the Incas went on fighting until 1572.",
+  "how": "Steel swords, guns and horses gave the Spaniards an advantage in battle. But that alone could not have been enough, for they were far too few.\n\nThree other things decided it. The first was that both empires were held together by force. Conquered peoples paid tribute and sent workers, and many were waiting for a chance to break free. The Spaniards brought them that chance. Without the Tlaxcalans Cortés would hardly have survived, let alone won.\n\nThe second was disease. Nobody in the Americas had ever met smallpox. It killed the Aztec ruler Cuitláhuac after only a few weeks in power. In the Andes an epidemic ran ahead of the Spaniards. The Inca Huayna Capac died in it, and then his sons went to war with each other.\n\nThe third was a trick that worked twice. The Spaniards seized the ruler and governed through him for a while. In an empire where everything depended on one man this brought everything to a halt.\n\nIt was no quick victory, though. In Mexico it took more than two years, and in Peru resistance lasted forty.",
+  "why_it_matters": "With these two wars Spain became a world power. From 1545 on, silver came from the mountain of Potosí in the Andes, dug out by people who were forced to do it. It went to Spain and from there around the world.\n\nFor the people of the Americas it was a catastrophe. By 1570 only half as many people lived in the Andes as before the conquest. Temples were torn down, and the gold of the Incas was melted into bars. And still their world did not vanish. Nahuatl and Quechua are still spoken today.\n\nFor a long time the story was told as a miracle: a handful of heroes defeats millions. This version came from the conquerors, who hoped for rewards from their king. Historians now see it as a war among peoples of the Americas as well, in which the Spaniards were the smallest party and came out on top.\n\nWhat if smallpox had not come? In 1520 the Aztecs had already thrown the Spaniards out. With all their warriors alive they might have held the city. Tlaxcala would then have needed another ally. But ships from Europe would have kept coming, and sooner or later the disease with them. The two empires might have gained time to learn about guns and horses, and to bargain.",
+  "who": [
+    {
+      "name": "Hernán Cortés",
+      "role": "leader of the Spaniards in Mexico",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Malintzin",
+      "role": "interpreter and adviser, also called Malinche",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Moctezuma II",
+      "role": "ruler of the Aztecs, killed in June 1520",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Cuauhtémoc",
+      "role": "last ruler of Tenochtitlan",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Francisco Pizarro",
+      "role": "leader of the Spaniards in Peru",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Atahualpa",
+      "role": "Inca ruler, killed in 1533",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Manco Inca",
+      "role": "first a puppet ruler, then leader of the uprising",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A lament in Nahuatl, sixteenth century",
+      "account": "“Broken spears lie in the roads.” The poem mourns the city, with houses that have lost their roofs. Scholars argue about the exact words.",
+      "sources": [
+        "src-schw"
+      ]
+    },
+    {
+      "holder": "The conquerors",
+      "account": "A small number of brave men won two empires for God and the king.",
+      "sources": [
+        "src-rest"
+      ]
+    },
+    {
+      "holder": "Matthew Restall, historian",
+      "account": "That is a myth. Local allies, Africans and disease did much of what the Spaniards took credit for.",
+      "sources": [
+        "src-rest"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "spaniards",
+      "label": "Spaniards who landed in Mexico in 1519",
+      "low": 500,
+      "high": 600,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1519",
+      "source": "src-whe-cortes",
+      "note": "About 500 soldiers and 100 sailors."
+    },
+    {
+      "field": "allies",
+      "label": "Tlaxcalan allies at the siege",
+      "low": 100000,
+      "high": 100000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1521",
+      "source": "src-whe-cortes",
+      "note": "“At least”; the figure rests on Spanish reports."
+    },
+    {
+      "field": "deaths",
+      "label": "Killed at Cajamarca in one day",
+      "low": 7000,
+      "high": 7000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1532-11-16",
+      "source": "src-whe-inca-conquest",
+      "note": "Figure from this source; others are lower."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The capture of Cuauhtémoc on the lake. Painting from the second half of the seventeenth century",
+      "file_url": "https://loc.gov/exhibits/exploring-the-early-americas/ExplorationsandEncounters/conquestpaintings/Assets/obj97_t_725.Jpeg",
+      "source_url": "https://loc.gov/exhibits/exploring-the-early-americas/conquest-of-mexico-paintings.html",
+      "license": "Public domain",
+      "license_url": "https://loc.gov/exhibits/exploring-the-early-americas/conquest-of-mexico-paintings.html",
+      "credit": "Jay I. Kislak Collection, Rare Book and Special Collections Division, Library of Congress",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Conquista",
+      "language": "es",
+      "transliteration": "Conquista",
+      "period": "Spanish name since the sixteenth century"
+    }
+  ],
+  "layers": [
+    "civilizations",
+    "people"
+  ]
 }
