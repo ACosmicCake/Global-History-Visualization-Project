@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
@@ -141,9 +141,42 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:o-s47",
-  "updated": "2026-11-04",
-  "published_at": "2026-10-22T10:28:53.192Z"
+  "updated": "2026-12-24",
+  "published_at": "2026-10-22T10:28:53.192Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "5 Oct 1789",
+        "action": "marker.pin { at: [48.8566, 2.3522], label: 'Paris' }",
+        "caption": "Bread is far too dear. Market women gather in Paris.",
+        "source": "src-whe-march",
+        "consequence": false
+      },
+      {
+        "span": "5 Oct 1789",
+        "action": "flow.arcs { from: [48.8566, 2.3522], to: [48.8047, 2.1203], labels: ['To Versailles'] }",
+        "caption": "They march to the king’s palace. They surround it, and he makes promises.",
+        "source": "src-whe-march",
+        "consequence": false
+      },
+      {
+        "span": "6 Oct 1789",
+        "action": "flow.arcs { from: [48.8047, 2.1203], to: [48.8566, 2.3522], labels: ['The king must come'] }",
+        "caption": "The royal family has to go to Paris with them.",
+        "source": "src-versailles",
+        "consequence": true
+      }
+    ]
+  }
 }

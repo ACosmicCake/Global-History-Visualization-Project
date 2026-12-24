@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-hwaseong-fortress",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Wall length 5.7 km (CHA) vs 5.74 km (Korea Herald, Google Arts & Culture). Pin is the OSM castle node on the fortress, not the centre. Jeong Yak-yong credit is from the Korea Herald only; the summary says \"credited\". Wall shape chosen as closest; no_mesh set.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -144,6 +144,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -217,5 +222,33 @@
     "emphasis_label": "enlarged for visibility",
     "no_mesh": "A closed rampart 5.7 km around a city is drawn as a path, not a raised block; height and length are kept as data."
   },
-  "published_at": "2026-10-22T18:09:25.384Z"
+  "published_at": "2026-10-22T18:09:25.384Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1794",
+        "action": "marker.pin { at: [37.2868, 127.0114], label: 'Suwon' }",
+        "caption": "King Jeongjo of Korea has a great fortress wall built.",
+        "source": "src-cha-hwaseong",
+        "consequence": false
+      },
+      {
+        "span": "1796",
+        "action": "numbers.counter { value: 5.7, unit: 'km of wall', lat: 37.29, lon: 127.01 }",
+        "caption": "After about two and a half years it is finished. It has four main gates.",
+        "source": "src-koreaherald-hwaseong",
+        "consequence": false
+      },
+      {
+        "span": "1997",
+        "action": "pulse { lat: 37.29, lon: 127.01, radius_km: 4, label: 'World Heritage' }",
+        "caption": "It becomes a World Heritage Site.",
+        "source": "src-gac-hwaseong",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1836-battle-of-the-alamo",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "Sources differ on the fate of those who surrendered and on escape numbers. Wikipedia says Santa Anna executed surrendering soldiers, while World History Encyclopedia says 5-7 surrendered and were killed, including Crockett. Wikipedia text is truncated, so the siege details are incomplete. (Drafted by the Wikipedia pipeline from Wikipedia, World History Encyclopedia; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:58:21.981Z",
   "changelog": [
     {
@@ -112,6 +112,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "23 Feb 1836",
+        "action": "marker.pin { at: [29.4256, -98.4861], label: 'The Alamo' }",
+        "caption": "Mexican troops under Santa Anna surround an old mission. Rebels from Texas are inside.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "6 March 1836",
+        "action": "numbers.counter { value: 13, unit: 'days of siege', lat: 29.43, lon: -98.49 }",
+        "caption": "They storm it and kill almost all the defenders.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "21 April 1836",
+        "action": "marker.pin { at: [29.7489, -95.0803], label: 'San Jacinto' }",
+        "caption": "Many more Texans now join the army. It defeats Santa Anna.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

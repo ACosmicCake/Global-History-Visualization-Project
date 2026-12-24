@@ -1,7 +1,7 @@
 {
   "id": "1856-peak-xv-everest-measurement",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Only the month (March 1856) is from GPS World; the American Alpine Journal gives 29,002 ft without a date. Pin is the modern summit as a proxy; survey stations were in the Terai.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:28:44.658Z",
   "changelog": [
     {
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1852",
+        "action": "pulse { lat: 27.6, lon: 86.5, radius_km: 250, label: 'Measured from afar' }",
+        "caption": "The Survey of India has measured a far mountain in the Himalayas, Peak XV. Radhanath Sikdar’s team calculates.",
+        "source": "src-aac",
+        "consequence": false
+      },
+      {
+        "span": "March 1856",
+        "action": "numbers.counter { value: 29002, unit: 'feet high', lat: 27.99, lon: 86.93 }",
+        "caption": "After four years of checking Andrew Waugh announces the result.",
+        "source": "src-gpsworld",
+        "consequence": false
+      },
+      {
+        "span": "1865",
+        "action": "marker.pin { at: [27.9881, 86.925], label: 'Mount Everest' }",
+        "caption": "Later the mountain is called Everest.",
+        "source": "src-tibetyulong",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-victoria-falls",
@@ -110,7 +110,7 @@
   ],
   "reviewer_note": "The date is Livingstone's 1855 visit, not the age of the falls; no opened page gave a geological age. UNESCO coordinates S17 55 28.308 E25 51 19.404 converted to decimals; Wikidata -17.9248, 25.8581. No model (natural feature).",
   "author": "historian-agent:o-s98",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -121,7 +121,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T17:45:07.436Z"
+  "published_at": "2026-10-22T17:45:07.436Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1800",
+        "action": "marker.pin { at: [-17.9245, 25.8554], label: 'Mosi-oa-Tunya' }",
+        "caption": "On the Zambezi lies a giant waterfall. The people there call it Mosi-oa-Tunya.",
+        "source": "src-unesco-509",
+        "consequence": false
+      },
+      {
+        "span": "1855",
+        "action": "pulse { lat: -17.92, lon: 25.86, radius_km: 15, label: 'Livingstone' }",
+        "caption": "David Livingstone travels to see it.",
+        "source": "src-zambia-vicfalls",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 1708, unit: 'metres wide', lat: -17.92, lon: 25.86 }",
+        "caption": "The water falls up to 108 metres.",
+        "source": "src-unesco-509",
+        "consequence": true
+      }
+    ]
+  }
 }

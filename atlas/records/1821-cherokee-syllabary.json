@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1821-cherokee-syllabary",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Pin is a proxy (New Echota, Phoenix publication site); creation place not sourced. Character count varies by source (84-86); Gilcrease says 86 but its page did not load for me.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:24:52.602Z",
   "changelog": [
     {
@@ -135,6 +135,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1821",
+        "action": "pulse { lat: 35, lon: -84.5, radius_km: 200, label: 'Signs for syllables' }",
+        "caption": "Sequoyah, a silversmith, has invented a script for Cherokee. Each sign stands for one syllable.",
+        "source": "src-nge",
+        "consequence": false
+      },
+      {
+        "span": "1825",
+        "action": "numbers.counter { value: 85, unit: 'signs, about', lat: 35, lon: -84.5 }",
+        "caption": "It is easy to learn and spreads fast.",
+        "source": "src-nlm",
+        "consequence": false
+      },
+      {
+        "span": "1828",
+        "action": "marker.pin { at: [34.5404, -84.91], label: 'New Echota' }",
+        "caption": "The Cherokee Phoenix, a newspaper, is printed with it.",
+        "source": "src-gsp",
+        "consequence": false
+      },
+      {
+        "span": "1834",
+        "action": "marker.pin { at: [34.5404, -84.91], label: 'The paper ends' }",
+        "caption": "After six years the paper stops.",
+        "source": "src-gsp",
+        "consequence": true
+      }
+    ]
+  }
 }

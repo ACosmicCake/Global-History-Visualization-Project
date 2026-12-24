@@ -1,7 +1,7 @@
 {
   "id": "person-kapiolani",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Sources differ on the month of the 1824 visit: Encyclopedia.com says the fall of 1824 and the older Westervelt text says December 1824. Both call the act a defiance of Pele rather than giving a fixed hour or exact spot. The pin marks the site of the act, not her birthplace or residence.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:54.822Z",
   "changelog": [
     {
@@ -139,6 +139,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1820",
+        "action": "marker.pin { at: [19.72, -155.08], label: 'Hilo' }",
+        "caption": "Kapiʻolani, a high chiefess born in Hilo, welcomes the missionaries.",
+        "source": "src-enc-kap",
+        "consequence": false
+      },
+      {
+        "span": "Dec 1824",
+        "action": "marker.pin { at: [19.41, -155.286], label: 'Halemaʻumaʻu' }",
+        "caption": "She goes to the crater of Kīlauea, the home of the goddess Pele. The priestess warns her, but she goes on.",
+        "source": "src-westervelt",
+        "consequence": false
+      },
+      {
+        "span": "5 May 1841",
+        "action": "pulse { lat: 19.6, lon: -155.5, radius_km: 80, label: 'Death' }",
+        "caption": "She dies. The story of the crater is still told.",
+        "source": "src-enc-kap",
+        "consequence": true
+      }
+    ]
+  }
 }

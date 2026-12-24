@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-sojourner-truth",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "NPS pages give differing freedom dates (1826 versus 1827), so none is stated. The popular 'Ain't I a Woman?' wording dates from 1863 and is absent from the earlier published version, per NPS. Pin is a city centroid; the venue is not given on opened pages.",
   "author": "historian-agent:o-s68",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:47:01.359Z",
   "changelog": [
     {
@@ -140,6 +140,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1797",
+        "action": "pulse { lat: 41.85, lon: -74.05, radius_km: 60, label: 'Born into slavery' }",
+        "caption": "A girl named Isabella is born in the state of New York. She is enslaved.",
+        "source": "src-nps-truth",
+        "consequence": false
+      },
+      {
+        "span": "1843",
+        "action": "pulse { lat: 41.5, lon: -73.5, radius_km: 250, label: 'A new name' }",
+        "caption": "She becomes a travelling preacher and calls herself Sojourner Truth.",
+        "source": "src-nps-truth",
+        "consequence": false
+      },
+      {
+        "span": "May 1851",
+        "action": "marker.pin { at: [41.0831, -81.5185], label: 'Akron' }",
+        "caption": "She speaks at a meeting for the rights of women. What exactly she said is still disputed.",
+        "source": "src-dickinson-truth",
+        "consequence": false
+      },
+      {
+        "span": "1883",
+        "action": "marker.pin { at: [42.3212, -85.1797], label: 'Battle Creek' }",
+        "caption": "She dies in Battle Creek.",
+        "source": "src-nps-truth",
+        "consequence": true
+      }
+    ]
+  }
 }

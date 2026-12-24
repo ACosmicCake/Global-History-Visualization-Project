@@ -1,7 +1,7 @@
 {
   "id": "1834-lowell-mill-girls-strike",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Least sure: wage-cut figure (NPS says 12.5 percent; other sites say 15). The trade_exploration domain is a loose fit for labour history.",
   "author": "historian-agent:o-s32",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:44:24.683Z",
   "changelog": [
     {
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "Feb 1834",
+        "action": "marker.pin { at: [42.6394, -71.3147], label: 'Lowell' }",
+        "caption": "The cotton mills of Lowell want to cut wages by 12.5 percent.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "Feb 1834",
+        "action": "numbers.counter { value: 800, unit: 'women, about', lat: 42.64, lon: -71.31 }",
+        "caption": "About 800 women stop work and walk out.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "March 1834",
+        "action": "pulse { lat: 42.64, lon: -71.31, radius_km: 3, label: 'No success' }",
+        "caption": "The strike fails. Some go back to work, others leave the town.",
+        "source": "src-aas",
+        "consequence": false
+      },
+      {
+        "span": "1836",
+        "action": "marker.pin { at: [42.6394, -71.3147], label: 'Once more' }",
+        "caption": "Two years later a better organised strike follows.",
+        "source": "src-nps",
+        "consequence": true
+      }
+    ]
+  }
 }

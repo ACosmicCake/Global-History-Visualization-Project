@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-ching-shih",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Sources conflict on fleet size (not stated). World History Encyclopedia gives no 1810 date, only a pardon after about three more years. Pin is a city centroid with 100 km uncertainty because operations were spread along the coast. No related atlas record found.",
   "author": "historian-agent:o-s68",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:47:04.143Z",
   "changelog": [
     {
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1801",
+        "action": "pulse { lat: 22.2, lon: 113.8, radius_km: 120, label: 'Married to a pirate' }",
+        "caption": "Ching Shih marries the pirate Zheng Yi.",
+        "source": "src-woc-ching",
+        "consequence": false
+      },
+      {
+        "span": "Nov 1807",
+        "action": "pulse { lat: 21.8, lon: 113, radius_km: 350, label: 'The Red Flag Fleet' }",
+        "caption": "He dies, and she takes command of the fleet. She beats every fleet sent against her.",
+        "source": "src-wh-ching",
+        "consequence": false
+      },
+      {
+        "span": "1810",
+        "action": "marker.pin { at: [23.1288, 113.259], label: 'Guangzhou' }",
+        "caption": "She makes a deal with the governor. She and most of her men go free and keep their treasure.",
+        "source": "src-wh-ching",
+        "consequence": true
+      }
+    ]
+  }
 }

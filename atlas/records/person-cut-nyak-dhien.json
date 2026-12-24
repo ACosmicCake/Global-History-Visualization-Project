@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s88",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-cut-nyak-dhien",
   "kind": "person",
   "title": "Cut Nyak Dhien",
@@ -157,6 +157,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1880",
+        "action": "marker.pin { at: [5.5417, 95.3333], label: 'Aceh' }",
+        "caption": "Cut Nyak Dhien marries Teuku Umar. Together they fight the Dutch.",
+        "source": "src-jember-cnd",
+        "consequence": false
+      },
+      {
+        "span": "1899",
+        "action": "pulse { lat: 4.6, lon: 96.0, radius_km: 130, label: 'Umar is killed' }",
+        "caption": "Her husband falls in battle. She goes on fighting in the forest.",
+        "source": "src-lhok-cnd",
+        "consequence": false
+      },
+      {
+        "span": "1901",
+        "action": "flow.arcs { from: [5.5417, 95.3333], to: [-6.86, 107.92], labels: ['Sent away'] }",
+        "caption": "The Dutch capture her and send her to Java.",
+        "source": "src-jember-cnd",
+        "consequence": false
+      },
+      {
+        "span": "6 Nov 1908",
+        "action": "marker.pin { at: [-6.86, 107.92], label: 'Sumedang' }",
+        "caption": "She dies there. Later Indonesia honours her as a national hero.",
+        "source": "src-deappel-cnd",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-hone-heke",
@@ -163,7 +163,7 @@
   ],
   "reviewer_note": "Pin is Kororāreka (Russell), a proxy for the flagstaff site, not his birthplace Pākaraka or home Kaikohe. Birth year uncertain; death date 6 August 1850 per DNZB (other sources give 7 August). Te Ara page read via search extract; direct fetch was blocked.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:20.665Z",
   "changelog": [
     {
@@ -175,6 +175,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1840",
+        "action": "marker.pin { at: [-35.2683, 174.0797], label: 'Waitangi' }",
+        "caption": "Hōne Heke is the first chief to sign the treaty with the British.",
+        "source": "src-nzhistory",
+        "consequence": false
+      },
+      {
+        "span": "1844",
+        "action": "marker.pin { at: [-35.261, 174.122], label: 'The flagstaff' }",
+        "caption": "The chiefs are losing power. In protest he has the British flagstaff cut down.",
+        "source": "src-dnzb",
+        "consequence": false
+      },
+      {
+        "span": "11 March 1845",
+        "action": "pulse { lat: -35.26, lon: 174.12, radius_km: 5, label: 'War' }",
+        "caption": "It falls for the last time, and a war begins.",
+        "source": "src-nzhistory",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "pulse { lat: -35.4, lon: 173.8, radius_km: 25, label: 'Death' }",
+        "caption": "He dies.",
+        "source": "src-dnzb",
+        "consequence": true
+      }
+    ]
+  }
 }
