@@ -107,12 +107,12 @@
         }
         vec3 rockSpot(vec4 q, vec3 g){ vec3 ax = -q.yzw, tw = 2.0 * cross(ax, g); return normalize(g + q.x * tw + cross(ax, tw)); }
         // how much of the crust of one craton (id; 0 for crust that belongs to none) is at this spot of the 1,800 Ma map by the age shown: the four nearest cells, blended by distance,
-        // each fading in over the 80 million years after its crust formed
+        // each growing in over the 80 million years after its crust formed, and none before
         float crustHave(vec2 uv, int id, float ma){
           vec2 cp = uv * vec2(360.0, 180.0) - 0.5, cf = fract(cp); ivec2 c0 = ivec2(floor(cp)); float have = 0.0;
           for (int k = 0; k < 4; k++) {
             ivec2 o = ivec2(k & 1, k >> 1), c = ivec2((c0.x + o.x + 360) % 360, clamp(c0.y + o.y, 0, 179)); vec2 t = texelFetch(crustMap, ivec3(c, 0), 0).rg * 255.0;
-            if (int(t.y + 0.5) == id && t.x > 0.0) have += (o.x == 1 ? cf.x : 1.0 - cf.x) * (o.y == 1 ? cf.y : 1.0 - cf.y) * smoothstep(0.0, 80.0, t.x * 20.0 - ma + 80.0);
+            if (int(t.y + 0.5) == id && t.x > 0.0) have += (o.x == 1 ? cf.x : 1.0 - cf.x) * (o.y == 1 ? cf.y : 1.0 - cf.y) * smoothstep(0.0, 80.0, t.x * 20.0 - ma);
           }
           return have;
         }
@@ -238,7 +238,7 @@
             float seaIce = smoothstep(iceLat - 3.0, iceLat + 3.0, lat0 + (noise(n0 * 7.0) - 0.5) * 10.0) * paleoOn * (n0.y < 0.0 ? 1.0 : 1.0 - iceSouth);
             day = mix(day, vec3(0.80, 0.86, 0.92), seaIce); water *= 1.0 - seaIce;
           }
-          // Older than the plate model (1,800 Ma) the land is the crust that had formed by then, held where it stood at 1,800 Ma (above). Over it go the eon's schematic effects, which the viewer
+          // Older than the plate model (1,800 Ma) the land is the crust that had formed by then, moved with its craton (above). Over it go the eon's schematic effects, which the viewer
           // labels as such: the Huronian glaciation (c. 2.4-2.1 Ga), the Archean's orange, oxygen-poor haze, and a molten, cratered Hadean, older than any crust that survives.
           float glow = 0.0; vec3 haze = vec3(0.0);
           if (early > 0.0) {
@@ -502,7 +502,7 @@
     if (!cratons || ma <= PALEO_MAX) return;
     const ts = cratons.times; let i = ts.length - 2; for (let k = 0; k < ts.length - 1; k++) if (ma < ts[k + 1]) { i = k; break; }
     const f = Math.min(1, (ma - ts[i]) / (ts[i + 1] - ts[i]));
-    for (const c of cratons.cratons) cratonNow.push(slerp(c.q[i], c.q[i + 1], f * f * (3 - 2 * f) * 0.5 + f * 0.5));
+    for (const c of cratons.cratons) cratonNow.push(slerp(c.q[i], c.q[i + 1], f));
   }
   let morph = null, morphLoad = null, land = null, landMat = null, rotTex = null, rotData = null, paleoMa = null, shownMa = null;
   function slerp(a, b, f) {
@@ -824,7 +824,7 @@
   // where a present-day point stood at the age now shown, turned with its plate (the same rotation as the land);
   // null when the plate has no reconstruction at that age or the point is not on a plate
   function platePos(lat, lon) {
-    if (!morph || paleoMa == null || !rotData || (shownMa > PALEO_MAX && !earthMat.uniforms.crustOn.value)) return null;   // past the model, with crust shown, places stay where they stood at its oldest age
+    if (!morph || paleoMa == null || !rotData || (shownMa > PALEO_MAX && !earthMat.uniforms.crustOn.value)) return null;   // past the model, places can only be shown once the crust and the cratons' paths have loaded
     const k = plateOf(lat, lon); if (k == null) return null;
     const w = rotData[k * 4], qx = rotData[k * 4 + 1], qy = rotData[k * 4 + 2], qz = rotData[k * 4 + 3];
     if (w * w + qx * qx + qy * qy + qz * qz < 0.5) return null;

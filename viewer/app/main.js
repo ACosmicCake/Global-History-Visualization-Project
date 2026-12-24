@@ -621,7 +621,7 @@ function eonNote(ma) {
           ? 'Huronian glaciation: ice reaching far toward the equator as oxygen rose and greenhouse methane fell.'
           : 'Proterozoic Earth: growing continents and shallow seas, oxygen slowly building up; life still mostly single-celled.';
   // older than the plate model the cratons move along this site's best-guess path (paleo/cratons.json), so the note says it is a guess
-  return `${scene} No plate model reaches back past ${window.Space.PALEO_MAX} million years. How the continents move here is this site’s best guess from published studies of ancient cratons (Nuna, Superia, Sclavia, Vaalbara), joined to the plate model at ${window.Space.PALEO_MAX} million years. It is speculative and will change as research does. Only crust that had already formed is shown. The haze, ice and molten surface are an artist’s impression.`;
+  return `${scene} No plate model reaches back past ${window.Space.PALEO_MAX} million years. How the continents move here is this site’s best guess, worked out from the magnetism of dated rocks and published studies of ancient cratons (Nuna, Superia, Sclavia, Vaalbara), and joined to the plate model at ${window.Space.PALEO_MAX} million years. It is speculative and will change as research does. Only crust that had already formed is shown. The haze, ice and molten surface are an artist’s impression.`;
 }
 function uncertaintyRing(p) {
   // the open record's margin of error for its place, as a circle on the globe
