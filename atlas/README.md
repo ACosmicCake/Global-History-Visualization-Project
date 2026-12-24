@@ -22,6 +22,7 @@ The data the Living Atlas engine reads, written by the Historian Agent loop in `
 ```bash
 node atlas/tools/queue.mjs next 10          # what to work on
 node atlas/tools/gate.mjs <id>              # quality gate (spec 10)
+node atlas/tools/sequences.mjs <id>         # does each beat draw what it says? (--full --summary for all)
 node atlas/tools/review.mjs <id>            # compact view for the sceptical re-read
 node atlas/tools/publish.mjs <id>           # gate + duplicate check, publish, changelog, stubs, coverage
 node atlas/tools/ingest.mjs                 # inbox targets -> queue

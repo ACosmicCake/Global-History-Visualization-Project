@@ -1,5 +1,5 @@
 // The check CI runs before every deploy, and on pull requests: every record parses, every live record passes the quality
-// gate, every link and tour stop points at a real record, and the viewer's scripts parse. Needs no network.
+// gate, every sequence uses actions the player can draw, every link and tour stop points at a real record, and the viewer's scripts parse. Needs no network.
 // Exits 1 with a list if anything fails.
 // Usage: node atlas/tools/check-all.mjs
 import fs from 'node:fs';
@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { ROOT, RECORDS } from './lib.mjs';
 import { gate } from './gate.mjs';
+import { lintSequence } from './sequences.mjs';
 
 const fails = [], recs = [];
 for (const f of fs.readdirSync(RECORDS).filter(x => x.endsWith('.json'))) {
@@ -16,6 +17,8 @@ const live = recs.filter(r => r.status === 'published' || r.status === 'outline'
 for (const r of live) {
   const problems = gate(r).fail;
   if (problems.length) fails.push(`${r.id}: ${problems.slice(0, 3).join('; ')}`);
+  const drawn = r.animation ? lintSequence(r).error : [];
+  if (drawn.length) fails.push(`${r.id}: sequence ${drawn.slice(0, 3).join('; ')}`);
   for (const x of r.related || []) if (!ids.has(x.id)) fails.push(`${r.id}: links to unknown record ${x.id}`);
 }
 const VIEWER = path.resolve(ROOT, '..', 'viewer'), liveIds = new Set(live.map(r => r.id));

@@ -94,6 +94,7 @@ export function placePinSprites() {
     wanted = [];
   const win = windowNow(),
     reach = LEVELS[state.level].key === 'event' || wholeNow() ? Infinity : (win.to - win.from) / 2;
+  const telling = !!window.Sequence?.playing && !state.film; // a sequence draws its own places and names: the other pins step back
   const seen = { shown: 0, facing: 0, x: 0, y: 0, z: 0, behind: new Map() };
   for (const entry of pinSprites.values()) {
     const { group, sprite, halo, label, p } = entry,
@@ -122,7 +123,7 @@ export function placePinSprites() {
       sprite.material.map = tex;
       sprite.material.needsUpdate = true;
     }
-    sprite.material.opacity = vis * (1 - 0.65 * far) * (big ? 1 : 0.88);
+    sprite.material.opacity = vis * (1 - 0.65 * far) * (big ? 1 : 0.88) * (telling && !special ? 0.3 : 1);
     const px = pinPx(p, state.alt, big) * (1 - 0.25 * far);
     sprite.scale.setScalar(px * k);
     if (halo) {
@@ -133,7 +134,7 @@ export function placePinSprites() {
     }
     if (label) {
       label.visible = false;
-      if (vis > 0.3 && (special || (p.importance >= lm && far < 0.6))) {
+      if (vis > 0.3 && (special || (!telling && p.importance >= lm && far < 0.6))) {
         _v.copy(pos).project(cam);
         const x = ((_v.x + 1) * W) / 2 + px / 2 + 2,
           y = ((1 - _v.y) * H) / 2;
