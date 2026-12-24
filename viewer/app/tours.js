@@ -3,7 +3,7 @@
 // moves on. Any drag of the globe, closing the record, or stopping a sequence ends the playing.
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
-import { closeWelcome, dataReady, globe, goTo, playSequence, render } from './main.js';
+import { dataReady, globe, goTo, playSequence, render } from './main.js';
 
 // ---------- tours: the records' own text, plus at most one editorial line per stop (25 words or fewer, marked as such)
 export let tours = null;
@@ -68,7 +68,6 @@ export function tourStep(d) {
 export async function startTour(id, i = 0, play = false) {
   const t = (await loadTours()).find(x => x.id === id);
   if (!t) return;
-  closeWelcome();
   state.tour = { id, title: t.title, stops: t.stops, lines: t.lines, i: Math.min(i, t.stops.length - 1) };
   if (play) playTour();
   else goTo(state.tour.stops[state.tour.i]);

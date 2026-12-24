@@ -29,7 +29,7 @@
   }
   // On the wire each field name is one letter, and words that repeat from pin to pin (regions, domains, dates of update)
   // are numbers into `tables`. This keeps the file near half the size, so it grows by about 0.25 KB per record.
-  const KEYS = { id: 'i', title: 't', kind: 'k', scale: 's', importance: 'm', confidence: 'c', domains: 'd', start: 'b', end: 'e', until: 'u', display: 'y', lat: 'a', lon: 'o', updated: 'w', region: 'r', unc: 'n', waypoints: 'p', regions: 'g', aliases: 'l', geometry: 'q', global: 'z', paleo: 'j', full: 'f', md: 'h' };
+  const KEYS = { id: 'i', title: 't', kind: 'k', scale: 's', importance: 'm', confidence: 'c', domains: 'd', start: 'b', end: 'e', until: 'u', display: 'y', lat: 'a', lon: 'o', updated: 'w', region: 'r', unc: 'n', waypoints: 'p', regions: 'g', aliases: 'l', steps: 'x', geometry: 'q', global: 'z', paleo: 'j', full: 'f', md: 'h' };
   const NAMES = Object.fromEntries(Object.entries(KEYS).map(([name, letter]) => [letter, name]));
   const TABLED = ['kind', 'scale', 'confidence', 'domains', 'updated', 'region', 'geometry'];
   function pack(payload) {

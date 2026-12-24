@@ -1,16 +1,17 @@
 // The record panel: opens at once from the pin, fills in from the full record, with its Wikipedia box, Meanwhile list,
 // connections, sources, sharing and the report link. All record text is escaped: records are data written by agents.
-import { REGION_LABELS, REPO, RELATION_LABELS } from '../shared/labels.mjs';
+import { REPO, RELATION_LABELS } from '../shared/labels.mjs';
 import { state } from './state.js';
 import { $, esc, show } from './dom.js';
 import { DOMAINS } from './badges.js';
-import { NOW, fmtSpan, fmtYear } from './time.js';
+import { NOW, fmtSpan } from './time.js';
 import { placed } from './pins.js';
-import { LIVE, deepTime, globe, goTo, openHere, openMoment, playSequence, render, stopSequence } from './main.js';
-import { flash, writeURL } from './url.js';
-import { back, closeDrawer, isTop, onClose, openCard, openOffset, registerCard, stageH, top } from './drawer.js';
+import { LIVE, deepTime, globe, goTo, playSequence, render, stopSequence } from './main.js';
+import { flash } from './url.js';
+import { back, closeDrawer, isTop, onClose, openCard, registerCard, top } from './drawer.js';
 import { leaveTour, stopPlaying, tourBar, tourNav } from './tours.js';
 import { inMine, mineFull, toggleMine } from './mytour.js';
+import { near, openPlace, rows } from './list.js';
 
 // ---------- record panel (all record text is escaped: records are data written by agents)
 export const CONF_LABEL = { established: 'Established', probable: 'Probable', contested: 'Contested', legendary: 'Legendary' };
@@ -36,33 +37,21 @@ export function fetchSoon(id) {
   clearTimeout(hoverFetch);
   if (id) hoverFetch = setTimeout(() => fetchRecord(id).catch(() => {}), 100);
 }
-// keep the pin in the open part of the screen, beside the drawer on a computer, above it on a phone; the sheet's
-// height can change while the record is open, so the framing follows it
+// turn the globe to the entry's place; main.js keeps what the globe looks at in the open part of the screen
 let framed = null;
 export function frameRecord(lat, lon, unc) {
   framed = lat == null ? null : [lat, lon, unc];
   if (lat == null || (unc ?? 0) >= 5000) return;
-  const o = openOffset(),
-    altitude = Math.min(state.alt, 1.5),
-    k = Math.min(1, altitude);
-  // the camera's 50° view spans about 53° of globe from top to bottom at altitude 1, in proportion as it comes in
-  // (and the screen's shape times that across)
-  const tall = 53 * k,
-    wide = tall * (innerWidth / stageH());
-  if (o) globe.pointOfView({ lat: Math.max(-80, Math.min(80, lat + o.dy * tall)), lng: lon - o.dx * wide, altitude }, 1100);
+  globe.pointOfView({ lat: Math.max(-80, Math.min(80, lat)), lng: lon, altitude: Math.min(state.alt, 1.5) }, 1100);
 }
-document.addEventListener('sheet', () => {
-  if (framed && top()?.type === 'record') frameRecord(...framed);
-});
-export const CLOSE_ICON =
-  '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg>';
+export const reframe = () => framed && top()?.type === 'record' && frameRecord(...framed);
 function introFromPin(p) {
   return `<div class="p-intro"><div class="p-kicker">${esc((DOMAINS[p.domains?.[0]] || [p.kind])[0])} · ${esc(p.kind)}</div><h2>${esc(p.title)}</h2><div class="p-when">${esc(p.display)}</div></div>
     <div class="p-body"><div class="prose">${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</div></div>`;
 }
 // ---------- the record as a card in the drawer
 registerCard('record', {
-  label: c => c.rec?.title || state.pins.find(p => p.id === c.id)?.title || 'Record',
+  label: c => (c.rec?.title || state.pins.find(p => p.id === c.id)?.title || 'the entry').replace(/\s*\([^)]*\)$/, ''),
   hash: c => [['r', c.id]],
   fromHash: h => (h.get('r') ? { type: 'record', id: h.get('r') } : null),
   render: renderRecord,
@@ -89,9 +78,7 @@ export function openRecord(id, opts = {}) {
   const t = top();
   if (t?.type === 'record' && t.id === id && !opts.reset) return t; // already open
   const replace = opts.replace ?? !!(state.tour && t?.type === 'record' && state.tour.stops.includes(t.id) && state.tour.stops.includes(id));
-  // opened from a list, the card remembers the list, for "Next in this list"
-  const card = { type: 'record', id, ...(opts.list ? { list: opts.list, jump: !!opts.jump } : {}) };
-  return openCard(card, { ...opts, replace });
+  return openCard({ type: 'record', id }, { ...opts, replace });
 }
 export const closePanel = closeDrawer;
 async function renderRecord(card, body) {
@@ -166,11 +153,11 @@ async function renderRecord(card, body) {
       ${(r.numbers || []).length ? `<section><h3>Numbers</h3><table class="nums">${r.numbers.map(n => `<tr><td>${esc(n.label || n.field)}</td><td>${esc(num(n))} ${esc(n.unit)}</td></tr>`).join('')}</table></section>` : ''}
       ${(r.related || []).length ? `<section><h3>Connections</h3><div class="rel">${r.related.map(x => `<button data-id="${esc(x.id)}" ${known.has(x.id) ? '' : 'disabled title="Not written yet"'}><i>${esc(relLabel[x.type] || x.type)}</i>${esc(x.title || state.pins.find(p => p.id === x.id)?.title || x.id)}${x.because ? `<span class="because">${esc(x.because)}</span>` : ''}</button>`).join('')}</div></section>` : ''}
       ${meanwhile(r)}
+      ${samePlace(r)}
       ${r.where?.paleo?.lat != null ? `<section><h3>Position then</h3><div class="prose"><p>${esc(r.where.paleo.lat)}°, ${esc(r.where.paleo.lon)}° at ${esc(r.where.paleo.age_ma)} million years ago (${esc(r.where.paleo.plate_model)}).</p></div></section>` : ''}
       <section><details><summary><h3>Sources (${(r.sources || []).length})</h3></summary><ol class="srcs">${(r.sources || []).map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a> <span class="cls">${esc(s.class)}</span>${s.original_url ? ' <span class="cls">archived copy</span>' : ''}<br><span style="color:var(--muted)">${esc(s.publisher)}</span></li>`).join('')}</ol></details></section>
       ${r.wiki ? `<section class="wiki"><h3>On Wikipedia${r.wiki.quality ? ` <span class="wq">${r.wiki.quality === 'FA' ? 'Featured article' : 'Good article'}</span>` : ''}</h3><div class="wiki-body">Loading the article summary…</div></section>` : ''}
       ${r.visitor_note ? `<section><h3>Least certain</h3><div class="prose"><p style="font-size:13px;color:var(--soft)">${esc(r.visitor_note)}</p></div></section>` : ''}
-      ${nextInList(card)}
       <div class="meta-line">Drafted and reviewed by AI models, then checked against its sources by automated tools. <a href="about.html" target="_blank" rel="noopener">How this is made</a><br>${esc(r.id)} · version ${esc(r.record_version)} · updated ${esc(r.updated)}</div>
     </div>`;
   if (first) body.scrollTop = 0;
@@ -184,21 +171,19 @@ async function renderRecord(card, body) {
     hero.onerror = gone;
     if (hero.complete && !hero.naturalWidth) gone();
   }
-  wireActions(panel, r, card);
+  wireActions(panel, r);
   tourBar();
-  panel.querySelectorAll('.rel button:not([disabled])').forEach(b => {
+  panel.querySelectorAll('.rel button:not([disabled]), .rows button').forEach(b => {
     b.onclick = () => goTo(b.dataset.id);
   });
   if (r.wiki) wikiSummary(id, r.wiki);
   if (!pin && first) frameRecord(r.where?.lat, r.where?.lon, r.where?.uncertainty_km);
   if (!first && pin) frameRecord(pin.lat, pin.lon, pin.unc);
 }
-// ---------- the record's four actions: Play (when it has a sequence), This place, This moment and Save, with a ⋯ menu
-// for Copy link, Wikipedia and Report a problem
+// ---------- the entry's actions: Play the story, in full width when it has one, then Save and a ⋯ menu for Copy link,
+// Wikipedia and Report a problem
 const ICON = {
   play: '<path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor"/>',
-  place: '<path d="M8 14.5s-4.5-4.6-4.5-8a4.5 4.5 0 0 1 9 0c0 3.4-4.5 8-4.5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/>',
-  moment: '<circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5V8l2.5 1.8" fill="none" stroke="currentColor" stroke-width="1.5"/>',
   save: '<path d="M4 2h8v12l-4-3-4 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   saved: '<path d="M4 2h8v12l-4-3-4 3z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   more: '<circle cx="3" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="13" cy="8" r="1.4" fill="currentColor"/>',
@@ -215,12 +200,11 @@ const placeName = r =>
     .slice(0, 48);
 function actions(r) {
   const seq = hasSequence(r),
+    steps = (r.animation?.beats || []).length,
     saved = inMine(r.id),
     wiki = r.wiki ? `https://en.wikipedia.org/wiki/${encodeURIComponent(r.wiki.title.replace(/ /g, '_'))}` : '';
   return `<div class="p-acts">
-    ${seq ? `<button id="play-seq" class="p-act" title="${(r.animation?.beats || []).length ? `Play the sequence, ${r.animation.beats.length} steps` : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}">${icon('play')}<span>Play</span></button>` : ''}
-    ${pinnedAt(r) ? `<button id="p-here" class="p-act" title="Every record near ${esc(placeName(r) || 'here')}, in any era">${icon('place')}<span>This place</span></button>` : ''}
-    <button id="p-moment" class="p-act" title="What else was happening around the world in ${esc(fmtYear(r.when?.start?.year))}">${icon('moment')}<span>This moment</span></button>
+    ${seq ? `<button id="play-seq">${icon('play')}<b>${steps ? 'Play the story' : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}</b>${steps ? `<span>${steps} steps</span>` : ''}</button>` : ''}
     <button id="p-mine" class="p-act" aria-pressed="${saved}" title="Save it to your own list, to play or share">${icon(saved ? 'saved' : 'save')}<span>${saved ? 'Saved' : 'Save'}</span></button>
     <div class="p-more-wrap"><button id="p-more" class="p-act p-more" aria-label="More: copy link, Wikipedia, report a problem" aria-expanded="false" aria-controls="p-menu">${icon('more')}</button>
       <div id="p-menu" class="p-menu glass" hidden>
@@ -230,18 +214,12 @@ function actions(r) {
       </div></div>
   </div>`;
 }
-function wireActions(panel, r, card) {
+function wireActions(panel, r) {
   panel.querySelector('#play-seq')?.addEventListener('click', () => playSequence(r));
   panel.querySelector('#p-here')?.addEventListener('click', () => {
     const q = placed({ lat: r.where.lat, lon: r.where.lon });
-    openHere(q.lat, q.lon, Math.min(600, Math.max(150, (r.where.uncertainty_km || 0) * 2)), placeName(r));
+    openPlace(q.lat, q.lon, placeKm(r), placeName(r));
   });
-  panel.querySelector('#p-moment').onclick = () => {
-    const y = r.when?.start?.year;
-    if (y != null) state.t = Math.min(NOW, Math.max(-4.54e9, y));
-    render();
-    openMoment();
-  };
   panel.querySelector('#p-mine').onclick = e => {
     const b = e.currentTarget,
       was = inMine(r.id);
@@ -268,15 +246,16 @@ function wireActions(panel, r, card) {
     if (!menu.hidden && !e.target.closest('.p-more-wrap')) setMenu(false);
   });
   panel.querySelector('#p-share').onclick = shareRecord;
-  const nxt = panel.querySelector('#p-next');
-  if (nxt) nxt.onclick = () => (card.jump ? goTo : openRecord)(nxt.dataset.id, { list: card.list, jump: card.jump, replace: true });
 }
-// opened from a list, the record ends with the next one in it
-function nextInList(card) {
-  const i = card.list?.indexOf(card.id) ?? -1,
-    id = i >= 0 ? card.list[i + 1] : null,
-    p = id && state.pins.find(x => x.id === id);
-  return p ? `<button id="p-next" class="p-next" data-id="${esc(id)}"><small>Next in this list</small><span>${esc(p.title)} ›</span></button>` : '';
+// the biggest entries at the same place from any time, and a way to all of them
+const placeKm = r => Math.min(600, Math.max(150, (r.where.uncertainty_km || 0) * 2));
+function samePlace(r) {
+  if (!pinnedAt(r)) return '';
+  const q = placed({ lat: r.where.lat, lon: r.where.lon }),
+    all = near(q.lat, q.lon, placeKm(r)).filter(p => p.id !== r.id),
+    best = all.sort((a, b) => b.importance - a.importance || !!a.outline - !!b.outline).slice(0, 5).sort((a, b) => a.start - b.start);
+  if (!best.length) return '';
+  return `<section><h3>At this place, any time</h3>${rows(best)}<button id="p-here" class="b-more">Show all ${all.length + 1} near ${esc(placeName(r) || "here")}</button></section>`;
 }
 // The linked Wikipedia article's lead, fetched live (always current, nothing stored); shown as further reading
 export const wikiCache = new Map();
@@ -419,10 +398,10 @@ export function kmBetween(a, b, c, d) {
     h = Math.sin(((c - a) * R) / 2) ** 2 + Math.cos(a * R) * Math.cos(c * R) * Math.sin(((d - b) * R) / 2) ** 2;
   return 12742 * Math.asin(Math.min(1, Math.sqrt(h)));
 }
-// What else was happening: other records of about the same date, near this one and across the other regions of the world
+// Around the same time: other records of about the same date, near this one and across the other regions of the world
 // what was under way around year y, pinned somewhere (not planet-wide), most important first and people last, since
 // a long life overlaps nearly everything. The window widens with distance from today: ±5 years near now, ±2% of the
-// time before it further back. Used by Meanwhile and by Around the world.
+// time before it further back. Used by “Around the same time”.
 export function underWay(y, skip = () => false) {
   const w = Math.max(5, (NOW - y) * 0.02),
     longest = Math.max(150, w * 10);
@@ -433,35 +412,22 @@ export function underWay(y, skip = () => false) {
         (a.kind === 'person') - (b.kind === 'person') || b.importance - a.importance || Math.abs(a.start - y) - Math.abs(b.start - y),
     );
 }
-// Around the world: for year y, the top two records in each region, regions in a fixed order
-export function aroundTheWorld(y, per = 2) {
-  const by = new Map();
-  for (const p of underWay(y)) {
-    if (!p.region) continue;
-    const list = by.get(p.region) || by.set(p.region, []).get(p.region);
-    if (list.length < per) list.push(p);
-  }
-  return Object.keys(REGION_LABELS)
-    .filter(k => by.has(k))
-    .map(k => ({ region: k, label: REGION_LABELS[k], pins: by.get(k) }));
-}
 export function meanwhile(r) {
   const y = r.when?.start?.year;
   if (y == null) return '';
   const listed = new Set((r.related || []).map(x => x.id));
   const others = underWay(y, p => p.id === r.id || listed.has(p.id));
   const pinned = r.where?.lat != null && (r.where.uncertainty_km ?? 0) < 5000;
-  const near = pinned ? others.filter(p => kmBetween(r.where.lat, r.where.lon, p.lat, p.lon) < 1000).slice(0, 4) : [];
+  const close = pinned ? others.filter(p => kmBetween(r.where.lat, r.where.lon, p.lat, p.lon) < 1000).slice(0, 4) : [];
   const regions = new Set([r.regions?.[0]]),
     far = [];
   for (const p of others) {
     if (far.length >= 5) break;
-    if (!near.includes(p) && p.region && !regions.has(p.region)) {
+    if (!close.includes(p) && p.region && !regions.has(p.region)) {
       regions.add(p.region);
       far.push(p);
     }
   }
-  if (!near.length && !far.length) return '';
-  const row = p => `<button data-id="${esc(p.id)}"><i>${esc(fmtYear(p.start, true))}</i>${esc(p.title)}</button>`;
-  return `<section><h3>Meanwhile</h3>${near.length ? `<div class="mw-h">Nearby</div><div class="rel">${near.map(row).join('')}</div>` : ''}${far.length ? `<div class="mw-h">Elsewhere in the world</div><div class="rel">${far.map(row).join('')}</div>` : ''}</section>`;
+  if (!close.length && !far.length) return '';
+  return `<section><h3>Around the same time</h3>${close.length ? `<div class="mw-h">Nearby</div>${rows(close)}` : ''}${far.length ? `<div class="mw-h">Elsewhere in the world</div>${rows(far)}` : ''}</section>`;
 }

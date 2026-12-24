@@ -1,31 +1,22 @@
 // Saved: the visitor's own list of records, which plays as a tour. Save on a record collects it (kept in this browser,
-// up to 20); the Saved chip opens the list in the drawer, where stops can be reordered, named, played like any tour, and shared as a link that
+// up to 20); the list's Saved tab shows them, where stops can be reordered, named, played like any tour, and shared as a link that
 // carries the stops themselves (#tour=mine&stops=a,b,c&name=…), so it needs no server and opens on any device.
 import { state } from './state.js';
-import { $, esc, show } from './dom.js';
+import { esc } from './dom.js';
 import { badgeURL } from './badges.js';
 import { playTour, stopPlaying } from './tours.js';
 import { goTo } from './main.js';
-import { back, openCard, registerCard, top } from './drawer.js';
 
 const KEY = 'atlas.mytour',
   MAX = 20,
-  box = document.createElement('div'),
-  chip = $('#mine');
+  box = document.createElement('div');
 box.id = 'mytour';
-const editing = () => top()?.type === 'mine';
-registerCard('mine', {
-  label: () => title(),
-  hash: () => [['v', 'mine']],
-  fromHash: h => (h.get('v') === 'mine' ? { type: 'mine' } : null),
-  render: (card, body) => {
-    drawEditor();
-    body.append(box);
-    chipState(true);
-  },
-  leave: () => chipState(false),
-});
-const chipState = on => chip.querySelector('button')?.setAttribute('aria-expanded', String(on));
+const editing = () => box.isConnected;
+// the Saved tab of the list
+export function savedView(into) {
+  into.append(box);
+  drawEditor();
+}
 let mine = { name: '', stops: [] };
 try {
   const m = JSON.parse(localStorage.getItem(KEY) || 'null');
@@ -55,35 +46,19 @@ export function toggleMine(id) {
   else if (mine.stops.length < MAX) mine.stops.push(id);
   else return false;
   save();
-  renderChip();
   if (editing()) drawEditor();
   return inMine(id);
 }
 export const mineFull = () => mine.stops.length >= MAX;
 export const savedCount = () => mine.stops.length;
-// the chip in the left column, once a record is saved
-let chipKey = '';
-export function renderChip() {
-  const n = mine.stops.length,
-    on = n > 0 && !state.game && !state.film,
-    key = `${n}|${title()}|${on}`;
-  if (key === chipKey) return; // render calls this every frame while the strip moves
-  chipKey = key;
-  chip.innerHTML = `<button class="pw-pill"  aria-expanded="${editing()}" aria-controls="panel" title="Your saved records: reorder them, play them as a tour, or share them"><span class="pw-dot"></span><span class="pw-lab">${esc(title())}</span><span class="pw-n">${n}</span></button>`;
-  chip.querySelector('button').onclick = () => (editing() ? back() : openEditor());
-  show(chip, on);
-  if (!on) closeEditor();
-}
-export function openEditor() {
-  openCard({ type: 'mine' });
-}
-export function closeEditor() {
-  if (editing()) back();
-}
 function drawEditor() {
   const byId = new Map(state.pins.map(p => [p.id, p])),
     rows = mine.stops.map(id => byId.get(id)).filter(Boolean);
-  box.innerHTML = `<h2 class="d-title">${esc(title())}</h2>
+  if (!rows.length) {
+    box.innerHTML = '<div class="b-head"><div><h2>Saved</h2><p>Nothing yet</p></div></div><p class="b-none">Open an entry and press Save. Saved entries wait here, and two or more play as a tour you can share.</p>';
+    return;
+  }
+  box.innerHTML = `<div class="b-head"><div><h2>Saved</h2><p>${rows.length} ${rows.length === 1 ? 'entry' : 'entries'}, kept in this browser</p></div></div>
     <input class="mt-name" type="text" maxlength="60" placeholder="Name it to share it as a tour (optional)" value="${esc(mine.name)}" aria-label="Name">
     <ol>${rows
       .map(
@@ -91,13 +66,11 @@ function drawEditor() {
         <span class="mt-row"><button class="mt-up" aria-label="Move ${esc(p.title)} earlier" ${i ? '' : 'disabled'}>↑</button><button class="mt-down" aria-label="Move ${esc(p.title)} later" ${i < rows.length - 1 ? '' : 'disabled'}>↓</button><button class="mt-del" aria-label="Take ${esc(p.title)} out">×</button></span></li>`,
       )
       .join('')}</ol>
-    <p class="mt-note">${rows.length < 2 ? 'Save one more record to play them as a tour: open a record and press Save.' : `${rows.length} records. The link carries them itself, so it works for anyone.`}</p>
+    <p class="mt-note">${rows.length < 2 ? 'Save one more entry to play them as a tour.' : 'The link carries the entries itself, so it works for anyone.'}</p>
     <div class="mt-actions"><button class="mt-sort" ${rows.length > 1 ? '' : 'disabled'}>Sort by date</button><button class="mt-clear">Clear</button><button class="mt-copy" ${rows.length > 1 ? '' : 'disabled'}>Copy link</button><button class="mt-play" ${rows.length > 1 ? '' : 'disabled'}>Play as a tour</button></div>`;
   box.querySelector('.mt-name').oninput = e => {
     mine.name = e.target.value;
     save();
-    const lab = chip.querySelector('.pw-lab');
-    if (lab) lab.textContent = title();
   };
   const move = (id, d) => {
     const i = mine.stops.indexOf(id),
@@ -126,8 +99,7 @@ function drawEditor() {
     if (b.dataset.sure) {
       mine = { name: '', stops: [] };
       save();
-      renderChip();
-      return;
+      return drawEditor();
     }
     b.dataset.sure = '1';
     b.textContent = 'Clear all?';

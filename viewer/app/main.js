@@ -6,21 +6,21 @@ import './webgl-check.js'; // first: stops here, with a message, where the globe
 import { KIND_LABELS, REGION_LABELS } from '../shared/labels.mjs';
 import { $, esc, show } from './dom.js';
 import { state } from './state.js';
-import './search.js';
-import { NOW, clampT } from './ages.js';
-import { domainOn, fmtSpan, fmtYear, minImportance, rankOf, windowNow } from './time.js';
+import { drawTopics, listNow, listSoon, openPlace } from './list.js';
+import { earthSoon } from './earth.js';
+import { NOW, clampT, windowAt } from './ages.js';
+import { domainOn, fmtYear, inWindow, minImportance } from './time.js';
 import { CLOSE_AT, DOMAINS, badgeURL, baseColor, colorOf, haloTexture, isMajor, pinTexture, standsOut } from './badges.js';
 import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
 import { PAUSE, PLAY, drawStrip, stepAge, stepBy, stopPlay, timer } from './strip.js';
-import { aroundTheWorld, closePanel, fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
-import { leaveTour, loadTours, playTour, startTour, stopPlaying, tourBar, tourPlaying, tourStep } from './tours.js';
-import { prefetchPaleo, startFilm } from './film.js';
+import { fetchSoon, kmBetween, openRecord, recordCache, reframe } from './panel.js';
+import { leaveTour, playTour, startTour, stopPlaying, tourBar, tourPlaying, tourStep } from './tours.js';
+import { startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
-import { curveRange, renderVitals, setCurve, vitalAt, vitalText, vitals } from './vitals.js';
+import { checkCurve } from './vitals.js';
 import { initCue } from './cue.js';
 import { gameMarks, gameTick, startGame } from './game.js';
-import { openEditor, renderChip, savedCount } from './mytour.js';
-import { back, closeDrawer, drawerOpen, openCard, registerCard, repaint, setSheet, sheetStep, top } from './drawer.js';
+import { back, drawerOpen, openArea, openCard, registerCard, restoreStack, setSheet, sheetStep, stamp, top } from './drawer.js';
 const { THREE, Globe } = window;
 
 export const GLOBE_R = 100;
@@ -110,7 +110,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     }
   })
   .customLayerLabel(tip)
-  .onCustomLayerClick(p => (pressQuiet() ? null : p.cluster ? openCluster(p) : openRecord(p.id)))
+  .onCustomLayerClick(p => (pressQuiet() ? null : p.cluster ? openCluster(p) : goTo(p.id)))
   .onCustomLayerHover(p => {
     $('#globe').style.cursor = p ? 'pointer' : '';
     hoverId = p?.id ?? null;
@@ -125,7 +125,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
   .labelAltitude(0.03)
   .labelResolution(2)
   .labelLabel(tip)
-  .onLabelClick(p => pressQuiet() || openRecord(p.id))
+  .onLabelClick(p => pressQuiet() || goTo(p.id))
   .pathPoints('pts')
   .pathPointLat(p => p.lat)
   .pathPointLng(p => p.lon)
@@ -152,7 +152,6 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
   .onArcClick(a => pressQuiet() || a.game || goTo(a.id));
 window.Space.init(globe); // satellite Earth, clouds, stars, Sun and Moon (space.js)
 window.Fossils.init(globe, () => {
-  fossilCountMa = null;
   render();
 });
 window.Coastlines.init(globe);
@@ -228,15 +227,13 @@ $('#globe').addEventListener(
 let lastFrame = performance.now(),
   settleTimer = null,
   tierKey = '';
+const still = matchMedia('(prefers-reduced-motion: reduce)');
 const tier = () => `${minImportance()}|${Math.round(Math.log2(zoomK()) * 3)}`;
 // ---------- planet-wide records: no single place, so no pin. A faint ring at the globe's edge says "something
-// planet-wide is happening now"; This moment lists them.
-let planetList = [],
-  ringOn = false,
-  shownNow = []; // the records on the globe at the last render, for This moment
+// planet-wide is happening now"; the list names them.
+let ringOn = false;
 function renderPlanet(planet) {
-  planetList = [...planet].sort((a, b) => b.importance - a.importance || a.start - b.start);
-  ringOn = planetList.length > 0 && $('#panel').hidden && !window.Sequence?.playing && !state.game;
+  ringOn = planet.length > 0 && !drawerOpen() && !window.Sequence?.playing && !state.game;
   show($('#planet-ring'), ringOn);
   placePlanetOrbit();
 }
@@ -259,6 +256,7 @@ function placePlanetOrbit() {
   if (fits) ring.style.cssText = `left:${cx - r - 3}px;top:${cy - r - 3}px;width:${r * 2 + 6}px;height:${r * 2 + 6}px`;
 }
 
+let mid = null; // where the middle of the picture is now, in pixels (centreView)
 (function zoomFrame(now) {
   const dt = Math.min(64, (now ?? performance.now()) - lastFrame);
   lastFrame = now ?? performance.now();
@@ -275,6 +273,7 @@ function placePlanetOrbit() {
     controls.rotateSpeed = 0.55 * Math.min(1, Math.max(0.06, next / 2)); // calmer dragging close in
     cameraMoved(next);
   }
+  centreView(dt);
   placePinSprites();
   placePlanetOrbit();
   requestAnimationFrame(zoomFrame);
@@ -282,6 +281,7 @@ function placePlanetOrbit() {
 let skyAlt = 0;
 function cameraMoved(alt) {
   state.alt = alt;
+  listSoon();
   // the sky depends only on height, so a pan (or a sequence following a route) skips that work
   if (Math.abs(Math.log(alt / (skyAlt || alt * 2))) > 0.01) {
     skyAlt = alt;
@@ -307,6 +307,22 @@ export function sizeGlobe() {
   if (globe.width() !== innerWidth || globe.height() !== h) globe.width(innerWidth).height(h);
 }
 addEventListener('resize', sizeGlobe);
+// What the camera looks at stands in the middle of the open part of the screen: beside the drawer on a computer, above
+// it on a phone, above a story's words while one plays. It is set here only, and eases as the drawer moves.
+function centreView(dt) {
+  const W = globe.width(),
+    H = globe.height(),
+    a = state.film ? null : openArea(),
+    to = a ? { x: (a.left + a.right) / 2, y: (a.top + a.bottom) / 2 } : { x: W / 2, y: H * 0.42 },
+    k = !mid || still.matches ? 1 : 1 - Math.pow(0.86, dt / 16.7);
+  mid = { x: (mid?.x ?? to.x) + (to.x - (mid?.x ?? to.x)) * k, y: (mid?.y ?? to.y) + (to.y - (mid?.y ?? to.y)) * k };
+  if (Math.hypot(to.x - mid.x, to.y - mid.y) < 0.3) mid = to;
+  const key = `${W}|${H}|${mid.x.toFixed(1)}|${mid.y.toFixed(1)}`;
+  if (key === centreView.key) return;
+  centreView.key = key;
+  globe.camera().setViewOffset(W, H, W / 2 - mid.x, H / 2 - mid.y, W, H);
+  listSoon(); // other entries are in view now
+}
 new ResizeObserver(sizeGlobe).observe($('#time'));
 // Sea level through the ice ages (Spratt and Lisiecki 2016, thousand-year steps back to 798,000 years ago), how far below
 // today's it stood at the date shown. Fetched the first time the date is old enough to need it. Small values near the
@@ -338,45 +354,6 @@ function seaDropAt(t) {
     [b, mb] = seaCurve[i + 1];
   const drop = -(ma + ((mb - ma) * (ka - a)) / (b - a));
   return drop >= 5 ? drop : 0;
-}
-// the fossil groups, with how many finds of each are known from rocks of this age; a click hides or shows a group
-let fossilCountMa = null;
-export function renderFossilKey() {
-  const groups = window.Fossils.groups,
-    ma = -state.t / 1e6,
-    on = !!(state.fossils && groups && state.paleoMa != null && ma <= 600),
-    box = $('#v-fossils');
-  show(box, on);
-  if (!on) return false;
-  const chips = $('#v-chips');
-  if (!chips.children.length) {
-    chips.innerHTML = groups
-      .map(
-        (g, i) =>
-          `<button class="f-chip" data-i="${i}" aria-pressed="true" style="color:${window.Fossils.COLORS[i]}" title="Show or hide ${esc(g)}"><i></i><span>${esc(g)}</span><b></b></button>`,
-      )
-      .join('');
-    chips.querySelectorAll('button').forEach(b => {
-      b.onclick = () => {
-        const i = +b.dataset.i,
-          now = !window.Fossils.isOn(i);
-        window.Fossils.setGroup(i, now);
-        b.setAttribute('aria-pressed', now);
-      };
-    });
-  }
-  if (fossilCountMa == null || Math.abs(fossilCountMa - ma) >= 0.25) {
-    fossilCountMa = ma;
-    window.Fossils.counts(ma).forEach((n, i) => {
-      const b = chips.children[i],
-        text = n ? n.toLocaleString() : '—';
-      if (b.lastElementChild.textContent !== text) {
-        b.lastElementChild.textContent = text;
-        b.classList.toggle('none', !n);
-      }
-    });
-  }
-  return true;
 }
 function yearToDate(y) {
   if (!(y > -270000 && y < 270000)) return new Date();
@@ -439,168 +416,6 @@ function routeSoFar(p) {
     pts.push({ lat: last.lat + (next.lat - last.lat) * f, lon: last.lon + dLon * f });
   }
   return pts;
-}
-// Deep time between records: rather than "nothing recorded", the geological period in view with a one-line general
-// picture of it, plainly marked as background (not a sourced atlas record), and the nearest records either side.
-// Period boundaries in millions of years, from the International Chronostratigraphic Chart (ICS, v2024/12).
-const PERIODS = [
-  [
-    4567,
-    4031,
-    'Hadean',
-    'The young Earth forms and is hit by a Mars-sized body, making the Moon. A molten surface cools to a first crust; the oldest surviving mineral grains date from late in this eon.',
-  ],
-  [
-    4031,
-    3600,
-    'Eoarchean',
-    'The oldest rocks that survive form. Oceans already cover most of the planet, and the first life may already be in them.',
-  ],
-  [
-    3600,
-    3200,
-    'Paleoarchean',
-    'Microbial mats build stromatolites in shallow seas, among the oldest widely accepted signs of life. The air holds almost no oxygen.',
-  ],
-  [
-    3200,
-    2800,
-    'Mesoarchean',
-    'Small continents grow from volcanic island arcs. Some microbes may already be making oxygen by photosynthesis.',
-  ],
-  [
-    2800,
-    2500,
-    'Neoarchean',
-    'Continental crust grows quickly and the first large stable cores of continents form. Oxygen is made, but used up as fast as it appears.',
-  ],
-  [2500, 2300, 'Siderian', 'Banded iron formations are laid down as oxygen from microbes rusts the iron dissolved in the oceans.'],
-  [
-    2300,
-    2050,
-    'Rhyacian',
-    'The Great Oxidation Event: oxygen builds up in the air for the first time, and long glaciations follow as greenhouse methane falls.',
-  ],
-  [
-    2050,
-    1800,
-    'Orosirian',
-    'Mountain building assembles an early supercontinent, often called Columbia or Nuna. Two of Earth’s largest known impact craters, Vredefort and Sudbury, form.',
-  ],
-  [1800, 1600, 'Statherian', 'Continents stabilise. Cells with a nucleus (eukaryotes) are known from fossils of about this age.'],
-  [1600, 1400, 'Calymmian', 'Platform sediments spread over stable continents; the long, quiet "boring billion" is under way.'],
-  [
-    1400,
-    1200,
-    'Ectasian',
-    'Sea life is still mostly single-celled; the first red algae, early multicellular life, appear around this time.',
-  ],
-  [1200, 1000, 'Stenian', 'Grenville mountain building welds continents into the supercontinent Rodinia.'],
-  [
-    1000,
-    720,
-    'Tonian',
-    'Rodinia is complete and begins to break apart. Oxygen begins to rise again, and simple animals may have appeared.',
-  ],
-  [
-    720,
-    635,
-    'Cryogenian',
-    '"Snowball Earth": ice spreads from the poles to the tropics, at least twice, and the oceans are largely frozen over.',
-  ],
-  [635, 538.8, 'Ediacaran', 'After the ice, the first large complex organisms, the soft-bodied Ediacaran biota, live on the sea floor.'],
-  [
-    538.8,
-    486.85,
-    'Cambrian',
-    'The Cambrian explosion: most major animal groups appear in the seas, many with shells and eyes. The land is still bare.',
-  ],
-  [
-    486.85,
-    443.1,
-    'Ordovician',
-    'Sea life diversifies greatly, the first plants reach land, and the period ends in an ice age and a mass extinction.',
-  ],
-  [
-    443.1,
-    419.62,
-    'Silurian',
-    'Reefs recover and jawed fish spread. Small vascular plants and the first land animals, arthropods, colonise the shores.',
-  ],
-  [419.62, 358.86, 'Devonian', 'The Age of Fishes. The first forests grow, and the first four-limbed vertebrates crawl from the water.'],
-  [
-    358.86,
-    298.9,
-    'Carboniferous',
-    'Vast swamp forests lay down today’s coal. Oxygen is high, insects grow huge, and the first reptiles appear.',
-  ],
-  [
-    298.9,
-    251.9,
-    'Permian',
-    'The supercontinent Pangaea is assembled, with a dry interior. The period ends in the largest mass extinction in Earth’s history.',
-  ],
-  [
-    251.9,
-    201.4,
-    'Triassic',
-    'Life recovers on Pangaea; the first dinosaurs and mammals appear, and another mass extinction ends the period.',
-  ],
-  [201.4, 143.1, 'Jurassic', 'Pangaea splits and the Atlantic begins to open. Dinosaurs dominate the land; the first birds appear.'],
-  [
-    143.1,
-    66,
-    'Cretaceous',
-    'Flowering plants spread, and the continents near their modern shapes. An asteroid impact ends the reign of the non-avian dinosaurs.',
-  ],
-  [
-    66,
-    23.04,
-    'Paleogene',
-    'Mammals and birds diversify into the empty niches. A hot climate gives way to cooling, and Antarctica freezes over.',
-  ],
-  [23.04, 2.58, 'Neogene', 'Grasslands spread, the climate keeps cooling, and the first hominins appear in Africa.'],
-  [
-    2.58,
-    0.0117,
-    'Pleistocene',
-    'Ice ages come and go. Several kinds of humans live side by side, and modern humans spread from Africa across the world.',
-  ],
-];
-const periodAt = ma => PERIODS.find(([a, b]) => ma <= a && ma > b) || null;
-// the period at the date, as a line of background for This moment
-function periodNote([a, b, name, text]) {
-  const span =
-    a >= 1000
-      ? `${(a / 1000).toFixed(2)}–${(b / 1000).toFixed(2)} billion years ago`
-      : b < 1
-        ? `${a} million – ${Math.round(b * 1000)} thousand years ago`
-        : `${a}–${b} million years ago`;
-  return `<div class="m-period"><b>${esc(name)}</b><small>${esc(span)}</small><p>${esc(text)}</p><em>Background sketch, not a sourced record: the general scientific picture, simplified.</em></div>`;
-}
-// the nearest records either side of what is shown, so a gap is one tap away from something real
-function nearest() {
-  const win = windowNow(),
-    mi = minImportance(),
-    cand = state.pins.filter(p => p.lat != null && domainOn(p) && rankOf(p) >= mi);
-  return [
-    cand.filter(p => p.until < win.from).sort((x, y) => y.until - x.until)[0],
-    cand.filter(p => p.start > win.to).sort((x, y) => x.start - y.start)[0],
-  ];
-}
-// past the plate model's reach: what the Earth was like, as an artist's impression (no continents are reconstructed)
-function eonNote(ma) {
-  const ga = ma / 1000;
-  const scene =
-    ga > 4.0
-      ? 'Hadean Earth: a young crust cracked over magma and scarred by impacts, under a thick hot sky.'
-      : ga > 2.5
-        ? 'Archean Earth: a water world with few small islands, under an orange, oxygen-poor haze; microbial life in the seas.'
-        : ga > 2.1 && ga < 2.45
-          ? 'Huronian glaciation: ice reaching far toward the equator as oxygen rose and greenhouse methane fell.'
-          : 'Proterozoic Earth: growing continents and shallow seas, oxygen slowly building up; life still mostly single-celled.';
-  // older than the plate model the cratons move along this site's best-guess path (paleo/cratons.json), so the note says it is a guess
-  return `${scene} No plate model reaches back past ${window.Space.PALEO_MAX} million years. How the continents move here is this site’s best guess from published studies of ancient cratons (Nuna, Superia, Sclavia, Vaalbara), joined to the plate model at ${window.Space.PALEO_MAX} million years. It is speculative and will change as research does. Only crust that had already formed is shown. The haze, ice and molten surface are an artist’s impression.`;
 }
 function uncertaintyRing(p) {
   // the open record's margin of error for its place, as a circle on the globe
@@ -680,36 +495,14 @@ export function render() {
     globe.arcsData(arcs);
   }
 
-  const win = windowNow();
-  $('#now').innerHTML = `${esc(fmtYear(state.t))}<small>${pins.length} shown within ${esc(fmtSpan(Math.max(1, (win.to - win.from) / 2)))}</small>`;
+  $('#now').textContent = fmtYear(state.t);
 
-  const notice =
-    state.paleoMa != null && -state.t / 1e6 > window.Space.PALEO_MAX
-      ? eonNote(-state.t / 1e6)
-      : state.paleoMa >= 10
-        ? innerWidth <= 760
-          ? `Earth ${Math.round(state.paleoMa)} million years ago. ${state.paleoMa <= 540 ? '' : 'Land is a stand-in. '}Sources in About.`
-          : `Earth ${Math.round(state.paleoMa)} million years ago. ${state.paleoMa <= 540 ? 'Land and sea floor: PALEOMAP PaleoDEMs (Scotese and Wright 2018). ' : 'No maps reach this far. Which rock is here comes from plate models; its coasts and heights are a stand-in, from the 540 million-year-old map. '}`
-        : state.paleoMa != null
-          ? 'Today’s imagery, carried back with the plates, fading into the PALEOMAP maps of land and sea floor.'
-          : state.t < -1e6
-            ? 'The map shows today’s continents, which have barely moved in the last few million years.'
-            : state.seaDrop > 0
-              ? `Sea level about ${Math.round(state.seaDrop / 5) * 5} m below today’s, so the coastlines are drawn further out (sea level: Spratt and Lisiecki 2016; depths: NOAA ETOPO1). ${state.t > -80000 ? 'Ice sheets: PaleoMIST 1.0 (Gowan et al. 2021).' : 'Ice sheets are drawn only for the last 80,000 years.'} Plant cover is schematic.`
-              : state.t < -12000
-                ? state.humid > 0
-                  ? 'The Sahara is tinted green for the African Humid Period, about 11,000 to 5,000 years ago. Plant cover is schematic.'
-                  : `The map shows today’s coastlines. ${state.t > -80000 ? 'Ice sheets: PaleoMIST 1.0 (Gowan et al. 2021).' : 'Sea level is drawn only for the last 800,000 years, and ice sheets for the last 80,000.'}`
-                : '';
-  $('#notice').textContent = notice;
-  show($('#notice'), !!notice && $('#panel').hidden && !(innerWidth <= 760 && window.Sequence?.playing)); // on a phone it would cover what a sequence is showing
-  shownNow = pins;
-  if (top()?.type === 'list' && top().kind === 'moment') momentSoon();
+  listSoon();
+  earthSoon();
   renderFilters();
-  renderVitals();
+  checkCurve();
   drawStrip();
   gameTick();
-  renderChip();
   queueURL();
 }
 
@@ -720,7 +513,6 @@ function renderFilters() {
     bits = [
       ...[...state.regions].map(k => cap(REGION_LABELS[k] || k)),
       ...[...state.kinds].map(k => cap(KIND_LABELS[k] || k)),
-      ...(state.off.size ? [`${state.off.size} domain${state.off.size === 1 ? '' : 's'} hidden`] : []),
       ...(state.impOff.size ? [`importance ${[...state.impOff].sort().join(', ')} hidden`] : []),
     ],
     key = bits.join('|');
@@ -729,37 +521,17 @@ function renderFilters() {
   const box = $('#filters');
   show(box, bits.length > 0);
   if (!bits.length) return (box.innerHTML = '');
-  box.innerHTML = `<button class="f-open" aria-controls="panel" title="Change the filters in Layers">${esc(bits.join(' · '))}</button><button class="f-clear" aria-label="Clear every filter"><span class="x" aria-hidden="true">✕</span></button>`;
-  box.querySelector('.f-open').onclick = () => $('#legend-toggle').click();
+  box.innerHTML = `<button class="f-open" aria-controls="panel" title="Change the filters">${esc(bits.join(' · '))}</button><button class="f-clear" aria-label="Clear every filter"><span class="x" aria-hidden="true">✕</span></button>`;
+  box.querySelector('.f-open').onclick = () => openLayers();
   box.querySelector('.f-clear').onclick = () => {
     state.regions.clear();
     state.kinds.clear();
-    state.off.clear();
     state.impOff.clear();
     buildLegend();
     render();
   };
 }
 function buildLegend() {
-  const counts = {};
-  for (const p of state.pins) for (const d of p.domains || []) counts[d] = (counts[d] || 0) + 1;
-  $('#domains').innerHTML = Object.entries(DOMAINS)
-    .filter(([k]) => counts[k])
-    .map(
-      ([k, [name, col]]) =>
-        `<li><button data-d="${k}" aria-pressed="${!state.off.has(k)}"><img class="sw" alt="" src="${badgeURL(k, true)}">${name}<span class="n">${counts[k]}</span></button></li>`,
-    )
-    .join('');
-  $('#domains')
-    .querySelectorAll('button')
-    .forEach(b => {
-      b.onclick = () => {
-        const d = b.dataset.d;
-        state.off.has(d) ? state.off.delete(d) : state.off.add(d);
-        b.setAttribute('aria-pressed', !state.off.has(d));
-        render();
-      };
-    });
   // region and kind: choosing one or more shows only those; choosing none shows all
   for (const [box, field, labels, chosen] of [
     ['#f-regions', 'region', REGION_LABELS, state.regions],
@@ -842,6 +614,8 @@ export function goToAge(a) {
       .sort((p, q) => p.start - q.start)[0];
   if (timer) stopPlay();
   state.t = clampT(best ? best.start : from);
+  state.moved = true;
+  state.any = false;
   render();
   if (!best || state.game) return;
   // in deep time the place rides its plate, so wait for the plate model
@@ -856,12 +630,14 @@ export function jumpTo(id) {
   if (!p) return;
   if (timer) stopPlay();
   state.t = clampT(p.start);
+  state.moved = false;
   render();
 }
-// move the strip to a record's date, then open it in the drawer
+// open an entry, from anywhere. The strip goes to its date, unless it was already under way at the date shown.
 export async function goTo(id, opts) {
-  await dataReady; // a jump requested before the records arrive waits for them
-  jumpTo(id);
+  await dataReady; // an entry asked for before the records arrive waits for them
+  const p = state.pins.find(x => x.id === id);
+  if (p && !inWindow(p, windowAt(state.t))) jumpTo(id);
   return openRecord(id, opts);
 }
 
@@ -979,12 +755,12 @@ function afterSequence() {
   state.seqPaused = false;
   setSeqPauseButton();
   show($('#seqbar'), false);
-  show($('#panel'), drawerOpen());
+  show($('#panel'), true);
   $('#d-body').scrollTop = readAt; // a hidden drawer forgets how far it was read
   document.body.classList.remove('story-on');
   render();
   tourBar();
-  document.dispatchEvent(new CustomEvent('sheet')); // bring the record's place back into the open part of the screen
+  reframe(); // the story moved the globe: back to the entry's place
 }
 // stop a record's sequence where it stands: from its bar, or when another record is opened (panel.js)
 export function stopSequence() {
@@ -1016,190 +792,19 @@ new ResizeObserver(() =>
 ).observe($('#seqbar'));
 
 state.arcs = [];
-// ---------- lists of pins, as cards in the drawer: a dense spot, This moment (everything at the date shown) and
-// This place (everything at one spot, through all of time). Each is worked out when it is drawn, so Back to a list
-// shows it for the date shown now. A record opened from a list ends with "Next in this list".
-const pinRows = pins =>
-  `<ul class="rows">${pins.map(p => `<li><button data-id="${esc(p.id)}"><img alt="" src="${badgeURL(p.domains?.[0], !p.outline)}"><span>${esc(p.title)}</span><span class="d">${esc(p.display || '')}</span></button></li>`).join('')}</ul>`;
-// eras for grouping a place's records, oldest first: the geological eras, then the usual divisions of human history
-const PLACE_ERAS = [
-  [-538.8e6, 'Before animals'],
-  [-251.9e6, 'Paleozoic'],
-  [-66e6, 'Mesozoic: the age of dinosaurs'],
-  [-3e5, 'Cenozoic: the age of mammals'],
-  [-3000, 'Prehistory'],
-  [500, 'The ancient world'],
-  [1500, 'The Middle Ages'],
-  [1800, 'The early modern world'],
-  [Infinity, 'The modern world'],
-];
-const placeEra = y => PLACE_ERAS.find(([to]) => y < to)[1];
-const nowTitle = () =>
-  state.t < -1e5
-    ? `Earth ${fmtYear(state.t)}`
-    : `The world in ${fmtYear(Math.round(state.t))}`;
-// Earth's vital signs at the date; a row picks the sign the curve along the strip draws
-function vitalRows() {
-  if (!vitals) return '';
-  const ma = (1950 - state.t) / 1e6,
-    rows = Object.entries(vitals.series).filter(([k]) => k === 'temp' || k === 'co2' || k === 'sea' || (k === 'life' && state.t < -10000) || ((k === 'day' || k === 'moon') && state.t < -1e6));
-  return `<div class="m-vitals" role="group" aria-label="Earth at this date. Choose the sign drawn along the strip">${rows
-    .map(([k, s]) => `<button class="v-row" data-k="${k}" aria-pressed="${state.vitals && state.vitalCurve === k}" title="${esc(s.source)}"><span>${esc(s.label)}</span><b>${esc(vitalText(k, vitalAt(s, ma), ma))}</b></button>`)
-    .join('')}</div>`;
-}
-const LISTS = {
-  // a dense spot: the records in its badge (kept on the card, since the clustering changes as the camera moves)
-  cluster: c => ({ title: `${c.ids.length} records here`, pins: c.ids.map(id => state.pins.find(p => p.id === id)).filter(Boolean) }),
-  // This moment: Earth at the date, what is planet-wide, the main records by region, then all that is shown. It follows
-  // the strip as it moves.
-  moment: () => {
-    const placedNow = shownNow.filter(p => !p.global).sort((a, b) => b.importance - a.importance || a.start - b.start),
-      world = aroundTheWorld(state.t),
-      period = state.t < -11700 && periodAt(-state.t / 1e6),
-      groups = [];
-    if (planetList.length) groups.push({ label: 'Planet-wide', pins: planetList.slice(0, 8) });
-    for (const g of world) groups.push({ label: g.label, pins: g.pins });
-    let gap = '';
-    if (!placedNow.length) {
-      const near = nearest().filter(Boolean);
-      gap = `<p class="d-sub">Nothing is on the globe at this date${state.pins.some(p => !domainOn(p)) ? ' with these layers' : ''}.${near.length ? ' The nearest records:' : ''}</p>${near.length ? `<div class="m-near">${near.map(p => `<button data-id="${esc(p.id)}">${p.start < state.t ? '← ' : ''}${esc(p.title)}${p.start > state.t ? ' →' : ''}<small>${esc(p.display || fmtYear(p.start))}</small></button>`).join('')}</div>` : ''}`;
-    }
-    return {
-      title: nowTitle(),
-      label: 'This moment',
-      sub: `${placedNow.length} record${placedNow.length === 1 ? '' : 's'} on the globe, within ${fmtSpan(Math.max(1, (windowNow().to - windowNow().from) / 2))}`,
-      head: vitalRows() + (vitals && curveRange() ? `<p class="m-curve">${esc(curveRange())}</p>` : '') + (period ? periodNote(period) : '') + gap,
-      groups,
-      all: placedNow.slice(0, 200),
-      allCount: placedNow.length,
-    };
-  },
-  // This place: everything near one spot, in any era, oldest first and grouped by era. A choice moves the strip to it.
-  here: c => {
-    let near = recordsNear(c.lat, c.lon, c.km);
-    const total = near.length,
-      MAX = 80; // a crowded spot keeps its most important records
-    if (total > MAX) near = near.sort((a, b) => b.importance - a.importance || a.start - b.start).slice(0, MAX);
-    near.sort((a, b) => a.start - b.start || b.importance - a.importance);
-    const groups = [];
-    for (const p of near) {
-      const label = placeEra(p.start);
-      if (groups[groups.length - 1]?.label !== label) groups.push({ label, pins: [] });
-      groups[groups.length - 1].pins.push(p);
-    }
-    const where = `${Math.abs(c.lat).toFixed(1)}°${c.lat >= 0 ? 'N' : 'S'} ${Math.abs(c.lon).toFixed(1)}°${c.lon >= 0 ? 'E' : 'W'}`;
-    return {
-      title: `${c.name || 'This place'} through time`,
-      label: c.name ? `${c.name} through time` : 'This place',
-      sub: `${total > MAX ? `The ${MAX} most important of ${total} records` : `${total} record${total === 1 ? '' : 's'}`} within ${c.km} km${c.name ? '' : ` of ${where}`}, oldest first`,
-      groups: groups.length ? groups : [{ label: `Nothing recorded within ${c.km} km yet`, pins: [] }],
-      jump: true,
-    };
-  },
-};
-// old links to the lists this replaced open This moment
-const MOMENT_KINDS = new Set(['moment', 'now', 'world', 'planet']);
-registerCard('list', {
-  label: c => c.label || LISTS[c.kind](c).label || LISTS[c.kind](c).title,
-  hash: c =>
-    c.kind === 'here'
-      ? [['v', 'here'], ['at', `${+c.lat.toFixed(3)},${+c.lon.toFixed(3)},${c.km}`], ...(c.name ? [['n', c.name]] : [])]
-      : c.kind === 'cluster'
-        ? [['v', 'cluster'], ['ids', c.ids.join(',')]]
-        : [['v', c.kind]],
-  fromHash: h => {
-    const v = h.get('v');
-    if (v === 'here') {
-      const [lat, lon, km] = (h.get('at') || '').split(',').map(Number),
-        name = (h.get('n') || '').slice(0, 80);
-      return [lat, lon, km].every(Number.isFinite) ? { type: 'list', kind: 'here', lat, lon, km: Math.min(600, Math.max(10, km)), ...(name ? { name } : {}) } : null;
-    }
-    if (v === 'cluster') {
-      const ids = (h.get('ids') || '').split(',').filter(id => state.pins.some(p => p.id === id));
-      return ids.length ? { type: 'list', kind: 'cluster', ids } : null;
-    }
-    return MOMENT_KINDS.has(v) ? { type: 'list', kind: 'moment' } : null;
-  },
-  render: (c, body) => {
-    const L = LISTS[c.kind](c);
-    c.label = L.label || L.title;
-    momentKey = c.kind === 'moment' ? keyOfMoment() : '';
-    body.innerHTML = `<div class="d-list"><h2 class="d-title">${esc(L.title)}</h2>${L.sub ? `<p class="d-sub">${esc(L.sub)}</p>` : ''}${L.head || ''}${L.groups ? L.groups.map(g => `<h3>${esc(g.label)}</h3>${pinRows(g.pins)}`).join('') : pinRows(L.pins)}${
-      L.all?.length ? `<details class="m-all"${c.allOpen ? ' open' : ''}><summary>Everything on the globe (${L.allCount})</summary>${pinRows(L.all)}${L.allCount > L.all.length ? `<p class="d-sub">The ${L.all.length} most important are listed.</p>` : ''}</details>` : ''
-    }</div>`;
-    body.querySelectorAll('ul.rows').forEach(ul => {
-      const ids = [...ul.querySelectorAll('button[data-id]')].map(b => b.dataset.id);
-      ul.querySelectorAll('button[data-id]').forEach(b => {
-        b.onclick = () => (L.jump ? goTo(b.dataset.id, { list: ids, jump: true }) : openRecord(b.dataset.id, { list: ids }));
-      });
-    });
-    body.querySelectorAll('.m-near button').forEach(b => {
-      b.onclick = () => goTo(b.dataset.id);
-    });
-    body.querySelectorAll('.m-vitals button').forEach(b => {
-      b.onclick = () => {
-        setCurve(b.dataset.k);
-        repaint(c);
-      };
-    });
-    const all = body.querySelector('.m-all');
-    if (all) all.ontoggle = () => (c.allOpen = all.open);
-    if (c.kind === 'here') {
-      here = { lat: c.lat, lon: c.lon, km: c.km };
-      render();
-    }
-    if (c.kind === 'moment') $('#moment-btn').setAttribute('aria-expanded', 'true');
-  },
-  leave: c => {
-    if (c.kind === 'moment') $('#moment-btn').setAttribute('aria-expanded', 'false');
-    if (here) {
-      here = null;
-      render();
-    }
-  },
-});
-// This moment follows the strip: redrawn a few times a second at most, and only when what it says has changed
-let momentKey = '',
-  momentTimer = 0;
-const keyOfMoment = () => `${nowTitle()}|${shownNow.length}|${planetList.length}|${state.vitals}|${state.vitalCurve}|${curveRange()}|${!!vitals}`;
-function momentSoon() {
-  if (momentTimer) return;
-  momentTimer = setTimeout(() => {
-    momentTimer = 0;
-    const c = top();
-    if (c?.type === 'list' && c.kind === 'moment' && keyOfMoment() !== momentKey) repaint(c);
-  }, 250);
-}
-// open a list; pressing its button again while it is on top closes it
-function openList(card) {
-  const t = top();
-  if (t?.type === 'list' && t.kind === card.kind && card.kind !== 'here' && card.kind !== 'cluster') return back();
-  openCard({ type: 'list', ...card });
-}
-// the strip's button and M toggle it; a record's This moment and "go to" only open it
-export function openMoment(toggle = false) {
-  const t = top();
-  if (toggle || !(t?.type === 'list' && t.kind === 'moment')) openList({ kind: 'moment' });
-}
+// ---------- a crowded spot: a tap comes closer until its entries stand apart; where they share one place, it lists them
 function openCluster(c) {
-  openList({ kind: 'cluster', ids: c.cluster.map(p => p.id) });
-  globe.pointOfView({ lat: c.lat, lng: c.lon, altitude: Math.max(0.15, state.alt * 0.55) }, 800);
+  const spread = Math.max(...c.cluster.map(p => kmBetween(c.lat, c.lon, placed(p).lat, placed(p).lon)));
+  if (spread < 12 || state.alt < 0.12) return openPlace(c.lat, c.lon, Math.max(25, Math.ceil(spread + 5)));
+  flyTo(c.lat, c.lon, Math.max(0.08, Math.min(state.alt * 0.45, spread / 1200)), 900);
 }
-$('#moment-btn').onclick = () => openMoment(true);
-// ---------- What happened here: right-click (or long-press on a touch screen) a spot on the globe, or "Here through
-// time" on a record, for every record placed near it in any era, oldest first, grouped by scale. A choice jumps the
-// strip to that record. The circle searched is drawn on the globe while the list is open; it is wider from afar.
-export const hereRadius = alt => Math.round(Math.min(600, Math.max(25, alt * 300)));
-export function recordsNear(lat, lon, km) {
-  return state.pins
-    .filter(p => p.lat != null && !p.global)
-    .map(p => ({ p, q: placed(p) }))
-    .filter(({ q }) => kmBetween(lat, lon, q.lat, q.lon) <= km)
-    .map(({ p }) => p);
-}
-export function openHere(lat, lon, km = hereRadius(state.alt), name) {
-  if (state.film || state.game || lat == null) return; // in the game it would give the answer away
-  openList({ kind: 'here', lat, lon, km, ...(name ? { name } : {}) });
+// ---------- one place through time: right-click (or long-press on a touch screen) a spot on the globe. The circle
+// searched is drawn on the globe while the list shows it; it is wider from afar.
+const hereRadius = alt => Math.round(Math.min(600, Math.max(25, alt * 300)));
+export function drawHere(place) {
+  if (here === place) return;
+  here = place;
+  render();
 }
 // the point on the globe under a screen position (x, y in CSS pixels from the canvas's corner), or null off the globe
 const _ray = new THREE.Raycaster(),
@@ -1217,7 +822,7 @@ globeEl.addEventListener('contextmenu', e => {
   e.preventDefault();
   const r = globe.renderer().domElement.getBoundingClientRect(),
     g = globeAt(e.clientX - r.left, e.clientY - r.top);
-  if (g) openHere(g.lat, g.lon);
+  if (g) openPlace(g.lat, g.lon, hereRadius(state.alt));
 });
 // long-press: a finger held still for half a second (a second finger, a drag or lifting it first cancels). The finger
 // lifting after it is not also a tap on the pin beneath it.
@@ -1246,7 +851,7 @@ globeEl.addEventListener(
         if (g) {
           swallow = true;
           navigator.vibrate?.(10);
-          openHere(g.lat, g.lon);
+          openPlace(g.lat, g.lon, hereRadius(state.alt));
         }
       }, 550),
     };
@@ -1274,7 +879,7 @@ for (const ev of ['touchend', 'touchcancel'])
 // (a tap on a pin opens its record instead, which the card on top changing tells)
 let tapFrom = null;
 $('#globe').addEventListener('pointerdown', e => {
-  tapFrom = drawerOpen() && innerWidth <= 760 ? { x: e.clientX, y: e.clientY, card: top() } : null;
+  tapFrom = innerWidth <= 760 ? { x: e.clientX, y: e.clientY, card: top() } : null;
 });
 $('#globe').addEventListener('pointerup', e => {
   const t = tapFrom;
@@ -1284,82 +889,6 @@ $('#globe').addEventListener('pointerup', e => {
       if (top() === t.card && sheetStep > 0) setSheet(0);
     }, 150);
 });
-// ---------- Home: what this is, where to start, what happened on this date
-function onThisDay() {
-  const d = new Date(),
-    md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-  return state.pins
-    .filter(p => p.md === md)
-    .sort((a, b) => b.importance - a.importance || b.start - a.start)
-    .slice(0, 3);
-}
-// Home: the first card a visitor sees, and the one the app's name opens. The film, the tours, the game and Saved,
-// then the newest records and what happened on this date. No dialog stands in the way: closing it leaves the globe.
-// the newest records (api/recent.json, written by the build), the latest few named on Home
-let recentP = null;
-const loadRecent = () =>
-  (recentP ||= fetch('api/recent.json')
-    .then(r => (r.ok ? r.json() : []))
-    .catch(() => []));
-registerCard('home', {
-  label: () => 'Home',
-  hash: () => [['v', 'home']],
-  fromHash: h => (h.get('v') === 'home' ? { type: 'home' } : null),
-  render: renderHome,
-});
-async function renderHome(card, body) {
-  const [list, recent] = await Promise.all([loadTours(), loadRecent()]);
-  if (top() !== card) return;
-  const today = onThisDay(),
-    known = new Set(state.pins.map(p => p.id)),
-    fresh = recent.filter(r => known.has(r.id)).slice(0, 3),
-    saved = savedCount(),
-    row = (id, title, d) => `<li><button data-id="${esc(id)}"><b>${esc(title)}</b><span>${esc(d)}</span></button></li>`;
-  body.innerHTML = `<div class="d-list home">
-    <h2 class="d-title" tabindex="-1">Living Atlas</h2>
-    <p class="d-sub">Earth and human history, placed where and when it happened. Turn the globe. Swipe the strip of time. Tap a pin to read its record and sources.</p>
-    <div class="h-main">
-      <button id="film-btn" class="w-choice"><b>Watch the film</b><span>${esc(deepTime?.film.title || 'A billion years of Earth')}</span></button>
-      <button id="tours-btn" class="w-choice" aria-expanded="${!!card.tours}" aria-controls="w-tours"><b>Take a tour</b><span>${list.length} guided routes through the records</span></button>
-      <button id="game-btn" class="w-choice"><b>Play Where and when?</b><span>Five records: guess the place and the date</span></button>
-      ${saved ? `<button id="saved-btn" class="w-choice"><b>Saved</b><span>${saved} record${saved === 1 ? '' : 's'}, to play as a tour</span></button>` : ''}
-    </div>
-    <ul id="w-tours" class="tour-list" ${card.tours ? '' : 'hidden'}>${list.map(t => `<li><button data-tour="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.blurb)} ${t.stops.length} stops.</span></button></li>`).join('')}</ul>
-    ${today.length ? `<h3>On this day</h3><ul class="tour-list">${today.map(p => row(p.id, p.title, p.display)).join('')}</ul>` : ''}
-    ${fresh.length ? `<h3>Recently added <a class="w-feed" href="browse.html">more</a></h3><ul class="tour-list w-recent">${fresh.map(r => row(r.id, r.title, r.display)).join('')}</ul>` : ''}
-    <div class="welcome-foot"><span>Written by AI models from cited sources. <a href="about.html">How this is made</a></span><button id="w-keys" class="w-keys">Keyboard shortcuts <kbd>?</kbd></button></div>
-  </div>`;
-  body.querySelectorAll('button[data-tour]').forEach(b => {
-    b.onclick = () => startTour(b.dataset.tour, 0, true); // chosen from Home, a tour plays itself
-  });
-  body.querySelectorAll('button[data-id]').forEach(b => {
-    b.onclick = () => goTo(b.dataset.id);
-  });
-  body.querySelector('#tours-btn').onclick = e => {
-    card.tours = !card.tours;
-    show(body.querySelector('#w-tours'), card.tours);
-    e.currentTarget.setAttribute('aria-expanded', card.tours);
-    if (card.tours) body.querySelector('#w-tours button')?.focus();
-  };
-  body.querySelector('#saved-btn')?.addEventListener('click', openEditor);
-  body.querySelector('#w-keys').onclick = () => openKeys();
-  body.querySelector('#film-btn').onclick = startFilm;
-  body.querySelector('#game-btn').onclick = () => startGame();
-  prefetchPaleo(body.querySelector('#film-btn'));
-}
-export function openHome() {
-  if (top()?.type === 'home') return;
-  openCard({ type: 'home' });
-  if (innerWidth <= 760) setSheet(1);
-  try {
-    localStorage.setItem('atlas.welcomed', '1');
-  } catch {}
-}
-// the film, a tour or the game starting from Home takes its place
-export function closeWelcome() {
-  if (top()?.type === 'home') closeDrawer();
-}
-$('#home-btn').onclick = () => (top()?.type === 'home' ? back() : openHome());
 // ---------- live data
 let lastSig = '';
 async function refresh() {
@@ -1370,10 +899,10 @@ async function refresh() {
     if (lastSig) recordCache.clear(); // something changed on the live server
     lastSig = sig;
     state.pins = d.pins.map(window.AtlasPins.expand);
-    $('#count').textContent = `${(d.count + d.outlines).toLocaleString()} records`;
-    $('#count').title = `${d.count} full records, ${d.outlines.toLocaleString()} outlines`;
+    drawTopics();
     buildLegend();
     render();
+    listNow();
     if (teasers || teasersWanted) applyTeasers();
   } catch (e) {
     // a failed check for new records changes nothing while the records already loaded are on screen: stay quiet and try again next time
@@ -1424,27 +953,25 @@ async function applyTeasers() {
 const legendBody = $('#legend-body'),
   legendHome = $('#legend');
 registerCard('layers', {
-  label: () => 'Layers',
+  label: () => 'Map layers',
   hash: () => [['v', 'layers']],
   fromHash: h => (h.get('v') === 'layers' ? { type: 'layers' } : null),
   render: (c, body) => {
     const box = document.createElement('div');
     box.className = 'd-layers';
-    box.innerHTML = '<h2 class="d-title">Domains &amp; layers</h2>';
+    box.innerHTML = '<h2 class="d-title">Map layers and filters</h2>';
     box.append(legendBody);
     body.append(box);
-    for (const b of ['#layers-btn', '#legend-toggle']) $(b).setAttribute('aria-expanded', 'true');
+    $('#layers-btn').setAttribute('aria-expanded', 'true');
   },
   leave: () => {
     legendHome.append(legendBody);
-    for (const b of ['#layers-btn', '#legend-toggle']) $(b).setAttribute('aria-expanded', 'false');
+    $('#layers-btn').setAttribute('aria-expanded', 'false');
   },
 });
 const openLayers = () => (top()?.type === 'layers' ? back() : openCard({ type: 'layers' }));
-$('#legend-toggle').onclick = openLayers;
 $('#layers-btn').onclick = openLayers;
-// first-visit hint: fades on the first real interaction with the globe
-window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openHere, openMoment, startGame, openCard, back, goToAge, render }; // handy for debugging from the console
+window.atlas = { openRecord, goTo, state, globe, startTour, startFilm, tourPlaying, openPlace, startGame, openCard, back, goToAge, render }; // handy for debugging from the console
 // ---------- keyboard shortcuts: the keys that work anywhere on the page, listed in the "?" card.
 // Escape closes things in their own handlers; the film and a record's sequence take Space and the arrows for
 // themselves while they run. Nothing here fires while typing, or where focus is on a control the key already works.
@@ -1454,8 +981,7 @@ const SHORTCUTS = [
   ['[ ]', 'Go to the age before or after'],
   ['+ −', 'Zoom the globe in or out'],
   ['/', 'Search'],
-  ['M', 'This moment: the world at the date shown'],
-  ['Esc', 'Close the open card, list or record'],
+  ['Esc', 'Go back one step'],
   ['?', 'Show these shortcuts'],
 ];
 const keysCard = $('#keys');
@@ -1497,16 +1023,14 @@ addEventListener('keydown', e => {
     '+': () => zoom(1 / 1.5),
     '=': () => zoom(1 / 1.5),
     '-': () => zoom(1.5),
-    '/': () => ($('#search-open').offsetParent ? $('#search-open').click() : $('#q').focus()),
-    m: () => openMoment(true),
-    l: () => openMoment(true),
-    w: () => openMoment(true),
+    '/': () => $('#q').focus(),
   }[k.length === 1 ? k.toLowerCase() : k];
   if (!act) return;
   e.preventDefault();
   act();
 });
 initCue();
+restoreStack([]); // the list
 render();
 // Live refresh only against the local server, where records are being published; the static site's data changes
 // only with a new deploy, so it is fetched once (and can be cached).
@@ -1514,13 +1038,9 @@ export const LIVE = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)
 export const dataReady = refresh();
 if (LIVE) setInterval(refresh, 15000);
 dataReady.then(() => {
-  // a link to a place in the atlas opens there; a first visit with no link opens Home
+  // a link to a place in the atlas opens there; without one, the list opens where the visitor left off
   if (location.hash.length > 1) return applyHash();
   resumeLast();
   setRestoring(false);
-  let seen = false;
-  try {
-    seen = !!localStorage.getItem('atlas.welcomed');
-  } catch {}
-  if (!seen) openHome();
+  stamp();
 });

@@ -5,7 +5,7 @@ import { $, esc, show } from './dom.js';
 import { closePanel } from './panel.js';
 import { PAUSE, PLAY, stopPlay, timer } from './strip.js';
 import { placed } from './pins.js';
-import { closeWelcome, deepTime, globe, render, sizeGlobe, updateSky } from './main.js';
+import { deepTime, globe, render, sizeGlobe, updateSky } from './main.js';
 import { vitalAt, vitalText, vitals } from './vitals.js';
 
 // ---------- the film: the last billion years, played like a record's sequence, each caption drawn from the record it names
@@ -20,7 +20,6 @@ export function endFilm() {
   state.film = false;
   document.body.classList.remove('film');
   show($('#film'), false);
-  globe.camera().clearViewOffset();
   sizeGlobe();
   globe.controls().enabled = true;
   state.seqPaused = false;
@@ -34,7 +33,6 @@ export function prefetchPaleo(el) {
 }
 export async function startFilm() {
   if (!deepTime) return;
-  closeWelcome();
   closePanel();
   if (timer) stopPlay();
   const f = deepTime.film,
@@ -54,7 +52,6 @@ export async function startFilm() {
   state.seqPaused = false;
   box.focus({ preventScroll: true });
   sizeGlobe(); // the film has the whole screen
-  globe.camera().setViewOffset(innerWidth, innerHeight, 0, innerHeight * 0.08, innerWidth, innerHeight);
   const chapter = c => {
     $('#film-text').classList.remove('on');
     setTimeout(() => {

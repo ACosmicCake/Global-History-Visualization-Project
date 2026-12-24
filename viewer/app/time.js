@@ -49,6 +49,7 @@ export const fmtSpan = y =>
 // The stretch of time either side of the date whose records show: the lit band around the strip's needle.
 export const windowNow = () => windowAt(state.t);
 export const inWindow = (p, w = windowNow()) => p.until >= w.from && p.start <= w.to;
+const dated = (p, w) => state.any || inWindow(p, w);
 // Near a date every record shows, and importance sets how loud its pin is (see pinPx), until the window holds more
 // than the globe can show at once: then the least important step out, as on a map seen from afar. Never past what the
 // filters leave on.
@@ -57,11 +58,11 @@ let crowdKey = '',
   crowdFloor = 1;
 function crowd() {
   const w = windowNow(),
-    key = `${w.from}|${w.to}|${state.pins.length}|${[...state.off]}|${[...state.impOff]}|${[...state.regions]}|${[...state.kinds]}`;
+    key = `${w.from}|${w.to}|${state.pins.length}|${[...state.topics]}|${state.any}|${[...state.impOff]}|${[...state.regions]}|${[...state.kinds]}`;
   if (key === crowdKey) return crowdFloor;
   crowdKey = key;
   const n = [0, 0, 0, 0, 0, 0];
-  for (const p of state.pins) if (p.lat != null && !p.global && domainOn(p) && inWindow(p, w)) n[p.importance || 0]++;
+  for (const p of state.pins) if (p.lat != null && !p.global && domainOn(p) && dated(p, w)) n[p.importance || 0]++;
   let m = 1,
     above = n.reduce((a, b) => a + b, 0);
   while (m < 5 && above > CROWD()) above -= n[m++];
@@ -70,13 +71,16 @@ function crowd() {
 export function minImportance() {
   let top = 5;
   while (top > 1 && state.impOff.has(top)) top--;
-  return Math.min(crowd(), top);
+  // every date at once is thinned by height too, so coming closer brings out the smaller ones
+  const a = state.alt,
+    far = a > 1.2 ? 4 : a > 0.5 ? 3 : a > 0.2 ? 2 : 1;
+  return Math.min(state.any ? far : crowd(), top);
 }
 export const rankOf = p => p.importance;
-// the Domains & layers filters: a record shows if any of its domains is on, its importance level is on, and its
-// region and kind are among those chosen (choosing none shows all)
+// the filters: a record shows if one of its topics is chosen, its importance level is on, and its region and kind are
+// among those chosen (choosing none shows all)
 export const domainOn = p =>
-  (!(p.domains || []).length || (p.domains || []).some(d => !state.off.has(d))) &&
+  (!state.topics.size || (p.domains || []).some(d => state.topics.has(d))) &&
   !state.impOff.has(p.importance || 0) &&
   (!state.regions.size || state.regions.has(p.region)) &&
   (!state.kinds.size || state.kinds.has(p.kind));

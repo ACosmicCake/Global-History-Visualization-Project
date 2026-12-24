@@ -6,7 +6,7 @@ import { loadTours } from './tours.js';
 import { customTour } from './mytour.js';
 import { $, show } from './dom.js';
 import { dataReady, jumpTo, render } from './main.js';
-import { cardFromHash, cardHash, drawerOpen, restoreStack, setWriter, snapshotFor, stamp } from './drawer.js';
+import { cardFromHash, cardHash, restoreStack, setWriter, snapshotFor, stamp } from './drawer.js';
 
 // ---------- the address bar: #t=1945&r=<record id>&tour=<id>, or v=<list>&… for a card that is not a record.
 // Opening a card or closing the drawer adds a history entry, so Back returns to the card before; moving through time
@@ -54,7 +54,8 @@ export async function applyHash() {
     tour = h.get('tour');
   restoring = true;
   try {
-    if (!Number.isNaN(t)) state.t = clampT(t);
+    // Back undoes a date that opening an entry set, but not one the visitor moved to since
+    if (!Number.isNaN(t) && !(state.moved && snapshotFor(history.state?.s))) state.t = clampT(t);
     render();
     if (tour === 'mine') {
       const stops = (h.get('stops') || '').split(',').filter(Boolean);
@@ -70,7 +71,7 @@ export async function applyHash() {
     else {
       const card = cardFromHash(h);
       if (card?.type === 'record' && Number.isNaN(t)) jumpTo(card.id); // a link with a record but no date goes to its date
-      if (card || drawerOpen()) restoreStack(card ? [card] : []);
+      restoreStack(card ? [card] : []);
     }
   } finally {
     restoring = false;
@@ -82,7 +83,8 @@ export function flash(msg) {
   const n = $('#notice');
   n.textContent = msg;
   show(n, true);
-  setTimeout(() => render(), 2500);
+  clearTimeout(flash.timer);
+  flash.timer = setTimeout(() => show(n, false), 4000);
 }
 // A returning visitor with no link resumes at the date they left
 export function resumeLast() {

@@ -8,7 +8,7 @@ import { NOW, fmtYear } from './time.js';
 import { DOMAINS } from './badges.js';
 import { closePanel, kmBetween } from './panel.js';
 import { stopPlay, timer } from './strip.js';
-import { closeWelcome, globe, globeAt, render } from './main.js';
+import { globe, globeAt, render } from './main.js';
 import { closeDrawer, openCard, phone, registerCard, setSheet, top } from './drawer.js';
 
 const ROUNDS = 5,
@@ -25,7 +25,7 @@ registerCard('game', {
     show(box, true);
     draw();
   },
-  leave: () => endGame(),
+  leave: () => endGame(false),
 });
 // a title that names its own year or era ("Geneva Conventions of 1949") would give the date away
 const GIVES_DATE = /\b\d{3,4}s?\b|\b(BCE?|CE|AD)\b|\bcentury\b/i;
@@ -73,7 +73,6 @@ export function startGame(ids) {
   const byId = new Map(state.pins.map(p => [p.id, p])),
     asked = ids ? ids.map(id => byId.get(id)).filter(Boolean) : pick(gamePool());
   if (!asked.length) return;
-  closeWelcome();
   closePanel();
   if (timer) stopPlay();
   state.game = { asked, i: 0, guess: null, revealed: false, results: [] };
@@ -90,12 +89,12 @@ function newRound() {
   draw();
   box.querySelector('h2')?.focus({ preventScroll: true });
 }
-export function endGame() {
+export function endGame(close = true) {
   if (!state.game) return;
   state.game = null;
   state.arcs = [];
   document.body.classList.remove('game');
-  if (top()?.type === 'game') closeDrawer();
+  if (close && top()?.type === 'game') closeDrawer();
   render();
 }
 // the pins the globe shows during a game: none while guessing (they would give the answer away), the answer once shown

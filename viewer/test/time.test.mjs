@@ -47,15 +47,16 @@ test('windowNow: the stretch under the lit band, wider in years where the strip 
   assert.ok(time.windowNow().to - time.windowNow().from > 1e7);
 });
 
-test('domainOn: off when every domain is off, or its importance level is', () => {
+test('domainOn: every topic shows until some are chosen, then only those; an importance level can be off', () => {
   const p = { domains: ['wars_conflict', 'people'], importance: 3 };
   assert.equal(time.domainOn(p), true);
-  state.off.add('wars_conflict');
+  state.topics.add('disease');
+  assert.equal(time.domainOn(p), false);
+  state.topics.add('people');
   assert.equal(time.domainOn(p), true);
-  state.off.add('people');
+  state.topics.clear(); state.impOff.add(3);
   assert.equal(time.domainOn(p), false);
-  state.off.clear(); state.impOff.add(3);
-  assert.equal(time.domainOn(p), false);
+  state.impOff.clear();
 });
 
 test('minImportance: a crowded date thins the least important, never past the filters', () => {
@@ -66,4 +67,13 @@ test('minImportance: a crowded date thins the least important, never past the fi
   assert.equal(time.minImportance(), 3);
   state.impOff.add(5); state.impOff.add(4); state.impOff.add(3);
   assert.equal(time.minImportance(), 2);
+});
+
+test('minImportance: with every date showing, coming closer brings out the smaller entries', () => {
+  state.impOff.clear();
+  state.any = true;
+  state.alt = 2; const far = time.minImportance();
+  state.alt = 0.3; const close = time.minImportance();
+  state.any = false;
+  assert.ok(far > close);
 });

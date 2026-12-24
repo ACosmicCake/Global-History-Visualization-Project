@@ -26,7 +26,7 @@ export function visiblePins() {
     .filter(
       p =>
         p.lat != null &&
-        (p.id === state.selected || (domainOn(p) && rankOf(p) >= mi && inWindow(p, win))),
+        (p.id === state.selected || (domainOn(p) && rankOf(p) >= mi && (state.any || inWindow(p, win)))),
     )
     .map(placed);
 }
@@ -123,7 +123,7 @@ export function placePinSprites() {
     sprite.visible = vis > 0.01;
     // a record fades and shrinks with its distance from the date shown, so what happened then reads first
     const special = p.id === state.selected || p.id === hoverId;
-    const far = special ? 0 : Math.min(1, Math.max(0, (p.start - state.t) / ahead, (state.t - p.until) / behind));
+    const far = special || state.any ? 0 : Math.min(1, Math.max(0, (p.start - state.t) / ahead, (state.t - p.until) / behind));
     const big = special || standsOut(p, state.alt),
       tex = pinTexture(p, big);
     if (sprite.material.map !== tex) {
@@ -182,7 +182,7 @@ export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (
 export let pinsSeen = { shown: 0, facing: 0, inView: 0, x: 0, y: 0, z: 0, behind: new Map() };
 // The screen's controls, as boxes the label placer treats as taken, so no name draws under the header, a panel or
 // the time console. Measured at most five times a second, not every frame.
-const CHROME = ['#masthead > div:first-child', '#masthead .search', '#legend', '#notice', '#mine', '#panel', '#time', '#vitals', '#cue', '#seqbar'];
+const CHROME = ['#find', '#topics', '#filters', '#notice', '#layers-btn', '#panel', '#time', '#cue', '#seqbar'];
 let chrome = [],
   chromeAt = -1e9;
 function chromeRects(now) {
