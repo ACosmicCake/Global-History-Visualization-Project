@@ -1,7 +1,7 @@
 {
   "id": "0650-khazar-khaganate",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -146,6 +146,46 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0650",
+        "action": "region.fill { lat: 46, lon: 46, radius_km: 550, label: 'Khazars' }",
+        "caption": "Between the Black Sea and the Caspian Sea the Khazars build a strong state.",
+        "source": "src-enc-khazars",
+        "consequence": false
+      },
+      {
+        "span": "0737",
+        "action": "flow.arcs { from: [40.5, 47.5], to: [43.5, 46.5], labels: ['Arab armies'] }",
+        "caption": "In two wars with the Arabs they stop the spread of Islam north of the Caucasus.",
+        "source": "src-enc-khazars",
+        "consequence": false
+      },
+      {
+        "span": "0800",
+        "action": "marker.pin { at: [46.3498, 48.0326], label: 'Atil, near here' }",
+        "caption": "From their capital Atil on the Volga they tax the trade. Their leaders accept Judaism.",
+        "source": "src-ebsco-khazars",
+        "consequence": false
+      },
+      {
+        "span": "0965",
+        "action": "flow.arcs { from: [50.45, 30.52], to: [46.35, 48.03], labels: ['Rus attack'] }",
+        "caption": "About 965 an attack by the Rus breaks their power.",
+        "source": "src-enc-khazars",
+        "consequence": true
+      }
+    ]
+  }
 }

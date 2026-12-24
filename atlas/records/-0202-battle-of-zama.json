@@ -1,7 +1,7 @@
 {
   "id": "-0202-battle-of-zama",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "The battlefield is not firmly located: EBSCO says about 60 miles (97 km) southwest of Carthage near the village of Zama; the Catholic Encyclopedia places Zama Major at Djama. The pin is Siliana city (OSM), a reference point in that region and not named on the opened pages, hence 120 km uncertainty. The 19 October day is from the older Catholic Encyclopedia only.",
   "author": "historian-agent:o-s76",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T14:19:17.994Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0202 BCE",
+        "action": "flow.arcs { from: [36.85, 10.32, 36.95, 10.1], to: [36.08, 9.37], labels: ['Hannibal and Scipio'] }",
+        "caption": "Rome has carried the war to Africa. Hannibal and Scipio meet southwest of Carthage.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "0202 BCE",
+        "action": "marker.pin { at: [36.08467, 9.37433], label: 'Near Zama' }",
+        "caption": "Hannibal has 80 elephants, but the Romans win.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "0202 BCE",
+        "action": "chart.bars { labels: ['Carthaginian', 'Roman'], values: [20000, 1500], unit: dead, says Polybius (about), lat: 36.08, lon: 9.37 }",
+        "caption": "The ancient historian Polybius gives these losses.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "0201 BCE",
+        "action": "marker.pin { at: [36.853, 10.323], label: 'Carthage' }",
+        "caption": "Carthage must accept hard terms for peace.",
+        "source": "src-catholic",
+        "consequence": true
+      }
+    ]
+  }
 }

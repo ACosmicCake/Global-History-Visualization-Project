@@ -1,7 +1,7 @@
 {
   "id": "0830-house-of-wisdom-baghdad",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "organization",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure: founding date and founder. The sources split between al-Ma’mun (early 830s) and an earlier Harun-era library. The exact building location within Baghdad is not given.",
   "author": "historian-agent:o-s70",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:10:26.562Z",
   "changelog": [
     {
@@ -134,6 +134,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0800",
+        "action": "marker.pin { at: [33.34058, 44.40088], label: 'Baghdad' }",
+        "caption": "Under Harun al-Rashid there may already be a library at the court in Baghdad.",
+        "source": "src-muslimheritage-how",
+        "consequence": false
+      },
+      {
+        "span": "0832",
+        "action": "pulse { lat: 33.34, lon: 44.4, radius_km: 5, label: 'House of Wisdom' }",
+        "caption": "Some reports say that the caliph al-Ma’mun founds the House of Wisdom in the early 830s.",
+        "source": "src-mcgill-mamun",
+        "consequence": false
+      },
+      {
+        "span": "0833",
+        "action": "flow.arcs { from: [41.01, 28.98, 33.1, 44.58], to: [33.34, 44.4], labels: ['Greek and Persian books'] }",
+        "caption": "Greek and Persian works are translated into Arabic.",
+        "source": "src-mcgill-mamun",
+        "consequence": true
+      }
+    ]
+  }
 }

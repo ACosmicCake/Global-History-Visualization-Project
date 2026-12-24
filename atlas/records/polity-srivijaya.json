@@ -1,7 +1,7 @@
 {
   "id": "polity-srivijaya",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Least sure of dates and of the capital: 682 versus 683 for Kedukan Bukit, the end date (a loose 13th-century range), and whether the centre was always Palembang. Both opened sources are informal (a science blog and a museum volunteer site); a scholarly source (Coedes, Manguin) should replace them on expansion.",
   "author": "historian-agent:o-s27",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -142,7 +142,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T07:49:29.964Z"
+  "published_at": "2026-10-22T07:49:29.964Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0683",
+        "action": "marker.pin { at: [-2.98333, 104.76444], label: 'Palembang' }",
+        "caption": "On the Musi River in Sumatra a Buddhist power rises. Stones with Old Malay writing tell of it.",
+        "source": "src-musacchio",
+        "consequence": false
+      },
+      {
+        "span": "0800",
+        "action": "route.draw { points: [6, 95, 3.5, 99.5, 1.2, 103.5, -2.3, 105, -5.8, 107], labels: ['', 'Sea trade', '', '', ''] }",
+        "caption": "It grows rich from the trade by sea.",
+        "source": "src-jmm",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "pulse { lat: 0, lon: 103, radius_km: 800, label: 'Empire or allied ports?' }",
+        "caption": "It lasts into the 13th century. Was it one empire, or a group of ports? Scholars disagree.",
+        "source": "src-jmm",
+        "consequence": true
+      }
+    ]
+  }
 }

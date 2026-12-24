@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-kukai",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Koyasan (his base and tomb), not his birthplace in Sanuki; coordinates from an aggregator, not an official gazetteer. Koyasan page's day dates (15 Jun 774, 21 Mar 835) not tool-confirmed (HTTP 503), so omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:28:49.357Z",
   "changelog": [
     {
@@ -125,6 +125,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0774",
+        "action": "marker.pin { at: [34.2, 133.9], label: 'Sanuki' }",
+        "caption": "Kukai is born in the province of Sanuki in Japan.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0804",
+        "action": "flow.arcs { from: [34.2, 133.9], to: [34.31, 108.95], labels: ['China'] }",
+        "caption": "From 804 to 806 he studies in China.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0819",
+        "action": "marker.pin { at: [34.21667, 135.58333], label: 'Mount Koya' }",
+        "caption": "In 819 he founds a centre for his secret teaching on Mount Koya. His school is called Shingon.",
+        "source": "src-koya",
+        "consequence": false
+      },
+      {
+        "span": "0835",
+        "action": "pulse { lat: 34.2167, lon: 135.5833, radius_km: 5, label: 'His tomb' }",
+        "caption": "He dies in 835. His mausoleum stands on Mount Koya.",
+        "source": "src-koya",
+        "consequence": true
+      }
+    ]
+  }
 }

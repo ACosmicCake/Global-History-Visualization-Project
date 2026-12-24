@@ -1,7 +1,7 @@
 {
   "id": "polity-fatimid-caliphate",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "Least sure of: geographic anchor between Mahdia/Raqqada (early Tunisian seat) and Cairo (dynastic capital from 969 to 1171); selected Historic Cairo as the enduring seat and monument of the empire.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:26:27.924Z",
   "changelog": [
     {
@@ -144,6 +144,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0909",
+        "action": "marker.pin { at: [35.67, 10.1], label: 'Ifriqiya' }",
+        "caption": "In what is now Tunisia Abd Allah al-Mahdi becomes the first Fatimid caliph. The dynasty claims descent from Fatima.",
+        "source": "src-iis-fatimids",
+        "consequence": false
+      },
+      {
+        "span": "0969",
+        "action": "flow.arcs { from: [35.67, 10.1], to: [30.044, 31.262], labels: ['Cairo'] }",
+        "caption": "In 969 the Fatimids conquer Egypt and found Cairo as their capital.",
+        "source": "src-unesco-89",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "sites.show { at: [30.04, 31.26, 36.8, 10.18, 33.5, 36.3], labels: ['Egypt', 'North Africa', 'Levant'], style: seat }",
+        "caption": "Their empire becomes a great power of trade and culture on the Mediterranean.",
+        "source": "src-iis-fatimids",
+        "consequence": false
+      },
+      {
+        "span": "1171",
+        "action": "pulse { lat: 30.04, lon: 31.26, radius_km: 400, label: 'Saladin' }",
+        "caption": "In 1171 Saladin ends the caliphate and brings back Sunni rule.",
+        "source": "src-iis-fatimids",
+        "consequence": true
+      }
+    ]
+  }
 }

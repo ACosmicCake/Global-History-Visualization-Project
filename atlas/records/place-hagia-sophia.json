@@ -1,7 +1,7 @@
 {
   "id": "place-hagia-sophia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -250,7 +250,7 @@
     "emphasis_label": "enlarged for visibility"
   },
   "author": "historian-agent:m-2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:34:34.879Z",
   "changelog": [
     {
@@ -262,6 +262,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0532",
+        "action": "marker.pin { at: [41.00867, 28.98017], label: 'Hagia Sophia' }",
+        "caption": "The emperor Justinian has a great church built in Constantinople.",
+        "source": "src-whe-hs",
+        "consequence": false
+      },
+      {
+        "span": "0537",
+        "action": "numbers.counter { value: 31, unit: metres across the dome, about, lat: 41.0087, lon: 28.98 }",
+        "caption": "It is finished after only five years.",
+        "source": "src-asce-hs",
+        "consequence": false
+      },
+      {
+        "span": "1453",
+        "action": "pulse { lat: 41.0087, lon: 28.9802, radius_km: 1, label: 'A mosque' }",
+        "caption": "The Ottomans take the city and turn the church into a mosque.",
+        "source": "src-harvard-hs",
+        "consequence": false
+      },
+      {
+        "span": "1934",
+        "action": "pulse { lat: 41.0087, lon: 28.9802, radius_km: 1, label: 'Museum, then mosque' }",
+        "caption": "In 1934 it becomes a museum. Since 2020 it is a mosque again.",
+        "source": "src-aljazeera-hs",
+        "consequence": true
+      }
+    ]
+  }
 }

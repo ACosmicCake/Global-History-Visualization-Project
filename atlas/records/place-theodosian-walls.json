@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -180,7 +180,7 @@
   },
   "reviewer_note": "Lengths differ: almost 5½ km (Livius) vs 5.7 km (Turkish Archaeological News). Pin is a coordinate printed by Turkish Archaeological News (a news site, not a gazetteer), hence 3 km uncertainty. UNESCO pages returned 403, so no UNESCO figures. Wall shape chosen as closest; no_mesh set.",
   "author": "historian-agent:o-s116",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -191,7 +191,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:44:09.366Z"
+  "published_at": "2026-10-22T19:44:09.366Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0413",
+        "action": "route.draw { points: [41.036, 28.941, 41.028, 28.935, 41.019, 28.924, 41.005, 28.921, 40.992, 28.921], labels: ['Golden Horn', '', '', '', 'Sea of Marmara'] }",
+        "caption": "Under Theodosius II Constantinople gets new walls, from the Golden Horn to the Sea of Marmara.",
+        "source": "src-livius-walls",
+        "consequence": false
+      },
+      {
+        "span": "0447",
+        "action": "pulse { lat: 41.012, lon: 28.923, radius_km: 4, label: 'Second wall' }",
+        "caption": "An earthquake shakes the city in 447. A second wall and more towers are added.",
+        "source": "src-livius-walls",
+        "consequence": false
+      },
+      {
+        "span": "1453-05-29",
+        "action": "marker.pin { at: [41.01916, 28.92428], label: 'Stormed' }",
+        "caption": "The walls stand for a thousand years. On 29 May 1453 the Ottomans take them by storm.",
+        "source": "src-tan-walls",
+        "consequence": true
+      }
+    ]
+  }
 }

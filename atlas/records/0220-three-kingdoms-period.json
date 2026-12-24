@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s25",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "0220-three-kingdoms-period",
   "kind": "period",
   "title": "Three Kingdoms period",
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0220",
+        "action": "marker.pin { at: [34.67345, 112.43684], label: 'Luoyang' }",
+        "caption": "The Han dynasty falls.",
+        "source": "src-si-division",
+        "consequence": false
+      },
+      {
+        "span": "0222",
+        "action": "sites.show { at: [34.67, 112.44, 30.66, 104.06, 32.05, 118.8], labels: ['Wei', 'Shu', 'Wu'], style: seat }",
+        "caption": "China splits into three states: Wei in the north, Shu in Sichuan, Wu in the south.",
+        "source": "src-si-division",
+        "consequence": false
+      },
+      {
+        "span": "0280",
+        "action": "pulse { lat: 33, lon: 111, radius_km: 1200, label: 'United again' }",
+        "caption": "In 280 the Western Jin dynasty unites the country again.",
+        "source": "src-si-division",
+        "consequence": true
+      }
+    ]
+  }
 }

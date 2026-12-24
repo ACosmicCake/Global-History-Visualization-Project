@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-bukhara-historic-centre",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Least sure: the span mixes an 892 historical start with a 1993 inscription end; the ICOMOS text is an OCR-quality PDF. Minaret dates differ (UNESCO 11th century, ICOMOS 12th century) so no minaret date is given. UNESCO coordinates N39 46 28.992 E64 25 42.996 match Wikidata. The Mongol sack (1220) and Timur (1370) are on both pages; the link to the Mongol invasion record is by event, not by a stated page claim about that record.",
   "author": "historian-agent:o-s61",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -139,7 +139,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T11:56:54.078Z"
+  "published_at": "2026-10-22T11:56:54.078Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0892",
+        "action": "marker.pin { at: [39.77472, 64.42861], label: 'Bukhara' }",
+        "caption": "An old city on the Silk Roads, Bukhara becomes the capital of the Samanids.",
+        "source": "src-icomos-602",
+        "consequence": false
+      },
+      {
+        "span": "0940",
+        "action": "pulse { lat: 39.777, lon: 64.4, radius_km: 1, label: 'Tomb of Ismail Samani' }",
+        "caption": "The tomb of Ismail Samani still stands from this time.",
+        "source": "src-unesco-602",
+        "consequence": false
+      },
+      {
+        "span": "1220",
+        "action": "flow.arcs { from: [45, 72], to: [39.77, 64.43], labels: ['Mongols'] }",
+        "caption": "In 1220 the Mongols sack the city.",
+        "source": "src-icomos-602",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "pulse { lat: 39.775, lon: 64.417, radius_km: 2, label: 'Madrasas' }",
+        "caption": "Many of its schools, the madrasas, date from the 17th century. UNESCO lists the city in 1993.",
+        "source": "src-unesco-602",
+        "consequence": true
+      }
+    ]
+  }
 }

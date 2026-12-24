@@ -1,16 +1,21 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s80",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "0550-origins-of-chess",
@@ -125,5 +130,33 @@
     }
   ],
   "reviewer_note": "Tradition and scholarly estimate, not a dated event. The pin is the Wikidata point for India with 1500 km uncertainty because sources name only \"northern India\" or \"India\"; it marks no site. Dates conflict (5th vs 6th century) and the span covers both. The spread to Persia is only stated as chatrang within the Sassanian period, with no date used.",
-  "published_at": "2026-10-22T15:30:10.668Z"
+  "published_at": "2026-10-22T15:30:10.668Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0450",
+        "action": "marker.pin { at: [27, 80], label: 'Northern India' }",
+        "caption": "People in India play chaturanga. Foot soldiers, elephants, horsemen and chariots fight on a board.",
+        "source": "src-whe-chess",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "numbers.counter { value: 64, unit: squares, eight by eight, lat: 27, lon: 80 }",
+        "caption": "The exact date and place of its birth are uncertain.",
+        "source": "src-whe-chess",
+        "consequence": false
+      },
+      {
+        "span": "0600",
+        "action": "flow.arcs { from: [27, 80], to: [33.1, 44.58], labels: ['Persia'] }",
+        "caption": "The game goes to Persia, where it is called chatrang.",
+        "source": "src-whe-chess",
+        "consequence": true
+      }
+    ]
+  }
 }

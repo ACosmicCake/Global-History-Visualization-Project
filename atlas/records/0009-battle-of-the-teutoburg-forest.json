@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0009-battle-of-the-teutoburg-forest",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "Battlefield location is disputed (Bergbau-Museum notes critics who see Kalkriese as a later Germanicus battlefield); pin is Kalkriese as proxy. Coordinates come from a non-institutional page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:38.937Z",
   "changelog": [
     {
@@ -146,6 +146,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0009-09",
+        "action": "flow.arcs { from: [51.67, 6.45], to: [52.408, 8.129], labels: ['Three legions'] }",
+        "caption": "Publius Quinctilius Varus leads three Roman legions through Germania.",
+        "source": "src-smithsonian",
+        "consequence": false
+      },
+      {
+        "span": "0009-09",
+        "action": "marker.pin { at: [52.408, 8.129], label: 'Kalkriese' }",
+        "caption": "Arminius and his Germanic warriors fall on them and destroy them. Kalkriese is the most likely place, though disputed.",
+        "source": "src-kalkriese",
+        "consequence": false
+      },
+      {
+        "span": "0017",
+        "action": "route.draw { points: [51.9, 5, 51.2, 6.7, 50.35, 7.6, 49.4, 8.4, 48.5, 7.9, 47.6, 7.6], labels: ['', '', 'Rhine', '', '', ''] }",
+        "caption": "Rome gives up its plan to make Germania a province.",
+        "source": "src-smithsonian",
+        "consequence": true
+      }
+    ]
+  }
 }
