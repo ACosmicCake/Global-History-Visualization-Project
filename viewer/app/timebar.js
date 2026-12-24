@@ -187,7 +187,7 @@ function drawTicks(g, from, to, w, h) {
       .join('');
     return;
   }
-  const label = y => (y > NOW - step / 2 ? 'today' : fmtYear(y < 1 && y > -12000 ? y + 1 : y, true));
+  const label = y => (y >= NOW - 1 ? 'today' : fmtYear(y < 1 && y > -12000 ? y + 1 : y, true));
   box.innerHTML = marks
     .filter(y => X(y) > 24 && X(y) < w - 24)
     .map(y => `<span style="left:${((X(y) / w) * 100).toFixed(2)}%">${esc(label(y))}</span>`)
