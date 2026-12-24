@@ -12,6 +12,7 @@
 // just past it. Each cell is then carried to where it stood at 1,800 Ma with its rotation in morph.json.
 //
 // The image is 360 x 180 (1-degree cells, north at the top, starting at 180 W), one channel: 0 where there is no crust, else the age in units of 20 million years (1 to 255).
+// Afterwards run atlas/tools/build-cratons.mjs, which adds the craton channel.
 // Usage: node atlas/tools/build-crust.mjs <folder holding Hasterok's global_tectonics, unzipped>   (run after build-world.mjs, which writes morph.json)
 import fs from 'node:fs';
 import path from 'node:path';

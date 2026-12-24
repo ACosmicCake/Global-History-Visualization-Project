@@ -58,7 +58,7 @@
     earthMat = new THREE.ShaderMaterial({
       extensions: { derivatives: true }, defines: globe.renderer().capabilities.isWebGL2 ? { DEEP3D: 1 } : {},
       uniforms: {
-        detail: { value: 1 }, rockIds: { value: null }, rotMap: { value: null }, rockOn: { value: 0 }, crustMap: { value: null }, crustOn: { value: 0 }, worldMap: { value: null }, flowMap: { value: null }, worldA: { value: 0 }, worldB: { value: 0 }, worldMix: { value: 0 }, flowZ: { value: 0 }, worldOn: { value: 0 }, veg: { value: 1 }, flora: { value: new THREE.Vector3(0.25, 0.36, 0.18) }, warm: { value: 0 }, aridity: { value: 0 },
+        detail: { value: 1 }, rockIds: { value: null }, rotMap: { value: null }, rockOn: { value: 0 }, crustMap: { value: null }, crustOn: { value: 0 }, cratonQ: { value: Array.from({ length: 24 }, () => new THREE.Vector4(1, 0, 0, 0)) }, cratonCount: { value: 0 }, worldMap: { value: null }, flowMap: { value: null }, worldA: { value: 0 }, worldB: { value: 0 }, worldMix: { value: 0 }, flowZ: { value: 0 }, worldOn: { value: 0 }, veg: { value: 1 }, flora: { value: new THREE.Vector3(0.25, 0.36, 0.18) }, warm: { value: 0 }, aridity: { value: 0 },
         dayMap: { value: loader.load('assets/earth-day.webp') }, nightMap: { value: loader.load('assets/earth-night.webp') },
         waterMap: { value: loader.load('assets/earth-water.png') }, topoMap: { value: topo }, sunDir: { value: sunDir.clone() },
         nightFloor: { value: 0.24 }, nightLights: { value: 0 }, relief: { value: 0.0 },   // 0: NASA imagery as photographed, no added relief
@@ -79,7 +79,7 @@
         #ifdef DEEP3D
         uniform highp sampler3D worldMap; uniform highp sampler3D flowMap; uniform highp sampler3D rockIds; uniform highp sampler2D rotMap; uniform highp sampler3D crustMap;
         #endif
-        uniform float crustOn; uniform float rockOn; uniform float worldA; uniform float worldB; uniform float worldMix; uniform float flowZ; uniform float worldOn; uniform float detail; uniform float veg; uniform vec3 flora; uniform float warm; uniform float aridity;
+        uniform float crustOn; uniform vec4 cratonQ[24]; uniform int cratonCount; uniform float rockOn; uniform float worldA; uniform float worldB; uniform float worldMix; uniform float flowZ; uniform float worldOn; uniform float detail; uniform float veg; uniform vec3 flora; uniform float warm; uniform float aridity;
         varying vec2 vUv; varying vec3 vN; varying vec3 vW;
         float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
         float noise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -106,6 +106,16 @@
           }
         }
         vec3 rockSpot(vec4 q, vec3 g){ vec3 ax = -q.yzw, tw = 2.0 * cross(ax, g); return normalize(g + q.x * tw + cross(ax, tw)); }
+        // how much of the crust of one craton (id; 0 for crust that belongs to none) is at this spot of the 1,800 Ma map by the age shown: the four nearest cells, blended by distance,
+        // each fading in over the 80 million years after its crust formed
+        float crustHave(vec2 uv, int id, float ma){
+          vec2 cp = uv * vec2(360.0, 180.0) - 0.5, cf = fract(cp); ivec2 c0 = ivec2(floor(cp)); float have = 0.0;
+          for (int k = 0; k < 4; k++) {
+            ivec2 o = ivec2(k & 1, k >> 1), c = ivec2((c0.x + o.x + 360) % 360, clamp(c0.y + o.y, 0, 179)); vec2 t = texelFetch(crustMap, ivec3(c, 0), 0).rg * 255.0;
+            if (int(t.y + 0.5) == id && t.x > 0.0) have += (o.x == 1 ? cf.x : 1.0 - cf.x) * (o.y == 1 ? cf.y : 1.0 - cf.y) * smoothstep(0.0, 80.0, t.x * 20.0 - ma + 80.0);
+          }
+          return have;
+        }
         vec3 imageryAt(vec2 uv, vec2 dx, vec2 dy){
           vec3 c = textureGrad(dayMap, uv, dx, dy).rgb;
           if (detailMix > 0.0) { vec2 d = vec2(fract(uv.x - detailBounds.x) / detailBounds.z, (uv.y - detailBounds.y) / detailBounds.w); if (d.y > 0.0 && d.y < 1.0 && d.x < 1.0) { float e = smoothstep(0.0, 0.04, d.x) * smoothstep(1.0, 0.96, d.x) * smoothstep(0.0, 0.04, d.y) * smoothstep(1.0, 0.96, d.y); c = mix(c, textureGrad(detailMap, d, dx / detailBounds.zw, dy / detailBounds.zw).rgb, e * detailMix); } }
@@ -162,6 +172,19 @@
               float px = max(length(dFdx(n0)), length(dFdy(n0))) * detail, latAbs = abs(asin(clamp(n0.y, -1.0, 1.0))) * 57.2958, cosL = max(0.15, length(n0.xz));
               vec2 base = vec2(vUv.x, 1.0 - vUv.y);
               vec2 fl = (texture(flowMap, vec3(base, flowZ)).rg * 255.0 - 128.0) / 127.0 * 16.0, move = vec2(fl.x / (360.0 * cosL), -fl.y / 180.0), pa = base - worldMix * move, pb = base + (1.0 - worldMix) * move;
+              // Older than the plate model each craton moves on its own best-guess path (cratonQ, from paleo/cratons.json): this spot is turned back to where each craton stood at 1,800 Ma, and the craton
+              // with the most crust there by now gives this spot its map, rock and detail. Crust that belongs to no craton stays put. Where none has crust, the spot is sea. How much land there is
+              // counts every craton's crust here, so cratons still side by side, as they are near 1,800 Ma, show no seam between them.
+              float crustKeep = 1.0;
+              if (crustOn > 0.0) {
+                vec3 g0 = vec3(n0.z, n0.x, n0.y); float ma = ageGa * 1000.0, best = crustHave(base, 0, ma), total = best; vec2 at = base;
+                for (int k = 0; k < 24; k++) {
+                  if (k >= cratonCount) break;
+                  vec3 v = rockSpot(cratonQ[k], g0); vec2 uv = vec2(atan(v.y, v.x) / 6.2831853 + 0.5, 0.5 - asin(clamp(v.z, -1.0, 1.0)) / 3.14159265);
+                  float have = crustHave(uv, k + 1, ma); total += have; if (have > best) { best = have; at = uv; }
+                }
+                pa = at; pb = at; crustKeep = min(1.0, total);
+              }
               float frames = float(textureSize(worldMap, 0).z), roughly = mix(texture(worldMap, vec3(pa, worldA)).r, texture(worldMap, vec3(pb, worldB)).r, worldMix);
               // Fine detail is pinned to the rock: this spot is turned back to where its rock lies today, and the noise is read there. Each plate near this spot gets its own undistorted reading, weighted by how near it is, because
               // blending the rotations themselves would squeeze the pattern into streaks along the seam. Two maps' plates count, as with the heights, so a seam moves smoothly from one map to the next.
@@ -187,15 +210,11 @@
               vec2 shift = vec2(wob.x * wander / (6.2831853 * cosL), -wob.y * wander / 3.14159265);
               vec3 qa = vec3(pa + shift, worldA), qb = vec3(pb + shift, worldB);
               float height = mix(texture(worldMap, qa).r, texture(worldMap, qb).r, worldMix), soft = mix(smooth3(worldMap, qa, vec2(360.0, 180.0)), smooth3(worldMap, qb, vec2(360.0, 180.0)), worldMix);
-              // Older than the plate model the continents hold where they stood at its oldest age, and crust that hadn't formed yet gives way to sea (paleo-crust.png, its age in units of 20 My;
-              // atlas/tools/build-crust.mjs). Each piece fades over the 80 million years before it formed, with a ragged edge, so the land wears away rather than blinking out.
+              // crust that hadn't formed yet gives way to sea, with a ragged edge, so the land wears away rather than blinking out
               if (crustOn > 0.0) {
-                // which of the four nearest cells have crust by now, blended by distance, then cut with a ragged edge: a smooth coast rather than the cells' squares
-                vec2 cp = (pa + shift) * vec2(360.0, 180.0) - 0.5, cf = fract(cp); ivec2 c0 = ivec2(floor(cp)); float ma = ageGa * 1000.0, have = 0.0;
-                for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1), c = ivec2((c0.x + o.x + 360) % 360, clamp(c0.y + o.y, 0, 179)); float formed = texelFetch(crustMap, ivec3(c, 0), 0).r * 255.0 * 20.0;
-                  have += (o.x == 1 ? cf.x : 1.0 - cf.x) * (o.y == 1 ? cf.y : 1.0 - cf.y) * (formed > 0.0 ? smoothstep(0.0, 80.0, formed - ma + 80.0) : 0.0); }
-                float keep = smoothstep(0.38, 0.62, have + (broad - 0.5) * 0.35 + wob.x * 0.6);
-                keep = mix(1.0, keep, crustOn); height = mix(min(height, 0.36), height, keep); soft = mix(min(soft, 0.36), soft, keep);
+                float keep = smoothstep(0.38, 0.62, crustKeep + (broad - 0.5) * 0.35 + wob.x * 0.6);
+                keep = mix(1.0, keep, crustOn); float shore = smoothstep(0.0, 0.5, crustKeep);   // shallow water beside crust, open ocean away from it
+                height = mix(min(height, 0.36), height, keep); soft = mix(mix(0.14, min(soft, 0.36), shore), soft, keep);
               }
               float dry = landDry(height, rough - roughMean(px), grain, px);
               // the sea floor from the same maps: pale over the shelves, blue down the slope, dark in the deep ocean
@@ -476,6 +495,15 @@
   // interpolated between 10 Ma steps each frame, for pins, names and fossils. The surface itself is in the globe's shader. Today's coastlines, turned by these rotations in a mesh
   // whose vertices carry their plate, remain only for browsers without WebGL2.
   const PALEO_MAX = 1800;
+  // Older than PALEO_MAX: each craton's best-guess rotation from its 1,800 Ma position (paleo/cratons.json; atlas/tools/build-cratons.mjs), and which craton each spot of the 1,800 Ma map belongs to
+  let cratons = null, crustIds = null; const cratonNow = [];
+  function cratonsAt(ma) {
+    cratonNow.length = 0;
+    if (!cratons || ma <= PALEO_MAX) return;
+    const ts = cratons.times; let i = ts.length - 2; for (let k = 0; k < ts.length - 1; k++) if (ma < ts[k + 1]) { i = k; break; }
+    const f = Math.min(1, (ma - ts[i]) / (ts[i + 1] - ts[i]));
+    for (const c of cratons.cratons) cratonNow.push(slerp(c.q[i], c.q[i + 1], f * f * (3 - 2 * f) * 0.5 + f * 0.5));
+  }
   let morph = null, morphLoad = null, land = null, landMat = null, rotTex = null, rotData = null, paleoMa = null, shownMa = null;
   function slerp(a, b, f) {
     const d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
@@ -616,7 +644,8 @@
     volumesStarted = true;
     const u = earthMat.uniforms;
     loadVolume('assets/paleo-rock.png', 180, 90, 11, WORLD_FRAMES, 2).then(t => { u.rockIds.value = t; u.rockOn.value = 1; }).catch(err => console.error('deep-time rock', err));
-    loadVolume('assets/paleo-crust.png', 360, 180, 1, 1, 1).then(t => { u.crustMap.value = t; if (paleoMa != null) setPaleo(shownMa); }).catch(err => console.error('deep-time crust', err));
+    Promise.all([loadVolume('assets/paleo-crust.png', 360, 180, 1, 1, 2), fetch('paleo/cratons.json').then(r => r.json())])
+      .then(([t, c]) => { crustIds = t.image.data; cratons = c; u.crustMap.value = t; if (paleoMa != null) setPaleo(shownMa); }).catch(err => console.error('deep-time crust', err));
     Promise.all([loadVolume('assets/paleo-world.png', 360, 180, 11, WORLD_FRAMES, 1), loadVolume('assets/paleo-flow.png', 180, 90, 11, WORLD_FRAMES - 1, 2)])
       .then(([world, flow]) => { u.worldMap.value = world; u.flowMap.value = flow; setDeepFrames(rockAge(paleoMa)); })
       .catch(err => console.error('deep-time images', err));
@@ -751,7 +780,8 @@
     // Past the model's reach the continents hold where they stood at its oldest age and the crust that hadn't formed yet wears away (the shader, paleo-crust.png); the eon's schematic effects fade in.
     // A browser without WebGL2 has no crust ages, so there the land fades away instead: no continents are invented.
     const deep3d = globe.renderer().capabilities.isWebGL2, crust = deep3d && !!u.crustMap.value, beyond = crust ? 1 : Math.min(1, Math.max(0, (PALEO_MAX + 100 - ma) / 100));
-    u.early.value = Math.min(1, Math.max(0, (ma - PALEO_MAX) / 100)); u.ageGa.value = ma / 1000; u.crustOn.value = crust && ma > PALEO_MAX ? 1 : 0;
+    u.early.value = Math.min(1, Math.max(0, (ma - PALEO_MAX) / 100)); u.ageGa.value = ma / 1000; u.crustOn.value = crust && ma > PALEO_MAX ? Math.min(1, (ma - PALEO_MAX) / 30) : 0;   // the crust's own coasts take over from the map's over 30 million years
+    cratonsAt(crust ? ma : 0); u.cratonCount.value = cratonNow.length; cratonNow.forEach((q, k) => u.cratonQ.value[k].set(q[0], q[1], q[2], q[3]));
     const apply = () => {
       if (paleoMa == null || !land) return;
       const fade = Math.min(1, (ma - 2) / 13), on = fade * fade * (3 - 2 * fade);   // today's imagery gives way to the maps between 2 and 15 Ma
@@ -800,7 +830,12 @@
     if (w * w + qx * qx + qy * qy + qz * qz < 0.5) return null;
     const a = (lon * Math.PI) / 180, b = (lat * Math.PI) / 180, v = [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
     const t = [2 * (qy * v[2] - qz * v[1]), 2 * (qz * v[0] - qx * v[2]), 2 * (qx * v[1] - qy * v[0])];
-    const p = [v[0] + w * t[0] + (qy * t[2] - qz * t[1]), v[1] + w * t[1] + (qz * t[0] - qx * t[2]), v[2] + w * t[2] + (qx * t[1] - qy * t[0])];
+    let p = [v[0] + w * t[0] + (qy * t[2] - qz * t[1]), v[1] + w * t[1] + (qz * t[0] - qx * t[2]), v[2] + w * t[2] + (qx * t[1] - qy * t[0])];
+    if (cratonNow.length && crustIds) {   // older than the model: on with the craton it stands on at 1,800 Ma, along that craton's best-guess path
+      const y = Math.min(179, Math.max(0, Math.floor(90 - (Math.asin(Math.max(-1, Math.min(1, p[2]))) * 180) / Math.PI))), x = ((Math.floor((Math.atan2(p[1], p[0]) * 180) / Math.PI + 180) % 360) + 360) % 360, c = crustIds[(y * 360 + x) * 2 + 1];
+      const q = c ? cratonNow[c - 1] : null;
+      if (q) { const [cw, cx, cy, cz] = q, s = [2 * (cy * p[2] - cz * p[1]), 2 * (cz * p[0] - cx * p[2]), 2 * (cx * p[1] - cy * p[0])]; p = [p[0] + cw * s[0] + (cy * s[2] - cz * s[1]), p[1] + cw * s[1] + (cz * s[0] - cx * s[2]), p[2] + cw * s[2] + (cx * s[1] - cy * s[0])]; }
+    }
     return { lat: (Math.asin(Math.max(-1, Math.min(1, p[2]))) * 180) / Math.PI, lon: (Math.atan2(p[1], p[0]) * 180) / Math.PI };
   }
 
