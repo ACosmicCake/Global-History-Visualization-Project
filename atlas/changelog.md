@@ -2699,3 +2699,4 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-24 · 1519-conquest-of-aztec-and-inca-empires · enriched · established · Numbers of allies and dead rest mostly on Spanish reports. The last passage of why it matters is a judgement.
 2026-12-24 · 1945-decolonization · enriched · established · The point on the map is the headquarters of the United Nations, since the process was worldwide. The last passage of why it matters is a judgement.
 2026-12-24 · -3000-austronesian-expansion · enriched · probable · Dates follow the newer overview from Oxford University Press; older books give earlier dates for the eastern Pacific. Routes are simplified. The last passage of why it matters is a judgement.
+2026-12-24 · 1803-napoleonic-wars · enriched · established · Troop numbers for 1812 differ from source to source. The last passage of why it matters is a judgement.
