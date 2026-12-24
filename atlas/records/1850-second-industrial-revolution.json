@@ -1,7 +1,7 @@
 {
   "id": "1850-second-industrial-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -139,30 +139,50 @@
     }
   ],
   "reviewer_note": "Historians date this differently. The infant mortality figure is from one economic historian. The pin at Sheffield is a stand-in, since the change spanned several countries.",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:08.057Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1856",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Second Industrial Revolution is usually dated between 1870 and 1914, though some of its characteristic events date to the 1850s.",
-        "source": "src-nwu-mokyr-second-ir"
+        "action": "marker.pin { at: [53.383, -1.4659], label: 'Sheffield steel' }",
+        "caption": "Henry Bessemer blows air through molten iron. Steel becomes cheap.",
+        "source": "src-lindahall-bessemer",
+        "consequence": false
+      },
+      {
+        "span": "1880",
+        "action": "region.fill { lat: 51, lon: 8.5, radius_km: 330, label: 'German chemistry' }",
+        "caption": "Germany takes the lead in chemicals.",
+        "source": "src-nwu-mokyr-second-ir",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 45, lon: -30, radius_km: 4200, label: 'Giant corporations' }",
+        "caption": "Energy, materials and medicine all advance, and giant corporations rise.",
+        "source": "src-nwu-mokyr-second-ir",
+        "consequence": false
       },
       {
         "span": "1914",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Bessemer's process, announced in 1856, made inexpensive steel in large quantities.",
+        "action": "pulse { lat: 51, lon: 3, radius_km: 1100, label: 'Half as many infants die' }",
+        "caption": "By 1914 the death rate of infants has fallen by about half.",
         "source": "src-nwu-mokyr-second-ir",
         "consequence": true
       }

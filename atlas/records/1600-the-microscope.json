@@ -1,7 +1,7 @@
 {
   "id": "1600-the-microscope",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -123,31 +123,44 @@
   ],
   "reviewer_note": "Who invented the microscope is uncertain. The pin at Middelburg is a stand-in for Janssen's Netherlands, not confirmed by these sources.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:32.202Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1590",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The modern light microscope goes back to sometime between 1590 and 1618, when the Dutch spectacle maker Zacharias Janssen made an early one with several lenses in a…",
-        "source": "src-aps-microscope"
+        "span": "1595",
+        "action": "marker.pin { at: [51.4997, 3.6136], label: 'Middelburg' }",
+        "caption": "A Dutch maker of spectacles, Zacharias Janssen, puts several lenses in one tube. The date is unsure: 1590 to 1618.",
+        "source": "src-aps-microscope",
+        "consequence": false
+      },
+      {
+        "span": "1665",
+        "action": "marker.pin { at: [51.51, -0.1], label: 'Hooke in London' }",
+        "caption": "Robert Hooke looks at a slice of cork. He describes what he sees there and calls it cells.",
+        "source": "src-pmc-microscope",
+        "consequence": false
       },
       {
         "span": "1700",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Antonie van Leeuwenhoek improved the instrument further, and in 1700 made the first description of a cell nucleus.",
-        "source": "src-aps-microscope",
+        "action": "marker.pin { at: [52.01, 4.36], label: 'Leeuwenhoek in Delft' }",
+        "caption": "Antonie van Leeuwenhoek makes better lenses still. In 1700 he is the first to describe the nucleus of a cell.",
+        "source": "src-pmc-microscope",
         "consequence": true
       }
     ],

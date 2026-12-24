@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1868-meiji-restoration",
@@ -120,26 +120,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 40,
     "beats": [
       {
+        "span": "1867",
+        "action": "polity.show { names: [Tokugawa Shogunate], as_of: 1860, label: 'Tokugawa Japan', keep: 0 }",
+        "caption": "Shoguns of the Tokugawa family rule Japan, and the emperor lives in Kyoto without power.",
+        "source": "src-whe-meiji",
+        "consequence": false
+      },
+      {
         "span": "1868-01",
-        "action": "pulse { radius_km: 5 }",
-        "caption": "In January 1868 Satsuma and Choshu forces seized the Imperial Palace in Kyoto and issued an edict restoring imperial rule.",
-        "source": "src-whe-meiji"
+        "action": "flow.arcs { from: [31.6, 130.56, 34.4, 131.4], to: [35.025278, 135.762222], labels: ['Satsuma and Choshu'] }",
+        "caption": "Soldiers of Satsuma and Choshu take the palace in Kyoto and declare the emperor’s rule restored.",
+        "source": "src-whe-meiji",
+        "consequence": false
+      },
+      {
+        "span": "1868-05",
+        "action": "marker.pin { at: [35.69, 139.75], label: 'Edo Castle' }",
+        "caption": "The shogun’s castle in Edo gives up without a fight.",
+        "source": "src-whe-meiji",
+        "consequence": false
       },
       {
         "span": "1869-06",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "The Boshin War ended in June 1869; about 8,200 of roughly 120,000 men mobilised are thought to have died.",
-        "source": "src-whe-meiji"
+        "action": "marker.pin { at: [41.8, 140.76], label: 'Hakodate, June 1869' }",
+        "caption": "The last defenders yield in the far north. About 8,200 people have died in the war.",
+        "source": "src-whe-meiji",
+        "consequence": false
       },
       {
         "span": "1871",
-        "action": "region.fill { radius_km: 80 }",
-        "caption": "In 1871 the feudal domains were abolished and turned into prefectures of a unified central state.",
+        "action": "polity.show { names: [Empire of Japan], as_of: 1868, label: 'Japan', keep: 0 }",
+        "caption": "The lords lose their domains, which become prefectures of one central state. Japan begins to modernise fast.",
         "source": "src-afe-meiji",
         "consequence": true
       }
@@ -151,9 +167,14 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:o-s36",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:32:44.269Z"
 }

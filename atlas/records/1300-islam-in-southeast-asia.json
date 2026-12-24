@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1300-islam-in-southeast-asia",
@@ -136,31 +136,58 @@
   ],
   "reviewer_note": "Muslims were present before the first sultanates, and scholars debate how and why conversion spread. The end date is approximate. The pin marks Samudra Pasai.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T05:52:24.087Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1282",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Islamic communities appeared with a political profile in the thirteenth century as port city-states ruled by sultans, the earliest being Pasai in North Sumatra, whose ruler Malik as-Salih…",
-        "source": "src-hawkley2020"
+        "action": "marker.pin { at: [5.134056, 97.200562], label: 'Pasai' }",
+        "caption": "The ruler of the port of Pasai becomes a Muslim, probably around 1282. He is Sultan Malik as-Salih.",
+        "source": "src-johns2005",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "flow.arcs { from: [5.134056, 97.200562], to: [2.19, 102.25, -6.88, 112.05], labels: [Melaka, ''] }",
+        "caption": "Teachers, traders and marriages between ruling families carry the faith from port to port.",
+        "source": "src-hawkley2020",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "marker.pin { at: [2.19, 102.25], label: 'Melaka' }",
+        "caption": "Melaka holds the strait between the Indian Ocean and the China Seas.",
+        "source": "src-hawkley2020",
+        "consequence": false
       },
       {
         "span": "1500",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "Muslim centres spread the faith through preaching, trade, alliances and intermarriage.",
-        "source": "src-hawkley2020",
+        "action": "sites.show { at: [5.13, 97.2, 2.19, 102.25, -6.88, 112.05, 4.9, 114.9, 14.6, 121], labels: [Sumatra, Melaka, '', '', Manila] }",
+        "caption": "By 1500 Muslim ports stand all the way from Sumatra to Manila.",
+        "source": "src-johns2005",
+        "consequence": false
+      },
+      {
+        "span": "2005",
+        "action": "numbers.counter { value: 20, prefix: at least, unit: per cent of the world’s Muslims, lat: -2, lon: 113, alt: 1.3 }",
+        "caption": "Today Southeast Asia is home to at least one Muslim in five.",
+        "source": "src-johns2005",
         "consequence": true
       }
     ],

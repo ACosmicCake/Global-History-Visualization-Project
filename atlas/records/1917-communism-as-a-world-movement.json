@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1917-communism-as-a-world-movement",
@@ -145,31 +145,51 @@
   ],
   "reviewer_note": "This outline covers the movement's start in Moscow. Later communist states have their own records, and its global spread still needs a fuller treatment. The pin marks Moscow.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:56.361Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1917",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "After the Bolshevik takeover of Russia in 1917 and a civil war, the Communist International, or Comintern, was founded in Moscow in March 1919 amid proclamations of the…",
-        "source": "src-msu-comintern"
+        "span": "1917-11",
+        "action": "marker.pin { at: [59.94, 30.31], label: 'Petrograd, 1917' }",
+        "caption": "The Bolsheviks take power in Russia, and civil war follows.",
+        "source": "src-openstax-wh2-soviet",
+        "consequence": false
       },
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Communist rule in Russia ended with the Soviet dissolution of 1991.",
+        "span": "1919-03",
+        "action": "marker.pin { at: [55.752, 37.6178], label: 'Comintern, 1919' }",
+        "caption": "In Moscow they found the Communist International. They proclaim that the capitalist world is coming to its end.",
         "source": "src-msu-comintern",
+        "consequence": false
+      },
+      {
+        "span": "1920-08",
+        "action": "flow.arcs { from: [55.752, 37.6178], to: [52.52, 13.4, 48.85, 2.35, 31.23, 121.47], labels: [Germany, France, China] }",
+        "caption": "Parties abroad that want to join must accept twenty-one conditions set by its leaders.",
+        "source": "src-msu-comintern",
+        "consequence": false
+      },
+      {
+        "span": "1991-12",
+        "action": "pulse { lat: 55.752, lon: 37.6178, radius_km: 600, label: 'December 1991' }",
+        "caption": "The Soviet Union is dissolved, and communist rule in Russia ends.",
+        "source": "src-openstax-wh2-soviet",
         "consequence": true
       }
     ],

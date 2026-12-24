@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1938-discovery-of-nuclear-fission",
@@ -78,21 +78,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1938-12-19",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "Otto Hahn and Fritz Straßmann detect barium isotopes from neutron-bombarded uranium in Berlin.",
-        "source": "src-mpic-fission"
+        "action": "marker.pin { at: [52.447984, 13.284274], label: 'Berlin-Dahlem' }",
+        "caption": "Otto Hahn and Fritz Strassmann fire neutrons at uranium. Among the products they find barium: the nucleus has burst.",
+        "source": "src-mpic-fission",
+        "consequence": false
+      },
+      {
+        "span": "1938-12-24",
+        "action": "flow.arcs { from: [52.447984, 13.284274], to: [57.87, 11.98], labels: ['Meitner in Sweden'] }",
+        "caption": "Hahn writes to Lise Meitner, who has had to flee to Sweden.",
+        "source": "src-mpic-fission",
+        "consequence": false
       },
       {
         "span": "1939-01-16",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Lise Meitner and Otto Frisch provide the theoretical physical explanation of nuclear fission.",
+        "action": "pulse { lat: 57.87, lon: 11.98, radius_km: 200, label: 'The nucleus splits' }",
+        "caption": "She and her nephew Otto Frisch explain it: the nucleus divides like a drop and sets free huge energy. Frisch names it fission.",
         "source": "src-mpic-fission",
+        "consequence": false
+      },
+      {
+        "span": "1945",
+        "action": "sites.show { at: [33.68, -106.48, 34.3955, 132.4536], labels: ['Trinity test', Hiroshima] }",
+        "caption": "Within seven years it has led to the atomic bomb.",
+        "source": "src-ahf-hahn",
         "consequence": true
       }
     ]
@@ -151,13 +166,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from MPIC and AHF pages; coordinates now from Wikidata for the former institute building (Hahn-Meitner-Bau) instead of GeoNames city centre.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:11.016Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

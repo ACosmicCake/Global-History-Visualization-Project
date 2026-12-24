@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1808-spanish-american-wars-of-independence",
@@ -128,31 +128,58 @@
   ],
   "reviewer_note": "EBSCO frames the wars as South American only; pin is a Caracas proxy for a continent-wide conflict. Oxford Research Encyclopedia (1809–1825) was dropped because spotcheck got HTTP 403.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:43.856Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1808",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Napoleon's invasion of Spain in 1808 set off political upheaval in Spain's American colonies, and wars of independence followed across South America.",
-        "source": "src-ebsco"
+        "action": "flow.arcs { from: [48.86, 2.35], to: [40.42, -3.7], labels: ['Napoleon invades Spain'] }",
+        "caption": "Napoleon’s invasion of Spain sets off upheaval in its American colonies.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1810",
+        "action": "polity.show { names: [Spanish Empire], as_of: 1810, label: 'Spanish America', keep: 0 }",
+        "caption": "Revolt breaks out across the empire.",
+        "source": "src-nationsonline",
+        "consequence": false
+      },
+      {
+        "span": "1819",
+        "action": "route.draw { points: [10.5, -66.9167, 5.45, -73.43, 10.0, -68.15], labels: [Caracas, 'Boyacá, 1819', 'Carabobo, 1821'] }",
+        "caption": "Simón Bolívar crosses the Andes and beats the Spanish at Boyacá in 1819. Two years later he wins Venezuela at Carabobo.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1821",
+        "action": "route.draw { points: [-32.9, -68.8, -33.45, -70.67, -12.05, -77.04], labels: [Mendoza, Santiago, Lima] }",
+        "caption": "José de San Martín comes from the south, over the Andes to Chile and on to Peru.",
+        "source": "src-ebsco",
+        "consequence": false
       },
       {
         "span": "1826",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Leaders such as Simón Bolívar and José de San Martín emerged, and the revolutionaries ended Spanish colonial rule on the continent.",
-        "source": "src-ebsco",
+        "action": "polity.show { names: [Gran Colombia, Republic of Peru, Bolivia, Republic of Chile, Federated Republic of Mexico], as_of: 1830, keep: 0 }",
+        "caption": "Spanish rule on the continent is over. Fifteen colonies had declared independence between 1810 and 1822.",
+        "source": "src-nationsonline",
         "consequence": true
       }
     ],

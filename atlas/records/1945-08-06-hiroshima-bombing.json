@@ -1,7 +1,7 @@
 {
   "id": "1945-08-06-hiroshima-bombing",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "Atomic bombing of Hiroshima",
@@ -171,31 +171,82 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 45,
+    "duration_s": 80,
     "beats": [
       {
-        "span": "1945-08-06T08:15:17+09:00 / +0s",
-        "action": "pulse { radius_m: 1600, intensity: 1.0 }",
-        "caption": "At 8:15 a.m. local time, Little Boy detonates approximately 600 meters above Shima Hospital.",
-        "source": "src-pcf-city-damage",
+        "span": "1945-08-05",
+        "action": "marker.pin { at: [34.3955, 132.4536], label: Hiroshima }",
+        "caption": "Hiroshima, a city on a flat river delta, and the seat of an army headquarters.",
+        "source": "src-avalon-mp06",
         "consequence": false
       },
       {
-        "span": "+0s / +20m",
-        "action": "region.fill { radius_km: 1.9 }",
-        "caption": "Within twenty minutes, spontaneous fires coalesce into a violent firestorm covering 4.4 square miles.",
-        "source": "src-avalon-mp03",
+        "span": "1945-08-06",
+        "action": "flow.arcs { from: [15.08, 145.63], to: [34.3955, 132.4536], labels: ['Enola Gay'] }",
+        "caption": "An American B-29 bomber, the Enola Gay, flies in from the Pacific. It carries one bomb, Little Boy.",
+        "source": "src-nara-exhibit",
+        "consequence": false
+      },
+      {
+        "span": "1945-08-06",
+        "action": "pulse { lat: 34.3955, lon: 132.4536, radius_km: 2, label: '8:15 a.m.' }",
+        "caption": "At 8:15 the bomb explodes 600 metres above Shima Hospital, in the middle of the city.",
+        "source": "src-pcf-city-damage",
         "consequence": false,
         "media": 1
       },
       {
-        "span": "1945-08-06 / 1945-12-31",
-        "action": "numbers.counter { field: deaths, range: [90000, 166000] }",
-        "caption": "By the end of 1945, an estimated 90,000 to 166,000 people perish from blast, burns, and radiation; nine days later Japan surrenders.",
+        "span": "1945-08-06",
+        "action": "numbers.counter { range: [3000, 4000], unit: °C on the ground below, lat: 34.3955, lon: 132.4536, alt: 0.18 }",
+        "caption": "Heat strikes first. Then a blast wave flattens almost every building within two kilometres.",
+        "source": "src-pcf-city-damage",
+        "consequence": false
+      },
+      {
+        "span": "1945-08-06",
+        "action": "region.fill { lat: 34.3955, lon: 132.4536, radius_km: 1.9, label: Firestorm }",
+        "caption": "Fires start everywhere at once and join into one storm. It burns out what the blast has left, over 11 square kilometres.",
+        "source": "src-avalon-mp03",
+        "consequence": false,
+        "media": 2
+      },
+      {
+        "span": "1945-08-06",
+        "action": "pulse { lat: 34.41, lon: 132.44, radius_km: 15, label: 'Black rain' }",
+        "caption": "A sticky black rain falls on people who are fleeing from the fires.",
+        "source": "src-pcf-city-damage",
+        "consequence": false
+      },
+      {
+        "span": "1945-08-07",
+        "action": "scene.dim { level: 0.5, lat: 34.3955, lon: 132.4536, alt: 0.3 }",
+        "caption": "Among the victims are schoolchildren sent out to help pull down buildings, and many Koreans living in the city.",
+        "source": "src-pcf-lee-testimony",
+        "consequence": false
+      },
+      {
+        "span": "1945-12-31",
+        "action": "numbers.counter { range: [90000, 166000], unit: dead within two to four months, lat: 34.3955, lon: 132.4536, alt: 0.3 }",
+        "caption": "Burns and radiation go on killing. The city puts the dead by the end of the year at about 140,000.",
         "source": "src-rerf-faq",
-        "consequence": true
+        "consequence": false
+      },
+      {
+        "span": "1945-12-31",
+        "action": "marker.pin { at: [34.3955, 132.4536], label: 'Was it necessary?' }",
+        "caption": "Historians still debate it. Some say it saved lives and ended the war quickly. Others say Japan was already too weak to go on.",
+        "source": "src-nara-exhibit",
+        "consequence": false
+      },
+      {
+        "span": "1996",
+        "action": "marker.pin { at: [34.3955, 132.4536], label: 'Genbaku Dome' }",
+        "caption": "One ruin near the centre still stands as a memorial. It has become a sign of hope for a world without nuclear weapons.",
+        "source": "src-unesco-775",
+        "consequence": true,
+        "media": 3
       }
     ]
   },
@@ -520,6 +571,11 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:gemini-flash",

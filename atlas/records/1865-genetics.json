@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1865-genetics",
@@ -184,31 +184,58 @@
   ],
   "reviewer_note": "This outline gives the main milestones. The pin marks Brno, where Mendel worked; later work took place elsewhere.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T04:56:52.202Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1865",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In 1865 Gregor Mendel presented his pea experiments in Brno; ignored at the time, they were rediscovered in 1900.",
-        "source": "src-pnas-mendel"
+        "action": "marker.pin { at: [49.19522, 16.60796], label: 'Mendel in Brno' }",
+        "caption": "Gregor Mendel, a monk, reports on years of crossing peas. Nobody takes notice until 1900.",
+        "source": "src-pnas-mendel",
+        "consequence": false
+      },
+      {
+        "span": "1910",
+        "action": "marker.pin { at: [40.81, -73.96], label: 'Morgan in New York' }",
+        "caption": "Thomas Hunt Morgan breeds fruit flies and shows that genes sit on chromosomes.",
+        "source": "src-nobel-morgan",
+        "consequence": false
+      },
+      {
+        "span": "1944",
+        "action": "marker.pin { at: [40.76, -73.955], label: 'Avery in New York' }",
+        "caption": "Oswald Avery’s laboratory finds what genes are made of: DNA.",
+        "source": "src-nlm-avery",
+        "consequence": false
+      },
+      {
+        "span": "1953",
+        "action": "sites.show { at: [52.2, 0.12, 51.51, -0.12], labels: ['Watson and Crick', 'Franklin and Wilkins'], alt: 0.12 }",
+        "caption": "Watson and Crick work out the double helix, with the help of X-ray images by Rosalind Franklin and Maurice Wilkins.",
+        "source": "src-nlm-doublehelix",
+        "consequence": false
       },
       {
         "span": "2003",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The Human Genome Project (1990–2003) then produced the first sequence of the human genome.",
-        "source": "src-pnas-mendel",
+        "action": "pulse { lat: 45, lon: -30, radius_km: 5000, label: 'Human genome, 2003' }",
+        "caption": "A project of thirteen years reads out the first sequence of the human genome.",
+        "source": "src-hgp",
         "consequence": true
       }
     ],

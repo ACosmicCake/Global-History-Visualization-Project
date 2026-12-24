@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1837-electric-telegraph",
@@ -154,31 +154,58 @@
   ],
   "reviewer_note": "Later telegraph growth and the move to telephones are outside this record. The pin at London is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T04:56:51.323Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1837",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "William Fothergill Cooke and Charles Wheatstone patented the electric telegraph in 1837, developing it for Britain's new railways.",
-        "source": "src-londonmuseum-telegraph"
+        "action": "marker.pin { at: [51.50853, -0.12574], label: 'London, 1837' }",
+        "caption": "Cooke and Wheatstone patent an electric telegraph and sell it to the new railways.",
+        "source": "src-londonmuseum-telegraph",
+        "consequence": false
       },
       {
-        "span": "1875",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In the United States, Samuel Morse opened a government-funded line from Baltimore to Washington in 1844.",
-        "source": "src-londonmuseum-telegraph",
+        "span": "1844",
+        "action": "route.draw { points: [38.9, -77.04, 39.29, -76.61], labels: [Washington, Baltimore], alt: 0.12 }",
+        "caption": "Samuel Morse opens a line between Baltimore and Washington.",
+        "source": "src-berkeley-telegraph",
+        "consequence": false
+      },
+      {
+        "span": "1865",
+        "action": "marker.pin { at: [48.8534, 2.3488], label: 'Paris, 1865' }",
+        "caption": "Messages must now cross borders. Delegates meet in Paris for the first international telegraph conference.",
+        "source": "src-itu-history",
+        "consequence": false
+      },
+      {
+        "span": "1866",
+        "action": "route.draw { points: [51.92, -10.35, 47.87, -53.37], labels: [Ireland, Newfoundland] }",
+        "caption": "A cable across the Atlantic lasts at last.",
+        "source": "src-notevenpast-cables",
+        "consequence": false
+      },
+      {
+        "span": "1872",
+        "action": "flow.arcs { from: [51.51, -0.13], to: [18.98, 72.83, -12.46, 130.84, 22.3, 114.2, -22.9, -43.2], labels: [India, Australia, 'East Asia', 'South America'] }",
+        "caption": "By the early 1870s cables run to India, Australia, East Asia and South America. British firms built nearly all of them.",
+        "source": "src-notevenpast-cables",
         "consequence": true
       }
     ],

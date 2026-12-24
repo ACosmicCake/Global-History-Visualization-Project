@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1519-conquest-of-aztec-and-inca-empires",
@@ -184,31 +184,58 @@
   ],
   "reviewer_note": "The record joins two separate campaigns, in Mexico and in the Andes, as one turning point. The pin at Mexico City, on the site of Tenochtitlan, is a stand-in for both.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-11T16:29:47.902Z",
   "changelog": [
     {
       "date": "2026-11-11",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1519",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Between 1519 and 1533, small Spanish forces overthrew the two great empires of the Americas.",
-        "source": "src-utexas-cajamarca"
+        "action": "polity.show { names: [Aztec Triple Alliance, Inca Empire], as_of: 1519, keep: 0 }",
+        "caption": "Two great empires rule in the Americas, the Aztec and the Inca.",
+        "source": "src-whe-spanish-timeline",
+        "consequence": false
+      },
+      {
+        "span": "1519",
+        "action": "route.draw { points: [23.1, -82.4, 19.2, -96.1, 19.32, -98.24, 19.4326, -99.1332], labels: [Cuba, Veracruz, Tlaxcala, Tenochtitlan] }",
+        "caption": "Hernán Cortés lands with a small force. The Tlaxcalans and others who want the Aztecs to fall join him.",
+        "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1521",
+        "action": "pulse { lat: 19.4326, lon: -99.1332, radius_km: 120, label: 'Tenochtitlan falls' }",
+        "caption": "In 1521 he takes the Aztec capital.",
+        "source": "src-whe-cortes",
+        "consequence": false
+      },
+      {
+        "span": "1532",
+        "action": "marker.pin { at: [-7.16, -78.51], label: Cajamarca }",
+        "caption": "Francisco Pizarro finds the Incas weakened by European disease and civil war. At Cajamarca he seizes the ruler, Atahualpa.",
+        "source": "src-utexas-cajamarca",
+        "consequence": false
       },
       {
         "span": "1533",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Hernán Cortés took the Aztec capital Tenochtitlan in 1521, helped by Tlaxcalans and other peoples keen to see the Aztecs fall.",
-        "source": "src-utexas-cajamarca",
+        "action": "route.draw { points: [-7.16, -78.51, -13.52, -71.97], labels: [Cajamarca, Cuzco] }",
+        "caption": "The next year he takes Cuzco. Spanish colonial rule replaces both empires.",
+        "source": "src-whe-inca-conquest",
         "consequence": true
       }
     ],

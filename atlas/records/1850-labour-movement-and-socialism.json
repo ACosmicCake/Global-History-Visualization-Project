@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1850-labour-movement-and-socialism",
@@ -140,31 +140,51 @@
   ],
   "reviewer_note": "The labour movement outside Europe and after 1914 is outside this record. The pin marks London, where the First International was founded.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T04:56:50.418Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1864",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "As industry grew, trade unions organized to protect workers and improve wages and conditions.",
-        "source": "src-uwisc-iwa"
+        "span": "1864-09-28",
+        "action": "marker.pin { at: [51.50853, -0.12574], label: 'London, 1864' }",
+        "caption": "Trade unionists from several countries found the First International. Its rules say that workers must free themselves.",
+        "source": "src-marxists-iwa-rules",
+        "consequence": false
+      },
+      {
+        "span": "1875",
+        "action": "region.fill { lat: 51.5, lon: 11, radius_km: 330, label: 'Germany' }",
+        "caption": "Socialist parties follow in many countries. In Germany a mass movement grows.",
+        "source": "src-enc-second-intl",
+        "consequence": false
+      },
+      {
+        "span": "1889-07-14",
+        "action": "marker.pin { at: [48.8534, 2.3488], label: 'Paris, 1889' }",
+        "caption": "Over 1,000 delegates found the Second International, on the hundredth anniversary of the storming of the Bastille.",
+        "source": "src-enc-second-intl",
+        "consequence": false
       },
       {
         "span": "1914",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In 1864 a mass meeting of European trade unionists in London founded the First International, whose rules said the working classes must win their own emancipation.",
-        "source": "src-uwisc-iwa",
+        "action": "flow.arcs { from: [48.85, 2.35, 52.52, 13.4], to: [49.9, 4.5], labels: ['Workers against workers'] }",
+        "caption": "They believed that workers would refuse to fight one another. In 1914 they march to war.",
+        "source": "src-enc-second-intl",
         "consequence": true
       }
     ],

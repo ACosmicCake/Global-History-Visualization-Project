@@ -1,7 +1,7 @@
 {
   "id": "1500-caribbean-sugar-plantation-system",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -144,31 +144,51 @@
   ],
   "reviewer_note": "The outline starts on Hispaniola and gives only one later example. The end date is approximate. The pin at Santo Domingo is a stand-in for the Caribbean and Brazil.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:31.054Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1493",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Columbus brought sugarcane to Hispaniola in 1493, and by the early 1500s the Spanish were building sugar mills there.",
-        "source": "src-pmc-sugar"
+        "action": "flow.arcs { from: [28.1, -17.1], to: [18.4719, -69.8923], labels: ['Sugar cane'] }",
+        "caption": "Columbus brings sugar cane to Hispaniola on his second voyage.",
+        "source": "src-openstax-sugar",
+        "consequence": false
       },
       {
-        "span": "1900",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "African slaves were first imported to the Americas on the same island.",
+        "span": "1520",
+        "action": "marker.pin { at: [18.4719, -69.8923], label: 'Hispaniola' }",
+        "caption": "The Spanish build mills on the island. To work them they bring in the first enslaved Africans in the Americas.",
         "source": "src-pmc-sugar",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "sites.show { at: [18.47, -69.89, 22, -79.5, 18.1, -77.3, 13.2, -59.55, 18.36, -64.73], labels: [Hispaniola, Cuba, Jamaica, Barbados, 'St John'] }",
+        "caption": "Plantations spread from island to island. One study places sugar at the origins of global capitalism.",
+        "source": "src-pmc-sugar",
+        "consequence": false
+      },
+      {
+        "span": "1800",
+        "action": "marker.pin { at: [18.365, -64.7295], label: 'Annaberg, St John' }",
+        "caption": "At Annaberg, on the small island of St John, over 600 enslaved Africans work under brutal conditions.",
+        "source": "src-nps-annaberg",
         "consequence": true
       }
     ],

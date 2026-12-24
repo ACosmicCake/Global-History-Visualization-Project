@@ -1,7 +1,7 @@
 {
   "id": "1206-mongol-conquests",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -142,30 +142,71 @@
   ],
   "reviewer_note": "The sources here give no reliable total of deaths. The pin marks Karakorum, chosen as the capital in 1235, and stands in for the whole empire.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T04:56:42.158Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 56,
     "beats": [
       {
         "span": "1206",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "From 1206 Genghis Khan and his successors conquered almost all of Asia, from the Black Sea to Korea, with fast cavalry, diplomacy and terror, creating the largest contiguous…",
-        "source": "src-whe-mongol-empire"
+        "action": "marker.pin { at: [47.23333, 102.83333], label: 'Mongolia, 1206' }",
+        "caption": "Genghis Khan unites the peoples of the steppe and turns them outward.",
+        "source": "src-whe-mongol-empire",
+        "consequence": false
+      },
+      {
+        "span": "1220",
+        "action": "flow.arcs { from: [47.23333, 102.83333], to: [39.9, 116.4, 39.65, 66.98, 35, 48], labels: ['North China', Samarkand, Persia] }",
+        "caption": "Fast cavalry, diplomacy and terror win China’s north and Central Asia. Cities are razed, civilians massacred and canals wrecked.",
+        "source": "src-whe-mongol-empire",
+        "consequence": false
+      },
+      {
+        "span": "1241",
+        "action": "flow.arcs { from: [47.23333, 102.83333], to: [50.45, 30.52, 47.5, 19], labels: [Kiev, Hungary] }",
+        "caption": "His successors ride on into Russia and eastern Europe.",
+        "source": "src-afe-mongol-conquests",
+        "consequence": false
+      },
+      {
+        "span": "1258",
+        "action": "pulse { lat: 33.34, lon: 44.4, radius_km: 250, label: 'Baghdad, 1258' }",
+        "caption": "Baghdad, seat of the caliphs, is sacked.",
+        "source": "src-whe-mongol-empire",
+        "consequence": false
+      },
+      {
+        "span": "1279",
+        "action": "polity.show { names: [Mongol Empire], as_of: 1279, label: 'Mongol Empire', keep: 0 }",
+        "caption": "From the Black Sea to Korea: the largest empire on one stretch of land that the world has seen.",
+        "source": "src-whe-mongol-empire",
+        "consequence": false
+      },
+      {
+        "span": "1280",
+        "action": "route.draw { points: [45.44, 12.33, 41.01, 28.95, 38.07, 46.29, 39.47, 75.99, 39.9, 116.4], labels: [Venice, Constantinople, Tabriz, Kashgar, Beijing] }",
+        "caption": "Trade, envoys and travellers cross it from end to end.",
+        "source": "src-whe-mongol-empire",
+        "consequence": false
       },
       {
         "span": "1368",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Cities were destroyed down to their foundations, civilians massacred and irrigation systems wrecked; Baghdad was sacked in 1258.",
+        "action": "sites.show { at: [39.9, 116.4, 43, 76, 38.07, 46.29, 47.2, 47], labels: ['Yuan, until 1368', 'Chagatai Khanate', Ilkhanate, 'Golden Horde'] }",
+        "caption": "The empire splits into four khanates. In China Mongol rule ends in 1368.",
         "source": "src-whe-mongol-empire",
         "consequence": true
       }

@@ -1,7 +1,7 @@
 {
   "id": "1803-napoleonic-wars",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -131,31 +131,51 @@
   ],
   "reviewer_note": "The pin is Paris as a proxy, because the wars spanned Europe and beyond.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:47:22.262Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1803",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Napoleonic Wars continued the Wars of the French Revolution, as Britain and France fought for European supremacy.",
-        "source": "src-state"
+        "span": "1803-05",
+        "action": "flow.arcs { from: [51.51, -0.13], to: [48.8534, 2.3488], labels: ['War again, 1803'] }",
+        "caption": "The Peace of Amiens lasts a year. Then Britain declares war on France once more.",
+        "source": "src-state",
+        "consequence": false
       },
       {
-        "span": "1815",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The wars ended with his defeat at Waterloo on 18 June 1815 by a coalition led by Wellington and Blücher.",
-        "source": "src-state",
+        "span": "1811",
+        "action": "polity.show { names: [First French Empire], as_of: 1811, label: 'French Empire, 1811', keep: 0 }",
+        "caption": "Both fight for supremacy in Europe, and Napoleon’s empire grows.",
+        "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1812",
+        "action": "route.draw { points: [54.9, 23.9, 54.78, 32.05, 55.75, 37.62], labels: [Kaunas, Smolensk, Moscow] }",
+        "caption": "His invasion of Russia in 1812 ends in disaster.",
+        "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1815-06-18",
+        "action": "marker.pin { at: [50.68, 4.41], label: 'Waterloo, 18 June 1815' }",
+        "caption": "At Waterloo Wellington and Blücher beat him for good. He loses nearly 40,000 men, and the allies 22,000.",
+        "source": "src-nam",
         "consequence": true
       }
     ],

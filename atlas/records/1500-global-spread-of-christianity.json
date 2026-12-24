@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1500-global-spread-of-christianity",
@@ -146,30 +146,50 @@
   ],
   "reviewer_note": "This outline shows two regions only. Missions in Africa and the Pacific, and later Protestant work, are not yet covered. Dates are approximate. The pin at Goa is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:20.076Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1500",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "European colonization of the Americas was presented by its victors as bringing civilization and converting Indigenous people to Christianity, a story now challenged for its cultural losses and…",
-        "source": "src-whe-colonization"
+        "span": "1520",
+        "action": "flow.arcs { from: [40.4, -3.7], to: [19.43, -99.13, -12.05, -77.04], labels: [Mexico, Peru] }",
+        "caption": "Spain’s conquerors say that they bring civilization and the true faith to the Americas.",
+        "source": "src-whe-colonization",
+        "consequence": false
       },
       {
-        "span": "1800",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In Goa, the Portuguese-era churches, including the tomb of St Francis Xavier, illustrate the evangelization of Asia, and from the 16th to 18th centuries spread European art across…",
+        "span": "1550",
+        "action": "flow.arcs { from: [38.72, -9.14], to: [15.50238, 73.911746], labels: ['Goa'] }",
+        "caption": "Portugal makes Goa its Christian capital in Asia. The missionary Francis Xavier is buried there.",
+        "source": "src-unesco-goa",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "region.fill { lat: 15.5, lon: 73.91, radius_km: 900, label: 'Churches of Asia' }",
+        "caption": "Its churches spread European art through the region from the 16th to the 18th century.",
+        "source": "src-unesco-goa",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "sites.show { at: [19.43, -99.13, 15.5, 73.91], labels: ['', ''] }",
+        "caption": "The story of a gift from Europe is now challenged. Whole cultures were lost, and people were abused.",
         "source": "src-whe-colonization",
         "consequence": true
       }

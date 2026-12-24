@@ -1,7 +1,7 @@
 {
   "id": "1860-germ-theory-of-disease",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -128,31 +128,44 @@
     }
   ],
   "reviewer_note": "Others, including Semmelweis, Lister and Koch, were also involved. The end date is approximate, since the sources say only the latter half of the century. The pin at Paris is a stand-in.",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:58.180Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1860",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Throughout the early 1860s Louis Pasteur ran experiments to prove his atmospheric germ theory, which held that microorganisms travel through the air, and his work opposed spontaneous generation.",
-        "source": "src-sciencehistory-pasteur"
+        "span": "1861",
+        "action": "marker.pin { at: [48.85341, 2.3488], label: 'Pasteur in Paris' }",
+        "caption": "Louis Pasteur shows that microbes ride on the dust of the air. Life does not arise by itself in broth.",
+        "source": "src-sciencehistory-pasteur",
+        "consequence": false
       },
       {
-        "span": "1899",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Later in the century, techniques introduced by Pasteur, Robert Koch and others led to the discovery of a myriad of bacteria.",
-        "source": "src-sciencehistory-pasteur",
+        "span": "1882",
+        "action": "marker.pin { at: [52.52, 13.38], label: 'Koch in Berlin' }",
+        "caption": "With methods from Pasteur and Robert Koch, researchers find one bacterium after another.",
+        "source": "src-pmc-pasteur",
+        "consequence": false
+      },
+      {
+        "span": "1885",
+        "action": "pulse { lat: 48.85341, lon: 2.3488, radius_km: 900, label: 'Vaccines' }",
+        "caption": "If germs cause disease, perhaps vaccines can prevent it. Pasteur’s work raises that hope everywhere.",
+        "source": "src-pmc-pasteur",
         "consequence": true
       }
     ],

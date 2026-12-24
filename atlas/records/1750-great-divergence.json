@@ -1,11 +1,11 @@
 {
   "id": "1750-great-divergence",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "The Great Divergence",
   "summary": "The Great Divergence is the rise of the gap in incomes between the West and the rest. Pomeranz put the term into scholarly use in 2000, arguing that the gap began with the Industrial Revolution and modern growth in Britain. Broadberry and Gupta answered, from wage evidence, that it was already well underway before 1800. The gap has narrowed since rapid growth in China, India and other regions from the 1980s, known as the Great Convergence.",
@@ -143,23 +143,43 @@
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1500",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Great Divergence is the rise of the gap in incomes between the West and the rest.",
-        "source": "src-hbs-jones2017"
+        "span": "1700",
+        "action": "sites.show { at: [51.50853, -0.12574, 23, 88, 31.3, 120.6], labels: [Britain, Bengal, 'Yangtze delta'] }",
+        "caption": "Were the richest parts of Asia once as well off as Britain? Economists compare old wages to find out.",
+        "source": "src-wrap-broadberry2005",
+        "consequence": false
       },
       {
-        "span": "1980",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Pomeranz put the term into scholarly use in 2000, arguing that the gap began with the Industrial Revolution and modern growth in Britain.",
+        "span": "1800",
+        "action": "pulse { lat: 53, lon: -2, radius_km: 400, label: 'Industrial Britain' }",
+        "caption": "Kenneth Pomeranz argues that the gap opens only now, with the Industrial Revolution.",
+        "source": "src-hbs-jones2017",
+        "consequence": false
+      },
+      {
+        "span": "1810",
+        "action": "flow.arcs { from: [51.50853, -0.12574], to: [23, 88], labels: ['Wages already apart'] }",
+        "caption": "Broadberry and Gupta answer that wages show it was already wide before 1800.",
+        "source": "src-wrap-broadberry2005",
+        "consequence": false
+      },
+      {
+        "span": "1985",
+        "action": "sites.show { at: [39.9, 116.4, 28.6, 77.2], labels: [China, India] }",
+        "caption": "From the 1980s China and India grow fast, and the gap begins to close.",
         "source": "src-hbs-jones2017",
         "consequence": true
       }

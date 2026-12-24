@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1800-atomic-theory",
@@ -144,31 +144,44 @@
   ],
   "reviewer_note": "Ideas about atoms are ancient; this outline covers the chemical theory. The pin marks Manchester.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:21.684Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1799",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "John Dalton, working in Manchester, is best known for his pioneering theory of atomism.",
-        "source": "src-shi-dalton"
+        "action": "marker.pin { at: [53.479444, -2.245278], label: 'Dalton in Manchester' }",
+        "caption": "John Dalton reads papers on the weather to the Literary and Philosophical Society of Manchester.",
+        "source": "src-shi-dalton",
+        "consequence": false
+      },
+      {
+        "span": "1803",
+        "action": "pulse { lat: 53.479444, lon: -2.245278, radius_km: 40, label: 'Weighing atoms' }",
+        "caption": "He develops ways to calculate the weights of atoms.",
+        "source": "src-shi-dalton",
+        "consequence": false
       },
       {
         "span": "1808",
-        "action": "pulse { radius_km: 160 }",
-        "caption": "He published the basic features of his chemistry in 1808, which became the starting point for chemical formulae.",
-        "source": "src-shi-dalton",
+        "action": "pulse { lat: 53.479444, lon: -2.245278, radius_km: 900, label: 'A new chemistry, 1808' }",
+        "caption": "He publishes his system. Chemical formulas start from here.",
+        "source": "src-sep-atomism",
         "consequence": true
       }
     ],

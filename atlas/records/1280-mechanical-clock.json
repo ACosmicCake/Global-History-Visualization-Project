@@ -1,7 +1,7 @@
 {
   "id": "1280-mechanical-clock",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -124,31 +124,44 @@
   ],
   "reviewer_note": "The Dunstable entry does not say what kind of clock it was, so it may not be mechanical. The pin marks Dunstable, not the place of invention, which is unknown.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:29.062Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
+        "span": "1270",
+        "action": "region.fill { lat: 50, lon: 3, radius_km: 600, label: 'Who made the first?' }",
+        "caption": "Somewhere in Europe, probably in the late 1200s, a maker lets a heavy stone drive a train of gears.",
+        "source": "src-uh-engines",
+        "consequence": false
+      },
+      {
         "span": "1280",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The first mechanical clocks were probably made in the late 1200s.",
-        "source": "src-uh-engines"
+        "action": "pulse { lat: 50, lon: 3, radius_km: 300, label: 'The escapement' }",
+        "caption": "The trick is the escapement. It stops and frees the gears in a steady beat, and the clock ticks.",
+        "source": "src-uh-engines",
+        "consequence": false
       },
       {
         "span": "1283",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The first was the verge and foliot, driven by a heavy stone.",
-        "source": "src-uh-engines",
+        "action": "marker.pin { at: [51.886, -0.5211], label: 'Dunstable Priory' }",
+        "caption": "At Dunstable Priory in England the chronicle for 1283 notes a clock made “over the pulpit”.",
+        "source": "src-bho-dunstable",
         "consequence": true
       }
     ],

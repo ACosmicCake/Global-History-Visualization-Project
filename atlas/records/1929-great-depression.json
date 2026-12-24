@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1929-great-depression",
@@ -140,31 +140,51 @@
   ],
   "reviewer_note": "Pin is the NYSE historical marker location (proxy for Wall Street); end year 1941 is a loose proxy since no opened source gives a formal end. Summary's 'worldwide' rests on LOC.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:41.173Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1929",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The stock market crash of October 1929, centred on the New York Stock Exchange, ended the prosperity of the 1920s.",
-        "source": "src-fed"
+        "span": "1929-10-28",
+        "action": "numbers.counter { value: 13, prefix: nearly, unit: per cent lost in one day, lat: 40.706712, lon: -74.011111 }",
+        "caption": "On Monday 28 October 1929 prices crash on Wall Street. The next day they lose nearly 12 per cent more.",
+        "source": "src-fed",
+        "consequence": false
       },
       {
-        "span": "1941",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Dow fell nearly 13 percent on 28 October and nearly 12 percent the next day, and kept sliding until the summer of 1932.",
+        "span": "1931",
+        "action": "pulse { lat: 25, lon: -50, radius_km: 6500, label: 'Worldwide depression' }",
+        "caption": "A depression follows, and it spreads around the world.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1932-07",
+        "action": "pulse { lat: 40.706712, lon: -74.011111, radius_km: 200, label: 'The bottom, 1932' }",
+        "caption": "Shares keep sliding until the summer of 1932.",
         "source": "src-fed",
+        "consequence": false
+      },
+      {
+        "span": "1933",
+        "action": "numbers.counter { value: 25, prefix: more than, unit: per cent of American workers without a job, lat: 39, lon: -95, alt: 1 }",
+        "caption": "At the worst point one American worker in four has no work.",
+        "source": "src-loc",
         "consequence": true
       }
     ],

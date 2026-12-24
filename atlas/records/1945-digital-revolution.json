@@ -1,7 +1,7 @@
 {
   "id": "1945-digital-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -129,31 +129,44 @@
     }
   ],
   "reviewer_note": "There is no agreed start date. The sources cover its beginnings, not its wider effects on society. The pin marks ENIAC in Philadelphia, and the change itself is worldwide.",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:58.744Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1945",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In 1945 John von Neumann outlined the architecture of a stored-program computer in a widely circulated paper.",
-        "source": "src-upenn-eniac"
+        "span": "1945-06",
+        "action": "marker.pin { at: [40.3487, -74.6593], label: 'John von Neumann' }",
+        "caption": "John von Neumann describes a computer that keeps its program in its own memory. The paper is passed from hand to hand.",
+        "source": "src-chm-1945",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "ENIAC, announced on February 14, 1946 at the University of Pennsylvania, was the first general-purpose electronic computer.",
+        "span": "1946-02-14",
+        "action": "marker.pin { at: [39.95238, -75.16362], label: 'ENIAC' }",
+        "caption": "In Philadelphia ENIAC is shown to the world, the first general-purpose electronic computer.",
         "source": "src-upenn-eniac",
+        "consequence": false
+      },
+      {
+        "span": "1971",
+        "action": "sites.show { at: [40.68, -74.4, 37.37, -121.96, 46.23, 6.06], labels: ['Transistor, 1947', 'Microprocessor, 1971', 'Web, 1989'] }",
+        "caption": "The transistor, the microprocessor, the Internet and the Web follow, and each has its own story here.",
+        "source": "src-chm-1945",
         "consequence": true
       }
     ],
