@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "id": "polity-roman-empire",
   "kind": "polity",
   "title": "Roman Empire",
-  "summary": "The Roman Empire was the post-Republican imperial state of ancient Rome, established following the constitutional settlement of Octavian as Augustus in 27 BCE. Expanding across Europe, North Africa, and Western Asia, it unified the Mediterranean basin under imperial administration, Roman law, and monumental infrastructure. The Western Empire collapsed in 476 CE, while the Eastern Byzantine state endured until 1453, shaping European governance, legal codes, and cultural institutions.",
+  "summary": "The Roman Empire began in 27 BCE, when Octavian took the name Augustus, and at its height in the 2nd century CE joined the whole Mediterranean, from Britain to the Near East, under one government. It held perhaps 60 to 70 million people. After a century of crisis Diocletian and Constantine rebuilt it. The western half ended in 476; the eastern half lasted until 1453.",
   "when": {
     "start": {
       "year": -26
@@ -47,17 +46,22 @@
     },
     "uncertainty_km": 10,
     "coordinate_sources": [
-      "src-geonames-rome"
-    ]
+      "src-geonames-rome",
+      "src-pleiades-roma"
+    ],
+    "historical_geography_source": "src-met-empire",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "europe",
-    "northern_africa",
-    "western_asia"
+    "western_asia",
+    "northern_africa"
   ],
   "domains": [
     "civilizations_empires",
-    "law_politics_rights"
+    "law_politics_rights",
+    "wars_conflict"
   ],
   "scale": "civilization",
   "importance": {
@@ -65,10 +69,20 @@
     "justification": "One of history's most influential polities, creating legal traditions, urban networks, and linguistic foundations across three continents."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions slavery, war and epidemic disease.",
   "related": [
     {
-      "id": "-0508-rise-of-rome",
+      "id": "polity-roman-republic",
+      "type": "caused_by",
+      "because": "The civil wars that broke the Republic left Octavian as sole ruler of the Roman world."
+    },
+    {
+      "id": "-0030-battle-of-actium",
+      "type": "caused_by",
+      "because": "Victory at Actium in 31 BCE removed Octavian’s last rival for sole power."
+    },
+    {
+      "id": "person-augustus",
       "type": "related"
     },
     {
@@ -76,16 +90,48 @@
       "type": "related"
     },
     {
-      "id": "person-augustus",
+      "id": "-0312-roman-roads",
+      "type": "related"
+    },
+    {
+      "id": "-0450-roman-law",
+      "type": "related"
+    },
+    {
+      "id": "place-hadrian-s-wall",
+      "type": "has_part"
+    },
+    {
+      "id": "0165-antonine-plague",
+      "type": "has_part"
+    },
+    {
+      "id": "0284-diocletian-and-the-tetrarchy",
+      "type": "has_part"
+    },
+    {
+      "id": "person-constantine-the-great",
+      "type": "related"
+    },
+    {
+      "id": "person-zenobia",
+      "type": "related"
+    },
+    {
+      "id": "0395-division-of-the-roman-empire",
+      "type": "has_part"
+    },
+    {
+      "id": "0476-fall-of-the-western-roman-empire",
+      "type": "has_part"
+    },
+    {
+      "id": "polity-eastern-roman-empire",
       "type": "related"
     },
     {
       "id": "person-julius-caesar",
       "type": "related"
-    },
-    {
-      "id": "0476-fall-of-the-western-roman-empire",
-      "type": "has_part"
     }
   ],
   "sources": [
@@ -135,17 +181,564 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-dir-honorius",
+      "url": "https://roman-emperors.sites.luc.edu/honorius.htm",
+      "title": "Honorius (395-423 A.D.)",
+      "publisher": "De Imperatoribus Romanis / Loyola University Chicago",
+      "author": "Walter E. Roberts",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "when.as_recorded",
+        "summary"
+      ]
+    },
+    {
+      "id": "src-whe-antonine",
+      "url": "https://www.worldhistory.org/Antonine_Plague/",
+      "title": "Antonine Plague",
+      "publisher": "World History Encyclopedia",
+      "author": "World History Encyclopedia",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "when",
+        "when.as_recorded",
+        "where",
+        "summary"
+      ]
+    },
+    {
+      "id": "src-wp-diocletian",
+      "url": "https://en.wikipedia.org/w/index.php?title=Diocletian&oldid=1380491189",
+      "title": "Diocletian (Featured Article, revision 1380491189)",
+      "publisher": "Wikipedia",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "reference",
+      "wiki_quality": "FA",
+      "opened": true,
+      "supports": [
+        "when",
+        "when.as_recorded",
+        "where",
+        "summary",
+        "importance"
+      ]
+    },
+    {
+      "id": "src-tgs-roman",
+      "url": "https://transportgeography.org/contents/chapter1/emergence-of-mechanized-transportation-systems/roman-empire-c125ce/",
+      "title": "The Roman Empire, c125 CE (The Geography of Transport Systems)",
+      "publisher": "The Geography of Transport Systems (Jean-Paul Rodrigue, Hofstra University)",
+      "author": "Jean-Paul Rodrigue",
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "when.as_recorded",
+        "summary"
+      ]
+    },
+    {
+      "id": "src-pleiades-roma",
+      "url": "https://pleiades.stoa.org/places/423025",
+      "title": "Roma (Pleiades place 423025)",
+      "publisher": "Pleiades gazetteer of ancient places (ISAW, New York University)",
+      "author": "Pleiades contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-10-21",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.geometry"
+      ]
+    },
+    {
+      "id": "src-met-empire",
+      "url": "https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d",
+      "title": "The Roman Empire (27 B.C.–393 A.D.)",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": "Christopher S. Lightfoot",
+      "date_published": "2000-10",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-fordham-rg",
+      "url": "https://sourcebooks.web.fordham.edu/ancient/14resgestae.asp",
+      "title": "The Deeds of the Divine Augustus (Res Gestae)",
+      "publisher": "Internet Ancient History Sourcebook, Fordham University",
+      "author": "Augustus, trans. William Stearns Davis",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-whe-crisis",
+      "url": "https://www.worldhistory.org/Crisis_of_the_Third_Century/",
+      "title": "The Crisis of the Third Century",
+      "publisher": "World History Encyclopedia",
+      "author": "Joshua J. Mark",
+      "date_published": "2026-01-30",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-imrie",
+      "url": "https://era.ed.ac.uk/handle/1842/33299",
+      "title": "Constitutio Antoniniana: an edict for the Caracallan Empire (PhD thesis)",
+      "publisher": "University of Edinburgh",
+      "author": "Alex Imrie",
+      "date_published": "2015",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-scheidel-pop",
+      "url": "https://homepages.uc.edu/~martinj/Latin/Roman_Population/Scheildel%20-%20Roman%20population%20Size.pdf",
+      "title": "Roman population size: the logic of the debate",
+      "publisher": "Princeton/Stanford Working Papers in Classics",
+      "author": "Walter Scheidel",
+      "date_published": "2007-07",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-scheidel-friesen",
+      "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/ADBB8C20D8DFDB7F5A8B209718AF7942/S0075435800000071a.pdf/size_of_the_economy_and_the_distribution_of_income_in_the_roman_empire.pdf",
+      "title": "The Size of the Economy and the Distribution of Income in the Roman Empire",
+      "publisher": "Journal of Roman Studies (Cambridge University Press)",
+      "author": "Walter Scheidel and Steven J. Friesen",
+      "date_published": "2009",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco-430",
+      "url": "https://whc.unesco.org/en/list/430",
+      "title": "Frontiers of the Roman Empire",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": "UNESCO",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the polity's temporal boundaries: standard convention marks the principate from 27 BCE to 476 CE in the West, but imperial administration began de facto under Julius Caesar and survived in Byzantium until 1453 CE.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "reviewer_note": "Least sure of the population figures, which their own authors call highly conjectural, and of the start and end dates, which are conventions: power was in one man’s hands before 27 BCE, some end the West in 480, and the East lasted to 1453. The plague is named as probable smallpox elsewhere; here it is only called a plague.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:31.213Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "One man’s victory in a civil war turned Rome’s republic into a monarchy that kept republican forms. For two centuries emperors held the lands round the Mediterranean together with armies, roads, law and the sea lanes that fed the capital. In the 3rd century the empire broke into three and was put back together. From 395 it had two courts, and only the eastern one outlived the 5th century.",
+  "what": "The Roman Empire was the state ruled by emperors that followed the Roman Republic. Its start is usually put in January 27 BCE, when Octavian, the victor of the civil wars, handed his powers back to the Senate and people and received from the Senate the name Augustus. In his own account he “transferred the Republic” from his dominion, but he kept command, and he ruled until his death in 14 CE. His censuses counted 4,063,000 Roman citizens in 28 BCE and 4,937,000 in 14 CE.\n\nThe empire he left went on growing for a century. Trajan (98–117) fought wars of conquest in Dacia and Parthia, and about 117 the empire was at its height. His successor Hadrian ordered a wall across northern Britain in 122. The frontier defences of the time ran round Europe, the Near East and North Africa. In the middle of the 2nd century the empire had perhaps 61 to 70 million inhabitants, though some estimates run to 100 million. A plague brought home by troops from 165 struck it at its peak. In 212 the emperor Caracalla gave citizenship to nearly every free person inside its borders. Slaves were left out; Italy alone had held at least a million of them in 14 CE.\n\nFrom 235 to 284 more than twenty emperors rose and fell. In 260 Postumus broke away with a Gallic Empire, and about 270 Zenobia of Palmyra took Syria and Egypt. Aurelian (270–275) reunited the empire, and Diocletian (284–305) ended the crisis. He shared power among four rulers from 293. Constantine reunited the halves in 324 and in 330 gave the empire a new capital, Constantinople.\n\nWhen Theodosius I died in 395 his two sons took separate courts in East and West. Alaric’s Visigoths sacked Rome in 410, and in 476 Odoacer deposed the last western emperor, Romulus Augustulus. The eastern empire continued until Constantinople fell in 1453.",
+  "how": "Augustus solved the problem that had destroyed the Republic, rival generals with armies of their own, by keeping the armies under one man while leaving the Senate, magistrates and laws in place. Under him and Tiberius the frontiers were managed more by diplomacy than by force, and secure borders with a stable central government allowed the provinces to prosper.\n\nThe Mediterranean did much of the work of holding it together. Moving goods by ship was so much cheaper than by road that grain from Egypt cost less to bring to Rome than grain carted from nearby parts of Italy. Some 80,000 kilometres of first-class roads tied inland provinces and the frontiers to the sea and to the capital. Wealth was very unequal: about 1.5 per cent of households took between 15 and 25 per cent of all income.\n\nThe system depended on an accepted emperor. After Severus Alexander died in 235, armies made and unmade rulers, plague and war spread, and regions looked after themselves. Diocletian’s answer was more government: smaller provinces, military and civil posts kept apart, and several emperors placed nearer the frontiers. That gave the state new life but also made two halves of it. After 395 the eastern and western courts went their own ways, and the West lost its provinces one by one until no emperor was needed there.",
+  "why_it_matters": "A single state governed the whole Mediterranean basin for centuries, and its law, engineering and government shaped the Europe that came after. In the East the empire itself lasted for almost another thousand years. Christianity grew up inside it, was tolerated from 313 under Constantine, and held its first great council at Nicaea in 325. The empire’s peace rested on conquest and on slavery, and its wealth was held by few. Had Aurelian failed to win back Gaul and the East in the 270s, the Roman world might have split into three states two centuries before the West fell, and Constantine would have had no single empire to change.",
+  "who": [
+    {
+      "name": "Augustus (Octavian)",
+      "role": "first emperor, 27 BCE – 14 CE",
+      "type": "person",
+      "record_id": "person-augustus"
+    },
+    {
+      "name": "Trajan",
+      "role": "emperor 98–117; conquests in Dacia and Parthia",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hadrian",
+      "role": "emperor from 117; ordered the wall in northern Britain",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Caracalla",
+      "role": "emperor who extended citizenship in 212",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Aurelian",
+      "role": "emperor 270–275; reunited the empire",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Zenobia",
+      "role": "queen of Palmyra who took Syria and Egypt about 270",
+      "type": "person",
+      "record_id": "person-zenobia"
+    },
+    {
+      "name": "Diocletian",
+      "role": "emperor 284–305; set up the rule of four",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Constantine the Great",
+      "role": "reunited the empire in 324; founded Constantinople",
+      "type": "person",
+      "record_id": "person-constantine-the-great"
+    },
+    {
+      "name": "Odoacer",
+      "role": "deposed the last western emperor in 476",
+      "type": "person",
+      "record_id": "person-odoacer"
+    },
+    {
+      "name": "Enslaved people",
+      "role": "at least a million in Italy alone in 14 CE",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Augustus, in his own account",
+      "account": "He had held supreme power by general consent and gave the Republic back to the Senate and people, who honoured him with a new name.",
+      "sources": [
+        "src-fordham-rg"
+      ]
+    },
+    {
+      "holder": "Alex Imrie (University of Edinburgh) on the grant of 212",
+      "account": "Scholars disagree whether Caracalla’s grant crowned two centuries of spreading citizenship or changed little; Imrie sees a tool to refashion the dynasty and raise money.",
+      "sources": [
+        "src-imrie"
+      ]
+    },
+    {
+      "holder": "Walter Scheidel and Steven Friesen, historians of the Roman economy",
+      "account": "The empire was populous but unequal: the richest 1.5 per cent of households took 15 to 25 per cent of income. All such figures are conjectural.",
+      "sources": [
+        "src-scheidel-friesen",
+        "src-scheidel-pop"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "population",
+      "label": "Population in the mid-2nd century",
+      "low": 61000000,
+      "high": 100000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "c. 164 CE",
+      "source": "src-scheidel-pop",
+      "note": "Frier’s 61.4 million for 164 CE; Beloch later allowed up to 100 million; Scheidel and Friesen prefer about 70 million."
+    },
+    {
+      "field": "citizens",
+      "label": "Roman citizens counted by Augustus",
+      "low": 4063000,
+      "high": 4937000,
+      "unit": "citizens",
+      "estimate": false,
+      "as_of": "28 BCE and 14 CE",
+      "source": "src-fordham-rg",
+      "note": "The two figures are the first and last of his three counts."
+    },
+    {
+      "field": "roads",
+      "label": "First-class roads",
+      "low": 80000,
+      "high": 80000,
+      "unit": "kilometres (about)",
+      "estimate": true,
+      "as_of": "c. 200 CE",
+      "source": "src-tgs-roman",
+      "note": "The source gives one figure; counting minor roads, a recent map gives about 300,000 km."
+    },
+    {
+      "field": "top_income",
+      "label": "Share of income taken by the top 1.5% of households",
+      "low": 15,
+      "high": 25,
+      "unit": "per cent",
+      "estimate": true,
+      "as_of": "mid-2nd century CE",
+      "source": "src-scheidel-friesen",
+      "note": null
+    },
+    {
+      "field": "slaves_italy",
+      "label": "Slaves in Italy",
+      "low": 1000000,
+      "high": 1500000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "14 CE",
+      "source": "src-scheidel-pop",
+      "note": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Marble statue of Augustus (photograph, 2007)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Statue-Augustus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Till Niermann / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "View over the Forum Romanum, Rome (photograph, 2005)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Forum_Romanum_Rom.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Forum_Romanum_Rom.jpg",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "credit": "Stefan Bauer, http://www.ferras.at / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Relief of collared slaves from Smyrna, about 200 CE (Ashmolean Museum; photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Roman_collared_slaves_-_Ashmolean_Museum.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Roman_collared_slaves_-_Ashmolean_Museum.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "Jun (Flickr)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Gold solidus of Romulus Augustulus, struck 475–476 (legend D N ROMVLVS AGVSTVS P F AVG), American Numismatic Society 1944.100.54897",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Gold_Solidus_of_Romulus_Augustulus.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gold_Solidus_of_Romulus_Augustulus.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "ANS / http://numismatics.org/collection/1944.100.54897",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Imperium Romanum",
+      "language": "la",
+      "transliteration": null,
+      "period": "27 BCE – 476 CE"
+    },
+    {
+      "name": "Rome (empire)",
+      "language": "en",
+      "transliteration": null,
+      "period": "27 BCE – 476 CE"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "politics",
+    "war"
+  ],
+  "parent_reconciliation": null,
+  "provisional": false,
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 160,
+    "beats": [
+      {
+        "span": "-0026",
+        "action": "polity.show { names: [Roman Empire], as_of: -26, label: 'Empire of Augustus' }",
+        "caption": "27 BCE: Octavian, winner of the civil wars, hands back his powers and is named Augustus. He keeps command, and the empire begins.",
+        "source": "src-fordham-rg",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "14",
+        "action": "chart.bars { labels: ['28 BCE', '8 BCE', '14 CE'], values: [4063000, 4230000, 4937000], unit: citizens, lat: 41.89193, lon: 12.51133 }",
+        "caption": "Augustus counts the citizens three times. Most of the people he rules are not citizens at all.",
+        "source": "src-fordham-rg",
+        "consequence": false
+      },
+      {
+        "span": "14",
+        "action": "numbers.counter { range: [1000000, 1500000], unit: slaves in Italy (estimate), lat: 41.89193, lon: 12.51133 }",
+        "caption": "Italy alone holds a million slaves or more, left out of the count.",
+        "source": "src-scheidel-pop",
+        "consequence": false,
+        "media": 2
+      },
+      {
+        "span": "100",
+        "action": "flow.arcs { from: [31.1975, 29.8925], to: [41.89193, 12.51133], labels: ['Grain from Egypt'] }",
+        "caption": "Ships carry Egypt’s grain to Rome more cheaply than carts bring it from the Italian countryside.",
+        "source": "src-tgs-roman",
+        "consequence": false
+      },
+      {
+        "span": "117",
+        "action": "polity.show { names: [Roman Empire], as_of: 117, label: 'At its height', keep: 0 }",
+        "caption": "Trajan’s wars in Dacia and Parthia bring the empire to its greatest reach.",
+        "source": "src-whe-roman-empire",
+        "consequence": false
+      },
+      {
+        "span": "122",
+        "action": "marker.pin { at: [55.02417, -2.2925], label: 'Hadrian’s Wall' }",
+        "caption": "Hadrian marks the northern edge of the empire with a wall across Britain.",
+        "source": "src-unesco-430",
+        "consequence": false
+      },
+      {
+        "span": "125",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [51.5072, -0.1275, 49.7596, 6.6442, 40.4, -3.7, 41.01384, 28.94966, 36.2, 36.16, 36.853056, 10.323056], labels: [Britain, Gaul, Spain, Byzantium, Syria, Africa] }",
+        "caption": "About 80,000 km of first-class roads, with the sea lanes, tie the provinces to Rome.",
+        "source": "src-tgs-roman",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "164",
+        "action": "numbers.counter { range: [61000000, 70000000], unit: people (estimates), lat: 41.89193, lon: 12.51133 }",
+        "caption": "The population peaks. All figures are guesses built on thin evidence, and some run higher.",
+        "source": "src-scheidel-friesen",
+        "consequence": false
+      },
+      {
+        "span": "165",
+        "action": "route.draw { points: [33.137222, 44.517222, 36.2, 36.16, 41.89193, 12.51133], labels: ['Seleucia', '', 'Rome'] }",
+        "caption": "Troops coming home from the war in the East bring a plague that spreads across the empire.",
+        "source": "src-whe-antonine",
+        "consequence": false
+      },
+      {
+        "span": "212",
+        "action": "polity.show { names: [Roman Empire], as_of: 212, label: 'Citizens from Britain to Syria', keep: 0 }",
+        "caption": "Caracalla makes nearly every free person in the empire a Roman citizen.",
+        "source": "src-imrie",
+        "consequence": false
+      },
+      {
+        "span": "260",
+        "action": "polity.show { names: [Gallic Empire, Roman Empire], as_of: 271, keep: 0 }",
+        "caption": "Order collapses. More than twenty emperors rise and fall in fifty years, and Postumus breaks away with Gaul, Spain and Britain.",
+        "source": "src-whe-crisis",
+        "consequence": false
+      },
+      {
+        "span": "270",
+        "action": "region.fill { lat: 34.55, lon: 38.27, radius_km: 650, label: 'Zenobia’s Palmyra' }",
+        "caption": "In the east, Queen Zenobia of Palmyra takes Syria and Egypt. The empire is in three pieces.",
+        "source": "src-whe-crisis",
+        "consequence": false
+      },
+      {
+        "span": "274",
+        "action": "polity.show { names: [Roman Empire], as_of: 290, label: 'Reunited', keep: 0 }",
+        "caption": "Aurelian defeats both breakaway states and joins the empire together again.",
+        "source": "src-whe-crisis",
+        "consequence": false
+      },
+      {
+        "span": "293",
+        "action": "marker.pin { at: [40.7721, 29.9506], label: 'Nicomedia' }",
+        "caption": "Diocletian, who keeps his court at Nicomedia in the East, divides the work of ruling among four emperors.",
+        "source": "src-wp-diocletian",
+        "consequence": false
+      },
+      {
+        "span": "330",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [41.01384, 28.94966], labels: [Constantinople], alt: 0.5 }",
+        "caption": "Constantine, sole ruler since 324, moves the centre of power to a new capital on the Bosporus.",
+        "source": "src-met-empire",
+        "consequence": false
+      },
+      {
+        "span": "395",
+        "action": "polity.show { names: [Western Roman Empire, Eastern Roman Empire], as_of: 395, keep: 0 }",
+        "caption": "Theodosius I dies, and his sons rule East and West from separate courts.",
+        "source": "src-dir-honorius",
+        "consequence": false
+      },
+      {
+        "span": "410",
+        "action": "pulse { lat: 41.89193, lon: 12.51133, radius_km: 200, label: 'Rome sacked' }",
+        "caption": "Alaric’s Visigoths sack Rome.",
+        "source": "src-whe-roman-empire",
+        "consequence": false
+      },
+      {
+        "span": "476",
+        "action": "polity.show { names: [Eastern Roman Empire], as_of: 476, label: 'Eastern Roman Empire', keep: 0 }",
+        "caption": "Odoacer deposes the last western emperor, Romulus Augustulus. The East carries on for almost a thousand years.",
+        "source": "src-whe-roman-empire",
+        "consequence": true,
+        "media": 3
+      }
+    ]
+  }
 }
