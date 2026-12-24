@@ -181,7 +181,16 @@
   const wait = ms => tween(ms, () => {});
   const flightTime = (ctx, lat, lng) => { const p = ctx.globe.pointOfView(); return clamp(700 + anchor(ctx, p.lat, p.lng, 0).normalize().angleTo(anchor(ctx, lat, lng, 0).normalize()) * 800, 800, 2200); };
   let filmOn = false;   // while the film plays the camera is the film's: scenes draw, but don't fly
-  const fly = (ctx, lat, lng, altitude, ms) => { if (!filmOn) ctx.globe.pointOfView({ lat, lng, altitude }, reduced ? 0 : ms ?? flightTime(ctx, lat, lng)); };
+  // the globe runs a new flight beside one still in the air and the one that lands last wins, so a new flight (after a
+  // quick skip) always lands after the one before it
+  let landing = 0;
+  const fly = (ctx, lat, lng, altitude, ms) => {
+    if (filmOn) return;
+    const now = performance.now(), t = reduced ? 0 : Math.max(ms ?? flightTime(ctx, lat, lng), landing + 80 - now);
+    landing = now + t; ctx.globe.pointOfView({ lat, lng, altitude }, t);
+    // arrows drawn for a view from much higher up would cross this one as thick beams
+    for (const g of marks) if (g.userData.alt > altitude * 2.2) g.visible = false;
+  };
   // a counter keeps the decimals its record gives (13.8, not 14)
   const decimals = n => Math.min(3, (String(n).split('.')[1] || '').length);
   const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -196,7 +205,8 @@
     const g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
     return { lat: g.lat, lng: g.lng, overview: clamp(span * 2.1, 0.3, 1.05), follow: clamp(span * 1.1, 0.22, 0.6) };
   }
-  const pointAlt = km => clamp(km / 450, 0.18, 0.6);
+  // the height to view a place from: close for a town, and high enough to take in the whole of a wide area
+  const pointAlt = km => clamp(Math.max(Math.min(km / 450, 0.6), km / 1600), 0.18, 2.4);
 
   // Smooth follow: each frame the camera direction eases toward the target with a time constant, instead of
   // snapping to the newest vertex (which stutters), and the target itself is interpolated between vertices.
@@ -515,9 +525,20 @@
   function frameOf(ctx, pts, alt) {
     const dirs = pts.map(p => anchor(ctx, p.lat, p.lon, 0).normalize()), c = dirs.reduce((s, d) => s.add(d), new THREE.Vector3());
     if (c.lengthSq() < 1e-6) c.copy(dirs[0]); c.normalize();
-    const narrow = clamp(0.75 * innerHeight / innerWidth, 1, 1.5);   // a tall, narrow screen needs more height
-    const span = Math.max(...dirs.map(d => d.angleTo(c))), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
-    return { lat: g.lat, lng: g.lng, alt: clamp((alt ?? span * 2.3) * narrow, alt == null ? 0.3 : 0.1, 2.4) };
+    // how far the points reach east-west and north-south, seen from above the middle; the middle of that box is the target
+    let wide = 0, tall = 0;
+    const span = Math.max(...dirs.map(d => d.angleTo(c)));
+    for (let pass = 0; pass < 2 && span < 1.2; pass++) {
+      const east = new THREE.Vector3(0, 1, 0).cross(c); if (east.lengthSq() < 1e-6) break; east.normalize();
+      const north = c.clone().cross(east), x = dirs.map(d => Math.atan2(d.dot(east), d.dot(c))), y = dirs.map(d => Math.atan2(d.dot(north), d.dot(c)));
+      const x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y);
+      wide = (x1 - x0) / 2; tall = (y1 - y0) / 2;
+      if (!pass) c.addScaledVector(east, Math.tan((x0 + x1) / 2)).addScaledVector(north, Math.tan((y0 + y1) / 2)).normalize();
+    }
+    // high enough that all of it fits above the caption, and between the sides of a narrow screen
+    const t = Math.tan(ctx.globe.camera().fov * Math.PI / 360), fit = span < 1.2 ? Math.max(tall / (t * 0.5), wide / (t * 0.8 * innerWidth / innerHeight)) : 2.4;
+    const narrow = clamp(0.75 * innerHeight / innerWidth, 1, 1.5), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
+    return { lat: g.lat, lng: g.lng, alt: alt == null ? clamp(fit, 0.3, 2.4) : clamp(alt * narrow, 0.1, 2.4) };
   }
   // borders shown for one time do not stay on the map once the story has moved far past it (or when a beat says keep: 0)
   const REALM_YEARS = 150;
@@ -536,6 +557,10 @@
   async function story(ctx, id, name, params, year, home, dur, done) {
     const color = params.color || '#ffd98a', labels = params.labels || [], move = f => done || fly(ctx, f.lat, f.lng, f.alt);
     if (name === 'chart.bars') { ctx.chart?.(labels.map((l, i) => [String(l), (params.values || [])[i]]), params.unit); if (!done) { move(frameOf(ctx, [Number.isFinite(params.lat) && Number.isFinite(params.lon) ? { lat: params.lat, lon: params.lon } : { lat: home.lat, lon: home.lng }], params.alt ?? 1.1)); await wait(dur); } return; }
+    // In deep time the points ride their plates to where they lay at that date. The land moves on before the next beat, so
+    // nothing drawn here is kept for it.
+    const deep = (year ?? 0) < -1e6, there = a => (deep && ctx.ride ? pairs(a).map(p => { const q = ctx.ride({ lat: p.lat, lng: p.lon }); return { lat: q.lat, lon: q.lng }; }) : pairs(a));
+    if (deep) { if (done) return; for (const g of marks) g.visible = false; }
     if (name === 'polity.show') {
       const names = [].concat(params.names || []).map(String), got = await window.Borders?.shapesAt(names, params.as_of ?? Math.floor(year)) || [];
       if (id !== run) return;
@@ -550,10 +575,10 @@
       await tween(dur, k => { const s = Math.min(12, Math.floor(k * 40)); if (s !== shown) { shown = s; swap(s / 12); if (s === 12) fresh.forEach((f, i) => { const t = params.label && !i ? params.label : f.name; tag(ctx, f.lat, f.lon, t, f.color); }); } });
       return;
     }
-    const many = pairs(params.from), from = many[0] || { lat: home.lat, lon: home.lng }, gather = name === 'flow.arcs' && many.length > 1, to = pairs(params.at || params.points || params.to);
+    const many = there(params.from), from = many[0] || { lat: home.lat, lon: home.lng }, gather = name === 'flow.arcs' && many.length > 1, to = there(params.at || params.points || params.to);
     if (!to.length) return done ? null : wait(dur);
     const g = pinTo(null), view = frameOf(ctx, name === 'flow.arcs' ? [from, ...many, ...to] : to, params.alt), size = clamp(view.alt * 0.9, 0.35, 1.3);   // drawn finer the closer the camera
-    marks.push(g);
+    marks.push(g); g.userData.alt = view.alt;
     const arcs = name === 'flow.arcs', route = name === 'route.draw', legs = gather ? many.map(p => leg(ctx, p, to[0], color, g, 0.16, size)) : arcs ? to.map(p => leg(ctx, from, p, color, g, 0.16, size)) : route ? to.slice(1).map((p, i) => leg(ctx, to[i], p, color, g, 0.05, size)) : [];
     if (arcs) (gather ? many : [from]).forEach(p => dot(ctx, p, color, g, size));
     const n = to.length, reached = new Set(), reach = i => { if (reached.has(i)) return; reached.add(i); dot(ctx, to[i], color, g, size); tag(ctx, to[i].lat, to[i].lon, labels[i]); };
@@ -603,7 +628,7 @@
   async function play(rec, ctx) {
     stop(); const id = ++run; paused = false;
     if (!raiseCtx) addEventListener('resize', () => { if (raised > 0) setRaise(raised); });
-    raiseCtx = ctx; raise(0.13);
+    raiseCtx = ctx; raise(0.16);
     layer = new THREE.Group(); ctx.globe.scene().add(layer); realms = []; realmMesh = null; tags = []; marks = [];
     active = rec;
     const ride = p => (ctx.ride ? ctx.ride(p) : p);
@@ -735,7 +760,9 @@
         });
         after(name, params); return;
       }
-      if (!/numbers/.test(name)) fly(ctx, at.lat, at.lng, params.route_view && view ? view.follow : pointAlt(params.radius_km || (params.radius_m || 0) / 1000 || 120));
+      // a number that names a place goes there at the height the story is told from; one without a place leaves the camera alone
+      if (/numbers/.test(name)) { if (located(params)) fly(ctx, at.lat, at.lng, params.alt ?? clamp(ctx.globe.pointOfView().altitude, 0.35, 1.2)); }
+      else fly(ctx, at.lat, at.lng, params.route_view && view ? view.follow : pointAlt(params.radius_km || (params.radius_m || 0) / 1000 || 120));
       if (/region|fill|area|front/.test(name)) {
         const a = area(ctx, at, params.radius_km || (params.radius_m ? params.radius_m / 1000 : 200), params.color ? new THREE.Color(params.color) : color, pinTo(raw));
         await tween(hold, k => a(Math.min(1, k * 1.6)));

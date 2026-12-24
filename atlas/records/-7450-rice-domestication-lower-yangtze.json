@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "audience_note": null,
   "id": "-7450-rice-domestication-lower-yangtze",
   "kind": "process",
@@ -148,24 +148,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "-9050",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In the Lower Yangtze valley of Zhejiang, people of the Shangshan culture were using and processing wild rice by about 11,000 years ago.",
-        "source": "src-yang2015"
+        "action": "marker.pin { at: [29.47084, 119.81807], label: 'Shangshan' }",
+        "caption": "Villagers of the Shangshan culture in Zhejiang gather and process wild rice.",
+        "source": "src-yang2015",
+        "consequence": false
       },
       {
-        "span": "-6450",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Scholars dispute exactly when rice became fully domesticated, and the process was gradual.",
-        "source": "src-yang2015",
+        "span": "-7000",
+        "action": "marker.pin { at: [28.9, 119.9], label: Huxi }",
+        "caption": "At Huxi rice begins to keep its grains on the stalk until people harvest it, a sign that they are changing the plant.",
+        "source": "src-zheng2016",
+        "consequence": false
+      },
+      {
+        "span": "-6400",
+        "action": "region.fill { lat: 30, lon: 120, radius_km: 300, label: 'Lower Yangtze' }",
+        "caption": "The change is slow. Scholars still dispute when rice became fully dependent on farmers.",
+        "source": "src-zheng2016",
         "consequence": true
       }
     ],

@@ -1,0 +1,208 @@
+{
+  "id": "0002-census-taking",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "tier": "outline",
+  "status": "outline",
+  "kind": "process",
+  "title": "Census taking",
+  "aliases": [
+    {
+      "name": "Census",
+      "lang": "en"
+    }
+  ],
+  "summary": "Governments have counted their people for thousands of years, mainly to tax them and to raise armies. A census is said to have been taken in Babylon around 3800 BCE. The oldest results that survive come from Han China in 2 CE, which counted about 57 million people. The Inca kept such records on knotted strings. In New France in 1666 Jean Talon recorded every settler by name. The United States began its national census in 1790.",
+  "when": {
+    "start": {
+      "year": 2
+    },
+    "end": {
+      "year": 2026
+    },
+    "precision": "year",
+    "uncertainty": {
+      "start_minus_years": 3800,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "Dated from the oldest census whose results survive. Earlier counts, such as one in Babylonia, are reported but their results are lost."
+    },
+    "as_recorded": [
+      {
+        "calendar": "CE",
+        "value": "China’s Han Dynasty records the oldest surviving census data",
+        "source": "src-prb"
+      }
+    ],
+    "display": "2 CE (oldest surviving results) to the present"
+  },
+  "where": {
+    "lat": 34.25833,
+    "lon": 108.92861,
+    "elevation_m": null,
+    "modern_name": "Xi’an, Shaanxi, China",
+    "historical_name": "Chang’an, capital of the Western Han",
+    "geometry": {
+      "type": "point"
+    },
+    "uncertainty_km": 15,
+    "coordinate_sources": [
+      "src-xa"
+    ]
+  },
+  "regions": [
+    "eastern_asia",
+    "global"
+  ],
+  "domains": [
+    "law_politics_rights",
+    "people"
+  ],
+  "scale": "civilization",
+  "importance": {
+    "score": 4,
+    "justification": "The basis of taxation, planning and political representation, and the main source for the history of population (R4 D2 T3 L2)."
+  },
+  "confidence": "established",
+  "audience_note": null,
+  "related": [
+    {
+      "id": "1086-domesday-book",
+      "type": "related"
+    },
+    {
+      "id": "polity-han-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "1450-inca-khipu",
+      "type": "related"
+    }
+  ],
+  "animation": {
+    "template": "process",
+    "spec_version": 1,
+    "duration_s": 48,
+    "beats": [
+      {
+        "span": "-3799",
+        "action": "pulse { lat: 32.54, lon: 44.42, radius_km: 250, label: Babylonia }",
+        "caption": "A census is reported in Babylonia almost six thousand years ago. Its results are lost.",
+        "source": "src-prb",
+        "consequence": false
+      },
+      {
+        "span": "2",
+        "action": "polity.show { names: [Han Dynasty], as_of: 1, label: 'Han China counts its people', keep: 0 }",
+        "caption": "The Han dynasty counts about 57 million people. No older census has left its results.",
+        "source": "src-hoi",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "marker.pin { at: [-13.53188, -71.96701], label: 'Inca knotted strings' }",
+        "caption": "The Inca keep their count in knots on cords of llama or alpaca hair.",
+        "source": "src-prb",
+        "consequence": false
+      },
+      {
+        "span": "1666",
+        "action": "numbers.counter { value: 3215, unit: settlers in New France, lat: 46.81, lon: -71.21 }",
+        "caption": "Jean Talon goes from door to door and writes down name, age, trade and marriage. Only people of European descent are listed.",
+        "source": "src-sc",
+        "consequence": false
+      },
+      {
+        "span": "1790",
+        "action": "pulse { lat: 39.948611, lon: -75.15, radius_km: 500, label: 'United States' }",
+        "caption": "The United States sends out riders for its first census.",
+        "source": "src-prb",
+        "consequence": false
+      },
+      {
+        "span": "2010",
+        "action": "polity.show { names: [\"People's Republic of China\"], as_of: 2010, keep: 0 }",
+        "caption": "China counts the largest population ever recorded in one census until then. Modern states plan schools, taxes and votes by such numbers.",
+        "source": "src-prb",
+        "consequence": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-prb",
+      "url": "https://www.prb.org/resources/milestones-and-moments-in-global-census-history/",
+      "title": "Milestones and Moments in Global Census History",
+      "publisher": "Population Reference Bureau",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hoi",
+      "url": "https://historyofinformation.com/detail.php?id=148",
+      "title": "The First Census of Which Records are Preserved is Taken in China during the Han Dynasty",
+      "publisher": "HistoryofInformation.com",
+      "author": "Jeremy Norman",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sc",
+      "url": "https://www150.statcan.gc.ca/n1/pub/98-187-x/4064814-eng.htm",
+      "title": "Jean Talon: 1625–1694 (the first census of New France)",
+      "publisher": "Statistics Canada",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-xa",
+      "url": "https://www.geonames.org/1790630",
+      "title": "Xi’an (GeoNames 1790630)",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    }
+  ],
+  "reviewer_note": "Least sure of the Babylonian date, which is widely repeated on thin evidence. The Han figure differs slightly between accounts. The people already living in New France before the French came were left out of the count of 1666.",
+  "author": "historian-agent:claude-opus-5-6",
+  "updated": "2026-12-24",
+  "published_at": "2026-12-24T07:03:15.587Z",
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "version": 1,
+      "change": "outline"
+    }
+  ]
+}

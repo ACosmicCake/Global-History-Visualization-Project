@@ -1,11 +1,11 @@
 {
   "id": "-0800-ancient-greek-civilization",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "period",
   "title": "Ancient Greek civilization",
   "summary": "The Greek Archaic Period, about 800 to 479 BCE, followed the little-known Dark Age and ended with the Persians driven from Greece. The four major Panhellenic games were founded in this time. The Classical Period, about 510 to 323 BCE, left tragedies, comedies, histories and legal cases. From Thales to the Stoics, Greek philosophy provided roots for the Western intellectual tradition.",
@@ -150,23 +150,50 @@
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "-800",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Greek Archaic Period, about 800 to 479 BCE, followed the little-known Dark Age and ended with the Persians driven from Greece.",
-        "source": "src-worldhistory-archaic"
+        "span": "-0776",
+        "action": "sites.show { at: [37.638, 21.63, 38.482, 22.501, 37.916, 22.993, 37.808, 22.71], labels: ['Olympia', 'Delphi', 'Isthmia', 'Nemea'], alt: 0.14 }",
+        "caption": "After a dark age the Greek cities recover. In these centuries they found the four great games that all Greeks share.",
+        "source": "src-worldhistory-archaic",
+        "consequence": false
       },
       {
-        "span": "-323",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The four major Panhellenic games were founded in this time.",
+        "span": "-0585",
+        "action": "marker.pin { at: [37.53, 27.28], label: 'Thales of Miletus' }",
+        "caption": "In Miletus Thales looks for natural causes. Greek philosophy begins, and with it a root of Western thought.",
+        "source": "src-iep-philosophy",
+        "consequence": false
+      },
+      {
+        "span": "-0479",
+        "action": "flow.arcs { from: [37.9717, 23.7256], to: [39, 35], labels: ['The Persians leave'] }",
+        "caption": "The Greeks drive out the Persian army. The Archaic age ends.",
+        "source": "src-worldhistory-archaic",
+        "consequence": false
+      },
+      {
+        "span": "-0430",
+        "action": "marker.pin { at: [37.9717, 23.7256], label: 'Athens' }",
+        "caption": "The Classical age leaves tragedies, comedies, histories and the speeches of the law courts.",
+        "source": "src-worldhistory-archaic",
+        "consequence": false
+      },
+      {
+        "span": "-0323",
+        "action": "polity.show { names: [Macedonian Empire], as_of: -323, label: 'Empire of Alexander', keep: 0 }",
+        "caption": "The Classical age is counted to 323 BCE.",
         "source": "src-worldhistory-archaic",
         "consequence": true
       }

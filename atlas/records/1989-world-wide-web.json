@@ -1,7 +1,7 @@
 {
   "id": "1989-world-wide-web",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -124,31 +124,44 @@
   ],
   "reviewer_note": "Pin is CERN's reception (site proxy), not the exact office. Science Museum says Berners-Lee returned to CERN full time in 1989; CERN says he invented the Web in 1989.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:42.735Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1989",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1989 Tim Berners-Lee, working at the CERN laboratory, devised the World Wide Web to automate information-sharing among scientists at institutes worldwide.",
-        "source": "src-cern"
+        "span": "1989-03",
+        "action": "marker.pin { at: [46.233058, 6.055692], label: 'CERN' }",
+        "caption": "At CERN Tim Berners-Lee proposes a way to link documents on different computers.",
+        "source": "src-cern",
+        "consequence": false
       },
       {
-        "span": "1990",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He wrote a first proposal in March 1989, and by the end of 1990 had a first web server and browser running at CERN.",
+        "span": "1990-12",
+        "action": "pulse { lat: 46.233058, lon: 6.055692, radius_km: 60, label: 'First server and browser' }",
+        "caption": "By the end of 1990 the first web server and the first browser are running at CERN.",
         "source": "src-cern",
+        "consequence": false
+      },
+      {
+        "span": "1991",
+        "action": "flow.arcs { from: [46.233058, 6.055692], to: [37.42, -122.2, 51.75, -1.25, 35.68, 139.69], labels: ['', '', ''] }",
+        "caption": "It is made for scientists in institutes around the world, who need to share what they know without fuss.",
+        "source": "src-sci",
         "consequence": true
       }
     ],

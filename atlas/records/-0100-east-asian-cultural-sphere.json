@@ -1,7 +1,7 @@
 {
   "id": "-0100-east-asian-cultural-sphere",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -129,31 +129,51 @@
   ],
   "reviewer_note": "These sources show only part of this spread, and do not cover script, Buddhism or law in detail. Local states adapted these ideas. Dates are approximate, and the pin at Xi'an is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:17.639Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-130",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Han China's expansion under Emperor Wu reached the regions of modern Korea and Vietnam.",
-        "source": "src-worldhistory-han"
+        "span": "-0108",
+        "action": "flow.arcs { from: [34.2583, 108.9286], to: [39.03, 125.75, 21.03, 105.85], labels: [Korea, Vietnam] }",
+        "caption": "Emperor Wu of Han sends armies to the lands that are now Korea and Vietnam.",
+        "source": "src-worldhistory-han",
+        "consequence": false
       },
       {
-        "span": "1600",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Later Confucian thinkers Zhu Xi and Wang Yangming had tremendous influence in Korea, Japan and Vietnam, and a great deal of Confucian debate in East Asia is still…",
+        "span": "0600",
+        "action": "flow.arcs { from: [34.2583, 108.9286], to: [35.84, 129.21, 34.69, 135.8, 21.03, 105.85], labels: [Korea, Japan, Vietnam] }",
+        "caption": "Over the next centuries Chinese ideas take root among the neighbours.",
         "source": "src-worldhistory-han",
+        "consequence": false
+      },
+      {
+        "span": "1180",
+        "action": "marker.pin { at: [27.6, 118], label: 'Zhu Xi' }",
+        "caption": "Zhu Xi gives Confucian thought a new form. Scholars in Korea, Japan and Vietnam study him closely.",
+        "source": "src-stanford-confucianism",
+        "consequence": false
+      },
+      {
+        "span": "1520",
+        "action": "marker.pin { at: [30.04, 121.15], label: 'Wang Yangming' }",
+        "caption": "Wang Yangming starts a rival school. Debate in East Asia is still framed by these two.",
+        "source": "src-stanford-confucianism",
         "consequence": true
       }
     ],

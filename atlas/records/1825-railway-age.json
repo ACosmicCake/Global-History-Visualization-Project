@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1825-railway-age",
@@ -138,31 +138,44 @@
   ],
   "reviewer_note": "Trevithick ran earlier steam railway engines from 1803. Railways later spread worldwide, including the records for Japan and the Trans-Siberian, but this outline covers Britain. The end date is approximate.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:57:37.802Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1825-09-27",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Canals had long been Britain's best way to move goods, but railways offered a cheaper and much faster alternative.",
-        "source": "src-smg-locomotion"
+        "span": "1820",
+        "action": "region.fill { lat: 53, lon: -1.8, radius_km: 220, label: 'Canals of England' }",
+        "caption": "Goods travel through Britain by canal. It is cheap, and it is slow.",
+        "source": "src-whe-railway",
+        "consequence": false
       },
       {
-        "span": "1914",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "On 27 September 1825 the Locomotion, on the opening day of the Stockton and Darlington Railway, carried the first railway passengers in northeast England.",
+        "span": "1825-09-27",
+        "action": "route.draw { points: [54.62, -1.7, 54.522778, -1.557222, 54.565, -1.31], labels: [Shildon, Darlington, Stockton], alt: 0.12 }",
+        "caption": "On 27 September 1825 Locomotion pulls the first train of the Stockton and Darlington Railway, with passengers on board.",
         "source": "src-smg-locomotion",
+        "consequence": false
+      },
+      {
+        "span": "1829",
+        "action": "marker.pin { at: [53.45, -2.76], label: 'Rainhill: the Rocket' }",
+        "caption": "Four years later comes the Rocket, built by Robert Stephenson.",
+        "source": "src-whe-railway",
         "consequence": true
       }
     ],

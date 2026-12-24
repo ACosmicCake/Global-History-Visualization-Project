@@ -1,7 +1,7 @@
 {
   "id": "-420000000-origin-of-jawed-vertebrates",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -154,23 +154,43 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-420000000",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "Jawed vertebrates, or gnathostomes, first appear definitively in the Silurian period (444-416 million years ago).",
-        "source": "src-bristol-jawed-evolution"
+        "span": "c. 440 million years ago",
+        "action": "region.fill { lat: 25.48333, lon: 103.78333, radius_km: 1200, label: 'Seas of jawless fish' }",
+        "caption": "The seas belong to armoured fish without jaws.",
+        "source": "src-nature-anderson-2011",
+        "consequence": false
       },
       {
-        "span": "-419000000",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Around 420 million years ago, seas were dominated by jawless, armoured fishes, but once jaws evolved, jawed animals diversified rapidly and by the end of the Devonian had…",
+        "span": "c. 419 million years ago",
+        "action": "marker.pin { at: [25.48333, 103.78333], label: 'Entelognathus, Yunnan' }",
+        "caption": "In what is now southern China lives an armoured fish, Entelognathus, with a jaw built like that of modern bony fish.",
+        "source": "src-ivpp-entelognathus",
+        "consequence": false
+      },
+      {
+        "span": "c. 380 million years ago",
+        "action": "pulse { lat: 25.48333, lon: 103.78333, radius_km: 2500, label: 'Jaws spread' }",
+        "caption": "Animals with jaws diversify fast. By the end of the Devonian they have largely replaced the jawless fish.",
+        "source": "src-nature-anderson-2011",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 99, prefix: more than, unit: per cent of living vertebrates have jaws, lat: 25, lon: 103, alt: 1.8 }",
+        "caption": "Almost every animal with a backbone descends from them, humans included.",
         "source": "src-bristol-jawed-evolution",
         "consequence": true
       }

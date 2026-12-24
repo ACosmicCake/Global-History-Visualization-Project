@@ -1,7 +1,7 @@
 {
   "id": "-3100-unification-of-egypt",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -135,23 +135,31 @@
   ],
   "reviewer_note": "Least sure of: whether state unification should be treated as an abrupt political act under Narmer or a gradual process culminating under Aha; anchored at Hierakonpolis (Nekhen), find-spot of the Narmer Palette.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-3099",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Around 3100 BCE, Upper and Lower Egypt were politically unified into a single territorial state under King Narmer (traditionally identified with Menes), founding ancient Egypt's First Dynasty.",
-        "source": "src-arce-hierakonpolis"
+        "span": "-3150",
+        "action": "sites.show { at: [30.5, 31.2, 25.7, 32.6], labels: ['Lower Egypt', 'Upper Egypt'] }",
+        "caption": "Two lands share one river: the delta in the north and the long valley in the south.",
+        "source": "src-arce-hierakonpolis",
+        "consequence": false
       },
       {
-        "span": "-3099",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The iconic Narmer Palette discovered at Hierakonpolis depicts the king wearing both the White Crown of Upper Egypt and the Red Crown of Lower Egypt, commemorating the emergence…",
+        "span": "-3100",
+        "action": "marker.pin { at: [25.0972, 32.7794], label: 'Hierakonpolis' }",
+        "caption": "King Narmer rules both. A carved palette found at Hierakonpolis shows him with the White Crown of the south and the Red Crown of the north.",
         "source": "src-arce-hierakonpolis",
+        "consequence": false
+      },
+      {
+        "span": "-3080",
+        "action": "polity.show { names: [Early Dynastic Period of Egypt], as_of: -3000, label: 'Egypt, First Dynasty', keep: 0 }",
+        "caption": "From the delta to the First Cataract there is now one state, under the First Dynasty.",
+        "source": "src-pmc-dee2013",
         "consequence": true
       }
     ],
@@ -163,6 +171,11 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

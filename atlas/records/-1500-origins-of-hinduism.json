@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-1500-origins-of-hinduism",
@@ -158,24 +158,44 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-1499",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Hinduism has no single founder and no single date of origin.",
-        "source": "src-worldhistory-hinduism"
+        "span": "-1500",
+        "action": "marker.pin { at: [30.91667, 75.41667], label: 'Vedic hymns' }",
+        "caption": "In the northwest of India singers praise gods of the natural elements in Sanskrit hymns, the Vedas.",
+        "source": "src-met-hinduism",
+        "consequence": false
       },
       {
-        "span": "-499",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Hinduism in a form close to today's emerged around the start of the Christian era.",
+        "span": "-1000",
+        "action": "region.fill { lat: 26, lon: 79, radius_km: 900, label: 'Older local beliefs' }",
+        "caption": "These meet the beliefs of the peoples who already live there. Hinduism grows from both and has no single founder.",
+        "source": "src-met-hinduism",
+        "consequence": false
+      },
+      {
+        "span": "-0600",
+        "action": "pulse { lat: 26, lon: 81, radius_km: 500, label: 'Upanishads' }",
+        "caption": "The Upanishads join the Vedic teachings. For a long time all of it is learned by heart and not written.",
         "source": "src-worldhistory-hinduism",
+        "consequence": false
+      },
+      {
+        "span": "0001",
+        "action": "pulse { lat: 22, lon: 79, radius_km: 1500, label: 'A form close to today’s' }",
+        "caption": "Around the start of the Christian era Hinduism takes a form close to the one we know.",
+        "source": "src-encyclopedia-hinduism",
         "consequence": true
       }
     ],

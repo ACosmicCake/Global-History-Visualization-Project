@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1831-faraday-electromagnetic-induction",
@@ -120,31 +120,51 @@
   ],
   "reviewer_note": "Pin is the Royal Institution building (coordinates from radiomuseum.org museum listing, a weak source). The RI says 29 August 1831 for the ring success; CHM gives only 1831. Generator/electrification impact not sourced, so omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:43.296Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1831-08-29",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1831 Michael Faraday showed that magnets and changing currents could produce electric current.",
-        "source": "src-ri"
+        "action": "marker.pin { at: [51.509915, -0.142561], label: 'Royal Institution' }",
+        "caption": "In a cellar in London Michael Faraday winds two coils of wire around one iron ring.",
+        "source": "src-ri",
+        "consequence": false
       },
       {
-        "span": "1831",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Joseph Henry independently made the same discovery in 1832.",
+        "span": "1831-08-29",
+        "action": "pulse { lat: 51.509915, lon: -0.142561, radius_km: 20, label: 'A flicker of current' }",
+        "caption": "He sends current through one coil, and a brief current runs in the other, though they do not touch.",
         "source": "src-ri",
+        "consequence": false
+      },
+      {
+        "span": "1832",
+        "action": "marker.pin { at: [42.65, -73.75], label: 'Joseph Henry' }",
+        "caption": "In America Joseph Henry finds the same on his own in 1832.",
+        "source": "src-radiomuseum",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 45, lon: -30, radius_km: 4000, label: 'Motors and disk drives' }",
+        "caption": "Changing magnetism can make electricity. Electric motors and magnetic recording, down to modern disk drives, build on it.",
+        "source": "src-chm",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1900-automobile-age",
@@ -136,31 +136,44 @@
   ],
   "reviewer_note": "This outline covers the United States only. Benz has an earlier record, and wider effects on cities and oil are not sourced here. The pin at Detroit is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:57:39.486Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1908",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Ford's breakthrough came in 1908 with the Model T, built for efficiency, reliability and a reasonable price.",
-        "source": "src-dhs-ford"
+        "action": "marker.pin { at: [42.33143, -83.04575], label: 'Model T, 1908' }",
+        "caption": "Henry Ford brings out a car that is simple, reliable and not too dear.",
+        "source": "src-dhs-ford",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In 1926 the United States launched its first federal highway system, including Route 66.",
+        "span": "1913",
+        "action": "marker.pin { at: [42.41, -83.1], label: 'Highland Park' }",
+        "caption": "At Highland Park the work moves and the worker stays put. The assembly line makes cars in great numbers.",
         "source": "src-dhs-ford",
+        "consequence": false
+      },
+      {
+        "span": "1926",
+        "action": "route.draw { points: [41.88, -87.63, 38.63, -90.2, 35.47, -97.52, 35.08, -106.65, 34.05, -118.24], labels: [Chicago, 'St Louis', 'Oklahoma City', Albuquerque, 'Los Angeles'] }",
+        "caption": "The United States marks out its first federal highways. Route 66 runs from Chicago to the Pacific.",
+        "source": "src-nps-route66",
         "consequence": true
       }
     ],

@@ -1,11 +1,11 @@
 {
   "id": "1648-sovereign-state-system",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "The sovereign state system",
   "summary": "A system of sovereign states developed in Europe, culminating at the Peace of Westphalia in 1648, after which interference in other states' governing prerogatives became illegitimate. Medieval popes, emperors, kings and nobles had lacked supreme authority within a territory. The form spread worldwide over three centuries. With the decline of European colonial empires in the mid-20th century, the state became the only polity ever to cover the globe's entire land surface.",
@@ -143,23 +143,43 @@
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1648",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "A system of sovereign states developed in Europe, culminating at the Peace of Westphalia in 1648, after which interference in other states' governing prerogatives became illegitimate.",
-        "source": "src-stanford-sovereignty"
+        "span": "1500",
+        "action": "region.fill { lat: 49, lon: 9, radius_km: 800, label: 'Many masters' }",
+        "caption": "In medieval Europe popes, emperors, kings and nobles all claim power over the same land.",
+        "source": "src-stanford-sovereignty",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The form spread worldwide over three centuries.",
+        "span": "1648",
+        "action": "marker.pin { at: [51.96236, 7.62571], label: 'Westphalia, 1648' }",
+        "caption": "The Peace of Westphalia ends a long war. From now on a state should not meddle in how another is governed.",
+        "source": "src-yale-avalon",
+        "consequence": false
+      },
+      {
+        "span": "1950",
+        "action": "flow.arcs { from: [51.96, 7.63], to: [28.6, 77.2, 5.56, -0.2, -6.2, 106.8], labels: [India, Ghana, Indonesia] }",
+        "caption": "Over three centuries the form spreads, and as colonies become free they take it too.",
+        "source": "src-stanford-sovereignty",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "pulse { lat: 10, lon: 20, radius_km: 7000, label: 'States everywhere' }",
+        "caption": "The state is the first kind of polity that has ever covered all the land on Earth.",
         "source": "src-stanford-sovereignty",
         "consequence": true
       }

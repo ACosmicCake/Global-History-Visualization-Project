@@ -1,7 +1,7 @@
 {
   "id": "1300-spice-trade-of-the-moluccas",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -126,31 +126,51 @@
   ],
   "reviewer_note": "The start date is approximate and marks the European-era trade, though Asian trade in these spices is older. The source for Banda is a UNESCO tentative listing written by Indonesia.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T03:31:22.501Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1400",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "The search for direct access to the lucrative Eastern spice trade was a major motive of the European Age of Exploration.",
-        "source": "src-whe-spicetrade"
+        "span": "1450",
+        "action": "marker.pin { at: [-4.55, 129.87], label: 'Banda Islands' }",
+        "caption": "Nutmeg and mace grow in one place on Earth: the small Banda Islands.",
+        "source": "src-unesco-banda",
+        "consequence": false
       },
       {
-        "span": "1700",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "Francisco Serrão sailed to the Spice Islands in 1512, the Dutch challenged the Portuguese from 1596, and in the 17th century built a nutmeg plantation system to hold…",
+        "span": "1512",
+        "action": "route.draw { points: [38.72, -9.14, -34.36, 18.47, 15.5, 73.83, 2.19, 102.25, -4.55, 129.87], labels: [Lisbon, Cape, Goa, Melaka, 'Spice Islands'] }",
+        "caption": "Europeans want to buy at the source. Francisco Serrão, a Portuguese captain, gets there in 1512.",
         "source": "src-whe-spicetrade",
+        "consequence": false
+      },
+      {
+        "span": "1596",
+        "action": "flow.arcs { from: [52.37, 4.9], to: [-4.55, 129.87], labels: ['The Dutch arrive'] }",
+        "caption": "From 1596 the Dutch challenge Portugal for the trade.",
+        "source": "src-whe-spicetrade",
+        "consequence": false
+      },
+      {
+        "span": "1621",
+        "action": "pulse { lat: -4.55, lon: 129.87, radius_km: 60, label: 'Nutmeg plantations' }",
+        "caption": "In the 17th century they turn the islands into a system of plantations to keep the monopoly.",
+        "source": "src-unesco-banda",
         "consequence": true
       }
     ],

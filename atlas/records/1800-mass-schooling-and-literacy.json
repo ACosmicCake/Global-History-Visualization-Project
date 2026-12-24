@@ -1,11 +1,11 @@
 {
   "id": "1800-mass-schooling-and-literacy",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Mass schooling and literacy",
   "summary": "Prussia's decree of 1763 ordered children to school from age five until thirteen or fourteen. Two centuries ago, the best estimate is that 12% of the world's people could read and write. Global literacy more than doubled over the 19th century, and more than four out of five people can now read. Literacy improved especially fast in northwest Europe in 1600–1800, and by the mid-19th century, school enrollment in the United States exceeded that of any other nation.",
@@ -159,24 +159,44 @@
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1763",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Prussia's decree of 1763 ordered children to school from age five until thirteen or fourteen.",
-        "source": "src-owid-literacy"
+        "action": "marker.pin { at: [52.52437, 13.41053], label: 'Prussia, 1763' }",
+        "caption": "A royal decree orders every child to school from age five to thirteen or fourteen.",
+        "source": "src-ghdi-1763",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Literacy improved especially fast in northwest Europe in 1600–1800, and by the mid-19th century, school enrollment in the United States exceeded that of any other nation.",
-        "source": "src-owid-literacy",
+        "span": "1800",
+        "action": "numbers.counter { value: 12, prefix: about, unit: per cent of the world could read, lat: 45, lon: 15, alt: 1.6 }",
+        "caption": "Around 1800 perhaps one person in eight can read and write.",
+        "source": "src-nber-goldin2003",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "region.fill { lat: 40, lon: -85, radius_km: 900, label: 'United States' }",
+        "caption": "By the middle of the 19th century no nation has more of its children in school than the United States.",
+        "source": "src-nber-goldin2003",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 80, prefix: more than, unit: per cent can read today, lat: 20, lon: 60, alt: 1.8 }",
+        "caption": "Now more than four people in five can read.",
+        "source": "src-nber-goldin2003",
         "consequence": true
       }
     ],

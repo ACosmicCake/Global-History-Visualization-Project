@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1947-cold-war",
@@ -150,31 +150,58 @@
   ],
   "reviewer_note": "Pin is a proxy (Washington, D.C.) for a global rivalry. Start 1947 and end 1991 are conventional markers; opened pages do not explicitly state the Cold War's start/end years, only the Truman Doctrine (1947) and USSR collapse (1991).",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:39.517Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1947",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After World War II the United States and its allies and the Soviet Union and its satellite states entered a decades-long struggle for supremacy without direct battle between…",
-        "source": "src-jfk"
+        "span": "1945",
+        "action": "polity.show { names: [United States of America, Union of Soviet Socialist Republics], as_of: 1950, keep: 0 }",
+        "caption": "The war is won, and the allies fall out. Two powers with opposite systems lead the world.",
+        "source": "src-jfk",
+        "consequence": false
       },
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Truman Doctrine of 1947 marked a turn in US policy; the Soviet Union's collapse in December 1991 ended the bipolar contest.",
+        "span": "1947-03",
+        "action": "flow.arcs { from: [38.89511, -77.03637], to: [37.98, 23.73, 39.93, 32.86], labels: [Greece, Turkey] }",
+        "caption": "President Truman promises help to nations under pressure from communism, beginning with Greece and Turkey.",
+        "source": "src-osh-truman",
+        "consequence": false
+      },
+      {
+        "span": "1949",
+        "action": "sites.show { at: [50.85, 4.35, 52.23, 21.01], labels: ['NATO, 1949', 'Warsaw Pact, 1955'] }",
+        "caption": "Europe is split into two armed camps.",
         "source": "src-jfk",
+        "consequence": false
+      },
+      {
+        "span": "1962-10",
+        "action": "marker.pin { at: [22.7, -83], label: 'Cuba, 1962' }",
+        "caption": "The two never fight each other directly. Over missiles in Cuba they come close to nuclear war.",
+        "source": "src-jfk",
+        "consequence": false
+      },
+      {
+        "span": "1991-12",
+        "action": "pulse { lat: 55.752, lon: 37.6178, radius_km: 900, label: 'December 1991' }",
+        "caption": "The Soviet Union collapses, and the contest of two blocs is over.",
+        "source": "src-osh-collapse",
         "consequence": true
       }
     ],

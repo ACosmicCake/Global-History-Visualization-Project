@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-1000-domestication-of-the-dromedary",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Least sure of the date and exact site: no page opened states a precise first-domestication date; the pin is an excavation site named, not a proven first place.",
   "author": "historian-agent:o-s93",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:15:36.949Z",
   "changelog": [
     {
@@ -148,23 +148,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-999",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "Excavations at Tell Abraq and Muweilah near Sharjah in the UAE revealed some of the first clear signs of camel domestication, with settlement expansion at both sites around…",
-        "source": "src-bas-camel"
+        "span": "-1100",
+        "action": "region.fill { lat: 24.3, lon: 55.8, radius_km: 280, label: 'Southeastern Arabia' }",
+        "caption": "A Bryn Mawr report names this land, now the Emirates and Oman, as the likely place where the dromedary was first tamed.",
+        "source": "src-brynmawr-camel",
+        "consequence": false
       },
       {
-        "span": "-999",
-        "action": "pulse { radius_km: 96 }",
-        "caption": "A Bryn Mawr College report says south-eastern Arabia, now the UAE and Oman, was likely where the dromedary was first domesticated.",
+        "span": "-0999",
+        "action": "sites.show { at: [25.4833, 55.55, 25.25, 55.65], labels: ['Tell Abraq', 'Muweilah'], alt: 0.12 }",
+        "caption": "Bones from Tell Abraq and Muweilah give some of the first clear signs of tame camels.",
+        "source": "src-national-camel",
+        "consequence": false
+      },
+      {
+        "span": "-0900",
+        "action": "pulse { lat: 25.4, lon: 55.6, radius_km: 120, label: 'Villages grow' }",
+        "caption": "Both settlements grow around 1000 BCE, and archaeologists link this to the camel.",
         "source": "src-bas-camel",
         "consequence": true
       }

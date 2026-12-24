@@ -1,11 +1,11 @@
 {
   "id": "-9500-domestication-of-wheat-and-barley",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "Domestication of wheat and barley",
   "summary": "Cereal farming arose in the Fertile Crescent of southwestern Asia. Barley remains show almost purely wild, shattering plants before 9500 BC, then non-shattering ears rising to as much as 30% in a few sites between 9000 and 8500 BC, and fixed at some sites after 7400 BC. The earliest domesticated barley samples come from Jarmo in northern Iraq. Bread wheat later became a staple food of humanity.",
@@ -173,24 +173,44 @@
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-9500",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Cereal farming arose in the Fertile Crescent of southwestern Asia.",
-        "source": "src-royalsoc-fuller"
+        "span": "-9600",
+        "action": "region.fill { lat: 35.5, lon: 39.5, radius_km: 650, label: 'Fertile Crescent' }",
+        "caption": "People gather wild barley and wheat. The ears shatter when ripe and scatter their own seed.",
+        "source": "src-royalsoc-fuller",
+        "consequence": false
+      },
+      {
+        "span": "-8700",
+        "action": "numbers.counter { value: 30, prefix: up to, unit: per cent of ears at some sites no longer shatter, lat: 37, lon: 38.5 }",
+        "caption": "Harvested and sown again, ears that hold their grain become more common. The change takes many lifetimes.",
+        "source": "src-royalsoc-fuller",
+        "consequence": false
       },
       {
         "span": "-7400",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Barley remains show almost purely wild, shattering plants before 9500 BC, then non-shattering ears rising to as much as 30% in a few sites between 9000 and 8500…",
-        "source": "src-royalsoc-fuller",
+        "action": "marker.pin { at: [35.55, 44.95], label: Jarmo }",
+        "caption": "By now the new kind is the rule at some sites. At Jarmo in northern Iraq lie the earliest samples of fully tamed barley.",
+        "source": "src-pcp-komatsuda",
+        "consequence": false
+      },
+      {
+        "span": "-3000",
+        "action": "flow.arcs { from: [36.5, 40], to: [30, 31, 46, 10, 29, 70, 35, 105], labels: [Egypt, Europe, 'Indus valley', China] }",
+        "caption": "Farmers and their grain move outward. Bread wheat becomes a staple food of humanity.",
+        "source": "src-plantcell-levy",
         "consequence": true
       }
     ],

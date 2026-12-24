@@ -1,7 +1,7 @@
 {
   "id": "1300-origins-of-modern-banking",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -124,31 +124,51 @@
   ],
   "reviewer_note": "Banking has older roots, and these sources do not call this its origin. One of the two sources is a finance blog. The pin marks Florence.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:29.960Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1300",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "At the start of the 14th century, merchant companies of Florence such as the Bardi and Peruzzi were well established.",
-        "source": "src-bho-bardi"
+        "action": "marker.pin { at: [43.7696, 11.2558], label: 'Florence' }",
+        "caption": "Merchant companies such as the Bardi and the Peruzzi trade wool cloth and farm goods, and change money.",
+        "source": "src-bho-bardi",
+        "consequence": false
+      },
+      {
+        "span": "1310",
+        "action": "flow.arcs { from: [43.7696, 11.2558], to: [51.51, -0.13, 48.86, 2.35, 40.85, 14.27, 35.17, 33.36], labels: [England, '', '', 'Middle East'] }",
+        "caption": "They open branches across Europe and the Middle East, and take deposits from outsiders. The Bardi are the richest family in the city.",
+        "source": "src-financial-eng",
+        "consequence": false
+      },
+      {
+        "span": "1340",
+        "action": "flow.arcs { from: [43.7696, 11.2558], to: [51.51, -0.13], labels: ['Loans to Edward III'] }",
+        "caption": "They lend to kings, among them Edward III of England.",
+        "source": "src-bho-bardi",
+        "consequence": false
       },
       {
         "span": "1345",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "They collapsed around 1345.",
-        "source": "src-bho-bardi",
+        "action": "pulse { lat: 43.7696, lon: 11.2558, radius_km: 120, label: 'Collapse' }",
+        "caption": "King Edward does not repay them. Around 1345 the great companies fail.",
+        "source": "src-financial-eng",
         "consequence": true
       }
     ],

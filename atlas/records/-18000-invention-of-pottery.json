@@ -1,7 +1,7 @@
 {
   "id": "-18000-invention-of-pottery",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -128,31 +128,44 @@
   ],
   "reviewer_note": "Whether pottery was invented once or several times is open. The pin marks Yuchanyan Cave, one of the earliest dated sites.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T04:56:33.329Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-18000",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Pottery first emerged among East Asian hunter-gatherers towards the end of the Late Pleistocene, long before it spread across northern Eurasia.",
-        "source": "src-boaretto2009"
+        "span": "-18050",
+        "action": "marker.pin { at: [28.7, 117.2], label: 'Xianrendong Cave' }",
+        "caption": "Hunters and gatherers in southern China fire clay into pots. Pottery at Xianrendong Cave is reported at 20,000 years old.",
+        "source": "src-dolbunova2022",
+        "consequence": false
       },
       {
-        "span": "-13480",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Pottery became common worldwide.",
+        "span": "-16000",
+        "action": "marker.pin { at: [25.5816, 111.4761], label: 'Yuchanyan Cave' }",
+        "caption": "At a camp in Yuchanyan Cave pottery is dated to between 18,300 and 15,430 years ago, long before farming.",
         "source": "src-boaretto2009",
+        "consequence": false
+      },
+      {
+        "span": "-6000",
+        "action": "flow.arcs { from: [48, 130], to: [55, 90, 55, 60, 55, 30], labels: ['', '', 'Eastern Europe'] }",
+        "caption": "The craft spreads across northern Eurasia from one group of hunters to the next. Traces of food in the pots show that they cooked in them.",
+        "source": "src-dolbunova2022",
         "consequence": true
       }
     ],

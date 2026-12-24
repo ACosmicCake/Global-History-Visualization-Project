@@ -1,7 +1,7 @@
 {
   "id": "1936-keynesian-economics",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "movement",
@@ -135,23 +135,43 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1936",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In The General Theory of Employment, Interest and Money (1936), the Cambridge economist John Maynard Keynes argued, against the theory that had failed to explain the Great Depression…",
-        "source": "src-imf-keynesian"
+        "span": "1933",
+        "action": "pulse { lat: 52, lon: 0, radius_km: 700, label: 'Mass unemployment' }",
+        "caption": "Theory says that free markets put people back to work by themselves. In the Great Depression they do not.",
+        "source": "src-imf-keynesian",
+        "consequence": false
       },
       {
         "span": "1936",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Keynes later led Britain's delegation at Bretton Woods in 1944, and his analysis of recessions remains the base of modern macroeconomics.",
+        "action": "marker.pin { at: [52.2043, 0.1162], label: 'Keynes in Cambridge' }",
+        "caption": "John Maynard Keynes explains why. Total spending drives output, and when it falls the state should step in.",
+        "source": "src-imf-keynesian",
+        "consequence": false
+      },
+      {
+        "span": "1944",
+        "action": "marker.pin { at: [44.258, -71.44], label: 'Bretton Woods, 1944' }",
+        "caption": "He leads the British delegation at the conference that designs the money system of the post-war world.",
+        "source": "src-econlib-keynes",
+        "consequence": false
+      },
+      {
+        "span": "1960",
+        "action": "pulse { lat: 45, lon: -30, radius_km: 4000, label: 'Governments steady the economy' }",
+        "caption": "His view of slumps is still the base of modern macroeconomics.",
         "source": "src-imf-keynesian",
         "consequence": true
       }

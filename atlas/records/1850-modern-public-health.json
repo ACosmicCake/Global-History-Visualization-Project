@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1850-modern-public-health",
@@ -139,35 +139,70 @@
       "accessed": "2026-11-09",
       "opened": true,
       "supports": "Global life expectancy since 1800"
+    },
+    {
+      "id": "src-owid-life",
+      "url": "https://ourworldindata.org/life-expectancy",
+      "title": "Life Expectancy",
+      "publisher": "Our World in Data",
+      "author": "Saloni Dattani, Lucas Rodés-Guirao, Hannah Ritchie, Esteban Ortiz-Ospina, Max Roser",
+      "date_published": "2023-11-28",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "summary",
+        "animation"
+      ]
     }
   ],
   "reviewer_note": "Public health is only part of the rise in life expectancy, alongside medicine, nutrition and living standards. The pin at London is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T04:56:49.584Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1848",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "England's Public Health Act of 1848 aimed mainly to help build water supplies and sewerage, and it set up local and central units of government responsible for health.",
-        "source": "src-bmj-pmc1113797"
+        "action": "marker.pin { at: [51.50853, -0.12574], label: 'Public Health Act, 1848' }",
+        "caption": "England passes a law to bring clean water and sewers to its towns, with boards to see that it is done.",
+        "source": "src-bmj-pmc1113797",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "numbers.counter { value: 32, unit: years of life on average, lat: 25, lon: 30, alt: 1.8 }",
+        "caption": "In 1900 a newborn can expect to live 32 years, taking the whole world together.",
+        "source": "src-owid-life",
+        "consequence": false
+      },
+      {
+        "span": "1920",
+        "action": "pulse { lat: 40, lon: -85, radius_km: 900, label: 'United States' }",
+        "caption": "Better sanitation cuts typhoid and cholera in American cities.",
+        "source": "src-cdc-mmwr",
+        "consequence": false
       },
       {
         "span": "2021",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In the United States, improved sanitation dramatically reduced typhoid and cholera, and public health accounts for about 25 years of the gain in lifespan since 1900.",
-        "source": "src-bmj-pmc1113797",
+        "action": "numbers.counter { value: 71, unit: years of life on average, lat: 25, lon: 30, alt: 1.8 }",
+        "caption": "By 2021 it is 71. Many advances in health together did this.",
+        "source": "src-owid-life",
         "consequence": true
       }
     ],

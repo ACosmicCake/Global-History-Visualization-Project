@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1796-spread-of-vaccination",
@@ -146,31 +146,65 @@
   ],
   "reviewer_note": "Variolation came before vaccination and has its own history. The pin at Berkeley is a stand-in for a worldwide process.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T05:52:26.717Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 48,
     "beats": [
       {
-        "span": "1796",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In May 1796 the English physician Edward Jenner inoculated a boy with matter from a cowpox sore, the basis of vaccination against smallpox.",
-        "source": "src-who-history-vaccination"
+        "span": "1796-05",
+        "action": "marker.pin { at: [51.69111, -2.45917], label: 'Berkeley, 1796' }",
+        "caption": "Edward Jenner scratches matter from a cowpox sore into a boy’s arm. It protects him from smallpox.",
+        "source": "src-cdc-smallpox-history",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In 1885 Louis Pasteur prevented rabies through vaccination, and Jonas Salk developed the first effective polio vaccine in 1952–55.",
+        "span": "1885",
+        "action": "marker.pin { at: [48.84, 2.31], label: 'Pasteur in Paris' }",
+        "caption": "Louis Pasteur uses a vaccine to prevent rabies.",
         "source": "src-who-history-vaccination",
+        "consequence": false
+      },
+      {
+        "span": "1955",
+        "action": "marker.pin { at: [40.44, -79.95], label: 'Salk in Pittsburgh' }",
+        "caption": "Jonas Salk makes the first effective vaccine against polio.",
+        "source": "src-who-history-vaccination",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "flow.arcs { from: [46.23, 6.13], to: [9, 8, 28.6, 77.2, -15.8, -47.9, -6.2, 106.8], labels: ['', '', '', ''] }",
+        "caption": "The World Health Organization starts a programme to reach every child in the world.",
+        "source": "src-who-history-vaccination",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "pulse { lat: 5, lon: 45, radius_km: 6500, label: 'Smallpox is gone' }",
+        "caption": "In 1980 smallpox is declared wiped out.",
+        "source": "src-cdc-smallpox-history",
+        "consequence": false
+      },
+      {
+        "span": "2024",
+        "action": "numbers.counter { value: 154000000, prefix: at least, unit: lives saved in 50 years, lat: 10, lon: 40, alt: 1.8 }",
+        "caption": "That is the count for all vaccines since 1974.",
+        "source": "src-who-154m",
         "consequence": true
       }
     ],

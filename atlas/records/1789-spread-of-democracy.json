@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1789-spread-of-democracy",
@@ -137,31 +137,44 @@
   ],
   "reviewer_note": "This outline gives two landmarks and one current statement, not the many waves of democracy, and earlier forms exist, such as Athens. Democracy has also retreated at times. The pin at Paris is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:57:40.873Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1789-08-26",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "France's 1789 Declaration of the Rights of Man held that all sovereignty resides essentially in the nation.",
-        "source": "src-yale-rights-of-man"
+        "span": "1789",
+        "action": "marker.pin { at: [48.856667, 2.352222], label: 'Paris, 1789' }",
+        "caption": "France declares that power comes from the nation.",
+        "source": "src-yale-rights-of-man",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Today the United Nations calls democracy a core value, and supports it through human rights, development and peace and security.",
-        "source": "src-yale-rights-of-man",
+        "span": "1948",
+        "action": "pulse { lat: 48.862, lon: 2.288, radius_km: 300, label: 'Paris, 1948' }",
+        "caption": "The Universal Declaration of Human Rights says that the will of the people is the basis of government.",
+        "source": "src-un-democracy",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "sites.show { at: [40.75, -73.97, 48.86, 2.35], labels: ['United Nations', Paris] }",
+        "caption": "The United Nations calls democracy a core value and supports it with its work for rights, development and peace.",
+        "source": "src-un-democracy",
         "consequence": true
       }
     ],

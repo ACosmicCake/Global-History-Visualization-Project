@@ -1,11 +1,11 @@
 {
   "id": "1820-age-of-mass-migration",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "movement",
   "title": "The age of mass migration",
   "summary": "Long-distance migration boomed worldwide from the mid-19th century as shipping improved. About 55 million people left Europe between 1850 and 1920, nearly 30 million of them for the United States. Over 29 million Indians and over 19 million Chinese moved to Southeast Asia and lands around the Indian Ocean and South Pacific. Migrations across the globe were broadly comparable in size and timing. The US literacy test of 1917 and quotas from 1921 cut American arrivals sharply.",
@@ -146,23 +146,43 @@
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1846",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Long-distance migration boomed worldwide from the mid-19th century as shipping improved.",
-        "source": "src-nber-abramitzky2016"
+        "span": "1850",
+        "action": "flow.arcs { from: [53.35, -6.26, 53.55, 10, 40.85, 14.27], to: [40.71427, -74.00597], labels: ['New York'] }",
+        "caption": "As shipping improves, more people can go. Between 1850 and 1920 about 55 million people leave Europe, most of them for the United States.",
+        "source": "src-nber-abramitzky2016",
+        "consequence": false
       },
       {
-        "span": "1940",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "About 55 million people left Europe between 1850 and 1920, nearly 30 million of them for the United States.",
+        "span": "1880",
+        "action": "flow.arcs { from: [13.08, 80.27], to: [4, 102, 7, 80, -20.2, 57.5, -29.9, 31], labels: [Malaya, Ceylon, Mauritius, Natal] }",
+        "caption": "Over 29 million Indians move around the Indian Ocean and to Southeast Asia.",
+        "source": "src-mckeown-global",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "flow.arcs { from: [23.1, 113.3], to: [13.75, 100.5, 1.29, 103.85, -6.2, 106.8], labels: [Siam, Singapore, Java] }",
+        "caption": "More than 19 million Chinese go south. The movement in Asia is as large as the one across the Atlantic.",
+        "source": "src-mckeown-global",
+        "consequence": false
+      },
+      {
+        "span": "1921",
+        "action": "pulse { lat: 40.71427, lon: -74.00597, radius_km: 500, label: 'The door closes' }",
+        "caption": "A literacy test in 1917 and quotas from 1921 cut arrivals in the United States sharply.",
         "source": "src-nber-abramitzky2016",
         "consequence": true
       }

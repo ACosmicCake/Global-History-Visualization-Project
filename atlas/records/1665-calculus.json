@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1665-calculus",
@@ -138,30 +138,50 @@
   ],
   "reviewer_note": "Earlier mathematicians prepared the way. The pin marks Woolsthorpe, though Leibniz worked elsewhere.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:20.791Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1665",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Isaac Newton invented calculus in the mid to late 1660s, while at home in Woolsthorpe when plague closed his university.",
-        "source": "src-sep-newton"
+        "action": "marker.pin { at: [52.809167, -0.630556], label: 'Woolsthorpe' }",
+        "caption": "Plague shuts the university at Cambridge. Isaac Newton goes home and thinks about how things change from moment to moment.",
+        "source": "src-sep-newton",
+        "consequence": false
+      },
+      {
+        "span": "1666-10",
+        "action": "pulse { lat: 52.809167, lon: -0.630556, radius_km: 60, label: 'Fluxions' }",
+        "caption": "In October 1666 he writes a tract on what he calls fluxions. He does not publish it.",
+        "source": "src-mactutor-calculus",
+        "consequence": false
       },
       {
         "span": "1675",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "By 1675 Leibniz had settled on the notation still written today.",
+        "action": "marker.pin { at: [48.8534, 2.3488], label: 'Leibniz in Paris' }",
+        "caption": "About ten years later Gottfried Leibniz finds the same method on his own. His notation is the one we still write.",
+        "source": "src-mactutor-calculus",
+        "consequence": false
+      },
+      {
+        "span": "1684",
+        "action": "sites.show { at: [52.809167, -0.630556, 48.8534, 2.3488], labels: [Newton, Leibniz] }",
+        "caption": "Two inventors, one idea. It was Leibniz whose version had more influence.",
         "source": "src-sep-newton",
         "consequence": true
       }

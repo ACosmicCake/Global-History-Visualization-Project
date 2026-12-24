@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-2200-domestication-of-the-horse",
@@ -135,30 +135,43 @@
   ],
   "reviewer_note": "This traces the ancestors of today's horses. Earlier horse use, as at Botai, is a separate question. The pin is a stand-in in the Volga-Don region.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:39:18.884Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "-2200",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "A genetic study traced modern domestic horses to the Volga-Don region, where they were domesticated around 2200 BCE.",
-        "source": "src-nature-librado2021"
+        "action": "marker.pin { at: [48.7138, 44.4976], label: 'Lower Volga and Don' }",
+        "caption": "Herders on the steppe breed horses that are calmer and stronger in the back. The change can still be read in two genes.",
+        "source": "src-nature-librado2021",
+        "consequence": false
       },
       {
-        "span": "-1999",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "From about 2000 BCE these horses spread rapidly across Eurasia alongside spoke-wheeled chariots, and replaced almost all other local horse populations.",
+        "span": "-2000",
+        "action": "flow.arcs { from: [48.7138, 44.4976], to: [39, 35, 50, 15, 47, 100], labels: [Anatolia, Europe, Mongolia] }",
+        "caption": "These horses spread fast across Eurasia, together with chariots on spoked wheels.",
+        "source": "src-cnrs-horses2021",
+        "consequence": false
+      },
+      {
+        "span": "-1500",
+        "action": "pulse { lat: 49, lon: 50, radius_km: 3500, label: 'One family replaces the rest' }",
+        "caption": "Almost all local kinds of horse are replaced. The horses of today descend from these.",
         "source": "src-nature-librado2021",
         "consequence": true
       }

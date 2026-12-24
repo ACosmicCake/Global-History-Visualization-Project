@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1789-rise-of-nationalism",
@@ -138,31 +138,51 @@
   ],
   "reviewer_note": "Earlier national feeling existed, and historians date this differently. The record ends at German unification, though nationalism continues. The pin at Paris marks the 1789 declaration.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:55.746Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1789",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "France's 1789 Declaration of the Rights of Man held that all sovereignty resides essentially in the nation.",
-        "source": "src-yale-avalon-rights"
+        "action": "marker.pin { at: [48.8534, 2.3488], label: 'Paris, 1789' }",
+        "caption": "The French declare that all sovereignty rests in the nation and not in the king.",
+        "source": "src-yale-avalon-rights",
+        "consequence": false
+      },
+      {
+        "span": "1811",
+        "action": "polity.show { names: [First French Empire], as_of: 1811, label: 'French Empire', keep: 0 }",
+        "caption": "The wars of the Revolution spread the new idea of a nation across Europe.",
+        "source": "src-openstax-wh2-nationalism",
+        "consequence": false
+      },
+      {
+        "span": "1860",
+        "action": "polity.show { names: [German Confederation, Kingdom of Sardinia], as_of: 1860, keep: 0 }",
+        "caption": "People begin to feel that they belong to a nation more than to a dynasty or a city.",
+        "source": "src-openstax-wh2-nationalism",
+        "consequence": false
       },
       {
         "span": "1871",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "As a consequence of the French Revolution and its wars, the idea of a nation began to give people a sense of belonging.",
-        "source": "src-yale-avalon-rights",
+        "action": "polity.show { names: [German Empire, Kingdom of Italy], as_of: 1871, keep: 0 }",
+        "caption": "By 1871 Germany and Italy are each united as one state.",
+        "source": "src-openstax-wh2-nationalism",
         "consequence": true
       }
     ],

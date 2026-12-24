@@ -1,7 +1,7 @@
 {
   "id": "-360000000-origin-of-seed-plants",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -85,21 +85,28 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 24,
     "beats": [
       {
-        "span": "c. 365 million years ago",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Early seed plants such as Elkinsia polymorpha evolve cupulate ovules along coastal wetlands of Laurussia.",
+        "span": "c. 375 million years ago",
+        "action": "region.fill { lat: 38.9214, lon: -79.8508, radius_km: 900, label: 'Plants with spores' }",
+        "caption": "Land plants spread by spores, as mosses and ferns still do, and many places are closed to them.",
         "source": "src-nature-seeds",
         "consequence": false
       },
       {
-        "span": "c. 359 million years ago",
-        "action": "pulse { radius_km: 1000 }",
-        "caption": "Seed-bearing plants spread across continental interiors, initiating the global diversification of gymnosperms.",
+        "span": "c. 365 million years ago",
+        "action": "marker.pin { at: [38.9214, -79.8508], label: 'Elkinsia, West Virginia' }",
+        "caption": "In swamps on a coastal plain Elkinsia bears its seeds in small branching cups. They are the oldest seeds known.",
+        "source": "src-nature-seeds",
+        "consequence": false
+      },
+      {
+        "span": "c. 345 million years ago",
+        "action": "pulse { lat: 38.9214, lon: -79.8508, radius_km: 3000, label: 'Forests of seed plants' }",
+        "caption": "Seeds can wait and travel. Great forests of seed plants spread over much of the Earth.",
         "source": "src-wv-encyclopedia",
         "consequence": true
       }
@@ -160,13 +167,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: the 365-359 Ma figures were not on the opened pages, so the record uses the stage name and the WV Encyclopedia's 345 Ma; pin moved from an unusable GeoNames postal page to Elkins (Wikidata). Coal-swamp and fertilisation-without-water claims dropped. Flowering-plants link made related.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:18.173Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

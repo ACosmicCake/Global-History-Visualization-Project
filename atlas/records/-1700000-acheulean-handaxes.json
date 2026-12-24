@@ -1,11 +1,11 @@
 {
   "id": "-1700000-acheulean-handaxes",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "kind": "process",
   "title": "The Acheulean handaxe tradition",
   "summary": "By about 1.76 million years ago, early humans in East Africa were striking very large flakes and shaping them into handaxes, the mark of the Acheulean toolkit. The earliest dated sites include Kokiselei in Kenya and Konso in Ethiopia, at about 1.75 million years ago. The technology appeared when Homo ergaster or erectus did, and handaxes later turned up in Europe and India. In different places the tradition ended between about 400,000 and 250,000 years ago.",
@@ -167,23 +167,43 @@
       "date": "2026-11-11",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-1760000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "76 million years ago, early humans in East Africa were striking very large flakes and shaping them into handaxes, the mark of the Acheulean toolkit.",
-        "source": "src-si-tools"
+        "span": "c. 1.76 million years ago",
+        "action": "marker.pin { at: [3.9803, 35.8663], label: 'Kokiselei, Kenya' }",
+        "caption": "Beside Lake Turkana somebody strikes a very large flake and shapes it on both sides into a handaxe.",
+        "source": "src-si-tools",
+        "consequence": false
       },
       {
-        "span": "-250000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In different places the tradition ended between about 400,000 and 250,000 years ago.",
+        "span": "c. 1.75 million years ago",
+        "action": "flow.arcs { from: [3.9803, 35.8663], to: [5.3, 37.4], labels: ['Konso, Ethiopia'], alt: 0.15 }",
+        "caption": "The same tool turns up at Konso. Its makers are probably Homo erectus or a close relative.",
+        "source": "src-plosone-gossa2022",
+        "consequence": false
+      },
+      {
+        "span": "c. 0.8 million years ago",
+        "action": "flow.arcs { from: [3.9803, 35.8663], to: [42, 2, 15, 78], labels: [Europe, India] }",
+        "caption": "In time handaxes appear in Europe and India.",
+        "source": "src-si-tools",
+        "consequence": false
+      },
+      {
+        "span": "c. 0.25 million years ago",
+        "action": "pulse { lat: 3.9803, lon: 35.8663, radius_km: 1500, label: 'A tradition ends' }",
+        "caption": "After a million and a half years the design is given up, between 400,000 and 250,000 years ago, at different times in different places.",
         "source": "src-si-tools",
         "consequence": true
       }
