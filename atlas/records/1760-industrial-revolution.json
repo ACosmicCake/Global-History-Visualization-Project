@@ -1,7 +1,7 @@
 {
   "id": "1760-industrial-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "process",
   "title": "The Industrial Revolution",
@@ -278,14 +278,14 @@
       },
       {
         "span": "1790 / 1830",
-        "action": "flow.arcs { from: 'American South', to: 'Lancashire', label: 'Slave-grown raw cotton trade', weight: heavy }",
+        "action": "arc { from: [32.9715, -89.7348], to: [53.4808, -2.2426] }",
         "caption": "Lancashire cotton mills depend on raw cotton cultivated by enslaved people in the American South, tying British factory wealth directly to chattel slavery.",
         "source": "src-nber-slavery",
         "consequence": true
       },
       {
         "span": "1790 / 1810",
-        "action": "path.trace { from: [53.0, -1.5], to: [41.8787, -71.3826], label: 'Slater brings Arkwright designs to America' }",
+        "action": "arc { from: [53.0, -1.5], to: [41.8787, -71.3826] }",
         "caption": "Samuel Slater carries British textile machinery designs from memory to Pawtucket, Rhode Island in 1790, launching American mechanized cotton spinning.",
         "source": "src-nps-slater",
         "consequence": false
@@ -298,17 +298,17 @@
         "consequence": false
       },
       {
-        "span": "1833",
-        "action": "layer.inspect { law: '1833 Factory Act', inspectors: 4 }",
-        "caption": "Parliament passes the 1833 Factory Act, barring children under nine from textile mills, mandating two hours of schooling daily, and appointing four factory inspectors.",
-        "source": "src-nationalarchives-factoryact",
+        "span": "1830 / 1850",
+        "action": "arc { from: [53.4808, -2.2426], to: [50.5986, 5.5025, 51.4556, 7.0116, 41.8787, -71.3826] }",
+        "caption": "Machines and railways spread across western Europe and North America, opening the Great Divergence in wealth with the rest of the world.",
+        "source": "src-parthasarathi-pomeranz2018",
         "consequence": true
       },
       {
-        "span": "1830 / 1850",
-        "action": "divergence.graph { metric: 'global industrial output', gap: expanding }",
-        "caption": "Mechanization and railway networks spread across western Europe and North America, cementing the Great Divergence in wealth between industrialized nations and the rest of the world.",
-        "source": "src-parthasarathi-pomeranz2018",
+        "span": "1833",
+        "action": "pulse { lat: 51.4994, lon: -0.1245, radius_km: 10 }",
+        "caption": "Parliament passes the 1833 Factory Act, barring children under nine from textile mills, mandating two hours of schooling daily, and appointing four factory inspectors.",
+        "source": "src-nationalarchives-factoryact",
         "consequence": true
       }
     ]
@@ -486,6 +486,20 @@
       "supports": [
         "where",
         "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-osm-ir-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Mississippi&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Mississippi and the Palace of Westminster",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
@@ -682,9 +696,15 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the cotton trade, Slater's voyage and the spread of industry drawn as arcs, beats in date order, captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T02:11:38.566Z"
 }

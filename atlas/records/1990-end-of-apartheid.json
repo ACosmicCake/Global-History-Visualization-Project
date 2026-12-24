@@ -1,7 +1,7 @@
 {
   "id": "1990-end-of-apartheid",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "process",
   "title": "End of apartheid",
@@ -283,78 +283,78 @@
     "beats": [
       {
         "span": "1948 / 1950",
-        "action": "region.fill { region: south-africa, label: \"Racial classification and separation law\" }",
+        "action": "region.fill { lat: -28.8166, lon: 24.9916, radius_km: 800 }",
         "caption": "After 1948 the National Party government builds apartheid on racial registration (1950) and residential segregation (1950), excluding the Black majority from the vote.",
         "source": "src-saho-apartheid",
         "consequence": false
       },
       {
         "span": "1984 / 1989",
-        "action": "layer.pressure { field: unrest_sanctions_economy }",
+        "action": "region.fill { lat: -26.5603, lon: 27.8625, radius_km: 400 }",
         "caption": "Township revolt, a state of emergency, bank loan withdrawal and token sanctions strain the government through the 1980s.",
         "source": "src-lodge",
         "consequence": false
       },
       {
         "span": "1990-02-02",
-        "action": "marker.pin { place: \"Parliament, Cape Town\", label: \"Unbanning speech\" }",
+        "action": "pulse { lat: -33.9271, lon: 18.419, radius_km: 5 }",
         "caption": "On 2 February 1990 President de Klerk unbans the ANC, PAC, SACP and 58 other organisations and promises the release of political prisoners.",
         "source": "src-trc-v2",
         "consequence": false
       },
       {
         "span": "1990-02-11",
-        "action": "marker.pin { place: \"Victor Verster Prison, Paarl\", label: \"Mandela walks free\" }",
+        "action": "arc { from: [-33.8392, 18.997], to: [-33.9271, 18.419] }",
         "caption": "Nelson Mandela leaves Victor Verster Prison on 11 February 1990 after about 27 years in jail.",
         "source": "src-nmf",
         "consequence": false
       },
       {
         "span": "1990-03 / 1990-09",
-        "action": "points.pulse { sites: [\"Sebokeng\"], note: \"17 killed, 447 injured, March 1990\" }",
+        "action": "pulse { lat: -26.5603, lon: 27.8625, radius_km: 15 }",
         "caption": "Violence begins within weeks: police fire on a crowd of 50,000 at Sebokeng, killing 17, and further massacres follow in the same township.",
         "source": "src-trc-v2",
         "consequence": true
       },
       {
         "span": "1991-12",
-        "action": "marker.pin { label: \"CODESA opens\", note: \"20 parties and organisations\" }",
-        "caption": "CODESA opens in December 1991 with twenty parties and organisations, but collapses over majority rule and regional powers; women are absent from the first negotiating teams.",
+        "action": "pulse { lat: -26.0964, lon: 28.2336, radius_km: 10 }",
+        "caption": "CODESA opens in December 1991 with twenty parties but collapses over majority rule; women are absent from the first negotiating teams.",
         "source": "src-maritz",
         "consequence": false
       },
       {
         "span": "1992-03-17",
-        "action": "chart.bars { yes: 1924186, no: 875619 }",
+        "action": "numbers.counter { lat: -33.9271, lon: 18.419, range: [68.7, 68.7], unit: percent }",
         "caption": "White voters back continued reform by 68.7% in the referendum of 17 March 1992.",
         "source": "src-saho-ref",
         "consequence": false
       },
       {
         "span": "1992-06-17 / 1993-04-10",
-        "action": "points.pulse { sites: [\"Boipatong\", \"Bhisho\", \"Boksburg\"], note: \"talks nearly collapse\" }",
-        "caption": "The Boipatong massacre (at least 45 dead), the Bisho shootings (30 dead) and the murder of Chris Hani push the talks to the brink; each time leaders return to negotiation.",
+        "action": "arc { from: [-26.67, 27.8528], to: [-32.8494, 27.4464] }",
+        "caption": "The Boipatong massacre (at least 45 dead), the Bisho shootings (30 dead) and Chris Hani's murder push the talks to the brink.",
         "source": "src-trc-v2",
         "consequence": true
       },
       {
         "span": "1993-11-18 / 1994-04-27",
-        "action": "marker.pin { place: \"Kempton Park\", label: \"Interim constitution\" }",
-        "caption": "Twenty-six groups agree an interim constitution with a bill of rights, a Constitutional Court and a government of national unity; it takes effect on 27 April 1994.",
+        "action": "pulse { lat: -26.0964, lon: 28.2336, radius_km: 10 }",
+        "caption": "At Kempton Park 26 groups agree an interim constitution with a bill of rights and a Constitutional Court, in force on 27 April 1994.",
         "source": "src-saho-ic",
         "consequence": true
       },
       {
         "span": "1994-04-26 / 1994-04-29",
-        "action": "chart.bars { anc: 62.65, np: 20.39, ifp: 10.54 }",
+        "action": "numbers.counter { lat: -28.8166, lon: 24.9916, range: [252, 252], unit: seats }",
         "caption": "In the first election open to all adults, 19.7 million votes are cast and the ANC wins 252 of 400 seats.",
         "source": "src-saho-elec",
         "consequence": true
       },
       {
         "span": "1994-05-10",
-        "action": "marker.pin { label: \"Mandela inaugurated\", note: \"government of national unity\" }",
-        "caption": "Mandela is inaugurated as South Africa's first democratically elected president on 10 May 1994; the amnesty clause of the interim constitution leads to the Truth and Reconciliation Commission.",
+        "action": "pulse { lat: -25.7406, lon: 28.2125, radius_km: 8 }",
+        "caption": "Mandela is inaugurated as the first democratically elected president on 10 May 1994; the interim constitution's amnesty clause leads to the TRC.",
         "source": "src-nmf",
         "consequence": true
       }
@@ -616,6 +616,20 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-osm-sa-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Union%20Buildings&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for South Africa and the Union Buildings, Pretoria",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -870,9 +884,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: every beat placed at its own site (Parliament, Victor Verster, Sebokeng, Kempton Park, Boipatong to Bhisho, the Union Buildings) instead of cycling through the regions; referendum and election shown as counters; captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-apartheid",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:05:58.666Z"
 }

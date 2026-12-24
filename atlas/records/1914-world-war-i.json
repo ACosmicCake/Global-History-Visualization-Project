@@ -1,7 +1,7 @@
 {
   "id": "1914-world-war-i",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "event",
   "title": "World War I",
@@ -303,50 +303,50 @@
       },
       {
         "span": "1914-07-28 / 1914-08-04",
-        "action": "flow.arrows { extent: 'Europe', label: 'July Crisis and general mobilization' }",
+        "action": "arc { from: [48.2084, 16.3725], to: [44.8153, 20.4457] }",
         "caption": "Austria-Hungary declares war on Serbia on 28 July 1914, prompting Russian mobilization and German declarations of war against Russia and France.",
         "source": "src-iwm-key-facts",
         "consequence": false
       },
       {
         "span": "1914-09-06 / 1914-09-12",
-        "action": "region.hatch { region: 'Western Front', label: 'First Battle of the Marne' }",
-        "caption": "Allied forces halt the German advance outside Paris at the First Battle of the Marne, establishing an unbroken line of trenches from the North Sea to Switzerland.",
+        "action": "region.fill { lat: 48.9583, lon: 2.8774, radius_km: 120 }",
+        "caption": "The Allies halt the German advance outside Paris at the Marne; trenches soon run unbroken from the North Sea to Switzerland.",
         "source": "src-unesco-1567",
         "consequence": false
       },
       {
         "span": "1914-10-31 / 1918-11-25",
-        "action": "flow.arcs { from: 'India and Africa', to: 'Western Front and Middle East', label: 'Colonial troop deployments' }",
+        "action": "arc { from: [19.055, 72.8692], to: [49.16014, 5.3876, 30.4952, 47.8091, -5.069, 39.099] }",
         "caption": "Over 1.5 million Indian Army personnel and hundreds of thousands of African soldiers and carriers are deployed across European, African, and Middle Eastern fronts.",
         "source": "src-iwm-india",
         "consequence": false
       },
       {
         "span": "1916-02-21 / 1916-11-18",
-        "action": "points.pulse { sites: ['Verdun', 'Somme'], label: 'Battles of attrition' }",
+        "action": "region.fill { lat: 49.16014, lon: 5.3876, radius_km: 250 }",
         "caption": "Prolonged attritional battles at Verdun and the Somme inflict massive casualties, including over 57,000 British casualties on 1 July 1916 alone.",
         "source": "src-ushmm-ww1",
         "consequence": false
       },
       {
         "span": "1917-04-06 / 1918-03-03",
-        "action": "flow.shift { entering: 'United States', exiting: 'Russia', label: 'Strategic realignment' }",
+        "action": "arc { from: [38.8951, -77.0364], to: [49.16014, 5.3876] }",
         "caption": "The United States declares war on Germany in April 1917, while revolutionary turmoil in Russia leads to the separate Treaty of Brest-Litovsk in March 1918.",
         "source": "src-ushmm-ww1",
         "consequence": false
       },
       {
         "span": "1918-11-11T11:00:00Z / +0s",
-        "action": "marker.pulse { at: [49.41794, 2.82606], label: 'Armistice of Compiègne' }",
-        "caption": "Fighting ceases on the Western Front at 11:00 a.m. on 11 November 1918 as Germany signs the Armistice at Compiègne, precipitating the fall of the German Empire and the end of active military combat.",
+        "action": "pulse { lat: 49.41794, lon: 2.82606, radius_km: 10 }",
+        "caption": "At 11:00 on 11 November 1918, after Germany signs the Armistice at Compiègne, fighting stops on the Western Front.",
         "source": "src-ushmm-ww1",
         "consequence": true
       },
       {
         "span": "1919-06-28 / +0d",
-        "action": "region.dissolve { empires: ['Austro-Hungarian', 'Ottoman', 'German', 'Russian'], label: 'Treaty of Versailles and imperial collapse' }",
-        "caption": "The Treaty of Versailles is signed on 28 June 1919, imposing reparations and Article 231 war guilt on Germany while four continental empires dissolve into new nation-states.",
+        "action": "pulse { lat: 48.8035, lon: 2.1267, radius_km: 15 }",
+        "caption": "The Treaty of Versailles, 28 June 1919, imposes reparations and war guilt on Germany, as four empires break into new states.",
         "source": "src-avalon-versailles",
         "consequence": true
       }
@@ -535,6 +535,20 @@
         "where.coordinate_sources",
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-ww1-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Vienna&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Vienna, Belgrade, Meaux, Mumbai, Basra, Washington and Versailles",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -717,9 +731,15 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the declarations, troop deployments and US entry drawn as arcs, each beat at its own place, captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T02:11:39.072Z"
 }

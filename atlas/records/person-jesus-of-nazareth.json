@@ -1,7 +1,7 @@
 {
   "id": "person-jesus-of-nazareth",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "person",
   "title": "Jesus of Nazareth",
@@ -249,7 +249,7 @@
       {
         "span": "c. 5 BCE (range about 6-1 BCE)",
         "action": "marker.pin { at: [31.70487, 35.203762], label: 'Bethlehem: birthplace in Matthew and Luke', uncertainty: 'birth year disputed' }",
-        "caption": "The Gospels of Matthew and Luke place his birth in Bethlehem in the reign of Herod the Great; the year is uncertain because Herod's death is dated anywhere from about 5 to 1 BCE.",
+        "caption": "Matthew and Luke place his birth in Bethlehem under Herod the Great; the year is uncertain because Herod's death is dated 5 to 1 BCE.",
         "source": "src-gospels",
         "consequence": false
       },
@@ -262,8 +262,8 @@
       },
       {
         "span": "28-29 CE",
-        "action": "marker.pulse { label: 'Baptism by John in the Jordan', location: 'Jordan valley, site not mapped' }",
-        "caption": "In the fifteenth year of Tiberius, John baptizes in the Jordan region and Jesus, about thirty, is baptized.",
+        "action": "region.fill { lat: 31.856, lon: 35.4598, radius_km: 30 }",
+        "caption": "In the fifteenth year of Tiberius, John baptizes in the Jordan region, and Jesus, about thirty, is baptized. The site is not known.",
         "source": "src-luke3",
         "consequence": false
       },
@@ -275,15 +275,15 @@
         "consequence": false
       },
       {
-        "span": "60s CE",
-        "action": "arcs.flow { from: [31.76904, 35.21633], to: 'Rome', label: 'Christians' }",
-        "caption": "By the 60s CE followers had reached Rome and Nero blamed them for the great fire, so a Roman execution in Judaea had started a movement that crossed the empire.",
+        "span": "64",
+        "action": "arc { from: [31.76904, 35.21633], to: [41.8933, 12.4829] }",
+        "caption": "By 64 CE his followers have reached Rome, and Nero blames them for the great fire: a movement now crossing the empire.",
         "source": "src-tacitus",
         "consequence": true
       },
       {
         "span": "c. 93-116 CE",
-        "action": "text.cite { authors: ['Josephus', 'Tacitus'], note: 'non-Christian mentions of Jesus or his execution' }",
+        "action": "pulse { lat: 41.8933, lon: 12.4829, radius_km: 20 }",
         "caption": "Within about two generations, a Jewish historian and a Roman historian mention him or his execution, which is why historians treat his existence as settled.",
         "source": "src-tacitus",
         "consequence": true
@@ -523,6 +523,20 @@
         "where.geometry",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-jesus-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Jericho%2C%20West%20Bank&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Jericho and Rome",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "probable",
@@ -672,9 +686,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: the baptism shown as an area in the lower Jordan valley (site unknown), the spread to Rome drawn as an arc dated 64 CE (Tacitus), captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:45.340Z"
 }

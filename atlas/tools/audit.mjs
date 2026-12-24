@@ -31,7 +31,7 @@ function effect(name, params, wp, sceneHere) {
   if (/region|fill|area|front/.test(name)) return 'region';
   return 'pulse';
 }
-const PLAIN = /^(pulse|caption(\.only)?|camera\.\w+|marker\.pin|pin\.pulse|points?\.pulse|label\.\w+|layer\.\w+)$/;   // verbs that mean a pulse or a caption anyway
+const PLAIN = /^(pulse|marker\.pulse|caption(\.only)?|camera\.\w+|marker\.pin|pin\.pulse|points?\.pulse|label\.\w+|layer\.\w+)$/;   // verbs that mean a pulse or a caption anyway
 const recs = allRecords(), byId = new Map(recs.map(r => [r.id, r])), queue = new Map((readJSON('queue.json', { items: [] }).items || []).map(q => [q.id, q]));
 const only = opt('--ids') ? new Set(opt('--ids').split(',')) : null;
 const issues = [];      // { id, level: 'fix'|'check', area, msg }
@@ -82,6 +82,8 @@ for (const r of recs) {
     if (ef !== 'pulse') rich.add(ef);
     const ownPlace = Number.isFinite(params.lat) && Number.isFinite(params.lon) || isPt(params.at) || isPt(params.anchor);
     if (ef === 'pulse' && !PLAIN.test(name)) add(r.id, full && !ownPlace ? 'fix' : 'check', 'sequence', `${tag}: "${name}" is drawn as a plain pulse${ownPlace ? '' : ' with no place of its own'}`);
+    if (full && (ef === 'pulse' || ef === 'region') && PLAIN.test(name) && !ownPlace && !isPt(params.to) && !wp.length && regions.length)
+      add(r.id, 'fix', 'sequence', `${tag}: no place of its own, so the player puts it at region ${(i % regions.length) + 1} by turn, not where it happened`);
     if (/path|trace|route|march|voyage|migrat/.test(name) && ef === 'pulse' && wp.length < 2) add(r.id, 'fix', 'sequence', `${tag}: ${name} but the record has fewer than 2 waypoints, so it plays as a pulse`);
     if (ef === 'path' && Number.isFinite(params.stop) && (params.stop < 0 || params.stop >= wp.length)) add(r.id, 'fix', 'sequence', `${tag}: path.trace stop ${params.stop} is past the route's last stop (${wp.length - 1}; route-shape "via" points are not counted)`);
     if (ef === 'path' && Number.isFinite(params.stop) && params.stop <= lastStop) add(r.id, 'check', 'sequence', `${tag}: path.trace stop ${params.stop} does not move the route on`);
