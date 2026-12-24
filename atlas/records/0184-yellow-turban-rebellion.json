@@ -1,7 +1,7 @@
 {
   "id": "0184-yellow-turban-rebellion",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Least sure of location: the uprising was spread over several provinces; EBSCO names Henan and Shandong, while Zhang Jue's base is usually placed in Hebei, which the opened sources did not state. End year varies by source.",
   "author": "historian-agent:o-s4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:40:34.502Z",
   "changelog": [
     {
@@ -148,6 +148,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0184",
+        "action": "sites.show { at: [33.9, 113.5, 36.4, 118.4], labels: ['Henan', 'Shandong'], style: seat }",
+        "caption": "Taxes are high and people are hungry. The healer Zhang Jue leads a rising. His followers wear yellow headscarves.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "0185",
+        "action": "flow.arcs { from: [34.67, 112.44], to: [33.9, 113.5, 36.4, 118.4], labels: ['Han generals', ''] }",
+        "caption": "Generals of the Han put down the main revolt, but groups of rebels fight on for years.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "0220",
+        "action": "pulse { lat: 34, lon: 112, radius_km: 900, label: 'Three Kingdoms' }",
+        "caption": "The generals grow strong at home. This helps to break China into three kingdoms.",
+        "source": "src-whe",
+        "consequence": true
+      }
+    ]
+  }
 }

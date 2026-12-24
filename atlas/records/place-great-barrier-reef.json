@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s30",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "place-great-barrier-reef",
@@ -119,5 +124,33 @@
     }
   ],
   "reviewer_note": "Dates mix geological and heritage time: the half-million-year figure is for the oldest northern part, the 15,000-year figure for reef growth on the shelf. The pin is the UNESCO reference point; the property is about 348,000 km2 across 14 degrees of latitude.",
-  "published_at": "2026-10-22T08:21:39.025Z"
+  "published_at": "2026-10-22T08:21:39.025Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 500,000 years ago",
+        "action": "marker.pin { at: [-10.5, 144], label: 'The northern part' }",
+        "caption": "Off the coast of Queensland corals begin to build a reef.",
+        "source": "src-gbrmpa-reef",
+        "consequence": false
+      },
+      {
+        "span": "13000 BCE",
+        "action": "route.draw { points: [-11, 144, -14.5, 145.6, -18.3, 147.7, -21, 151.5, -24, 152.5], labels: ['', '', 'Great Barrier Reef', '', ''] }",
+        "caption": "Over the last 15,000 years reefs have grown along the continental shelf.",
+        "source": "src-unesco-gbr",
+        "consequence": false
+      },
+      {
+        "span": "1981",
+        "action": "chart.bars { labels: ['Reefs', 'Islands'], values: [3000, 1050], unit: number (about), lat: -18.3, lon: 147.7 }",
+        "caption": "It becomes a World Heritage site in 1981, the largest system of coral reefs on Earth.",
+        "source": "src-gbrmpa-reef",
+        "consequence": true
+      }
+    ]
+  }
 }

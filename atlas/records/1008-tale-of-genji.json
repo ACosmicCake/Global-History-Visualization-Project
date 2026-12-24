@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1008-tale-of-genji",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Completion date varies by source (c. 1012 vs c. 1020); 1008 rests on the diary reference. Pin is a Kyoto city proxy; no page names the writing site.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:41:12.433Z",
   "changelog": [
     {
@@ -148,6 +148,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1005",
+        "action": "marker.pin { at: [35.02107, 135.75385], label: 'Kyoto' }",
+        "caption": "At the court of the empress Shoshi Murasaki Shikibu writes a long story about life among nobles.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1008",
+        "action": "pulse { lat: 35.02, lon: 135.75, radius_km: 20, label: 'Read at court' }",
+        "caption": "In 1008 her diary shows that people at court are already reading it.",
+        "source": "src-aas",
+        "consequence": false
+      },
+      {
+        "span": "1020",
+        "action": "pulse { lat: 35.02, lon: 135.75, radius_km: 700, label: 'The oldest novel of Japan' }",
+        "caption": "It is finished between about 1012 and 1020. It is regarded as the oldest novel of Japan.",
+        "source": "src-whe",
+        "consequence": true
+      }
+    ]
+  }
 }

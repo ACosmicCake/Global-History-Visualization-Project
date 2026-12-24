@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1906-persian-constitutional-revolution",
@@ -125,22 +125,37 @@
   ],
   "reviewer_note": "Least sure of the decree date: sources disagree between 5 August and December 1906.",
   "author": "historian-agent:o-s101",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1906",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "In 1906 Mozafar o-Din Shah of Persia, forced by opposition to corruption and foreign manipulation, issued a decree for a constitution and an elected parliament, the Majlis; Belgium's…",
-        "source": "src-iranchamber"
+        "action": "marker.pin { at: [35.6889, 51.3897], label: 'Tehran' }",
+        "caption": "People protest against corruption and foreign influence. The shah has to allow a constitution and a parliament.",
+        "source": "src-iranchamber",
+        "consequence": false
       },
       {
-        "span": "1911",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "On 24 June 1908 the shah placed the Majlis under siege and bombarded it, and the struggle continued until the second Majlis ended in December 1911.",
+        "span": "1906-12",
+        "action": "flow.arcs { from: [50.85, 4.35], to: [35.69, 51.39], labels: ['A Belgian model'] }",
+        "caption": "The new Fundamental Law follows the constitution of Belgium.",
+        "source": "src-iranchamber",
+        "consequence": false
+      },
+      {
+        "span": "1908-06-24",
+        "action": "pulse { lat: 35.69, lon: 51.39, radius_km: 10, label: 'Parliament shelled' }",
+        "caption": "In June 1908 the shah has the parliament, the Majlis, surrounded and bombarded.",
+        "source": "src-iranchamber",
+        "consequence": false
+      },
+      {
+        "span": "1911-12",
+        "action": "pulse { lat: 33, lon: 53, radius_km: 900, label: 'The second Majlis' }",
+        "caption": "The struggle goes on until the second Majlis comes to an end in December 1911.",
         "source": "src-iranchamber",
         "consequence": true
       }
@@ -158,6 +173,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

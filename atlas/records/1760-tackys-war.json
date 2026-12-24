@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1760-tackys-war",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Least sure of casualty figures: Our History says 400 to 500 enslaved people killed, the Understanding Slavery Initiative says about 400 executed and about 600 sent to the Bay of Honduras; the summary keeps only \"hundreds\". Frontier plantation has no gazetteer coordinates, so the pin is Port Maria. BlackPast and FutureLearn pages were blocked.",
   "author": "historian-agent:o-s56",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:05:16.096Z",
   "changelog": [
     {
@@ -143,23 +143,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1760",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On Easter Monday 1760 (one source says the next day), enslaved Akan people led by Tacky rose at Frontier plantation in St Mary parish, Jamaica, and seized arms…",
-        "source": "src-ourhistory-tacky"
+        "span": "1760-04-07",
+        "action": "marker.pin { at: [18.3732, -76.8938], label: 'Port Maria' }",
+        "caption": "Enslaved Akan people led by Tacky rise in the parish of St Mary. They take weapons from Fort Haldane.",
+        "source": "src-ourhistory-tacky",
+        "consequence": false
+      },
+      {
+        "span": "1760-05",
+        "action": "region.fill { lat: 18.15, lon: -77.3, radius_km: 80, label: 'Jamaica' }",
+        "caption": "Revolts spread to other parishes.",
+        "source": "src-ourhistory-tacky",
+        "consequence": false
       },
       {
         "span": "1761",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Revolts spread to other parishes.",
+        "action": "pulse { lat: 18.2, lon: -77.2, radius_km: 100, label: 'Put down' }",
+        "caption": "Troops and Maroons crush them, and Tacky is killed. Hundreds of rebels die or are sent away.",
         "source": "src-ourhistory-tacky",
         "consequence": true
       }

@@ -1,7 +1,7 @@
 {
   "id": "1916-07-01-battle-of-the-somme",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Total casualty figures differ by publisher (British Empire 420,000; French 200,000 or 204,000; German at least 450,000 or possibly 670,000), so only first-day figures are in the summary. Pin is Thiepval, chosen as a place on the front; the sources name no centre point.",
   "author": "historian-agent:o-s50",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:40:17.325Z",
   "changelog": [
     {
@@ -136,23 +136,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1916-07-01",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The British and French offensive on the Somme in northern France opened on 1 July 1916 on a front of about 25 miles and was shut down by…",
-        "source": "src-nam-somme"
+        "action": "marker.pin { at: [50.0542, 2.6889], label: 'The Somme' }",
+        "caption": "The British and French attack in northern France on a front of about 25 miles.",
+        "source": "src-nam-somme",
+        "consequence": false
       },
       {
-        "span": "1916",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The British Army lost 57,000 men on the first day, or 57,470 including missing with 19,240 killed per Military History Matters.",
+        "span": "1916-07-01",
+        "action": "numbers.counter { value: 57000, unit: British losses on the first day, about, lat: 50.05, lon: 2.69 }",
+        "caption": "More than 19,000 of these men are dead.",
+        "source": "src-mhm-somme",
+        "consequence": false
+      },
+      {
+        "span": "1916-11-18",
+        "action": "pulse { lat: 50.05, lon: 2.72, radius_km: 20, label: 'No breakthrough' }",
+        "caption": "Haig stops the offensive on 18 November. It has not broken through.",
         "source": "src-nam-somme",
         "consequence": true
       }

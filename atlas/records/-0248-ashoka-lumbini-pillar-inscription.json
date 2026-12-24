@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0248-ashoka-lumbini-pillar-inscription",
@@ -146,7 +146,7 @@
   ],
   "reviewer_note": "Absolute year (249 BCE) is World History Encyclopedia's conversion of 'twenty years'. Discoverer: NTU page credits Dr. Fuhrer (1 Dec 1896); World History Encyclopedia credits Khadga Shumsher Rana. Pillar coordinates use GeoNames Lumbini (populated place); UNESCO page could not be opened (403).",
   "author": "historian-agent:o-s31",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:35:54.037Z",
   "changelog": [
     {
@@ -158,23 +158,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-248",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Twenty years after his anointing, the Mauryan king Ashoka visited Lumbini, worshipped there and had a stone pillar set up recording that the Buddha was born at the…",
-        "source": "src-wh-lumbini"
+        "span": "0248 BCE",
+        "action": "flow.arcs { from: [25.61, 85.14], to: [27.486, 83.277], labels: ['Lumbini'] }",
+        "caption": "Twenty years after he was anointed king, Ashoka travels to Lumbini to worship.",
+        "source": "src-wh-lumbini",
+        "consequence": false
       },
       {
-        "span": "-248",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The inscription also freed Lumbini village from taxes beyond an eighth of its produce.",
+        "span": "0248 BCE",
+        "action": "marker.pin { at: [27.48619, 83.27714], label: 'The pillar' }",
+        "caption": "He puts up a stone pillar. It says that the Buddha was born here.",
+        "source": "src-wh-lumbini",
+        "consequence": false
+      },
+      {
+        "span": "0248 BCE",
+        "action": "pulse { lat: 27.486, lon: 83.277, radius_km: 15, label: 'An eighth of the harvest' }",
+        "caption": "He also frees the village from taxes beyond an eighth of what it grows.",
+        "source": "src-wh-lumbini",
+        "consequence": false
+      },
+      {
+        "span": "1896",
+        "action": "pulse { lat: 27.486, lon: 83.277, radius_km: 900, label: 'Found again' }",
+        "caption": "The pillar is identified in 1896.",
         "source": "src-wh-lumbini",
         "consequence": true
       }

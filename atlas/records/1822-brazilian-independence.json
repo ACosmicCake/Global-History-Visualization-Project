@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1822-brazilian-independence",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Pin is the Wikidata point for the Ipiranga brook; the exact spot of the proclamation is not on the opened pages (the Independence monument is at -23.5795, -46.6103), so uncertainty is 3 km. Alesp page text has damaged accents. The phrase \"Independência ou Morte\" is not used because no opened page establishes it. Sintra page gives the 1825 recognition by King João VI and the Courts.",
   "author": "historian-agent:o-s41",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -139,7 +139,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T10:06:18.008Z"
+  "published_at": "2026-10-22T10:06:18.008Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1822",
+        "action": "flow.arcs { from: [38.72, -9.14], to: [-22.91, -43.2], labels: ['Come back'] }",
+        "caption": "Lisbon orders Prince Pedro to return and obey.",
+        "source": "src-alesp",
+        "consequence": false
+      },
+      {
+        "span": "1822-09-07",
+        "action": "marker.pin { at: [-23.5685, -46.6085], label: 'Ipiranga' }",
+        "caption": "On the bank of a small river near São Paulo he declares Brazil independent.",
+        "source": "src-alesp",
+        "consequence": false
+      },
+      {
+        "span": "1825",
+        "action": "numbers.counter { value: 2, unit: million pounds paid to Portugal, lat: -22.91, lon: -43.2 }",
+        "caption": "Portugal accepts it in 1825. England has helped to make the deal.",
+        "source": "src-sintra",
+        "consequence": true
+      }
+    ]
+  }
 }

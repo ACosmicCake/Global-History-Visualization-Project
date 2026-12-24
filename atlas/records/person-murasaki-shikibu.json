@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-murasaki-shikibu",
@@ -137,7 +137,7 @@
   ],
   "reviewer_note": "Life dates are approximate and the sources conflict (973 vs 978; death after 1013 vs c. 1030; Genji completion given variously). Pin is Kyoto city-level, taken from the Bennington guide, which gives Kyoto as her birth and death place; no opened page names a specific palace site.",
   "author": "historian-agent:o-s56",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:05:15.395Z",
   "changelog": [
     {
@@ -149,6 +149,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0978",
+        "action": "marker.pin { at: [35.01158, 135.76814], label: 'Kyoto' }",
+        "caption": "A girl is born into a noble family of Japan. We do not know her real name.",
+        "source": "src-whe-murasaki",
+        "consequence": false
+      },
+      {
+        "span": "1005",
+        "action": "pulse { lat: 35.0116, lon: 135.768, radius_km: 5, label: 'At court' }",
+        "caption": "About 1005 Fujiwara no Michinaga brings her to court to serve his daughter, the empress Shoshi.",
+        "source": "src-whe-murasaki",
+        "consequence": false
+      },
+      {
+        "span": "1008",
+        "action": "pulse { lat: 35.01, lon: 135.77, radius_km: 60, label: 'The Tale of Genji' }",
+        "caption": "She writes The Tale of Genji, one of the first novels in the world, and a diary.",
+        "source": "src-gac-murasaki",
+        "consequence": false
+      },
+      {
+        "span": "1013",
+        "action": "pulse { lat: 35.01, lon: 135.77, radius_km: 700, label: 'Lady Murasaki' }",
+        "caption": "After 1013 her traces fade. Some date her death as late as about 1030.",
+        "source": "src-benn-murasaki",
+        "consequence": true
+      }
+    ]
+  }
 }

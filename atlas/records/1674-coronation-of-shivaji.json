@@ -1,7 +1,7 @@
 {
   "id": "1674-coronation-of-shivaji",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -114,7 +114,7 @@
   "reviewer_note": "Accounts differ in detail: EBSCO describes a traditional Hindu coronation with some eleven thousand Brahmans and renders chhatrapati as lord of the universe; Encyclopedia.com renders it lord of the umbrella. Those details are attributed in sources, not asserted in the summary. EBSCO does not name Raigad (it names Rajgarh as his capital at death); Encyclopedia.com names Raigad. No day appears on the opened pages, so only the year is recorded. Wider assessments of Shivaji differ and are not characterised.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:14.004Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1674",
+        "action": "marker.pin { at: [18.23535, 73.44546], label: 'Raigad' }",
+        "caption": "In his mountain fortress the Maratha leader Shivaji has himself crowned king.",
+        "source": "src-enc-shivaji",
+        "consequence": false
+      },
+      {
+        "span": "1674",
+        "action": "flow.arcs { from: [25.32, 83.01], to: [18.235, 73.445], labels: ['Gaga Bhatt'] }",
+        "caption": "Gaga Bhatt, a scholar from Varanasi, leads the ceremony.",
+        "source": "src-enc-shivaji",
+        "consequence": false
+      },
+      {
+        "span": "1674",
+        "action": "pulse { lat: 18.8, lon: 74.5, radius_km: 300, label: 'A new era' }",
+        "caption": "Shivaji proclaims a new era and has a gold coin struck. But not all of Maharashtra is his.",
+        "source": "src-ebsco-sivaji",
+        "consequence": true
+      }
+    ]
+  }
 }

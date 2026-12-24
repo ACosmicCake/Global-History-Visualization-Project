@@ -1,7 +1,7 @@
 {
   "id": "1938-11-09-kristallnacht",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Pin is Berlin only as a representative site (USHMM captions show Jewish shops destroyed in central Berlin on 10 November 1938); the event was nationwide, hence 600 km uncertainty. USHMM gives \"hundreds\" dead and \"tens of thousands\" arrested with about 26,000 imprisoned; other synagogue counts from search leads differ and are not used.",
   "author": "historian-agent:o-s43",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:16:56.118Z",
   "changelog": [
     {
@@ -140,23 +140,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1938",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "On 9-10 November 1938, Nazis attacked Jews across Germany, Austria and the Sudetenland, using the Paris shooting of diplomat Ernst vom Rath by Herschel Grynszpan as pretext.",
-        "source": "src-ushmm-kristallnacht"
+        "span": "1938-11",
+        "action": "marker.pin { at: [48.8566, 2.3522], label: 'Paris' }",
+        "caption": "In Paris Herschel Grynszpan shoots the German diplomat Ernst vom Rath. The Nazis use it as a pretext.",
+        "source": "src-ushmm-kristallnacht",
+        "consequence": false
       },
       {
-        "span": "1938",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "More than 1,400 synagogues were burned or destroyed, thousands of Jewish businesses and homes were vandalised, hundreds of Jews died, and about 26,000 Jewish men were imprisoned in…",
+        "span": "1938-11-09",
+        "action": "pulse { lat: 50.5, lon: 13, radius_km: 600, label: 'Germany, Austria, Sudetenland' }",
+        "caption": "On the night of 9 November they attack Jews across the country. More than 1,400 synagogues are burned or destroyed.",
+        "source": "src-ushmm-kristallnacht",
+        "consequence": false
+      },
+      {
+        "span": "1938-11-10",
+        "action": "sites.show { at: [48.27, 11.47, 51.02, 11.25, 52.77, 13.26], labels: ['Dachau', 'Buchenwald', 'Sachsenhausen'] }",
+        "caption": "About 26,000 Jewish men are taken to concentration camps. Hundreds of Jews die.",
+        "source": "src-ushmm-kristallnacht",
+        "consequence": false
+      },
+      {
+        "span": "1938-11-12",
+        "action": "pulse { lat: 52.52, lon: 13.38, radius_km: 300, label: 'Fined' }",
+        "caption": "The Jews themselves are made to pay a fine of a billion Reichsmark.",
         "source": "src-ushmm-kristallnacht",
         "consequence": true
       }

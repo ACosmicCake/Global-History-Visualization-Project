@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-dogen",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Least sure of: the death year (1253 in the Oxford entry vs the 1200–54 range in the SEP) and the historical province name, which no opened page confirmed. The pin is the temple Dogen founded, a proxy for the person. Coordinates come from a Japan Travel page; the spotcheck tool could not reproduce that page's coordinate string, so re-verify before publishing. Wikidata could not be opened.",
   "author": "historian-agent:claude-api-haiku-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -146,7 +146,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:55:46.916Z"
+  "published_at": "2026-10-22T19:55:46.916Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1200",
+        "action": "pulse { lat: 35.5, lon: 136, radius_km: 300, label: 'Dogen' }",
+        "caption": "Dogen is born in Japan in 1200.",
+        "source": "src-oxford",
+        "consequence": false
+      },
+      {
+        "span": "1223",
+        "action": "flow.arcs { from: [35, 135.8], to: [29.8, 121.7], labels: ['Study in China'] }",
+        "caption": "He goes to China to study Zen and comes back in 1227.",
+        "source": "src-sep",
+        "consequence": false
+      },
+      {
+        "span": "1244",
+        "action": "marker.pin { at: [36.05659, 136.35688], label: 'Eihei-ji' }",
+        "caption": "In 1244 he founds the temple Eihei-ji. Here he teaches just sitting, shikantaza.",
+        "source": "src-eiheiji",
+        "consequence": false
+      },
+      {
+        "span": "1253",
+        "action": "pulse { lat: 36.06, lon: 136.36, radius_km: 600, label: 'Soto Zen' }",
+        "caption": "He dies in 1253. Eihei-ji is still a head temple of his school.",
+        "source": "src-japantravel",
+        "consequence": true
+      }
+    ]
+  }
 }

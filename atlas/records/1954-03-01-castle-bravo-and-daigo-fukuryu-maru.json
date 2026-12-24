@@ -1,7 +1,7 @@
 {
   "id": "1954-03-01-castle-bravo-and-daigo-fukuryu-maru",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -127,23 +127,38 @@
   ],
   "reviewer_note": "Detonation took place on 1 March 1954 on an artificial island off Namu Island, Bikini Atoll; coordinates anchor to Bikini Lagoon via GeoNames 2080854.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1954-03-01",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 1 March 1954, the United States detonated Castle Bravo at Bikini Atoll in the Marshall Islands, producing a 15-megaton yield that exceeded theoretical predictions by more than…",
-        "source": "src-ahf-castle-bravo"
+        "action": "marker.pin { at: [11.5833, 165.3887], label: 'Bikini Atoll' }",
+        "caption": "The United States tests a hydrogen bomb, Castle Bravo, on Bikini.",
+        "source": "src-ahf-castle-bravo",
+        "consequence": false
       },
       {
-        "span": "1954",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The resulting radiation sickness and death provoked fierce international outrage, catalyzing Japan's Gensuikyo ban-the-bomb movement and accelerating global mobilization against nuclear testing.",
+        "span": "1954-03-01",
+        "action": "numbers.counter { value: 15, unit: megatons, lat: 11.58, lon: 165.39 }",
+        "caption": "It is more than twice as strong as expected.",
         "source": "src-ahf-castle-bravo",
+        "consequence": false
+      },
+      {
+        "span": "1954-03-01",
+        "action": "flow.arcs { from: [11.58, 165.39], to: [11.32, 166.83, 11.23, 169.85], labels: ['Rongelap', 'Utirik'] }",
+        "caption": "Fallout reaches hundreds of people on other atolls, and the crew of the Japanese fishing boat Lucky Dragon No. 5.",
+        "source": "src-ahf-castle-bravo",
+        "consequence": false
+      },
+      {
+        "span": "1955",
+        "action": "pulse { lat: 36, lon: 138, radius_km: 1000, label: 'Ban the bomb' }",
+        "caption": "People fall ill, and there is anger around the world. In Japan a movement against the bomb grows.",
+        "source": "src-d5f-exhibition",
         "consequence": true
       }
     ],
@@ -160,6 +175,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

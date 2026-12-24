@@ -1,7 +1,7 @@
 {
   "id": "1884-international-meridian-conference",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Sources differ on participation (UCSD: 27 countries; Greenwich Meridian site: 41 delegates from 25 nations), so no count is given. Pin is a city-centre proxy for Washington.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:12.540Z",
   "changelog": [
     {
@@ -147,23 +147,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1884",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Delegates from many countries met in Washington DC in October 1884 to choose a common zero of longitude and basis for time-reckoning.",
-        "source": "src-ucsd"
+        "span": "1884-10",
+        "action": "marker.pin { at: [38.8951, -77.0364], label: 'Washington' }",
+        "caption": "Delegates from many countries meet to agree on where longitude begins.",
+        "source": "src-ucsd",
+        "consequence": false
       },
       {
-        "span": "1884",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Backed by the United States and Britain, a vote placed the prime meridian at Greenwich rather than Paris; the conference also took up a universal day and a…",
+        "span": "1884-10",
+        "action": "sites.show { at: [51.478, 0, 48.836, 2.337], labels: ['Greenwich', 'Paris'] }",
+        "caption": "With support from the United States and Britain, Greenwich wins over Paris.",
+        "source": "src-ucsd",
+        "consequence": false
+      },
+      {
+        "span": "1884-10",
+        "action": "route.draw { points: [85, 0, 51.48, 0, 20, 0, -20, 0, -60, 0], labels: ['', 'Zero longitude', '', '', ''] }",
+        "caption": "Everything is now measured from the line through Greenwich.",
+        "source": "src-ucsd",
+        "consequence": false
+      },
+      {
+        "span": "1884-10",
+        "action": "route.draw { points: [70, 180, 45, 180, 20, 180, -10, 180, -45, 180], labels: ['', '', 'Date line', '', ''] }",
+        "caption": "The delegates also discuss a universal day, and a date line on the far side of the world.",
         "source": "src-ucsd",
         "consequence": true
       }

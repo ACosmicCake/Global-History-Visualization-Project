@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1847-semmelweis-handwashing",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "One review gives 18.27% for 1847 and 1.27% for 1848. Those may not be full-year figures, so the summary leaves out the year labels and rounds them. No exact day in 1847 was confirmed.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:51:37.878Z",
   "changelog": [
     {
@@ -141,23 +141,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1847",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1847 at Vienna General Hospital, the Hungarian physician Ignaz Semmelweis concluded that cadaverous particles on doctors' hands from the morgue were causing deadly fever in mothers at…",
-        "source": "src-tariq2024-pmc"
+        "action": "marker.pin { at: [48.216, 16.3513], label: 'Vienna General Hospital' }",
+        "caption": "Many mothers die of fever here. Ignaz Semmelweis sees that doctors come to them straight from the morgue.",
+        "source": "src-tariq2024-pmc",
+        "consequence": false
       },
       {
         "span": "1847",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Reported mortality fell from about 18% to under 2%.",
+        "action": "pulse { lat: 48.216, lon: 16.351, radius_km: 3, label: 'Chlorinated lime' }",
+        "caption": "He makes everyone wash their hands in chlorinated lime.",
+        "source": "src-tariq2024-pmc",
+        "consequence": false
+      },
+      {
+        "span": "1848",
+        "action": "chart.bars { labels: ['Before', 'After'], values: [18, 2], unit: % of mothers die (about), lat: 48.2, lon: 16.35 }",
+        "caption": "Deaths fall from about 18 per cent to under 2.",
+        "source": "src-tariq2024-pmc",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 48.2, lon: 16.35, radius_km: 3000, label: 'Hand hygiene' }",
+        "caption": "Today he is called the father of hand hygiene.",
         "source": "src-tariq2024-pmc",
         "consequence": true
       }

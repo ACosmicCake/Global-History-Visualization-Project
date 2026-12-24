@@ -1,7 +1,7 @@
 {
   "id": "1830-underground-railroad",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "movement",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: 'tens of thousands' freed corrected to the VCU wording (thousands freed, tens of thousands more given hope); 'immense political pressure' replaced with the VCU and NPS wording. Dates widened to the VCU span 1820-1861. Pin is a proxy for a network with no single location.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T01:44:56.940Z",
   "changelog": [
     {
@@ -147,23 +147,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1820",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The term Underground Railroad was in use by the 1830s for a network of dozens of secret routes and safe houses leading from the slaveholding states to free…",
-        "source": "src-nps-running-away"
+        "span": "1830",
+        "action": "flow.arcs { from: [38, -84.5, 37.5, -77.4, 39, -76.6], to: [39.95, -75.16], labels: ['Free states'] }",
+        "caption": "People escape from slavery in the South along secret routes and from one safe house to the next.",
+        "source": "src-nps-running-away",
+        "consequence": false
+      },
+      {
+        "span": "1840",
+        "action": "marker.pin { at: [39.9524, -75.1636], label: 'Philadelphia' }",
+        "caption": "Other enslaved people and free Black people help them more often than white allies do.",
+        "source": "src-nps-running-away",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "flow.arcs { from: [39.1, -84.5, 42.33, -83.05, 42.89, -78.88], to: [43.65, -79.38], labels: ['Canada'] }",
+        "caption": "Many go on to Canada. Thousands become free.",
+        "source": "src-nps-running-away",
+        "consequence": false
       },
       {
         "span": "1861",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It gave freedom to thousands and hope to tens of thousands more, and Northern opposition to slavery it fed helped hasten the Civil War.",
+        "action": "pulse { lat: 39, lon: -79, radius_km: 1300, label: 'Towards civil war' }",
+        "caption": "The cause feeds resistance to slavery in the North and helps to bring on the Civil War.",
         "source": "src-nps-running-away",
         "consequence": true
       }

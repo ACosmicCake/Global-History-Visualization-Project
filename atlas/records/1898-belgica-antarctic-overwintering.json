@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s108",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1898-belgica-antarctic-overwintering",
   "kind": "event",
   "title": "Belgica Antarctic overwintering",
@@ -157,23 +157,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1898-02-28",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Belgian Antarctic Expedition ship Belgica, under Adrien de Gerlache, became trapped in the pack ice of the Bellingshausen Sea near Peter I Island in late February 1898…",
-        "source": "src-rce"
+        "action": "marker.pin { at: [-68.85, -90.5833], label: 'The Belgica' }",
+        "caption": "The Belgian ship Belgica is caught in the ice of the Bellingshausen Sea.",
+        "source": "src-rce",
+        "consequence": false
       },
       {
-        "span": "1899",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Its crew became the first to endure a full Antarctic winter and its long night; Frederick Cook was the physician and met Roald Amundsen during the voyage.",
+        "span": "1898-07",
+        "action": "pulse { lat: -71, lon: -88, radius_km: 500, label: 'The long night' }",
+        "caption": "No crew has ever spent a whole winter in Antarctica. The sun disappears.",
+        "source": "src-rce",
+        "consequence": false
+      },
+      {
+        "span": "1898-08",
+        "action": "pulse { lat: -70.5, lon: -86, radius_km: 250, label: 'Cook and Amundsen' }",
+        "caption": "Frederick Cook is the doctor on board. Roald Amundsen is there too.",
+        "source": "src-rce",
+        "consequence": false
+      },
+      {
+        "span": "1899-03-14",
+        "action": "numbers.counter { value: 13, unit: months in the ice, about, lat: -70.5, lon: -95 }",
+        "caption": "On 14 March 1899 the ship breaks free.",
         "source": "src-rce",
         "consequence": true
       }

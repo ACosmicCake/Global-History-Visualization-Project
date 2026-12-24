@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1066-battle-of-stamford-bridge",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Pin is the modern village centre (proxy); exact battlefield is debated and the 2020 finds are not sourced here. Harold is the king of England in the summary; Historic England and English Heritage are separate bodies but the former hosts a 1995 English Heritage report.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:31.095Z",
   "changelog": [
     {
@@ -125,23 +125,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1066",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 25 September 1066 King Harold of England surprised and defeated an invading Norwegian army under Harald Hardrada and Harold's brother Tostig at Stamford Bridge, on the River…",
-        "source": "src-he-report"
+        "span": "1066-09",
+        "action": "flow.arcs { from: [60.4, 5.3], to: [53.96, -1.08], labels: ['Harald Hardrada'] }",
+        "caption": "King Harald Hardrada of Norway invades England. Tostig, brother of the English king, is with him.",
+        "source": "src-he-report",
+        "consequence": false
       },
       {
-        "span": "1066",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Both leaders were killed, and the Norwegians lost most of their force, but Harold then had to face William of Normandy in the south.",
+        "span": "1066-09-25",
+        "action": "marker.pin { at: [53.9885, -0.9155], label: 'Stamford Bridge' }",
+        "caption": "Harold of England surprises them east of York. Harald and Tostig are both killed.",
+        "source": "src-he-report",
+        "consequence": false
+      },
+      {
+        "span": "1066-10",
+        "action": "flow.arcs { from: [53.99, -0.92], to: [50.91, 0.49], labels: ['William lands'] }",
+        "caption": "The Norwegians lose most of their army. But now Harold must turn south to face William of Normandy.",
         "source": "src-he-report",
         "consequence": true
       }

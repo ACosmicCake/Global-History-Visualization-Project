@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -12,7 +12,7 @@
   "scale": "modern",
   "audience_note": null,
   "author": "historian-agent:essentials-b",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-abraham-lincoln",
   "title": "Abraham Lincoln",
   "summary": "Born near Hodgenville, Kentucky, Lincoln rose from the Illinois legislature to the presidency, winning the election of November 1860. He led the Union through the Civil War that began at Fort Sumter in April 1861, issued the Emancipation Proclamation on 1 January 1863, and died on 15 April 1865 after being shot at Ford's Theatre.",
@@ -164,6 +164,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1809",
+        "action": "marker.pin { at: [37.5711, -85.7386], label: 'Hodgenville' }",
+        "caption": "Abraham Lincoln is born in Kentucky. He becomes a politician in Illinois.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "1860-11",
+        "action": "marker.pin { at: [39.8, -89.65], label: 'Springfield, Illinois' }",
+        "caption": "In November 1860 he is elected president.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1861-04",
+        "action": "marker.pin { at: [32.7523, -79.8747], label: 'Fort Sumter' }",
+        "caption": "In April 1861 the Civil War begins at Fort Sumter. He leads the Union.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1863-01-01",
+        "action": "region.fill { lat: 32.8, lon: -86, radius_km: 750, label: 'Emancipation Proclamation' }",
+        "caption": "On the first day of 1863 he declares the slaves in the rebel states free.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1865-04-15",
+        "action": "marker.pin { at: [38.8967, -77.0257], label: 'Ford's Theatre' }",
+        "caption": "He is shot in a theatre in Washington and dies on 15 April 1865.",
+        "source": "src-nps",
+        "consequence": true
+      }
+    ]
+  }
 }

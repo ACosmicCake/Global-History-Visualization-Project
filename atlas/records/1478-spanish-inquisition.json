@@ -1,7 +1,7 @@
 {
   "id": "1478-spanish-inquisition",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "organization",
@@ -159,6 +159,46 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1478-11-01",
+        "action": "flow.arcs { from: [41.9, 12.45], to: [37.383, -5.973], labels: ['The pope agrees'] }",
+        "caption": "At the wish of King Ferdinand and Queen Isabella the pope allows a court against heresy in Spain.",
+        "source": "src-newadvent-inquisition",
+        "consequence": false
+      },
+      {
+        "span": "1481",
+        "action": "marker.pin { at: [37.38283, -5.97317], label: 'Seville' }",
+        "caption": "It looks first for converts from Judaism and Islam who may secretly keep their old faith.",
+        "source": "src-gutenberg-lea",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "pulse { lat: 40, lon: -4, radius_km: 600, label: 'A tool of the crown' }",
+        "caption": "It becomes a lasting instrument of the crown.",
+        "source": "src-gutenberg-lea",
+        "consequence": false
+      },
+      {
+        "span": "1834",
+        "action": "pulse { lat: 40, lon: -4, radius_km: 500, label: 'Abolished' }",
+        "caption": "It is finally abolished in 1834.",
+        "source": "src-britannica-inquisition-end",
+        "consequence": true
+      }
+    ]
+  }
 }

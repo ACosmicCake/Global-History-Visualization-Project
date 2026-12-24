@@ -1,7 +1,7 @@
 {
   "id": "-26ka-beringian-standstill",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Least sure of the geographical location of the standstill (whether in central Beringia or across northeast Asia from Cis-Baikal to Hokkaido), and the exact onset date.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:29.762Z",
   "changelog": [
     {
@@ -143,23 +143,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-23050",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Genetic and paleogenomic analyses indicate that ancestral Native Americans separated from East Asian populations roughly 25,000–20,000 years ago and experienced thousands of years of demographic isolation in Beringia…",
-        "source": "src-tamm2007"
+        "span": "23050 BCE",
+        "action": "flow.arcs { from: [55, 115], to: [65.77, -169], labels: ['Towards Beringia'] }",
+        "caption": "The ancestors of Native Americans separate from other people of East Asia, their genes show.",
+        "source": "src-tamm2007",
+        "consequence": false
       },
       {
-        "span": "-13050",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "During this standstill, unique founding mitochondrial and nuclear lineages differentiated, including the newly identified Ancient Beringians, while coalesced glacial ice sheets blocked southward dispersal until late Pleistocene deglaciation…",
+        "span": "20000 BCE",
+        "action": "region.fill { lat: 65.8, lon: -169, radius_km: 900, label: 'Beringia' }",
+        "caption": "For thousands of years they live apart in Beringia, land that joins Asia and America. Ice blocks the way south.",
+        "source": "src-tamm2007",
+        "consequence": false
+      },
+      {
+        "span": "13050 BCE",
+        "action": "flow.arcs { from: [64, -155], to: [47, -123, 50, -112], labels: ['Coast', 'Interior'] }",
+        "caption": "When the ice melts, ways open along the coast and inland. They spread into the Americas.",
         "source": "src-tamm2007",
         "consequence": true
       }

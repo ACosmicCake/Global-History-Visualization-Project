@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-al-aqsa-mosque",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "Construction date is disputed (Abd al-Malik vs al-Walid); Wikidata's 710 not confirmed as a single date. Pin is the UNESCO coordinate for the whole Old City, a proxy; the mosque's own coordinates were not sourced.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-23",
@@ -150,7 +150,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-23T00:41:16.506Z"
+  "published_at": "2026-10-23T00:41:16.506Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0700",
+        "action": "marker.pin { at: [31.77611, 35.23583], label: 'Al-Aqsa' }",
+        "caption": "In Jerusalem the caliph Abd al-Malik and his son al-Walid build a great mosque on the Haram al-Sharif.",
+        "source": "src-archnet",
+        "consequence": false
+      },
+      {
+        "span": "0750",
+        "action": "pulse { lat: 31.776, lon: 35.236, radius_km: 1, label: 'Earthquakes' }",
+        "caption": "Earthquakes damage it, and it is rebuilt again and again.",
+        "source": "src-archnet",
+        "consequence": false
+      },
+      {
+        "span": "1035",
+        "action": "numbers.counter { value: 7, unit: aisles, lat: 31.776, lon: 35.236 }",
+        "caption": "The plan of today, with seven aisles, comes from the time of the Fatimids.",
+        "source": "src-mwnf",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-chulalongkorn",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is Bangkok as a capital proxy. Reign dates from one scholarly article; Chula archive confirms 1905 abolition. Birth/death days not cited.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:28.883Z",
   "changelog": [
     {
@@ -126,6 +126,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1868",
+        "action": "marker.pin { at: [13.75398, 100.50144], label: 'Bangkok' }",
+        "caption": "After the death of his father Mongkut, Chulalongkorn becomes king of Siam. He is 15.",
+        "source": "src-chula",
+        "consequence": false
+      },
+      {
+        "span": "1874",
+        "action": "pulse { lat: 14.5, lon: 101, radius_km: 500, label: 'Reforms' }",
+        "caption": "He centralizes and modernizes the state. In 1874 he begins to end slavery, step by step.",
+        "source": "src-springer",
+        "consequence": false
+      },
+      {
+        "span": "1905",
+        "action": "pulse { lat: 15, lon: 101, radius_km: 600, label: 'Slavery abolished' }",
+        "caption": "In 1905 a law ends it altogether.",
+        "source": "src-springer",
+        "consequence": false
+      },
+      {
+        "span": "1910",
+        "action": "numbers.counter { value: 42, unit: years on the throne, about, lat: 13.75, lon: 100.5 }",
+        "caption": "He reigns until 1910.",
+        "source": "src-chula",
+        "consequence": true
+      }
+    ]
+  }
 }

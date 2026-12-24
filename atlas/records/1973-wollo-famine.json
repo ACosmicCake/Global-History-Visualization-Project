@@ -1,7 +1,7 @@
 {
   "id": "1973-wollo-famine",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "The death toll is contested: 40,000-80,000 (Seaman and Holt, via HRW) against 200,000 (Ethiopian Nutrition Institute, said by HRW to rest on over-pessimistic assumptions); Miller and Holt note the lack of definitive data. The pin is Dessie as a proxy for the province, and HRW names it as provincial capital in the text. Miller and Holt supply the 1973 year, the failed rains and the Wollo setting.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:53.865Z",
   "changelog": [
     {
@@ -133,24 +133,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1972",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Drought and a harvest failure in 1972-73 produced famine in Ethiopia's Wollo province, which killed between 40,000 and 80,000 people according to estimates by Seaman and Holt cited…",
-        "source": "src-hrw-wollo"
+        "action": "marker.pin { at: [11.1226, 39.63498], label: 'Wollo' }",
+        "caption": "The rains fail and so does the harvest in the Ethiopian province of Wollo.",
+        "source": "src-hrw-wollo",
+        "consequence": false
       },
       {
         "span": "1973",
-        "action": "pulse { radius_km: 160 }",
-        "caption": "Its exposure by Jonathan Dimbleby helped bring down his rule and led to the Relief and Rehabilitation Commission.",
+        "action": "numbers.counter { range: [40000, 80000], unit: people dead, lat: 11.12, lon: 39.63 }",
+        "caption": "Famine follows. Another estimate, 200,000, is thought too high.",
         "source": "src-hrw-wollo",
+        "consequence": false
+      },
+      {
+        "span": "1973",
+        "action": "marker.pin { at: [9.02, 38.75], label: 'Addis Ababa' }",
+        "caption": "The government of Haile Selassie tries to hide it. The journalist Jonathan Dimbleby shows it to the world.",
+        "source": "src-miller-wollo",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "pulse { lat: 9, lon: 39.5, radius_km: 700, label: 'The emperor falls' }",
+        "caption": "This helps to bring down the emperor. A commission for relief is set up.",
+        "source": "src-miller-wollo",
         "consequence": true
       }
     ],

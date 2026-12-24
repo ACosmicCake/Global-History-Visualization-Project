@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s44",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-pablo-picasso",
   "kind": "person",
   "title": "Pablo Picasso",
@@ -127,6 +127,53 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1881-10-25",
+        "action": "marker.pin { at: [36.72, -4.42], label: 'Málaga' }",
+        "caption": "Pablo Picasso is born in Málaga in Spain.",
+        "source": "src-artstory-picasso",
+        "consequence": false
+      },
+      {
+        "span": "1904",
+        "action": "flow.arcs { from: [41.39, 2.17], to: [48.853, 2.349], labels: ['Paris'] }",
+        "caption": "In 1904 he moves to France for good. He lives in a studio house in Montmartre, the Bateau-Lavoir.",
+        "source": "src-pompidou-picasso",
+        "consequence": false
+      },
+      {
+        "span": "1908",
+        "action": "pulse { lat: 48.886, lon: 2.338, radius_km: 3, label: 'Cubism' }",
+        "caption": "With Georges Braque he develops Cubism.",
+        "source": "src-artstory-picasso",
+        "consequence": false
+      },
+      {
+        "span": "1937",
+        "action": "pulse { lat: 48.8545, lon: 2.3405, radius_km: 3, label: 'Guernica' }",
+        "caption": "In his studio near the Seine he paints Guernica.",
+        "source": "src-pompidou-picasso",
+        "consequence": false
+      },
+      {
+        "span": "1973-04-08",
+        "action": "marker.pin { at: [43.6, 6.995], label: 'Mougins' }",
+        "caption": "He dies in Mougins on 8 April 1973.",
+        "source": "src-pompidou-picasso",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-kingdom-of-dahomey",
@@ -160,7 +160,7 @@
   ],
   "reviewer_note": "End date differs across pages (1894 surrender, 1900 deposition of Agoli-Agbo, 1904). Abomey pin is the capital. Sources are thin: no museum or university page opened; check against a scholarly history.",
   "author": "historian-agent:o-s39",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:55:20.214Z",
   "changelog": [
     {
@@ -172,6 +172,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1600",
+        "action": "marker.pin { at: [7.18528, 1.99139], label: 'Abomey' }",
+        "caption": "Around Abomey the Fon build a kingdom.",
+        "source": "src-natgeo-dahomey",
+        "consequence": false
+      },
+      {
+        "span": "1727",
+        "action": "flow.arcs { from: [7.19, 1.99], to: [6.67, 2.15, 6.36, 2.09], labels: ['Allada', 'Ouidah'] }",
+        "caption": "It takes Allada in 1724 and Ouidah in 1727. Now it reaches the Atlantic.",
+        "source": "src-ouidah-dahomey",
+        "consequence": false
+      },
+      {
+        "span": "1800",
+        "action": "flow.arcs { from: [6.36, 2.09], to: [-13, -38.5, 18.5, -72.3], labels: ['', 'Captives'] }",
+        "caption": "Its kings sell captives to European traders until 1852. Women soldiers, the Agojie, guard the palace and fight.",
+        "source": "src-bhm-dahomey",
+        "consequence": false
+      },
+      {
+        "span": "1894",
+        "action": "pulse { lat: 7.19, lon: 1.99, radius_km: 150, label: 'France' }",
+        "caption": "In a war from 1892 to 1894 France defeats it.",
+        "source": "src-africancounter-dahomey",
+        "consequence": true
+      }
+    ]
+  }
 }

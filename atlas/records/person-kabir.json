@@ -1,7 +1,7 @@
 {
   "id": "person-kabir",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -137,7 +137,7 @@
   "reviewer_note": "Dates are the least certain part: 1440 to 1518 (V&A, EBSCO) against only \"fifteenth century\" (Encyclopedia.com). The pin is the city of Banaras (Varanasi); Encyclopedia.com says \"in or near\" it, so uncertainty is 15 km. Place of death was not confirmed on an opened page and is not claimed.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:15.503Z",
   "changelog": [
     {
@@ -149,6 +149,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1440",
+        "action": "marker.pin { at: [25.31889, 83.01278], label: 'Banaras' }",
+        "caption": "Kabir is born into a family of Muslim weavers in or near Banaras.",
+        "source": "src-enc-kabir",
+        "consequence": false
+      },
+      {
+        "span": "1480",
+        "action": "pulse { lat: 25.32, lon: 83.01, radius_km: 300, label: 'Poems for all' }",
+        "caption": "He weaves and makes poems about God. Hindus and Muslims both honour him.",
+        "source": "src-vam-kabir",
+        "consequence": false
+      },
+      {
+        "span": "1518",
+        "action": "flow.arcs { from: [25.32, 83.01], to: [31.3, 75.4], labels: ['Punjab'] }",
+        "caption": "He dies about 1518. Some scholars see his influence on Guru Nanak.",
+        "source": "src-ebsco-sikhism",
+        "consequence": true
+      }
+    ]
+  }
 }

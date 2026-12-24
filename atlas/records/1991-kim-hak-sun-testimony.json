@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1991-kim-hak-sun-testimony",
@@ -135,23 +135,31 @@
   ],
   "reviewer_note": "Least sure of the venue: the Korea Herald says only a news conference in Seoul, so the pin is central Seoul. Her name is also spelled Kim Hak-soon. Kept to the 1991 testimony; no existing comfort-women record was found to link (only the Korean War comfort-stations record, which is a different subject).",
   "author": "historian-agent:o-s92",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 14 August 1991, at a news conference in Seoul, Kim Hak-sun, then 67, said publicly that she had been a sex slave for the Imperial Japanese Army…",
-        "source": "src-korea-herald"
+        "span": "1991-08-14",
+        "action": "marker.pin { at: [37.56, 126.99], label: 'Seoul' }",
+        "caption": "Kim Hak-sun, 67, tells reporters that she was a sex slave of the Japanese army during the war.",
+        "source": "src-korea-herald",
+        "consequence": false
       },
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "She was the first woman in South Korea to break her silence, and her demand for historical truth drew responses from other victims at home and abroad.",
+        "span": "1991-08-14",
+        "action": "pulse { lat: 36.5, lon: 127.8, radius_km: 300, label: 'The first to speak' }",
+        "caption": "She is the first woman in South Korea to break the silence.",
         "source": "src-korea-herald",
+        "consequence": false
+      },
+      {
+        "span": "1992",
+        "action": "pulse { lat: 30, lon: 120, radius_km: 3000, label: 'Others answer' }",
+        "caption": "Other victims, at home and abroad, begin to speak too.",
+        "source": "src-korea-times",
         "consequence": true
       }
     ],
@@ -168,6 +176,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

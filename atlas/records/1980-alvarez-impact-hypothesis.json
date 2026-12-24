@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "audience_note": null,
   "id": "1980-alvarez-impact-hypothesis",
   "kind": "event",
@@ -141,23 +141,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1980",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1980, a team led by Luis and Walter Alvarez published the discovery of an enormous iridium anomaly in the Cretaceous–Tertiary boundary clay at Gubbio, Italy, and Stevns…",
-        "source": "src-lbl"
+        "span": "c. 66 million years ago",
+        "action": "pulse { lat: 20, lon: -60, radius_km: 6000, label: 'Dust hides the Sun' }",
+        "caption": "The age of the dinosaurs ends. For a long time no one knows why.",
+        "source": "src-lbl",
+        "consequence": false
       },
       {
         "span": "1980",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Because iridium is depleted in Earth's crust but abundant in asteroids, they proposed that a ten-kilometer asteroid struck Earth 65 million years ago, launching dust that blocked sunlight…",
+        "action": "marker.pin { at: [43.35, 12.5731], label: 'Gubbio' }",
+        "caption": "A thin layer of clay at Gubbio in Italy holds far too much iridium, a metal rare on Earth.",
+        "source": "src-lbl",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "marker.pin { at: [55.28, 12.44], label: 'Stevns Klint' }",
+        "caption": "The same is true at Stevns Klint in Denmark. Asteroids are rich in iridium.",
+        "source": "src-lbl",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "marker.pin { at: [37.876, -122.25], label: 'Berkeley' }",
+        "caption": "Luis and Walter Alvarez conclude that an asteroid about ten kilometres wide struck the Earth. Its dust blocked the light of the Sun.",
         "source": "src-lbl",
         "consequence": true
       }

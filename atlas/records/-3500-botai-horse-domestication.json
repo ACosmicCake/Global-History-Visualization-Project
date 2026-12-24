@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-3500-botai-horse-domestication",
@@ -120,13 +120,53 @@
   ],
   "reviewer_note": "Least sure: the pin uses the Wikidata coordinates of the village Botai; the opened pages say only northern Kazakhstan, steppe east of the Urals, so uncertainty is 100 km. The claim rests on one research programme (Outram et al., Science 2009) and the pages report it as a finding, not a consensus.",
   "author": "historian-agent:o-s61",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T11:56:51.710Z"
+  "published_at": "2026-10-22T11:56:51.710Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "3500 BCE",
+        "action": "marker.pin { at: [53.30267, 67.64504], label: 'Botai' }",
+        "caption": "On the steppe of northern Kazakhstan people live with horses.",
+        "source": "src-exeter-botai",
+        "consequence": false
+      },
+      {
+        "span": "3450 BCE",
+        "action": "pulse { lat: 53.303, lon: 67.645, radius_km: 5, label: 'Mare's milk' }",
+        "caption": "Fat from the milk of mares sticks to their pots. Teeth show the wear of a bit.",
+        "source": "src-bristol-botai",
+        "consequence": false
+      },
+      {
+        "span": "2500 BCE",
+        "action": "flow.arcs { from: [53.3, 67.65], to: [50, 40, 48.5, 15], labels: ['', '2,000 years later'] }",
+        "caption": "Europe has tame horses only about 2,000 years later, the researchers say.",
+        "source": "src-bristol-botai",
+        "consequence": false
+      },
+      {
+        "span": "2009",
+        "action": "pulse { lat: 53, lon: 68, radius_km: 600, label: 'Reported in 2009' }",
+        "caption": "The finds make tame horses about a thousand years older than people had thought.",
+        "source": "src-exeter-botai",
+        "consequence": true
+      }
+    ]
+  }
 }

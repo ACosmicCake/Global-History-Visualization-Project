@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s51",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0323-death-of-alexander-the-great",
   "kind": "event",
   "title": "Death of Alexander the Great",
@@ -142,23 +142,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-322",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Alexander died in Babylon on 10 June 323 BCE (one page gives 10 or 11 June), aged 32, after a fever of about two weeks that began after…",
-        "source": "src-whe-alexander-death"
+        "span": "0323 BCE",
+        "action": "marker.pin { at: [32.5447, 44.4318], label: 'Babylon' }",
+        "caption": "After a party in Babylon Alexander falls ill with a fever. He is 32.",
+        "source": "src-whe-alexander-death",
+        "consequence": false
       },
       {
-        "span": "-322",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The cause is unresolved; poisoning rumours circulated, and his successors then began dividing the empire.",
+        "span": "0323 BCE",
+        "action": "numbers.counter { value: 14, unit: days of fever, about, lat: 32.54, lon: 44.43 }",
+        "caption": "He loses the power to speak and dies in June. There are rumours of poison. The cause is still unknown.",
+        "source": "src-whe-alexander-death",
+        "consequence": false
+      },
+      {
+        "span": "0322 BCE",
+        "action": "sites.show { at: [40.76, 22.52, 31.2, 29.9, 32.54, 44.43], labels: ['Macedon', 'Egypt', 'Babylon'], style: seat }",
+        "caption": "His generals begin to divide the empire.",
         "source": "src-whe-alexander-death",
         "consequence": true
       }

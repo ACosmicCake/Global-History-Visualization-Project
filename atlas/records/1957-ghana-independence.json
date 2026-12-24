@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1957-ghana-independence",
@@ -144,23 +144,31 @@
   ],
   "reviewer_note": "EBSCO and the foundation page both call Ghana \"the first African country\" to gain independence; this is left out of the summary as a contested superlative. Pin is Accra city coordinates (Wikidata); the Stanford page places the ceremony at the Accra polo grounds.",
   "author": "historian-agent:o-s39",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1957-03-06",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 6 March 1957 the Gold Coast, with Ashanti, the Northern Territories Protectorate and British Togoland, became independent from Britain as Ghana, with Kwame Nkrumah of the Convention…",
-        "source": "src-ebsco-ghana"
+        "action": "marker.pin { at: [5.55602, -0.1969], label: 'Accra' }",
+        "caption": "The Gold Coast becomes independent from Britain as Ghana. A ceremony is held at the polo grounds in Accra.",
+        "source": "src-ebsco-ghana",
+        "consequence": false
       },
       {
-        "span": "1957",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Nkrumah tied Ghana's freedom to the liberation of the whole continent.",
+        "span": "1957-03-06",
+        "action": "sites.show { at: [5.8, -1, 6.69, -1.62, 9.4, -0.84, 7, 0.4], labels: ['Gold Coast', 'Ashanti', 'Northern Territories', 'British Togoland'] }",
+        "caption": "Four territories are joined in the new country. Kwame Nkrumah is the first prime minister.",
         "source": "src-ebsco-ghana",
+        "consequence": false
+      },
+      {
+        "span": "1957-03-06",
+        "action": "pulse { lat: 5, lon: 10, radius_km: 4000, label: 'Africa' }",
+        "caption": "Nkrumah ties the freedom of Ghana to the freedom of the whole continent.",
+        "source": "src-mlk-ghana",
         "consequence": true
       }
     ],
@@ -177,6 +185,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

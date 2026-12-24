@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-maimonides",
@@ -126,7 +126,7 @@
   "reviewer_note": "Birth year disputed between sources (1138 vs 1135). The Stanford entry text was read through a summarizing tool; the Fustat/Cordova wording is as it spelled it (\"Fostat\", \"Cordova\"). The Library of Congress page returned 403 and was not used.",
   "audience_note": null,
   "author": "historian-agent:o-s109",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:01:05.005Z",
   "changelog": [
     {
@@ -138,6 +138,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1138",
+        "action": "marker.pin { at: [37.88, -4.78], label: 'Cordoba' }",
+        "caption": "Maimonides is born in Cordoba into a Jewish family.",
+        "source": "src-sep-maimonides",
+        "consequence": false
+      },
+      {
+        "span": "1160",
+        "action": "route.draw { points: [37.88, -4.78, 34.03, -5, 33.5, 11, 31.2, 29.9, 30.0076, 31.235], labels: ['Cordoba', 'Fez', '', '', 'Fustat'] }",
+        "caption": "After the Almohads invade, the family leaves Spain. They reach Fez in 1160 and Egypt in 1166.",
+        "source": "src-ebsco-maimonides",
+        "consequence": false
+      },
+      {
+        "span": "1190",
+        "action": "marker.pin { at: [30.00755, 31.23495], label: 'Fustat' }",
+        "caption": "In Fustat, now part of Cairo, he becomes a famous doctor. In 1190 he finishes his Guide of the Perplexed.",
+        "source": "src-ebsco-maimonides",
+        "consequence": false
+      },
+      {
+        "span": "1204",
+        "action": "pulse { lat: 30.01, lon: 31.23, radius_km: 1500, label: 'His death' }",
+        "caption": "He dies in 1204.",
+        "source": "src-sep-maimonides",
+        "consequence": true
+      }
+    ]
+  }
 }

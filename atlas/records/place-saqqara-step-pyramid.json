@@ -1,7 +1,7 @@
 {
   "id": "place-saqqara-step-pyramid",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -159,7 +159,7 @@
   ],
   "reviewer_note": "Least sure of the absolute date: the Ministry's c. 2667-2648 BC is one of several chronologies. No model written: the University of Memphis gives about 60 m and six levels but no base dimensions, and I found no museum, heritage-body or scholarly page with a sourced plan; the Poisson paper on arXiv is speculative geometry and I did not rely on it.",
   "author": "historian-agent:m-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T05:38:16.923Z",
   "changelog": [
     {
@@ -176,6 +176,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -261,5 +266,33 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2660 BCE",
+        "action": "marker.pin { at: [29.87111, 31.21667], label: 'Saqqara' }",
+        "caption": "King Djoser wants a tomb. Until now kings have been buried under low, flat buildings.",
+        "source": "src-whe-pyramid",
+        "consequence": false
+      },
+      {
+        "span": "2655 BCE",
+        "action": "numbers.counter { value: 6, unit: steps, lat: 29.871, lon: 31.217 }",
+        "caption": "Imhotep, his vizier, sets six stages one on top of the other.",
+        "source": "src-memphis-saqqara",
+        "consequence": false
+      },
+      {
+        "span": "2650 BCE",
+        "action": "pulse { lat: 29.87, lon: 31.22, radius_km: 20, label: 'The first pyramid' }",
+        "caption": "It is the first pyramid, and the oldest known monument of stone in Egypt.",
+        "source": "src-unesco-86",
+        "consequence": true
+      }
+    ]
   }
 }

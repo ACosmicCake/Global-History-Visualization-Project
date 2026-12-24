@@ -1,7 +1,7 @@
 {
   "id": "0672-greek-fire",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "The 672 date comes from Royal Museums Greenwich, stated without qualification; Medievalists.net questions the Theophanes chronology and notes the inconsistency of Constantine IV equipping the fleet with Greek fire a year before Kallinikos invents it. The pin is a proxy for Constantinople; the RMG page gives no year for the siege.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:56.561Z",
   "changelog": [
     {
@@ -128,23 +128,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "672",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Greek fire, an incendiary weapon projected from siphons on ships and burning even on water, is traditionally dated to 672, in the reign of Constantine Pogonatus, and credited…",
-        "source": "src-rmg-gf"
+        "span": "0672",
+        "action": "flow.arcs { from: [34, 36.2], to: [41.012, 28.976], labels: ['Callinicus'] }",
+        "caption": "Callinicus, an architect from Heliopolis, is said to have brought the secret to the Byzantines.",
+        "source": "src-rmg-gf",
+        "consequence": false
       },
       {
-        "span": "678",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Its composition remains unknown, and scholars question the dating: Theophanes places the destruction of the Arab fleet in 676/7 or 677/8.",
+        "span": "0678",
+        "action": "marker.pin { at: [41.01224, 28.976], label: 'Constantinople' }",
+        "caption": "Their ships spray fire that burns even on water. The Byzantines use it against an Arab fleet.",
+        "source": "src-rmg-gf",
+        "consequence": false
+      },
+      {
+        "span": "0678",
+        "action": "pulse { lat: 40.7, lon: 28, radius_km: 150, label: 'When exactly?' }",
+        "caption": "Scholars question the date of 672. One chronicle puts the end of the Arab fleet some five years later.",
+        "source": "src-rmg-gf",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 41, lon: 29, radius_km: 900, label: 'A lost recipe' }",
+        "caption": "No one knows what was in it.",
         "source": "src-rmg-gf",
         "consequence": true
       }

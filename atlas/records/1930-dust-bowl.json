@@ -1,7 +1,7 @@
 {
   "id": "1930-dust-bowl",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: removed the unsupported 'hundreds of thousands' migrants and the federal conservation claim, neither on an opened page. Summary now follows the Oklahoma Historical Society and the NWS and Columbia pages. Pin is a proxy for a region of several states.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T01:44:59.074Z",
   "changelog": [
     {
@@ -150,24 +150,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1930",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Spanning the 1930s across the Southern Great Plains of the United States, the Dust Bowl was an environmental and agricultural disaster caused by multi-year drought and the destruction…",
-        "source": "src-nws-blacksunday"
+        "action": "region.fill { lat: 37, lon: -101.5, radius_km: 400, label: 'Southern Great Plains' }",
+        "caption": "Farmers have ploughed up the grass that held the soil. Then a drought begins that lasts for years.",
+        "source": "src-nws-blacksunday",
+        "consequence": false
       },
       {
-        "span": "1940",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "The Oklahoma Historical Society says the dry weather began in the early 1930s and persisted through the early 1940s for some areas, with Cimarron County among the worst…",
-        "source": "src-nws-blacksunday",
+        "span": "1935",
+        "action": "marker.pin { at: [36.7295, -102.5132], label: 'Cimarron County' }",
+        "caption": "Cimarron County in Oklahoma is among the places hit worst.",
+        "source": "src-ohs-dustbowl",
+        "consequence": false
+      },
+      {
+        "span": "1941",
+        "action": "pulse { lat: 37, lon: -101.5, radius_km: 550, label: 'A decade of dust' }",
+        "caption": "In some areas the dry years go on into the early 1940s.",
+        "source": "src-ohs-dustbowl",
         "consequence": true
       }
     ],

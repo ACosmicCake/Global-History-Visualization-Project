@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "audience_note": null,
   "id": "1991-identification-of-chicxulub-crater",
   "kind": "event",
@@ -141,24 +141,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1991, Alan Hildebrand, Glen Penfield, and colleagues published the identification of a massive, buried circular impact structure roughly 180 kilometers wide centered near Chicxulub Puerto on Mexico's…",
-        "source": "src-nasa"
+        "span": "c. 66 million years ago",
+        "action": "pulse { lat: 21, lon: -75, radius_km: 5500, label: 'End of the Cretaceous' }",
+        "caption": "A mass extinction ends the Cretaceous. Scientists later suspect an impact and look for the crater.",
+        "source": "src-schmieder2020",
+        "consequence": false
       },
       {
         "span": "1991",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "By linking Pemex geophysical surveys, impact melt rocks, shocked quartz, and Caribbean tsunami deposits, the team confirmed Chicxulub as the long-sought impact crater that caused the end-Cretaceous mass…",
+        "action": "marker.pin { at: [21.29618, -89.59867], label: 'Chicxulub' }",
+        "caption": "Alan Hildebrand, Glen Penfield and others report a huge crater, buried under the coast of Yucatán.",
         "source": "src-nasa",
+        "consequence": false
+      },
+      {
+        "span": "1991",
+        "action": "pulse { lat: 21.3, lon: -89.6, radius_km: 90, label: '180 kilometres wide' }",
+        "caption": "Surveys by the oil company Pemex show its round shape. It is about 180 kilometres wide.",
+        "source": "src-nasa",
+        "consequence": false
+      },
+      {
+        "span": "1991",
+        "action": "pulse { lat: 20, lon: -80, radius_km: 1700, label: 'Traces of the wave' }",
+        "caption": "Melted rock, shocked quartz and the deposits of a giant wave in the Caribbean fit it too.",
+        "source": "src-schmieder2020",
         "consequence": true
       }
     ],

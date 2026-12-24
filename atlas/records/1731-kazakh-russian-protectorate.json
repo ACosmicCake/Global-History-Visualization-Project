@@ -1,7 +1,7 @@
 {
   "id": "1731-kazakh-russian-protectorate",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -124,13 +124,53 @@
   ],
   "reviewer_note": "Pin is a proxy: Yrgyz village chosen loosely for the western steppe; no opened source states where the oath was sworn. Wikidata page read only via search result (direct fetch failed). Calendar style unstated.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:07.650Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1730",
+        "action": "flow.arcs { from: [45, 82], to: [48.6, 65], labels: ['Dzungars'] }",
+        "caption": "The Dzungars press the Kazakhs. Abulkhair, khan of the Junior Zhuz, asks Russia for help.",
+        "source": "src-ehistory",
+        "consequence": false
+      },
+      {
+        "span": "1731-02-19",
+        "action": "pulse { lat: 55.75, lon: 37.62, radius_km: 250, label: 'Imperial charter' }",
+        "caption": "In February 1731 a charter of the Russian crown accepts.",
+        "source": "src-ehistory",
+        "consequence": false
+      },
+      {
+        "span": "1731-10-10",
+        "action": "marker.pin { at: [48.6167, 61.2667], label: 'The oath' }",
+        "caption": "On 10 October the envoy Tevkelev takes the oath of the Kazakhs. What they understood by it is not clear.",
+        "source": "src-qalam",
+        "consequence": false
+      },
+      {
+        "span": "1732",
+        "action": "pulse { lat: 49, lon: 67, radius_km: 600, label: 'Middle Zhuz' }",
+        "caption": "The Middle Zhuz swears a similar oath in 1732.",
+        "source": "src-qalam",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1975-khmer-rouge-takeover-of-cambodia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Least sure of death totals: the 1.5-2 million figure is Kiernan as cited by the Illinois museum; other estimates run higher. The pin is the capital, not the whole country. The end of the regime in 1979 is on the Illinois museum page (7 July 1979).",
   "author": "historian-agent:o-s27",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -135,24 +135,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T07:49:31.619Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1975",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 17 April 1975 Khmer Rouge forces led by Pol Pot entered Phnom Penh and ordered the city's roughly two million residents out at gunpoint; thousands died on…",
-        "source": "src-ushmm"
+        "span": "1975-04-17",
+        "action": "marker.pin { at: [11.56958, 104.92103], label: 'Phnom Penh' }",
+        "caption": "Khmer Rouge troops led by Pol Pot enter the capital of Cambodia.",
+        "source": "src-ushmm",
+        "consequence": false
       },
       {
-        "span": "1975",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The regime ruled until Vietnamese forces ended it in 1979.",
+        "span": "1975-04-17",
+        "action": "flow.arcs { from: [11.57, 104.92], to: [13.1, 103.2, 12.5, 106, 10.6, 104.2], labels: ['', '', 'Into the country'] }",
+        "caption": "They force about two million people out of the city at gunpoint. Thousands die on the crowded roads.",
+        "source": "src-ihm",
+        "consequence": false
+      },
+      {
+        "span": "1978",
+        "action": "numbers.counter { range: [1500000, 2000000], unit: people murdered, one historian estimates, lat: 12.5, lon: 105 }",
+        "caption": "This is about a fifth of the population.",
+        "source": "src-ushmm",
+        "consequence": false
+      },
+      {
+        "span": "1979-01",
+        "action": "flow.arcs { from: [10.8, 106.7], to: [11.57, 104.92], labels: ['Vietnamese forces'] }",
+        "caption": "Vietnamese forces end the regime in 1979.",
         "source": "src-ushmm",
         "consequence": true
       }

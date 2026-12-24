@@ -1,7 +1,7 @@
 {
   "id": "person-hippocrates",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -125,6 +125,39 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0420 BCE",
+        "action": "marker.pin { at: [36.89295, 27.28768], label: 'Kos' }",
+        "caption": "Hippocrates is a doctor from the Greek island of Kos.",
+        "source": "src-nlm-greek-medicine",
+        "consequence": false
+      },
+      {
+        "span": "0400 BCE",
+        "action": "pulse { lat: 37.5, lon: 25, radius_km: 450, label: 'A famous name' }",
+        "caption": "His name becomes known in the fifth century BCE.",
+        "source": "src-nlm-greek-medicine",
+        "consequence": false
+      },
+      {
+        "span": "0350 BCE",
+        "action": "numbers.counter { value: 60, unit: works in the Hippocratic Corpus, about, lat: 36.89, lon: 27.29 }",
+        "caption": "Under his name a collection of medical writings comes down to us.",
+        "source": "src-nlm-greek-medicine",
+        "consequence": true
+      }
+    ]
+  }
 }

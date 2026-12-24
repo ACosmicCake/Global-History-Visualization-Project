@@ -1,7 +1,7 @@
 {
   "id": "person-muhammad-ali-of-egypt",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Cairo portal says he assumed rule on 17 May 1805; I did not confirm the title wali. Sheffield gives rule to 1848, death 1849 only from the Cairo portal. Pin is the Citadel, a proxy.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:17.704Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1805-05-17",
+        "action": "marker.pin { at: [30.0243, 31.2568], label: 'Cairo' }",
+        "caption": "With the help of the religious scholars Muhammad Ali takes power in Egypt.",
+        "source": "src-cairo",
+        "consequence": false
+      },
+      {
+        "span": "1811",
+        "action": "pulse { lat: 30.0291, lon: 31.2611, radius_km: 1, label: 'Citadel' }",
+        "caption": "In 1811 he has the Mamluks killed in the citadel of Cairo.",
+        "source": "src-cairo",
+        "consequence": false
+      },
+      {
+        "span": "1825",
+        "action": "flow.arcs { from: [30.04, 31.24], to: [21.42, 39.83, 19, 30.5, 35.2, 24.9, 33.5, 36.3], labels: ['Hejaz', 'Nubia', 'Crete', 'Levant'] }",
+        "caption": "He sends armies in all directions.",
+        "source": "src-sheffield",
+        "consequence": false
+      },
+      {
+        "span": "1848",
+        "action": "pulse { lat: 27, lon: 31, radius_km: 600, label: 'The end of his rule' }",
+        "caption": "Illness ends his reign in 1848. He dies in 1849.",
+        "source": "src-cairo",
+        "consequence": true
+      }
+    ]
+  }
 }

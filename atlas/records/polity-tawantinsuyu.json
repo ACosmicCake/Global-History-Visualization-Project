@@ -1,7 +1,7 @@
 {
   "id": "polity-tawantinsuyu",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -180,7 +180,7 @@
   ],
   "reviewer_note": "Start year is traditional and contested by radiocarbon; the pin is the capital, not the empire. UNESCO states the 30,000 km network reached its maximum in the 15th century during consolidation of Tawantinsuyu. Marsh 2017 was opened for the Mendoza range only.",
   "author": "historian-agent:o-s23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:01:41.364Z",
   "changelog": [
     {
@@ -192,6 +192,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1438",
+        "action": "marker.pin { at: [-13.53188, -71.96701], label: 'Cusco' }",
+        "caption": "From Cusco in the Andes the Inca begin to build an empire.",
+        "source": "src-burger2021",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "route.draw { points: [1, -77.5, -7.2, -78.5, -13.53, -71.97, -17, -66, -27, -67, -33.4, -70.6], labels: ['', '', 'Cusco', '', '', ''] }",
+        "caption": "It stretches along the mountains of South America.",
+        "source": "src-unesco-whc1459",
+        "consequence": false
+      },
+      {
+        "span": "1530",
+        "action": "numbers.counter { value: 30000, unit: kilometres of road, some, lat: -13.53, lon: -71.97 }",
+        "caption": "Four main roads begin on the central square of Cusco.",
+        "source": "src-unesco-whc1459",
+        "consequence": false
+      },
+      {
+        "span": "1533",
+        "action": "pulse { lat: -13.53, lon: -71.97, radius_km: 30, label: 'Cusco falls' }",
+        "caption": "In 1533 the Spanish take the city.",
+        "source": "src-unesco-whc273",
+        "consequence": true
+      }
+    ]
+  }
 }

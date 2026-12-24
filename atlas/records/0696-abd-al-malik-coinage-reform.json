@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "0696-abd-al-malik-coinage-reform",
@@ -119,7 +119,7 @@
   "reviewer_note": "PROXY PIN at Damascus; Encyclopedia.com says some coins (especially dinars) were minted in Damascus but minting was not centralised there. ANS page names no mint. The Encyclopedia.com page was read only to its first 100,000 characters.",
   "audience_note": null,
   "author": "historian-agent:o-s109",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:01:02.890Z",
   "changelog": [
     {
@@ -131,6 +131,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0696",
+        "action": "marker.pin { at: [33.51307, 36.30958], label: 'Damascus' }",
+        "caption": "The caliph Abd al-Malik gives his empire new coins. They bear words of Islam and no picture of a ruler.",
+        "source": "src-ans-islamic",
+        "consequence": false
+      },
+      {
+        "span": "0697",
+        "action": "chart.bars { labels: ['Gold dinar', 'Silver dirham'], values: [4.25, 2.97], unit: grams, lat: 33.5, lon: 36.3 }",
+        "caption": "Weight and purity are fixed.",
+        "source": "src-enc-coin",
+        "consequence": false
+      },
+      {
+        "span": "0698",
+        "action": "flow.arcs { from: [33.51, 36.31], to: [32.19, 46.3], labels: ['The east'] }",
+        "caption": "In the east the governor al-Hajjaj enforces the change.",
+        "source": "src-enc-coin",
+        "consequence": true
+      }
+    ]
+  }
 }

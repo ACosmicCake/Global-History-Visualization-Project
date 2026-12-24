@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s40",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-dome-of-the-rock",
   "kind": "place",
   "title": "Dome of the Rock, Jerusalem",
@@ -159,7 +159,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "model": null
+  "model": null,
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0691",
+        "action": "marker.pin { at: [31.77806, 35.23528], label: 'Dome of the Rock' }",
+        "caption": "The caliph Abd al-Malik builds a shrine in Jerusalem, where the Second Temple of the Jews once stood.",
+        "source": "src-whe-jerusalem",
+        "consequence": false
+      },
+      {
+        "span": "0692",
+        "action": "flow.arcs { from: [30.01, 31.23], to: [31.778, 35.235], labels: ['Taxes from Egypt'] }",
+        "caption": "One account says that seven years of taxes from Egypt pay for it.",
+        "source": "src-enc-umayyads",
+        "consequence": false
+      },
+      {
+        "span": "0692",
+        "action": "pulse { lat: 31.778, lon: 35.235, radius_km: 1, label: 'Why here?' }",
+        "caption": "Was it meant to draw pilgrims from Mecca, or to rival the Church of the Holy Sepulchre? Scholars disagree.",
+        "source": "src-enc-umayyads",
+        "consequence": false
+      },
+      {
+        "span": "1981",
+        "action": "pulse { lat: 31.777, lon: 35.23, radius_km: 3, label: 'World Heritage' }",
+        "caption": "Today UNESCO lists it among the monuments of the Old City.",
+        "source": "src-unesco-jerusalem",
+        "consequence": true
+      }
+    ]
+  }
 }

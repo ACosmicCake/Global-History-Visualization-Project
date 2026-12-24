@@ -1,7 +1,7 @@
 {
   "id": "place-acropolis-of-athens",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -308,7 +308,7 @@
   },
   "reviewer_note": "Shape temple_colonnade for the Parthenon; the place record is the whole Acropolis (UNESCO: about 170 by 350 m, hill 156 m). Least sure of the building's full height: only column height (10.43 m, Acropolis Restoration Service) was sourced, not the roof ridge, so treat it as a minimum. The 'intact' end year is the midpoint of 'the fifth century AD'. The MIT length and width sit in the page's embedded metadata JSON, which spotcheck strips; confirmed by reading the raw page. Coordinates are the Parthenon way in OpenStreetMap, about 70 m from UNESCO's point for the property.",
   "author": "historian-agent:m-1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:35:33.610Z",
   "changelog": [
     {
@@ -320,6 +320,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1250 BCE",
+        "action": "marker.pin { at: [37.9715, 23.72662], label: 'Acropolis' }",
+        "caption": "The rocky hill above Athens is made into a fortress.",
+        "source": "src-unesco-404",
+        "consequence": false
+      },
+      {
+        "span": "0750 BCE",
+        "action": "pulse { lat: 37.9715, lon: 23.7266, radius_km: 1, label: 'Athena' }",
+        "caption": "From the eighth century BCE it is a sanctuary of the goddess Athena.",
+        "source": "src-unesco-404",
+        "consequence": false
+      },
+      {
+        "span": "0438 BCE",
+        "action": "pulse { lat: 37.9715, lon: 23.7266, radius_km: 1, label: 'Parthenon' }",
+        "caption": "Pericles has new temples built. The Parthenon takes from 447 to 438 BCE.",
+        "source": "src-ysma-trail",
+        "consequence": false
+      },
+      {
+        "span": "1687",
+        "action": "flow.arcs { from: [37.94, 23.7], to: [37.9715, 23.7266], labels: ['Venetian guns'] }",
+        "caption": "It later serves as a church and a mosque. In 1687 Venetian guns hit Ottoman gunpowder stored inside.",
+        "source": "src-gr-parthenon",
+        "consequence": true
+      }
+    ]
+  }
 }

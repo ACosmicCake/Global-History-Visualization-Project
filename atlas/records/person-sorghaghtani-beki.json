@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-sorghaghtani-beki",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "The only place named on the opened pages is Hebei Province (EBSCO); no residence or place of death is given, so the pin is a regional point with 250 km uncertainty. Other sons named by the Women in World History page. Tolui died 1233 per EBSCO; other sources say 1232.",
   "author": "historian-agent:o-s81",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:48:03.229Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1203",
+        "action": "pulse { lat: 47.5, lon: 106, radius_km: 500, label: 'Married to Tolui' }",
+        "caption": "Sorghaghtani, niece of a ruler of the Kereit, is given to Tolui, the youngest son of Genghis Khan.",
+        "source": "src-ebsco-sorghaghtani",
+        "consequence": false
+      },
+      {
+        "span": "1233",
+        "action": "marker.pin { at: [39, 116], label: 'Hebei' }",
+        "caption": "Tolui dies in 1233. She keeps power of her own and holds much land in the north of China.",
+        "source": "src-wiwh-sorghaghtani",
+        "consequence": false
+      },
+      {
+        "span": "1251",
+        "action": "pulse { lat: 47.2, lon: 102.8, radius_km: 2500, label: 'Möngke, great khan' }",
+        "caption": "In 1251 her eldest son Möngke is elected khan.",
+        "source": "src-ebsco-sorghaghtani",
+        "consequence": false
+      },
+      {
+        "span": "1252",
+        "action": "pulse { lat: 47.2, lon: 102.8, radius_km: 300, label: 'Her death' }",
+        "caption": "She dies in the winter of 1252.",
+        "source": "src-ebsco-sorghaghtani",
+        "consequence": true
+      }
+    ]
+  }
 }

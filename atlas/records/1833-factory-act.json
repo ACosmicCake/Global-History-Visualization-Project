@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s51",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "1833-factory-act",
   "kind": "event",
   "title": "Factory Act of 1833",
@@ -124,23 +124,43 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1833",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Britain's Factory Act of 1833 applied to textile factories, with silk and lace producers among those exempt.",
-        "source": "src-ebsco-factory"
+        "action": "marker.pin { at: [51.4994, -0.1245], label: 'Parliament' }",
+        "caption": "Parliament passes a law for textile factories.",
+        "source": "src-ebsco-factory",
+        "consequence": false
       },
       {
         "span": "1833",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It barred employing children under nine, required schooling of two hours a day for the young workers, and created government factory inspectors with the right to enter any…",
+        "action": "numbers.counter { value: 9, unit: years old, the youngest age allowed, lat: 53.48, lon: -2.24 }",
+        "caption": "Younger children may not be employed. The young must have two hours of school a day.",
+        "source": "src-ebsco-factory",
+        "consequence": false
+      },
+      {
+        "span": "1833",
+        "action": "pulse { lat: 53.6, lon: -1.9, radius_km: 150, label: 'Inspectors' }",
+        "caption": "Government inspectors may enter any factory.",
+        "source": "src-ebsco-factory",
+        "consequence": false
+      },
+      {
+        "span": "1834",
+        "action": "pulse { lat: 53, lon: -2, radius_km: 400, label: 'Not ten hours' }",
+        "caption": "The ten-hour day that workers want is not in the law.",
         "source": "src-ebsco-factory",
         "consequence": true
       }

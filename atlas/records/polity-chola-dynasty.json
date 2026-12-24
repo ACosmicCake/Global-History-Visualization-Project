@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s75",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-chola-dynasty",
   "kind": "polity",
   "title": "Chola Dynasty",
@@ -152,6 +152,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0850",
+        "action": "marker.pin { at: [10.78386, 79.13158], label: 'Thanjavur' }",
+        "caption": "In the south of India the Tamil dynasty of the Cholas makes Thanjavur its capital.",
+        "source": "src-whe-chola",
+        "consequence": false
+      },
+      {
+        "span": "1010",
+        "action": "pulse { lat: 10.7839, lon: 79.1316, radius_km: 1, label: 'Brihadisvara Temple' }",
+        "caption": "Here they build the great Brihadisvara Temple.",
+        "source": "src-unesco-250",
+        "consequence": false
+      },
+      {
+        "span": "1024",
+        "action": "flow.arcs { from: [10.78, 79.13], to: [8.3, 80.4, 23, 88, -2.98, 104.76, 5.7, 100.5], labels: ['Sri Lanka', 'Bengal', 'Sumatra', 'Malaya'] }",
+        "caption": "By 1024 their power has reached Sri Lanka, Bengal and across the sea.",
+        "source": "src-whe-chola",
+        "consequence": false
+      },
+      {
+        "span": "1279",
+        "action": "pulse { lat: 10.8, lon: 79.1, radius_km: 400, label: 'The end' }",
+        "caption": "The dynasty ends in 1279.",
+        "source": "src-whe-chola",
+        "consequence": true
+      }
+    ]
+  }
 }

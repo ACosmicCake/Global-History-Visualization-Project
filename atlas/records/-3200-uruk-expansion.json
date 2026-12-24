@@ -1,7 +1,7 @@
 {
   "id": "-3200-uruk-expansion",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "The \"colonies\" reading is debated (Stein stresses symmetric exchange). The pin is Uruk with 1000 km uncertainty; the regional spread is stated, not mapped. Godin Tepe was not confirmed on a page I opened.",
   "author": "historian-agent:o-s23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:01:41.067Z",
   "changelog": [
     {
@@ -134,6 +134,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "3700 BCE",
+        "action": "marker.pin { at: [31.3167, 45.65], label: 'Uruk' }",
+        "caption": "Uruk in southern Iraq grows into a very large town.",
+        "source": "src-woods-visible-language",
+        "consequence": false
+      },
+      {
+        "span": "3500 BCE",
+        "action": "flow.arcs { from: [31.32, 45.65], to: [32.19, 48.25, 36, 38.1, 37.2, 38], labels: ['Iran', 'Syria', 'Anatolia'] }",
+        "caption": "People from the south go out to Iran, Syria and Anatolia.",
+        "source": "src-stein-sar",
+        "consequence": false
+      },
+      {
+        "span": "3400 BCE",
+        "action": "marker.pin { at: [37.03, 37.98], label: 'Hacinebi' }",
+        "caption": "At Hacinebi in Turkey a small colony lives beside the local people for at least two centuries.",
+        "source": "src-stein-sar",
+        "consequence": false
+      },
+      {
+        "span": "3100 BCE",
+        "action": "numbers.counter { value: 2.5, unit: square kilometres, roughly, lat: 31.32, lon: 45.65 }",
+        "caption": "So large has Uruk become.",
+        "source": "src-woods-visible-language",
+        "consequence": true
+      }
+    ]
+  }
 }

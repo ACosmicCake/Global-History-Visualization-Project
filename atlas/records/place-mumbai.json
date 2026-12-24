@@ -1,7 +1,7 @@
 {
   "id": "place-mumbai",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Wikidata gives inception 1507, which the sources do not support; I used the 1535 Portuguese cession as the start and the 1995 renaming as the end. The Wikipedia text has an internal inconsistency about Bombay Presidency headquarters dates (1662 versus 1687). The span is a editorial choice for a long-lived city.}</br> (Drafted by the Wikipedia pipeline from Wikipedia, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:44.152Z",
   "changelog": [
     {
@@ -113,6 +113,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1535",
+        "action": "marker.pin { at: [19.07583, 72.8775], label: 'Bombay' }",
+        "caption": "Seven islands off the west coast of India come under Portuguese rule.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1661",
+        "action": "flow.arcs { from: [38.72, -9.14], to: [51.5, -0.13], labels: ['To Britain'] }",
+        "caption": "In 1661 they pass to the British. From 1668 the East India Company rents them.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1860",
+        "action": "pulse { lat: 19, lon: 72.85, radius_km: 30, label: 'Port and trade' }",
+        "caption": "They grow into one great port.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1995",
+        "action": "pulse { lat: 19.08, lon: 72.88, radius_km: 900, label: 'Mumbai' }",
+        "caption": "In 1995 the city is officially renamed Mumbai. It is the financial capital of India.",
+        "source": "src-wp",
+        "consequence": true
+      }
+    ]
+  }
 }

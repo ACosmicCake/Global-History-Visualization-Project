@@ -1,7 +1,7 @@
 {
   "id": "1792-black-loyalist-migration-sierra-leone",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Least sure of the 1,196 vs about 1,200 count (DCB says some 1,200 gathered, Dalhousie 1,196 sailed) and of the exact arrival day.",
   "author": "historian-agent:o-s1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:29:26.971Z",
   "changelog": [
     {
@@ -138,23 +138,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1792-01-15",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In January 1792 a fleet of fifteen ships carried about 1,200 Black Nova Scotians, many of them Black Loyalists from the American Revolution, from Halifax to West Africa…",
-        "source": "src-dcb"
+        "span": "1792-01",
+        "action": "marker.pin { at: [44.65, -63.57], label: 'Halifax' }",
+        "caption": "About 1,200 Black Nova Scotians go on board fifteen ships. Many had been Loyalists in the American Revolution.",
+        "source": "src-dcb",
+        "consequence": false
       },
       {
-        "span": "1792",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "They arrived in early March and began building Freetown.",
+        "span": "1792-02",
+        "action": "route.draw { points: [44.65, -63.57, 38, -45, 22, -25, 8.49, -13.24], labels: ['Halifax', '', '', 'Sierra Leone'] }",
+        "caption": "John Clarkson of the Sierra Leone Company leads the fleet to West Africa.",
+        "source": "src-dcb",
+        "consequence": false
+      },
+      {
+        "span": "1792-03",
+        "action": "marker.pin { at: [8.48714, -13.2356], label: 'Freetown' }",
+        "caption": "They land in early March and begin to build Freetown.",
         "source": "src-dcb",
         "consequence": true
       }

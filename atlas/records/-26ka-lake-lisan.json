@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-26ka-lake-lisan",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Least sure of the period: the 70,000 start is the summary on the Cambridge page, while the study itself covers 55,000 to 15,000 cal yr BP, and GFZ gives a 24,000 to 14,000 highstand. The pin is a proxy at the modern Dead Sea; the lake was far larger. Years are as stated, no offset.",
   "author": "historian-agent:o-s112",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -125,24 +125,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T19:12:16.187Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-70000",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "Lake Lisan was the late Pleistocene precursor of the Dead Sea.",
-        "source": "src-bartov-lisan"
+        "span": "70000 BCE",
+        "action": "marker.pin { at: [31.542, 35.481], label: 'Lake Lisan' }",
+        "caption": "A large lake fills the valley where the Dead Sea is today.",
+        "source": "src-bartov-lisan",
+        "consequence": false
       },
       {
-        "span": "-15000",
-        "action": "pulse { radius_km: 64 }",
-        "caption": "Bartov and colleagues put it at about 70,000 to 15,000 years ago; it rose sharply from about 27,000 years ago to a peak near 164 m below sea…",
+        "span": "25000 BCE",
+        "action": "numbers.counter { value: 164, unit: metres below sea level at its highest, about, lat: 31.54, lon: 35.48 }",
+        "caption": "From about 27,000 years ago the water rises fast.",
+        "source": "src-bartov-lisan",
+        "consequence": false
+      },
+      {
+        "span": "15000 BCE",
+        "action": "numbers.counter { value: 300, unit: metres below sea level, about, lat: 31.54, lon: 35.48 }",
+        "caption": "Then it falls and shrinks towards the Dead Sea.",
         "source": "src-bartov-lisan",
         "consequence": true
       }

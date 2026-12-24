@@ -1,7 +1,7 @@
 {
   "id": "polity-xiongnu",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Least sure of the pin (a representative point for a very large steppe state, 700 km uncertainty) and of the end date, which depends on whether the Northern Xiongnu collapse (91 CE) or the later disappearance of the Southern shanyu is taken as the end.",
   "author": "historian-agent:o-s2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:29:35.383Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0209 BCE",
+        "action": "marker.pin { at: [47.5, 103], label: 'Maodun' }",
+        "caption": "On the steppe of Mongolia Maodun unites the Xiongnu.",
+        "source": "src-iranica",
+        "consequence": false
+      },
+      {
+        "span": "0200 BCE",
+        "action": "region.fill { lat: 46.5, lon: 104, radius_km: 1100, label: 'Xiongnu' }",
+        "caption": "They rule the grasslands around.",
+        "source": "src-iranica",
+        "consequence": false
+      },
+      {
+        "span": "0198 BCE",
+        "action": "flow.arcs { from: [34.3, 108.9], to: [47.5, 103], labels: ['Han treaty'] }",
+        "caption": "In 198 BCE the Han court must accept a humiliating treaty.",
+        "source": "src-uw-xiongnu",
+        "consequence": false
+      },
+      {
+        "span": "0091",
+        "action": "flow.arcs { from: [47.5, 103], to: [45, 82], labels: ['Driven out'] }",
+        "caption": "Later the empire splits. In the first century CE its northern part is driven out of Mongolia.",
+        "source": "src-iranica",
+        "consequence": true
+      }
+    ]
+  }
 }

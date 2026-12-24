@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1824-black-war-tasmania",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Start date varies by source (NMA 'about 1824'; Britannica snippet says 1804, not opened). Pin is Hobart as a proxy. NMA's 'fewer than 2,000 by about 1818' looked odd, so no population figures used.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -136,24 +136,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T20:58:25.837Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1824",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Violent frontier conflict between Tasmanian Aboriginal people and British settlers and authorities in Van Diemen's Land, dated from about 1824 by the National Museum of Australia.",
-        "source": "src-nma"
+        "action": "region.fill { lat: -42, lon: 146.8, radius_km: 170, label: 'Van Diemen's Land' }",
+        "caption": "Violence grows between Aboriginal people and British settlers in Tasmania.",
+        "source": "src-nma",
+        "consequence": false
       },
       {
-        "span": "1830",
-        "action": "pulse { radius_km: 240 }",
-        "caption": "Lieutenant-Governor George Arthur declared martial law on 1 November 1828, and in October–November 1830 the 'Black Line' sweep failed to capture many Aboriginal people; later efforts removed them…",
+        "span": "1828-11-01",
+        "action": "marker.pin { at: [-42.8794, 147.3294], label: 'Martial law' }",
+        "caption": "Lieutenant-Governor George Arthur declares martial law.",
+        "source": "src-nma",
+        "consequence": false
+      },
+      {
+        "span": "1830-10",
+        "action": "route.draw { points: [-41.4, 147.1, -41.8, 147.6, -42.2, 147.2, -42.7, 147.6, -43, 147.9], labels: ['', '', 'The Black Line', '', ''] }",
+        "caption": "A long line of men sweeps across the island. It captures few people.",
+        "source": "src-nma",
+        "consequence": false
+      },
+      {
+        "span": "1835",
+        "action": "flow.arcs { from: [-42.88, 147.33], to: [-40, 148], labels: ['Flinders Island'] }",
+        "caption": "Later the surviving people are taken to Flinders Island.",
         "source": "src-nma",
         "consequence": true
       }

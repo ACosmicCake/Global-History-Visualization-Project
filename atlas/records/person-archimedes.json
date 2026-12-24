@@ -1,7 +1,7 @@
 {
   "id": "person-archimedes",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -123,7 +123,7 @@
     }
   ],
   "reviewer_note": "Coordinator review 2026-11-04: summary rewritten to what MacTutor (University of St Andrews) and the Featured Wikipedia revision state; the 'inventor, astronomer' list and the unconfirmed lead wording were removed. Dates are astronomical -286 to -211 for 287 and 212 BC. Pin is the Siracusa city point from GeoNames.",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "author": "historian-agent:haiku-j",
   "published_at": "2026-11-04T06:57:32.918Z",
   "changelog": [
@@ -136,6 +136,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0287 BCE",
+        "action": "marker.pin { at: [37.07542, 15.28664], label: 'Syracuse' }",
+        "caption": "Archimedes is born in the Greek city of Syracuse in Sicily.",
+        "source": "src-mactutor-archimedes",
+        "consequence": false
+      },
+      {
+        "span": "0250 BCE",
+        "action": "pulse { lat: 37.5, lon: 18, radius_km: 900, label: 'The greatest of his age' }",
+        "caption": "He becomes the greatest mathematician of his time.",
+        "source": "src-mactutor-archimedes",
+        "consequence": false
+      },
+      {
+        "span": "0212 BCE",
+        "action": "flow.arcs { from: [41.89, 12.51], to: [37.075, 15.287], labels: ['Romans'] }",
+        "caption": "In the Second Punic War the Romans take Syracuse. Archimedes is killed.",
+        "source": "src-mactutor-archimedes",
+        "consequence": true
+      }
+    ]
+  }
 }

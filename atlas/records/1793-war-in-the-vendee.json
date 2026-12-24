@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
@@ -138,25 +138,38 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:o-s47",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1793",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "From March 1793 western France's Vendée region rose against the Republic, which in February had called for 300,000 soldiers and threatened lot-drawn conscription, amid anger over the revolutionaries'…",
-        "source": "src-whe-vendee"
+        "span": "1793-03",
+        "action": "marker.pin { at: [46.6706, -1.4267], label: 'Vendée' }",
+        "caption": "The Republic calls for 300,000 soldiers. The Vendée, angry about its policy on the Church as well, rises.",
+        "source": "src-whe-vendee",
+        "consequence": false
+      },
+      {
+        "span": "1794",
+        "action": "region.fill { lat: 46.8, lon: -1.1, radius_km: 70, label: 'Infernal columns' }",
+        "caption": "In 1794 army columns move through the region and kill an estimated 50,000 people.",
+        "source": "src-whe-vendee",
+        "consequence": false
       },
       {
         "span": "1796",
-        "action": "pulse { radius_km: 96 }",
-        "caption": "World History Encyclopedia dates the fighting to 1796 and says at least 170,000 Vendeans were killed, about a fifth of the population, with the 1794 'infernal columns' killing…",
+        "action": "numbers.counter { value: 170000, unit: people killed, at least, lat: 46.8, lon: -1.1 }",
+        "caption": "By the end of the fighting about a fifth of the population is dead.",
         "source": "src-whe-vendee",
         "consequence": true
       }

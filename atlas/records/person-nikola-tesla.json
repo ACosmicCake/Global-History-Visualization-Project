@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-nikola-tesla",
@@ -154,7 +154,7 @@
   ],
   "reviewer_note": "Pinned at the birthplace, Smiljan, though his working life was in New York. Least sure of: the death date appears on one opened page only; Westinghouse patent sale details come from the IEEE page.",
   "author": "historian-agent:essentials-c",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:34.311Z",
   "changelog": [
     {
@@ -166,6 +166,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1856-07-10",
+        "action": "marker.pin { at: [44.56389, 15.31806], label: 'Smiljan' }",
+        "caption": "Nikola Tesla is born in Smiljan, in the Croatia of today.",
+        "source": "src-ieee-tesla",
+        "consequence": false
+      },
+      {
+        "span": "1884-06",
+        "action": "flow.arcs { from: [48.85, 2.35], to: [40.71, -74], labels: ['New York'] }",
+        "caption": "After jobs in Europe he moves to the United States in 1884.",
+        "source": "src-ieee-tesla",
+        "consequence": false
+      },
+      {
+        "span": "1888",
+        "action": "pulse { lat: 40.71, lon: -74, radius_km: 40, label: 'Induction motor' }",
+        "caption": "In New York he builds a motor that runs on alternating current. Westinghouse buys the patents.",
+        "source": "src-doe-tesla",
+        "consequence": false
+      },
+      {
+        "span": "1943-01-07",
+        "action": "pulse { lat: 40.75, lon: -73.99, radius_km: 5, label: 'His death' }",
+        "caption": "He becomes a US citizen in 1891 and dies in New York in 1943.",
+        "source": "src-ieee-tesla",
+        "consequence": true
+      }
+    ]
+  }
 }

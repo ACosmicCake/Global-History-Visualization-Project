@@ -1,7 +1,7 @@
 {
   "id": "polity-kushan-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -124,13 +124,53 @@
   ],
   "reviewer_note": "Dates are century-level; the pin is Peshawar only as a symbolic centre of a realm that also centred on Bactria and Mathura (the UW essay names no single capital). The Kanishka era start is unresolved, so no dated reign is claimed. Founder and capital names were not confirmed on opened pages and are not stated.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:25.700Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0050",
+        "action": "marker.pin { at: [36.76, 66.9], label: 'Bactria' }",
+        "caption": "In the first century CE the Kushans rule Bactria.",
+        "source": "src-iranica-kushan",
+        "consequence": false
+      },
+      {
+        "span": "0130",
+        "action": "sites.show { at: [34.014, 71.5675, 27.5, 77.67], labels: ['Peshawar', 'Mathura'] }",
+        "caption": "Their empire reaches Gandhara and northern India. King Kanishka is linked to Peshawar and Mathura.",
+        "source": "src-iranica-kushan",
+        "consequence": false
+      },
+      {
+        "span": "0150",
+        "action": "route.draw { points: [27.5, 77.67, 34, 71.6, 36.76, 66.9, 39.5, 76], labels: ['', 'Trade and Buddhism', '', ''] }",
+        "caption": "Goods and the teaching of the Buddha travel through their lands to Central Asia.",
+        "source": "src-uw-kushan",
+        "consequence": false
+      },
+      {
+        "span": "0250",
+        "action": "pulse { lat: 34, lon: 69, radius_km: 900, label: 'The end' }",
+        "caption": "By the middle of the third century their power is gone.",
+        "source": "src-iranica-kushan",
+        "consequence": true
+      }
+    ]
+  }
 }

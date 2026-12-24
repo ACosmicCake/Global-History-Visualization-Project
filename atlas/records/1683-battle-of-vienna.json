@@ -1,7 +1,7 @@
 {
   "id": "1683-battle-of-vienna",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is the Kahlenberg summit (Wien Geschichte Wiki gives 48°16'34.36\" N, 16°19'59.05\" E; converted to decimals). Fighting spread over slopes and villages north-west of the city. Both publishers are Austrian; troop numbers omitted as they vary.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -125,7 +125,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T22:10:38.377Z"
+  "published_at": "2026-10-22T22:10:38.377Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1683-07",
+        "action": "flow.arcs { from: [44.8, 20.46], to: [48.208, 16.373], labels: ['Ottoman army'] }",
+        "caption": "An Ottoman army under the grand vizier Kara Mustafa besieges Vienna.",
+        "source": "src-habsburger",
+        "consequence": false
+      },
+      {
+        "span": "1683-09-12",
+        "action": "marker.pin { at: [48.27621, 16.33307], label: 'Kahlenberg' }",
+        "caption": "From the hills north of the city King John III Sobieski of Poland attacks with a relief army.",
+        "source": "src-wgw-kahlenberg",
+        "consequence": false
+      },
+      {
+        "span": "1683-09-12",
+        "action": "pulse { lat: 48.21, lon: 16.34, radius_km: 8, label: 'The siege is broken' }",
+        "caption": "The Ottomans are beaten and Kara Mustafa flees.",
+        "source": "src-wgw",
+        "consequence": false
+      },
+      {
+        "span": "1699",
+        "action": "pulse { lat: 47.2, lon: 19.4, radius_km: 250, label: 'Hungary' }",
+        "caption": "The victory is linked to the end of Ottoman rule in Hungary.",
+        "source": "src-wgw",
+        "consequence": true
+      }
+    ]
+  }
 }

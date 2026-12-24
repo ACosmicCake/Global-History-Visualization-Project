@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-baibars",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "No Ain Jalut record exists yet, so no link. Pin is Damascus (place of death), not the sultanate seat. EBSCO says he defeated a Mongol army at Ayn Jalut in 1260; Encyclopedia.com says he led the charge in September 1260. Both give 1 July 1277 for death. The 1250 link is thematic only.",
   "author": "historian-agent:o-s115",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:32:54.144Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1223",
+        "action": "pulse { lat: 47.5, lon: 36, radius_km: 400, label: 'Kipchak Turks' }",
+        "caption": "Baybars is born north of the Black Sea among the Kipchak Turks.",
+        "source": "src-ebsco-baybars",
+        "consequence": false
+      },
+      {
+        "span": "1260-09",
+        "action": "marker.pin { at: [32.5486, 35.3558], label: 'Ain Jalut' }",
+        "caption": "In 1260 he leads the charge against the Mongols at Ain Jalut.",
+        "source": "src-encyc-baybars",
+        "consequence": false
+      },
+      {
+        "span": "1260-10",
+        "action": "marker.pin { at: [30.04, 31.24], label: 'Sultan' }",
+        "caption": "Soon after he becomes sultan of the Mamluks.",
+        "source": "src-ebsco-baybars",
+        "consequence": false
+      },
+      {
+        "span": "1277-07-01",
+        "action": "marker.pin { at: [33.51307, 36.30958], label: 'Damascus' }",
+        "caption": "He dies in Damascus on 1 July 1277.",
+        "source": "src-encyc-baybars",
+        "consequence": true
+      }
+    ]
+  }
 }

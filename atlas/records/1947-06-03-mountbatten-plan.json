@@ -1,7 +1,7 @@
 {
   "id": "1947-06-03-mountbatten-plan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Least sure of the pin: the plan was broadcast from New Delhi and read in both Houses in London; New Delhi is used. Dominion status and the August 1947 date follow the National Archives page; the Hansard text was read for the assembly votes, boundary commissions and Sylhet referendum.",
   "author": "historian-agent:o-s6",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:55:50.355Z",
   "changelog": [
     {
@@ -138,24 +138,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1947",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 3 June 1947 the British government and Viceroy Lord Mountbatten announced, with Nehru and Jinnah, a plan to end British rule by dividing British India into India…",
-        "source": "src-hansard"
+        "span": "1947-06-03",
+        "action": "marker.pin { at: [28.61389, 77.20889], label: 'New Delhi' }",
+        "caption": "The viceroy Lord Mountbatten, with Nehru and Jinnah, announces how British rule will end.",
+        "source": "src-nationalarchives",
+        "consequence": false
       },
       {
-        "span": "1947",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Power passed a year earlier than first planned.",
+        "span": "1947-06-03",
+        "action": "polity.show { names: [British Raj], as_of: 1945, label: 'British India', keep: 0 }",
+        "caption": "British India is to be divided into India and Pakistan. The assemblies of the provinces will vote on partition.",
         "source": "src-hansard",
+        "consequence": false
+      },
+      {
+        "span": "1947-07",
+        "action": "marker.pin { at: [24.9, 91.87], label: 'Sylhet' }",
+        "caption": "Sylhet is to hold a referendum. Commissions will draw the new borders.",
+        "source": "src-hansard",
+        "consequence": false
+      },
+      {
+        "span": "1947-08-15",
+        "action": "pulse { lat: 25, lon: 78, radius_km: 1600, label: 'A year early' }",
+        "caption": "Power is handed over a year earlier than first planned.",
+        "source": "src-nationalarchives",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-aisha-bint-abi-bakr",
@@ -138,7 +138,7 @@
   ],
   "reviewer_note": "Religious figure treated neutrally; traditions differ on events and ages. Encyclopedia of Women entry gives death 8 July in its header and 13 July in the text, and a battle date of \"December 636\" in its timeline that conflicts with its own 656 text. The battle site is not named on the opened pages.",
   "author": "historian-agent:o-s81",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:48:02.815Z",
   "changelog": [
     {
@@ -150,6 +150,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0614",
+        "action": "marker.pin { at: [21.42, 39.83], label: 'Mecca' }",
+        "caption": "Aisha is born in Mecca, a daughter of Abu Bakr.",
+        "source": "src-encwomen-aisha",
+        "consequence": false
+      },
+      {
+        "span": "0624",
+        "action": "marker.pin { at: [24.47115, 39.61112], label: 'Medina' }",
+        "caption": "In Medina she is married to Muhammad. In 632 he dies in her house.",
+        "source": "src-encwomen-aisha",
+        "consequence": false
+      },
+      {
+        "span": "0656",
+        "action": "flow.arcs { from: [24.47, 39.61], to: [30.5, 47.8], labels: ['Battle of the Camel'] }",
+        "caption": "In 656 she is at a battle in Iraq, named after the camel she rides.",
+        "source": "src-ebsco-aisha",
+        "consequence": false
+      },
+      {
+        "span": "0678",
+        "action": "pulse { lat: 24.471, lon: 39.611, radius_km: 30, label: 'Back in Medina' }",
+        "caption": "She goes back to Medina and dies there in 678.",
+        "source": "src-encwomen-aisha",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1789-07-14-storming-of-the-bastille",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Least sure of the class of histoire-image.org (an educational image-analysis site). The pin is Place de la Bastille, the former fortress site as listed by GeoNames. Casualty counts differ between sources and are not given.",
   "author": "historian-agent:o-s45",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:27:46.401Z",
   "changelog": [
     {
@@ -138,23 +138,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1789-07-14",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 14 July 1789 a crowd in Paris, seeking gunpowder and arms, attacked the Bastille fortress after royal troops had massed near the city and minister Necker had…",
-        "source": "src-whe-bastille"
+        "span": "1789-07-11",
+        "action": "marker.pin { at: [48.8566, 2.3522], label: 'Paris' }",
+        "caption": "Royal troops gather near Paris, and the popular minister Necker is dismissed.",
+        "source": "src-whe-bastille",
+        "consequence": false
       },
       {
-        "span": "1789",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Governor de Launay was killed by the crowd on the way to the Hôtel de Ville.",
+        "span": "1789-07-14",
+        "action": "marker.pin { at: [48.8531, 2.3692], label: 'The Bastille' }",
+        "caption": "A crowd looking for gunpowder and weapons attacks the Bastille. After a fight the garrison surrenders.",
+        "source": "src-whe-bastille",
+        "consequence": false
+      },
+      {
+        "span": "1789-07-14",
+        "action": "numbers.counter { value: 7, unit: prisoners inside, lat: 48.853, lon: 2.369 }",
+        "caption": "The crowd kills the governor, de Launay, on the way to the city hall.",
         "source": "src-whe-bastille",
         "consequence": true
       }

@@ -1,7 +1,7 @@
 {
   "id": "1260-battle-of-ain-jalut",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Least sure of the exact site: the pin is the Well of Harod, which Wikidata lists as the spring; both sources place the battle at the spring of Ain Jalut in the Jezreel Valley. Sources disagree on Mongol numbers (EBSCO: no more than twenty thousand; TheCollector: around 12,000) and on whether Kitbuqa was captured and beheaded (EBSCO) or died fighting (TheCollector), so neither is stated.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:46.740Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1260-08",
+        "action": "flow.arcs { from: [30.04, 31.24], to: [32.549, 35.356], labels: ['Mamluks'] }",
+        "caption": "Sultan Qutuz leads an army from Egypt against the Mongols. Baybars goes ahead.",
+        "source": "src-ebsco-ainjalut",
+        "consequence": false
+      },
+      {
+        "span": "1260-09-03",
+        "action": "marker.pin { at: [32.54861, 35.35583], label: 'Ain Jalut' }",
+        "caption": "At a spring in the valley of Jezreel they beat the Mongols under Kitbuqa.",
+        "source": "src-collector-ainjalut",
+        "consequence": false
+      },
+      {
+        "span": "1260-09",
+        "action": "pulse { lat: 33.5, lon: 37, radius_km: 600, label: 'Stopped' }",
+        "caption": "The Mongol advance is halted. The Mamluks now hold the land from Egypt to the Euphrates.",
+        "source": "src-ebsco-ainjalut",
+        "consequence": true
+      }
+    ]
+  }
 }

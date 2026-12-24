@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1609-kepler-astronomia-nova",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Place differs between sources: ETH e-rara says Heidelberg; University of Dayton lists Heidelberg or Prague; Smithsonian gives no place. Pinned Heidelberg per the library record; confidence probable.",
   "author": "historian-agent:o-s46",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:24:07.580Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1601",
+        "action": "marker.pin { at: [50.09, 14.42], label: 'Tycho Brahe' }",
+        "caption": "Johannes Kepler works with the observations of Mars that Tycho Brahe has made.",
+        "source": "src-si",
+        "consequence": false
+      },
+      {
+        "span": "1609",
+        "action": "marker.pin { at: [49.40936, 8.69472], label: 'Heidelberg' }",
+        "caption": "In 1609 his book Astronomia nova appears.",
+        "source": "src-erara",
+        "consequence": false
+      },
+      {
+        "span": "1609",
+        "action": "numbers.counter { value: 2, unit: laws of planetary motion, lat: 49.41, lon: 8.69 }",
+        "caption": "Planets move around the Sun in ellipses, he finds. They move faster when they are closer to it.",
+        "source": "src-dayton",
+        "consequence": true
+      }
+    ]
+  }
 }

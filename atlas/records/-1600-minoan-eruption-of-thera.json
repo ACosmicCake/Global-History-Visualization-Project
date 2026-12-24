@@ -1,7 +1,7 @@
 {
   "id": "-1600-minoan-eruption-of-thera",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Least sure of how to set the single date range: sources disagree and I took the radiocarbon start (1627 BCE) and an approximate late-16th-century end. Both source PDFs were read through pdftotext. The pin is the Wikidata caldera point.",
   "author": "historian-agent:o-s63",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "perspectives": [
     {
       "holder": "Friedrich et al. (2006), radiocarbon",
@@ -163,6 +163,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1610 BCE",
+        "action": "marker.pin { at: [36.40361, 25.39639], label: 'Thera' }",
+        "caption": "A volcano erupts on the island of Thera in the Aegean.",
+        "source": "src-friedrich2006",
+        "consequence": false
+      },
+      {
+        "span": "1610 BCE",
+        "action": "marker.pin { at: [36.3517, 25.4036], label: 'Akrotiri' }",
+        "caption": "Ash buries the town of Akrotiri.",
+        "source": "src-raj2023",
+        "consequence": false
+      },
+      {
+        "span": "1600 BCE",
+        "action": "pulse { lat: 36, lon: 27, radius_km: 900, label: 'Ash' }",
+        "caption": "Ash falls across the eastern Mediterranean.",
+        "source": "src-raj2023",
+        "consequence": false
+      },
+      {
+        "span": "2006",
+        "action": "numbers.counter { range: [1600, 1627], unit: BCE, says a buried olive branch, lat: 36.4, lon: 25.4 }",
+        "caption": "Archaeologists have long put the eruption later, in the 1500s BCE. The debate goes on.",
+        "source": "src-friedrich2006",
+        "consequence": true
+      }
+    ]
+  }
 }

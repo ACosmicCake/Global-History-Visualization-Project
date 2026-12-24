@@ -1,7 +1,7 @@
 {
   "id": "-2200-4-2-kiloyear-event",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Least sure of the date: the id says 2200 BCE, but the boundary is given as 4250 years before 2000 CE (astronomical year -2250) and The Conversation says 4,200 years ago. The pin is the Mawmluh Cave stalagmite, the sourced type section, with 5 km uncertainty for the cave; the event itself is wider. The civilization-collapse link is only noted as coincidence on the opened page, not established.",
   "author": "historian-agent:o-s67",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:35:46.193Z",
   "changelog": [
     {
@@ -133,6 +133,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2250 BCE",
+        "action": "pulse { lat: 28, lon: 55, radius_km: 4000, label: 'Colder and drier' }",
+        "caption": "In many places the climate suddenly turns cooler and drier.",
+        "source": "src-pages2023",
+        "consequence": false
+      },
+      {
+        "span": "2200 BCE",
+        "action": "pulse { lat: 30, lon: 50, radius_km: 3000, label: 'Early civilizations' }",
+        "caption": "At about the same time people leave their homes and early civilizations collapse.",
+        "source": "src-conversation2018",
+        "consequence": false
+      },
+      {
+        "span": "2018",
+        "action": "marker.pin { at: [25.25889, 91.7125], label: 'Mawmluh Cave' }",
+        "caption": "A stalagmite in a cave in India now marks the start of a new age in the history of the Earth.",
+        "source": "src-conversation2018",
+        "consequence": true
+      }
+    ]
+  }
 }

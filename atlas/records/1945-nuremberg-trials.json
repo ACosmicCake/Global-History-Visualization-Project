@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1945-nuremberg-trials",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "The US Holocaust Memorial Museum says 24 were indicted and 22 stood trial. It dates the verdict to 1 October 1946. The later Nuremberg proceedings are separate and not covered here.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:43:36.935Z",
   "changelog": [
     {
@@ -152,23 +152,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1945-11-20",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "From 20 November 1945 to 1 October 1946, an International Military Tribunal set up by the United States, Britain, France and the Soviet Union sat in Nuremberg's Palace…",
-        "source": "src-ushmm-imt"
+        "action": "flow.arcs { from: [38.9, -77.04, 51.5, -0.13, 48.85, 2.35, 55.75, 37.62], to: [49.454, 11.078], labels: ['Four powers'] }",
+        "caption": "The United States, Britain, France and the Soviet Union set up a court in Nuremberg.",
+        "source": "src-ushmm-imt",
+        "consequence": false
       },
       {
-        "span": "1946",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It established crimes against humanity as crimes under international law.",
+        "span": "1945-11-20",
+        "action": "marker.pin { at: [49.45389, 11.0775], label: 'Palace of Justice' }",
+        "caption": "It tries 22 leading figures of Nazi Germany.",
+        "source": "src-ushmm-imt",
+        "consequence": false
+      },
+      {
+        "span": "1946-10-01",
+        "action": "chart.bars { labels: ['Convicted', 'Acquitted'], values: [19, 3], unit: defendants, lat: 49.45, lon: 11.08 }",
+        "caption": "The judges convict 19 and acquit three. Twelve are sentenced to death.",
+        "source": "src-ushmm-imt",
+        "consequence": false
+      },
+      {
+        "span": "1946-10-01",
+        "action": "pulse { lat: 49.45, lon: 11.08, radius_km: 1500, label: 'Crimes against humanity' }",
+        "caption": "The trial makes crimes against humanity part of international law.",
         "source": "src-ushmm-imt",
         "consequence": true
       }

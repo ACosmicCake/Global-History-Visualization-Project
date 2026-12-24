@@ -1,7 +1,7 @@
 {
   "id": "1954-battle-of-dien-bien-phu",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure of the 13 March start (one popular source drawing on Bernard Fall) and of casualty figures, which are left out of the summary (Fall gives 15,094 French and allied troops in the valley and about 25,000 Viet Minh casualties). The pin is the town, not the strongpoints.",
   "author": "historian-agent:o-s27",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -133,24 +133,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T07:49:31.045Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1954",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "From 13 March to 7 May 1954 Viet Minh forces under Vo Nguyen Giap besieged the French fortified garrison in the valley of Dien Bien Phu in northwestern…",
-        "source": "src-histstate"
+        "span": "1954-03-13",
+        "action": "marker.pin { at: [21.39238, 103.01596], label: 'Dien Bien Phu' }",
+        "caption": "The Viet Minh under Vo Nguyen Giap surround a French fortress in a valley of northwestern Vietnam.",
+        "source": "src-historynet",
+        "consequence": false
       },
       {
-        "span": "1954",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The defeat ended French military influence in Indochina and led into the Geneva talks, which divided Vietnam at the 17th parallel.",
+        "span": "1954-05-07",
+        "action": "pulse { lat: 21.392, lon: 103.016, radius_km: 8, label: 'The fortress falls' }",
+        "caption": "On 7 May they overrun it.",
+        "source": "src-historynet",
+        "consequence": false
+      },
+      {
+        "span": "1954-07",
+        "action": "flow.arcs { from: [21.39, 103.02], to: [46.2, 6.15], labels: ['Geneva'] }",
+        "caption": "The defeat ends French military power in Indochina. Talks follow in Geneva.",
+        "source": "src-histstate",
+        "consequence": false
+      },
+      {
+        "span": "1954-07",
+        "action": "route.draw { points: [17, 106, 17, 106.5, 17.01, 107.1], labels: ['', '17th parallel', ''] }",
+        "caption": "They divide Vietnam at the 17th parallel.",
         "source": "src-histstate",
         "consequence": true
       }

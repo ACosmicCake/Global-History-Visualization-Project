@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s80",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "0850-one-thousand-and-one-nights",
@@ -128,5 +133,33 @@
     }
   ],
   "reviewer_note": "Tradition, not an event: 9th-century Baghdad rests on the Library of Congress wording about the manuscript tradition; no surviving 9th-century manuscript was cited by an opened page. The pin is Baghdad as named by LOC, with the full range of origins (Persia, India, Syria, Egypt) recorded in the summary. Dated by tradition; the id's 0850 is a label.",
-  "published_at": "2026-10-22T15:30:09.664Z"
+  "published_at": "2026-10-22T15:30:09.664Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0850",
+        "action": "flow.arcs { from: [27, 78, 32.5, 53, 38, 24], to: [33.315, 44.366], labels: ['Indian, Persian and Greek tales'] }",
+        "caption": "Stories from many countries come together in Baghdad and are told in Arabic.",
+        "source": "src-cul",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "flow.arcs { from: [33.32, 44.37], to: [33.51, 36.31, 30.05, 31.25], labels: ['Syria', 'Egypt'] }",
+        "caption": "Syria and Egypt add tales of their own.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "pulse { lat: 33.5, lon: 36.3, radius_km: 500, label: 'The oldest manuscript' }",
+        "caption": "The oldest Arabic manuscript found so far dates from the 14th or 15th century.",
+        "source": "src-loc",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1879-war-of-the-pacific",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "Pin is Antofagasta, named on the Country Studies page as the port near the disputed border; the war spanned three countries, so uncertainty is 600 km. Memoria Chilena has Tacna and Arica left to a later plebiscite; the summary omits them. No casualty figures and no declaration or Antofagasta occupation date on opened pages. Least sure of the Memoria Chilena date wording.",
   "author": "historian-agent:o-s41",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -128,7 +128,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T10:06:18.754Z"
+  "published_at": "2026-10-22T10:06:18.754Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1879",
+        "action": "flow.arcs { from: [-27.4, -70.3], to: [-23.646, -70.398], labels: ['Chilean troops'] }",
+        "caption": "Chile sends troops into a desert that Bolivia claims too.",
+        "source": "src-countrystudies",
+        "consequence": false
+      },
+      {
+        "span": "1879",
+        "action": "sites.show { at: [-33.45, -70.67, -16.5, -68.15, -12.05, -77.04], labels: ['Chile', 'Bolivia', 'Peru'], style: seat }",
+        "caption": "Bolivia and Peru have been allies since 1873. Both are now at war with Chile.",
+        "source": "src-countrystudies",
+        "consequence": false
+      },
+      {
+        "span": "1881-01",
+        "action": "flow.arcs { from: [-33.05, -71.6], to: [-12.05, -77.04], labels: ['Lima taken'] }",
+        "caption": "In January 1881 Chile takes Lima.",
+        "source": "src-countrystudies",
+        "consequence": false
+      },
+      {
+        "span": "1883",
+        "action": "sites.show { at: [-20.2, -69.8, -23.65, -70.4], labels: ['Tarapacá', 'Antofagasta'] }",
+        "caption": "Peace comes in 1883. Chile gains the nitrate of the desert, and Bolivia loses its coast.",
+        "source": "src-memoria",
+        "consequence": true
+      }
+    ]
+  }
 }

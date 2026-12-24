@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s49",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0489-battle-of-marathon",
   "kind": "event",
   "title": "Battle of Marathon",
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0490 BCE",
+        "action": "flow.arcs { from: [37.6, 26.5], to: [38.153, 23.962], labels: ['Persian fleet'] }",
+        "caption": "A Persian army lands on the plain of Marathon.",
+        "source": "src-livius-marathon",
+        "consequence": false
+      },
+      {
+        "span": "0490 BCE",
+        "action": "chart.bars { labels: ['Persians', 'Athenians'], values: [25000, 10000], unit: soldiers (about), lat: 38.15, lon: 23.96 }",
+        "caption": "The Athenians face it with only Plataea at their side. The Spartans come too late.",
+        "source": "src-livius-marathon",
+        "consequence": false
+      },
+      {
+        "span": "0490 BCE",
+        "action": "marker.pin { at: [38.15327, 23.96209], label: 'Marathon' }",
+        "caption": "The Athenians win.",
+        "source": "src-livius-marathon",
+        "consequence": false
+      },
+      {
+        "span": "0490 BCE",
+        "action": "chart.bars { labels: ['Persian', 'Athenian'], values: [6400, 192], unit: dead, says Herodotus, lat: 38.15, lon: 23.96 }",
+        "caption": "These are the numbers that Herodotus gives.",
+        "source": "src-livius-marathon",
+        "consequence": true
+      }
+    ]
+  }
 }

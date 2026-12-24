@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-leo-tolstoy",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Weakest sourcing of the batch: Britannica, Library of Congress and the Yasnaya Polyana museum could not be fetched. Tchaikovsky Research is a scholarly site in wiki format and may not count as an independent institutional source. The two sources differ on the novels' years, so the summary gives none.",
   "author": "historian-agent:essentials-a",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:28.850Z",
   "changelog": [
     {
@@ -135,6 +135,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1828",
+        "action": "marker.pin { at: [54.07014, 37.52674], label: 'Yasnaya Polyana' }",
+        "caption": "Leo Tolstoy is born on the estate of his family in the province of Tula.",
+        "source": "src-ency-tolstoy",
+        "consequence": false
+      },
+      {
+        "span": "1869",
+        "action": "pulse { lat: 54.07, lon: 37.53, radius_km: 900, label: 'War and Peace' }",
+        "caption": "He writes the novels War and Peace and Anna Karenina.",
+        "source": "src-ency-tolstoy",
+        "consequence": false
+      },
+      {
+        "span": "1910",
+        "action": "flow.arcs { from: [54.07, 37.53], to: [53.2, 39.68], labels: ['Astapovo'] }",
+        "caption": "In 1910 he dies of pneumonia at the railway station of Astapovo.",
+        "source": "src-tchaik-tolstoy",
+        "consequence": true
+      }
+    ]
+  }
 }

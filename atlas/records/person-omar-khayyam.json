@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-omar-khayyam",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Al Jazeera gives his age inconsistently (26 on entering service). Pin is a city centroid; the observatory site is not located by the sources. Alternative pin: Nishapur.",
   "author": "historian-agent:o-s78",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:09:21.051Z",
   "changelog": [
     {
@@ -135,6 +135,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1048-05-18",
+        "action": "marker.pin { at: [36.21, 58.8], label: 'Nishapur' }",
+        "caption": "Omar Khayyam is born in Nishapur in Persia.",
+        "source": "src-mactutor-khayyam",
+        "consequence": false
+      },
+      {
+        "span": "1074",
+        "action": "flow.arcs { from: [36.21, 58.8], to: [32.67, 51.665], labels: ['Isfahan'] }",
+        "caption": "The sultan Malik-Shah invites him to Isfahan. For 18 years he leads the scientists of an observatory.",
+        "source": "src-mactutor-khayyam",
+        "consequence": false
+      },
+      {
+        "span": "1079",
+        "action": "pulse { lat: 32.67, lon: 51.67, radius_km: 700, label: 'A new calendar' }",
+        "caption": "In 1079 he helps to reform the calendar. He also sorts the cubic equations into types.",
+        "source": "src-mactutor-khayyam",
+        "consequence": false
+      },
+      {
+        "span": "1131",
+        "action": "pulse { lat: 36.21, lon: 58.8, radius_km: 30, label: 'Nishapur' }",
+        "caption": "He dies in his home town in 1131.",
+        "source": "src-aljazeera-khayyam",
+        "consequence": true
+      }
+    ]
+  }
 }
