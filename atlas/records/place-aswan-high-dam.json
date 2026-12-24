@@ -1,7 +1,7 @@
 {
   "id": "place-aswan-high-dam",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -188,7 +188,7 @@
   },
   "reviewer_note": "Shape wall with model.linear true as instructed. Egypt's State Information Service page (sis.gov.eg) gave a certificate error, so it is not used; the figures here are from EBSCO (reference) and NASA (government, no height). EBSCO says 'long' without saying it is the crest; I labelled it length (crest) because the page gives crest width right after. NASA says 3,830 m.",
   "author": "historian-agent:m-11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:15:37.338Z",
   "changelog": [
     {
@@ -200,6 +200,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1960",
+        "action": "marker.pin { at: [23.97041, 32.8749], label: 'Aswan High Dam' }",
+        "caption": "South of the city of Aswan Egypt begins to dam the Nile.",
+        "source": "src-ebsco-aswan",
+        "consequence": false
+      },
+      {
+        "span": "1970",
+        "action": "chart.bars { labels: ['Height', 'Width at the top'], values: [111, 40], unit: metres, lat: 23.97, lon: 32.87 }",
+        "caption": "In 1970 the dam is finished.",
+        "source": "src-ebsco-aswan",
+        "consequence": false
+      },
+      {
+        "span": "1971",
+        "action": "numbers.counter { value: 3.8, unit: kilometres long, about, lat: 23.97, lon: 32.87 }",
+        "caption": "It is one of the largest dams of earth and rock in the world.",
+        "source": "src-nasa-aswan",
+        "consequence": true
+      }
+    ]
+  }
 }

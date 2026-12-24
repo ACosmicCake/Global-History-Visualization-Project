@@ -1,7 +1,7 @@
 {
   "id": "1960-founding-of-opec",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "Pin is Baghdad city centre as a proxy for the conference venue. The OPEC site was not fetchable; a search-result snippet from it and others give 14 September as the signing day, not verified on an opened page.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:03.432Z",
   "changelog": [
     {
@@ -146,6 +146,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1960-08",
+        "action": "pulse { lat: 28, lon: 49, radius_km: 900, label: 'Prices cut' }",
+        "caption": "In August 1960 the oil companies cut the price on which the producing countries are paid.",
+        "source": "src-frus",
+        "consequence": false
+      },
+      {
+        "span": "1960-09-14",
+        "action": "flow.arcs { from: [35.7, 51.4, 29.37, 47.98, 24.7, 46.7, 10.5, -66.9], to: [33.341, 44.401], labels: ['Five countries'] }",
+        "caption": "Iran, Iraq, Kuwait, Saudi Arabia and Venezuela meet in Baghdad.",
+        "source": "src-energyed",
+        "consequence": false
+      },
+      {
+        "span": "1960-09-14",
+        "action": "marker.pin { at: [33.34058, 44.40088], label: 'OPEC' }",
+        "caption": "They found an organization to agree on their oil policy and defend their interests.",
+        "source": "src-frus",
+        "consequence": true
+      }
+    ]
+  }
 }

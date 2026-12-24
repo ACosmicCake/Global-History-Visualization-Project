@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "2010-arab-spring",
   "kind": "movement",
   "title": "Arab Spring",
@@ -128,6 +128,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2010-12-17",
+        "action": "marker.pin { at: [35.03823, 9.48494], label: 'Sidi Bouzid' }",
+        "caption": "In Tunisia a street vendor sets himself on fire.",
+        "source": "src-amnesty",
+        "consequence": false
+      },
+      {
+        "span": "2011-01",
+        "action": "flow.arcs { from: [35.04, 9.48], to: [30.04, 31.24, 32.89, 13.19, 33.51, 36.29, 26.23, 50.59], labels: ['Egypt', 'Libya', 'Syria', 'Bahrain'] }",
+        "caption": "Protests against the rulers spread across the Arab world.",
+        "source": "src-amnesty",
+        "consequence": false
+      },
+      {
+        "span": "2011-10",
+        "action": "sites.show { at: [36.8, 10.18, 30.04, 31.24, 32.89, 13.19], labels: ['Tunisia', 'Egypt', 'Libya'] }",
+        "caption": "Three rulers lose power.",
+        "source": "src-history",
+        "consequence": false
+      },
+      {
+        "span": "2012",
+        "action": "sites.show { at: [33.51, 36.29, 26.23, 50.59], labels: ['Syria', 'Bahrain'] }",
+        "caption": "In Bahrain the protests are crushed. Syria slides into civil war.",
+        "source": "src-history",
+        "consequence": true
+      }
+    ]
+  }
 }

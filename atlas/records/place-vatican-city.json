@@ -1,7 +1,7 @@
 {
   "id": "place-vatican-city",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -102,7 +102,7 @@
   ],
   "reviewer_note": "Sources give the Lateran Treaty date of 11 February 1929 as the definition of the state; Britannica only says 1929. The Wikidata inception matches. The place's earlier history spans about two millennia, but the outline dates the polity from 1929. (Drafted by the Wikipedia pipeline from UNESCO, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T00:04:34.048Z",
   "changelog": [
     {
@@ -114,6 +114,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1929-02-11",
+        "action": "marker.pin { at: [41.904, 12.453], label: 'Vatican City' }",
+        "caption": "On 11 February 1929 the Lateran Treaty makes a tiny state inside Rome. The pope is its ruler.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1929-02-12",
+        "action": "pulse { lat: 41.9029, lon: 12.4545, radius_km: 1, label: 'Sistine Chapel' }",
+        "caption": "St Peter’s and the Sistine Chapel stand here, with great art of the Renaissance and the Baroque.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1984",
+        "action": "pulse { lat: 41.904, lon: 12.453, radius_km: 4000, label: 'Seat of the Roman Catholic Church' }",
+        "caption": "In 1984 the whole state becomes a World Heritage site.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

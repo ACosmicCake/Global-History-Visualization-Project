@@ -1,7 +1,7 @@
 {
   "id": "1960-year-of-africa",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Continent-wide process: the pin is Cameroon, first to become independent in 1960 (LOC), with 2,500 km uncertainty. The EBSCO country list was not reconciled against other pages. Whether Sharpeville is linked only as a same-year event is a judgment.",
   "author": "historian-agent:o-s76",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T14:19:15.284Z",
   "changelog": [
     {
@@ -132,6 +132,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1960-01-01",
+        "action": "marker.pin { at: [3.87, 11.52], label: 'Cameroon' }",
+        "caption": "On the first day of 1960 Cameroon becomes independent.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1960-07",
+        "action": "sites.show { at: [6.13, 1.22, -18.9, 47.5, -4.32, 15.31, 2.04, 45.34], labels: ['Togo', 'Madagascar', 'Congo', 'Somalia'], style: seat }",
+        "caption": "Togo, Madagascar, the Congo and Somalia follow.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1960-11",
+        "action": "sites.show { at: [9.06, 7.49, 18.08, -15.98], labels: ['Nigeria', 'Mauritania'], style: seat }",
+        "caption": "Then Nigeria and Mauritania.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1960-12",
+        "action": "numbers.counter { value: 17, unit: new independent countries in one year, lat: 5, lon: 18 }",
+        "caption": "Most had been colonies of France or Britain. The year is remembered as the Year of Africa.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

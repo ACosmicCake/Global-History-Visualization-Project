@@ -1,7 +1,7 @@
 {
   "id": "1935-10-03-second-italo-ethiopian-war",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Invasion commenced on 3 October 1935 with Italian troops crossing the border and air attacks on Adwa and Adigrat; coordinates anchor at the capital Addis Ababa via GeoNames 344979.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:34:10.130Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1935-10-03",
+        "action": "flow.arcs { from: [15.33, 38.93], to: [14.2, 38.9], labels: ['Italian army'] }",
+        "caption": "Without a declaration of war Fascist Italy crosses the river Mareb into Ethiopia.",
+        "source": "src-frus-1935-d544",
+        "consequence": false
+      },
+      {
+        "span": "1936-01",
+        "action": "pulse { lat: 13, lon: 39.3, radius_km: 250, label: 'Mustard gas' }",
+        "caption": "Its aircraft spray mustard gas, which is banned.",
+        "source": "src-sipri-chemical-weapons-1935",
+        "consequence": false
+      },
+      {
+        "span": "1936-05-05",
+        "action": "marker.pin { at: [9.02497, 38.74689], label: 'Addis Ababa' }",
+        "caption": "In May 1936 the Italians enter the capital.",
+        "source": "src-sipri-chemical-weapons-1935",
+        "consequence": false
+      },
+      {
+        "span": "1936-07",
+        "action": "marker.pin { at: [46.21, 6.14], label: 'League of Nations' }",
+        "caption": "The League of Nations has not been able to stop it.",
+        "source": "src-sipri-chemical-weapons-1935",
+        "consequence": true
+      }
+    ]
+  }
 }

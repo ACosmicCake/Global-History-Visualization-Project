@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-bill-gates",
@@ -141,7 +141,7 @@
   ],
   "reviewer_note": "Living person: when.end is a placeholder equal to the birth date. HISTORY gives 4 April 1975 for the founding while HistoryLink dates the Micro-Soft partnership to summer 1975, so the summary says only 1975.",
   "author": "historian-agent:essentials-c",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:20.321Z",
   "changelog": [
     {
@@ -153,6 +153,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1955-10-28",
+        "action": "marker.pin { at: [47.60621, -122.33207], label: 'Seattle' }",
+        "caption": "Bill Gates is born in Seattle.",
+        "source": "src-historylink-gates",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "flow.arcs { from: [42.37, -71.11], to: [35.08, -106.65], labels: ['Albuquerque'] }",
+        "caption": "As a student at Harvard he writes software for the Altair computer. With Paul Allen he founds Microsoft in Albuquerque.",
+        "source": "src-history-ms",
+        "consequence": false
+      },
+      {
+        "span": "1979",
+        "action": "flow.arcs { from: [35.08, -106.65], to: [47.61, -122.2], labels: ['Washington State'] }",
+        "caption": "In 1979 the company moves to Washington State.",
+        "source": "src-history-ms",
+        "consequence": false
+      },
+      {
+        "span": "2008",
+        "action": "pulse { lat: 47.62, lon: -122.35, radius_km: 20, label: 'Foundation' }",
+        "caption": "Since 2008 he has worked for the foundation that he set up with Melinda Gates.",
+        "source": "src-chm-gates",
+        "consequence": true
+      }
+    ]
+  }
 }

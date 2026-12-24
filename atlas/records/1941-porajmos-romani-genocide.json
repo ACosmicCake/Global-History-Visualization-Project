@@ -1,7 +1,7 @@
 {
   "id": "1941-porajmos-romani-genocide",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Pin is Birkenau as a sourced representative site only; the process was continent-wide (shootings in the Soviet Union, Croatia, Romania deportations), hence the 2,500 km uncertainty. USHMM says about 23,000 Roma and Sinti were deported to Auschwitz with roughly 21,000 dying; the Auschwitz Museum says 21,000 were registered and 19,000 died, plus 2,000 unregistered. Birkenau liquidation toll: Museum about 4,300; USHMM 4,200-4,300. The term Porajmos was not on the opened pages.",
   "author": "historian-agent:o-s43",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:16:55.780Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1939",
+        "action": "pulse { lat: 51, lon: 14, radius_km: 700, label: 'Roma and Sinti' }",
+        "caption": "Nazi Germany persecutes Roma and Sinti.",
+        "source": "src-ushmm-roma",
+        "consequence": false
+      },
+      {
+        "span": "1941",
+        "action": "flow.arcs { from: [52.5, 13.4], to: [55, 30, 50, 34], labels: ['', 'Shootings'] }",
+        "caption": "In the occupied Soviet Union they are shot. Others are sent to ghettos and camps.",
+        "source": "src-ushmm-roma",
+        "consequence": false
+      },
+      {
+        "span": "1944-08-02",
+        "action": "marker.pin { at: [50.0371, 19.1752], label: 'Auschwitz-Birkenau' }",
+        "caption": "In the night of 2 August 1944 the camp of the Roma families at Birkenau is emptied and the people are murdered.",
+        "source": "src-auschwitz-museum",
+        "consequence": false
+      },
+      {
+        "span": "1945",
+        "action": "numbers.counter { range: [250000, 500000], unit: people killed, by estimate, lat: 50, lon: 19 }",
+        "caption": "At least 250,000 are dead. Some scholars think it was twice as many.",
+        "source": "src-ushmm-roma",
+        "consequence": true
+      }
+    ]
+  }
 }
