@@ -1,7 +1,7 @@
 {
   "id": "-115ka-dansgaard-oeschger-events",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -96,7 +96,7 @@
   ],
   "reviewer_note": "Least sure of the date range: the id says 115 ka and the events recur through the whole Last Glacial, but the only dated window on an opened page is the ~123-100 ka inception, so the range is narrower than the process. The NBI abstract page text does not name its authors or year. The pin uses the NorthGRIP coordinates printed in Capron et al.",
   "author": "historian-agent:o-s90",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:05:27.401Z",
   "changelog": [
     {
@@ -108,6 +108,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 110,000 years ago",
+        "action": "marker.pin { at: [75, -42.3], label: 'NorthGRIP, Greenland' }",
+        "caption": "The last ice age begins. Snow falls on Greenland year after year and turns to ice.",
+        "source": "src-capron",
+        "consequence": false
+      },
+      {
+        "span": "c. 104,000 years ago",
+        "action": "chart.bars { labels: ['Event 24', 'Event 23'], values: [16, 10], unit: '°C warmer, very quickly', lat: 75, lon: -42.3 }",
+        "caption": "Again and again the cold is broken. Greenland grows warmer by many degrees.",
+        "source": "src-capron",
+        "consequence": false
+      },
+      {
+        "span": "c. 100,000 years ago",
+        "action": "pulse { lat: 55, lon: -30, radius_km: 2200, label: 'Atlantic currents' }",
+        "caption": "Then the cold comes back. Many explain these jumps by changes in the currents of the Atlantic.",
+        "source": "src-nbi",
+        "consequence": true
+      }
+    ]
+  }
 }

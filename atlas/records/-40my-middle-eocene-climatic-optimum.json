@@ -1,7 +1,7 @@
 {
   "id": "-40my-middle-eocene-climatic-optimum",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -151,7 +151,7 @@
   ],
   "reviewer_note": "Least sure of the pin: global event with no sourced type site on the opened pages, so a generic Pacific point is used with 10000 km uncertainty. Both sources are abstracts, not full texts; the OA-ICC page reposts the journal abstract.",
   "author": "historian-agent:o-s83",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:55:08.440Z",
   "changelog": [
     {
@@ -163,6 +163,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 40.4 million years ago",
+        "action": "pulse { lat: -45, lon: 160, radius_km: 2500, label: 'Seas grow warmer' }",
+        "caption": "The oceans begin to warm, from the surface down to the deep.",
+        "source": "src-bohaty2009",
+        "consequence": false
+      },
+      {
+        "span": "c. 40.2 million years ago",
+        "action": "chart.bars { labels: ['Before', 'At the peak'], values: [1, 3], unit: 'times the CO2, at most', lat: -45, lon: 160 }",
+        "caption": "In the air there is two to three times as much carbon dioxide.",
+        "source": "src-bijl2010",
+        "consequence": false
+      },
+      {
+        "span": "c. 40 million years ago",
+        "action": "numbers.counter { range: [4, 6], unit: '°C warmer at the peak', lat: 0, lon: -160 }",
+        "caption": "The peak lasts less than 100,000 years. Then the warmth is gone again.",
+        "source": "src-bohaty2009",
+        "consequence": true
+      }
+    ]
+  }
 }

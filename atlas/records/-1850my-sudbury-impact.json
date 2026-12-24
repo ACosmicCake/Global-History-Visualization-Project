@@ -1,7 +1,7 @@
 {
   "id": "-1850my-sudbury-impact",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Least sure of the original crater size: Crater Explorer lists 250 km as an estimate and 200 to 250 km elsewhere, NASA says at least 200 km. Crater Explorer coordinates (N 46°36′ W 81°11′) are given to the minute; pin uncertainty is half the stated diameter. Crater Explorer is a personal site, so the precise age rests on it alone; NASA gives only a rounded figure.",
   "author": "historian-agent:o-s67",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:35:44.064Z",
   "changelog": [
     {
@@ -135,6 +135,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 1850 million years ago",
+        "action": "marker.pin { at: [46.6, -81.1833], label: 'Sudbury' }",
+        "caption": "A body from space strikes what is now Ontario in Canada.",
+        "source": "src-craterexplorer",
+        "consequence": false
+      },
+      {
+        "span": "c. 1850 million years ago",
+        "action": "pulse { lat: 46.6, lon: -81.18, radius_km: 115, label: 'Rings 200 to 250 km wide' }",
+        "caption": "The ground rises in rings and falls back. A lake of molten rock fills the middle.",
+        "source": "src-craterexplorer",
+        "consequence": false
+      },
+      {
+        "span": "c. 1849 million years ago",
+        "action": "chart.bars { labels: ['Length', 'Width'], values: [60, 30], unit: 'km: what is left', lat: 46.6, lon: -81.18 }",
+        "caption": "The melt cools. What is left of the great round structure today is an oval of rock.",
+        "source": "src-nasa-sudbury",
+        "consequence": true
+      }
+    ]
+  }
 }

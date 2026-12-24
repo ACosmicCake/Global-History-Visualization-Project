@@ -1,7 +1,7 @@
 {
   "id": "place-gobekli-tepe",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -231,7 +231,7 @@
   },
   "reviewer_note": "Shape ring (enclosures of T-pillars, per the brief). Least sure of the enclosure diameter: the only published figures are ranges (DAI 10-20 m; Penn Museum 10-30 m), so 20 m is the upper end of the DAI range, not a measured diameter of Enclosure D. The date the enclosures were backfilled is unsourced, so the 'ruined' phase begins at the end of the PPNA range. The DAI's own blog (dainst.blog) was unreachable, so the Tepe Telegrams mirror on wordpress.com is cited.",
   "author": "historian-agent:m-1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:35:32.968Z",
   "changelog": [
     {
@@ -243,6 +243,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "9600 BCE",
+        "action": "marker.pin { at: [37.2232, 38.9224], label: 'Göbekli Tepe' }",
+        "caption": "Hunters and gatherers put up stone pillars in circles on a ridge in south-eastern Türkiye.",
+        "source": "src-unesco-1572",
+        "consequence": false
+      },
+      {
+        "span": "9000 BCE",
+        "action": "numbers.counter { value: 5.5, unit: 'metres: the height of the two central pillars', lat: 37.22, lon: 38.92 }",
+        "caption": "The pillars have the shape of a T, and the tallest stand in the middle.",
+        "source": "src-unesco-1572",
+        "consequence": false
+      },
+      {
+        "span": "8800 BCE",
+        "action": "pulse { lat: 37.22, lon: 38.92, radius_km: 40, label: 'Filled in' }",
+        "caption": "In the end the circles are filled with earth, on purpose.",
+        "source": "src-penn-expedition",
+        "consequence": false
+      },
+      {
+        "span": "1996",
+        "action": "marker.pin { at: [37.2232, 38.9224], label: 'Found again' }",
+        "caption": "Archaeologists begin to dig here, and the work goes on to this day.",
+        "source": "src-dai-tepe",
+        "consequence": true
+      }
+    ]
+  }
 }

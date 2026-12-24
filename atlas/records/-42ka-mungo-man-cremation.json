@@ -1,7 +1,7 @@
 {
   "id": "-42ka-mungo-man-cremation",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "The id says Mungo Man but the cremation is Mungo Lady; the title corrects it (rename the id on expansion). Least sure of the date width (42,000 stated \"at least\") and of Mungo Lady's discovery year, which sources give as 1967 or 1968 (not claimed). The pin is the lake centre.",
   "author": "historian-agent:o-s27",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -145,7 +145,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T07:49:32.227Z"
+  "published_at": "2026-10-22T07:49:32.227Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 42,000 years ago",
+        "action": "marker.pin { at: [-33.75, 143.0833], label: 'Lake Mungo' }",
+        "caption": "A woman dies by a lake in what is now New South Wales.",
+        "source": "src-nsw",
+        "consequence": false
+      },
+      {
+        "span": "c. 42,000 years ago",
+        "action": "pulse { lat: -33.75, lon: 143.08, radius_km: 60, label: 'Burned and buried' }",
+        "caption": "Her people burn her body and lay the remains in a small pit. No older cremation is known.",
+        "source": "src-conv",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "marker.pin { at: [-33.75, 143.0833], label: 'Mungo Man' }",
+        "caption": "The grave of a man is found in the same region.",
+        "source": "src-abc",
+        "consequence": true
+      }
+    ]
+  }
 }

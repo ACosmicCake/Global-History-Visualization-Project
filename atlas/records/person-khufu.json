@@ -1,7 +1,7 @@
 {
   "id": "person-khufu",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -148,7 +148,7 @@
   ],
   "reviewer_note": "Reign length is the weak point: Year 26 (Tallet) conflicts with 23 years (Turin canon). Coordinates are his tomb.",
   "author": "historian-agent:o-s23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:01:40.490Z",
   "changelog": [
     {
@@ -160,6 +160,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2589 BCE",
+        "action": "marker.pin { at: [29.979, 31.134], label: 'Giza' }",
+        "caption": "Khufu becomes king of Egypt. He is the second of the 4th Dynasty.",
+        "source": "src-encyclopedia-khufu",
+        "consequence": false
+      },
+      {
+        "span": "2580 BCE",
+        "action": "pulse { lat: 29.98, lon: 31.13, radius_km: 60, label: 'The Great Pyramid' }",
+        "caption": "At Giza he has the largest of all pyramids built as his tomb.",
+        "source": "src-mota-great-pyramid",
+        "consequence": false
+      },
+      {
+        "span": "2566 BCE",
+        "action": "flow.arcs { from: [28.89, 32.68], to: [29.979, 31.134], labels: ['Papyri from Wadi al-Jarf'] }",
+        "caption": "Papyri from a harbour on the Red Sea survive from near the end of his reign.",
+        "source": "src-tallet2017",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [29.979, 31.134], label: '“Cheops”' }",
+        "caption": "His tomb still stands. Many know him by his Greek name, Cheops.",
+        "source": "src-encyclopedia-khufu",
+        "consequence": true
+      }
+    ]
+  }
 }

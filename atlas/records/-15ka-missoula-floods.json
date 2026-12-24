@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s58",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-15ka-missoula-floods",
   "kind": "event",
   "title": "Missoula floods",
@@ -134,6 +134,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 18,000 years ago",
+        "action": "marker.pin { at: [46.94, -114.14], label: 'Glacial Lake Missoula' }",
+        "caption": "A tongue of ice blocks a valley in Montana. Behind it a huge lake fills up.",
+        "source": "src-nps-missoula",
+        "consequence": false
+      },
+      {
+        "span": "c. 17,000 years ago",
+        "action": "flow.arcs { from: [48.0, -115.9], to: [47.6, -118.8, 46.2, -123.4], labels: ['Scablands', 'To the Pacific'] }",
+        "caption": "The dam of ice breaks. The lake empties across Idaho, Washington and Oregon.",
+        "source": "src-nps-missoula",
+        "consequence": false
+      },
+      {
+        "span": "c. 15,000 years ago",
+        "action": "pulse { lat: 47.5, lon: -118.6, radius_km: 150, label: 'Channeled Scablands' }",
+        "caption": "The water tears away the soil and cuts channels into bare rock.",
+        "source": "src-nps-missoula",
+        "consequence": false
+      },
+      {
+        "span": "c. 13,000 years ago",
+        "action": "numbers.counter { value: 100, unit: 'floods, at most', lat: 46.94, lon: -114.14 }",
+        "caption": "The ice closes the valley again, and again it breaks. This happens dozens of times.",
+        "source": "src-ucsc-missoula",
+        "consequence": true
+      }
+    ]
+  }
 }

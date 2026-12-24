@@ -1,7 +1,7 @@
 {
   "id": "-5my-zanclean-flood",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -142,7 +142,7 @@
   ],
   "reviewer_note": "The 2020 abstract presents the flood as a hypothesis being tested, so confidence is probable. Both opened pages share a lead author: different publishers, not independent research groups. Pin is the Strait of Gibraltar; the 2020 abstract describes a channel nearly 390 km long from the Gulf of Cádiz to the Algerian Basin.",
   "author": "historian-agent:o-s67",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:35:44.724Z",
   "changelog": [
     {
@@ -154,6 +154,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 5.4 million years ago",
+        "action": "pulse { lat: 37, lon: 12, radius_km: 1500, label: 'A sea almost dry' }",
+        "caption": "The Mediterranean is cut off from the ocean and has largely dried out.",
+        "source": "src-garcia2009",
+        "consequence": false
+      },
+      {
+        "span": "c. 5.33 million years ago",
+        "action": "flow.arcs { from: [36, -7.5], to: [36.1, -3], labels: ['The Atlantic breaks in'] }",
+        "caption": "At Gibraltar the Atlantic finds a way over the ridge and cuts a channel 200 kilometres long.",
+        "source": "src-garcia2009",
+        "consequence": false
+      },
+      {
+        "span": "c. 5.33 million years ago",
+        "action": "numbers.counter { value: 100, unit: 'million cubic metres of water a second', lat: 35.97, lon: -5.52 }",
+        "caption": "The stream swells to a flood that no river of today comes near.",
+        "source": "src-garcia2009",
+        "consequence": false
+      },
+      {
+        "span": "c. 5.33 million years ago",
+        "action": "pulse { lat: 36.5, lon: 15, radius_km: 1700, label: 'Full again' }",
+        "caption": "Most of the water arrives within two years, perhaps within months. The Mediterranean is a sea again.",
+        "source": "src-garcia2009",
+        "consequence": true
+      }
+    ]
+  }
 }

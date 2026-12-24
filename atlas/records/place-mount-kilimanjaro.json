@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-mount-kilimanjaro",
@@ -110,7 +110,7 @@
   ],
   "reviewer_note": "Least sure of the age: EBSCO says about 750,000 years; other pages seen in search (not used) give 1 to 3 million. Pin is UNESCO S3 4 0.012, E37 22 0.012 converted (property centre); Wikidata is -3.0667, 37.3592. No model (natural feature).",
   "author": "historian-agent:o-s98",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -121,7 +121,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T17:45:06.979Z"
+  "published_at": "2026-10-22T17:45:06.979Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 750,000 years ago",
+        "action": "marker.pin { at: [-3.0667, 37.3667], label: 'Kilimanjaro' }",
+        "caption": "Volcanoes rise from the plain in East Africa.",
+        "source": "src-ebsco-kili",
+        "consequence": false
+      },
+      {
+        "span": "c. 300,000 years ago",
+        "action": "pulse { lat: -3.07, lon: 37.36, radius_km: 50, label: 'Three cones' }",
+        "caption": "Three cones grow together: Shira, Mawenzi and Kibo. Two are extinct, and Kibo is only asleep.",
+        "source": "src-ebsco-kili",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 5895, unit: 'metres, the highest point of Africa', lat: -3.07, lon: 37.37 }",
+        "caption": "The mountain stands alone above the grassland, with a national park around it.",
+        "source": "src-unesco-403",
+        "consequence": true
+      }
+    ]
+  }
 }

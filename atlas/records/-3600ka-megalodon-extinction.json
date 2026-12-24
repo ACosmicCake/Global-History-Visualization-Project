@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-3600ka-megalodon-extinction",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Extinction date is an estimate that varies by study (3.6, 3.51, 2.6 Ma). Pin is a proxy (San Diego) for a global event; coordinates from GeoNames.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:25:11.257Z",
   "changelog": [
     {
@@ -148,6 +148,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 15 million years ago",
+        "action": "pulse { lat: 20, lon: -40, radius_km: 6000, label: 'In almost all seas' }",
+        "caption": "The giant shark megalodon hunts in seas almost all over the world.",
+        "source": "src-si-ocean",
+        "consequence": false
+      },
+      {
+        "span": "c. 3.6 million years ago",
+        "action": "marker.pin { at: [32.7157, -117.1647], label: 'Fossils of California' }",
+        "caption": "Its teeth become rare and then stop. The youngest reliable finds are about 3.6 million years old.",
+        "source": "src-peerj",
+        "consequence": false
+      },
+      {
+        "span": "2019",
+        "action": "chart.bars { labels: ['New date', 'Older estimate'], values: [3.6, 2.6], unit: 'million years ago', lat: 32.7, lon: -117.2 }",
+        "caption": "A new check of the fossils moves its end a million years back.",
+        "source": "src-peerj",
+        "consequence": true
+      }
+    ]
+  }
 }

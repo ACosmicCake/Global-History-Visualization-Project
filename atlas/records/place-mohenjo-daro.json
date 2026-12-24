@@ -1,7 +1,7 @@
 {
   "id": "place-mohenjo-daro",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -249,7 +249,7 @@
   },
   "reviewer_note": "Shape block. Least sure of the model overall: the 12 m height is a general 'mounds' figure from a non-expert page and the plan (180 by 108 ft) is for the Great Bath complex, not the whole mound, so the two refer to different features and the model is schematic. Britannica-type sources give 6 to 12 m for the citadel platform. Dates are the flourishing range, not the mound's construction.",
   "author": "historian-agent:m-4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -260,7 +260,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T05:13:01.869Z"
+  "published_at": "2026-10-22T05:13:01.869Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2600 BCE",
+        "action": "marker.pin { at: [27.3253, 68.1349], label: 'Mohenjo-daro' }",
+        "caption": "By the river Indus one of the largest cities of the Indus civilization grows.",
+        "source": "src-harappa-mohenjo",
+        "consequence": false
+      },
+      {
+        "span": "2400 BCE",
+        "action": "chart.bars { labels: ['Length', 'Width'], values: [12, 7], unit: 'metres: the Great Bath', lat: 27.33, lon: 68.13 }",
+        "caption": "On a raised mound stands a large basin of brick, the Great Bath.",
+        "source": "src-unesco-138",
+        "consequence": false
+      },
+      {
+        "span": "1900 BCE",
+        "action": "pulse { lat: 27.33, lon: 68.13, radius_km: 80, label: 'Left behind' }",
+        "caption": "After about 1900 BCE the city no longer flourishes.",
+        "source": "src-harappa-mohenjo",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 12, unit: 'metres above the plain, at the highest point', lat: 27.33, lon: 68.13 }",
+        "caption": "Its ruins still stand in the plain of Sindh.",
+        "source": "src-unesco-138",
+        "consequence": true
+      }
+    ]
+  }
 }

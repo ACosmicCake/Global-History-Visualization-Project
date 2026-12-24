@@ -1,7 +1,7 @@
 {
   "id": "-80my-hawaiian-emperor-seamount-chain",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Least sure of the date: the 80 million year figure is an estimate for the northern end in a USGS newsletter, and the same page says the oldest dated seamount is 65 million years, so the sources disagree on measured ages. Pin is the Hawaii end by Wikidata only. Wikidata gives no polygon for the chain.",
   "author": "historian-agent:o-s63",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:14:25.412Z",
   "changelog": [
     {
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 80 million years ago",
+        "action": "marker.pin { at: [51, 167.6], label: 'Oldest seamounts' }",
+        "caption": "Hot rock rises from deep in the Earth and builds a volcano on the floor of the Pacific.",
+        "source": "src-volcanowatch",
+        "consequence": false
+      },
+      {
+        "span": "c. 60 million years ago",
+        "action": "route.draw { points: [51, 167.6, 41, 170, 32, 172.5], labels: ['80 million years', 'Emperor Seamounts', 'The bend'] }",
+        "caption": "The seafloor moves on, and the next volcano grows beside the last. A chain forms.",
+        "source": "src-volcanowatch",
+        "consequence": false
+      },
+      {
+        "span": "c. 42 million years ago",
+        "action": "marker.pin { at: [32, 172.5], label: 'The bend' }",
+        "caption": "Here the line turns. Many explain this by a change in the direction of the Pacific plate.",
+        "source": "src-dalrymple1976",
+        "consequence": false
+      },
+      {
+        "span": "c. 0.4 million years ago",
+        "action": "route.draw { points: [32, 172.5, 25, -168, 19.82, -155.47], labels: ['The bend', 'Hawaiian Ridge', 'Hawaii'] }",
+        "caption": "More than 125 volcanoes now stand in a line. The youngest of them build the island of Hawaii.",
+        "source": "src-volcanowatch",
+        "consequence": true
+      }
+    ]
+  }
 }
