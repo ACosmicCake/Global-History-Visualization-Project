@@ -118,7 +118,7 @@ Stable, lowercase, ASCII, hyphenated. Never change or delete a published id.
 | `route.draw { points: [lat, lon, ...], labels: [...] }` | one journey or line, in order |
 | `sites.show { at: [lat, lon, ...], labels: [...] }` | places lighting up one after another |
 | `marker.pin { at: [lat, lon], label: 'Name' }` | one named place |
-| `chart.bars { labels: [A, B], values: [3, 10], unit: million }` | figures compared, beside the caption |
+| `chart.bars { labels: [A, B], values: [3, 10], unit: million, lat, lon }` | figures compared, beside the caption, with the globe turned to their place (default: the record's place) |
 | `numbers.counter { range: [lo, hi], prefix: about, unit: people }` or `value:` | a figure counting up |
 | `path.trace {}` | the record's own `where.geometry.waypoints` |
 | `region.fill { lat, lon, radius_km, label }`, `pulse { ... }` | a schematic area, a ring |

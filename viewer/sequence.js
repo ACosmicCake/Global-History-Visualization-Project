@@ -527,7 +527,7 @@
   // draw one story beat. done: draw it finished at once (stepping back and forth). Returns the time it still needs.
   async function story(ctx, id, name, params, year, home, dur, done) {
     const color = params.color || '#ffd98a', labels = params.labels || [], move = f => done || fly(ctx, f.lat, f.lng, f.alt);
-    if (name === 'chart.bars') { ctx.chart?.(labels.map((l, i) => [String(l), (params.values || [])[i]]), params.unit); if (!done) { move(frameOf(ctx, [home], params.alt ?? 1.1)); await wait(dur); } return; }
+    if (name === 'chart.bars') { ctx.chart?.(labels.map((l, i) => [String(l), (params.values || [])[i]]), params.unit); if (!done) { move(frameOf(ctx, [Number.isFinite(params.lat) && Number.isFinite(params.lon) ? { lat: params.lat, lon: params.lon } : { lat: home.lat, lon: home.lng }], params.alt ?? 1.1)); await wait(dur); } return; }
     if (name === 'polity.show') {
       const names = [].concat(params.names || []).map(String), got = await window.Borders?.shapesAt(names, params.as_of ?? Math.floor(year)) || [];
       if (id !== run) return;
