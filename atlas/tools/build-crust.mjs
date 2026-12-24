@@ -115,6 +115,6 @@ const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(H, 4
 const out = path.join(VIEWER, 'assets', 'paleo-crust.png');
 fs.writeFileSync(out, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(rows, { level: 9 })), chunk('IEND', Buffer.alloc(0))]));
 const area = min => { let s = 0, all = 0; for (let y = 0; y < H; y++) { const c = Math.cos(((90 - y - 0.5) * Math.PI) / 180); for (let x = 0; x < W; x++) { all += c; if (ages[y * W + x] >= min) s += c; } } return ((s / all) * 100).toFixed(1) + '%'; };
-console.log('cells carried', carried, '; raised to the model age because the 1,800 Ma map shows them', floored);
+console.log('cells carried', carried, 'of', W * H, '; quarter-cells raised to the model age because the 1,800 Ma map shows them', floored, 'of', carried * 4);
 console.log('share of the globe with crust at least as old as 1.8, 2.0, 2.5, 3.0, 3.5, 4.0 Ga:', [1800, 2000, 2500, 3000, 3500, 4000].map(area).join(' '));
 console.log('paleo-crust.png', fs.statSync(out).size, 'bytes');

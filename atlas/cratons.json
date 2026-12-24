@@ -1,36 +1,173 @@
 {
-  "_note": "A best guess, not a reconstruction: how the cratons may have moved before 1,800 Ma, where no plate model reaches. It starts from where CAO2024 puts each craton at 1,800 Ma and runs back through the configurations proposed in the literature. Each keyframe gives where a craton's centre stood (lat, lon in degrees) and how far it is turned about that centre (degrees, anticlockwise seen from above), relative to its 1,800 Ma orientation. Between keyframes the motion is interpolated. Boxes pick out each craton on today's map (west, east, south, north). atlas/tools/build-cratons.mjs turns this into viewer/paleo/cratons.json and the craton channel of viewer/assets/paleo-crust.png.",
+  "_note": "A best guess, not a reconstruction: how the cratons may have moved before 1,800 Ma, where no plate model reaches. It starts where CAO2024 puts each craton at 1,800 Ma. What is measured comes first: a paleomagnetic pole (age in Ma, pole latitude and longitude in today's coordinates, 95% error in degrees, rock unit, source) fixes a craton's latitude and which way it faced at that age, though not its longitude or which end of the pole was north. Joins say when a craton rode with another, and how the two fitted: 'model' as at 1,800 Ma, three numbers for a published rotation (pole latitude, longitude, angle), 'poles' turned until the two cratons' poles of the age 'at' meet, 'margin' somewhere along the other's southern margin. Free ages have no evidence at all. atlas/tools/build-cratons.mjs picks what is left open so that cratons move no faster than they must, don't overlap, and keep to 'near' and 'apart' (degrees between edges, and between centres). Boxes pick out each craton on today's map (west, east, south, north).",
   "basis": [
-    "Nuna's assembly, 1.97 to 1.85 Ga: Slave joins Rae at 1.97 Ga, Hearne joins Rae at 1.92 Ga, Superior joins along the Trans-Hudson orogen at 1.86 to 1.85 Ga (Mitchell et al. 2014, American Journal of Science; Pehrsson et al. 2016). Atlantica (Amazonia, West Africa, Sao Francisco and Congo) may have been joined by about 2.0 Ga (Evans 2013, GSA Bulletin).",
+    "Measured poles: tables in Salminen et al. 2019 (Precambrian Research 329, 108-123), Evans and Halls 2010 (Precambrian Research 183, 474-489), Evans and Pisarevsky 2008 (GSA Special Paper 440, 249-263), Evans and Mitchell 2011 (Geology 39, 443-446), de Kock et al. 2009 (Precambrian Research 169, 80-99), Rapalini et al. 2015 (Gondwana Research 27, 1534), Buchan et al. 2016 (Precambrian Research 275, 151-175), Belica et al. 2014 (Precambrian Research 244, 100-122), Pivarunas and Meert 2020, Nagaraju et al. 2018 (Physics of the Earth and Planetary Interiors 274, 222-231), Kumar et al. 2017, Gumsley et al. 2017 (PNAS), Mitchell et al. 2014 and Liu et al. 2021.",
+    "Nuna's assembly: Slave joins Rae at 1.97 Ga, Hearne joins Rae at 1.92 Ga (Mitchell et al. 2014, American Journal of Science 314, 878-894); the ocean between them and Superior had closed by about 1.82 Ga (Pehrsson et al. 2016, Geological Society of London Special Publications 424, 83-94).",
     "Slave and Superior about 90 degrees apart between 2.2 and 2.0 Ga (Mitchell et al. 2014).",
-    "Superia, about 2.68 to 2.1 Ga: Superior at its core, with Hearne, Wyoming and Karelia-Kola along its southern margin; rifting from 2.45 Ga and break-up between 2.1 and 1.98 Ga (Bleeker and Ernst 2006; Ernst and Bleeker 2010).",
-    "Sclavia, about 2.6 to 2.2 Ga: Slave with Dharwar and Zimbabwe, with Yilgarn (as Zimgarn) and Sao Francisco near it; about 4,000 km from Superia (Bleeker 2003; Liu et al. 2021, Geology 49, 794).",
-    "Vaalbara: Kaapvaal beside Pilbara, at least about 2.78 to 2.72 Ga and possibly since 3.6 Ga (de Kock et al. 2009, Precambrian Research). Liu et al. 2021 place Vaalbara against Superia.",
-    "Older than about 3.0 Ga there is too little evidence for any global arrangement (Evans 2013): the few cratons drift slowly and are placed loosely."
+    "Superia: Superior with Hearne, Wyoming and Karelia-Kola on its southern margin until about 2.1 Ga (Bleeker and Ernst 2006). Wyoming's fit, and its separate path at 2.71 Ga, follow Ding et al. 2024 (Nature Communications 15, 10814).",
+    "Sclavia at about 2.62 Ga: Slave, Dharwar, Zimbabwe with Yilgarn, and Sao Francisco, about 4,000 km from Superia (Liu et al. 2021, Geology 49, 794-798). Kaapvaal near Superior at 2.43 Ga (Gumsley et al. 2017).",
+    "Vaalbara, Kaapvaal beside Pilbara, and Zimgarn, Zimbabwe beside Yilgarn: rotations in Salminen et al. 2019, table 6.",
+    "Older than about 2.8 Ga there is almost no evidence of any arrangement: the cratons only drift slowly."
   ],
-  "times": [1800, 1900, 2000, 2200, 2450, 2700, 3000, 3500],
+  "near": [["Slave", "Dharwar", 2620], ["Slave", "Dharwar", 2370], ["Dharwar", "Zimbabwe", 2600], ["Zimbabwe", "Sao Francisco", 2620], ["Kaapvaal", "Superior", 2430]],
+  "apart": [["Slave", "Superior", 2620, 36], ["Slave", "Superior", 2190, 90], ["Slave", "Superior", 2120, 90], ["Slave", "Superior", 2030, 90]],
   "cratons": [
-    { "name": "Superior", "boxes": [[-97, -66, 44, 62]], "at": { "1900": [30, -130, 0], "2000": [-5, -85, 20], "2200": [-28, -62, 40], "2450": [-20, -78, 40], "2700": [-10, -95, 50], "3000": [0, -110, 60], "3500": [5, -115, 60] } },
-    { "name": "Slave", "boxes": [[-118, -106, 61, 68]], "at": { "1900": [38, -137, 0], "2000": [42, -120, 10], "2200": [35, -120, 20], "2450": [12, -112, 30], "2700": [15, -120, 30], "3000": [20, -130, 30], "3500": [20, -135, 30] } },
-    { "name": "Hearne", "boxes": [[-110, -92, 55, 62]], "at": { "1900": [40, -132, 0], "2000": [20, -110, 15], "2200": [-42, -72, 40], "2450": [-35, -90, 40], "2700": [-25, -108, 50], "3000": [-15, -125, 60], "3500": [-15, -128, 60] } },
-    { "name": "Rae", "boxes": [[-105, -62, 62, 78], [-60, -20, 68, 82]], "at": { "1900": [30, -153, 0], "2000": [32, -150, 0], "2200": [40, -150, 5], "2450": [45, -150, 10], "2700": [45, -155, 10], "3000": [45, -160, 15], "3500": [45, -162, 15] } },
-    { "name": "Wyoming", "boxes": [[-113, -102, 41, 47]], "at": { "1900": [30, -100, 0], "2000": [-25, -70, 20], "2200": [-46, -56, 40], "2450": [-38, -72, 40], "2700": [-30, -90, 50], "3000": [-25, -100, 60], "3500": [-25, -104, 60] } },
-    { "name": "North Atlantic", "boxes": [[-55, -40, 60, 66], [-64, -57, 54, 59]], "at": { "1900": [40, -165, 0], "2000": [30, -175, 10], "2200": [20, 170, 20], "2450": [10, 160, 30], "2700": [5, 150, 30], "3000": [5, 145, 30], "3500": [5, 143, 30] } },
-    { "name": "Karelia-Kola", "boxes": [[20, 42, 60, 70]], "at": { "1900": [10, -150, 0], "2000": [0, -120, 20], "2200": [-36, -48, 40], "2450": [-30, -62, 40], "2700": [-20, -82, 50], "3000": [-15, -95, 60], "3500": [-15, -98, 60] } },
-    { "name": "Sarmatia", "boxes": [[25, 42, 45, 52]], "at": { "1900": [-5, -170, 0], "2000": [-15, -160, 10], "2200": [-25, -150, 20], "2450": [-35, -140, 30], "2700": [-40, -130, 30], "3000": [-42, -125, 30], "3500": [-42, -123, 30] } },
-    { "name": "Siberia", "boxes": [[95, 140, 52, 75]], "at": { "1900": [-8, -132, 0], "2000": [-12, -140, 10], "2200": [-15, -160, 20], "2450": [-20, 170, 30], "2700": [-25, 160, 40], "3000": [-28, 155, 40], "3500": [-28, 153, 40] } },
-    { "name": "North China", "boxes": [[105, 125, 33, 43]], "at": { "1900": [15, -75, 0], "2000": [15, -50, 10], "2200": [20, -25, 20], "2450": [25, -5, 30], "2700": [25, 5, 30], "3000": [25, 10, 30], "3500": [25, 12, 30] } },
-    { "name": "Kaapvaal", "boxes": [[22, 32, -30, -24]], "at": { "1900": [0, -35, 0], "2000": [-5, -40, 0], "2200": [-15, -45, 10], "2450": [-12, -55, 20], "2700": [-5, -75, 20], "3000": [-10, -60, 20], "3500": [-15, -50, 20] } },
-    { "name": "Zimbabwe", "boxes": [[25, 33, -22, -16]], "at": { "1900": [-2, -37, 0], "2000": [2, -45, 0], "2200": [10, -70, 10], "2450": [0, -100, 20], "2700": [5, -110, 20], "3000": [5, -120, 20], "3500": [5, -122, 20] } },
-    { "name": "Pilbara", "boxes": [[115, 122, -24, -20]], "at": { "1900": [18, -28, 0], "2000": [15, -30, 0], "2200": [10, -35, 10], "2450": [0, -45, 20], "2700": [2, -68, 20], "3000": [-3, -53, 20], "3500": [-8, -43, 20] } },
-    { "name": "Yilgarn", "boxes": [[114, 124, -34, -25]], "at": { "1900": [22, -25, 0], "2000": [18, -28, 0], "2200": [5, -60, 10], "2450": [-8, -102, 20], "2700": [-3, -115, 20], "3000": [-5, -125, 20], "3500": [-5, -127, 20] } },
-    { "name": "Dharwar", "boxes": [[73, 80, 11, 18]], "at": { "1900": [20, 150, 0], "2000": [15, 170, 10], "2200": [10, -150, 20], "2450": [5, -118, 30], "2700": [8, -127, 30], "3000": [10, -140, 30], "3500": [10, -142, 30] } },
-    { "name": "North India", "boxes": [[78, 88, 19, 27]], "at": { "1900": [15, -160, 0], "2000": [10, -170, 10], "2200": [5, 175, 20], "2450": [0, 170, 30], "2700": [-5, 165, 30], "3000": [-5, 162, 30], "3500": [-5, 160, 30] } },
-    { "name": "Congo-Tanzania", "boxes": [[10, 36, -10, 6]], "at": { "1900": [-24, -40, 0], "2000": [-20, -20, 10], "2200": [-30, 0, 20], "2450": [-35, 10, 30], "2700": [-40, 20, 30], "3000": [-40, 25, 30], "3500": [-40, 27, 30] } },
-    { "name": "Sao Francisco", "boxes": [[-48, -38, -20, -8]], "at": { "1900": [-30, 0, 0], "2000": [-25, -10, 10], "2200": [-5, -60, 20], "2450": [2, -125, 30], "2700": [5, -135, 30], "3000": [5, -140, 30], "3500": [5, -142, 30] } },
-    { "name": "Amazonia", "boxes": [[-70, -48, -18, 6]], "at": { "1900": [-10, 60, 0], "2000": [-15, 10, 10], "2200": [-10, 30, 20], "2450": [0, 50, 30], "2700": [5, 60, 30], "3000": [5, 65, 30], "3500": [5, 67, 30] } },
-    { "name": "West Africa", "boxes": [[-14, 2, 4, 17]], "at": { "1900": [0, 80, 0], "2000": [-5, 25, 10], "2200": [5, 40, 20], "2450": [15, 60, 30], "2700": [20, 70, 30], "3000": [20, 75, 30], "3500": [20, 77, 30] } },
-    { "name": "East Antarctica", "boxes": [[30, 150, -80, -65]], "at": { "1900": [80, -120, 0], "2000": [75, -90, 10], "2200": [70, -60, 20], "2450": [65, -40, 30], "2700": [60, -30, 30], "3000": [60, -25, 30], "3500": [60, -23, 30] } },
-    { "name": "North Australia", "boxes": [[125, 142, -35, -12]], "at": { "1900": [35, -60, 0], "2000": [40, -50, 10], "2200": [45, -30, 20], "2450": [50, -10, 30], "2700": [50, 0, 30], "3000": [50, 5, 30], "3500": [50, 7, 30] } }
+    { "name": "Superior", "boxes": [[-97, -66, 44, 62]],
+      "poles": [
+        [1877, 28.9, 218.0, 3.8, "Molson dykes", "Evans and Halls 2010"],
+        [1998, 38.7, 171.5, 13.1, "Minto dykes", "Evans and Halls 2010"],
+        [2091, 62.4, 167.3, 7.7, "Cauchon Lake dykes", "Evans and Halls 2010"],
+        [2124, 54.1, 188.9, 7.7, "Marathon dykes, normal", "Evans and Halls 2010"],
+        [2170, 26.0, 223.9, 7.0, "Biscotasing dykes", "Evans and Halls 2010"],
+        [2217, -17, 272, 10, "Nipissing sills N1", "Evans and Halls 2010"],
+        [2446, -52.3, 239.5, 2.4, "Matachewan dykes, normal", "Evans and Halls 2010"],
+        [2505, -45.3, 213.0, 13.8, "Ptarmigan-Mistassini dykes", "Evans and Halls 2010"],
+        [2680, -69, 47, 5, "Otto Stock", "Evans and Halls 2010"]
+      ],
+      "joins": [
+        {"with": "Slave", "from": 1800, "to": 1830, "fit": "model", "why": "the Manikewan ocean had closed by about 1.82 Ga (Pehrsson et al. 2016)"}
+      ],
+      "free": [2339, 3100, 3500] },
+    { "name": "Slave", "boxes": [[-118, -106, 61, 68]],
+      "poles": [
+        [1885, 2, 254, 6, "Ghost dykes", "Buchan et al. 2016"],
+        [2025, 12, 268, 7, "Lac de Gras dykes", "Evans and Mitchell 2011"],
+        [2120, 36, 284, 7, "Indin dykes", "Buchan et al. 2016"],
+        [2193, -31, 315, 7, "Dogrib dykes", "Mitchell et al. 2014"]
+      ],
+      "free": [2400, 2620, 3100, 3500] },
+    { "name": "Hearne", "boxes": [[-110, -92, 55, 62]],
+      "joins": [
+        {"with": "Slave", "from": 1800, "to": 1920, "fit": "model", "why": "Hearne and Rae joined at 1.92 Ga (Mitchell et al. 2014)"},
+        {"with": "Superior", "from": 2100, "to": 2600, "fit": "margin", "why": "Superia (Bleeker and Ernst 2006): along Superior's southern margin; no pole says where"}
+      ],
+      "free": [2000, 3100, 3500] },
+    { "name": "Rae", "boxes": [[-105, -62, 62, 78], [-60, -20, 68, 82]],
+      "joins": [
+        {"with": "Slave", "from": 1800, "to": 1970, "fit": "model", "why": "Slave and Rae joined at 1.97 Ga (Mitchell et al. 2014)"}
+      ],
+      "free": [2200, 2600, 3100, 3500] },
+    { "name": "Wyoming", "boxes": [[-113, -102, 41, 47]],
+      "poles": [
+        [2705, -83.6, 335.8, 4.0, "Stillwater complex", "Salminen et al. 2019"]
+      ],
+      "joins": [
+        {"with": "Slave", "from": 1800, "to": 1840, "fit": "model", "why": "Medicine Hat and Hearne joined at 1.84 Ga (Mitchell et al. 2014)"},
+        {"with": "Superior", "from": 2170, "to": 2600, "fit": [48, -95, 125], "why": "joined to Superior until about 2.17 Ga (rotation: Ding et al. 2024, Kilian et al. 2015)"}
+      ],
+      "free": [1980, 3100, 3500] },
+    { "name": "North Atlantic", "boxes": [[-55, -40, 60, 66], [-64, -57, 54, 59]],
+      "joins": [
+        {"with": "Slave", "from": 1800, "to": 1840, "fit": "model", "why": "taken to join Laurentia with Superior"}
+      ],
+      "free": [2000, 2400, 2800, 3100, 3500] },
+    { "name": "Karelia-Kola", "boxes": [[20, 42, 60, 70]],
+      "poles": [
+        [1880, 41, 233, 5, "Svecofennian mean", "Evans and Mitchell 2011"],
+        [2058, 23, 298, 7, "Kuetsyarvi lavas", "Evans and Mitchell 2011"],
+        [2339, 20.4, 257.3, 6.3, "Taivalkoski dyke", "Salminen et al. 2019"],
+        [2446, -19.9, 278.7, 5.7, "Russian Karelia dykes", "Salminen et al. 2019"],
+        [2684, -67.5, 192.5, 21.5, "Koitere sanukitoids", "Salminen et al. 2019"]
+      ],
+      "joins": [
+        {"with": "Superior", "from": 2200, "to": 2505, "fit": "poles", "at": 2446, "why": "Superia (Bleeker and Ernst 2006): beside Superior's southern margin, turned so that its 2,446 Ma pole meets Superior's. Parted at 2.2 Ga here, earlier than the 2.1 Ga usually given, because its 2,058 Ma pole could not be reached from there at a believable speed"}
+      ],
+      "free": [3100, 3500] },
+    { "name": "Sarmatia", "boxes": [[25, 42, 45, 52]],
+      "free": [2000, 2400, 2800, 3100, 3500] },
+    { "name": "Siberia", "boxes": [[95, 140, 52, 75]],
+      "poles": [
+        [1863, -23, 97, 2, "Upper Akitkan", "Evans and Mitchell 2011"],
+        [1878, -31, 99, 4, "Lower Akitkan", "Evans and Mitchell 2011"]
+      ],
+      "free": [2100, 2500, 3100, 3500] },
+    { "name": "North China", "boxes": [[105, 125, 33, 43]],
+      "free": [2000, 2400, 2800, 3100, 3500] },
+    { "name": "Kaapvaal", "boxes": [[22, 32, -30, -24]],
+      "poles": [
+        [1875, 8.6, 15.4, 17.3, "Post-Waterberg dolerite", "de Kock et al. 2009"],
+        [1928, 12.5, 332.8, 16.0, "Hartley Formation", "de Kock et al. 2009"],
+        [2023, 22.3, 40.7, 13, "Vredefort impact", "de Kock et al. 2009"],
+        [2056, 19.2, 30.8, 5.8, "Bushveld complex mean", "Rapalini et al. 2015"],
+        [2426, 4.1, 282.9, 5.3, "Ongeluk lavas", "Gumsley et al. 2017"],
+        [2685, -69.8, 345.6, 6.0, "Allanridge basalts", "Salminen et al. 2019"],
+        [2784, -47.6, 12.4, 8.6, "Modipe gabbro", "Salminen et al. 2019"],
+        [3467, 32.8, 63.8, 7, "Duffer M component, carried over from Pilbara by the Vaalbara fit", "Evans and Pisarevsky 2008"]
+      ],
+      "free": [3100, 3500] },
+    { "name": "Zimbabwe", "boxes": [[25, 33, -22, -16]],
+      "poles": [
+        [2408, 17, 6, 14, "Sebanga Poort dyke", "Salminen et al. 2019"],
+        [2575, 24, 56, 9, "Great Dyke", "Salminen et al. 2019"],
+        [2692, -44, 302, 17, "Belingwe komatiites", "Salminen et al. 2019"]
+      ],
+      "free": [3100, 3500] },
+    { "name": "Pilbara", "boxes": [[115, 122, -24, -20]],
+      "poles": [
+        [2715, -59.1, 186.3, 6.1, "Fortescue packages 8 to 10", "Salminen et al. 2019"],
+        [2772, -41, 160, 3.7, "Fortescue package 1", "Salminen et al. 2019"],
+        [3467, 44, 86, 7, "Duffer M component", "Evans and Pisarevsky 2008"]
+      ],
+      "joins": [
+        {"with": "Kaapvaal", "from": 2430, "to": 3467, "fit": [0, 0, 0], "why": "Vaalbara (rotation from the two absolute rotations in Salminen et al. 2019)"}
+      ],
+      "free": [2100, 3100, 3500] },
+    { "name": "Yilgarn", "boxes": [[114, 124, -34, -25]],
+      "poles": [
+        [2410, -10.2, 159.2, 7.5, "Widgiemooltha dykes", "Salminen et al. 2019"],
+        [2615, 36.7, -0.5, 7.4, "Yandinilling dykes", "Liu et al. 2021"]
+      ],
+      "joins": [
+        {"with": "Zimbabwe", "from": 2408, "to": 2692, "fit": [-45.42, 83.69, 152.86], "why": "Zimgarn (rotation: Smirnov et al. 2013, as modified in Salminen et al. 2019)"}
+      ],
+      "free": [2050, 3100, 3500] },
+    { "name": "Dharwar", "boxes": [[73, 80, 11, 18]],
+      "poles": [
+        [1888, 36.5, 333.5, 5, "Hampi dykes", "Belica et al. 2014"],
+        [2082, 36, 181, 8, "Devarabanda dykes, mean of north and south", "Pivarunas and Meert 2020"],
+        [2216, -36, 312, 7, "Kandlamadugu dykes", "Nagaraju et al. 2018"],
+        [2252, -16, 299, 14, "Ippaguda-Dhiburahalli dykes", "Nagaraju et al. 2018"],
+        [2367, 15.1, 62.2, 4, "Bangalore-Karimnagar dykes", "Belica et al. 2014"]
+      ],
+      "free": [2620, 3100, 3500] },
+    { "name": "North India", "boxes": [[78, 88, 19, 27]],
+      "poles": [
+        [2762, 14, 78, 12, "Keshargaria-Ghatgaon dykes, Singhbhum", "Kumar et al. 2017"]
+      ],
+      "free": [2100, 2450, 3100, 3500] },
+    { "name": "Congo-Tanzania", "boxes": [[10, 36, -10, 6]],
+      "poles": [
+        [2531, -7, 347, 8, "Kisii series", "Salminen et al. 2019"],
+        [2680, -14, 330, 5.9, "Nyanzian lavas", "Salminen et al. 2019"]
+      ],
+      "free": [2280, 3100, 3500] },
+    { "name": "Sao Francisco", "boxes": [[-48, -38, -20, -8]],
+      "poles": [
+        [2035, -0.5, 342.1, 9.6, "Jequie charnockites", "Salminen et al. 2019"],
+        [2624, 25, 331.4, 7.4, "Uaua dykes", "Salminen et al. 2019"]
+      ],
+      "joins": [
+        {"with": "Congo-Tanzania", "from": 1800, "to": 2030, "fit": "model", "why": "Congo and Sao Francisco joined by about 2.0 Ga (Evans 2013)"}
+      ],
+      "free": [2350, 3100, 3500] },
+    { "name": "Amazonia", "boxes": [[-70, -48, -18, 6]],
+      "poles": [
+        [2000, -58.5, 30.2, 5.8, "Guiana granitoids, younger mean", "Rapalini et al. 2015"],
+        [2075, 1.8, 292.5, 11.8, "Guiana granitoids, older mean", "Rapalini et al. 2015"]
+      ],
+      "free": [2350, 2700, 3100, 3500] },
+    { "name": "West Africa", "boxes": [[-14, 2, 4, 17]],
+      "poles": [
+        [1980, -6, 90, 8, "Aftout granite", "Rapalini et al. 2015"],
+        [2000, -18, 89, 13, "Liberia granulite", "Rapalini et al. 2015"]
+      ],
+      "joins": [
+        {"with": "Amazonia", "from": 1800, "to": 1975, "fit": "model", "why": "Guiana and West Africa on one path from about 1.98 Ga (D'Agrella-Filho et al. 2016)"}
+      ],
+      "free": [2350, 2700, 3100, 3500] },
+    { "name": "East Antarctica", "boxes": [[30, 150, -80, -65]],
+      "free": [2000, 2400, 2800, 3100, 3500] },
+    { "name": "North Australia", "boxes": [[125, 142, -35, -12]],
+      "free": [2000, 2400, 2800, 3100, 3500] }
   ]
 }
