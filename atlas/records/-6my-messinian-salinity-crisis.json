@@ -1,7 +1,7 @@
 {
   "id": "-6my-messinian-salinity-crisis",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -141,7 +141,7 @@
   ],
   "reviewer_note": "Least sure of the pin: the crisis affected the whole Mediterranean, so the Strait of Gibraltar point carries a 1500 km uncertainty. The end age is stated as 5.33 Ma on both pages; Garcia-Castellanos puts the drying at about 5.6 Ma, which is within the range.",
   "author": "historian-agent:o-s63",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "perspectives": [
     {
       "holder": "Garcia-Castellanos et al. (2009)",
@@ -162,6 +162,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 5.96 million years ago",
+        "action": "marker.pin { at: [35.9739, -5.5161], label: 'Strait of Gibraltar' }",
+        "caption": "The passage between the Mediterranean and the Atlantic narrows.",
+        "source": "src-roveri2014",
+        "consequence": false
+      },
+      {
+        "span": "c. 5.6 million years ago",
+        "action": "sites.show { at: [40, 4, 37.5, 19, 33.5, 29], labels: ['Salt', 'Salt', 'Salt'], style: seat }",
+        "caption": "Water evaporates. Salts settle first in the shallow basins, then in the deepest.",
+        "source": "src-roveri2014",
+        "consequence": false
+      },
+      {
+        "span": "c. 5.33 million years ago",
+        "action": "route.draw { points: [36, -9, 35.95, -5.5, 36.5, -1, 38, 5, 37, 12, 35, 20], labels: ['Atlantic', '', '', '', 'The Zanclean flood', ''] }",
+        "caption": "Then the Atlantic breaks through and fills the sea again.",
+        "source": "src-garcia2009",
+        "consequence": true
+      }
+    ]
+  }
 }

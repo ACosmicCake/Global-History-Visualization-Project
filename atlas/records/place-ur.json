@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "scale": "civilization",
   "audience_note": null,
   "author": "historian-agent:m-6",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -19,6 +19,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "place-ur",
@@ -145,5 +150,40 @@
     }
   ],
   "reviewer_note": "Least sure of the start: the 1960 Penn text says perhaps the fifth millennium. The city point is the same UNESCO coordinate as the ziggurat record place-ziggurat-of-ur (the ziggurat is modelled there, not here).",
-  "published_at": "2026-10-22T06:22:11.778Z"
+  "published_at": "2026-10-22T06:22:11.778Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "4800 BCE",
+        "action": "marker.pin { at: [30.96306, 46.10306], label: 'Ur' }",
+        "caption": "People settle at Ur in the south of Iraq, perhaps in the fifth millennium BCE.",
+        "source": "src-unesco-1481-ur",
+        "consequence": false
+      },
+      {
+        "span": "2500 BCE",
+        "action": "pulse { lat: 30.963, lon: 46.103, radius_km: 3, label: 'Royal Cemetery' }",
+        "caption": "It becomes one of the great cities of Sumer, with a temple of the moon god and rich royal graves.",
+        "source": "src-penn-woolley",
+        "consequence": false
+      },
+      {
+        "span": "0350 BCE",
+        "action": "pulse { lat: 30.96, lon: 46.1, radius_km: 60, label: 'Left empty' }",
+        "caption": "The last people leave in the fourth century BCE.",
+        "source": "src-unesco-1481-ur",
+        "consequence": false
+      },
+      {
+        "span": "1922",
+        "action": "pulse { lat: 30.963, lon: 46.103, radius_km: 3, label: 'Leonard Woolley' }",
+        "caption": "From 1922 to 1934 Leonard Woolley digs here.",
+        "source": "src-penn-woolley",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-karnak-temple-complex",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -110,7 +110,7 @@
   ],
   "reviewer_note": "Place pin only: no Hypostyle Hall model. The University of Memphis pages I opened give inconsistent column heights (20 and 21 m for the nave columns on two pages) and no hall dimensions; the only plan figures (102 x 53 m) came from Guinness World Records, not an accepted source class. The coordinate is the UNESCO point for property 87 nearest Karnak, treated as Karnak; the list does not label it.",
   "author": "historian-agent:m-7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:52:08.944Z",
   "changelog": [
     {
@@ -122,6 +122,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2100 BCE",
+        "action": "marker.pin { at: [25.7189, 32.6572], label: 'Karnak' }",
+        "caption": "At Thebes on the Nile Egyptians build a temple.",
+        "source": "src-mota-karnak",
+        "consequence": false
+      },
+      {
+        "span": "1300 BCE",
+        "action": "pulse { lat: 25.7189, lon: 32.6572, radius_km: 1, label: 'Amun' }",
+        "caption": "Its heart is the precinct of the god Amun. Nearly every king of the New Kingdom adds something.",
+        "source": "src-mota-karnak",
+        "consequence": false
+      },
+      {
+        "span": "0100 BCE",
+        "action": "pulse { lat: 25.719, lon: 32.657, radius_km: 2, label: 'Mut and Montu' }",
+        "caption": "Kings go on building into the time of the Ptolemies, and the Romans add to it too.",
+        "source": "src-mota-karnak",
+        "consequence": true
+      }
+    ]
+  }
 }

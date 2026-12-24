@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s51",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-sparta",
   "kind": "polity",
   "title": "Sparta",
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0900 BCE",
+        "action": "marker.pin { at: [37.07445, 22.43018], label: 'Sparta' }",
+        "caption": "Villages in the Peloponnese join and form Sparta. Two kings rule together.",
+        "source": "src-whe-sparta",
+        "consequence": false
+      },
+      {
+        "span": "0700 BCE",
+        "action": "flow.arcs { from: [37.07, 22.43], to: [37.18, 21.92], labels: ['Messenia'] }",
+        "caption": "Sparta conquers Messenia. Helots, people without freedom, work its fields.",
+        "source": "src-whe-sparta",
+        "consequence": false
+      },
+      {
+        "span": "0404 BCE",
+        "action": "flow.arcs { from: [37.07, 22.43], to: [37.97, 23.73], labels: ['Athens beaten'] }",
+        "caption": "Sparta and its league win the Peloponnesian War against Athens.",
+        "source": "src-whe-sparta",
+        "consequence": false
+      },
+      {
+        "span": "0371 BCE",
+        "action": "marker.pin { at: [38.26, 23.17], label: 'Leuctra' }",
+        "caption": "Thebes beats Sparta at Leuctra. In 195 BCE Sparta loses its independence.",
+        "source": "src-encyc-sparta",
+        "consequence": true
+      }
+    ]
+  }
 }

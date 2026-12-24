@@ -1,7 +1,7 @@
 {
   "id": "-94my-oceanic-anoxic-event-2",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -143,13 +143,46 @@
   ],
   "reviewer_note": "Least sure of the pin: the event was worldwide and the Wikidata point is the town of Wunstorf, not the exact section. The two durations (about 500 kyr vs 430-445 kyr) differ, so the end date is approximate. Start of 93.9 Ma is from the PNAS article text.",
   "author": "historian-agent:o-s63",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:14:27.904Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 93.9 million years ago",
+        "action": "pulse { lat: 10, lon: -30, radius_km: 6500, label: 'The carbon cycle upset' }",
+        "caption": "The seas lose oxygen again, in one of the strongest upsets of the carbon cycle ever.",
+        "source": "src-owens2013",
+        "consequence": false
+      },
+      {
+        "span": "c. 93.8 million years ago",
+        "action": "numbers.counter { value: 5, unit: per cent of the sea floor, about, lat: 10, lon: -30 }",
+        "caption": "So much may have lain under water without oxygen and full of sulphide.",
+        "source": "src-owens2013",
+        "consequence": false
+      },
+      {
+        "span": "c. 93.4 million years ago",
+        "action": "marker.pin { at: [52.42377, 9.43585], label: 'Wunstorf' }",
+        "caption": "Rock from Wunstorf in Germany helps to measure how long it lasted: about half a million years.",
+        "source": "src-voigt2008",
+        "consequence": true
+      }
+    ]
+  }
 }

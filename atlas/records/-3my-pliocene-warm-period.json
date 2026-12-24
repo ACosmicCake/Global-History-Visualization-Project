@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-3my-pliocene-warm-period",
@@ -103,7 +103,7 @@
   ],
   "reviewer_note": "Least sure: the pin is a global placeholder (0,0) with no type site, as no opened page names one. Figures differ between sources: NOAA gives CO2 of 360-420 ppm; Copernicus gives about 350-450 ppmv, 2.5-4.0 K warmer and 5-25 m sea level (models 8-20 m). The Copernicus page was read to character 100,000 of 150,000. Id year -3my follows the queue; sourced span is 3.3-3.0 Ma.",
   "author": "historian-agent:o-s71",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -114,7 +114,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T13:24:49.412Z"
+  "published_at": "2026-10-22T13:24:49.412Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 3.3 million years ago",
+        "action": "numbers.counter { range: [360, 420], unit: parts per million of carbon dioxide, lat: 0, lon: -160 }",
+        "caption": "The air holds as much carbon dioxide as it does today.",
+        "source": "src-noaa-plio",
+        "consequence": false
+      },
+      {
+        "span": "c. 3.2 million years ago",
+        "action": "numbers.counter { range: [2.5, 4], unit: degrees warmer than in the late 1800s, lat: 0, lon: -30 }",
+        "caption": "The Earth is clearly warmer.",
+        "source": "src-cp-plio",
+        "consequence": false
+      },
+      {
+        "span": "c. 3.1 million years ago",
+        "action": "route.draw { points: [72, -120, 75, -90, 74, -60, 73, 60, 76, 100, 71, 140], labels: ['', '', '', '', 'Trees far north', ''] }",
+        "caption": "Forests reach 4 to 10 degrees of latitude farther north.",
+        "source": "src-cp-plio",
+        "consequence": false
+      },
+      {
+        "span": "c. 3 million years ago",
+        "action": "numbers.counter { range: [5, 25], unit: metres of higher sea, about, lat: 25, lon: -80 }",
+        "caption": "Much of the water that is ice today is in the sea.",
+        "source": "src-cp-plio",
+        "consequence": true
+      }
+    ]
+  }
 }
