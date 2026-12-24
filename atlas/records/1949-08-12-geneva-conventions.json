@@ -215,64 +215,66 @@
     "duration_s": 90,
     "beats": [
       {
-        "span": "22 August 1864 / 1929",
-        "action": "timeline.sweep { from: 1864, to: 1929, markers: ['1864 Geneva Convention', '1906 revision', '1929 revision and POW Convention'] }",
+        "span": "1864-08-22",
+        "action": "marker.pin { at: [46.2022, 6.1457], label: 'Geneva treaties 1864, 1906, 1929' }",
         "caption": "From 1864 a series of Geneva treaties protects wounded soldiers; revisions follow in 1906 and 1929, and a prisoner-of-war convention is signed in 1929.",
         "source": "src-icrc-texts",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1941-06-22 / 1945",
-        "action": "counter.rise { field: soviet_pows_dead, to: 3300000, of: 5700000, unit: people, note: 'deaths in German captivity' }",
+        "action": "chart.bars { labels: ['Soviet soldiers captured', 'Died in captivity'], values: [5.7, 3.3], unit: million }",
         "caption": "In the Second World War about 3.3 million of 5.7 million Soviet soldiers taken prisoner by Germany die in captivity; Germany pointed to the USSR's non-party status to justify its treatment.",
         "source": "src-ushmm",
         "consequence": false
       },
       {
         "span": "October 1945 / August 1948",
-        "action": "marker.sequence { places: ['Geneva experts 1945', 'Geneva Red Cross societies 1946', 'Geneva government experts 1947', 'Stockholm Red Cross conference 1948'] }",
+        "action": "flow.arcs { from: [46.2022, 6.1457], to: [59.33, 18.07], labels: ['Stockholm, 1948'] }",
         "caption": "The ICRC drafts new texts with experts, Red Cross societies and governments; the Stockholm conference of August 1948 adopts the drafts with amendments.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
-        "span": "21 April / 12 August 1949",
-        "action": "camera.fly { to: [46.2022, 6.1457], zoom: city } + marker.pulse { label: 'Diplomatic Conference, Geneva' }",
+        "span": "1949-04-21",
+        "action": "marker.pin { at: [46.2022, 6.1457], label: 'Diplomatic Conference' }",
         "caption": "Delegates of 63 governments meet in Geneva for four months, chaired by Federal Councillor Max Petitpierre, in four committees.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
-        "span": "12 August 1949",
-        "action": "flow.arcs { from: 'delegations', to: 'Geneva', count: 17, label: 'signing of the four Conventions' }",
+        "span": "1949-08-12",
+        "action": "marker.pin { at: [46.2022, 6.1457], label: 'Four Conventions signed' }",
         "caption": "On 12 August 1949 the Final Act is signed and seventeen delegations sign the four Conventions: wounded and sick, shipwrecked, prisoners of war and, newly, civilians.",
         "source": "src-icrc-texts",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
-        "span": "12 August 1949 / 12 February 1950",
-        "action": "points.light { states: 61, extent: 'signatories', label: 'signature period' }",
+        "span": "1950-02-12",
+        "action": "numbers.counter { value: 61, unit: signatory states }",
         "caption": "Forty-four more states sign before the signature period ends on 12 February 1950; the Soviet delegation had signed on 12 December 1949.",
         "source": "src-icrc-texts",
         "consequence": false
       },
       {
-        "span": "21 October 1950",
-        "action": "marker.pulse { label: 'Conventions in force' }",
+        "span": "1950-10-21",
+        "action": "region.fill { lat: 46.2022, lon: 6.1457, radius_km: 20000 }",
         "caption": "The Conventions enter into force on 21 October 1950, binding the first ratifying states to treat prisoners, wounded and civilians under common rules and to prosecute grave breaches.",
         "source": "src-cornell-wex",
         "consequence": true
       },
       {
-        "span": "8 June 1977",
-        "action": "layer.treaty { event: 'Additional Protocols I and II', adopted: '1977-06-08', parties_signing_final_act: 102 }",
+        "span": "1977-06-08",
+        "action": "marker.pin { at: [46.2022, 6.1457], label: 'Additional Protocols, 1977' }",
         "caption": "Gaps in the 1949 texts, including the lack of rules on the conduct of hostilities and the contested status of anti-colonial wars, lead to two Additional Protocols adopted by consensus in 1977.",
         "source": "src-gardam-un",
         "consequence": true
       },
       {
-        "span": "present day (June 2024)",
-        "action": "numbers.counter { field: protocol_parties, values: [174, 169, 79], labels: ['Protocol I', 'Protocol II', 'Protocol III'] } + globe.fill { extent: 'all states', field: gc_ratification }",
+        "span": "2024-06-01",
+        "action": "chart.bars { labels: ['Four Conventions', 'Protocol I', 'Protocol II', 'Protocol III'], values: [196, 174, 169, 79], unit: states }",
         "caption": "The four Conventions are ratified by every state, while 174, 169 and 79 states are party to the three Protocols; the United States and others have not accepted Protocol I.",
         "source": "src-icrc-un-2024",
         "consequence": true
@@ -770,6 +772,6 @@
     }
   ],
   "author": "historian-agent:h-geneva",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:56:45.245Z"
 }

@@ -247,46 +247,50 @@
         "action": "marker.pulse { at: [48.8044, 2.1203], label: 'National Assembly; Tennis Court Oath' }",
         "caption": "The Third Estate declares itself the National Assembly on 17 June and swears on 20 June not to disperse until France has a constitution; the sovereignty of the monarch is now disputed.",
         "source": "src-fordham-crib",
-        "consequence": true
+        "consequence": true,
+        "media": 1
       },
       {
         "span": "14 July 1789",
         "action": "marker.pulse { at: [48.8531, 2.3692], label: 'Bastille' }",
         "caption": "On 14 July Parisians take the Bastille, held by 114 defenders; seven prisoners are inside. The governor is killed by the crowd.",
         "source": "src-whe-bastille",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "4 August 1789 / 26 August 1789",
-        "action": "document.show { title: 'Declaration of the Rights of Man and of the Citizen' }",
+        "action": "marker.pin { at: [48.8044, 2.1203], label: 'Declaration of the Rights of Man' }",
         "caption": "The Assembly ends feudal privilege on 4 August and on 26 August adopts a Declaration asserting equal rights and national sovereignty, which France's constitution still invokes.",
         "source": "src-avalon-declaration",
-        "consequence": true
+        "consequence": true,
+        "media": 2
       },
       {
         "span": "20 April 1792 / 21 September 1792",
-        "action": "region.fill { region: France, label: 'war, 10 August 1792, Republic' }",
+        "action": "polity.show { names: [Kingdom of France], as_of: 1790, label: 'France' }",
         "caption": "War with Austria begins in April 1792, the monarchy is overthrown on 10 August and the Convention declares a republic on 21 September.",
         "source": "src-fordham-crib",
         "consequence": false
       },
       {
         "span": "21 January 1793",
-        "action": "marker.pulse { label: 'Execution of Louis XVI, Paris' }",
+        "action": "marker.pin { at: [48.8656, 2.3212], label: 'Execution of Louis XVI' }",
         "caption": "Louis XVI is guillotined in January 1793, which historians such as Tackett see as the start of a killing phase of the Revolution.",
         "source": "src-lrb-jacobson",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "September 1793 / 27 July 1794",
-        "action": "numbers.counter { field: terror_death_sentences, range: [16594, 16594], total_range: [30000, 50000] }",
+        "action": "chart.bars { labels: ['Death sentences', 'Likely total deaths'], values: [16594, 40000], unit: people }",
         "caption": "From September 1793 to Thermidor Year II, about 17,000 death sentences are passed and a total near 40,000 deaths is likely, on top of the far larger toll of the Vendee war.",
         "source": "src-lrb-jacobson",
         "consequence": true
       },
       {
         "span": "4 February 1794",
-        "action": "flow.arcs { from: 'Paris (Convention)', to: 'French Caribbean colonies', label: 'decree abolishing slavery', weight: schematic }",
+        "action": "flow.arcs { from: [48.8531, 2.3692], to: [19.573, -72.2441, 16.0, -61.7], labels: ['Saint-Domingue', Guadeloupe] }",
         "caption": "Pressed by the Saint-Domingue insurrection, the Convention abolishes slavery in the colonies on 4 February 1794; Napoleon will restore it in 1802.",
         "source": "src-popkin-handout",
         "consequence": true
@@ -300,7 +304,7 @@
       },
       {
         "span": "9 November 1799 / 10 November 1799",
-        "action": "marker.pulse { label: 'Saint-Cloud: coup of 18-19 Brumaire' }",
+        "action": "marker.pin { at: [48.8456, 2.2022], label: 'Saint-Cloud: coup of Brumaire' }",
         "caption": "On 18-19 Brumaire Year VIII (9-10 November 1799) Sieyes and Bonaparte end the Directory, and Bonaparte becomes the leading consul of the new Consulate.",
         "source": "src-schoolhistory-brumaire",
         "consequence": true
@@ -709,6 +713,6 @@
     }
   ],
   "author": "historian-agent:h-frrev",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:39:33.698Z"
 }

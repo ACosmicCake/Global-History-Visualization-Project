@@ -263,21 +263,22 @@
     "beats": [
       {
         "span": "1000 / 1400",
-        "action": "region.fill { region: cuzco-basin-lip-sites, label: 'Killke-style pottery' }",
+        "action": "region.fill { lat: -13.53, lon: -71.95, radius_km: 30, label: 'Killke pottery communities' }",
         "caption": "c. 1000–1400 CE: communities using Killke-style pottery live across the Cuzco Basin; surveys record about a thousand sites of this period in the Cuzco area.",
         "source": "src-covey2025",
         "consequence": false
       },
       {
         "span": "1438 (chronicle date) / 1532",
-        "action": "model.phase { place: place-cusco, phase: inca-capital, reconstruction: true }",
+        "action": "pulse { radius_km: 15 }",
         "caption": "Reconstruction: in the 15th century the town is rebuilt on one plan, from the Coricancha in the lower city to Saqsaywaman on the hill. Chronicles credit Pachacuti.",
         "source": "src-mar2014",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "1438 / 1532",
-        "action": "path.draw { routes: qhapaq-nan-trunk-roads, from: [-13.5167, -71.9787] }",
+        "action": "polity.show { names: [Inca Empire], as_of: 1530, label: 'Tawantinsuyu' }",
         "caption": "From the main plaza the Qhapaq Ñan runs out to the four suyus, binding the provinces of Tawantinsuyu to their capital.",
         "source": "src-nmai-cusco",
         "consequence": true
@@ -291,21 +292,22 @@
       },
       {
         "span": "1534 / 1560",
-        "action": "model.phase { place: place-cusco, phase: spanish-solares }",
+        "action": "pulse { radius_km: 10 }",
         "caption": "From 1534 Spaniards take house plots inside the royal compounds around Haukaypata; Inca families are pushed out to the barrios.",
         "source": "src-tord2024",
-        "consequence": true
+        "consequence": true,
+        "media": 3
       },
       {
         "span": "1536-05 / 1537-03",
-        "action": "region.pulse { region: cusco-1536-fires, anchor: [-13.5089, -71.9825] }",
+        "action": "marker.pin { at: [-13.5089, -71.9825], label: 'Saqsaywaman under siege' }",
         "caption": "May 1536: Manco Inca besieges the city. Heated sling-stones set thatch roofs alight and Saqsaywaman changes hands.",
         "source": "src-whe-siege",
         "consequence": false
       },
       {
         "span": "1537 / 1572",
-        "action": "camera.pan { to: vilcabamba, caption_only: true }",
+        "action": "flow.arcs { from: [-13.5167, -71.9787], to: [-12.9, -73.2], labels: ['Vilcabamba'], alt: 0.25 }",
         "caption": "The ten-month siege fails; Manco withdraws to Vilcabamba, where a neo-Inca state survives beyond Spanish control.",
         "source": "src-gale-brown",
         "consequence": true
@@ -319,10 +321,11 @@
       },
       {
         "span": "1650 / 1700",
-        "action": "model.phase { place: place-cusco, phase: baroque-rebuild }",
+        "action": "pulse { radius_km: 10 }",
         "caption": "By the 17th century, Santo Domingo stands over the Coricancha and Santa Catalina over the Acllahuasi, built on Inca walls.",
         "source": "src-tord2024",
-        "consequence": true
+        "consequence": true,
+        "media": 1
       },
       {
         "span": "1950-05-21T18:37:40Z / +0d",
@@ -333,7 +336,7 @@
       },
       {
         "span": "1983 / present",
-        "action": "region.outline { region: unesco-whc-273-property, area_ha: 142.48 }",
+        "action": "marker.pin { at: [-13.5167, -71.9787], label: 'World Heritage Site, 1983' }",
         "caption": "1983: UNESCO inscribes the City of Cuzco (142.48 ha). Today tourism development is replacing old houses and moving residents to the edges.",
         "source": "src-unesco-whc273",
         "consequence": true
@@ -1185,6 +1188,6 @@
     }
   ],
   "author": "historian-agent:h-cusco",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:35:56.543Z"
 }

@@ -255,7 +255,7 @@
     "beats": [
       {
         "span": "-340 ka / -320 ka",
-        "action": "layer.climate { field: sahara_extent, state: green_sahara_episode, reconstruction: true }",
+        "action": "region.fill { lat: 22, lon: 10, radius_km: 1800, label: 'Green Sahara (model)' }",
         "caption": "Model view: around 330,000 years ago a humid episode shrinks the Sahara, opening a corridor between north and sub-Saharan Africa.",
         "source": "src-richter2017",
         "consequence": false
@@ -269,14 +269,15 @@
       },
       {
         "span": "-315 ka",
-        "action": "media.show { item: 'Homo sapiens from Jebel Irhoud', reconstruction: true }",
+        "action": "marker.pin { at: [31.869167, -8.874444], label: 'Jebel Irhoud' }",
         "caption": "Reconstruction from scans: a face within the range of living people, set on a long, low braincase. The face came first; the globular brain shape came later.",
         "source": "src-hublin2017",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "-300 ka / -275 ka",
-        "action": "marker.cluster { sites: ['Jebel Irhoud', 'Olorgesailie', 'Gademotta', 'Kapthurin', 'Florisbad'], label: 'early Middle Stone Age' }",
+        "action": "sites.show { at: [31.869167, -8.874444, -1.58, 36.45, 8.08, 38.59, 0.6, 35.9, -28.7682, 26.0695], labels: ['Jebel Irhoud', Olorgesailie, Gademotta, Kapthurin, Florisbad] }",
         "caption": "By about 300,000 years ago, Middle Stone Age toolkits with Levallois flakes and points appear in north, east and southern Africa.",
         "source": "src-scerri2018",
         "consequence": false
@@ -286,25 +287,27 @@
         "action": "marker.pin { at: [-28.7682, 26.0695], label: 'Florisbad (date disputed)', style: uncertain }",
         "caption": "Florisbad, South Africa: a partial skull linked to a tooth dated to 259,000 ± 35,000 years. Whether skull and tooth belong together is disputed.",
         "source": "src-bergerhawks2020",
-        "consequence": false
+        "consequence": false,
+        "media": 4
       },
       {
         "span": "-255 ka / -211 ka",
         "action": "marker.pin { at: [5.4, 35.95], label: 'Omo I, at least 233 ka' }",
         "caption": "Omo Kibish, Ethiopia: ash from a Shala volcano eruption more than 400 km away shows Omo I, a fully modern skull, is at least 233,000 years old.",
         "source": "src-vidal2022",
-        "consequence": false
+        "consequence": false,
+        "media": 5
       },
       {
         "span": "-350 ka / -120 ka",
-        "action": "chart.bar { field: genetic_divergence, ranges: [[350000, 260000], [135000, 120000]], labels: ['Schlebusch 2017', 'Ragsdale 2023'] }",
+        "action": "chart.bars { labels: ['Schlebusch 2017: oldest estimate', 'Ragsdale 2023: oldest estimate'], values: [350000, 135000], unit: years ago }",
         "caption": "Genomes disagree on when living populations first split: 350,000–260,000 years ago in one model, 135,000–120,000 in a model of linked stem populations.",
         "source": "src-ragsdale2023",
         "consequence": false
       },
       {
-        "span": "-233 ka / present",
-        "action": "region.fill { region: africa, then: global_spread, label: 'Homo sapiens' }",
+        "span": "-230000",
+        "action": "region.fill { lat: 2, lon: 21, radius_km: 3300, label: 'Homo sapiens within Africa' }",
         "caption": "From these African populations came every living human. Long before any exit from Africa, the species had already spread within it.",
         "source": "src-mpi-eva-2017",
         "consequence": true
@@ -777,6 +780,6 @@
     }
   ],
   "author": "historian-agent:h-sapiens",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:25:20.335Z"
 }

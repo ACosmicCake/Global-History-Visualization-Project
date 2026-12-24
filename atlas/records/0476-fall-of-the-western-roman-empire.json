@@ -414,14 +414,14 @@
       },
       {
         "span": "395 / 402",
-        "action": "region.split { layer: polities, label: 'eastern and western courts' }",
+        "action": "polity.show { names: [Western Roman Empire, Eastern Roman Empire], as_of: 395 }",
         "caption": "395: after Theodosius I dies, his sons rule the East and the West separately. In 402 the western court withdraws from Milan to Ravenna.",
         "source": "src-dir-honorius",
         "consequence": false
       },
       {
         "span": "406-12-31 / 410",
-        "action": "arrow.path { from: 'middle Rhine', to: 'Gaul', label: 'Vandals, Alans, Suevi, Burgundians' }",
+        "action": "flow.arcs { from: [49.98185, 8.28008], to: [48.86, 2.35, 43.6, 1.44], labels: ['Gaul', 'Southern Gaul'], alt: 0.6 }",
         "caption": "On the last day of 406, Vandals, Alans, Suevi and Burgundians cross the Rhine into Gaul; Britain slips out of imperial control in the years that follow.",
         "source": "src-dir-honorius",
         "consequence": false
@@ -435,24 +435,25 @@
       },
       {
         "span": "429 / 439",
-        "action": "region.fill { region: 'Roman North Africa', to_polity: 'Vandals', anchor: [36.853056, 10.323056] }",
+        "action": "polity.show { names: [Vandal Kingdom, Western Roman Empire], as_of: 440 }",
         "caption": "By 439 the Vandals hold Carthage and nearly all Roman North Africa, cutting the western government off from some of its richest tax-paying land.",
         "source": "src-dir-valentinian3",
         "consequence": true
       },
       {
         "span": "451 / 451",
-        "action": "marker.pin { label: 'Catalaunian Plains (location uncertain)' }",
+        "action": "marker.pin { at: [48.96, 4.36], label: 'Catalaunian Plains (location uncertain)' }",
         "caption": "451: a Roman and Visigothic army under Aetius and Theodorid halts Attila's Huns in Gaul.",
         "source": "src-jordanes-getica",
         "consequence": false
       },
       {
         "span": "455-03-17 / 455-06-08",
-        "action": "arrow.path { from: [36.853056, 10.323056], to: [41.88998, 12.49126], label: 'Vandal fleet' }",
+        "action": "flow.arcs { from: [36.853056, 10.323056], to: [41.88998, 12.49126], labels: ['Vandals sack Rome, 455'] }",
         "caption": "455: Valentinian III and then Petronius Maximus are murdered. Gaiseric's Vandals sack Rome for about two weeks and carry the empress and princesses to Carthage.",
         "source": "src-dir-petmax",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "476-08-24 / 476-08-29",
@@ -470,10 +471,11 @@
       },
       {
         "span": "476 / 493",
-        "action": "layer.polities { snap: 476, label: 'Kingdom of Odoacer; Eastern Roman Empire continues' }",
+        "action": "polity.show { names: [Eastern Roman Empire, Vandal Kingdom, Visigothic Kingdom], as_of: 476, keep: 0 }",
         "caption": "No emperor now resides in the West. Kings rule Italy, the regalia go to Zeno in Constantinople, and the eastern empire carries on.",
         "source": "src-jordanes-getica",
-        "consequence": true
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "480 / 480",
@@ -1053,6 +1055,6 @@
     }
   ],
   "author": "historian-agent:h-rome-fall",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:28:54.141Z"
 }

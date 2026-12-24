@@ -897,6 +897,11 @@ export function levelFor(y) {
   const S = SCALE_START;
   return y < S.life ? 0 : y < S.human_origins ? 1 : y < S.prehistory ? 2 : y < S.civilization ? 3 : y < S.modern ? 4 : 5;
 }
+// a small copy of a Wikimedia Commons file, whatever its format; any other picture as it is
+const thumbOf = (url, px) => {
+  const name = url.match(/\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/]+)/)?.[1];
+  return name ? `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=${px}` : url;
+};
 // onDone runs when the sequence reaches its end (not when it is stopped): a playing tour moves on from there
 export function playSequence(r, onDone) {
   const pin = state.pins.find(p => p.id === r.id);
@@ -929,6 +934,8 @@ export function playSequence(r, onDone) {
       document.body.classList.add('story-on');
       $('#seq-caption').textContent = '';
       $('#seq-num').textContent = '';
+      $('#seq-chart').replaceChildren();
+      $('#seq-img').hidden = true;
       $('#seq-dots').innerHTML = Array.from({ length: n }, () => '<i></i>').join('');
       for (const [id, label] of [['#seq-prev', 'Previous beat'], ['#seq-next', 'Next beat'], ['#seq-stop', 'Stop the sequence']]) {
         $(id).disabled = false;
@@ -946,6 +953,34 @@ export function playSequence(r, onDone) {
           d.classList.toggle('now', j === i);
           if (j === i) d.classList.toggle('cons', !!consequence);
         });
+    },
+    // figures compared, as bars beside the caption; null clears them
+    chart: (rows, unit) => {
+      const box = $('#seq-chart'),
+        max = Math.max(...(rows || []).map(r => r[1]), 0);
+      box.replaceChildren(
+        ...(max ? rows : []).map(([label, v]) => {
+          const row = document.createElement('div'),
+            name = document.createElement('span'),
+            bar = document.createElement('i'),
+            num = document.createElement('b');
+          name.textContent = label;
+          bar.style.setProperty('--w', `${(100 * v) / max}%`);
+          num.textContent = `${v.toLocaleString('en-US')}${unit ? (/^(%|percent)$/.test(unit) ? '%' : ` ${unit}`) : ''}`;
+          row.append(name, bar, num);
+          return row;
+        }),
+      );
+    },
+    // a picture from the record's own media, shown with a beat
+    image: m => {
+      const img = $('#seq-img');
+      img.hidden = true;
+      if (!m?.file_url) return img.removeAttribute('src');
+      img.onload = () => (img.hidden = false);
+      img.alt = m.title || '';
+      img.title = [m.title, m.credit, m.license].filter(Boolean).join(' · ');
+      img.src = thumbOf(m.file_url, 330);
     },
     onEnd: () => {
       afterSequence();

@@ -13,11 +13,24 @@
   function parseAction(s) {
     const m = String(s || '').match(/^\s*([\w.]+)\s*(\{([\s\S]*)\})?/);
     const params = {};
-    if (m && m[3]) for (const part of m[3].split(/,(?![^\[]*\])/)) {
+    const word = x => x.trim().replace(/^["']|["']$/g, ''), value = x => (word(x) !== '' && Number.isFinite(+word(x)) ? +word(x) : word(x));
+    // split at commas outside [lists] and "quotes"; a quote mark opens one only at the start of a word (Chang'an doesn't)
+    const split = str => {
+      const out = ['']; let depth = 0, q = '';
+      for (let i = 0; i < str.length; i++) {
+        const c = str[i], cur = out[out.length - 1];
+        if (q) { if (c === q && /^\s*([,\]}]|$)/.test(str.slice(i + 1))) q = ''; }
+        else if ((c === '"' || c === "'") && /(^|[:\[,])\s*$/.test(cur)) q = c;
+        else if (c === '[') depth++; else if (c === ']') depth--;
+        else if (c === ',' && !depth) { out.push(''); continue; }
+        out[out.length - 1] += c;
+      }
+      return out;
+    };
+    if (m && m[3]) for (const part of split(m[3])) {
       const kv = part.split(':'); if (kv.length < 2) continue;
-      const k = kv.shift().trim(), raw = kv.join(':').trim().replace(/^["']|["']$/g, '');
-      if (/^\[.*\]$/.test(raw)) params[k] = raw.slice(1, -1).split(',').map(x => parseFloat(x));
-      else params[k] = Number.isFinite(+raw) && raw !== '' ? +raw : raw;
+      const k = kv.shift().trim(), raw = kv.join(':').trim();
+      params[k] = /^\[[\s\S]*\]$/.test(raw) ? split(raw.slice(1, -1)).map(value) : value(raw);
     }
     return { name: (m && m[1] || 'caption').toLowerCase(), params };
   }
@@ -169,7 +182,9 @@
   const flightTime = (ctx, lat, lng) => { const p = ctx.globe.pointOfView(); return clamp(700 + anchor(ctx, p.lat, p.lng, 0).normalize().angleTo(anchor(ctx, lat, lng, 0).normalize()) * 800, 800, 2200); };
   let filmOn = false;   // while the film plays the camera is the film's: scenes draw, but don't fly
   const fly = (ctx, lat, lng, altitude, ms) => { if (!filmOn) ctx.globe.pointOfView({ lat, lng, altitude }, reduced ? 0 : ms ?? flightTime(ctx, lat, lng)); };
-  const fmt = n => Math.round(n).toLocaleString();
+  // a counter keeps the decimals its record gives (13.8, not 14)
+  const decimals = n => Math.min(3, (String(n).split('.')[1] || '').length);
+  const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 
   // Camera heights (globe radii above the surface). A route is framed by its own extent, so a march across one
@@ -241,7 +256,7 @@
   }
   function startAnchoring(ctx, ride, id) {
     anchors = []; rideNow = ride; toVec = (lat, lng) => anchor(ctx, lat, lng, 0).normalize();
-    (function tick() { if (id !== run) return; reanchor(); requestAnimationFrame(tick); })();
+    (function tick() { if (id !== run) return; reanchor(); placeTags(ctx); requestAnimationFrame(tick); })();
   }
   const sceneGroup = o => pinTo(o?.raw);
   const ms = t => (reduced ? 1 : t);
@@ -292,6 +307,15 @@
     const m = new THREE.Mesh(new THREE.SphereGeometry(R * 1.012, 48, 32), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, depthWrite: false }));
     m.renderOrder = 5; m.userData.level = level; return m;
   };
+  // an area around a place, lying on the curve of the globe and growing to its size; one as big as the Earth is a veil of
+  // light over the whole globe. Returns a function that draws it at a share of its size.
+  function area(ctx, at, km, color, into) {
+    into.userData.area = true;
+    if (km >= 8000) { const v = shell(color, 0.16); v.material.blending = THREE.AdditiveBlending; into.add(v); return k => { v.material.opacity = 0.16 * k + 0.12 * Math.sin(Math.PI * k); }; }
+    const dir = unit(ctx, at), fill = patch(dir, color, 0.26), edge = patch(dir, color, 0.8, { hollow: 0.975 }), full = Math.max(km / 6371, 0.004);
+    into.add(fill, edge);
+    return k => { const e = full * (0.2 + 0.8 * (1 - (1 - k) * (1 - k))); fill.setAngle(e); edge.setAngle(e); };
+  }
   const FOLLOW = { india: [20, 78] };
   const SCENES = {
     // an asteroid comes in, a flash, shock rings and ejecta, and a crater left glowing. km: the crater, where the record says
@@ -418,6 +442,124 @@
   };
   const dirPulse = (ctx, at, o) => { const g = sceneGroup(o), rings = [0, 1, 2].map(() => surfaceRing(ctx, at.lat, at.lng, 90, new THREE.Color('#d9b36a'), false, g)); return k => rings.forEach((m, j) => { const p = (k * 2 + j / 3) % 1; m.scale.setScalar(0.15 + p * 1.6); m.material.opacity = 0.9 * (1 - p); }); };
 
+  // ---------- story verbs: what a map in a lecture would draw, from what the record states. They stay on the globe for the
+  // rest of the sequence, so each beat adds to the picture.
+  //   polity.show { names: [Roman Republic], as_of: -200, label: 'Rome' }   the dated border from the Cliopatria dataset (borders.js)
+  //   sites.show { at: [lat, lon, lat, lon], labels: [A, B] }                places, one after another
+  //   flow.arcs { from: [lat, lon], to: [lat, lon, lat, lon], labels: [A, B] } something spreading from one place to others
+  //   flow.arcs { from: [lat, lon, lat, lon], to: [lat, lon], labels: [A] }   or gathering from several places to one
+  //   route.draw { points: [lat, lon, lat, lon, lat, lon], labels: [A, B, C] } one journey, in order
+  //   chart.bars { labels: [A, B], values: [3, 10], unit: million }          figures compared, beside the caption
+  // Any of them takes alt (camera height in globe radii). polity.show with keep: 0 first clears the borders already shown.
+  const STORY = /^(polity\.show|sites\.show|flow\.arcs|route\.draw|chart\.bars)$/;
+  const pairs = a => { const out = []; for (let i = 0; Array.isArray(a) && i + 1 < a.length; i += 2) if (Number.isFinite(a[i]) && Number.isFinite(a[i + 1])) out.push({ lat: a[i], lon: a[i + 1] }); return out; };
+  const REALM_COLORS = ['#e8b84f', '#5fb3d4', '#d9705a', '#8fc27a', '#b48ad6', '#e39a5b'];
+  let realms = [], realmMesh = null, tags = [], marks = [], beatNo = 0;
+  // the borders are painted on one canvas round the globe, a little above the everyday border wash
+  function realmLayer() {
+    if (realmMesh?.parent) return realmMesh;
+    const c = document.createElement('canvas'); c.width = matchMedia('(pointer: coarse)').matches ? 2048 : 4096; c.height = c.width / 2;
+    const m = new THREE.Mesh(new THREE.SphereGeometry(R * 1.003, 96, 64), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }));
+    m.rotation.y = -Math.PI / 2; m.renderOrder = 4; m.userData.canvas = c;
+    layer.add(m); return (realmMesh = m);
+  }
+  function paintRealms() {
+    const m = realmLayer(), c = m.userData.canvas, g = c.getContext('2d'), W = c.width, H = c.height;
+    g.clearRect(0, 0, W, H); g.lineJoin = 'round'; g.lineWidth = W / 1600;
+    for (const r of realms) {
+      g.beginPath();
+      for (const ring of r.rings) { ring.forEach(([lon, lat], i) => { const x = (lon + 180) / 360 * W, y = (90 - lat) / 180 * H; if (i) g.lineTo(x, y); else g.moveTo(x, y); }); g.closePath(); }
+      g.fillStyle = g.strokeStyle = r.color;
+      g.globalAlpha = 0.36 * r.k; g.fill('evenodd'); g.globalAlpha = 0.95 * r.k; g.stroke();
+    }
+    g.globalAlpha = 1; m.material.map.needsUpdate = true;
+  }
+  // a name on the globe, hidden while its place is on the far side or its box would cover a newer name
+  function tag(ctx, lat, lon, text, color = '#fff4d8') {
+    if (!text || tags.some(t => t.text === String(text) && Math.abs(t.lat - lat) + Math.abs(t.lon - lon) < 1)) return;
+    const c = document.createElement('canvas'), g = c.getContext('2d'), res = 3, font = `600 ${13 * res}px Spectral, Georgia, serif`;
+    g.font = font; c.width = Math.ceil(g.measureText(text).width) + 12 * res; c.height = 20 * res;
+    g.font = font; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = 4 * res; g.strokeStyle = 'rgba(6,9,16,0.85)';
+    g.strokeText(text, 6 * res, c.height / 2); g.fillStyle = color; g.fillText(text, 6 * res, c.height / 2);
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false }));
+    s.renderOrder = 9; s.center.set(0.5, -0.35); s.visible = false; s.raycast = () => {};
+    pinTo({ lat, lng: lon }).add(s); s.position.copy(anchor(ctx, lat, lon, 0.006));
+    tags.push({ s, beat: beatNo, lat, lon, text: String(text), w: c.width / res, h: c.height / res });
+  }
+  const _tp = new THREE.Vector3();
+  function placeTags(ctx) {
+    if (!tags.length) return;
+    const cam = ctx.globe.camera(), H = innerHeight, W = innerWidth, k = 2 * Math.tan(cam.fov * Math.PI / 360) / H, cd = cam.position.length(), taken = [];
+    for (const t of [...tags].reverse()) {
+      t.s.visible = false; if (!t.s.parent?.parent || t.beat < beatNo - 1) continue;   // names stay for the next beat, then make room
+      t.s.getWorldPosition(_tp);
+      if (_tp.dot(cam.position) / (_tp.length() * cd) < R / cd + 0.06) continue;
+      _tp.project(cam);
+      const x = (_tp.x + 1) * W / 2, y = (1 - _tp.y) * H / 2, b = [x - t.w / 2, y - t.h * 1.4, x + t.w / 2, y];
+      if (taken.some(a => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1])) continue;
+      taken.push(b); t.s.visible = true; t.s.scale.set(t.w * k, t.h * k, 1);
+    }
+  }
+  function dot(ctx, p, color, into, size = 1) {
+    const d = glow(color, 2.4 * size, 0.8), core = glow('#ffffff', 0.9 * size); d.position.copy(anchor(ctx, p.lat, p.lon, 0.008)); core.position.copy(d.position);
+    into.add(d, core); return d;
+  }
+  // an arc or a leg: a thin tube lifted off the ground in proportion to its length, drawn from its start
+  function leg(ctx, a, b, color, into, lift = 0.16, size = 1) {
+    const p = anchor(ctx, a.lat, a.lon, 0).normalize(), q = anchor(ctx, b.lat, b.lon, 0).normalize(), w = p.angleTo(q), pts = [];
+    for (let i = 0; i <= 48; i++) { const t = i / 48; pts.push((w < 1e-4 ? p.clone() : p.clone().multiplyScalar(Math.sin((1 - t) * w)).addScaledVector(q, Math.sin(t * w)).divideScalar(Math.sin(w))).normalize().multiplyScalar(R * (1.006 + lift * w * Math.sin(Math.PI * t)))); }
+    const geo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, 0.16 * size, 6, false), m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.92, depthWrite: false }));
+    m.renderOrder = 7; m.draw = k => geo.setDrawRange(0, Math.round(64 * clamp(k, 0, 1)) * 36); m.draw(0); into.add(m); return m;
+  }
+  // the camera height and centre that fit a set of places
+  function frameOf(ctx, pts, alt) {
+    const dirs = pts.map(p => anchor(ctx, p.lat, p.lon, 0).normalize()), c = dirs.reduce((s, d) => s.add(d), new THREE.Vector3());
+    if (c.lengthSq() < 1e-6) c.copy(dirs[0]); c.normalize();
+    const span = Math.max(...dirs.map(d => d.angleTo(c))), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
+    return { lat: g.lat, lng: g.lng, alt: alt ?? clamp(span * 2.3 * clamp(0.75 * innerHeight / innerWidth, 1, 1.5), 0.3, 2.3) };
+  }
+  // the picture builds up, but the newest beat leads: older arrows and points fade back
+  function recede() {
+    for (const g of layer?.children || []) if (g.userData.area) for (const o of g.children) o.material.opacity *= 0.45;
+    marks = marks.filter(m => m.parent);
+    for (const g of marks) for (const o of g.children) { o.userData.full ??= o.material.opacity; o.material.opacity = o.userData.full * 0.3; }
+  }
+  // draw one story beat. done: draw it finished at once (stepping back and forth). Returns the time it still needs.
+  async function story(ctx, id, name, params, year, home, dur, done) {
+    const color = params.color || '#ffd98a', labels = params.labels || [], move = f => done || fly(ctx, f.lat, f.lng, f.alt);
+    if (name === 'chart.bars') { ctx.chart?.(labels.map((l, i) => [String(l), (params.values || [])[i]]), params.unit); if (!done) { move(frameOf(ctx, [home], params.alt ?? 1.1)); await wait(dur); } return; }
+    if (name === 'polity.show') {
+      const names = [].concat(params.names || []).map(String), got = await window.Borders?.shapesAt(names, params.as_of ?? Math.floor(year)) || [];
+      if (id !== run) return;
+      if (params.keep === 0) realms = [];
+      const before = realms.filter(r => names.includes(r.name)), fresh = got.map(s => ({ ...s, k: 0, color: params.color || before.find(b => b.name === s.name)?.color }));
+      for (const f of fresh) { f.color = f.color || REALM_COLORS.find(c => !realms.some(r => r.color === c)) || REALM_COLORS[0]; realms.push(f); }
+      const swap = k => { fresh.forEach(f => { f.k = k; }); before.forEach(b => { b.k = 1 - k; }); if (k >= 1) realms = realms.filter(r => !before.includes(r)); paintRealms(); };
+      const pts = fresh.flatMap(f => f.rings.filter(r => r.length >= Math.max(...f.rings.map(x => x.length)) * 0.3).flatMap(r => r.filter((_, i) => i % 5 === 0).map(([lon, lat]) => ({ lat, lon }))));
+      if (done) return swap(1);
+      if (pts.length) move(frameOf(ctx, pts, params.alt));
+      let shown = -1;
+      await tween(dur, k => { const s = Math.min(12, Math.floor(k * 40)); if (s !== shown) { shown = s; swap(s / 12); if (s === 12) fresh.forEach((f, i) => { const t = params.label && !i ? params.label : f.name; tag(ctx, f.lat, f.lon, t, f.color); }); } });
+      return;
+    }
+    const many = pairs(params.from), from = many[0] || { lat: home.lat, lon: home.lng }, gather = name === 'flow.arcs' && many.length > 1, to = pairs(params.at || params.points || params.to);
+    if (!to.length) return done ? null : wait(dur);
+    const g = pinTo(null), view = frameOf(ctx, name === 'flow.arcs' ? [from, ...many, ...to] : to, params.alt), size = clamp(view.alt * 0.9, 0.35, 1.3);   // drawn finer the closer the camera
+    marks.push(g);
+    const arcs = name === 'flow.arcs', route = name === 'route.draw', legs = gather ? many.map(p => leg(ctx, p, to[0], color, g, 0.16, size)) : arcs ? to.map(p => leg(ctx, from, p, color, g, 0.16, size)) : route ? to.slice(1).map((p, i) => leg(ctx, to[i], p, color, g, 0.05, size)) : [];
+    if (arcs) (gather ? many : [from]).forEach(p => dot(ctx, p, color, g, size));
+    const n = to.length, reached = new Set(), reach = i => { if (reached.has(i)) return; reached.add(i); dot(ctx, to[i], color, g, size); tag(ctx, to[i].lat, to[i].lon, labels[i]); };
+    if (done) { legs.forEach(l => l.draw(1)); to.forEach((_, i) => reach(i)); return; }
+    move(view);
+    await tween(dur, k => {
+      const t = clamp((k - 0.12) / 0.6, 0, 1);              // a moment for the camera, then the drawing, then time to look
+      if (route) { const m = legs.length, f = t * m; legs.forEach((l, i) => l.draw(f - i)); for (let i = 0; i < n; i++) if (f >= i && k > 0.12) reach(i); }
+      else if (gather) { legs.forEach((l, i) => l.draw(clamp((t - i / legs.length * 0.6) / 0.4, 0, 1))); if (t >= 0.5) reach(0); }
+      else if (arcs) legs.forEach((l, i) => { const f = clamp((t - i / n * 0.6) / 0.4, 0, 1); l.draw(f); if (f >= 1) reach(i); });
+      else to.forEach((_, i) => { if (k > 0.12 && t >= i / n) reach(i); });
+    });
+  }
+
   // ---------- build beats: record's own, or a generated point template for outlines (spec 6.2)
   function beatsFor(rec) {
     const own = rec.animation?.beats;
@@ -432,7 +574,7 @@
 
   async function play(rec, ctx) {
     stop(); const id = ++run; paused = false;
-    layer = new THREE.Group(); ctx.globe.scene().add(layer);
+    layer = new THREE.Group(); ctx.globe.scene().add(layer); realms = []; realmMesh = null; tags = []; marks = [];
     active = rec;
     const ride = p => (ctx.ride ? ctx.ride(p) : p);
     startAnchoring(ctx, ride, id);
@@ -445,10 +587,11 @@
     const view = wp.length >= 2 ? routeView(ctx, wpAll) : null;
     let wpIndex = 0, trace = null;
     // a beat that moves along the route: a route verb, or a moving marker/person that names where it goes ("marker.pin" stays put)
-    const isPath = (name, params = {}) => wp.length >= 2 && (/path|trace|route|march|voyage|migrat/.test(name) || /person|marker/.test(name) && Array.isArray(params.to));
+    const isPath = (name, params = {}) => !STORY.test(name) && wp.length >= 2 && (/path|trace|route|march|voyage|migrat/.test(name) || /person|marker/.test(name) && Array.isArray(params.to));
     const isPt = a => Array.isArray(a) && Number.isFinite(a[0]) && Number.isFinite(a[1]);
     // how far along the route a moving beat ends: the stop or "to" point it names, else the end of the route
     const pathEnd = params => Number.isFinite(params.stop) ? trace.stopStep(params.stop) : isPt(params.to) ? Math.max(trace.drawn, trace.stepOf(params.to[0], params.to[1], trace.drawn)) : trace.count;
+    const located = p => (Number.isFinite(p.lat) && Number.isFinite(p.lon)) || isPt(p.at) || isPt(p.anchor) || (isPt(p.to) && !wp.length);
     // which point does beat i happen at? explicit lat/lon, a waypoint named in the caption, or the next waypoint
     const placeOf = (i, params) => {
       if (Number.isFinite(params.lat) && Number.isFinite(params.lon)) return { lat: params.lat, lng: params.lon };
@@ -478,14 +621,18 @@
     const after = (name, params) => { wpIndex = isPath(name, params) ? wp.length - 1 : wp.length ? Math.min(wp.length - 1, wpIndex + 1) : wpIndex; };
     // jumping (back, or ahead by several beats): redraw the scene as it stood when beat t began, with routes and
     // filled regions from earlier beats already complete and passing pulses left out
-    const rebuildTo = t => {
+    const rebuildTo = async t => {
       while (layer.children.length) layer.remove(layer.children[0]);
-      wpIndex = 0; trace = null;
+      wpIndex = 0; trace = null; realms = []; realmMesh = null; tags = []; marks = []; ctx.chart?.(null);
       for (let j = 0; j < t; j++) {
+        beatNo = j; recede();
         const { name, params } = parseAction(beats[j].action), raw = placeOf(j, params), at = ride(raw), sc = sceneFor(j, name, params);
         if (sc) { if (sc.type === 'plates') ctx.setTime(-sc.to_ma * 1e6); after(name, params); continue; }
+        if (STORY.test(name)) { if (name !== 'chart.bars') await story(ctx, id, name, params, spanYear(beats[j].span) ?? startYear, home, 0, true); if (id !== run) return; after(name, params); continue; }
         if (isPath(name, params)) { trace = trace || traceLine(ctx, wpAll, color); trace.draw(pathEnd(params)); }
-        else if (/region|fill|area|front/.test(name)) surfaceRing(ctx, at.lat, at.lng, params.radius_km || (params.radius_m ? params.radius_m / 1000 : 200), color, true, pinTo(raw));
+        if (params.label && located(params)) tag(ctx, raw.lat, raw.lng, params.label);
+        if (isPath(name, params)) { /* drawn above */ }
+        else if (/region|fill|area|front/.test(name)) area(ctx, at, params.radius_km || (params.radius_m ? params.radius_m / 1000 : 200), params.color ? new THREE.Color(params.color) : color, pinTo(raw))(1);
         after(name, params);
       }
     };
@@ -510,14 +657,17 @@
         if (id !== run) return;
       }
       skip = false;
-      if (seekTo != null) { const t = seekTo; seekTo = null; if (t !== i + 1) rebuildTo(t); i = t - 1; }
+      if (seekTo != null) { const t = seekTo; seekTo = null; if (t !== i + 1) { await rebuildTo(t); if (id !== run) return; } i = t - 1; }
     }
     cleanup(ctx); ctx.onEnd();
 
     async function runBeat(i) {
+      beatNo = i; recede();
       const beat = beats[i], { name, params } = parseAction(beat.action);
       const y = spanYear(beat.span); if (y != null && Math.abs(y) < 1e7) { if (reduced) ctx.setTime(y); else glideTime(ctx, y, 800); }
-      ctx.caption(i, beat.caption || '', beat.consequence);
+      ctx.caption(i, beat.caption || '', beat.consequence); ctx.chart?.(null); ctx.image?.(Number.isInteger(beat.media) ? rec.media?.[beat.media] : null);
+      const hold = reduced ? 3000 : Math.max(per, String(beat.caption || '').length * 55);    // long enough to read the caption
+      if (STORY.test(name)) { await story(ctx, id, name, params, y ?? startYear, home, hold, false); after(name, params); return; }
       const sc = sceneFor(i, name, params);
       if (sc) {
         ctx.schematic?.();
@@ -527,18 +677,19 @@
           await glideTime(ctx, -sc.ma * 1e6, ms(1200), () => { const p = ride(raw); if (follow) follow(tip.copy(anchor(ctx, p.lat, p.lng, 0))); });
           if (id !== run) return;
         }
-        const target = reduced ? 3000 : Math.max(per, String(beat.caption || '').length * 55);    // long enough to read the caption
+        const target = hold;
         await SCENES[sc.type](ctx, sc.type === 'plates' ? raw : ride(raw), { ...sc, raw, ms: target, ride, alive: () => id === run });
         const left = target - (performance.now() - started);
         if (left > 0 && id === run) await wait(left);
         after(name, params); return;
       }
       const raw = placeOf(i, params), at = ride(raw);
+      if (params.label && located(params)) tag(ctx, raw.lat, raw.lng, params.label);   // a beat that names its own place writes the name there
       if (isPath(name, params)) {
         trace = trace || traceLine(ctx, wpAll, color);
         const from = trace.drawn, to = pathEnd(params);
         const follow = reduced ? null : follower(ctx, view ? view.follow : 0.5), tip = new THREE.Vector3();
-        await tween(per, k => {
+        await tween(hold, k => {
           const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;        // ease in and out along the route
           const f = from + (to - from) * e, n = Math.floor(f);
           trace.draw(f);
@@ -548,15 +699,16 @@
       }
       if (!/numbers/.test(name)) fly(ctx, at.lat, at.lng, params.route_view && view ? view.follow : pointAlt(params.radius_km || (params.radius_m || 0) / 1000 || 120));
       if (/region|fill|area|front/.test(name)) {
-        const disc = surfaceRing(ctx, at.lat, at.lng, params.radius_km || (params.radius_m ? params.radius_m / 1000 : 200), color, true, pinTo(raw));
-        await tween(per, k => { disc.scale.setScalar(0.2 + 0.8 * Math.min(1, k * 1.6)); });
+        const a = area(ctx, at, params.radius_km || (params.radius_m ? params.radius_m / 1000 : 200), params.color ? new THREE.Color(params.color) : color, pinTo(raw));
+        await tween(hold, k => a(Math.min(1, k * 1.6)));
       } else if (/numbers|counter/.test(name)) {
-        const [lo, hi] = Array.isArray(params.range) ? params.range : [params.from || 0, params.to || 0];
-        await tween(per, k => ctx.caption(i, `${beat.caption || ''}`, beat.consequence, lo === hi ? fmt(lo * Math.min(1, k * 1.5)) : `${fmt(lo * Math.min(1, k * 1.5))}–${fmt(hi * Math.min(1, k * 1.5))}`));
+        const [lo, hi] = Array.isArray(params.range) ? params.range : Number.isFinite(params.value) ? [params.value, params.value] : [params.from || 0, params.to || 0];
+        const d = Math.max(decimals(lo), decimals(hi)), pre = params.prefix ? `${params.prefix} ` : '', post = params.unit ? (/^(%|percent)$/.test(params.unit) ? '%' : ` ${params.unit}`) : '';
+        await tween(hold, k => { const e = Math.min(1, k * 2); ctx.caption(i, beat.caption || '', beat.consequence, pre + (lo === hi ? fmt(lo * e, d) : `${fmt(lo * e, d)}–${fmt(hi * e, d)}`) + post); });
       } else { // pulse, layer.*, overlay.*, camera, anything else: a pulse at the beat's place
         const km = params.radius_km || (params.radius_m ? params.radius_m / 1000 : 60);
         const g = pinTo(raw), rings = [0, 1, 2].map(() => surfaceRing(ctx, at.lat, at.lng, km, color, false, g));
-        await tween(per, k => rings.forEach((m, j) => { const p = (k * 2 + j / 3) % 1; m.scale.setScalar(0.15 + p * 1.6); m.material.opacity = 0.9 * (1 - p); }));
+        await tween(hold, k => rings.forEach((m, j) => { const p = (k * 2 + j / 3) % 1; m.scale.setScalar(0.15 + p * 1.6); m.material.opacity = 0.9 * (1 - p); }));
         g.parent?.remove(g); // the layer is gone if the sequence was stopped mid-pulse
       }
       after(name, params);
@@ -646,5 +798,5 @@
   // step to another beat: the current one finishes at once and playback continues from beat i (clamped to the sequence)
   function goTo(i) { if (!active) return; seekTo = Math.max(0, Math.min(beatCount - 1, i)); skip = true; }
   function step(delta) { goTo((seekTo ?? cur) + delta); }
-  window.Sequence = { play, film, stop, setPaused, goTo, step, get filmControl() { return filmControl; }, get playing() { return !!active; }, get recordId() { return active?.id || null; }, get beat() { return cur; }, parseAction, spanYear };
+  window.Sequence = { play, film, stop, setPaused, goTo, step, get filmControl() { return filmControl; }, get playing() { return !!active; }, get recordId() { return active?.id || null; }, get beat() { return cur; }, STORY, parseAction, spanYear };
 })();

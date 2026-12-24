@@ -369,7 +369,7 @@
     "beats": [
       {
         "span": "-507 / -506",
-        "action": "region.fill { region: attica-ten-tribes, anchor: [37.9717, 23.7256] }",
+        "action": "region.fill { lat: 37.95, lon: 23.8, radius_km: 38, label: Attica }",
         "caption": "508/507 BCE, archonship of Isagoras: Cleisthenes replaces four tribes with ten and enlarges the council to 500.",
         "source": "src-athpol-21",
         "consequence": false
@@ -383,28 +383,29 @@
       },
       {
         "span": "-477 / -453",
-        "action": "flow.arcs { from: league-members, to: [37.403267, 25.267639], then_to: [37.9717, 23.7256] }",
+        "action": "flow.arcs { from: [37.403267, 25.267639], to: [37.9717, 23.7256], labels: ['Treasury moves from Delos to Athens'], alt: 0.3 }",
         "caption": "478 BCE: about 140 cities join the Delian League. In 454 BCE its treasury moves from Delos to Athens, putting allied money in Athenian hands.",
         "source": "src-fhw-hegemony",
         "consequence": true
       },
       {
         "span": "-446 / -431",
-        "action": "model.phase { place: place-acropolis-of-athens, phase: parthenon-construction }",
+        "action": "marker.pin { at: [37.97172, 23.72564], label: 'The Parthenon' }",
         "caption": "447–438 BCE: the Parthenon rises on the Acropolis; its pedimental sculpture is finished in 432 BCE.",
         "source": "src-ysma-parthenon",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "-430 / -403",
-        "action": "region.pulse { region: attica, label: 'Peloponnesian War 431–404 BCE; plague from 430 BCE' }",
+        "action": "flow.arcs { from: [37.07, 22.43], to: [37.9717, 23.7256], labels: ['War with Sparta'], color: '#d9705a', alt: 0.3 }",
         "caption": "431–404 BCE: war with Sparta. Plague breaks out in Athens in the second summer of the war, and the war ends in Athenian defeat.",
         "source": "src-thuc-2-47",
         "consequence": false
       },
       {
         "span": "-403 / -402",
-        "action": "numbers.counter { field: thirty_executions, range: [1500, 1500], label: 'at least' }",
+        "action": "numbers.counter { value: 1500, prefix: at least, unit: executed }",
         "caption": "404/403 BCE: the Spartan-backed Thirty execute not less than fifteen hundred people before democracy is restored.",
         "source": "src-athpol-35",
         "consequence": true
@@ -418,17 +419,18 @@
       },
       {
         "span": "-386 / -334",
-        "action": "marker.pin { label: 'Academy c. 387 BCE; Lyceum 335/334 BCE' }",
+        "action": "sites.show { at: [37.992, 23.708, 37.974, 23.744], labels: ['Academy', 'Lyceum'], alt: 0.18 }",
         "caption": "Plato opens the Academy around 387 BCE; Aristotle founds the Lyceum in 335/334 BCE.",
         "source": "src-fhw-plato",
         "consequence": false
       },
       {
         "span": "-337 / -321",
-        "action": "numbers.counter { field: disfranchised_322, range: [12000, 12000], label: 'more than' }",
+        "action": "numbers.counter { value: 12000, prefix: more than, unit: lose their citizenship }",
         "caption": "After Chaeronea (338 BCE) and the Lamian War, Antipater's wealth rule of 322 BCE strips over 12,000 poorer men of citizenship, ending the democracy.",
         "source": "src-diodorus-18",
-        "consequence": true
+        "consequence": true,
+        "media": 2
       }
     ]
   },
@@ -1256,6 +1258,6 @@
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:44.823Z"
 }

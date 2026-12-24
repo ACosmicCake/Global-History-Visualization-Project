@@ -107,6 +107,25 @@ Stable, lowercase, ASCII, hyphenated. Never change or delete a published id.
 }
 ```
 
+### Beat actions the player can draw (`viewer/sequence.js`)
+
+`node atlas/tools/sequences.mjs <id>` checks them, and CI fails on a beat that would draw something else. Prefer the story verbs: they show the event itself, and stay on the globe so each beat adds to the picture.
+
+| Action | Draws |
+| --- | --- |
+| `polity.show { names: [Roman Republic], as_of: -264, label: 'Rome', keep: 0 }` | real dated borders from Cliopatria; `keep: 0` clears earlier ones; names must match the dataset at that year |
+| `flow.arcs { from: [lat, lon], to: [lat, lon, lat, lon], labels: [A, B] }` | something spreading to places; several `from` pairs with one `to` gather in |
+| `route.draw { points: [lat, lon, ...], labels: [...] }` | one journey or line, in order |
+| `sites.show { at: [lat, lon, ...], labels: [...] }` | places lighting up one after another |
+| `marker.pin { at: [lat, lon], label: 'Name' }` | one named place |
+| `chart.bars { labels: [A, B], values: [3, 10], unit: million }` | figures compared, beside the caption |
+| `numbers.counter { range: [lo, hi], prefix: about, unit: people }` or `value:` | a figure counting up |
+| `path.trace {}` | the record's own `where.geometry.waypoints` |
+| `region.fill { lat, lon, radius_km, label }`, `pulse { ... }` | a schematic area, a ring |
+| `scene.impact`, `scene.eruption`, `scene.wave`, `scene.dim`, `scene.bombard`, `layer.plates.scrub` | deep-time scenes |
+
+A beat may carry `"media": 0`, the index of one of the record's pictures, shown beside the caption. Any story verb takes `alt` (camera height in globe radii). Every place and figure drawn must be stated in the record.
+
 ## Enumerations
 
 **domains**: `geology_climate`, `life_extinction`, `human_evolution_migration`, `civilizations_empires`, `wars_conflict`, `atrocity_injustice`, `law_politics_rights`, `people`, `science_technology`, `art_music_literature`, `religion_philosophy`, `disease`, `trade_exploration`, `built_world`.

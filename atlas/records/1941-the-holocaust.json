@@ -234,14 +234,14 @@
     "beats": [
       {
         "span": "1933-01-30 / 1941-06-21",
-        "action": "region.hatch { region: 'Greater German Reich', label: 'anti-Jewish legislation and forced emigration' }",
+        "action": "polity.show { names: [Nazi Germany], as_of: 1940 }",
         "caption": "Nazi authorities strip German Jews of civil rights, seize assets, and force hundreds of thousands into flight.",
         "source": "src-ushmm-intro",
         "consequence": false
       },
       {
         "span": "1941-06-22 / 1943-12-31",
-        "action": "points.fade { sites: 1500, extent: 'occupied Soviet territories', label: 'Einsatzgruppen mass shootings' }",
+        "action": "sites.show { at: [50.4713, 30.449, 54.63, 25.16], labels: ['Babi Yar', 'Ponary'] }",
         "caption": "Mobile SS death squads and local collaborators shoot approximately two million Jews in mass open-air executions.",
         "source": "src-ushmm-victims",
         "consequence": false
@@ -251,18 +251,20 @@
         "action": "marker.pulse { at: [52.43292, 13.16553], label: 'Wannsee Conference, Berlin' }",
         "caption": "Reinhard Heydrich coordinates administrative plans to deport over eleven million targeted European Jews to the East.",
         "source": "src-avalon-wannsee",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1941-12-08 / 1944-11-28",
-        "action": "flow.arcs { to: 'killing centres in occupied Poland', label: 'deportation trains' }",
+        "action": "sites.show { at: [52.11283, 18.75126, 50.37848, 23.44337, 51.44806, 23.59316, 52.66202, 22.02176, 50.03437, 19.21037], labels: [Chełmno, Bełżec, Sobibór, Treblinka, Auschwitz] }",
         "caption": "Approximately 2.7 million Jews are murdered in industrial gas chambers at Chełmno, Bełżec, Sobibór, Treblinka, and Auschwitz.",
         "source": "src-ushmm-victims",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "1945-05-08",
-        "action": "numbers.counter { field: deaths, value: 6000000, label: 'Jewish people murdered' }",
+        "action": "numbers.counter { value: 6000000, unit: Jewish people murdered }",
         "caption": "Liberation reveals six million Jews murdered—two-thirds of European Jewry—destroying centuries of communal life.",
         "source": "src-ushmm-victims",
         "consequence": true
@@ -783,6 +785,6 @@
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:06:22.724Z"
 }

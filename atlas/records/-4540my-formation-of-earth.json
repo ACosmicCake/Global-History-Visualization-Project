@@ -228,24 +228,26 @@
     "beats": [
       {
         "span": "-4567000000 / -4540000000",
-        "action": "layer.show { layer: protoplanetary_disk, style: reconstruction, label: \"reconstruction\" }",
+        "action": "region.fill { radius_km: 20000 }",
         "caption": "About 4,567 million years ago the first solids condense around the young Sun. The geologic time scale opens the Hadean here.",
         "source": "src-ics-2024",
         "consequence": false
       },
       {
         "span": "-4567000000 / -4500000000",
-        "action": "globe.morph { from: planetesimal_swarm, to: molten_proto_earth, label: \"reconstruction\" }",
+        "action": "scene.bombard { }",
         "caption": "Over tens of millions of years, planetesimals and Moon- to Mars-sized embryos collide and merge into the proto-Earth.",
         "source": "src-raymond-2024",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "-4540000000 / +0",
-        "action": "marker.label { text: \"4.54 billion years ± ~1%\", uncertainty_smear_years: [27000000, 45000000] }",
+        "action": "numbers.counter { value: 4.54, unit: billion years }",
         "caption": "Lead isotopes in meteorites and ancient ores give Earth's conventional age: 4.54 billion years, uncertain by under one percent.",
         "source": "src-usgs-age",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "-4527000000 / -4417000000",
@@ -256,10 +258,11 @@
       },
       {
         "span": "-4500000000 / -4420000000",
-        "action": "globe.fill { surface: magma_ocean_cooling, continents: none, map: off }",
+        "action": "region.fill { radius_km: 20000 }",
         "caption": "The impact re-melts the planet and iron sinks to the core. No continents exist yet, so the globe shows no map.",
         "source": "src-raymond-2024",
-        "consequence": true
+        "consequence": true,
+        "media": 4
       },
       {
         "span": "-4404000000 / +0",
@@ -270,14 +273,14 @@
       },
       {
         "span": "-4404000000 / -3700000000",
-        "action": "timeline.link { to: \"-3700my-origin-of-life\", style: consequence_arc }",
+        "action": "region.fill { radius_km: 20000 }",
         "caption": "Within about 150 million years Earth had crust and probably oceans, the stage on which life would later begin.",
         "source": "src-wilde-2001",
         "consequence": true
       },
       {
         "span": "1956 / +0",
-        "action": "inset.document { title: \"Patterson 1956, Age of meteorites and the earth\", cut: true }",
+        "action": "marker.pin { at: [34.14, -118.13], label: 'Caltech: Patterson dates the Earth' }",
         "caption": "Cut to 1956 CE, a jump to the Modern level: at Caltech, Clair Patterson publishes 4.55 ± 0.07 billion years from meteorite lead.",
         "source": "src-lindahall-patterson",
         "consequence": false
@@ -651,6 +654,6 @@
     }
   ],
   "author": "historian-agent:h-earth",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T14:43:58.026Z"
 }

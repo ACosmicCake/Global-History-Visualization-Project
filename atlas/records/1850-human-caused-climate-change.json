@@ -231,7 +231,7 @@
     }
   ],
   "reviewer_note": "Full record written 2026-12-04 (Claude) from the outline. Least sure of: 'the rate of sea level rise has roughly tripled' compares IPCC's 1.3 mm/yr (1901–1971) with 3.7 mm/yr (2006–2018), our arithmetic; the closing counterfactual is a general judgement. Tyndall's own finding concerned water vapour above all; the Royal Institution credits him with discovering the greenhouse effect. The IPCC's founding and the Paris Agreement have their own records or are not covered here. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:57.646Z",
   "changelog": [
     {
@@ -409,60 +409,63 @@
         "action": "region.fill { radius_km: 20000 }",
         "caption": "Global temperature records begin, at the dawn of the fossil-fuel age.",
         "source": "src-noaa-temp",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1859",
-        "action": "pulse { lat: 51.50954, lon: -0.149, radius_km: 10 }",
+        "action": "marker.pin { at: [51.50954, -0.149], label: 'Royal Institution' }",
         "caption": "At the Royal Institution, Tyndall measures how gases absorb radiant heat: the basis of the greenhouse effect.",
         "source": "src-ri-tyndall",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "1901 / 2018",
-        "action": "region.fill { radius_km: 20000 }",
+        "action": "numbers.counter { value: 20, prefix: about, unit: cm of sea level rise }",
         "caption": "Global mean sea level rises about 20 centimetres, ever faster.",
         "source": "src-ipcc-ar6-spm",
         "consequence": false
       },
       {
         "span": "1958",
-        "action": "pulse { lat: 19.5358, lon: -155.5762, radius_km: 30 }",
+        "action": "marker.pin { at: [19.5358, -155.5762], label: 'Mauna Loa' }",
         "caption": "Measurements of carbon dioxide begin at Mauna Loa Observatory in Hawaii.",
         "source": "src-noaa-co2",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1960 / 2024",
-        "action": "numbers.counter { range: [11, 37.4] }",
+        "action": "chart.bars { labels: ['1960, close to', '2024'], values: [11, 37.4], unit: billion tons a year }",
         "caption": "Fossil carbon dioxide emissions climb from close to 11 to 37.4 billion tons a year.",
         "source": "src-noaa-co2",
         "consequence": false
       },
       {
         "span": "1982",
-        "action": "region.fill { radius_km: 20000 }",
+        "action": "scene.dim { color: '#d9532c', level: 0.2 }",
         "caption": "Warming speeds up to 0.2°C per decade, more than three times the rate since 1850.",
         "source": "src-noaa-temp",
         "consequence": false
       },
       {
         "span": "2011 / 2020",
-        "action": "region.fill { radius_km: 20000 }",
+        "action": "numbers.counter { value: 1.1, unit: °C warmer }",
         "caption": "The planet is 1.1°C warmer than in 1850–1900; human activities have unequivocally caused it.",
         "source": "src-ipcc-ar6-spm",
         "consequence": true
       },
       {
         "span": "2023",
-        "action": "numbers.counter { range: [3300000000, 3600000000] }",
+        "action": "numbers.counter { range: [3300000000, 3600000000], unit: people }",
         "caption": "3.3 to 3.6 billion people live in places highly vulnerable to climate change.",
         "source": "src-ipcc-ar6-spm",
         "consequence": true
       },
       {
         "span": "2024",
-        "action": "numbers.counter { range: [422.8, 422.8], lat: 19.5358, lon: -155.5762 }",
+        "action": "numbers.counter { value: 422.8, unit: ppm, lat: 19.5358, lon: -155.5762 }",
         "caption": "Carbon dioxide reaches a record 422.8 ppm, and 2024 is the warmest year on record.",
         "source": "src-noaa-co2",
         "consequence": false

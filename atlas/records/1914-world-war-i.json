@@ -303,35 +303,36 @@
       },
       {
         "span": "1914-07-28 / 1914-08-04",
-        "action": "flow.arrows { extent: 'Europe', label: 'July Crisis and general mobilization' }",
+        "action": "polity.show { names: [German Empire, Austria-Hungary, Russian Empire, Ottoman Empire], as_of: 1914 }",
         "caption": "Austria-Hungary declares war on Serbia on 28 July 1914, prompting Russian mobilization and German declarations of war against Russia and France.",
         "source": "src-iwm-key-facts",
         "consequence": false
       },
       {
         "span": "1914-09-06 / 1914-09-12",
-        "action": "region.hatch { region: 'Western Front', label: 'First Battle of the Marne' }",
+        "action": "route.draw { points: [51.13, 2.75, 49.9, 2.9, 49.25, 4.03, 49.16, 5.38, 47.5, 7.4], labels: ['North Sea', '', 'Reims', 'Verdun', 'Swiss border'] }",
         "caption": "Allied forces halt the German advance outside Paris at the First Battle of the Marne, establishing an unbroken line of trenches from the North Sea to Switzerland.",
         "source": "src-unesco-1567",
         "consequence": false
       },
       {
         "span": "1914-10-31 / 1918-11-25",
-        "action": "flow.arcs { from: 'India and Africa', to: 'Western Front and Middle East', label: 'Colonial troop deployments' }",
+        "action": "flow.arcs { from: [18.94, 72.84], to: [50.5, 2.8, 33.31, 44.36, -5.07, 39.1], labels: ['Western Front', Mesopotamia, 'East Africa'] }",
         "caption": "Over 1.5 million Indian Army personnel and hundreds of thousands of African soldiers and carriers are deployed across European, African, and Middle Eastern fronts.",
         "source": "src-iwm-india",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "1916-02-21 / 1916-11-18",
-        "action": "points.pulse { sites: ['Verdun', 'Somme'], label: 'Battles of attrition' }",
+        "action": "sites.show { at: [49.1589, 5.3868, 50.0542, 2.6889], labels: [Verdun, 'The Somme'], alt: 0.35 }",
         "caption": "Prolonged attritional battles at Verdun and the Somme inflict massive casualties, including over 57,000 British casualties on 1 July 1916 alone.",
         "source": "src-ushmm-ww1",
         "consequence": false
       },
       {
         "span": "1917-04-06 / 1918-03-03",
-        "action": "flow.shift { entering: 'United States', exiting: 'Russia', label: 'Strategic realignment' }",
+        "action": "sites.show { at: [38.8951, -77.0364, 52.0871, 23.6547], labels: ['United States enters', 'Russia leaves: Brest-Litovsk'] }",
         "caption": "The United States declares war on Germany in April 1917, while revolutionary turmoil in Russia leads to the separate Treaty of Brest-Litovsk in March 1918.",
         "source": "src-ushmm-ww1",
         "consequence": false
@@ -345,10 +346,11 @@
       },
       {
         "span": "1919-06-28 / +0d",
-        "action": "region.dissolve { empires: ['Austro-Hungarian', 'Ottoman', 'German', 'Russian'], label: 'Treaty of Versailles and imperial collapse' }",
+        "action": "polity.show { names: [Republic of Austria, Czechoslovakia, Second Polish Republic], as_of: 1920, keep: 0 }",
         "caption": "The Treaty of Versailles is signed on 28 June 1919, imposing reparations and Article 231 war guilt on Germany while four continental empires dissolve into new nation-states.",
         "source": "src-avalon-versailles",
-        "consequence": true
+        "consequence": true,
+        "media": 4
       }
     ]
   },
@@ -720,6 +722,6 @@
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T02:11:39.072Z"
 }

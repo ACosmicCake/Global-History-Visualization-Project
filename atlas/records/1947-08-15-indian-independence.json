@@ -243,10 +243,11 @@
     "beats": [
       {
         "span": "1947-07-18",
-        "action": "document.proclaim { legislation: 'Indian Independence Act 1947', authority: 'UK Parliament' }",
+        "action": "polity.show { names: [British Raj], as_of: 1946 }",
         "caption": "The British Parliament enacts the Indian Independence Act, mandating the division of British India into two self-governing dominions.",
         "source": "src-uk-legislation-1947",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1947-08-14",
@@ -264,21 +265,23 @@
       },
       {
         "span": "1947-08-17",
-        "action": "boundary.reveal { name: 'Radcliffe Line', extent: 'Punjab and Bengal' }",
+        "action": "route.draw { points: [32.4, 75.0, 31.6042, 74.5724, 30.2, 73.4], labels: ['', 'Radcliffe Line, Punjab', ''], alt: 0.35 }",
         "caption": "Two days after independence ceremonies, the Radcliffe Line awards are published, bifurcating Punjab and Bengal and leaving millions on the wrong side of new borders.",
         "source": "src-chester2002",
-        "consequence": true
+        "consequence": true,
+        "media": 2
       },
       {
         "span": "1947-08-17 / 1947-12-31",
-        "action": "flow.arcs { from: 'West Punjab', to: 'East Punjab', volume: 15000000, label: 'mass displacement' }",
+        "action": "flow.arcs { from: [31.55, 74.34], to: [31.63, 74.87, 28.61, 77.21], labels: [Amritsar, Delhi], alt: 0.3 }",
         "caption": "Unprecedented communal violence and ethnic cleansing displace over ten million people, while train massacres and mass refugee columns engulf the borderlands.",
         "source": "src-tna-partition",
-        "consequence": true
+        "consequence": true,
+        "media": 3
       },
       {
         "span": "1947-08-15 / 1948-02-15",
-        "action": "region.absorb { count: 565, authority: 'States Ministry', lead: 'Vallabhbhai Patel' }",
+        "action": "polity.show { names: [Republic of India, Islamic Republic of Pakistan], as_of: 1948, keep: 0 }",
         "caption": "The lapse of British paramountcy forces hundreds of princely states to sign Instruments of Accession, integrating autonomous kingdoms into India and Pakistan.",
         "source": "src-nai-exhibitions",
         "consequence": true
@@ -575,6 +578,6 @@
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T19:38:44.340Z"
 }

@@ -317,32 +317,35 @@
         "action": "pulse { at: [36.8508, -76.2859], label: \"Dunmore's Proclamation\" }",
         "caption": "On 7 November 1775, Lord Dunmore issues a proclamation offering freedom to enslaved people who bear arms for the British Crown.",
         "source": "src-envirginia-dunmore",
-        "consequence": false
+        "consequence": false,
+        "media": 4
       },
       {
         "span": "1776-07-04",
-        "action": "region.fill { region: 'Thirteen states', label: 'Declaration of Independence' }",
+        "action": "polity.show { names: [United States of America], as_of: 1776, label: 'Thirteen United States' }",
         "caption": "On 4 July 1776, Congress adopts the Declaration of Independence on behalf of thirteen United States.",
         "source": "src-nara-declaration",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1777-10-17",
         "action": "pulse { at: [42.9983, -73.6299], label: 'Saratoga' }",
         "caption": "Burgoyne surrenders his army at Saratoga, demonstrating American military potential to European powers.",
         "source": "src-nps-saratoga",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1778-02-06",
-        "action": "flow.arc { from: 'Paris', to: 'Thirteen states', label: 'French alliance', weight: schematic }",
+        "action": "flow.arcs { from: [48.8534, 2.3488], to: [39.95, -75.16], labels: ['French alliance'] }",
         "caption": "France signs treaties of alliance and commerce with the United States, providing indispensable naval, troop, and monetary support.",
         "source": "src-histstate-alliance",
         "consequence": true
       },
       {
         "span": "1779-08 / 1779-10",
-        "action": "region.hatch { region: 'Haudenosaunee homeland, western New York', label: '40 towns razed' }",
+        "action": "region.fill { lat: 42.75, lon: -76.8, radius_km: 110, label: 'Haudenosaunee homeland' }",
         "caption": "An American expedition under Sullivan burns 40 Haudenosaunee towns after the Confederacy splits over loyalties.",
         "source": "src-seneca-sullivan",
         "consequence": true
@@ -352,18 +355,20 @@
         "action": "pulse { at: [37.2344, -76.5097], label: 'Yorktown', radius_km: 15 }",
         "caption": "French and American armies besiege Cornwallis at Yorktown while the French navy blocks the bay, forcing British surrender.",
         "source": "src-bf-yorktown",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "1783-09-03",
-        "action": "region.fill { region: 'United States to the Mississippi', label: 'Recognized by Britain' }",
+        "action": "polity.show { names: [United States of America], as_of: 1783, label: 'United States, 1783' }",
         "caption": "The Treaty of Paris recognizes the thirteen states as independent and fixes national borders at the Mississippi River.",
         "source": "src-avalon-paris",
-        "consequence": true
+        "consequence": true,
+        "media": 3
       },
       {
         "span": "1783-11-25",
-        "action": "flow.arc { from: 'New York', to: 'Nova Scotia', label: 'Evacuation of Black Loyalists' }",
+        "action": "flow.arcs { from: [40.71, -74.01], to: [44.65, -63.57], labels: ['Nova Scotia'] }",
         "caption": "British ships evacuate approximately 3,000 Black Loyalists recorded in the Book of Negroes from New York to Nova Scotia.",
         "source": "src-nara-book-of-negroes",
         "consequence": true
@@ -879,6 +884,6 @@
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:45.926Z"
 }

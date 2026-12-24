@@ -116,5 +116,15 @@ window.Borders = (() => {
       s.visible = true; s.scale.set(w * k, h * k, 1); s.material.opacity = Math.min(1, (facing - horizon - 0.08) / 0.1);
     }
   }
-  return { init, update, placeLabels, FIRST };
+  // the shapes of named polities at a date, for the sequence player: [{ name, rings, lat, lon }]. Names match exactly.
+  async function shapesAt(names, year) {
+    const y = Math.max(FIRST, Math.min(LAST, Math.floor(year))), bin = binOf(y);
+    let d = files.get(bin);
+    if (!d) { d = await fetch(`site/borders/${bin}.json`).then(r => r.json()).catch(() => null); if (!d) return []; files.set(bin, d); }
+    return d.features.filter(f => names.includes(f[0]) && f[1] <= y && f[2] >= y).map(f => {
+      const rings = d.geoms[f[4]].map(decode), big = rings.reduce((m, r) => (r.length > m.length ? r : m), rings[0]);
+      return { name: f[0], rings, lon: big.reduce((a, p) => a + p[0], 0) / big.length, lat: big.reduce((a, p) => a + p[1], 0) / big.length };
+    });
+  }
+  return { init, update, placeLabels, shapesAt, FIRST };
 })();

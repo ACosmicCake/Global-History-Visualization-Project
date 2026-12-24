@@ -4,7 +4,7 @@
   "record_version": 1,
   "status": "needs_review",
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-12-01",
+  "updated": "2026-12-24",
   "kind": "event",
   "title": "Compilation of the Quran",
   "summary": "According to Muslim tradition, the Qur'an was revealed to Muhammad between 610 and 632 and preserved in memory and on scattered materials. The first caliph had it collected; around 650 the third caliph, Uthman, fixed an authoritative text and sent copies to major cities. Muslims hold it to be the text read today.",
@@ -233,7 +233,7 @@
     "beats": [
       {
         "span": "610 / 632",
-        "action": "region.fill { lat: 24.471153, lon: 39.611122, radius_km: 400 }",
+        "action": "marker.pin { at: [24.471153, 39.611122], label: Medina }",
         "caption": "According to Muslim tradition, Muhammad receives the revelations; followers memorise them and write some on parchment, stone and bone.",
         "source": "src-birmingham-quran",
         "consequence": false
@@ -247,35 +247,37 @@
       },
       {
         "span": "644 / 656",
-        "action": "region.fill { lat: 24.471153, lon: 39.611122, radius_km: 1500 }",
+        "action": "polity.show { names: [Rashidun Caliphate], as_of: 655 }",
         "caption": "Under Caliph Uthman, variant readings and unofficial copies spread with the growing community.",
         "source": "src-enc-quran",
         "consequence": false
       },
       {
         "span": "650",
-        "action": "pulse { lat: 24.471153, lon: 39.611122, radius_km: 40 }",
+        "action": "marker.pin { at: [24.471153, 39.611122], label: 'Official text fixed' }",
         "caption": "Uthman has Zayd fix an official text in Muhammad's Quraysh dialect, approved by the Companions.",
         "source": "src-enc-quran",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "650 / 656",
-        "action": "region.fill { lat: 24.471153, lon: 39.611122, radius_km: 1800 }",
+        "action": "polity.show { names: [Rashidun Caliphate], as_of: 655, label: 'One text spreads' }",
         "caption": "Master copies go to major cities and other manuscripts are ordered destroyed: one text spreads.",
         "source": "src-enc-quran",
-        "consequence": true
+        "consequence": true,
+        "media": 1
       },
       {
         "span": "2015",
-        "action": "pulse { lat: 52.4949, lon: -1.8518, radius_km: 20 }",
+        "action": "marker.pin { at: [52.4949, -1.8518], label: Birmingham }",
         "caption": "In Birmingham, radiocarbon dates the parchment of two Qur'an leaves to 568–645, within two decades of Muhammad's death.",
         "source": "src-birmingham-quran",
         "consequence": false
       },
       {
         "span": "2020",
-        "action": "region.fill { radius_km: 20000 }",
+        "action": "numbers.counter { value: 25.6, unit: percent of humanity }",
         "caption": "The Uthmanic text is used throughout the Muslim world, 25.6 percent of humanity.",
         "source": "src-pew-landscape",
         "consequence": true

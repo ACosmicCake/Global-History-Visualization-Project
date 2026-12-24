@@ -457,7 +457,14 @@
   .seq-top button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--rule-strong); background: transparent; display: grid; place-items: center; flex: none; }
   #seq-caption { margin: 8px 0 0; font: 400 16px/1.5 var(--f-display); color: var(--text); text-wrap: pretty; }
   #seq-num { font: 500 22px var(--f-mono); color: var(--brass); margin-top: 4px; }
-  #seq-num:empty { display: none; }
+  #seq-num:empty, #seq-chart:empty, #seq-img[hidden] { display: none; }
+  #seq-img { float: right; max-width: 128px; max-height: 128px; margin: 8px 0 4px 14px; border-radius: 6px; border: 1px solid var(--rule-strong); }
+  #seq-chart { clear: both; margin-top: 8px; display: grid; gap: 5px; font: 500 12px var(--f-mono); color: var(--text); }
+  #seq-chart div { display: grid; grid-template-columns: minmax(90px, 32%) 1fr auto; gap: 10px; align-items: center; }
+  #seq-chart i { height: 9px; border-radius: 2px; background: linear-gradient(90deg, var(--brass) var(--w), transparent var(--w)); animation: seq-grow .9s ease-out; transform-origin: left; }
+  #seq-chart b { color: var(--brass); font-weight: 500; }
+  @keyframes seq-grow { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { #seq-chart i { animation: none; } }
   @media (max-width: 760px) { #seq-caption { font-size: 14px; } #seq-dots { display: none; } }  /* ‹ › do the dots' work on a phone, and the title needs the room */
   .tip { font: 12px/1.45 var(--f-ui); max-width: 280px; }
   .tip b { display: block; font: 600 14px/1.25 var(--f-display); margin-bottom: 2px; }
@@ -630,7 +637,7 @@
     <button id="seq-pause" aria-label="Pause sequence"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z" fill="currentColor"/></svg></button>
     <button id="seq-next" aria-label="Next beat" title="Next beat (→)"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1h2v10H8zM1 1v10l6.5-5z" fill="currentColor"/></svg></button>
     <button id="seq-stop" aria-label="Stop sequence"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.6"/></svg></button></div>
-  <p id="seq-caption"></p><div id="seq-num"></div>
+  <img id="seq-img" alt="" hidden><p id="seq-caption"></p><div id="seq-num"></div><div id="seq-chart"></div>
 </section>
 
 <section id="vitals" class="glass only-key" hidden aria-label="Fossil finds at the date shown">

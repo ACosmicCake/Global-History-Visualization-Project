@@ -304,7 +304,7 @@
   ],
   "reviewer_note": "Full record written 2026-11-30 (Claude) from the outline. Least sure of: the Liaoshen figures (470,000 / 69,000), which come only from a Hong Kong cultural site following PRC accounts; no reliable total casualty estimate for the war was found on an opened page, so none is given. The 1911 revolution link assumes the atlas id 1911-xinhai-revolution. Sequence rewritten 2026-12-01 (Claude) to the animation checklist: one beat per sourced step in date order, each placed at its site (coordinates from OpenStreetMap), spans the viewer can read, a sourced consequence.",
   "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-12-01",
+  "updated": "2026-12-24",
   "card": "The Communists and Nationalists first cooperated against the warlords, until the Nationalists turned on their allies in the White Terror of 1927. After an uneasy truce against Japan, talks brokered by the United States failed and all-out war broke out in 1946. Backed by peasants won over with land reform, the Communists destroyed the Nationalists' best armies in three great campaigns of 1948–49, and Mao Zedong proclaimed the People's Republic on 1 October 1949.",
   "what": "The Chinese Civil War was the long struggle between the Chinese Communist Party (CCP) and the Nationalist Party, or Kuomintang (KMT), for control of China. The two parties first worked together in a united front and joined the Northern Expedition of 1926–27 against the warlords, but in the White Terror of 1927 the Nationalists turned on the Communists, killing or purging them. Fighting continued on and off in a first phase to 1937, when Japan's invasion forced a second, short-lived united front. After Japan surrendered in 1945, Chiang Kai-shek and Mao Zedong met for talks at Chongqing and the United States tried to broker a settlement, but by 1946 the two sides were in all-out civil war. The Communists drew on peasant support with promises of land reform, while the Nationalist government suffered from corruption, inflation and a loss of popular support. From 1947 the Communists took the offensive. In three great campaigns between September 1948 and January 1949, Liaoshen, Huaihai and Pingjin, the People's Liberation Army destroyed the Nationalists' elite forces. On 1 October 1949 Mao proclaimed the People's Republic of China, and by late 1949 Chiang and the remains of the Nationalist government had withdrawn to Taiwan, where they continued to claim to be China's rightful government. Historians differ on whether the war could have been avoided and on how far American policy shaped its outcome.",
   "how": "The war moved from local fighting to large conventional campaigns. After 1945 the two sides raced to take over territory surrendered by Japan: American aircraft flew tens of thousands of Nationalist troops into Japanese-held areas, while the Soviet Union occupied Manchuria and withdrew only as Communist forces moved in. The Communists combined guerrilla warfare in the enemy's rear with mobilisation of the peasantry, then encircled major cities. In 1948 their field armies fought the decisive Liaoshen campaign in the north-east, the Huaihai campaign around Xuzhou, and the Pingjin campaign around Beiping and Tianjin, before crossing the Yangtze toward Nanjing, Shanghai and Wuhan.",
@@ -480,7 +480,7 @@
       },
       {
         "span": "1927",
-        "action": "region.fill { lat: 35.8447, lon: 103.4519, radius_km: 1200 }",
+        "action": "pulse { lat: 35.8447, lon: 103.4519, radius_km: 1200 }",
         "caption": "In the White Terror the Nationalists turn on their Communist allies, killing or purging them.",
         "source": "src-state-chinese-rev",
         "consequence": false
@@ -494,42 +494,46 @@
       },
       {
         "span": "1946",
-        "action": "region.fill { lat: 35.8447, lon: 103.4519, radius_km: 1800 }",
+        "action": "polity.show { names: [Republic of China, Communist Party of China], as_of: 1948 }",
         "caption": "After post-war talks and US mediation fail, the two parties fight an all-out civil war.",
         "source": "src-state-chinese-rev",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1948-09-12 / 1948-11-02",
-        "action": "numbers.counter { range: [470000, 470000], lat: 41.8026, lon: 123.4279 }",
+        "action": "numbers.counter { value: 470000, prefix: more than, unit: Nationalist troops, lat: 41.8026, lon: 123.4279 }",
         "caption": "Liaoshen campaign: the PLA wipes out more than 470,000 Nationalist troops at a cost of 69,000 casualties.",
         "source": "src-chiculture-campaigns",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1948-11-06 / 1949-01-10",
-        "action": "pulse { lat: 34.2665, lon: 117.181, radius_km: 150 }",
+        "action": "marker.pin { at: [34.2665, 117.181], label: 'Xuzhou: Huaihai' }",
         "caption": "Huaihai campaign around Xuzhou: a second great Nationalist army is destroyed.",
         "source": "src-chiculture-campaigns",
-        "consequence": false
+        "consequence": false,
+        "media": 2
       },
       {
         "span": "1948-11-29 / 1949-01-31",
-        "action": "pulse { lat: 39.3033, lon: 117.4164, radius_km: 120 }",
+        "action": "marker.pin { at: [39.3033, 117.4164], label: 'Tianjin: Pingjin' }",
         "caption": "Pingjin campaign: a PLA force of one million encircles half a million Nationalist troops around Beiping and Tianjin.",
         "source": "src-chiculture-campaigns",
         "consequence": false
       },
       {
         "span": "1949-10-01",
-        "action": "pulse { lat: 39.9057, lon: 116.3913, radius_km: 40 }",
+        "action": "marker.pin { at: [39.9057, 116.3913], label: Beijing }",
         "caption": "Mao proclaims the People's Republic of China.",
         "source": "src-tna-chinese-civil-war",
-        "consequence": true
+        "consequence": true,
+        "media": 3
       },
       {
         "span": "1949-12",
-        "action": "pulse { lat: 25.0375, lon: 121.5637, radius_km: 80 }",
+        "action": "polity.show { names: [\"People's Republic of China\", Republic of China], as_of: 1950, keep: 0 }",
         "caption": "Chiang and the Nationalist government withdraw to Taiwan, still claiming to rule China: the country stays divided.",
         "source": "src-tna-chinese-civil-war",
         "consequence": true

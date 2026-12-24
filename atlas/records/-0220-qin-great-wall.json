@@ -244,42 +244,44 @@
     "beats": [
       {
         "span": "-0220",
-        "action": "region.fill { region: qin-empire-221bce, color: qin }",
+        "action": "polity.show { names: [Qin Dynasty], as_of: -210, label: 'Qin empire' }",
         "caption": "221 BCE: Qin completes its conquest of the other states. The First Emperor puts Meng Tian in charge of the north.",
         "source": "src-shiji-88",
-        "consequence": false
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "-0214 / -0213",
-        "action": "front.move { from: yellow-river-south, to: yellow-river-north, label: 'Henan lands' }",
+        "action": "flow.arcs { from: [34.33778, 108.70261], to: [39.81609, 109.97763], labels: [\"Ordos: Meng Tian's 300,000 troops\"], alt: 0.4 }",
         "caption": "215–214 BCE: Meng Tian's 300,000 troops drive the Hu north and take the lands south of the Yellow River bend.",
         "source": "src-shiji-6",
         "consequence": false
       },
       {
         "span": "-0213 / -0209",
-        "action": "path.draw { layer: qin-walls, join: [qin-wall, zhao-wall, yan-wall], extend_to: [36.05701, 103.83987], reconstruction: true }",
+        "action": "route.draw { points: [35.4, 103.85, 36.05701, 103.83987, 38.5, 106.3, 40.8, 107.4, 41.1, 111.5, 41.6, 116, 42.1, 120.5, 41.3, 123.8], labels: [Lintao, Lanzhou, '', '', '', '', '', Liaodong], alt: 0.55 }",
         "caption": "Older Qin, Zhao and Yan walls are joined and extended west along the river toward Lanzhou. Route schematic; exact Qin lines are uncertain.",
         "source": "src-icomos-1987",
-        "consequence": false
+        "consequence": false,
+        "media": 3
       },
       {
         "span": "-0212",
-        "action": "marker.pulse { layer: labour, label: 'banished officials sent to the wall' }",
+        "action": "flow.arcs { from: [34.33778, 108.70261], to: [41.1, 109.9], labels: ['Banished officials'], alt: 0.4 }",
         "caption": "213 BCE: officials found to have judged unjustly are banished to build the long wall.",
         "source": "src-shiji-6",
         "consequence": false
       },
       {
         "span": "-0210",
-        "action": "flow.arc { to: [36.05701, 103.83987], volume: 30000, unit: households }",
+        "action": "flow.arcs { from: [34.33778, 108.70261], to: [36.05701, 103.83987, 40.6, 109.8], labels: ['Yuzhong', 'Northern river lands'], alt: 0.4 }",
         "caption": "211 BCE: 30,000 households are moved to the northern river lands and Yuzhong to hold the new frontier.",
         "source": "src-shiji-6",
         "consequence": true
       },
       {
         "span": "-0209",
-        "action": "marker.fade { label: 'Meng Tian' }",
+        "action": "marker.pin { at: [37.6, 109.6], label: 'Meng Tian ordered to die' }",
         "caption": "210 BCE: after the emperor's death a forged edict orders Meng Tian to die; he takes poison.",
         "source": "src-shiji-88",
         "consequence": false
@@ -591,6 +593,6 @@
     }
   ],
   "author": "historian-agent:gemini-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T20:08:44.321Z"
 }
