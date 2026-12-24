@@ -1,7 +1,7 @@
 {
   "id": "1543-scientific-revolution",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "status": "published",
   "kind": "movement",
   "title": "The Scientific Revolution",
@@ -278,28 +278,28 @@
     "beats": [
       {
         "span": "1247 / c. 1350",
-        "action": "region.fill { region: maragha-school, label: \"Islamic astronomy: non-Ptolemaic devices\", reconstruction: true }",
-        "caption": "In 1247 Nasir al-Din al-Tusi publishes a version of his couple of rotating circles; by about 1350 Ibn al-Shatir has built multi-epicycle models. Ragep argues these later appear in Copernicus.",
+        "action": "pulse { lat: 37.3921, lon: 46.2391, radius_km: 40 }",
+        "caption": "In 1247 al-Tusi publishes his couple of rotating circles; about 1350 Ibn al-Shatir builds new models. Ragep argues Copernicus later used them.",
         "source": "src-ragep2014",
         "consequence": false
       },
       {
         "span": "1543 / March to July",
-        "action": "marker.pulse { at: [49.4538, 11.0773], also: [47.5584, 7.5733], label: \"Nuremberg and Basel\" }",
+        "action": "arc { from: [49.4538, 11.0773], to: [47.5584, 7.5733] }",
         "caption": "In 1543 De revolutionibus is printed at Nuremberg and the Fabrica at Basel, two books that challenge Ptolemy and Galen.",
         "source": "src-hps-starry",
         "consequence": false
       },
       {
         "span": "1609 / 1619",
-        "action": "label.date { text: \"Kepler: ellipses (1609), third law (1619)\" }",
+        "action": "pulse { lat: 50.0875, lon: 14.4213, radius_km: 30 }",
         "caption": "Kepler uses Tycho Brahe's Mars observations to show that orbits are ellipses and publishes a third law in 1619.",
         "source": "src-sep-kepler",
         "consequence": false
       },
       {
         "span": "1610 / March",
-        "action": "marker.pulse { at: [43.7793, 11.2463], label: \"Galileo, Florence\" }",
+        "action": "arc { from: [45.408, 11.8859], to: [43.7793, 11.2463] }",
         "caption": "Galileo reports four moons of Jupiter through a telescope in March 1610 and moves from Padua to Florence.",
         "source": "src-sep-galileo",
         "consequence": false
@@ -307,7 +307,7 @@
       {
         "span": "1616 / 1633",
         "action": "marker.pulse { at: [43.7793, 11.2463], label: \"Church response\" }",
-        "caption": "Copernicus's book is placed on the Index in 1616 and Galileo is convicted in 1633; the Copernican view is contested in law as well as in print.",
+        "caption": "Copernicus's book is placed on the Index in 1616 and Galileo is convicted in 1633: the Copernican view is contested in law.",
         "source": "src-hps-starry",
         "consequence": true
       },
@@ -320,7 +320,7 @@
       },
       {
         "span": "1687",
-        "action": "label.date { text: \"Newton, Principia (1687)\" }",
+        "action": "pulse { lat: 51.5085, lon: -0.1257, radius_km: 25 }",
         "caption": "Newton's Principia derives Kepler's laws from an inverse-square force, uniting celestial and terrestrial motion under one law.",
         "source": "src-sep-newton",
         "consequence": true
@@ -531,6 +531,20 @@
         "where.coordinate_sources",
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-prague",
+      "url": "https://nominatim.openstreetmap.org/search?q=Prague&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Prague",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "contested",
@@ -658,9 +672,15 @@
       "date": "2026-10-21",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "corrected",
+      "note": "Sequence: Maragha, Prague and London beats placed instead of cycling through the regions; the two 1543 books and Galileo's move from Padua to Florence drawn as arcs; captions within 25 words. Prague from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-scirev",
-  "updated": "2026-10-21",
+  "updated": "2026-12-24",
   "published_at": "2026-10-21T18:43:00.310Z"
 }

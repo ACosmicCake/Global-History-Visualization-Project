@@ -1,7 +1,7 @@
 {
   "id": "1945-06-26-un-charter",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "event",
   "title": "Signing of the Charter of the United Nations",
@@ -195,56 +195,56 @@
     "beats": [
       {
         "span": "21 August 1944 / 7 October 1944",
-        "action": "marker.pin { label: 'Dumbarton Oaks, Washington: US, UK, USSR, China draft a charter' }",
+        "action": "pulse { lat: 38.9141, lon: -77.0635, radius_km: 5 }",
         "caption": "At Dumbarton Oaks in Washington the four sponsoring governments draft the structure of a new world organisation.",
         "source": "src-un-prep",
         "consequence": false
       },
       {
         "span": "4 February 1945 / 11 February 1945",
-        "action": "marker.pin { label: 'Yalta: Security Council voting formula' }",
+        "action": "pulse { lat: 44.4677, lon: 34.1438, radius_km: 5 }",
         "caption": "At Yalta the Allied leaders settle how the Security Council will vote and call a conference for San Francisco.",
         "source": "src-un-prep",
         "consequence": false
       },
       {
         "span": "25 April 1945",
-        "action": "marker.pulse { at: [37.7795, -122.421], label: 'San Francisco conference opens', radius_km: 0.3 }",
+        "action": "pulse { lat: 37.7795, lon: -122.421, radius_km: 3 }",
         "caption": "Delegates of 50 states open the conference in San Francisco, two weeks after Roosevelt's death.",
         "source": "src-un-prep",
         "consequence": false
       },
       {
         "span": "22 May 1945 / 20 June 1945",
-        "action": "numbers.counter { field: veto_committee_vote, yes: 30, no: 2, abstain: 15 }",
-        "caption": "Smaller states question and contest the veto; the committee approves it on 20 June by 30 votes to 2, with 15 abstentions, so the five permanent members keep a veto.",
+        "action": "numbers.counter { lat: 37.7795, lon: -122.421, range: [30, 30], unit: votes }",
+        "caption": "Smaller states contest the veto; on 20 June the committee approves it 30 to 2, with 15 abstentions. The five permanent members keep it.",
         "source": "src-james2023",
         "consequence": true
       },
       {
         "span": "7 June 1945",
-        "action": "label.add { text: 'Brazilian Declaration on equal rights of men and women (Lutz)', at: [37.7795, -122.421] }",
+        "action": "pulse { lat: 37.7795, lon: -122.421, radius_km: 2 }",
         "caption": "Women delegates, only four of whom sign, press for equal-rights language that reaches the Charter's preamble.",
         "source": "src-nps",
         "consequence": false
       },
       {
         "span": "26 June 1945",
-        "action": "marker.pulse { at: [37.7795, -122.421], label: 'Charter signed, Herbst Theatre', radius_km: 0.3 }",
+        "action": "pulse { lat: 37.7795, lon: -122.421, radius_km: 1 }",
         "caption": "On 26 June the Charter is signed; a space is left for Poland, which later becomes the 51st original member.",
         "source": "src-frus-ch1",
         "consequence": false
       },
       {
         "span": "28 July 1945 / 24 October 1945",
-        "action": "timeline.step { events: ['US Senate consent 89-2, 28 July', 'In force, 24 October'] }",
-        "caption": "After the U.S. Senate consents by 89 votes to 2 and the five permanent members and a majority of others ratify, the UN comes into existence on 24 October 1945.",
+        "action": "arc { from: [38.8951, -77.0364], to: [40.7496, -73.9674] }",
+        "caption": "The US Senate consents 89 to 2; once the five permanent members and most others ratify, the UN comes into being on 24 October 1945.",
         "source": "src-oh-milestones",
         "consequence": true
       },
       {
         "span": "1945 / present",
-        "action": "label.add { text: 'Article 27: substantive decisions need nine votes including all five permanent members' }",
+        "action": "pulse { lat: 40.7496, lon: -73.9674, radius_km: 3 }",
         "caption": "The veto written into Article 27 still lets any one of five states block substantive Council action.",
         "source": "src-un-ch5",
         "consequence": true
@@ -459,6 +459,20 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-osm-un-sequence",
+      "url": "https://nominatim.openstreetmap.org/search?q=Dumbarton%20Oaks&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Dumbarton Oaks, the Livadia Palace (Yalta), Washington and the United Nations Headquarters",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "established",
@@ -619,9 +633,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: every beat at its own place (Dumbarton Oaks, Yalta, San Francisco, Washington, UN Headquarters) instead of pulsing at the home pin; captions within 25 words. Places from OSM Nominatim."
     }
   ],
   "author": "historian-agent:h-uncharter",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:53:18.017Z"
 }

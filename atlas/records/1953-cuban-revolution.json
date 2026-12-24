@@ -1,7 +1,7 @@
 {
   "id": "1953-cuban-revolution",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "status": "published",
   "kind": "event",
   "title": "Cuban Revolution",
@@ -265,71 +265,71 @@
     "beats": [
       {
         "span": "1952-03-10",
-        "action": "marker.pin { at: [23.1353, -82.3590], label: 'Batista coup' }",
+        "action": "pulse { lat: 23.1353, lon: -82.359, radius_km: 10 }",
         "caption": "On 10 March 1952 General Batista seizes power in a coup, ending constitutional government in Cuba.",
         "source": "src-loc",
         "consequence": false
       },
       {
         "span": "1953-07-26",
-        "action": "marker.pulse { at: [20.0264, -75.8192], label: 'Moncada Barracks' }",
-        "caption": "On 26 July 1953 about 165 rebels attack the Moncada Barracks in Santiago de Cuba and are repulsed; by Castro's account most of the dead were prisoners killed afterwards.",
+        "action": "pulse { lat: 20.0264, lon: -75.8192, radius_km: 5 }",
+        "caption": "On 26 July 1953 about 165 rebels attack the Moncada Barracks in Santiago and are repulsed; Castro says most dead were prisoners killed afterwards.",
         "source": "src-castro1953",
         "consequence": false
       },
       {
         "span": "1953-09-21 / 1953-10-16",
-        "action": "camera.hold { subject: 'trial' }",
-        "caption": "Castro defends himself and presents a reform programme built on the 1940 constitution; he is sentenced to 15 years. The speech later becomes the movement's manifesto.",
+        "action": "pulse { lat: 20.0264, lon: -75.8192, radius_km: 12 }",
+        "caption": "At his trial Castro presents a reform programme built on the 1940 constitution and is sentenced to 15 years. The speech becomes a manifesto.",
         "source": "src-castro1953",
         "consequence": true
       },
       {
         "span": "1956-12-02 / 1956-12-05",
-        "action": "path.trace { from: [19.9268, -77.6845], to: [19.8993, -77.5142] }",
-        "caption": "The Granma lands two days late on 2 December 1956; the force is shattered within days and a remnant of 12 to 17 men regroups in the Sierra Maestra. Counts vary by source.",
+        "action": "path.trace { stop: 2 }",
+        "caption": "The Granma lands on 2 December 1956; within days the force is shattered, and 12 to 17 survivors regroup in the Sierra Maestra.",
         "source": "src-mit-cascon",
         "consequence": false
       },
       {
         "span": "1957 / 1958-07",
-        "action": "layer.fill { region: 'Sierra Maestra, Oriente', style: 'rebel-held', reconstruction: true }",
+        "action": "region.fill { lat: 19.9897, lon: -76.8358, radius_km: 70 }",
         "caption": "Over two years the rebels gain local support and an urban underground grows; the army's summer 1958 offensive fails.",
         "source": "src-frus-d265",
         "consequence": false
       },
       {
         "span": "1958-03-14",
-        "action": "marker.pin { label: 'US suspends arms aid' }",
+        "action": "pulse { lat: 23.1353, lon: -82.359, radius_km: 15 }",
         "caption": "The United States suspends arms aid to Batista on 14 March 1958, weakening his army.",
         "source": "src-mit-cascon",
         "consequence": true
       },
       {
         "span": "1958-12-27 / 1959-01-01",
-        "action": "path.trace { to: [22.4066, -79.9651] }",
+        "action": "path.trace { stop: 3 }",
         "caption": "Rebel columns attack Santa Clara from 27 December 1958 after overrunning garrisons across Oriente and Las Villas.",
         "source": "src-frus-d265",
         "consequence": false
       },
       {
         "span": "1959-01-01",
-        "action": "marker.pulse { at: [23.1353, -82.3590], label: 'Batista flees' }",
+        "action": "path.trace { stop: 4 }",
         "caption": "Batista leaves in the early hours of 1 January 1959; Manuel Urrutia is named provisional president the next day.",
         "source": "src-frus-d217",
         "consequence": true
       },
       {
         "span": "1959-01-12 / 1959-12",
-        "action": "numbers.counter { field: firing_squad_executions, range: [2737, 3083], note: 'Cuba Archive count; 2,737 in 1959-1969' }",
+        "action": "numbers.counter { lat: 20.0264, lon: -75.8192, range: [2737, 3083] }",
         "caption": "Special tribunals begin shooting Batista-era officials within days; about 70 are reported shot at Santiago on 12 January. Estimates of the total are disputed.",
         "source": "src-frus-d225",
         "consequence": true
       },
       {
         "span": "1960-10-19 / 1961-04-16",
-        "action": "camera.hold { subject: 'US-Cuba rupture' }",
-        "caption": "A US embargo (19 October 1960) and a break in relations (3 January 1961) follow, and Cuba begins converting to a one-party communist system on 16 April 1961.",
+        "action": "pulse { lat: 23.1353, lon: -82.359, radius_km: 40 }",
+        "caption": "A US embargo (October 1960) and broken relations (January 1961) follow; on 16 April 1961 Cuba begins becoming a one-party communist state.",
         "source": "src-loc",
         "consequence": true
       }
@@ -552,6 +552,20 @@
         "where.coordinate_sources",
         "where.geometry"
       ]
+    },
+    {
+      "id": "src-osm-turquino",
+      "url": "https://nominatim.openstreetmap.org/search?q=Pico%20Turquino&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim search results for Pico Turquino, Sierra Maestra",
+      "publisher": "OpenStreetMap Foundation",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
   "confidence": "contested",
@@ -738,9 +752,15 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "corrected",
+      "note": "Sequence: the route traced stop by stop (Granma landing, Alegría de Pío, Santa Clara, Havana), the Sierra Maestra as an area (Pico Turquino, OSM Nominatim), every beat at its own place, captions within 25 words."
     }
   ],
   "author": "historian-agent:h-cuba",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:09:18.522Z"
 }
