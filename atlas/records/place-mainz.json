@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s51",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-mainz",
   "kind": "place",
   "title": "Mainz",
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0012 BCE",
+        "action": "marker.pin { at: [49.9995, 8.2736], label: 'Mogontiacum' }",
+        "caption": "The Romans build a fort on the Rhine. A city grows around it.",
+        "source": "src-whe-mainz",
+        "consequence": false
+      },
+      {
+        "span": "0090",
+        "action": "region.fill { lat: 49, lon: 7.8, radius_km: 170, label: 'Germania Superior' }",
+        "caption": "It becomes the capital of a Roman province.",
+        "source": "src-whe-mainz",
+        "consequence": false
+      },
+      {
+        "span": "0950",
+        "action": "marker.pin { at: [49.9995, 8.2736], label: 'A Jewish community' }",
+        "caption": "By the tenth century Jews live in Mainz.",
+        "source": "src-mainz-de",
+        "consequence": false
+      },
+      {
+        "span": "1462",
+        "action": "pulse { lat: 50, lon: 8.27, radius_km: 60, label: 'Driven out' }",
+        "caption": "They are expelled in 1438, and again in 1462.",
+        "source": "src-mainz-de",
+        "consequence": true
+      }
+    ]
+  }
 }

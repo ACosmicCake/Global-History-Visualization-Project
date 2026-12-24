@@ -1,7 +1,7 @@
 {
   "id": "place-petra",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -224,7 +224,7 @@
   },
   "reviewer_note": "Shape block, not a freestanding temple: Al-Khazneh is a rock-cut facade, so a flat block at the sourced width and height with a cut-in portico is the closest of the available shapes, and the depth is unsourced. Least sure of the date: it rests on the Aretas IV attribution, which the MIT record itself calls probable. The pin dates the monument, not the city. The sandstone material is UNESCO's description of the landscape, not of the facade specifically; MIT lists only 'stone'. Google Arts & Culture gives a smaller 23 x 30 m, treated as an outlier against the MIT/Archnet survey figures.",
   "author": "historian-agent:m-1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:35:34.862Z",
   "changelog": [
     {
@@ -236,6 +236,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0100 BCE",
+        "action": "flow.arcs { from: [17, 44], to: [30.32, 35.45, 31.5, 34.45], labels: ['Petra', 'To the coast'] }",
+        "caption": "Caravans meet in Petra, the capital of the Nabataeans in the mountains of Jordan.",
+        "source": "src-unesco-326",
+        "consequence": false
+      },
+      {
+        "span": "0009 BCE",
+        "action": "marker.pin { at: [30.3221, 35.4515], label: 'Al-Khazneh' }",
+        "caption": "They carve tombs and whole facades into the rock.",
+        "source": "src-unesco-326",
+        "consequence": false
+      },
+      {
+        "span": "0040",
+        "action": "numbers.counter { value: 39, unit: 'metres high: the front of the Treasury', lat: 30.32, lon: 35.45 }",
+        "caption": "The most famous of them, the Treasury, was probably the tomb of a king.",
+        "source": "src-mit-khazneh",
+        "consequence": true
+      }
+    ]
+  }
 }

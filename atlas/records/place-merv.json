@@ -1,7 +1,7 @@
 {
   "id": "place-merv",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Place pin only. Start year relies on a Turkmen government article that says \"rose about the VII century BC\" without citing evidence, while UNESCO implies older occupation; treat the start as uncertain. Coordinate is one UNESCO point for property 886 in the Sultan Kala and Erk Kala area; the list does not label it; uncertainty 5 km.",
   "author": "historian-agent:m-7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "aliases": [
     "Mary"
   ],
@@ -130,6 +130,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "2000 BCE",
+        "action": "marker.pin { at: [37.6675, 62.1775], label: 'Merv' }",
+        "caption": "People have settled in this oasis in the desert of Turkmenistan for four thousand years.",
+        "source": "src-unesco-886",
+        "consequence": false
+      },
+      {
+        "span": "0650 BCE",
+        "action": "pulse { lat: 37.67, lon: 62.18, radius_km: 60, label: 'A city' }",
+        "caption": "By about the seventh century BCE a city stands here.",
+        "source": "src-tm-merv",
+        "consequence": false
+      },
+      {
+        "span": "1100",
+        "action": "flow.arcs { from: [36.2, 58.8], to: [37.67, 62.18, 39.65, 66.97], labels: ['Merv', 'Samarkand'] }",
+        "caption": "Caravans of the Silk Road stop at Merv.",
+        "source": "src-unesco-886",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "marker.pin { at: [37.6675, 62.1775], label: 'Ruins side by side' }",
+        "caption": "City beside city, the ruins lie in the desert. They are a World Heritage site.",
+        "source": "src-unesco-886",
+        "consequence": true
+      }
+    ]
+  }
 }

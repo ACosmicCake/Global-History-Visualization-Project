@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s30",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "place-valley-of-the-kings",
@@ -136,5 +141,40 @@
     }
   ],
   "reviewer_note": "The date span is the New Kingdom period of the burials, not a construction date of the site. Tutankhamun's tomb is named in the UNESCO text; its discovery year was not read on an opened page and is not stated. Tomb count: Egyptian Ministry says over sixty.",
-  "published_at": "2026-10-22T08:21:39.350Z"
+  "published_at": "2026-10-22T08:21:39.350Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1550 BCE",
+        "action": "marker.pin { at: [25.7403, 32.6024], label: 'Valley of the Kings' }",
+        "caption": "The kings of Egypt begin to hide their tombs in a dry valley opposite Thebes.",
+        "source": "src-egmon-votk",
+        "consequence": false
+      },
+      {
+        "span": "1500 BCE",
+        "action": "marker.pin { at: [25.7403, 32.6024], label: 'Thutmose I' }",
+        "caption": "Thutmose I is the first king who is known for certain to have been buried here.",
+        "source": "src-egmon-votk",
+        "consequence": false
+      },
+      {
+        "span": "1325 BCE",
+        "action": "numbers.counter { value: 60, unit: 'tombs, and a few more', lat: 25.74, lon: 32.6 }",
+        "caption": "Three dynasties are buried in the valley. One of the tombs is that of the young Tutankhamun.",
+        "source": "src-egmon-votk",
+        "consequence": false
+      },
+      {
+        "span": "1069 BCE",
+        "action": "pulse { lat: 25.74, lon: 32.6, radius_km: 40, label: 'The last royal burial' }",
+        "caption": "After nearly 500 years the kings are no longer buried here.",
+        "source": "src-egmon-votk",
+        "consequence": true
+      }
+    ]
+  }
 }

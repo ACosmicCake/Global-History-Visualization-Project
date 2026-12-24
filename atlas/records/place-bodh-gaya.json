@@ -1,7 +1,7 @@
 {
   "id": "place-bodh-gaya",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "No 3D model written: UNESCO gives the temple as 50 m high and the ASI says 55 m, and no opened page gives a plan dimension. Dates of the enlightenment and of Ashoka's temple are traditional. Coordinates are UNESCO's 24 41 43.008 N, 84 59 38.004 E. Confidence \"probable\" because the schema has no \"traditional\" level.",
   "author": "historian-agent:o-s19",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:38:38.848Z",
   "changelog": [
     {
@@ -138,6 +138,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0528 BCE",
+        "action": "marker.pin { at: [24.6953, 84.9939], label: 'Bodh Gaya' }",
+        "caption": "By tradition Siddhartha Gautama sits down under a tree here and becomes the Buddha.",
+        "source": "src-unesco-1056",
+        "consequence": false
+      },
+      {
+        "span": "0260 BCE",
+        "action": "flow.arcs { from: [25.6, 85.1], to: [24.695, 84.994], labels: ['King Ashoka'] }",
+        "caption": "Tradition says that King Ashoka builds the first temple.",
+        "source": "src-unesco-1056",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "marker.pin { at: [24.6953, 84.9939], label: 'Mahabodhi Temple' }",
+        "caption": "The tower of brick that stands today is built.",
+        "source": "src-unesco-1056",
+        "consequence": false
+      },
+      {
+        "span": "1880",
+        "action": "pulse { lat: 24.7, lon: 84.99, radius_km: 300, label: 'Restored' }",
+        "caption": "In the 19th century the temple is thoroughly repaired.",
+        "source": "src-asi-mahabodhi",
+        "consequence": true
+      }
+    ]
+  }
 }

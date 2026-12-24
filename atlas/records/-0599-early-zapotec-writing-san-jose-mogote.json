@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0599-early-zapotec-writing-san-jose-mogote",
   "kind": "event",
   "title": "Early Zapotec glyphic inscriptions at San José Mogote and Monte Albán",
@@ -126,6 +126,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0600 BCE",
+        "action": "marker.pin { at: [17.1675, -96.8033], label: 'San José Mogote' }",
+        "caption": "In the Valley of Oaxaca a naked captive is carved on a stone. Two signs stand beside him.",
+        "source": "src-mesoweb",
+        "consequence": false
+      },
+      {
+        "span": "0500 BCE",
+        "action": "pulse { lat: 17.17, lon: -96.8, radius_km: 40, label: 'A name?' }",
+        "caption": "The signs may be his name, a day in the calendar of 260 days. It would be some of the first writing in the Americas.",
+        "source": "src-famsi",
+        "consequence": false
+      },
+      {
+        "span": "0400 BCE",
+        "action": "flow.arcs { from: [17.1675, -96.8033], to: [17.046, -96.768], labels: ['Monte Albán'] }",
+        "caption": "At Monte Albán later stones of captives carry longer texts.",
+        "source": "src-famsi",
+        "consequence": false
+      },
+      {
+        "span": "0200 BCE",
+        "action": "numbers.counter { range: [200, 600], unit: 'BCE: how old is the stone?', lat: 17.17, lon: -96.8 }",
+        "caption": "Researchers disagree by centuries about its age.",
+        "source": "src-mesoweb",
+        "consequence": true
+      }
+    ]
+  }
 }

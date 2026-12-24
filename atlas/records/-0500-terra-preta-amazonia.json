@@ -1,7 +1,7 @@
 {
   "id": "-0500-terra-preta-amazonia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Least sure of the date: the sources give ages in \"years ago\" relative to their own publication, so the year window is only approximate, and the id year -500 is not supported by an opened page. Pin is Manaus city, a proxy for the confluence sites reported by Eduardo Neves. Eos (AGU) says almost all researchers agree dark earths are human-made; a 2021 study arguing a natural origin was only seen in a search snippet, not opened.",
   "author": "historian-agent:o-s97",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:58.056Z",
   "changelog": [
     {
@@ -134,6 +134,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 2,000 years ago",
+        "action": "marker.pin { at: [-3.1189, -60.0217], label: 'Near Manaus' }",
+        "caption": "Where the Negro meets the Solimões, people leave behind soil that is dark and rich.",
+        "source": "src-harvard",
+        "consequence": false
+      },
+      {
+        "span": "0750",
+        "action": "region.fill { lat: -4, lon: -60, radius_km: 1300, label: 'Amazon Basin' }",
+        "caption": "By 500 to 1000 there is such black earth in almost every part of the Amazon.",
+        "source": "src-science",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { range: [1, 5], unit: 'hectares: a typical patch', lat: -3.12, lon: -60.02 }",
+        "caption": "The patches can still be found all over the forest.",
+        "source": "src-harvard",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-sarnath",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -207,7 +207,7 @@
   },
   "reviewer_note": "Model shape: stupa, the closest listed form to a solid brick-and-stone cylinder. Dimensions rest on a single tourism-ministry page (43 m, 28 m); the same ministry's Sarnath page gives 42 m, and other sites quote 33 to 43.6 m, so the height is the weakest number. The phase dates (249 BCE Ashoka, 500 CE rebuild) are as stated by that page; the Ashokan attribution is tradition. UNESCO's page lists no Dhamek dimensions. Coordinates are the Wikidata point for the Dhamek Stupa; Wikidata is not a publisher. Confidence \"probable\" because the schema has no \"traditional\" level.",
   "author": "historian-agent:o-s19",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T06:38:39.190Z",
   "changelog": [
     {
@@ -219,6 +219,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0528 BCE",
+        "action": "flow.arcs { from: [24.695, 84.994], to: [25.381, 83.025], labels: ['From Bodh Gaya to Sarnath'] }",
+        "caption": "By tradition the Buddha gives his first sermon here, to his first disciples.",
+        "source": "src-unesco-927",
+        "consequence": false
+      },
+      {
+        "span": "0260 BCE",
+        "action": "marker.pin { at: [25.3808, 83.0245], label: 'Sarnath' }",
+        "caption": "Stupas, temples and monasteries are built for many centuries.",
+        "source": "src-unesco-927",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "numbers.counter { value: 43, unit: 'metres: the Dhamek Stupa', lat: 25.38, lon: 83.02 }",
+        "caption": "A great round stupa of brick and stone is built. It still stands.",
+        "source": "src-ii-dhamek",
+        "consequence": false
+      },
+      {
+        "span": "1200",
+        "action": "pulse { lat: 25.38, lon: 83.02, radius_km: 40, label: 'The end' }",
+        "caption": "In the 12th century building at Sarnath comes to an end.",
+        "source": "src-unesco-927",
+        "consequence": true
+      }
+    ]
+  }
 }

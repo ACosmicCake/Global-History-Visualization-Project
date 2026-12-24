@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
   "audience_note": null,
   "confidence": "established",
   "author": "historian-agent:m-8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-monte-alban",
   "title": "Monte Albán",
   "summary": "Monte Albán is the most important archaeological site of the Valley of Oaxaca, a Zapotec capital on mountain plateaus whose terraces, dams, canals, pyramids and artificial mounds were carved out of the mountain. UNESCO says it flourished for thirteen centuries from 500 BCE until its abandonment began around 850 CE. One source says it replaced San José Mogote as the valley's main settlement between 500 and 450 BCE.",
@@ -195,6 +195,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -273,5 +278,40 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0500 BCE",
+        "action": "flow.arcs { from: [17.1675, -96.8033], to: [17.0463, -96.7681], labels: ['Monte Albán'] }",
+        "caption": "The Zapotecs build a new capital on a mountain. It takes the place of San José Mogote.",
+        "source": "src-whe-zapotec",
+        "consequence": false
+      },
+      {
+        "span": "0100",
+        "action": "marker.pin { at: [17.0463, -96.7681], label: 'A mountain made flat' }",
+        "caption": "They cut terraces, canals and pyramids out of the mountain itself.",
+        "source": "src-unesco-415",
+        "consequence": false
+      },
+      {
+        "span": "0500",
+        "action": "region.fill { lat: 17.05, lon: -96.77, radius_km: 120, label: 'Valley of Oaxaca' }",
+        "caption": "For thirteen centuries the city flourishes above the valley.",
+        "source": "src-unesco-415",
+        "consequence": false
+      },
+      {
+        "span": "0850",
+        "action": "marker.pin { at: [17.0463, -96.7681], label: 'Left behind' }",
+        "caption": "Around 850 people begin to leave.",
+        "source": "src-unesco-415",
+        "consequence": true
+      }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-olympia",
@@ -99,7 +99,7 @@
   ],
   "reviewer_note": "Coordinates are UNESCO's DMS (N37 38 24 E21 38 2.4) converted to decimal, the site centre point. Start date is a century-wide UNESCO phrasing; Perseus only confirms the Altis was the Zeus sanctuary and Games setting.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T00:36:35.411Z",
   "changelog": [
     {
@@ -111,6 +111,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0950 BCE",
+        "action": "marker.pin { at: [37.64, 21.634], label: 'Olympia' }",
+        "caption": "In a green valley of the Peloponnese, Greeks begin to honour Zeus in a sacred grove, the Altis.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "0776 BCE",
+        "action": "flow.arcs { from: [37.98, 23.73, 37.07, 22.43, 37.9, 22.88], to: [37.64, 21.634], labels: ['Games for Zeus'] }",
+        "caption": "From 776 BCE on the Olympic Games are held here.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "0393",
+        "action": "numbers.counter { value: 1168, unit: 'years from the first games to the last', lat: 37.64, lon: 21.63 }",
+        "caption": "In 393 the games come to an end.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

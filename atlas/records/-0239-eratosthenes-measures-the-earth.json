@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s85",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0239-eratosthenes-measures-the-earth",
   "kind": "event",
   "title": "Eratosthenes measures the circumference of the Earth",
@@ -176,6 +176,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0240 BCE",
+        "action": "marker.pin { at: [24.09, 32.9], label: 'Syene, now Aswan' }",
+        "caption": "At noon on the longest day the Sun shines straight down a well in Syene. Nothing casts a shadow.",
+        "source": "src-encyclopedia-erat",
+        "consequence": false
+      },
+      {
+        "span": "0240 BCE",
+        "action": "marker.pin { at: [31.1975, 29.8925], label: 'Alexandria' }",
+        "caption": "At the same moment there is a shadow in Alexandria. The librarian Eratosthenes measures the angle: 7.2 degrees.",
+        "source": "src-encyclopedia-erat",
+        "consequence": false
+      },
+      {
+        "span": "0240 BCE",
+        "action": "route.draw { points: [24.09, 32.9, 31.2, 29.89], labels: ['Syene', 'Alexandria'] }",
+        "caption": "That is one fiftieth of a circle. The two cities lie 5,000 stadia apart.",
+        "source": "src-encyclopedia-erat",
+        "consequence": false
+      },
+      {
+        "span": "0240 BCE",
+        "action": "numbers.counter { value: 250000, unit: 'stadia: the way around the Earth', lat: 28, lon: 31 }",
+        "caption": "So the whole Earth must measure 50 times 5,000 stadia. He has measured the globe with a shadow.",
+        "source": "src-lindahall-erat",
+        "consequence": true
+      }
+    ]
+  }
 }
