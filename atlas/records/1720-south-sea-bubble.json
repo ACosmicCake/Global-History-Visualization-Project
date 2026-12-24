@@ -1,0 +1,184 @@
+{
+  "id": "1720-south-sea-bubble",
+  "schema_version": "1.0.0",
+  "record_version": 1,
+  "tier": "outline",
+  "status": "outline",
+  "kind": "event",
+  "title": "South Sea Bubble",
+  "summary": "The South Sea Company was formed in London in 1711 to take on part of Britain’s national debt in return for a trade monopoly, chiefly the right to ship enslaved Africans to Spanish America. In 1720 it offered to take over the whole debt, and a mania drove its shares from about £128 in January to £1,000 in July. By the end of September they had collapsed. Thousands were ruined, an inquiry found widespread fraud, and Robert Walpole rose to power by managing the aftermath.",
+  "when": {
+    "start": {
+      "year": 1720,
+      "month": 1
+    },
+    "end": {
+      "year": 1720,
+      "month": 9
+    },
+    "precision": "month",
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 1,
+      "note": "The rise and crash fall within 1720. The settlement with shareholders came in August 1721."
+    },
+    "as_recorded": [
+      {
+        "calendar": "As recorded in the source",
+        "value": "formed in 1711 in London",
+        "source": "src-rmg"
+      }
+    ],
+    "display": "January – September 1720"
+  },
+  "where": {
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "elevation_m": null,
+    "modern_name": "London, United Kingdom",
+    "historical_name": "London, Kingdom of Great Britain",
+    "geometry": {
+      "type": "point"
+    },
+    "uncertainty_km": 3,
+    "coordinate_sources": [
+      "src-gnl"
+    ]
+  },
+  "regions": [
+    "europe"
+  ],
+  "domains": [
+    "trade_exploration",
+    "law_politics_rights"
+  ],
+  "scale": "event",
+  "importance": {
+    "score": 3,
+    "justification": "One of the first great stock market crashes, and a byword for speculation ever since (R2 D2 T1 L2)."
+  },
+  "confidence": "established",
+  "audience_note": "Mentions the trade in enslaved people.",
+  "related": [
+    {
+      "id": "1637-tulip-mania",
+      "type": "related"
+    },
+    {
+      "id": "1602-stock-exchanges",
+      "type": "related"
+    },
+    {
+      "id": "1600-joint-stock-company",
+      "type": "related"
+    },
+    {
+      "id": "1501-transatlantic-slave-trade",
+      "type": "related"
+    }
+  ],
+  "animation": {
+    "template": "process",
+    "spec_version": 1,
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1713",
+        "action": "flow.arcs { from: [5.1, -1.25], to: [9.55, -79.65, 10.42, -75.55], labels: ['Spanish America', ''] }",
+        "caption": "The company’s promised fortune rests on a contract to ship 4,800 enslaved people a year to Spanish colonies.",
+        "source": "src-rmg",
+        "consequence": false
+      },
+      {
+        "span": "1720-04",
+        "action": "marker.pin { at: [51.50853, -0.12574], label: 'South Sea Company, London' }",
+        "caption": "Parliament lets it take on the national debt. Investors rush to buy its shares.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1720-07",
+        "action": "chart.bars { labels: ['January 1720', 'July 1720', 'September 1720'], values: [128, 1000, 135], unit: pounds a share, lat: 51.50853, lon: -0.12574, alt: 0.5 }",
+        "caption": "Its trade earns little, yet the shares rise eightfold in half a year. Then everyone tries to sell.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1720-09",
+        "action": "pulse { lat: 51.50853, lon: -0.12574, radius_km: 250, label: 'Crash' }",
+        "caption": "By the end of September the price is back where it began. Banks fail and thousands are bankrupt.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1721",
+        "action": "numbers.counter { value: 140, unit: pounds a share in the settlement, lat: 51.50853, lon: -0.12574 }",
+        "caption": "Parliament finds fraud, seizes the directors’ profits and shares them out. Robert Walpole restores confidence, and becomes the leading man in government.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "src-rmg",
+      "url": "https://www.rmg.co.uk/discover/explore/south-sea-bubble",
+      "title": "South Sea Bubble",
+      "publisher": "Royal Museums Greenwich",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ebsco",
+      "url": "https://www.ebsco.com/research-starters/history/collapse-south-sea-bubble",
+      "title": "Collapse of the South Sea Bubble",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "summary",
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gnl",
+      "url": "https://www.geonames.org/2643743/london.html",
+      "title": "London (GeoNames 2643743)",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    }
+  ],
+  "reviewer_note": "Least sure of the size of the damage to the wider economy, on which the sources speak strongly but give no figures. The two sources also differ on what the company paid for the slaving contract. The ports in the first beat are examples.",
+  "author": "historian-agent:claude-opus-5-6",
+  "updated": "2026-12-24",
+  "published_at": "2026-12-24T07:03:14.587Z",
+  "changelog": [
+    {
+      "date": "2026-12-24",
+      "version": 1,
+      "change": "outline"
+    }
+  ]
+}
