@@ -1,20 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
   "updated": "2026-12-24",
   "id": "0050-spread-of-christianity",
   "kind": "process",
-  "title": "Spread of Christianity",
-  "summary": "Word of Jesus's teachings spread to Jewish communities across the Roman Empire, helped by the empire's communications and by apostles such as Paul, who travelled around 10,000 miles over 30 years. At a meeting in Jerusalem about 49 CE it was decided that pagans could join without becoming Jews. By the end of the first century, these Gentile Christians dominated the movement.",
+  "title": "The spread of Christianity",
+  "summary": "Around the year 40 there were perhaps a thousand Christians. By 300 there were millions, though the Roman state had persecuted them. Then the emperors themselves joined. By 635 there were churches from Ireland to Ethiopia, India and China.",
   "when": {
     "start": {
       "year": 49
     },
     "end": {
-      "year": 100
+      "year": 635
     },
     "precision": "decade",
     "uncertainty": {
@@ -41,7 +40,7 @@
         "source": "src-whe-earlychr"
       }
     ],
-    "display": "from c. 49 CE to the end of the first century"
+    "display": "c. 49–635 CE"
   },
   "where": {
     "lat": 41.89193,
@@ -54,8 +53,10 @@
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-geonames-rome"
-    ]
+      "src-geonames-rome",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-whe-earlychr"
   },
   "regions": [
     "europe",
@@ -69,20 +70,19 @@
   "scale": "civilization",
   "importance": {
     "score": 5,
-    "justification": "The cross-cultural expansion of Christianity throughout the Roman world created the religious and institutional foundation of European and Near Eastern civilizations."
+    "justification": "Turned a small Jewish group into the religion of the Roman Empire and of kingdoms beyond it; the base of the largest religion today."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "This record describes persecution and killing for religious reasons.",
   "related": [
     {
       "id": "0030-origins-of-early-christianity",
-      "type": "related",
-      "because": "The spread of Christianity grew directly out of the initial community of Jesus's followers in Jerusalem."
+      "type": "caused_by",
+      "because": "The followers of Jesus in Jerusalem were the first group from which all others grew"
     },
     {
       "id": "person-paul-the-apostle",
-      "type": "related",
-      "because": "Paul's missionary journeys across the Mediterranean and his epistles to Gentile communities drove early Christian growth."
+      "type": "related"
     },
     {
       "id": "0064-neronian-persecution-of-christians",
@@ -90,8 +90,11 @@
     },
     {
       "id": "0313-edict-of-milan",
-      "type": "related",
-      "because": "The widespread expansion of Christian communities across the Roman Empire led Constantine and Licinius to grant legal toleration in 313 CE."
+      "type": "has_part"
+    },
+    {
+      "id": "0325-council-of-nicaea",
+      "type": "has_part"
     },
     {
       "id": "person-constantine-the-great",
@@ -99,10 +102,22 @@
     },
     {
       "id": "0301-armenia-adopts-christianity",
-      "type": "related"
+      "type": "has_part"
     },
     {
       "id": "0330-christianity-in-aksum",
+      "type": "has_part"
+    },
+    {
+      "id": "0052-thomas-christians-malabar",
+      "type": "related"
+    },
+    {
+      "id": "0781-nestorian-stele-of-xian",
+      "type": "related"
+    },
+    {
+      "id": "0100-new-testament",
       "type": "related"
     }
   ],
@@ -157,9 +172,249 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-stark",
+      "url": "https://www.pbs.org/wgbh/pages/frontline/shows/religion/why/starksociology.html",
+      "title": "The Rise of Christianity (excerpt)",
+      "publisher": "PBS Frontline (WGBH)",
+      "author": "Rodney Stark",
+      "date_published": "1996",
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ehr",
+      "url": "https://ehrmanblog.org/how-many-christians-were-there/",
+      "title": "How Many Christians Were There?",
+      "publisher": "The Bart Ehrman Blog",
+      "author": "Bart D. Ehrman",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pat",
+      "url": "https://www.ccel.org/ccel/patrick/confession.all.html",
+      "title": "The Confession of St. Patrick",
+      "publisher": "Christian Classics Ethereal Library",
+      "author": "Patrick",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-clo",
+      "url": "https://ebsco.com/research-starters/religion-and-philosophy/baptism-clovis",
+      "title": "Baptism of Clovis",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/italy/rome",
+      "title": "Rome geographic coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-paul",
+      "url": "https://www.worldhistory.org/Paul_the_Apostle/",
+      "title": "Paul the Apostle",
+      "publisher": "World History Encyclopedia",
+      "author": "Rebecca Denova",
+      "date_published": "2022-01-28",
+      "accessed": "2026-11-04",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tac",
+      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0078:book=15:chapter=44",
+      "title": "Tacitus, Annals 15.44 (translation)",
+      "publisher": "Perseus Digital Library, Tufts University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dio",
+      "url": "https://www.livius.org/articles/person/diocletian/",
+      "title": "Diocletian",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": "2020-10-13",
+      "accessed": "2026-11-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mil",
+      "url": "https://sourcebooks.fordham.edu/source/edict-milan.html",
+      "title": "The 'Edict of Milan' 313 AD (Internet Medieval Sourcebook: Galerius and Constantine, Edicts of Toleration 311/313 AD)",
+      "publisher": "Fordham University, Internet Medieval Sourcebook",
+      "author": "Fordham University Center for Medieval Studies (compiler)",
+      "date_published": "313",
+      "accessed": "2026-11-03",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-arm",
+      "url": "https://www.worldhistory.org/article/801/the-early-christianization-of-armenia/",
+      "title": "The Early Christianization of Armenia",
+      "publisher": "World History Encyclopedia",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nic",
+      "url": "https://ccel.org/ccel/schaff/encyc08/htm/ii.iv.ii.htm",
+      "title": "Nicaea, Councils of (Schaff-Herzog Encyclopedia)",
+      "publisher": "Christian Classics Ethereal Library",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-aks",
+      "url": "https://journals.sub.uni-hamburg.de/aethiopica/article/download/2433/2360/7842",
+      "title": "Ezana of Aksum: The First Christian African King (Aethiopica 28:7–38)",
+      "publisher": "Aethiopica, University of Hamburg",
+      "author": "Aaron Michael Butts",
+      "date_published": "2025",
+      "accessed": "2026-10-21",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ind",
+      "url": "https://gedsh.bethmardutho.org/Thomas-Christians",
+      "title": "Thomas Christians",
+      "publisher": "Gorgias Encyclopedic Dictionary of the Syriac Heritage (Beth Mardutho)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-21",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pew",
+      "url": "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+      "title": "How the Global Religious Landscape Changed From 2010 to 2020",
+      "publisher": "Pew Research Center",
+      "author": null,
+      "date_published": "2025-06-09",
+      "accessed": "2026-11-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-chi",
+      "url": "https://epapers.bham.ac.uk/755/",
+      "title": "Nestorian Monument record (ePapers Repository)",
+      "publisher": "University of Birmingham",
+      "author": "Mullen, Tang and Houghton",
+      "date_published": "2008",
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nt",
+      "url": "https://www.worldhistory.org/New_Testament/",
+      "title": "New Testament",
+      "publisher": "World History Encyclopedia",
+      "author": "Rebecca Denova",
+      "date_published": "2021-08-31",
+      "accessed": "2026-11-05",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "This outline covers only the first century. Later spread across other continents is not yet covered. The pin at Rome is a stand-in.",
+  "reviewer_note": "All numbers of early Christians are model calculations. The date of Armenia’s conversion is disputed (301 by tradition, about 314 according to many historians). The last passage of why it matters is a judgement.",
   "published_at": "2026-11-04T21:56:50.577Z",
   "changelog": [
     {
@@ -171,42 +426,254 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 174,
     "beats": [
       {
-        "span": "0035",
-        "action": "marker.pin { at: [31.77778, 35.23167], label: 'Jerusalem' }",
-        "caption": "The followers of Jesus are a small group within Judaism.",
-        "source": "src-pbs-earlychr",
-        "consequence": false
-      },
-      {
         "span": "0049",
-        "action": "flow.arcs { from: [31.77778, 35.23167], to: [36.2, 36.16, 37.94, 27.34, 37.91, 22.88, 41.89, 12.51], labels: [Antioch, Ephesus, Corinth, Rome] }",
-        "caption": "Word reaches Jewish communities across the empire. Paul travels about 10,000 miles in 30 years.",
+        "action": "marker.pin { at: [31.777, 35.234], label: 'Jerusalem' }",
+        "caption": "The followers of Jesus decide that other peoples may join without first becoming Jews.",
         "source": "src-pbs-earlychr",
         "consequence": false
       },
       {
         "span": "0050",
-        "action": "pulse { lat: 31.77778, lon: 35.23167, radius_km: 200, label: 'Open to all' }",
-        "caption": "A meeting in Jerusalem, about 49 CE, decides that pagans may join without first becoming Jews.",
-        "source": "src-whe-earlychr",
+        "action": "route.draw { points: [36.92, 34.9, 38.3, 31.2, 39.75, 26.15, 41.01, 24.29, 37.98, 23.73, 37.91, 22.88], labels: ['Tarsus', '', 'Troas', 'Philippi', 'Athens', 'Corinth'] }",
+        "caption": "Paul travels through Asia Minor and Greece. In one city after another he leaves a small group behind.",
+        "source": "src-paul",
         "consequence": false
       },
       {
-        "span": "0099",
-        "action": "polity.show { names: [Roman Empire], as_of: 117, label: 'Roman Empire', keep: 0 }",
-        "caption": "By the end of the century these Gentile Christians are the majority.",
+        "span": "0064",
+        "action": "marker.pin { at: [41.89, 12.49], label: 'Rome' }",
+        "caption": "Rome burns. Nero blames the Christians and has them killed with great cruelty.",
+        "source": "src-tac",
+        "consequence": false
+      },
+      {
+        "span": "0100",
+        "action": "numbers.counter { value: 10000, unit: 'miles Paul is thought to have travelled', lat: 37.9, lon: 27.3 }",
+        "caption": "By the end of the century most Christians are no longer Jews.",
+        "source": "src-pbs-earlychr",
+        "consequence": false
+      },
+      {
+        "span": "0200",
+        "action": "sites.show { at: [36.2, 36.16, 31.2, 29.92, 36.85, 10.32, 41.89, 12.49, 45.76, 4.84, 37.95, 27.36], labels: ['Antioch', 'Alexandria', 'Carthage', 'Rome', 'Lyon', 'Ephesus'] }",
+        "caption": "Their writings pass from city to city. Slowly a list of holy books takes shape.",
+        "source": "src-nt",
+        "consequence": false
+      },
+      {
+        "span": "0300",
+        "action": "numbers.counter { range: [5, 6], unit: 'million Christians, by one estimate', lat: 38.0, lon: 20.0 }",
+        "caption": "They have grown from perhaps a thousand to several million, mostly through family and friends.",
+        "source": "src-ehr",
+        "consequence": false
+      },
+      {
+        "span": "0303",
+        "action": "flow.arcs { from: [40.77, 29.95], to: [36.2, 36.16, 31.2, 29.92, 41.89, 12.49, 36.85, 10.32], labels: ['', '', '', ''] }",
+        "caption": "From Nicomedia Emperor Diocletian orders the last great persecution. It fails.",
+        "source": "src-dio",
+        "consequence": false
+      },
+      {
+        "span": "0313",
+        "action": "flow.arcs { from: [45.46, 9.19], to: [41.89, 12.49, 40.77, 29.95, 31.2, 29.92], labels: ['Rome', 'Nicomedia', 'Alexandria'] }",
+        "caption": "The emperors Constantine and Licinius meet in Milan. From now on everyone may worship as they like.",
+        "source": "src-mil",
+        "consequence": false
+      },
+      {
+        "span": "0314",
+        "action": "marker.pin { at: [40.17, 44.29], label: 'Armenia' }",
+        "caption": "The king of Armenia is baptised and makes Christianity the faith of his country. Tradition says it was in 301.",
+        "source": "src-arm",
+        "consequence": false
+      },
+      {
+        "span": "0325",
+        "action": "flow.arcs { from: [40.43, 29.72], to: [31.2, 29.92, 36.2, 36.16, 31.78, 35.23], labels: ['Alexandria', 'Antioch', 'Jerusalem'] }",
+        "caption": "Constantine calls the bishops to Nicaea. They argue about who Christ was, and write a creed.",
+        "source": "src-nic",
+        "consequence": false
+      },
+      {
+        "span": "0340",
+        "action": "marker.pin { at: [14.13, 38.72], label: 'Aksum' }",
+        "caption": "In Ethiopia King Ezana becomes a Christian. The cross appears on his coins.",
+        "source": "src-aks",
+        "consequence": false
+      },
+      {
+        "span": "0381",
+        "action": "marker.pin { at: [41.89, 12.49], label: 'Peter and Paul' }",
+        "caption": "Emperor Theodosius bans all other cults. The persecuted have become the rulers.",
         "source": "src-whe-earlychr",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "0450",
+        "action": "flow.arcs { from: [54.0, -2.7], to: [54.35, -6.65], labels: ['Ireland'] }",
+        "caption": "Patrick goes back to Ireland, where he was once a slave. He baptises thousands.",
+        "source": "src-pat",
+        "consequence": false
+      },
+      {
+        "span": "0496",
+        "action": "marker.pin { at: [49.25, 4.03], label: 'Reims' }",
+        "caption": "Clovis, king of the Franks, has himself baptised. Many of his warriors follow him.",
+        "source": "src-clo",
+        "consequence": false
+      },
+      {
+        "span": "0520",
+        "action": "flow.arcs { from: [32.55, 44.42], to: [10.23, 76.2], labels: ['Malabar'] }",
+        "caption": "In southern India a traveller finds a church. Its priests come from Persia.",
+        "source": "src-ind",
+        "consequence": false
+      },
+      {
+        "span": "0635",
+        "action": "flow.arcs { from: [33.09, 44.58], to: [34.3, 108.9], labels: ['Chang’an'] }",
+        "caption": "Christians from Persia reach the capital of China. A stone there still tells of it.",
+        "source": "src-chi",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "To get from 1,000 to 6 million people in 260 years, you need no miracle. It is enough if the group grows by 40 per cent every ten years. So each believer has to win over just a few people in a lifetime.",
+  "what": "The first Christians were Jews, and almost all of them lived in Jerusalem and nearby. Around the year 49 they met there to settle a question: could somebody from another people join without becoming a Jew first? The answer was yes. This opened the door to the whole Roman Empire.\n\nPaul of Tarsus went through it. For thirty years he travelled through Asia Minor and Greece and founded small groups in the cities. After him came merchants, soldiers, slaves and women who told their families and neighbours.\n\nThe state distrusted these people who would not sacrifice to its gods. Nero had some of them killed in 64. For a long time persecution remained local. Only from about 250 on did emperors try to destroy the church everywhere. They did not succeed.\n\nIn 313 Constantine and Licinius allowed every faith. In 381 Theodosius banned all other cults. A persecuted group had become the religion of the empire.\n\nBut Christianity was never only Roman. Armenia and Ethiopia had Christian kings at about the same time. Others went east with the caravans, through Persia to India, and in 635 to the capital of China.",
+  "how": "There was no army and no plan behind it. It spread from person to person. The sociologist Rodney Stark has compared it with new religions of our own time. Hardly anyone joins because of a sermon. People join because a friend, a wife or a brother is already there.\n\nThen why this group and not one of many others? It took in anyone: poor and rich, slaves and free. Its members cared for each other, for the sick and for widows. And it demanded everything. Whoever worshipped Isis could also sacrifice to Jupiter. Whoever became a Christian had to give up all other gods. Those who joined usually stayed.\n\nThe empire helped without wanting to. Its roads were safe, and Greek was understood in every port. In most cities there were Jewish communities where the first missionaries could begin.\n\nFrom Constantine on it was different. The emperor gave money, land and tax privileges to the church. Now it was useful to be a Christian, and later it was dangerous not to be one. Outside the empire it was often a king who decided for all his people, as in Armenia, Aksum or among the Franks.",
+  "why_it_matters": "No religion has more followers today. That goes back to the few centuries in which a small group won over an empire.\n\nThe victory had its dark side. Those who had been persecuted now had power themselves. Temples were closed, and some were torn down. Christians who understood the faith differently were driven out as heretics. For Jews life under Christian emperors became harder.\n\nIt is easily forgotten how much of early Christianity lay outside Europe. The great centres were Jerusalem, Antioch and Alexandria. Ethiopia was Christian long before England or Germany. When a Persian monk brought his scriptures to the emperor of China in 635, most of northern Europe had never heard of them.\n\nWhat if Constantine had lost his battle at Rome in 312? The Christians were already too many to disappear, and the persecutions had failed. They would probably have been tolerated sooner or later. But without the emperors’ money and laws, Christianity might have remained one religion among many, strong in the cities of the East. Europe in the Middle Ages would perhaps have had temples and churches side by side.",
+  "who": [
+    {
+      "name": "Paul of Tarsus",
+      "role": "missionary, author of the oldest Christian writings that survive",
+      "type": "person",
+      "record_id": "person-paul-the-apostle"
+    },
+    {
+      "name": "Nero",
+      "role": "emperor who had Christians killed in 64",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Constantine",
+      "role": "emperor who allowed Christianity and favoured it",
+      "type": "person",
+      "record_id": "person-constantine-the-great"
+    },
+    {
+      "name": "Ezana",
+      "role": "king of Aksum who became a Christian",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Patrick",
+      "role": "missionary in Ireland, once a slave there",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Tacitus, Roman historian, about 116",
+      "account": "A harmful superstition had broken out in Judea and reached Rome, where everything shameful comes together.",
+      "sources": [
+        "src-tac"
+      ]
+    },
+    {
+      "holder": "Patrick, missionary in Ireland, fifth century",
+      "account": "He calls himself “a sinner, a most simple countryman”. He believed that God had sent him back to the people who once enslaved him.",
+      "sources": [
+        "src-pat"
+      ]
+    },
+    {
+      "holder": "Rodney Stark, sociologist, 1996",
+      "account": "No sudden mass conversion was needed. The church grew steadily through families and friends, and because its members looked after each other.",
+      "sources": [
+        "src-stark"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "today",
+      "label": "Christians today",
+      "low": 2300000000,
+      "high": 2300000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2020",
+      "source": "src-pew",
+      "note": "Rounded estimate by the Pew Research Center."
+    },
+    {
+      "field": "c40",
+      "label": "Christians around the year 40",
+      "low": 1000,
+      "high": 1000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "0040",
+      "source": "src-ehr",
+      "note": "An assumption by Rodney Stark; nobody counted."
+    },
+    {
+      "field": "c300",
+      "label": "Christians around the year 300",
+      "low": 5000000,
+      "high": 6000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "0300",
+      "source": "src-ehr",
+      "note": "A calculation, not a count."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Peter and Paul on the base of a glass bowl, gold leaf, late fourth century",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/463714/945473/main-image",
+      "source_url": "https://www.metmuseum.org/toah/works-of-art/16.174.3",
+      "license": "Public domain",
+      "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "credit": "The Metropolitan Museum of Art, Rogers Fund, 1916",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Christianization",
+      "language": "en",
+      "transliteration": "Christianization",
+      "period": "Term used by historians"
+    }
+  ],
+  "layers": [
+    "religion",
+    "people"
+  ]
 }
