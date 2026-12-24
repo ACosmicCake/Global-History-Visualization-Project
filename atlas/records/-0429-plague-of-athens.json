@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s49",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0429-plague-of-athens",
   "kind": "event",
   "title": "Plague of Athens",
@@ -171,6 +171,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0430 BCE",
+        "action": "marker.pin { at: [37.9432, 23.6471], label: 'Piraeus' }",
+        "caption": "In the second year of the war with Sparta a disease arrives in the harbour of Athens.",
+        "source": "src-whe-plague",
+        "consequence": false
+      },
+      {
+        "span": "0430 BCE",
+        "action": "flow.arcs { from: [37.943, 23.647], to: [37.976, 23.735], labels: ['Into the city'] }",
+        "caption": "It spreads through the city. Thucydides writes that doctors die in the greatest numbers.",
+        "source": "src-mit-thucydides",
+        "consequence": false
+      },
+      {
+        "span": "0429 BCE",
+        "action": "marker.pin { at: [37.9756, 23.7348], label: 'Pericles dies' }",
+        "caption": "Pericles, who has led Athens for years, dies of it.",
+        "source": "src-whe-pericles",
+        "consequence": false
+      },
+      {
+        "span": "0426 BCE",
+        "action": "chart.bars { labels: ['Dead', 'Survived'], values: [33, 67], unit: 'per cent of the people, roughly', lat: 37.98, lon: 23.73 }",
+        "caption": "When it ends, a third of the people or more are dead.",
+        "source": "src-whe-plague",
+        "consequence": true
+      }
+    ]
+  }
 }

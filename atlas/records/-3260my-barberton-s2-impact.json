@@ -1,7 +1,7 @@
 {
   "id": "-3260my-barberton-s2-impact",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Least sure: the age comes from an overlying tuff, not the layer itself, and the AJS page prints \"3.258±3 Ga\" where the PNAS paper gives 3,258 ± 3 Ma. Effects are the 2024 study's inferences (\"likely\" in the source). Pin is the belt point, not the Barite Valley or Umbaumba sections.",
   "author": "historian-agent:o-s83",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:55:07.708Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 3260 million years ago",
+        "action": "numbers.counter { range: [37, 58], unit: 'km across: the body that strikes the Earth', lat: -25.97, lon: 31.01 }",
+        "caption": "A huge body from space hits the Earth. Its place of impact is no longer known.",
+        "source": "src-drabon2024",
+        "consequence": false
+      },
+      {
+        "span": "c. 3260 million years ago",
+        "action": "pulse { lat: -25.97, lon: 31.01, radius_km: 2500, label: 'Tsunami' }",
+        "caption": "A giant wave runs around the globe. The top of the oceans grows hot, and part of it boils away.",
+        "source": "src-drabon2024",
+        "consequence": false
+      },
+      {
+        "span": "c. 3260 million years ago",
+        "action": "marker.pin { at: [-25.973889, 31.013889], label: 'Barberton' }",
+        "caption": "Drops of molten rock rain down and form a layer. It can still be seen in South Africa.",
+        "source": "src-lowe2024",
+        "consequence": false
+      },
+      {
+        "span": "c. 3250 million years ago",
+        "action": "pulse { lat: -25.97, lon: 31.01, radius_km: 800, label: 'Life recovers' }",
+        "caption": "The dust also brings phosphorus, a nutrient. Microbes recover and may even have gained from it.",
+        "source": "src-drabon2024",
+        "consequence": true
+      }
+    ]
+  }
 }

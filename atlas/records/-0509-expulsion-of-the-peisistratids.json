@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "confidence": "established",
   "audience_note": null,
   "author": "historian-agent:o-s49",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-0509-expulsion-of-the-peisistratids",
   "kind": "event",
   "title": "Expulsion of the Peisistratid tyrants from Athens",
@@ -158,6 +158,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0514 BCE",
+        "action": "marker.pin { at: [37.9756, 23.7348], label: 'Athens' }",
+        "caption": "Hippias rules Athens as a tyrant. His opponent Cleisthenes lives in exile and seeks help from Sparta.",
+        "source": "src-livius-cleisthenes",
+        "consequence": false
+      },
+      {
+        "span": "0510 BCE",
+        "action": "flow.arcs { from: [37.07, 22.43], to: [37.976, 23.735], labels: ['King Cleomenes of Sparta'] }",
+        "caption": "The Spartan king Cleomenes marches on Athens and besieges the tyrant on the Acropolis.",
+        "source": "src-livius-athens",
+        "consequence": false
+      },
+      {
+        "span": "0510 BCE",
+        "action": "flow.arcs { from: [37.976, 23.735], to: [39.95, 26.25], labels: ['Hippias into exile'] }",
+        "caption": "Hippias has to leave the city.",
+        "source": "src-ebsco-hippias",
+        "consequence": false
+      },
+      {
+        "span": "0508 BCE",
+        "action": "pulse { lat: 37.98, lon: 23.73, radius_km: 50, label: 'Power to the demos' }",
+        "caption": "Cleisthenes changes the constitution and gives power to the people.",
+        "source": "src-livius-cleisthenes",
+        "consequence": true
+      }
+    ]
+  }
 }

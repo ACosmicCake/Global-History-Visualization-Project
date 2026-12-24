@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0500-foggara-falaj-irrigation",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "Least sure of the start date: the opened pages date the Garamantes, not the first foggara, so the range is the civilization's. The id also names the Omani falaj; no opened source covered it, so this record is limited to the Fazzan. Pin is a regional centroid from Wikidata's Garamantes item.",
   "author": "historian-agent:o-s95",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:41:14.356Z",
   "changelog": [
     {
@@ -152,6 +152,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0500 BCE",
+        "action": "marker.pin { at: [26.5, 13], label: 'Fazzan' }",
+        "caption": "In the desert of south-western Libya the Garamantes dig tunnels to bring water to their fields.",
+        "source": "src-ebsco-garamantes",
+        "consequence": false
+      },
+      {
+        "span": "0100",
+        "action": "numbers.counter { value: 3000, unit: 'miles of tunnels', lat: 26.5, lon: 13 }",
+        "caption": "Water from deep in the ground flows down through them without any pump.",
+        "source": "src-ebsco-garamantes",
+        "consequence": false
+      },
+      {
+        "span": "0150",
+        "action": "pulse { lat: 26.5, lon: 13, radius_km: 350, label: 'Towns in the Sahara' }",
+        "caption": "With water the population grows. The Garamantes build towns and make conquests.",
+        "source": "src-archaeology-sands",
+        "consequence": false
+      },
+      {
+        "span": "0200",
+        "action": "marker.pin { at: [26.5, 13], label: 'The end' }",
+        "caption": "After about 200 their civilization fades.",
+        "source": "src-ebsco-garamantes",
+        "consequence": true
+      }
+    ]
+  }
 }

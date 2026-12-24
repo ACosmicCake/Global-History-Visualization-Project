@@ -1,7 +1,7 @@
 {
   "id": "-6100-storegga-slide-tsunami",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Least sure of the id: it says 6100 BCE but the sources give about 8,150 cal BP (about 6200 BCE). Pin is the Wikidata point for the slide, not a precise scar location. A 2023 revision splitting off an earlier \"Nyegga Slide\" appeared only in a search result and was not opened.",
   "author": "historian-agent:o-s63",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:14:25.806Z",
   "changelog": [
     {
@@ -147,6 +147,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 8,150 years ago",
+        "action": "marker.pin { at: [63.7, 0.1], label: 'Storegga' }",
+        "caption": "Off Norway a huge slope of the seabed gives way and slides into the deep.",
+        "source": "src-haflidason2004",
+        "consequence": false
+      },
+      {
+        "span": "c. 8,150 years ago",
+        "action": "flow.arcs { from: [63.7, 0.1], to: [60.4, -1.3, 62, 5.5, 57, 8.5], labels: ['Shetland', 'Norway', 'Denmark'] }",
+        "caption": "The slide sets off a tsunami that runs in all directions.",
+        "source": "src-bondevik2003",
+        "consequence": false
+      },
+      {
+        "span": "c. 8,150 years ago",
+        "action": "chart.bars { labels: ['Shetland', 'Western Norway', 'Denmark'], values: [20, 12, 5.5], unit: 'metres above the sea, at most', lat: 60, lon: 2 }",
+        "caption": "It leaves sand high above the shore. On Shetland it reaches 20 metres or more.",
+        "source": "src-bondevik2003",
+        "consequence": true
+      }
+    ]
+  }
 }

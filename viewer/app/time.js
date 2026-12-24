@@ -55,7 +55,11 @@ export function fmtYear(y, short = false) {
   const a = -y;
   if (a >= 1e9) return short ? `${(a / 1e9).toFixed(2)} Ga` : `${(a / 1e9).toFixed(2)} billion years ago`;
   if (a >= 1e6) return short ? `${(a / 1e6).toFixed(a >= 1e8 ? 0 : 1)} Ma` : `${(a / 1e6).toFixed(a >= 1e8 ? 0 : 1)} million years ago`;
-  if (a >= 12000) return short ? `${Math.round(a / 1000)} ka` : `${Math.round(a / 1000).toLocaleString()},000 years ago`;
+  if (a > 12000) {
+    // the years before 1 CE, plus the 2,000 since: 21,000 BCE is 23,000 years ago. Older dates are too rough for it to matter
+    const ago = Math.round((a < 1e5 ? a + 2000 : a) / 1000);
+    return short ? `${ago} ka` : `${ago.toLocaleString()},000 years ago`;
+  }
   if (y < 1) return `${(1 - Math.floor(y)).toLocaleString()} BCE`; // astronomical year -324.7 is within 325 BCE
   if (LEVELS[state.level].key === 'event' && !short) {
     const d = new Date(Date.UTC(Math.floor(y), 0, 1) + (y % 1) * 365.25 * 864e5);

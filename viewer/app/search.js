@@ -56,7 +56,7 @@ export function parseDate(q) {
   let m;
   if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ga|billion(?: years(?: ago)?)?)$/))) return -m[1] * 1e9;
   if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ma|mya|million(?: years(?: ago)?)?)$/))) return -m[1] * 1e6;
-  if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ka|thousand(?: years(?: ago)?)?)$/))) return -m[1] * 1e3;
+  if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ka|thousand(?: years(?: ago)?)?)$/))) return (m[1] < 100 ? 2000 : 0) - m[1] * 1e3; // 23 ka is 21,000 BCE
   if ((m = q.match(/^(\d{1,5})\s*(bce|bc)$/))) return 1 - +m[1];
   if ((m = q.match(/^(?:(?:ad|ce)\s*)?(\d{1,4})(?:\s*(?:ad|ce))?$/))) return +m[1] <= NOW ? +m[1] : null;
   return null;

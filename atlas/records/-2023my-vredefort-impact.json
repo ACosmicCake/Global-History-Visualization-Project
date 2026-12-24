@@ -1,7 +1,7 @@
 {
   "id": "-2023my-vredefort-impact",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Least sure of the age: IUCN gives 2,023 million years, IUGS 2.02 Ga and NASA only \"about two billion years\"; the opened pages state no error bar. IUGS calls it the second-oldest known impact structure, while the IUCN page calls it the oldest. Pin is the IUGS dome coordinates; uncertainty is half the stated original diameter.",
   "author": "historian-agent:o-s67",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:35:43.718Z",
   "changelog": [
     {
@@ -138,6 +138,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 2020 million years ago",
+        "action": "numbers.counter { value: 10, unit: 'km across, at least: the asteroid', lat: -27, lon: 27.3 }",
+        "caption": "An asteroid strikes what is now South Africa.",
+        "source": "src-nasa-vredefort",
+        "consequence": false
+      },
+      {
+        "span": "c. 2020 million years ago",
+        "action": "pulse { lat: -27, lon: 27.3, radius_km: 125, label: 'Crater 250 km wide' }",
+        "caption": "It blasts out the largest impact structure known on Earth, more than 250 kilometres across.",
+        "source": "src-iugs",
+        "consequence": false
+      },
+      {
+        "span": "2005",
+        "action": "marker.pin { at: [-27, 27.3], label: 'Vredefort Dome' }",
+        "caption": "Rain and rivers have worn it down. The dome in its middle, 90 kilometres wide, becomes a World Heritage site in 2005.",
+        "source": "src-iucn",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-catalhoyuk",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "Least sure of the end date: UNESCO runs occupation to 5200 BCE via the west mound, while the east mound is abandoned about 6200 BCE; other scholarship gives somewhat different spans.",
   "author": "historian-agent:o-s5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:43:28.394Z",
   "changelog": [
     {
@@ -135,6 +135,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "7400 BCE",
+        "action": "marker.pin { at: [37.6667, 32.8281], label: 'Çatalhöyük' }",
+        "caption": "On a plain in Anatolia early farmers build houses wall to wall.",
+        "source": "src-crp",
+        "consequence": false
+      },
+      {
+        "span": "6800 BCE",
+        "action": "pulse { lat: 37.67, lon: 32.83, radius_km: 30, label: 'In through the roof' }",
+        "caption": "People enter their houses through the roof. Inside they paint the walls.",
+        "source": "src-unesco-1405",
+        "consequence": false
+      },
+      {
+        "span": "6200 BCE",
+        "action": "numbers.counter { value: 18, unit: 'levels of houses, one above the other', lat: 37.67, lon: 32.83 }",
+        "caption": "New houses are built on top of old ones, and the mound grows.",
+        "source": "src-unesco-1405",
+        "consequence": false
+      },
+      {
+        "span": "5200 BCE",
+        "action": "marker.pin { at: [37.6667, 32.8281], label: 'The west mound' }",
+        "caption": "People move to a second mound to the west. It is lived in until about 5200 BCE.",
+        "source": "src-unesco-1405",
+        "consequence": true
+      }
+    ]
+  }
 }

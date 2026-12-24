@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "established",
   "scale": "civilization",
   "author": "historian-agent:m-3",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-persepolis",
   "title": "Persepolis",
   "summary": "Persepolis was the ceremonial capital of the Achaemenid Persian Empire, begun by Darius I about 518 BCE on a large terrace in Fars, Iran. Its Apadana audience hall, where tribute was received, was the largest building. Alexander the Great captured the city in 330 BCE and had the Apadana and treasury burned.",
@@ -321,6 +321,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0518 BCE",
+        "action": "marker.pin { at: [29.9351, 52.8895], label: 'Persepolis' }",
+        "caption": "King Darius I starts to build on a great terrace in the south of Persia.",
+        "source": "src-unesco-114",
+        "consequence": false
+      },
+      {
+        "span": "0490 BCE",
+        "action": "flow.arcs { from: [38.5, 28, 30, 31, 36.8, 66.9, 32.5, 44.4], to: [29.935, 52.89], labels: ['Gifts from the whole empire'] }",
+        "caption": "In its largest hall, the Apadana, peoples of the empire bring their tribute to the king.",
+        "source": "src-iranica-apadana",
+        "consequence": false
+      },
+      {
+        "span": "0330 BCE",
+        "action": "route.draw { points: [32.2, 48.25, 29.935, 52.89], labels: ['Susa', 'Persepolis'] }",
+        "caption": "Alexander the Great takes the city and has the Apadana burned.",
+        "source": "src-livius-persepolis",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [29.9351, 52.8895], label: 'Ruins' }",
+        "caption": "Columns, stairs and reliefs still stand on the terrace.",
+        "source": "src-unesco-114",
+        "consequence": true
+      }
+    ]
+  }
 }

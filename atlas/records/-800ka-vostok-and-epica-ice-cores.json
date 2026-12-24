@@ -1,7 +1,7 @@
 {
   "id": "-800ka-vostok-and-epica-ice-cores",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Least sure of the single pin date: the record spans 420,000 to about 800,000 years and no drilling dates were read on an opened page. Pin is Dome C by Wikidata only; EU page was read as a PDF via pdftotext.",
   "author": "historian-agent:o-s63",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:14:24.706Z",
   "changelog": [
     {
@@ -143,6 +143,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 800,000 years ago",
+        "action": "marker.pin { at: [-75.1, 123.35], label: 'Dome C' }",
+        "caption": "Snow falls on Antarctica. It is pressed to ice and closes in small bubbles of air.",
+        "source": "src-epica2004",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "marker.pin { at: [-78.46, 106.84], label: 'Vostok' }",
+        "caption": "At Vostok drillers bring up ice from the past 420,000 years.",
+        "source": "src-epica2004",
+        "consequence": false
+      },
+      {
+        "span": "2004",
+        "action": "chart.bars { labels: ['Vostok', 'Dome C, 2004', 'Dome C, later'], values: [420, 740, 800], unit: 'thousand years of climate', lat: -75.1, lon: 123.35 }",
+        "caption": "At Dome C a European team goes back much further.",
+        "source": "src-epica2004",
+        "consequence": false
+      },
+      {
+        "span": "2007",
+        "action": "pulse { lat: -75.1, lon: 123.35, radius_km: 1500, label: 'Old air' }",
+        "caption": "The bubbles show that there is more carbon dioxide and methane in the air today than at any time in 800,000 years.",
+        "source": "src-eu2007",
+        "consequence": true
+      }
+    ]
+  }
 }

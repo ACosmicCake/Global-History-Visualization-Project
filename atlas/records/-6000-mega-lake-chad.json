@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-6000-mega-lake-chad",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Least sure of the 360,000 km2 area (ScienceDaily only; the KCL abstract gives none). The pin is a proxy at the modern lake; the palaeolake reached the Bodélé in northern Chad. Dates are ka as stated, no offset.",
   "author": "historian-agent:o-s112",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -130,7 +130,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T19:12:15.707Z"
+  "published_at": "2026-10-22T19:12:15.707Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 11,500 years ago",
+        "action": "marker.pin { at: [13.02, 14.58], label: 'Lake Chad' }",
+        "caption": "Rain falls on the southern Sahara, and the lake begins to grow.",
+        "source": "src-kcl-chad",
+        "consequence": false
+      },
+      {
+        "span": "c. 6,000 years ago",
+        "action": "region.fill { lat: 15.5, lon: 16.5, radius_km: 340, label: 'Mega-Chad' }",
+        "caption": "It covers 360,000 square kilometres and is the largest lake of its kind in Africa.",
+        "source": "src-kcl-chad",
+        "consequence": false
+      },
+      {
+        "span": "c. 5,000 years ago",
+        "action": "pulse { lat: 15, lon: 16, radius_km: 300, label: 'The water falls' }",
+        "caption": "Within a short time the lake shrinks.",
+        "source": "src-sciencedaily-chad",
+        "consequence": false
+      },
+      {
+        "span": "c. 1,000 years ago",
+        "action": "marker.pin { at: [17, 18], label: 'Bodélé' }",
+        "caption": "The northern basin, the Bodélé, dries out for good.",
+        "source": "src-sciencedaily-chad",
+        "consequence": true
+      }
+    ]
+  }
 }

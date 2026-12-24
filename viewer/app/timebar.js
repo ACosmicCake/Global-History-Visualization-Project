@@ -172,7 +172,10 @@ function drawTicks(g, from, to, w, h) {
     X = y => ((y - from) / span) * w,
     marks = [];
   // years count from 1 CE with no year 0, so round BCE years sit one off the astronomical numbers
-  for (let y = Math.ceil(from / step) * step; y <= to; y += step) marks.push(y);
+  // before 12,000 BCE the labels count back from today, so round numbers sit 2,000 years later (fmtYear)
+  for (let y = Math.ceil(from / step) * step; y <= to; y += step)
+    if (y <= -1e5 || y >= -12000) marks.push(y);
+    else if (y < -14000) marks.push(y + 2000);
   g.fillStyle = 'rgba(190,205,230,0.16)';
   for (const y of marks) g.fillRect(Math.round(X(y)), h - 6, 1, 6);
   const key = `${from}|${to}|${w}`;
@@ -187,7 +190,7 @@ function drawTicks(g, from, to, w, h) {
       .join('');
     return;
   }
-  const label = y => (y >= NOW - 1 ? 'today' : fmtYear(y < 1 && y > -12000 ? y + 1 : y, true));
+  const label = y => (y >= NOW - 1 ? 'today' : fmtYear(y < 1 && y >= -12000 ? y + 1 : y, true));
   box.innerHTML = marks
     .filter(y => X(y) > 24 && X(y) < w - 24)
     .map(y => `<span style="left:${((X(y) / w) * 100).toFixed(2)}%">${esc(label(y))}</span>`)

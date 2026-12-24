@@ -1,7 +1,7 @@
 {
   "id": "-41ka-laschamp-geomagnetic-excursion",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Least sure of the wording on spread: Sier et al. say the event has been found in sediments and lavas across the planet, citing another paper. The pin is the Wikidata point for the Chaîne des Puys, not the village of Laschamp. The ± 0.6 ka range is the 2 sigma error quoted by Laj et al.",
   "author": "historian-agent:o-s90",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:05:27.030Z",
   "changelog": [
     {
@@ -127,6 +127,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 41,300 years ago",
+        "action": "marker.pin { at: [45.7834, 2.9579], label: 'Chaîne des Puys' }",
+        "caption": "Lava flows from volcanoes in the middle of France. As it cools, it records the magnetic field.",
+        "source": "src-laj",
+        "consequence": false
+      },
+      {
+        "span": "c. 41,300 years ago",
+        "action": "pulse { lat: 45.78, lon: 2.96, radius_km: 5000, label: 'The field swings away' }",
+        "caption": "The field of the Earth leaves its usual direction, and comes back in less than a thousand years.",
+        "source": "src-laj",
+        "consequence": false
+      },
+      {
+        "span": "2000",
+        "action": "marker.pin { at: [45.7834, 2.9579], label: '37 lava flows' }",
+        "caption": "Researchers find the event in 37 lava flows here, and in lava and mud all over the world.",
+        "source": "src-laj",
+        "consequence": true
+      }
+    ]
+  }
 }

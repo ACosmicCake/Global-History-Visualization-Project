@@ -1,7 +1,7 @@
 {
   "id": "place-abu-simbel",
   "schema_version": "1.0.0",
-  "record_version": 4,
+  "record_version": 5,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Model: Great Temple facade, 30 m high by 35 m wide, from the University of Notre Dame Raclin Murphy Museum collection page; other sources give 30-33 m high and 35-38 m wide. Coordinate is the first UNESCO point for property 88, which is the Abu Simbel location; the list does not label it.",
   "author": "historian-agent:m-7",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:52:09.229Z",
   "changelog": [
     {
@@ -151,6 +151,11 @@
       "date": "2026-11-04",
       "version": 4,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 5,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -243,5 +248,40 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1264 BCE",
+        "action": "marker.pin { at: [22.3372, 31.6258], label: 'Abu Simbel' }",
+        "caption": "Ramesses II has two temples cut into a cliff by the Nile, one for himself and one for Queen Nefertari.",
+        "source": "src-mota-abusimbel",
+        "consequence": false
+      },
+      {
+        "span": "1244 BCE",
+        "action": "numbers.counter { value: 4, unit: 'giant statues of the king at the entrance', lat: 22.34, lon: 31.63 }",
+        "caption": "In front of the larger temple the king sits four times.",
+        "source": "src-mota-abusimbel",
+        "consequence": false
+      },
+      {
+        "span": "1964",
+        "action": "pulse { lat: 23.0, lon: 32.3, radius_km: 200, label: 'The water rises' }",
+        "caption": "The Aswan High Dam threatens to drown the temples.",
+        "source": "src-unesco-88",
+        "consequence": false
+      },
+      {
+        "span": "1968",
+        "action": "marker.pin { at: [22.3372, 31.6258], label: 'Moved to safety' }",
+        "caption": "In the 1960s both temples are taken away from the water and set up again.",
+        "source": "src-unesco-88",
+        "consequence": true
+      }
+    ]
   }
 }

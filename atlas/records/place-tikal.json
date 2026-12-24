@@ -1,7 +1,7 @@
 {
   "id": "place-tikal",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -125,7 +125,7 @@
   ],
   "reviewer_note": "Least sure of the start: UNESCO's 600 BC and its 800 BC first-settler date differ. No model written for the city record: Penn Museum gives Temple IV as about 228 ft (about 70 m) above the plaza, but I found no museum, university or heritage-body plan dimensions for it, and Temple I already has its own record.",
   "author": "historian-agent:m-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T05:38:17.429Z",
   "changelog": [
     {
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0600 BCE",
+        "action": "marker.pin { at: [17.2221, -89.6236], label: 'Tikal' }",
+        "caption": "In the rainforest of Guatemala Maya begin to settle at Tikal.",
+        "source": "src-penn-tikal",
+        "consequence": false
+      },
+      {
+        "span": "0700",
+        "action": "pulse { lat: 17.22, lon: -89.62, radius_km: 150, label: 'One of the largest Maya cities' }",
+        "caption": "Temples, palaces and ball courts rise above the trees. Reservoirs hold the rain.",
+        "source": "src-unesco-64",
+        "consequence": false
+      },
+      {
+        "span": "0900",
+        "action": "marker.pin { at: [17.2221, -89.6236], label: 'The city is left' }",
+        "caption": "Around 900 building stops, and the forest takes the city back.",
+        "source": "src-penn-tikal",
+        "consequence": false
+      },
+      {
+        "span": "1979",
+        "action": "pulse { lat: 17.22, lon: -89.62, radius_km: 60, label: 'World Heritage' }",
+        "caption": "UNESCO adds Tikal and its forest to the World Heritage list.",
+        "source": "src-unesco-64",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "body": null,
   "paleo": null,
   "audience_note": null,
   "author": "historian-agent:o-s35",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "-1200-olmec-san-lorenzo",
   "kind": "place",
   "title": "San Lorenzo, early Olmec capital",
@@ -124,6 +124,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1500 BCE",
+        "action": "marker.pin { at: [17.7333, -94.8], label: 'San Lorenzo' }",
+        "caption": "On high ground in the south of Veracruz a settlement begins to grow.",
+        "source": "src-encyclopedia-sanlorenzo",
+        "consequence": false
+      },
+      {
+        "span": "1200 BCE",
+        "action": "pulse { lat: 17.73, lon: -94.8, radius_km: 150, label: 'Capital of the Olmec' }",
+        "caption": "It becomes the first great centre of the Olmec, with large buildings of earth.",
+        "source": "src-encyclopedia-sanlorenzo",
+        "consequence": false
+      },
+      {
+        "span": "1000 BCE",
+        "action": "numbers.counter { value: 10, unit: 'colossal heads of stone', lat: 17.73, lon: -94.8 }",
+        "caption": "Among 129 stone monuments are ten giant heads.",
+        "source": "src-encyclopedia-sanlorenzo",
+        "consequence": false
+      },
+      {
+        "span": "0850 BCE",
+        "action": "flow.arcs { from: [17.73, -94.8], to: [18.1, -94.04], labels: ['La Venta'] }",
+        "caption": "San Lorenzo declines, and La Venta takes its place.",
+        "source": "src-minerva-sanlorenzo",
+        "consequence": true
+      }
+    ]
+  }
 }
