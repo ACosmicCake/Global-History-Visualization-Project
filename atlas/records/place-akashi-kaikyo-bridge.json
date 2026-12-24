@@ -1,7 +1,7 @@
 {
   "id": "place-akashi-kaikyo-bridge",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -205,7 +205,7 @@
   ],
   "reviewer_note": "Shape wall with linear true. Tower height: the operator says \"about 300 m\"; Roads & Bridges and EBSCO say 282.8 m (Roads & Bridges also gives 282.2 m in one place), so 282.8 m is used. EBSCO gives overall length as 3.8 km, the operator and Roads & Bridges 3,911 m. Point is an OSM way on the bridge; no end-point coordinates in sources so no geometry path.",
   "author": "historian-agent:m-13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:17:30.788Z",
   "changelog": [
     {
@@ -217,6 +217,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1 May 1988",
+        "action": "marker.pin { at: [34.6166, 135.0209], label: 'Akashi Strait' }",
+        "caption": "Between Kobe and the island of Awaji the building of a bridge begins.",
+        "source": "src-honshi-akashi",
+        "consequence": false
+      },
+      {
+        "span": "5 April 1998",
+        "action": "numbers.counter { value: 1991, unit: 'metres between the towers', lat: 34.62, lon: 135.02 }",
+        "caption": "It is opened. In all it is 3,911 m long.",
+        "source": "src-honshi-akashi",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 282.8, unit: 'metres, height of the towers', lat: 34.62, lon: 135.02 }",
+        "caption": "So high are its two towers.",
+        "source": "src-ebsco-akashi",
+        "consequence": true
+      }
+    ]
+  }
 }

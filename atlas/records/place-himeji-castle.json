@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
   "audience_note": null,
   "confidence": "established",
   "author": "historian-agent:m-8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-himeji-castle",
   "title": "Himeji Castle",
   "summary": "Himeji Castle stands on a hill in the Harima Plain, Hyogo Prefecture. Toyotomi Hideyoshi built a first castle there in 1581, and the daimyo Ikeda Terumasa remodelled it between 1601 and 1609 into largely the form seen today. UNESCO calls it the finest surviving early 17th-century Japanese castle, with 82 buildings. Its wooden keep is 31.5 m tall, and one source says the castle was never attacked.",
@@ -164,6 +164,39 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1581",
+        "action": "marker.pin { at: [34.8393, 134.694], label: 'Himeji' }",
+        "caption": "Toyotomi Hideyoshi builds a castle on a hill.",
+        "source": "src-whe-himeji",
+        "consequence": false
+      },
+      {
+        "span": "1609",
+        "action": "numbers.counter { value: 82, unit: 'buildings', lat: 34.84, lon: 134.69 }",
+        "caption": "Ikeda Terumasa has rebuilt it on a grand scale. This is how it looks today.",
+        "source": "src-unesco-661",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 31.5, unit: 'metres, height of the main tower', lat: 34.84, lon: 134.69 }",
+        "caption": "The main tower is made of wood.",
+        "source": "src-nippon-himeji",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -8,7 +8,7 @@
   "confidence": "probable",
   "audience_note": null,
   "author": "historian-agent:m-18",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-benin-city-walls",
   "title": "Benin City earthworks (Iya)",
   "summary": "Ditch-and-bank earthworks known as the Iya surround Benin City in southern Nigeria. Bournemouth University's African Legacy project describes a linear cluster 16,000 km long and gives an initial dating of the 13th to 15th century AD, later extended back to the early 8th century at Ekhor. World History Encyclopedia says excavations show the city was once surrounded by high earthworks with many gaps.",
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0750 CE",
+        "action": "pulse { lat: 6.33, lon: 5.62, radius_km: 30, label: 'First ditches' }",
+        "caption": "In the forests of southern Nigeria people dig ditches and pile up banks of earth.",
+        "source": "src-bournemouth-iya",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "marker.pin { at: [6.3331, 5.6221], label: 'Benin City' }",
+        "caption": "Most of the work belongs to the 13th to 15th centuries. High banks surround the city.",
+        "source": "src-whe-benin",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "numbers.counter { value: 16000, unit: 'km of banks and ditches, by one estimate', lat: 6.33, lon: 5.62 }",
+        "caption": "Around the city a whole net of them covers the land.",
+        "source": "src-bournemouth-iya",
+        "consequence": true
+      }
+    ]
+  }
 }

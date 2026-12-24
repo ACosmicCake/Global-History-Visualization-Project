@@ -1,7 +1,7 @@
 {
   "id": "1816-bussas-rebellion",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Pin is the parish where the first fires were set, not a single plantation; CARICOM gives a planned date of 17 April and leader roles varied by estate.",
   "author": "historian-agent:o-s4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:40:36.006Z",
   "changelog": [
     {
@@ -131,6 +131,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "14 April 1816",
+        "action": "marker.pin { at: [13.1167, -59.4667], label: 'St Philip' }",
+        "caption": "On the evening of Easter Sunday enslaved people set the cane fields on fire. This is the signal.",
+        "source": "src-blackpast",
+        "consequence": false
+      },
+      {
+        "span": "15 April 1816",
+        "action": "numbers.counter { value: 70, unit: 'estates, more than', lat: 13.13, lon: -59.5 }",
+        "caption": "The uprising spreads quickly.",
+        "source": "src-blackpast",
+        "consequence": false
+      },
+      {
+        "span": "16 April 1816",
+        "action": "pulse { lat: 13.13, lon: -59.5, radius_km: 12, label: 'Put down' }",
+        "caption": "Soldiers crush it. The leader Bussa gave the uprising its name.",
+        "source": "src-caricom",
+        "consequence": false
+      },
+      {
+        "span": "Sept 1816",
+        "action": "numbers.counter { value: 144, unit: 'people executed', lat: 13.13, lon: -59.5 }",
+        "caption": "By September 144 people have been executed. Another 170 are sent away.",
+        "source": "src-caricom",
+        "consequence": true
+      }
+    ]
+  }
 }

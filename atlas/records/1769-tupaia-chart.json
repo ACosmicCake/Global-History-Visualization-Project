@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1769-tupaia-chart",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Pin marks Tupaia's home island, not the place of drawing (aboard ship, location unrecorded on opened pages). The reading of the chart is the Eckstein and Schwarz interpretation named by the University of Potsdam page; the identity of many islands is described there as a long-standing riddle. The island count of the chart differs across sources (not stated here). Tupaia's spelling and Raʻiātea follow the sources.",
   "author": "historian-agent:o-s59",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:39:21.152Z",
   "changelog": [
     {
@@ -139,6 +139,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "July 1769",
+        "action": "marker.pin { at: [-17.53, -149.57], label: 'Tahiti' }",
+        "caption": "Tupaia, a priest and master navigator, goes on board the ship of James Cook.",
+        "source": "src-nhm",
+        "consequence": false
+      },
+      {
+        "span": "1770",
+        "action": "pulse { lat: -16.82, lon: -151.44, radius_km: 900, label: 'A map from memory' }",
+        "caption": "With the crew he draws the islands of the Pacific that he knows.",
+        "source": "src-potsdam",
+        "consequence": false
+      },
+      {
+        "span": "1770",
+        "action": "flow.arcs { from: [-16.82, -151.44], to: [-13.8, -172, -27.12, -109.35, 20.8, -156.3], labels: ['Samoa', 'Rapa Nui', 'Hawaii'] }",
+        "caption": "Researchers think it shows sea routes across much of the Pacific.",
+        "source": "src-potsdam",
+        "consequence": true
+      }
+    ]
+  }
 }

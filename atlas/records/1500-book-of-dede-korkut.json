@@ -1,7 +1,7 @@
 {
   "id": "1500-book-of-dede-korkut",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "work",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "Pin is a proxy (Dresden, where the manuscript is held). Vatican manuscript discovery: Columbia says Rossi, 1950; Encyclopedia.com says only 'later'. Original composition date uncertain.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:25:00.025Z",
   "changelog": [
     {
@@ -129,6 +129,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1550",
+        "action": "pulse { lat: 39, lon: 43, radius_km: 600, label: 'Tales of the Oghuz' }",
+        "caption": "Old tales of the Turkic Oghuz people are copied into a book.",
+        "source": "src-columbia",
+        "consequence": false
+      },
+      {
+        "span": "1916",
+        "action": "marker.pin { at: [41.01, 28.98], label: 'First print' }",
+        "caption": "The tales are printed in Turkish for the first time.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 12, unit: 'tales in the Dresden copy', lat: 51.05, lon: 13.74 }",
+        "caption": "One manuscript lies in Dresden. It is probably a copy of an older one.",
+        "source": "src-encyc",
+        "consequence": true
+      }
+    ]
+  }
 }

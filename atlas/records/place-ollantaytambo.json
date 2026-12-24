@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-ollantaytambo",
@@ -148,7 +148,7 @@
   ],
   "reviewer_note": "Wikidata point for the town; the Cusco culture office page gives legal status and location but no coordinates. peru.travel dates the battle 1536 while deperu.com (opened, not cited) gives 1537, so the summary keeps 1536 with attribution. Elevation not set: peru.travel gives 2,851 m for the temple complex and deperu 2,700 m for the town. No height or plan dimension for a monument model appears on an opened government or scholarly page, so no model was written.",
   "author": "historian-agent:o-s41",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -159,7 +159,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T10:06:17.687Z"
+  "published_at": "2026-10-22T10:06:17.687Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1450",
+        "action": "marker.pin { at: [-13.2581, -72.2633], label: 'Ollantaytambo' }",
+        "caption": "Where two rivers meet, the Inca build an estate for their ruler.",
+        "source": "src-antiquity-ollanta",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "pulse { lat: -13.26, lon: -72.26, radius_km: 3, label: 'Temple and fields' }",
+        "caption": "It has a temple, a palace and fields.",
+        "source": "src-perutravel-ollanta",
+        "consequence": false
+      },
+      {
+        "span": "1536",
+        "action": "flow.arcs { from: [-13.52, -71.98], to: [-13.2581, -72.2633], labels: ['The Spanish attack'] }",
+        "caption": "Manco Inca fights the Spanish here.",
+        "source": "src-perutravel-ollanta",
+        "consequence": true
+      }
+    ]
+  }
 }

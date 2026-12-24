@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-mary-seacole",
@@ -123,7 +123,7 @@
   ],
   "reviewer_note": "The exact site of the British Hotel is not on opened pages; the pin is the Balaklava town centre. Balaklava is under Russian control and recognised internationally as Ukraine. No Crimean War record exists in the atlas. No path: travel dates were not given.",
   "author": "historian-agent:o-s68",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:47:02.763Z",
   "changelog": [
     {
@@ -135,6 +135,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1805",
+        "action": "marker.pin { at: [17.97, -76.79], label: 'Jamaica' }",
+        "caption": "Mary Grant is born in Jamaica.",
+        "source": "src-lm-seacole",
+        "consequence": false
+      },
+      {
+        "span": "1855",
+        "action": "flow.arcs { from: [51.5074, -0.1278], to: [44.5121, 33.5990], labels: ['To the war'] }",
+        "caption": "There is war in the Crimea. She pays for the journey herself.",
+        "source": "src-eh-seacole",
+        "consequence": false
+      },
+      {
+        "span": "1855",
+        "action": "marker.pin { at: [44.5121, 33.599], label: 'British Hotel' }",
+        "caption": "Near the front she opens a house where soldiers can eat and rest.",
+        "source": "src-lm-seacole",
+        "consequence": false
+      },
+      {
+        "span": "July 1857",
+        "action": "marker.pin { at: [51.5074, -0.1278], label: 'Her book' }",
+        "caption": "Back in England she has no money left. She publishes the story of her life.",
+        "source": "src-eh-seacole",
+        "consequence": true
+      }
+    ]
+  }
 }

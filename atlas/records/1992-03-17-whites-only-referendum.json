@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1992-03-17-whites-only-referendum",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Sources differ on the yes share: HISTORY gives 68.7 percent yes to 31.2 percent no, EBSCO \"nearly 69%\" with about 85 percent turnout. Neither page states the exact question wording; the summary paraphrases EBSCO. Pin location is a convention (executive capital) with a wide uncertainty.",
   "author": "historian-agent:o-s33",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:54:08.717Z",
   "changelog": [
     {
@@ -140,6 +140,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "17 March 1992",
+        "action": "marker.pin { at: [-25.7464, 28.1881], label: 'Pretoria' }",
+        "caption": "President de Klerk asks white voters whether the talks to end apartheid should go on.",
+        "source": "src-history-ref",
+        "consequence": false
+      },
+      {
+        "span": "17 March 1992",
+        "action": "numbers.counter { value: 69, unit: 'percent yes, about', lat: -29, lon: 25 }",
+        "caption": "More than two thirds say yes. Black people may not vote.",
+        "source": "src-ebsco-ref",
+        "consequence": false
+      },
+      {
+        "span": "18 March 1992",
+        "action": "pulse { lat: -29, lon: 25, radius_km: 700, label: 'The talks go on' }",
+        "caption": "He can go on talking with the ANC.",
+        "source": "src-history-ref",
+        "consequence": true
+      }
+    ]
+  }
 }

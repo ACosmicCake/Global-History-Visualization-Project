@@ -1,7 +1,7 @@
 {
   "id": "place-hue-imperial-citadel",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -205,7 +205,7 @@
   },
   "reviewer_note": "Shape wall (square enceinte, side 2,235 m, height 6.6 m); the ICOMOS PDF is OCR and prints 'm' as 'rn', which I read as metres. The 'originally 6.6 m' height is the Capital City wall as built. Pin is OSM's Hoang Thanh (Imperial City) node inside the Inner City, within 1 km of the enclosure's centre but I did not open a coordinate for the citadel centre. 'Intact 1832-1885' bridges an undated period.",
   "author": "historian-agent:m-12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -216,7 +216,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T11:46:35.568Z"
+  "published_at": "2026-10-22T11:46:35.568Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1802",
+        "action": "marker.pin { at: [16.469, 107.5781], label: 'Huế' }",
+        "caption": "Huế becomes the capital of a united Vietnam.",
+        "source": "src-unesco-678",
+        "consequence": false
+      },
+      {
+        "span": "1832",
+        "action": "numbers.counter { value: 2235, unit: 'metres, length of one side', lat: 16.47, lon: 107.58 }",
+        "caption": "The walled city is finished after almost thirty years.",
+        "source": "src-icomos-678",
+        "consequence": false
+      },
+      {
+        "span": "1968",
+        "action": "pulse { lat: 16.47, lon: 107.58, radius_km: 5, label: 'Damaged by war' }",
+        "caption": "After 1885 and 1947 it is badly damaged for a third time.",
+        "source": "src-icomos-678",
+        "consequence": true
+      }
+    ]
+  }
 }

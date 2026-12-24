@@ -1,7 +1,7 @@
 {
   "id": "2021-semeru-eruption",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -98,7 +98,7 @@
   ],
   "reviewer_note": "The sources do not state the eruption date directly; 4 December 2021 comes from the Wikidata lead and is inferred from the BNPB report calling 9 December the fifth day after the eruption. The BNPB death toll of 43 is a day-five figure and may have risen later. The Smithsonian page is a general Semeru profile with no 2021 event details.} (Drafted by the Wikipedia pipeline from Smithsonian Institution, bnpb.go.id; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:58:30.536Z",
   "changelog": [
     {
@@ -110,6 +110,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "4 Dec 2021",
+        "action": "marker.pin { at: [-8.1078, 112.9219], label: 'Semeru' }",
+        "caption": "On Java the volcano Semeru erupts.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "5 Dec 2021",
+        "action": "pulse { lat: -8.15, lon: 113.1, radius_km: 25, label: 'Lumajang' }",
+        "caption": "In the district below rescuers search for people.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "9 Dec 2021",
+        "action": "numbers.counter { value: 43, unit: 'people dead', lat: -8.15, lon: 113.1 }",
+        "caption": "Five days later 43 dead are counted, and 104 injured.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

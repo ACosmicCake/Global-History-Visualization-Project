@@ -1,7 +1,7 @@
 {
   "id": "place-ivan-the-great-bell-tower",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Outline only, no model: no plan dimension on a page I could open (kreml.ru returned 504 on every try). Height differs by source: UNESCO 82 m, the NVCC notes over 260 feet. The highest-building claim is UNESCO wording.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:25.382Z",
   "changelog": [
     {
@@ -133,6 +133,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1508",
+        "action": "marker.pin { at: [55.7508, 37.6181], label: 'Moscow Kremlin' }",
+        "caption": "In the Kremlin of Moscow a bell tower is finished.",
+        "source": "src-unesco-545",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "numbers.counter { value: 82, unit: 'metres high', lat: 55.75, lon: 37.62 }",
+        "caption": "Under Boris Godunov it is built higher. No building in Russia is taller.",
+        "source": "src-nvcc-ivan",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 55.75, lon: 37.62, radius_km: 3, label: 'Still in the Kremlin' }",
+        "caption": "It still stands above the cathedrals of the Kremlin.",
+        "source": "src-unesco-545",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-petronas-towers",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -141,7 +141,7 @@
   ],
   "reviewer_note": "No model written: pages opened (Skyscraper Museum, Thornton Tomasetti, the official site) give 452 m and 88 floors but no plan dimension (only floor area, a 58.4 m skybridge, and an eight-pointed-star plan); CTBUH, Wiley and ScienceDirect pages were blocked. Completion is 1998 on two pages but 1997 on Pelli Clarke Pelli's page; Pelli Clarke Pelli and the official site were opened but only the latter is cited.",
   "author": "historian-agent:m-12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -157,6 +157,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T11:46:35.917Z",
@@ -235,5 +240,33 @@
     ],
     "emphasis_label": "enlarged for visibility",
     "no_mesh": "The mapped outline covers both towers and their podium together, so it does not give one tower's plan; height and outline are kept as data."
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1998",
+        "action": "numbers.counter { value: 452, unit: 'metres high', lat: 3.16, lon: 101.71 }",
+        "caption": "In Kuala Lumpur two equal towers are finished. César Pelli has designed them.",
+        "source": "src-skyscraper-petronas",
+        "consequence": false
+      },
+      {
+        "span": "1998",
+        "action": "marker.pin { at: [3.158, 101.7112], label: 'A star with eight points' }",
+        "caption": "Seen from above each floor has the shape of a star.",
+        "source": "src-tt-petronas",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 88, unit: 'floors in each tower', lat: 3.16, lon: 101.71 }",
+        "caption": "They still stand above the city.",
+        "source": "src-petronas-official",
+        "consequence": true
+      }
+    ]
   }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-mcmurdo-station",
@@ -105,7 +105,7 @@
   ],
   "reviewer_note": "Pin from NSF coordinates 77°50.89' S, 166°40.11' E converted to decimal degrees; both sources are US government bodies. Only NSF gives the 18 December date.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:44.245Z",
   "changelog": [
     {
@@ -117,6 +117,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "Dec 1955",
+        "action": "marker.pin { at: [-77.8482, 166.6685], label: 'Ross Island' }",
+        "caption": "The US Navy sets up a base on dark volcanic rock in Antarctica.",
+        "source": "src-navy",
+        "consequence": false
+      },
+      {
+        "span": "1956",
+        "action": "pulse { lat: -77.85, lon: 166.67, radius_km: 10, label: 'McMurdo opens' }",
+        "caption": "The station is opened.",
+        "source": "src-navy",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: -82, lon: 160, radius_km: 1300, label: 'Gate to the ice' }",
+        "caption": "It is now the largest station in Antarctica. Research trips start from here.",
+        "source": "src-nsf",
+        "consequence": true
+      }
+    ]
+  }
 }

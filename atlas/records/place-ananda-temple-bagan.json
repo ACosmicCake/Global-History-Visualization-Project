@@ -1,7 +1,7 @@
 {
   "id": "place-ananda-temple-bagan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Model omitted at outline tier because no authoritative dimension sources were opened; dated c. 1105 CE under King Kyanzittha following NIU SEAsite and early 12th century following PIB.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:37:45.777Z",
   "changelog": [
     {
@@ -138,6 +138,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1105",
+        "action": "marker.pin { at: [21.1708, 94.8677], label: 'Bagan' }",
+        "caption": "King Kyanzittha has a Buddhist temple built on the plain of Bagan.",
+        "source": "src-niu-ananda",
+        "consequence": false
+      },
+      {
+        "span": "1105",
+        "action": "numbers.counter { value: 4, unit: 'standing Buddhas', lat: 21.17, lon: 94.87 }",
+        "caption": "One looks out in each direction.",
+        "source": "src-pib-1501935",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 21.17, lon: 94.87, radius_km: 10, label: 'Mon and Burmese' }",
+        "caption": "The building joins two styles, that of the Mon and that of the Burmese.",
+        "source": "src-niu-ananda",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-fatehpur-sikri",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -141,7 +141,7 @@
   "reviewer_note": "No 3D model: for the Buland Darwaza the V&A label gives a height of fifty-two metres, but no opened page from the ASI, UNESCO or a scholarly source gives its plan dimensions (the UNESCO page returned HTTP 403), so no model block is written. Dates differ by source: founded 1569 and capital to 1584 (Columbia); court there 1572 to 1585 (ASI). Pin is the town, uncertainty 3 km.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:17.594Z",
   "changelog": [
     {
@@ -153,6 +153,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1569",
+        "action": "marker.pin { at: [27.0911, 77.6611], label: 'Fatehpur Sikri' }",
+        "caption": "Emperor Akbar founds a new city in honour of the holy man Salim Chishti.",
+        "source": "src-asi-fs",
+        "consequence": false
+      },
+      {
+        "span": "1572",
+        "action": "flow.arcs { from: [27.18, 78.01], to: [27.0911, 77.6611], labels: ['The court moves'] }",
+        "caption": "The court moves here from Agra. It stays for thirteen years.",
+        "source": "src-asi-fs",
+        "consequence": false
+      },
+      {
+        "span": "1605",
+        "action": "pulse { lat: 27.09, lon: 77.66, radius_km: 8, label: 'Almost empty' }",
+        "caption": "By now most people have left. There was too little water.",
+        "source": "src-enc-fs",
+        "consequence": true
+      }
+    ]
+  }
 }

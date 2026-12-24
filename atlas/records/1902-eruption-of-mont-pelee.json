@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1902-eruption-of-mont-pelee",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "Pin is the town of Saint-Pierre (Wikidata), where the destruction occurred; the volcano summit is about 7 km north. Death-toll sources disagree (28,000 and \"nearly 30,000\" inside the UNESCO page; 29,000 at Oregon State), so the summary gives all three. UNESCO page read via script fetch (WebFetch returned 403).",
   "author": "historian-agent:o-s41",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -130,7 +130,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T10:06:19.373Z"
+  "published_at": "2026-10-22T10:06:19.373Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "May 1902",
+        "action": "pulse { lat: 14.81, lon: -61.17, radius_km: 6, label: 'Mont Pelée' }",
+        "caption": "On the island of Martinique a volcano is active.",
+        "source": "src-osu-pelee",
+        "consequence": false
+      },
+      {
+        "span": "8 May 1902",
+        "action": "marker.pin { at: [14.7431, -61.1753], label: 'Saint-Pierre' }",
+        "caption": "A cloud of hot gas and ash races down on the city.",
+        "source": "src-unesco-pelee",
+        "consequence": false
+      },
+      {
+        "span": "8 May 1902",
+        "action": "numbers.counter { range: [28000, 30000], unit: 'people killed', lat: 14.74, lon: -61.18 }",
+        "caption": "Within minutes almost everybody is dead.",
+        "source": "src-unesco-pelee",
+        "consequence": true
+      }
+    ]
+  }
 }

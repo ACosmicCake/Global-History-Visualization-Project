@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s82",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-zumbi-dos-palmares",
   "kind": "person",
   "title": "Zumbi dos Palmares",
@@ -137,6 +137,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1655",
+        "action": "marker.pin { at: [-9.1687, -36.0855], label: 'Palmares' }",
+        "caption": "Zumbi is born in Palmares, a large community of Africans who have fled slavery.",
+        "source": "src-enc-palmares",
+        "consequence": false
+      },
+      {
+        "span": "1670",
+        "action": "pulse { lat: -9.17, lon: -36.09, radius_km: 60, label: 'He comes back' }",
+        "caption": "As a child he was captured and sold. At fifteen he escapes and returns.",
+        "source": "src-invisibility-zumbi",
+        "consequence": false
+      },
+      {
+        "span": "1695",
+        "action": "flow.arcs { from: [-8.05, -34.9], to: [-9.1687, -36.0855], labels: ['Colonial troops'] }",
+        "caption": "He leads the fight as its last king. Colonial troops destroy Palmares.",
+        "source": "src-enc-palmares",
+        "consequence": false
+      },
+      {
+        "span": "20 Nov 1695",
+        "action": "marker.pin { at: [-9.1687, -36.0855], label: '20 November' }",
+        "caption": "Zumbi is found and killed. Brazil remembers him on this day.",
+        "source": "src-invisibility-zumbi",
+        "consequence": true
+      }
+    ]
+  }
 }

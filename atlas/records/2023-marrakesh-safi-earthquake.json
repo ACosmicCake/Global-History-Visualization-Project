@@ -1,7 +1,7 @@
 {
   "id": "2023-marrakesh-safi-earthquake",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,7 +100,7 @@
   ],
   "reviewer_note": "Magnitude and depth differ by agency: USGS gives M6.8 at about 26 km, ISC lists Mw 6.9 at 18.5 km, and papers cite 6.8. The death toll in the sources is only an early figure (at least 2,000). Local time (11:11 pm) versus ISC origin time (22:11) is consistent with UTC+1 and not a conflict.}</br> (Drafted by the Wikipedia pipeline from isc.ac.uk, usgs.gov; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:44:35.399Z",
   "changelog": [
     {
@@ -112,6 +112,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "8 Sept 2023",
+        "action": "marker.pin { at: [31.1101, -8.44], label: 'Atlas Mountains' }",
+        "caption": "Late in the evening an earthquake shakes the mountains of Morocco.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "8 Sept 2023",
+        "action": "pulse { lat: 31.11, lon: -8.44, radius_km: 75, label: 'As far as Marrakech' }",
+        "caption": "Marrakech is about 75 km away.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "10 Sept 2023",
+        "action": "numbers.counter { value: 2000, unit: 'people killed, at least', lat: 31.11, lon: -8.44 }",
+        "caption": "So say the first reports. No such strong quake has been known here since 1900.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

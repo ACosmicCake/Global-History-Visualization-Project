@@ -1,13 +1,13 @@
 {
   "id": "person-yaa-asantewaa",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
   "audience_note": null,
   "author": "historian-agent:people-d",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "title": "Yaa Asantewaa, Queen Mother of Ejisu",
   "summary": "Queen Mother of Ejisu in the Asante (Ashanti) confederacy, appointed by her brother in the 1880s. In 1900 she became a leader of the Asante resistance to British rule known as the War of the Golden Stool. She was captured, exiled to the Seychelles in 1901, and died there in 1921.",
   "when": {
@@ -133,6 +133,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1885",
+        "action": "marker.pin { at: [6.714, -1.4666], label: 'Ejisu' }",
+        "caption": "Yaa Asantewaa becomes queen mother of Ejisu in the Asante kingdom.",
+        "source": "src-blackpast",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 6.69, lon: -1.62, radius_km: 60, label: 'War of the Golden Stool' }",
+        "caption": "She leads the Asante against the British.",
+        "source": "src-eaumf",
+        "consequence": false
+      },
+      {
+        "span": "1901",
+        "action": "flow.arcs { from: [6.714, -1.4666], to: [-4.62, 55.45], labels: ['Seychelles'] }",
+        "caption": "She is captured and sent to the Seychelles.",
+        "source": "src-blackpast",
+        "consequence": false
+      },
+      {
+        "span": "17 Oct 1921",
+        "action": "marker.pin { at: [-4.62, 55.45], label: 'Death' }",
+        "caption": "She dies far from home.",
+        "source": "src-eaumf",
+        "consequence": true
+      }
+    ]
+  }
 }

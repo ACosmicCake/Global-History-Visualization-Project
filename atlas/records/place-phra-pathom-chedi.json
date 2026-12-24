@@ -1,7 +1,7 @@
 {
   "id": "place-phra-pathom-chedi",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -221,7 +221,7 @@
   },
   "reviewer_note": "Shape stupa. Sources are in Thai and were read directly. The model describes the enclosing chedi, not the earlier ones. Height is 'about 120.5 m' in the Ramkhamhaeng page; search summaries give 120.45 m (not verified on a page I opened). The plan dimension is a circumference (about 233 m) because no diameter appears in the sources opened; the 1868 phase boundary is Rama IV's reign end, not a sourced completion date. A 'tallest stupa' claim is left out because no opened page supports it. The prd page also repeats the tradition that the first chedi was built in Ashoka's time, which is not used. Least sure of the completion date.",
   "author": "historian-agent:m-17",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:20:03.397Z",
   "changelog": [
     {
@@ -233,6 +233,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1853",
+        "action": "marker.pin { at: [13.8196, 100.0601], label: 'Nakhon Pathom' }",
+        "caption": "In the forest stands an old, forgotten chedi. King Mongkut has a huge new one built over it.",
+        "source": "src-ru-library",
+        "consequence": false
+      },
+      {
+        "span": "1870",
+        "action": "numbers.counter { value: 120.5, unit: 'metres high, about', lat: 13.82, lon: 100.06 }",
+        "caption": "He dies before it is ready. The next king finishes it.",
+        "source": "src-finearts-wheels",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 13.82, lon: 100.06, radius_km: 5, label: 'Shaped like a bell' }",
+        "caption": "It has the form of a bell, as in Sri Lanka.",
+        "source": "src-prd-nakhonpathom",
+        "consequence": true
+      }
+    ]
+  }
 }

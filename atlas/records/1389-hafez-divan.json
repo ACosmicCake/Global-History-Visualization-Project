@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1389-hafez-divan",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "The 1410 date rests on one non-scholarly page; the target id year (1389) is the poet's death year, not the compilation date. Place is a proxy.",
   "author": "historian-agent:o-s101",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:12:42.256Z",
   "changelog": [
     {
@@ -143,6 +143,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1389",
+        "action": "marker.pin { at: [29.6103, 52.5311], label: 'Shiraz' }",
+        "caption": "The poet Hafez dies in Shiraz. His poems are scattered.",
+        "source": "src-iranica-life",
+        "consequence": false
+      },
+      {
+        "span": "1410",
+        "action": "pulse { lat: 29.61, lon: 52.53, radius_km: 20, label: 'The collection' }",
+        "caption": "Mohammad Golandam collects them and writes a preface.",
+        "source": "src-iranchamber",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "pulse { lat: 29.61, lon: 52.53, radius_km: 600, label: 'Copied many times' }",
+        "caption": "Many copies are made, and they differ. Nobody can say for sure what the first text was.",
+        "source": "src-iranica-mss",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s14",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-qi-jiguang",
   "kind": "person",
   "title": "Qi Jiguang",
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1528",
+        "action": "marker.pin { at: [36.4, 118.4], label: 'Shandong' }",
+        "caption": "Qi Jiguang is born into a family of soldiers.",
+        "source": "src-encyc-qi",
+        "consequence": false
+      },
+      {
+        "span": "1557",
+        "action": "pulse { lat: 29.2, lon: 120.5, radius_km: 150, label: 'Zhejiang' }",
+        "caption": "Pirates attack the coast. He trains three thousand volunteers against them.",
+        "source": "src-encyc-qi",
+        "consequence": false
+      },
+      {
+        "span": "1562",
+        "action": "flow.arcs { from: [29.2, 120.5], to: [26.1, 119.3], labels: ['To Fujian'] }",
+        "caption": "With his men he helps Fujian. By 1567 its coast is free of pirates.",
+        "source": "src-encyc-qi",
+        "consequence": true
+      }
+    ]
+  }
 }

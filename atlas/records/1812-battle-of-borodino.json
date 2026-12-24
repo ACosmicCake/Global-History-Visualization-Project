@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1812-battle-of-borodino",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Coordinates come from a crowd-sourced gazetteer page (pin is Borodino village, not a surveyed battlefield centre); distance from Moscow varies by source (75 miles, 120 km, 124 km).",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T23:22:19.615Z",
   "changelog": [
     {
@@ -142,6 +142,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "7 Sept 1812",
+        "action": "marker.pin { at: [55.5269, 35.8211], label: 'Borodino' }",
+        "caption": "West of Moscow the Russian army under Kutuzov stands against Napoleon.",
+        "source": "src-napoleon-org",
+        "consequence": false
+      },
+      {
+        "span": "7 Sept 1812",
+        "action": "pulse { lat: 55.53, lon: 35.82, radius_km: 8, label: 'The bloodiest day' }",
+        "caption": "It is called the bloodiest day of the Napoleonic Wars. The French just win.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "Sept 1812",
+        "action": "flow.arcs { from: [55.5269, 35.8211], to: [55.7558, 37.6173], labels: ['To Moscow'] }",
+        "caption": "Napoleon marches into Moscow. He cannot stay there long.",
+        "source": "src-whe",
+        "consequence": true
+      }
+    ]
+  }
 }

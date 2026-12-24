@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2010-kyrgyz-revolution-of-2010",
@@ -115,7 +115,7 @@
   ],
   "reviewer_note": "Pin is Bishkek (proxy; events also in Talas). Ouster day differs between sources (7 vs 8 April). Coordinate source is a weak aggregator.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:49:57.134Z",
   "changelog": [
     {
@@ -127,6 +127,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "6 April 2010",
+        "action": "marker.pin { at: [42.5228, 72.2427], label: 'Talas' }",
+        "caption": "People protest because of high prices for electricity and heating.",
+        "source": "src-crs",
+        "consequence": false
+      },
+      {
+        "span": "7 April 2010",
+        "action": "flow.arcs { from: [42.5228, 72.2427], to: [42.882, 74.5827], labels: ['To the capital'] }",
+        "caption": "The protest reaches Bishkek. Crowds storm the government buildings.",
+        "source": "src-crs",
+        "consequence": false
+      },
+      {
+        "span": "8 April 2010",
+        "action": "marker.pin { at: [42.882, 74.5827], label: 'A new government' }",
+        "caption": "President Bakiyev has to go. Roza Otunbayeva leads the country for now.",
+        "source": "src-crs",
+        "consequence": false
+      },
+      {
+        "span": "April 2010",
+        "action": "numbers.counter { value: 85, unit: 'people killed', lat: 42.88, lon: 74.58 }",
+        "caption": "So many die in the unrest.",
+        "source": "src-hrw",
+        "consequence": true
+      }
+    ]
+  }
 }

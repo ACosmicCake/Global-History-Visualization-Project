@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-robben-island",
@@ -111,7 +111,7 @@
   ],
   "reviewer_note": "Mandela's 1964 start date not confirmed on opened pages (SAHO gives 18 of 27 years and 1982 transfer), so omitted. Pin uses UNESCO's DMS (S33 47 60 E18 22 0) converted by hand; ~3 km uncertainty. Span 1652-1996 is a judgement.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -122,7 +122,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T22:10:27.833Z"
+  "published_at": "2026-10-22T22:10:27.833Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1652",
+        "action": "marker.pin { at: [-33.8, 18.3667], label: 'Robben Island' }",
+        "caption": "An island off Cape Town is used as a prison. Later it is a hospital and a military base too.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "numbers.counter { value: 18, unit: 'years: Nelson Mandela’s time here', lat: -33.8, lon: 18.37 }",
+        "caption": "Mandela spends 18 of his 27 years in prison on this island.",
+        "source": "src-saho",
+        "consequence": false
+      },
+      {
+        "span": "1991",
+        "action": "flow.arcs { from: [-33.8, 18.3667], to: [-33.92, 18.42], labels: ['Free'] }",
+        "caption": "The last political prisoners leave.",
+        "source": "src-saho",
+        "consequence": false
+      },
+      {
+        "span": "1999",
+        "action": "pulse { lat: -33.8, lon: 18.37, radius_km: 3, label: 'World Heritage' }",
+        "caption": "The island becomes a World Heritage Site.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

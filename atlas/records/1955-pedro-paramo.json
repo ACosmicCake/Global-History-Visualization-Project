@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1955-pedro-paramo",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Year 1955 is solid; month differs (July per FCE vs March per Enciclopedia de la Literatura Mexicana). Pin is a Mexico City proxy; no opened page states the printing place.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:25:02.550Z",
   "changelog": [
     {
@@ -145,6 +145,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1955",
+        "action": "marker.pin { at: [19.4285, -99.1277], label: 'Mexico City' }",
+        "caption": "Juan Rulfo publishes a short novel.",
+        "source": "src-fce",
+        "consequence": false
+      },
+      {
+        "span": "1955",
+        "action": "pulse { lat: 19.6, lon: -103.4, radius_km: 150, label: 'Comala, town of the dead' }",
+        "caption": "A man looks for his father in the village of Comala. There he meets the dead.",
+        "source": "src-cervantes",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 5, lon: -80, radius_km: 3500, label: 'Read all over Latin America' }",
+        "caption": "It is one of the great books of Latin America.",
+        "source": "src-modernnovel",
+        "consequence": true
+      }
+    ]
+  }
 }

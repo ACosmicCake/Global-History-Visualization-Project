@@ -1,7 +1,7 @@
 {
   "id": "place-sydney-opera-house",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -219,7 +219,7 @@
   },
   "reviewer_note": "Shape block (a stand-in for the three groups of shells). Least sure of: width (120 m Permasteelisa, 118 m Archiweb, 130 m on a travel page) and whether 67 m is above sea level or above the podium (Archiweb says above sea level). Permasteelisa is a facade contractor (class other). UNESCO, Heritage NSW and DCCEEW pages were blocked or timed out, so no heritage-body page confirms the dimensions.",
   "author": "historian-agent:m-11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:15:37.004Z",
   "changelog": [
     {
@@ -231,6 +231,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2 March 1959",
+        "action": "marker.pin { at: [-33.8572, 151.2151], label: 'Sydney' }",
+        "caption": "On a point in the harbour the building begins. Jørn Utzon has designed it.",
+        "source": "src-soh-start",
+        "consequence": false
+      },
+      {
+        "span": "20 Oct 1973",
+        "action": "numbers.counter { value: 67, unit: 'metres high', lat: -33.86, lon: 151.22 }",
+        "caption": "After more than fourteen years Queen Elizabeth II opens it.",
+        "source": "src-permasteelisa-soh",
+        "consequence": false
+      },
+      {
+        "span": "2007",
+        "action": "pulse { lat: -33.86, lon: 151.22, radius_km: 3, label: 'World Heritage' }",
+        "caption": "It becomes a World Heritage Site.",
+        "source": "src-soh-facts",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-chrysler-building",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "Pin is the historical marker's listed position (40°45.094′N 73°58.55′W converted to decimal) on Lexington Ave, a proxy for the building. NYCgo page confirms only 'completed in 1930'; height from Skyscraper Museum only. Wikidata fetch failed.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:40.061Z",
   "changelog": [
     {
@@ -129,6 +129,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1930",
+        "action": "numbers.counter { value: 319, unit: 'metres high', lat: 40.75, lon: -73.98 }",
+        "caption": "In New York the tower of the car maker Walter Chrysler is finished. It is the tallest building in the world.",
+        "source": "src-skyscraper",
+        "consequence": false
+      },
+      {
+        "span": "1 May 1931",
+        "action": "flow.arcs { from: [40.7516, -73.9758], to: [40.7484, -73.9857], labels: ['Overtaken'] }",
+        "caption": "After one year the Empire State Building takes the title.",
+        "source": "src-hmdb",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [40.7516, -73.9758], label: 'Lexington Avenue' }",
+        "caption": "The tower still stands in Manhattan.",
+        "source": "src-nyc",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
   "audience_note": null,
   "confidence": "established",
   "author": "historian-agent:m-8",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "place-temple-of-heaven",
   "title": "Temple of Heaven",
   "summary": "The Temple of Heaven in Beijing is the Ming and Qing imperial complex where emperors offered sacrifice to heaven and prayed for harvests. Its Altar of Heaven and Earth was completed with the Forbidden City in 1420; separate sacrifices to heaven were decided in 1530, and the present layout was reached by 1749. The three-tiered Hall of Prayer for Good Harvests, about 38 m tall, was rebuilt after a fire in 1889.",
@@ -286,6 +286,46 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1420",
+        "action": "marker.pin { at: [39.8823, 116.4066], label: 'Temple of Heaven' }",
+        "caption": "In the south of Beijing a place is built where the emperor makes offerings.",
+        "source": "src-icomos-881",
+        "consequence": false
+      },
+      {
+        "span": "1530",
+        "action": "pulse { lat: 39.88, lon: 116.41, radius_km: 3, label: 'Heaven and Earth' }",
+        "caption": "From now on heaven has its own ceremony.",
+        "source": "src-unesco-881",
+        "consequence": false
+      },
+      {
+        "span": "1545",
+        "action": "numbers.counter { value: 38, unit: 'metres high, about', lat: 39.88, lon: 116.41 }",
+        "caption": "A round hall with three roofs is built. Here the emperor prays for a good harvest.",
+        "source": "src-beijing-hall",
+        "consequence": false
+      },
+      {
+        "span": "1889",
+        "action": "pulse { lat: 39.88, lon: 116.41, radius_km: 3, label: 'Fire' }",
+        "caption": "The hall burns down. It is built up again.",
+        "source": "src-tiantan-hall",
+        "consequence": true
+      }
+    ]
+  }
 }

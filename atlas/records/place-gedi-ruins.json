@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-gedi-ruins",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Pages disagree on founding (early 12th vs late 13th/early 14th century) and one contradicts itself on abandonment (early 16th vs early 17th century). Pin is Wikidata coordinates for the site; no UNESCO page could be opened. Related links to Kilwa and Great Zimbabwe are thematic (Swahili/African trade towns), not stated on the pages opened.",
   "author": "historian-agent:o-s39",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:55:18.522Z",
   "changelog": [
     {
@@ -148,6 +148,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1200",
+        "action": "marker.pin { at: [-3.3092, 40.0167], label: 'Gede' }",
+        "caption": "Near the coast of Kenya a Swahili town is founded.",
+        "source": "src-enzi-gede",
+        "consequence": false
+      },
+      {
+        "span": "1400",
+        "action": "flow.arcs { from: [45.43, 12.34, 32.06, 118.8], to: [-3.3092, 40.0167], labels: ['Beads and porcelain'] }",
+        "caption": "It grows rich by trade. Beads from Venice and a vase from China have been found here.",
+        "source": "src-zamani-gede",
+        "consequence": false
+      },
+      {
+        "span": "1620",
+        "action": "pulse { lat: -3.31, lon: 40.02, radius_km: 5, label: 'Abandoned' }",
+        "caption": "In the early 17th century the people leave.",
+        "source": "src-enzi-gede",
+        "consequence": true
+      }
+    ]
+  }
 }

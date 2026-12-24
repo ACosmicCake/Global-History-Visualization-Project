@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1773-cook-crosses-antarctic-circle",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Coordinates 66°36.4'S 39°35'E come only from a tour-operator blog (Oceanwide); not confirmed by an archival source. Pin is the crossing position, a point on a moving ship's track.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:28:43.191Z",
   "changelog": [
     {
@@ -136,6 +136,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "Jan 1773",
+        "action": "pulse { lat: -64, lon: 39, radius_km: 300, label: 'Into the ice' }",
+        "caption": "Two ships under James Cook sail south through cold seas.",
+        "source": "src-bl",
+        "consequence": false
+      },
+      {
+        "span": "17 Jan 1773",
+        "action": "marker.pin { at: [-66.6067, 39.5833], label: 'Over the circle' }",
+        "caption": "Shortly after eleven they cross the Antarctic Circle. No ship is known to have done so before.",
+        "source": "src-ag",
+        "consequence": false
+      },
+      {
+        "span": "18 Jan 1773",
+        "action": "pulse { lat: -67.2, lon: 39.5, radius_km: 150, label: 'Ice blocks the way' }",
+        "caption": "Thick ice stops them, and they turn back. Cook never sees the continent.",
+        "source": "src-oceanwide",
+        "consequence": true
+      }
+    ]
+  }
 }

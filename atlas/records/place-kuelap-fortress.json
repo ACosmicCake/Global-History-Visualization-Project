@@ -1,7 +1,7 @@
 {
   "id": "place-kuelap-fortress",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -190,7 +190,7 @@
   ],
   "reviewer_note": "Shape wall with linear true, as instructed. Height, length and width are Mincetur (one structure: the citadel and its perimeter wall); height 20 m is the upper end of \"10 a 20 m\", Andina says up to 19 m. Start 1001 is the Andina construction period; Mincetur says occupation begins about the 5th century. The Ministry of Culture page on gob.pe could not be opened. The 1601 \"intact\" phase is only a placeholder meaning the site still stands.",
   "author": "historian-agent:m-16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:56:07.369Z",
   "changelog": [
     {
@@ -202,6 +202,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1050",
+        "action": "marker.pin { at: [-6.4174, -77.9239], label: 'Kuélap' }",
+        "caption": "In the mountains of northern Peru the Chachapoya build a town behind high walls.",
+        "source": "src-andina-kuelap",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "numbers.counter { range: [10, 20], unit: 'metres, height of the wall', lat: -6.42, lon: -77.92 }",
+        "caption": "It is 584 m long and lies 3,000 m above the sea.",
+        "source": "src-mincetur-kuelap",
+        "consequence": false
+      },
+      {
+        "span": "1570",
+        "action": "pulse { lat: -6.42, lon: -77.92, radius_km: 10, label: 'The end of building' }",
+        "caption": "Building goes on until the 16th century.",
+        "source": "src-andina-kuelap",
+        "consequence": true
+      }
+    ]
+  }
 }

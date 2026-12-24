@@ -1,7 +1,7 @@
 {
   "id": "1356-mosque-of-sultan-hasan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Shape \"block\" for the whole complex (facade 38 m high x about 145 m long); the same page also gives a 36.7 m portal. The patron is named differently in the two sources (Hasan v. al-Nasir Muhammad). The Giza casing link is not confirmed on any page I opened, so no link is drawn.",
   "author": "historian-agent:o-s23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Complex of about 7,906 square metres by Citadel Square, Cairo; principal north facade about 145 m long; square mausoleum 21 m a side (museum catalogue).",
@@ -207,6 +207,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1356",
+        "action": "marker.pin { at: [30.032, 31.2565], label: 'Cairo' }",
+        "caption": "Sultan Hasan has a mosque built below the citadel. A school and his tomb belong to it.",
+        "source": "src-museumwnf-hasan",
+        "consequence": false
+      },
+      {
+        "span": "1363",
+        "action": "numbers.counter { value: 81.6, unit: 'metres, height of the minaret', lat: 30.03, lon: 31.26 }",
+        "caption": "It is one of the largest Islamic buildings of the Middle Ages in Egypt.",
+        "source": "src-museumwnf-hasan",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 30.03, lon: 31.26, radius_km: 3, label: 'Like a cliff' }",
+        "caption": "Its side is about 145 m long and 38 m high.",
+        "source": "src-aawsat-hasan",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s105",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": null,
   "id": "place-khami-ruins",
   "kind": "place",
@@ -135,6 +135,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1450",
+        "action": "flow.arcs { from: [-20.27, 30.93], to: [-20.1583, 28.3767], labels: ['After Great Zimbabwe'] }",
+        "caption": "Great Zimbabwe has lost its power. A new capital grows up in the west.",
+        "source": "src-unesco-365",
+        "consequence": false
+      },
+      {
+        "span": "1550",
+        "action": "pulse { lat: -20.16, lon: 28.38, radius_km: 3, label: 'Houses on terraces' }",
+        "caption": "Walls of stone without mortar hold up terraces. Houses stand on them.",
+        "source": "src-chirikure",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "flow.arcs { from: [-19.85, 34.84], to: [-20.1583, 28.3767], labels: ['Goods from overseas'] }",
+        "caption": "Objects from Europe and China show how far its trade reached.",
+        "source": "src-unesco-365",
+        "consequence": false
+      },
+      {
+        "span": "1650",
+        "action": "marker.pin { at: [-20.1583, 28.3767], label: 'The great time ends' }",
+        "caption": "After about two centuries its great time is over.",
+        "source": "src-unesco-365",
+        "consequence": true
+      }
+    ]
+  }
 }

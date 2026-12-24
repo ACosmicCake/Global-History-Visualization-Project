@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1985-armero-tragedy",
@@ -136,7 +136,7 @@
   ],
   "reviewer_note": "Death toll varies across sources (20,000–25,000); outline uses ~23,000 from USGS and Wikipedia FA. Coordinates are for modern Armero-Guyabal; the original town site was buried. No animation included as the event is a single-night disaster at one location.",
   "author": "historian-agent:oss-nvidia-nemotron-3-ultra-550b-a55b-free",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:01:47.092Z",
   "changelog": [
     {
@@ -148,6 +148,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "13 Nov 1985",
+        "action": "marker.pin { at: [4.895, -75.322], label: 'Nevado del Ruiz' }",
+        "caption": "In Colombia a volcano erupts. The ice on its top melts.",
+        "source": "src-usgs-hvo",
+        "consequence": false
+      },
+      {
+        "span": "13 Nov 1985",
+        "action": "flow.arcs { from: [4.895, -75.322], to: [4.967, -74.9029], labels: ['Mud flows'] }",
+        "caption": "Hot mud races down the valleys.",
+        "source": "src-usgs-hvo",
+        "consequence": false
+      },
+      {
+        "span": "13 Nov 1985",
+        "action": "numbers.counter { value: 23000, unit: 'people killed, about', lat: 4.97, lon: -74.9 }",
+        "caption": "Shortly before midnight it buries the town of Armero.",
+        "source": "src-nap",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s105",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": null,
   "id": "place-songo-mnara",
   "kind": "place",
@@ -139,6 +139,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1400",
+        "action": "marker.pin { at: [-9.0494, 39.5672], label: 'Songo Mnara' }",
+        "caption": "On a small island off Tanzania a Swahili town is built of coral stone.",
+        "source": "src-rice-songo",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "numbers.counter { value: 5, unit: 'mosques', lat: -9.05, lon: 39.57 }",
+        "caption": "It has a palace and more than thirty houses.",
+        "source": "src-unesco-144",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "flow.arcs { from: [-9.0494, 39.5672], to: [-8.958, 39.522, 15, 60], labels: ['Kilwa', 'Indian Ocean'] }",
+        "caption": "It takes part in the trade of the Indian Ocean.",
+        "source": "src-rice-songo",
+        "consequence": true
+      }
+    ]
+  }
 }

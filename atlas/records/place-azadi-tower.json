@@ -1,7 +1,7 @@
 {
   "id": "place-azadi-tower",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -189,7 +189,7 @@
   ],
   "reviewer_note": "Shape block: closest available; the real form is an inverted-Y arch on a podium, so the block is a bounding stand-in. Height 45 m and width 64 m both from VisitIran only; the 64 m width may be the monument's overall width rather than a base side. Dates conflict between sources (1967/1972 vs 1966/1971).",
   "author": "historian-agent:m-23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:53:39.687Z",
   "changelog": [
     {
@@ -201,6 +201,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1967",
+        "action": "marker.pin { at: [35.6997, 51.3381], label: 'Tehran' }",
+        "caption": "A competition is held for a great monument. Hossein Amanat wins it.",
+        "source": "src-visitiran-azadi",
+        "consequence": false
+      },
+      {
+        "span": "1972",
+        "action": "numbers.counter { value: 45, unit: 'metres high, about', lat: 35.7, lon: 51.34 }",
+        "caption": "It opens as the Shahyad Tower. It is covered with white marble.",
+        "source": "src-visitiran-azadi",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 35.7, lon: 51.34, radius_km: 3, label: 'Azadi' }",
+        "caption": "Today it is called the Azadi Tower.",
+        "source": "src-archdaily-azadi",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s82",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "person-mary-prince",
   "kind": "person",
   "title": "Mary Prince",
@@ -142,6 +142,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1788",
+        "action": "marker.pin { at: [32.3, -64.78], label: 'Bermuda' }",
+        "caption": "Mary Prince is born into slavery.",
+        "source": "src-londonmuseum-prince",
+        "consequence": false
+      },
+      {
+        "span": "1806",
+        "action": "flow.arcs { from: [32.3, -64.78], to: [21.47, -71.14], labels: ['Grand Turk'] }",
+        "caption": "She is sent to work on Grand Turk, and later to Antigua.",
+        "source": "src-enc-prince",
+        "consequence": false
+      },
+      {
+        "span": "1828",
+        "action": "flow.arcs { from: [17.12, -61.85], to: [51.5199, -0.1083], labels: ['London'] }",
+        "caption": "Her owners take her to London. There she leaves them.",
+        "source": "src-londonmuseum-prince",
+        "consequence": false
+      },
+      {
+        "span": "1831",
+        "action": "pulse { lat: 51.52, lon: -0.11, radius_km: 5, label: 'Her story' }",
+        "caption": "Her life story is printed. It helps the fight against slavery.",
+        "source": "src-londonmuseum-prince",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-world-trade-center-1973-2001",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -249,7 +249,7 @@
     "emphasis_label": "enlarged for visibility"
   },
   "author": "historian-agent:m-2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:34:39.426Z",
   "changelog": [
     {
@@ -261,6 +261,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1972",
+        "action": "numbers.counter { value: 110, unit: 'floors in each tower', lat: 40.71, lon: -74.01 }",
+        "caption": "In New York the North Tower is finished. The South Tower follows a year later.",
+        "source": "src-911memorial",
+        "consequence": false
+      },
+      {
+        "span": "1973",
+        "action": "marker.pin { at: [40.7116, -74.0131], label: 'Twin Towers' }",
+        "caption": "For a short time they are the tallest buildings in the world.",
+        "source": "src-ebsco-wtc",
+        "consequence": false
+      },
+      {
+        "span": "11 Sept 2001",
+        "action": "pulse { lat: 40.71, lon: -74.01, radius_km: 2, label: 'Destroyed' }",
+        "caption": "Terrorists fly two planes into the towers. Both collapse.",
+        "source": "src-nist",
+        "consequence": true
+      }
+    ]
+  }
 }

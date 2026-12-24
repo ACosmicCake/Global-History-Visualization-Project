@@ -1,7 +1,7 @@
 {
   "id": "person-hurrem-sultan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -127,7 +127,7 @@
   ],
   "reviewer_note": "Least sure of her birth name and pre-enslavement childhood in Ruthenia (often traditionally identified as Aleksandra Lisowska), which rests on later Polish folklore.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T14:01:36.089Z",
   "changelog": [
     {
@@ -139,6 +139,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1520",
+        "action": "flow.arcs { from: [49.4, 24.6], to: [41.0082, 28.9784], labels: ['Enslaved'] }",
+        "caption": "A young woman from Ruthenia is brought to Istanbul as a slave.",
+        "source": "src-encyclopedia-hurrem",
+        "consequence": false
+      },
+      {
+        "span": "1540",
+        "action": "marker.pin { at: [41.01, 28.96], label: 'The sultan’s wife' }",
+        "caption": "Sultan Suleiman makes her his lawful wife. For centuries no sultan had done such a thing.",
+        "source": "src-encyclopedia-hurrem",
+        "consequence": false
+      },
+      {
+        "span": "1550",
+        "action": "pulse { lat: 41.01, lon: 28.96, radius_km: 20, label: 'Letters and buildings' }",
+        "caption": "She writes to foreign courts and pays for large buildings.",
+        "source": "src-pmc-hurrem",
+        "consequence": false
+      },
+      {
+        "span": "1558",
+        "action": "marker.pin { at: [41.01, 28.96], label: 'Death' }",
+        "caption": "She dies in Istanbul.",
+        "source": "src-encyclopedia-hurrem",
+        "consequence": true
+      }
+    ]
+  }
 }

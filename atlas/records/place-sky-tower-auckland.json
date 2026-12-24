@@ -1,7 +1,7 @@
 {
   "id": "place-sky-tower-auckland",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -217,7 +217,7 @@
   ],
   "reviewer_note": "Shape tower. Height from a tourism body and a corporate page, shaft diameter only on one corporate page (We Build Value); no engineering or heritage page opened, so needs a better plan source. The OSM relation for Sky Tower measures about 40 m, which is the base building, so it was not used. The AA page says 328 m \"above sea level\"; Tourism Auckland and We Build Value say 328 m.",
   "author": "historian-agent:m-25",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -228,7 +228,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T16:51:08.007Z"
+  "published_at": "2026-10-22T16:51:08.007Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1994",
+        "action": "marker.pin { at: [-36.8485, 174.7623], label: 'Auckland' }",
+        "caption": "In the middle of the city the building of a concrete tower begins.",
+        "source": "src-webuild-sky",
+        "consequence": false
+      },
+      {
+        "span": "3 Aug 1997",
+        "action": "numbers.counter { value: 328, unit: 'metres high', lat: -36.85, lon: 174.76 }",
+        "caption": "It is opened.",
+        "source": "src-aucklandnz-sky",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: -36.85, lon: 174.76, radius_km: 20, label: 'Seen from everywhere' }",
+        "caption": "It is called the tallest free-standing building of the southern hemisphere.",
+        "source": "src-aa-sky",
+        "consequence": true
+      }
+    ]
+  }
 }

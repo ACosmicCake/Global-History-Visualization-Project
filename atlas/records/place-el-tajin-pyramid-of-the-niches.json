@@ -1,7 +1,7 @@
 {
   "id": "place-el-tajin-pyramid-of-the-niches",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -224,7 +224,7 @@
   ],
   "reviewer_note": "Shape stepped_pyramid. Conflicts: height 25 m and seven levels (INAH World Heritage page, same page as the 36 m side) versus about 18 m and six bodies (Arqueología Mexicana; ICOMOS says six steps below a temple); the 25 m figure is used so the measurements come from one page. Date: Arqueología Mexicana gives 1100-1150, ICOMOS the occupation 800-1200. The OCR in the ICOMOS PDF is garbled (\"36 rn square\").",
   "author": "historian-agent:m-16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:56:07.760Z",
   "changelog": [
     {
@@ -236,6 +236,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1100",
+        "action": "marker.pin { at: [20.448, -97.3783], label: 'El Tajín' }",
+        "caption": "In Veracruz a city builds a pyramid like no other.",
+        "source": "src-inah-tajin",
+        "consequence": false
+      },
+      {
+        "span": "1150",
+        "action": "numbers.counter { value: 365, unit: 'niches', lat: 20.45, lon: -97.38 }",
+        "caption": "It has as many niches as the year has days.",
+        "source": "src-inah-tajin",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 20.45, lon: -97.38, radius_km: 5, label: 'Built in one go' }",
+        "caption": "Researchers think that it was built in a single phase.",
+        "source": "src-arqmex-tajin",
+        "consequence": true
+      }
+    ]
+  }
 }

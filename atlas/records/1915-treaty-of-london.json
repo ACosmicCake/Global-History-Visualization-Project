@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1915-treaty-of-london",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Pin is central London as a proxy for the signing city; coordinates from a low-grade site. Signing place in London is stated in the article only as London generally.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T02:31:25.647Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "26 April 1915",
+        "action": "marker.pin { at: [51.5074, -0.1278], label: 'London' }",
+        "caption": "Britain, France and Russia sign a secret treaty with Italy.",
+        "source": "src-nwwi",
+        "consequence": false
+      },
+      {
+        "span": "26 April 1915",
+        "action": "pulse { lat: 46.0, lon: 12.8, radius_km: 220, label: 'Land for Italy' }",
+        "caption": "If it joins the war, Italy shall get land from Austria-Hungary.",
+        "source": "src-nwwi",
+        "consequence": false
+      },
+      {
+        "span": "23 May 1915",
+        "action": "flow.arcs { from: [41.9, 12.5], to: [48.21, 16.37], labels: ['Declaration of war'] }",
+        "caption": "Italy declares war on Austria-Hungary.",
+        "source": "src-nwwi",
+        "consequence": true
+      }
+    ]
+  }
 }

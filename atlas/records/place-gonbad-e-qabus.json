@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -219,7 +219,7 @@
   },
   "reviewer_note": "Shape tower, round, with the 17 m base diameter from the ICOMOS evaluation (the plan is really a ten-flanged star). Height 53 m is UNESCO and ICOMOS; Iranica says 52 m with the roof and the Gazetteer 62 m including a 10 m mound. The 1006-1007 construction phase end is the inscription reading; the 'intact' phase start is the next year.",
   "author": "historian-agent:m-24",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:55:34.575Z",
   "changelog": [
     {
@@ -231,6 +231,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1006",
+        "action": "marker.pin { at: [37.2581, 55.169], label: 'Tomb of Qabus' }",
+        "caption": "In the north of Iran the ruler Qabus has a tower built as his tomb.",
+        "source": "src-unesco-1398",
+        "consequence": false
+      },
+      {
+        "span": "1006",
+        "action": "numbers.counter { value: 53, unit: 'metres high', lat: 37.26, lon: 55.17 }",
+        "caption": "It is made of plain brick. Ten sharp edges run up the shaft.",
+        "source": "src-unesco-1398",
+        "consequence": false
+      },
+      {
+        "span": "1100",
+        "action": "pulse { lat: 37.26, lon: 55.17, radius_km: 600, label: 'A model for others' }",
+        "caption": "Later tomb towers follow its example.",
+        "source": "src-icomos-1398",
+        "consequence": true
+      }
+    ]
+  }
 }

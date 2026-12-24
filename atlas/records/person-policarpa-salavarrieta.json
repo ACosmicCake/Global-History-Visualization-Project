@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-policarpa-salavarrieta",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Banrep (read in fetch) shows death 14/11/1817 and birth 1793-95 uncertain, but the spotcheck tool returned only a short page and found neither string. Pin is Bogotá centre, proxy for execution site. Execution method varies by source.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:38.707Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1816",
+        "action": "marker.pin { at: [4.6097, -74.0818], label: 'Bogotá' }",
+        "caption": "Policarpa sews for families who are loyal to the king of Spain. She listens closely.",
+        "source": "src-banrep",
+        "consequence": false
+      },
+      {
+        "span": "1817",
+        "action": "pulse { lat: 4.61, lon: -74.08, radius_km: 60, label: 'News for the rebels' }",
+        "caption": "She passes on what she hears to the rebels.",
+        "source": "src-banrep",
+        "consequence": false
+      },
+      {
+        "span": "14 Nov 1817",
+        "action": "marker.pin { at: [4.6097, -74.0818], label: 'Executed' }",
+        "caption": "She is caught as a spy and executed.",
+        "source": "src-encyc",
+        "consequence": true
+      }
+    ]
+  }
 }

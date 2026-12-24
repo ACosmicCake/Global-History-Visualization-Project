@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-merdeka-118",
@@ -211,7 +211,7 @@
   },
   "reviewer_note": "Model kept as data with no_mesh: the 678.9 m height is on Arup and Dezeen pages only (no owner or operator page opened). Plan is the OSM outline. Sources are class other and journalism; Dezeen supplies the 2016 start. Completion 2023 is the architect's claim; 2021 is the topping-out report.",
   "author": "historian-agent:o-s98",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -222,7 +222,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T17:45:08.862Z"
+  "published_at": "2026-10-22T17:45:08.862Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2016",
+        "action": "marker.pin { at: [3.1416, 101.7007], label: 'Kuala Lumpur' }",
+        "caption": "In the capital of Malaysia the building of a giant tower begins.",
+        "source": "src-dezeen-merdeka",
+        "consequence": false
+      },
+      {
+        "span": "Dec 2021",
+        "action": "numbers.counter { value: 678.9, unit: 'metres high', lat: 3.14, lon: 101.7 }",
+        "caption": "The top is put on. Only one building in the world is taller.",
+        "source": "src-arup-merdeka",
+        "consequence": false
+      },
+      {
+        "span": "2023",
+        "action": "numbers.counter { value: 118, unit: 'floors', lat: 3.14, lon: 101.7 }",
+        "caption": "So many floors gave it a part of its name.",
+        "source": "src-fk-merdeka",
+        "consequence": true
+      }
+    ]
+  }
 }

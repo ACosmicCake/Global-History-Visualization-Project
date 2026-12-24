@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-susan-la-flesche-picotte",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "Pin is Walthill (place of death and later home), a proxy, not her birthplace on the Omaha Reservation. Coordinates from a GNIS-derived aggregator; Wikidata not fetchable. NLM and cfmedicine are one organisation; NPS is the second publisher.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -150,7 +150,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T21:10:38.212Z"
+  "published_at": "2026-10-22T21:10:38.212Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1865",
+        "action": "pulse { lat: 42.13, lon: -96.5, radius_km: 25, label: 'Omaha Reservation' }",
+        "caption": "Susan La Flesche is born on the reservation of the Omaha in Nebraska.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "1889",
+        "action": "marker.pin { at: [39.9526, -75.1652], label: 'Philadelphia' }",
+        "caption": "She finishes medical school. No American Indian woman has done this before.",
+        "source": "src-nlm",
+        "consequence": false
+      },
+      {
+        "span": "1890",
+        "action": "flow.arcs { from: [39.9526, -75.1652], to: [42.13, -96.5], labels: ['Back to her people'] }",
+        "caption": "She works as a doctor for the Omaha.",
+        "source": "src-cfm",
+        "consequence": false
+      },
+      {
+        "span": "1913",
+        "action": "marker.pin { at: [42.1483, -96.4884], label: 'Walthill' }",
+        "caption": "She opens a hospital on the reservation. Two years later she dies.",
+        "source": "src-nps",
+        "consequence": true
+      }
+    ]
+  }
 }

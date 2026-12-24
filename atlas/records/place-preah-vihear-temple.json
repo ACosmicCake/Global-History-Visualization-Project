@@ -1,7 +1,7 @@
 {
   "id": "place-preah-vihear-temple",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -106,7 +106,7 @@
   ],
   "reviewer_note": "Pin is UNESCO's listed coordinate (N14 23 27.028 E104 40 49.17) converted to decimal. Construction dates vary: UNESCO says first half of 11th c.; WorldAtlas says begun 9th c., main phases 1006-1050 and 1113-1150. Second source is a general web publisher.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:10:41.980Z",
   "changelog": [
     {
@@ -118,6 +118,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0850 CE",
+        "action": "marker.pin { at: [14.3908, 104.6803], label: 'A hermitage' }",
+        "caption": "High on a cliff holy men live in a hermitage.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1025",
+        "action": "pulse { lat: 14.39, lon: 104.68, radius_km: 10, label: 'Temple of Shiva' }",
+        "caption": "The Khmer kings build a temple for Shiva here.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "2008",
+        "action": "marker.pin { at: [14.3908, 104.6803], label: 'World Heritage' }",
+        "caption": "The temple, on the border of Cambodia and Thailand, becomes a World Heritage Site.",
+        "source": "src-unesco",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "place-india-gate",
@@ -198,7 +198,7 @@
   },
   "reviewer_note": "Shape block (no arch shape in the enum), hence no_mesh. Height 42 m is from the Delhi government page (also ThePrint); plan from the OSM outline tool (27.4 x 17.8 m, name India Gate, building=monument), a mapped outline that may exclude the surrounding base. Pin is the OSM way centre (Nominatim).",
   "author": "historian-agent:o-s98",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -209,7 +209,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T17:45:08.358Z"
+  "published_at": "2026-10-22T17:45:08.358Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1921",
+        "action": "marker.pin { at: [28.6129, 77.2295], label: 'New Delhi' }",
+        "caption": "The first stone of a great arch is laid.",
+        "source": "src-delhigov-indiagate",
+        "consequence": false
+      },
+      {
+        "span": "1931",
+        "action": "numbers.counter { value: 42, unit: 'metres high', lat: 28.61, lon: 77.23 }",
+        "caption": "Ten years later it is opened. Edwin Lutyens has designed it.",
+        "source": "src-theprint-indiagate",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 28.61, lon: 77.23, radius_km: 2, label: 'For the dead' }",
+        "caption": "It remembers Indian soldiers who died in the First World War.",
+        "source": "src-delhigov-indiagate",
+        "consequence": true
+      }
+    ]
+  }
 }

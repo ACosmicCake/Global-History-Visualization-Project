@@ -1,7 +1,7 @@
 {
   "id": "place-minaret-of-jam",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -152,7 +152,7 @@
   ],
   "reviewer_note": "Shape tower. ICOMOS: 65 m high from a 9 m diameter octagonal base, four tapering cylindrical shafts, fired brick; UNESCO repeats 65 m. 1194 is the inscription date reported by ICOMOS; the 1192 victory is ICOMOS's 'likely' reading. The 9 m is the octagonal base's diameter, not the shaft's.",
   "author": "historian-agent:m-10",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": {
     "footprint": {
       "description": "Octagonal base 9 m in diameter carrying four tapering cylindrical shafts, on the south bank of the Hari river. Taken from the ICOMOS evaluation; no survey polygon was opened.",
@@ -234,6 +234,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1192",
+        "action": "flow.arcs { from: [34.3964, 64.5158], to: [28.61, 77.2], labels: ['Victory at Delhi'] }",
+        "caption": "The Ghurids from the mountains of Afghanistan win a victory at Delhi.",
+        "source": "src-icomos-211",
+        "consequence": false
+      },
+      {
+        "span": "1194",
+        "action": "marker.pin { at: [34.3964, 64.5158], label: 'Minaret of Jam' }",
+        "caption": "In a deep valley Sultan Ghiyas ud-Din builds a tower. It probably recalls the victory.",
+        "source": "src-icomos-211",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 65, unit: 'metres high', lat: 34.4, lon: 64.52 }",
+        "caption": "It is covered with rich patterns of brick.",
+        "source": "src-unesco-211",
+        "consequence": true
+      }
+    ]
+  }
 }

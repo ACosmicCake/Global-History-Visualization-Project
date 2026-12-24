@@ -1,7 +1,7 @@
 {
   "id": "place-hassan-tower-rabat",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -220,7 +220,7 @@
   },
   "reviewer_note": "Shape tower, square (no diameter sourced). The base width rests on the French page only; the English page of the same publisher says 6.20 m, which cannot fit a 44 m tower, so treat 16.20 m as likely but unconfirmed by an independent page (an Archnet page was blocked). Start date conflicts: 1184 (UNESCO) versus about 1195 (History Hit). Phase 1199-1755 state altered is my label for the unfinished tower.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:27.597Z",
   "changelog": [
     {
@@ -232,6 +232,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1195",
+        "action": "marker.pin { at: [34.0241, -6.8227], label: 'Hassan Tower' }",
+        "caption": "In Rabat Yaqub al-Mansur begins a huge mosque with a tower.",
+        "source": "src-historyhit-hassan",
+        "consequence": false
+      },
+      {
+        "span": "1199",
+        "action": "pulse { lat: 34.02, lon: -6.82, radius_km: 5, label: 'The ruler dies' }",
+        "caption": "He dies, and the work stops.",
+        "source": "src-mwnf-hassan-en",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 44, unit: 'metres high', lat: 34.02, lon: -6.82 }",
+        "caption": "The tower was never finished. It still stands there.",
+        "source": "src-mwnf-hassan-en",
+        "consequence": true
+      }
+    ]
+  }
 }

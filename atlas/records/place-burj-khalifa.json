@@ -1,7 +1,7 @@
 {
   "id": "place-burj-khalifa",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Outline only, no model: no plan dimension (base, wing width, footprint) found on an opened page; the ICC page gives only a total floor area of 280,000 square metres. Height 828 m is on Guinness and the ICC page. Guinness is class reference. Skyscrapercenter, Emaar and burjkhalifa.ae pages were blocked (403).",
   "author": "historian-agent:m-11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:15:38.019Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "21 Sept 2004",
+        "action": "marker.pin { at: [25.197, 55.2741], label: 'Dubai' }",
+        "caption": "The building of a giant tower begins.",
+        "source": "src-guinness-burj",
+        "consequence": false
+      },
+      {
+        "span": "1 Oct 2009",
+        "action": "numbers.counter { value: 828, unit: 'metres high', lat: 25.2, lon: 55.27 }",
+        "caption": "From outside it is finished.",
+        "source": "src-guinness-burj",
+        "consequence": false
+      },
+      {
+        "span": "4 Jan 2010",
+        "action": "pulse { lat: 25.2, lon: 55.27, radius_km: 4, label: 'Opened' }",
+        "caption": "It opens. No building in the world is taller.",
+        "source": "src-guinness-burj",
+        "consequence": true
+      }
+    ]
+  }
 }

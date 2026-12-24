@@ -1,7 +1,7 @@
 {
   "id": "place-washington-monument",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -197,7 +197,7 @@
   },
   "reviewer_note": "Shape obelisk. Metre values are converted from the feet and inches printed on the pages (555 ft 5 1/8 in = 169.29 m; 55 ft 1½ in = 16.80 m); the 1884-85 height is a historical figure. The 152 ft pause figure is on both NPS and National Archives pages.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:26.107Z",
   "changelog": [
     {
@@ -209,6 +209,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "4 July 1848",
+        "action": "marker.pin { at: [38.8895, -77.0352], label: 'Washington' }",
+        "caption": "The first stone is laid.",
+        "source": "src-nps-timeline",
+        "consequence": false
+      },
+      {
+        "span": "1854",
+        "action": "numbers.counter { value: 46, unit: 'metres high, about', lat: 38.89, lon: -77.04 }",
+        "caption": "The work stops. For many years only a stump stands there.",
+        "source": "src-nps-timeline",
+        "consequence": false
+      },
+      {
+        "span": "6 Dec 1884",
+        "action": "numbers.counter { value: 169, unit: 'metres high, about', lat: 38.89, lon: -77.04 }",
+        "caption": "The top is set in place.",
+        "source": "src-nps-faq",
+        "consequence": true
+      }
+    ]
+  }
 }

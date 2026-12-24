@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-hildegard-of-bingen",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Pin is the former Rupertsberg convent site per OpenStreetMap; the opened pages name Rupertsberg but do not state a place of death. Birth place Bermersheim from the Society page only.",
   "author": "historian-agent:o-s81",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:47:58.535Z",
   "changelog": [
     {
@@ -136,6 +136,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1098",
+        "action": "marker.pin { at: [49.78, 8.1], label: 'Bermersheim' }",
+        "caption": "Hildegard is born in the west of Germany.",
+        "source": "src-hildegard-society",
+        "consequence": false
+      },
+      {
+        "span": "1142",
+        "action": "pulse { lat: 49.78, lon: 7.68, radius_km: 20, label: 'Scivias' }",
+        "caption": "She begins to write down her visions.",
+        "source": "src-hildegard-society",
+        "consequence": false
+      },
+      {
+        "span": "1150",
+        "action": "marker.pin { at: [49.9659, 7.8893], label: 'Rupertsberg' }",
+        "caption": "She founds a convent of her own, near Bingen on the Rhine.",
+        "source": "src-hildegard-society",
+        "consequence": false
+      },
+      {
+        "span": "1179",
+        "action": "pulse { lat: 49.97, lon: 7.89, radius_km: 20, label: 'Death' }",
+        "caption": "She dies in September 1179.",
+        "source": "src-wh-hildegard",
+        "consequence": true
+      }
+    ]
+  }
 }

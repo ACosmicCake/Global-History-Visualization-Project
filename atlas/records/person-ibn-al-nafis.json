@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-ibn-al-nafis",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Birth year differs (1210 vs 1213) and the PMC article notes that credit for the discovery has been debated. Link to Ibn Sina rests on his commentary being on the Canon, which the PMC article names as Sharh Tashrih al-Qanun.",
   "author": "historian-agent:o-s89",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:49:19.199Z",
   "changelog": [
     {
@@ -141,6 +141,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1230",
+        "action": "marker.pin { at: [33.511, 36.302], label: 'Damascus' }",
+        "caption": "Ibn al-Nafis learns medicine at the hospital of Damascus.",
+        "source": "src-muslimheritage-nafis",
+        "consequence": false
+      },
+      {
+        "span": "1236",
+        "action": "flow.arcs { from: [33.511, 36.302], to: [30.0444, 31.2357], labels: ['To Egypt'] }",
+        "caption": "He goes to Egypt and becomes chief of the physicians.",
+        "source": "src-muslimheritage-nafis",
+        "consequence": false
+      },
+      {
+        "span": "1242",
+        "action": "pulse { lat: 30.04, lon: 31.24, radius_km: 20, label: 'Blood through the lungs' }",
+        "caption": "He says that Galen was wrong. Blood does not pass through the wall of the heart. It flows through the lungs.",
+        "source": "src-pmc-nafis",
+        "consequence": false
+      },
+      {
+        "span": "1288",
+        "action": "marker.pin { at: [30.0444, 31.2357], label: 'Death in Cairo' }",
+        "caption": "He dies in Cairo. No older description of this path of the blood is known.",
+        "source": "src-pmc-nafis",
+        "consequence": true
+      }
+    ]
+  }
 }

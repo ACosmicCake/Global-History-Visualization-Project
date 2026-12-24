@@ -1,7 +1,7 @@
 {
   "id": "place-gur-e-amir-samarkand",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -119,7 +119,7 @@
   ],
   "reviewer_note": "No model: the only metric-adjacent figures on opened pages are from the UNH site citing Hoag (inner dome 74 ft, outer dome 108 ft, an octagon 29 ft across), which do not describe a coherent building size; the archnet and Leiden pages could not be opened. Shape would be domed_building. Dates: UNH 1400-1404; MIT gives (1404).",
   "author": "historian-agent:m-16",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:56:07.029Z",
   "changelog": [
     {
@@ -131,6 +131,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1403",
+        "action": "marker.pin { at: [39.6486, 66.9693], label: 'Samarkand' }",
+        "caption": "Timur’s grandson Muhammad Sultan has died in battle. Timur builds a tomb for him.",
+        "source": "src-unh-guri",
+        "consequence": false
+      },
+      {
+        "span": "1405",
+        "action": "pulse { lat: 39.65, lon: 66.97, radius_km: 3, label: 'Timur’s own grave' }",
+        "caption": "Later Timur himself is buried here, and other men of his family.",
+        "source": "src-mit-guri",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [39.6486, 66.9693], label: 'Blue dome' }",
+        "caption": "The dome has two shells. Outside it has ribs and coloured tiles.",
+        "source": "src-mit-guri",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-anna-komnene",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Pin is the birth city; neither opened source names her place of death. Both sources say the Alexiad was begun around 1137 and worked on into the 1140s; the summary omits this.",
   "author": "historian-agent:o-s115",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:32:58.659Z",
   "changelog": [
     {
@@ -136,6 +136,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1083",
+        "action": "marker.pin { at: [41.0064, 28.9759], label: 'Constantinople' }",
+        "caption": "Anna, daughter of Emperor Alexios, is born in the purple room of the palace.",
+        "source": "src-wh-anna",
+        "consequence": false
+      },
+      {
+        "span": "1118",
+        "action": "pulse { lat: 41.01, lon: 28.98, radius_km: 10, label: 'Her brother is emperor' }",
+        "caption": "Her father dies and her brother John takes the throne. Anna is sent to a convent.",
+        "source": "src-westport-anna",
+        "consequence": false
+      },
+      {
+        "span": "1148",
+        "action": "marker.pin { at: [41.0064, 28.9759], label: 'The Alexiad' }",
+        "caption": "Anna writes the history of her father’s reign.",
+        "source": "src-wh-anna",
+        "consequence": false
+      },
+      {
+        "span": "1153",
+        "action": "pulse { lat: 41.01, lon: 28.98, radius_km: 20, label: 'Death' }",
+        "caption": "She dies about this time. Her book is still read.",
+        "source": "src-wh-anna",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1838-florante-at-laura",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "work",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Least sure of the date and place. The 1838 date is traditional (PMLA) while the National Library gives circa 1838-1861; I could not open a page stating where it was first printed. The pin is a proxy at the municipality named for the poet, near his birthplace per the Bulacan government page.",
   "author": "historian-agent:o-s107",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:43:57.719Z",
   "changelog": [
     {
@@ -141,6 +141,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1838",
+        "action": "marker.pin { at: [14.8145, 120.9085], label: 'Balagtas' }",
+        "caption": "Francisco Balagtas writes a long love poem in Tagalog. The year comes from tradition.",
+        "source": "src-nlp-lit",
+        "consequence": false
+      },
+      {
+        "span": "1838",
+        "action": "pulse { lat: 14.7, lon: 120.95, radius_km: 60, label: 'His masterpiece' }",
+        "caption": "It is seen as his best work.",
+        "source": "src-bulacan",
+        "consequence": false
+      },
+      {
+        "span": "1861",
+        "action": "marker.pin { at: [14.8145, 120.9085], label: 'How old is it?' }",
+        "caption": "The National Library only says between 1838 and 1861.",
+        "source": "src-nlp-lit",
+        "consequence": true
+      }
+    ]
+  }
 }

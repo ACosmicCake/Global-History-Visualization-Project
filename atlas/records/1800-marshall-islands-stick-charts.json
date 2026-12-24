@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s104",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1800-marshall-islands-stick-charts",
   "kind": "work",
   "title": "Marshall Islands stick charts",
@@ -123,6 +123,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1800",
+        "action": "pulse { lat: 9.82, lon: 169.29, radius_km: 500, label: 'Reading the waves' }",
+        "caption": "In the Marshall Islands sailors know how waves bend around an island.",
+        "source": "src-penn-stick",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "marker.pin { at: [9.82, 169.29], label: 'Maps of sticks' }",
+        "caption": "To teach this, they tie thin sticks together.",
+        "source": "src-penn-stick",
+        "consequence": false
+      },
+      {
+        "span": "1880",
+        "action": "pulse { lat: 9.8, lon: 169.3, radius_km: 500, label: 'Two kinds' }",
+        "caption": "Some charts show real islands. Others show only how the waves behave.",
+        "source": "src-rmg-stick",
+        "consequence": true
+      }
+    ]
+  }
 }

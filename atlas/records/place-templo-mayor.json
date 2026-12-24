@@ -1,7 +1,7 @@
 {
   "id": "place-templo-mayor",
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -143,7 +143,7 @@
   ],
   "reviewer_note": "Least sure of the start date: opened pages date the Mexica settlement (c. 1325), not the first temple stage. The 1978 Coyolxauhqui discovery was read on the INAH museum page but is not entered in as_recorded.",
   "author": "historian-agent:o-s2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:29:32.942Z",
   "changelog": [
     {
@@ -160,6 +160,11 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "model": {
@@ -255,5 +260,40 @@
       }
     ],
     "emphasis_label": "enlarged for visibility"
+  },
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1325",
+        "action": "marker.pin { at: [19.435, -99.1312], label: 'Tenochtitlan' }",
+        "caption": "The Mexica found their city and build a temple in its middle.",
+        "source": "src-whe-tm",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "numbers.counter { value: 7, unit: 'building stages', lat: 19.44, lon: -99.13 }",
+        "caption": "Again and again they build a larger one over the old. It is for the gods Tlaloc and Huitzilopochtli.",
+        "source": "src-unesco412",
+        "consequence": false
+      },
+      {
+        "span": "1521",
+        "action": "pulse { lat: 19.44, lon: -99.13, radius_km: 5, label: 'Destroyed' }",
+        "caption": "In the war with the Spanish the temple is destroyed.",
+        "source": "src-inah",
+        "consequence": false
+      },
+      {
+        "span": "1978",
+        "action": "marker.pin { at: [19.435, -99.1312], label: 'Found again' }",
+        "caption": "In the 20th century it comes to light in the middle of Mexico City.",
+        "source": "src-inah",
+        "consequence": true
+      }
+    ]
   }
 }

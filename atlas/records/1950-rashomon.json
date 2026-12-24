@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1950-rashomon",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is a proxy: Venice (prize location), not the Japanese production site. Film year 1950 vs prize 1951.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:25:08.860Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1950",
+        "action": "marker.pin { at: [35.6895, 139.6917], label: 'Japan' }",
+        "caption": "Akira Kurosawa makes a film about a killing. Every witness tells a different story.",
+        "source": "src-bfi",
+        "consequence": false
+      },
+      {
+        "span": "1951",
+        "action": "marker.pin { at: [45.4371, 12.3327], label: 'Venice' }",
+        "caption": "The film wins the Golden Lion at the festival in Venice.",
+        "source": "src-biennale",
+        "consequence": false
+      },
+      {
+        "span": "1951",
+        "action": "pulse { lat: 45.44, lon: 12.33, radius_km: 900, label: 'Films from Japan' }",
+        "caption": "For the first time the West discovers Japanese cinema.",
+        "source": "src-biennale",
+        "consequence": true
+      }
+    ]
+  }
 }

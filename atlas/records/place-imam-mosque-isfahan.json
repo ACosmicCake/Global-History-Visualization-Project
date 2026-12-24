@@ -1,7 +1,7 @@
 {
   "id": "place-imam-mosque-isfahan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -183,7 +183,7 @@
   },
   "reviewer_note": "Shape domed_building. Least sure of: (1) the Imam/Shah alias is not stated on a page I opened; I treated the OSM-named Masjed-e Jame Abbasi at Isfahan as the same mosque, so verify. (2) Dome height 52 m (SAHC) vs 53 m (Studio MatrX); the 22.65 m is a structural span, not necessarily the outer diameter. SAHC is a university-network blog post (class reference); no overall plan size found.",
   "author": "historian-agent:m-11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:15:36.358Z",
   "changelog": [
     {
@@ -195,6 +195,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1611",
+        "action": "marker.pin { at: [32.6548, 51.6784], label: 'Isfahan' }",
+        "caption": "In Isfahan the building of a new royal mosque begins.",
+        "source": "src-sahc-shah",
+        "consequence": false
+      },
+      {
+        "span": "1629",
+        "action": "numbers.counter { value: 52, unit: 'metres, height of the dome', lat: 32.65, lon: 51.68 }",
+        "caption": "It is largely finished. The dome has two shells.",
+        "source": "src-matrx-shah",
+        "consequence": false
+      },
+      {
+        "span": "1979",
+        "action": "pulse { lat: 32.65, lon: 51.68, radius_km: 3, label: 'World Heritage' }",
+        "caption": "UNESCO puts it on the World Heritage List.",
+        "source": "src-matrx-shah",
+        "consequence": true
+      }
+    ]
+  }
 }

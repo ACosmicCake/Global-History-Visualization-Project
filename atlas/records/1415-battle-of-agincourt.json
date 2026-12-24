@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1415-battle-of-agincourt",
@@ -135,7 +135,7 @@
   ],
   "reviewer_note": "Pin is the Azincourt village centre from a gazetteer site (db-city), not the battlefield, whose exact site is debated. Musée de l'Armée says the armies faced each other on 24 Oct; battle on 25 Oct.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:26.878Z",
   "changelog": [
     {
@@ -147,6 +147,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "Sept 1415",
+        "action": "marker.pin { at: [49.507, 0.196], label: 'Harfleur' }",
+        "caption": "Henry V of England has besieged and taken Harfleur. His army is weak and tired.",
+        "source": "src-soton",
+        "consequence": false
+      },
+      {
+        "span": "Oct 1415",
+        "action": "flow.arcs { from: [49.507, 0.196], to: [50.95, 1.86], labels: ['Towards Calais'] }",
+        "caption": "He wants to reach Calais and sail home.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "25 Oct 1415",
+        "action": "marker.pin { at: [50.4632, 2.1284], label: 'Azincourt' }",
+        "caption": "A French army blocks the way. The two sides fight near a small village.",
+        "source": "src-armee",
+        "consequence": false
+      },
+      {
+        "span": "25 Oct 1415",
+        "action": "pulse { lat: 50.46, lon: 2.13, radius_km: 5, label: 'The English win' }",
+        "caption": "The English win. Many times more French than English have died.",
+        "source": "src-soton",
+        "consequence": true
+      }
+    ]
+  }
 }

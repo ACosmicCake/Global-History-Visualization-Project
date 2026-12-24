@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s15",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1150-jin-dynasty-frontier-trenches",
   "kind": "place",
   "title": "Jin dynasty frontier trenches (Jin jiehao)",
@@ -133,6 +133,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1123",
+        "action": "marker.pin { at: [43.2474, 117.5336], label: 'Inner Mongolia' }",
+        "caption": "The Jin dynasty begins to dig deep ditches and pile up walls of earth.",
+        "source": "src-gt-jin",
+        "consequence": false
+      },
+      {
+        "span": "1160",
+        "action": "flow.arcs { from: [47.5, 106], to: [43.2474, 117.5336], labels: ['Horsemen of the steppe'] }",
+        "caption": "They are meant to slow down riders from the steppe.",
+        "source": "src-cd-jin",
+        "consequence": false
+      },
+      {
+        "span": "1198",
+        "action": "route.draw { points: [48.5, 124.0, 43.2474, 117.5336, 41.5, 111.0], labels: ['Heilongjiang', 'Chifeng', 'Inner Mongolia'] }",
+        "caption": "The line is complete. It runs right across the north.",
+        "source": "src-gt-jin",
+        "consequence": false
+      },
+      {
+        "span": "1211",
+        "action": "flow.arcs { from: [47.5, 106], to: [40, 116.4], labels: ['The Mongols'] }",
+        "caption": "It does not stop the Mongols.",
+        "source": "src-gt-jin",
+        "consequence": true
+      }
+    ]
+  }
 }

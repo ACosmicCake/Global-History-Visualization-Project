@@ -1,7 +1,7 @@
 {
   "id": "place-cn-tower",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Outline only, no model: no plan dimension on a page I could read. A Canadian Journal of Civil Engineering paper said to give a 54 m base diameter was blocked (ResearchGate 403), so it could not be opened or spot-checked. Height 553.33 m is on the Canadian Encyclopedia and EIC pages.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:26.455Z",
   "changelog": [
     {
@@ -132,6 +132,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "6 Feb 1973",
+        "action": "marker.pin { at: [43.6428, -79.3871], label: 'Toronto' }",
+        "caption": "The building of a very tall tower begins.",
+        "source": "src-tce-cn",
+        "consequence": false
+      },
+      {
+        "span": "26 June 1976",
+        "action": "numbers.counter { value: 553.33, unit: 'metres high', lat: 43.64, lon: -79.39 }",
+        "caption": "It is opened to visitors.",
+        "source": "src-tce-cn",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 43.64, lon: -79.39, radius_km: 40, label: 'Radio and a view' }",
+        "caption": "It sends out radio and television, and people enjoy the view.",
+        "source": "src-eic-cn",
+        "consequence": true
+      }
+    ]
+  }
 }

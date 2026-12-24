@@ -1,7 +1,7 @@
 {
   "id": "place-tokyo-skytree",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -182,7 +182,7 @@
   ],
   "reviewer_note": "Shape tower; the base is triangular, noted in the footprint. Official page gives no construction dates, so phases rest on Nippon.com (project start 2006, so the construction phase starts at the project start, not ground-breaking).",
   "author": "historian-agent:m-23",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:53:39.341Z",
   "changelog": [
     {
@@ -194,6 +194,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2006",
+        "action": "marker.pin { at: [35.7101, 139.8107], label: 'Tokyo' }",
+        "caption": "A new television tower is planned.",
+        "source": "src-skytree-official",
+        "consequence": false
+      },
+      {
+        "span": "29 Feb 2012",
+        "action": "numbers.counter { value: 634, unit: 'metres high', lat: 35.71, lon: 139.81 }",
+        "caption": "It is finished. It is said to be the tallest tower of this kind in the world.",
+        "source": "src-skytree-official",
+        "consequence": false
+      },
+      {
+        "span": "22 May 2012",
+        "action": "pulse { lat: 35.71, lon: 139.81, radius_km: 4, label: 'Open' }",
+        "caption": "Visitors can go up.",
+        "source": "src-nippon-skytree",
+        "consequence": true
+      }
+    ]
+  }
 }

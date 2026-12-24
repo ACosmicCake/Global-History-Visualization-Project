@@ -1,7 +1,7 @@
 {
   "id": "2015-16-zika-virus-epidemic",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -98,7 +98,7 @@
   ],
   "reviewer_note": "The sources do not give an explicit start or end date for the epidemic; the 2015 start and 2016 end follow the Wikidata lead and the February 2016 declaration. The sources give the PHEIC date as 1 February 2016 (WHO) and 2 February 2016 (review article). The causal link to microcephaly was described as strongly suspected, not proven. (Drafted by the Wikipedia pipeline from who.int, U.S. National Library of Medicine; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:52:31.316Z",
   "changelog": [
     {
@@ -110,6 +110,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "2015",
+        "action": "pulse { lat: -10, lon: -45, radius_km: 1200, label: 'Brazil' }",
+        "caption": "A virus carried by mosquitoes spreads quickly in Brazil.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "Jan 2016",
+        "action": "region.fill { lat: 5, lon: -68, radius_km: 2600, label: 'Latin America' }",
+        "caption": "It reaches much of Latin America and the Caribbean. Some babies are born with very small heads.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1 Feb 2016",
+        "action": "marker.pin { at: [46.2329, 6.1343], label: 'Geneva' }",
+        "caption": "The World Health Organization declares an emergency for the whole world.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

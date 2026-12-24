@@ -1,7 +1,7 @@
 {
   "id": "place-gateway-arch",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -186,7 +186,7 @@
   },
   "reviewer_note": "Shape block (no arch shape in the enum), span used as the plan as instructed. 630 ft = 192.02 m, converted from the feet on the pages. The 28 October 1965 completion day is not used.",
   "author": "historian-agent:m-22",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T15:54:26.824Z",
   "changelog": [
     {
@@ -198,6 +198,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "12 Feb 1963",
+        "action": "marker.pin { at: [38.6246, -90.185], label: 'St. Louis' }",
+        "caption": "On the Mississippi the building of a giant arch begins.",
+        "source": "src-fhwa-arch",
+        "consequence": false
+      },
+      {
+        "span": "1965",
+        "action": "numbers.counter { value: 192, unit: 'metres high, about', lat: 38.62, lon: -90.18 }",
+        "caption": "It is finished. The arch is exactly as wide as it is high.",
+        "source": "src-nps-arch",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 38.62, lon: -90.18, radius_km: 3, label: 'Sign of the city' }",
+        "caption": "It still stands by the river.",
+        "source": "src-nps-arch",
+        "consequence": true
+      }
+    ]
+  }
 }

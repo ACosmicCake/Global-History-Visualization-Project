@@ -1,7 +1,7 @@
 {
   "id": "place-ismail-samani-mausoleum",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "No model: a height appears only on travel pages (14 m base plus 9 m dome vs about 15 m total), not on an authoritative page. Plan: 10.8 m cube (uzbek-travel.com, not cited) vs just under 10 m (Centralasia) vs about 10 m (AAM). The OSM outline (way/187016871, 11.2 x 10.5 m) is mapped but was not used without a height. Patron conflicts: his own tomb vs built by Ismail for his father.",
   "author": "historian-agent:m-25",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -150,7 +150,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T16:51:07.202Z"
+  "published_at": "2026-10-22T16:51:07.202Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "0892 CE",
+        "action": "marker.pin { at: [39.777, 64.4006], label: 'Bukhara' }",
+        "caption": "Ismail of the Samanid family rules in Bukhara.",
+        "source": "src-aam-samani",
+        "consequence": false
+      },
+      {
+        "span": "0905 CE",
+        "action": "numbers.counter { value: 10, unit: 'metres on each side, about', lat: 39.78, lon: 64.4 }",
+        "caption": "A small tomb is built, almost a cube, with a dome on top.",
+        "source": "src-challenger-samani",
+        "consequence": false
+      },
+      {
+        "span": "0943 CE",
+        "action": "pulse { lat: 39.78, lon: 64.4, radius_km: 5, label: 'Brick as ornament' }",
+        "caption": "It may be his own tomb or his father’s. It is made of baked brick.",
+        "source": "src-centralasia-samani",
+        "consequence": true
+      }
+    ]
+  }
 }

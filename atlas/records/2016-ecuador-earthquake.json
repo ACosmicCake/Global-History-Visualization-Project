@@ -1,7 +1,7 @@
 {
   "id": "2016-ecuador-earthquake",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -99,7 +99,7 @@
   ],
   "reviewer_note": "The ISC lists origin time as 23:58:34 (presumably UTC) on 16 April, while NBC reports local time just before 7 p.m. Death toll of 272 is an early figure from 17 April and may have risen. The ISC source is a bibliography listing, so it supports only the date, location and magnitude. (Drafted by the Wikipedia pipeline from isc.ac.uk, nbcnews.com; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:51.046Z",
   "changelog": [
     {
@@ -111,6 +111,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "16 April 2016",
+        "action": "marker.pin { at: [0.371, -79.94], label: 'Magnitude 7.8' }",
+        "caption": "A strong earthquake hits the coast of Ecuador.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "16 April 2016",
+        "action": "pulse { lat: 0, lon: -80, radius_km: 150, label: 'Towns in ruins' }",
+        "caption": "Whole towns are destroyed. Six provinces are in a state of emergency.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "17 April 2016",
+        "action": "numbers.counter { value: 272, unit: 'dead counted after one day', lat: 0, lon: -80 }",
+        "caption": "More than 2,500 people are injured. The number of dead goes on rising.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

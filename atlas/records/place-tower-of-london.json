@@ -1,7 +1,7 @@
 {
   "id": "place-tower-of-london",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Sources differ on dating: Wikipedia says founded toward end of 1066 and the White Tower built in 1078; UNESCO says the White Tower was built in 1066. Used 1066 as the founding year. (Drafted by the Wikipedia pipeline from Wikipedia, UNESCO; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T00:36:36.379Z",
   "changelog": [
     {
@@ -113,6 +113,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1066",
+        "action": "flow.arcs { from: [49.18, -0.37], to: [51.5082, -0.0762], labels: ['Norman Conquest'] }",
+        "caption": "The Normans have conquered England. In London they begin a castle by the river.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "1100",
+        "action": "marker.pin { at: [51.5082, -0.0762], label: 'White Tower' }",
+        "caption": "The White Tower shows everybody who is in power now.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "pulse { lat: 51.51, lon: -0.08, radius_km: 5, label: 'Palace and prison' }",
+        "caption": "Later it is a palace, a prison, a store for weapons and a treasury.",
+        "source": "src-wp",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [51.5082, -0.0762], label: 'Crown Jewels' }",
+        "caption": "Today visitors come to see the Crown Jewels.",
+        "source": "src-wp",
+        "consequence": true
+      }
+    ]
+  }
 }

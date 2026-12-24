@@ -1,7 +1,7 @@
 {
   "id": "place-sydney-harbour-bridge",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -215,7 +215,7 @@
   },
   "reviewer_note": "Linear model (shape wall as the nearest path form). Length 1,163 m is the Engineers Australia figure with approaches; ASCE says '2 3/4 miles' for the bridge and approaches, a different total. Heights are to the arch top above water. Pin is the OSM relation centre, which agrees with ASCE's DMS coordinates.",
   "author": "historian-agent:m-12",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -226,7 +226,40 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T11:46:34.266Z"
+  "published_at": "2026-10-22T11:46:34.266Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "March 1924",
+        "action": "marker.pin { at: [-33.8521, 151.2108], label: 'Sydney Harbour' }",
+        "caption": "The contract for a giant steel bridge is signed.",
+        "source": "src-engaust-shb",
+        "consequence": false
+      },
+      {
+        "span": "19 March 1932",
+        "action": "numbers.counter { value: 503, unit: 'metres, span of the arch', lat: -33.85, lon: 151.21 }",
+        "caption": "The bridge is opened. It joins the two sides of the harbour.",
+        "source": "src-asce-shb",
+        "consequence": false
+      },
+      {
+        "span": "2020",
+        "action": "numbers.counter { value: 134.5, unit: 'metres above the water', lat: -33.85, lon: 151.21 }",
+        "caption": "So high is the top of the arch.",
+        "source": "src-engaust-shb",
+        "consequence": true
+      }
+    ]
+  }
 }

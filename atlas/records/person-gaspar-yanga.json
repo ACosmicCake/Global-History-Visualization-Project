@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-gaspar-yanga",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Contested: the treaty year (1618 versus 1631) and details of the story differ across the two popular-press sources; neither is an archive. Link to the Haitian Revolution is thematic only. Pin is the modern town, not the original palenque. enslaved.org returned 503, so a stronger source was not opened.",
   "author": "historian-agent:o-s68",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T12:47:03.130Z",
   "changelog": [
     {
@@ -140,6 +140,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1570",
+        "action": "flow.arcs { from: [19.19, -96.13], to: [18.8314, -96.7993], labels: ['Into the mountains'] }",
+        "caption": "Enslaved Africans flee from the area of Veracruz into the mountains. Yanga is their leader.",
+        "source": "src-jstor-yanga",
+        "consequence": false
+      },
+      {
+        "span": "1609",
+        "action": "pulse { lat: 18.83, lon: -96.8, radius_km: 25, label: 'The Spanish attack' }",
+        "caption": "A Spanish force is sent against them. It cannot defeat them.",
+        "source": "src-jstor-yanga",
+        "consequence": false
+      },
+      {
+        "span": "1618",
+        "action": "marker.pin { at: [18.8314, -96.7993], label: 'A free town' }",
+        "caption": "They get the right to govern themselves. In return they must not take in other people who flee.",
+        "source": "src-md-yanga",
+        "consequence": true
+      }
+    ]
+  }
 }

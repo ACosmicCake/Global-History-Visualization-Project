@@ -1,7 +1,7 @@
 {
   "id": "2007-peru-earthquake",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -99,7 +99,7 @@
   ],
   "reviewer_note": "Epicentre coordinates differ between sources (ISC 13.41S 76.67W; USGS 13.353S 76.510W). The death toll is an early USGS figure (at least 400) and may have been revised later. Magnitude is 8.0 in both sources, though one cited paper title says 7.9. (Drafted by the Wikipedia pipeline from isc.ac.uk, earthquake.usgs.gov; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:50.498Z",
   "changelog": [
     {
@@ -111,6 +111,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "15 Aug 2007",
+        "action": "marker.pin { at: [-13.353, -76.51], label: 'Magnitude 8.0' }",
+        "caption": "Off Peru one plate of the Earth pushes under another. The ground shakes hard.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "15 Aug 2007",
+        "action": "sites.show { at: [-13.71, -76.2, -13.41, -76.13, -14.07, -75.73], labels: ['Pisco', 'Chincha Alta', 'Ica'] }",
+        "caption": "Three towns suffer great damage.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "16 Aug 2007",
+        "action": "numbers.counter { value: 400, unit: 'people killed, at least', lat: -13.5, lon: -76.2 }",
+        "caption": "First reports also speak of 1,500 injured.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }
