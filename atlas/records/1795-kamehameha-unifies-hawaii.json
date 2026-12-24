@@ -1,7 +1,7 @@
 {
   "id": "1795-kamehameha-unifies-hawaii",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "No opened page dates the Nuʻuanu fight to a day. The pin is the Pali Lookout (OSM); landings were at Waiʻalae and Waikīkī. Casualty figures (800 over the cliffs, per GoHawaii and Huapala) are omitted. Kauaʻi stayed independent until 1810 per EBSCO, so the full unification came later.",
   "author": "historian-agent:o-s76",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T14:19:17.654Z",
   "changelog": [
     {
@@ -143,6 +143,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1795",
+        "action": "flow.arcs { from: [20.0, -155.7], to: [20.8, -156.33, 21.13, -157.0], labels: ['Maui', 'Molokaʻi'] }",
+        "caption": "Kamehameha, chief of the island of Hawaiʻi, takes Maui and Molokaʻi.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1795",
+        "action": "marker.pin { at: [21.27, -157.82], label: 'Waikīkī' }",
+        "caption": "His men land on Oʻahu.",
+        "source": "src-huapala",
+        "consequence": false
+      },
+      {
+        "span": "1795",
+        "action": "marker.pin { at: [21.3667, -157.7932], label: 'Nuʻuanu Pali' }",
+        "caption": "In the battle of Nuʻuanu the defenders are driven over the cliffs.",
+        "source": "src-gohawaii",
+        "consequence": false
+      },
+      {
+        "span": "1795",
+        "action": "region.fill { lat: 20.6, lon: -156.8, radius_km: 260, label: 'One king' }",
+        "caption": "He now holds all the islands but Kauaʻi.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

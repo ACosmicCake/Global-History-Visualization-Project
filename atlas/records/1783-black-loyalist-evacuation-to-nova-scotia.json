@@ -1,7 +1,7 @@
 {
   "id": "1783-black-loyalist-evacuation-to-nova-scotia",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -150,7 +150,7 @@
   ],
   "reviewer_note": "Merged duplicate id 1783-book-of-negroes-evacuation. Least sure: start date (26 vs 23 April) and the total (about 3,000 per the Book; other scholars estimate more left New York).",
   "author": "historian-agent:o-s32",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:44:23.446Z",
   "changelog": [
     {
@@ -162,6 +162,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1783-04",
+        "action": "marker.pin { at: [40.7128, -74.0061], label: 'New York' }",
+        "caption": "The British leave New York. They write down the Black people who sail with them in the Book of Negroes.",
+        "source": "src-gotham",
+        "consequence": false
+      },
+      {
+        "span": "1783",
+        "action": "chart.bars { labels: ['Men', 'Women', 'Children'], values: [1336, 914, 750], unit: 'people', lat: 40.71, lon: -74.0 }",
+        "caption": "About 3,000 names stand in the book.",
+        "source": "src-wythe",
+        "consequence": false
+      },
+      {
+        "span": "1783-11",
+        "action": "flow.arcs { from: [40.71, -74.0], to: [43.76, -65.32, 18, -77, 51.5, -0.13], labels: ['Nova Scotia', 'West Indies', 'London'] }",
+        "caption": "Most go to Nova Scotia and found places such as Birchtown.",
+        "source": "src-cdnenc",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1641-dejima-trading-post",
@@ -134,7 +134,7 @@
   ],
   "reviewer_note": "Least sure of the end date (sources say 1854 and 1859); the 1641 move is consistent across the three pages.",
   "author": "historian-agent:o-s93",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:15:37.900Z",
   "changelog": [
     {
@@ -146,6 +146,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1636",
+        "action": "marker.pin { at: [32.7435, 129.873], label: 'Dejima' }",
+        "caption": "In the bay of Nagasaki an island in the shape of a fan is built for Portuguese traders.",
+        "source": "src-japanexp-dejima",
+        "consequence": false
+      },
+      {
+        "span": "1641",
+        "action": "flow.arcs { from: [33.37, 129.55], to: [32.7435, 129.873], labels: ['The Dutch move from Hirado'] }",
+        "caption": "The Dutch are moved to the island and closely watched.",
+        "source": "src-exarc-dejima",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "flow.arcs { from: [52.37, 4.9], to: [32.7435, 129.873], labels: ['One door to the West'] }",
+        "caption": "For two centuries Japan trades with western countries only here.",
+        "source": "src-gltjp-dejima",
+        "consequence": false
+      },
+      {
+        "span": "1859",
+        "action": "marker.pin { at: [32.7435, 129.873], label: 'The end' }",
+        "caption": "The trading post closes in 1859.",
+        "source": "src-gltjp-dejima",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "person-herbert-kitchener",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -122,7 +122,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-03: summary confirmed against the National Army Museum page. Only the date of death is on the Hansard page, which is a people index, so the museum is the only source for the career. Pin is Omdurman (GeoNames), the site of his 1898 victory, a proxy for a life that spanned several countries.",
   "author": "historian-agent:haiku-f",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-03T18:21:07.532Z",
   "changelog": [
     {
@@ -134,6 +134,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1892",
+        "action": "marker.pin { at: [30.05, 31.24], label: 'Cairo' }",
+        "caption": "Herbert Kitchener, an officer of the engineers, becomes commander of the Egyptian army.",
+        "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1898",
+        "action": "flow.arcs { from: [30.05, 31.24], to: [15.645, 32.478], labels: ['Up the Nile'] }",
+        "caption": "At Omdurman he defeats the army of the Mahdists.",
+        "source": "src-nam",
+        "consequence": false
+      },
+      {
+        "span": "1914-08",
+        "action": "marker.pin { at: [51.504, -0.126], label: 'London' }",
+        "caption": "The First World War begins. He becomes Secretary of State for War.",
+        "source": "src-hansard",
+        "consequence": false
+      },
+      {
+        "span": "1916-06-05",
+        "action": "marker.pin { at: [59.12, -3.4], label: 'HMS Hampshire' }",
+        "caption": "On the way to Russia his ship hits a mine off Orkney. He drowns.",
+        "source": "src-nam",
+        "consequence": true
+      }
+    ]
+  }
 }

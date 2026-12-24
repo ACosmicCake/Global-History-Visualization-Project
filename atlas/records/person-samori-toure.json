@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-samori-toure",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Birth only 'around 1830'; pin is a proxy at Kankan (birthplace is a village southeast of it). Second publisher CountryReports.org is a general reference site.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -131,7 +131,47 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-10-22T21:47:13.574Z"
+  "published_at": "2026-10-22T21:47:13.574Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1880",
+        "action": "region.fill { lat: 10, lon: -9, radius_km: 300, label: 'Wassoulou' }",
+        "caption": "Samori Toure builds an empire near the upper Niger. Its capital is Bissandugu.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1890",
+        "action": "flow.arcs { from: [14.45, -11.44], to: [10.39, -9.31], labels: ['The French advance'] }",
+        "caption": "For years he resists the French.",
+        "source": "src-countryreports",
+        "consequence": false
+      },
+      {
+        "span": "1898-09",
+        "action": "pulse { lat: 8, lon: -7.5, radius_km: 150, label: 'Captured' }",
+        "caption": "The French take him prisoner and send him into exile.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1900-06-02",
+        "action": "pulse { lat: 10.39, lon: -9.31, radius_km: 300, label: 'Dead in exile' }",
+        "caption": "He dies in exile on 2 June 1900.",
+        "source": "src-ebsco",
+        "consequence": true
+      }
+    ]
+  }
 }

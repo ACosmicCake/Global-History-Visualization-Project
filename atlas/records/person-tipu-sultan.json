@@ -1,7 +1,7 @@
 {
   "id": "person-tipu-sultan",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -114,7 +114,7 @@
   "reviewer_note": "Historiography of Tipu is contested; this outline stays descriptive and records only dates, the wars and the tiger emblem as stated by EBSCO and the V&A, with no assessment of his rule. Birth year is 1749 or 1753 in EBSCO (start year uses 1749). The pin is his capital and place of death (Seringapatam), not his birthplace, which was not found on opened pages. The V&A says the ruler was killed as the army swept into the city in 1799.",
   "audience_note": null,
   "author": "historian-agent:o-s106",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T18:36:14.514Z",
   "changelog": [
     {
@@ -126,6 +126,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1782",
+        "action": "region.fill { lat: 12.8, lon: 76.5, radius_km: 250, label: 'Mysore' }",
+        "caption": "Tipu Sultan follows his father Haydar Ali as ruler of Mysore. The tiger is the sign of his court.",
+        "source": "src-vam-tiger",
+        "consequence": false
+      },
+      {
+        "span": "1790",
+        "action": "flow.arcs { from: [13.08, 80.27], to: [12.418, 76.695], labels: ['The East India Company'] }",
+        "caption": "He fights the East India Company in the Mysore Wars.",
+        "source": "src-ebsco-mysore",
+        "consequence": false
+      },
+      {
+        "span": "1799-05-04",
+        "action": "marker.pin { at: [12.4181, 76.6947], label: 'Seringapatam' }",
+        "caption": "British troops storm his capital. Tipu falls.",
+        "source": "src-ebsco-mysore",
+        "consequence": true
+      }
+    ]
+  }
 }

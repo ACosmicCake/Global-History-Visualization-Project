@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1790-peking-opera",
@@ -139,7 +139,7 @@
   ],
   "reviewer_note": "1790 is a traditional origin date; sources stress gradual formation through the 19th century. Pin is the Beijing city point (UN capital-city coordinate, a proxy).",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:10:31.675Z",
   "changelog": [
     {
@@ -151,6 +151,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1790",
+        "action": "flow.arcs { from: [30.5, 117.05], to: [39.925, 116.327], labels: ['Opera troupes from Anhui'] }",
+        "caption": "Troupes from Anhui come to Beijing for the 80th birthday of the Qianlong Emperor.",
+        "source": "src-scio",
+        "consequence": false
+      },
+      {
+        "span": "1820",
+        "action": "marker.pin { at: [39.9248, 116.3267], label: 'Beijing' }",
+        "caption": "In the capital their music mixes with other styles.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "1845",
+        "action": "pulse { lat: 39.92, lon: 116.33, radius_km: 300, label: 'Peking opera' }",
+        "caption": "By about 1845 the new form is complete.",
+        "source": "src-scio",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "place-los-angeles",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Both sources give 1781; only the City page gives the day. The City page names the Chumash and Tongva as earlier inhabitants and the NPS the village of Yangna. The pin is the modern city, not the original plaza. Why the city rose (oil, film, ports) is not sourced here and is left out.",
   "author": "historian-agent:essentials-f2",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:43.152Z",
   "changelog": [
     {
@@ -113,6 +113,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1781-09-04",
+        "action": "flow.arcs { from: [27, -109.5], to: [34.054, -118.243], labels: ['44 settlers'] }",
+        "caption": "Settlers from the north of Mexico found a town. They have Native American, African and European ancestors.",
+        "source": "src-city",
+        "consequence": false
+      },
+      {
+        "span": "1781",
+        "action": "marker.pin { at: [34.0537, -118.2428], label: 'Yangna' }",
+        "caption": "It stands by Yangna, a village of the Gabrieleno.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "1800",
+        "action": "numbers.counter { value: 315, unit: 'people', lat: 34.05, lon: -118.24 }",
+        "caption": "After nearly twenty years it is still a village.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 34.05, lon: -118.24, radius_km: 60, label: 'A giant city' }",
+        "caption": "Under Spain, Mexico and the United States it grows into one of the largest cities of the world.",
+        "source": "src-city",
+        "consequence": true
+      }
+    ]
+  }
 }

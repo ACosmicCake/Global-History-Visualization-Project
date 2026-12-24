@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "person-kate-sheppard",
@@ -126,7 +126,7 @@
   ],
   "reviewer_note": "Birth day is hedged (\"probably\") by Christchurch City Libraries; Canterbury Museum gives only March 1847. Britannica-type sources elsewhere differ on 1847 vs 1848; not opened. Pin is Christchurch, her home.",
   "author": "historian-agent:o-s96",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:44.440Z",
   "changelog": [
     {
@@ -138,6 +138,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "1847",
+        "action": "flow.arcs { from: [53.41, -2.98], to: [-43.531, 172.636], labels: ['Liverpool to Christchurch'] }",
+        "caption": "Kate Sheppard is born in Liverpool. Later she settles in New Zealand.",
+        "source": "src-ccl",
+        "consequence": false
+      },
+      {
+        "span": "1893",
+        "action": "numbers.counter { value: 32000, unit: 'signatures, nearly', lat: -43.53, lon: 172.64 }",
+        "caption": "She leads the campaign for the vote for women. Her last petition is enormous.",
+        "source": "src-canterbury",
+        "consequence": false
+      },
+      {
+        "span": "1893-09-19",
+        "action": "region.fill { lat: -41.5, lon: 173.5, radius_km: 600, label: 'Votes for women' }",
+        "caption": "The new law is passed. Women in New Zealand may vote.",
+        "source": "src-ccl",
+        "consequence": true
+      }
+    ]
+  }
 }

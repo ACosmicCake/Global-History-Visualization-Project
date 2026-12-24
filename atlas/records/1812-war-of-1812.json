@@ -1,7 +1,7 @@
 {
   "id": "1812-war-of-1812",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,7 +101,7 @@
   ],
   "reviewer_note": "Britannica gives end as 17 February 1815 (ratifications exchanged), while Wikidata lead says 18 February 1815; I used Britannica. The Cleveland source dates the Treaty of Ghent to 24 Dec. 1814, Britannica says only December 1814. Britannica text is truncated. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, case.edu; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:35:36.874Z",
   "changelog": [
     {
@@ -113,6 +113,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1812-06-18",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [51.51, -0.13], labels: ['War on Britain'] }",
+        "caption": "The United States goes to war with Britain over its rights at sea.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1813",
+        "action": "region.fill { lat: 43, lon: -81, radius_km: 450, label: 'The Great Lakes' }",
+        "caption": "Most of the fighting is around the Great Lakes, on the border with Canada.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1814-12-24",
+        "action": "marker.pin { at: [51.05, 3.72], label: 'Ghent' }",
+        "caption": "A peace is signed in Ghent. Neither side gives up much.",
+        "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1815-02-17",
+        "action": "pulse { lat: 33, lon: -86.5, radius_km: 400, label: 'The Creek lose' }",
+        "caption": "The Creek have been defeated and Britain leaves. The way is open for the United States to expand.",
+        "source": "src-ref2",
+        "consequence": true
+      }
+    ]
+  }
 }

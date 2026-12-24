@@ -1,7 +1,7 @@
 {
   "id": "1780-tupac-amaru-ii-rebellion",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is Tinta; the march on Cusco and later battles lie outside it. The rebellion label 1780-1781 follows the target title while sources extend the wider revolt to 1783.",
   "author": "historian-agent:o-s4",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:40:34.797Z",
   "changelog": [
     {
@@ -126,6 +126,46 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1780-11-04",
+        "action": "marker.pin { at: [-14.1444, -71.4056], label: 'Tinta' }",
+        "caption": "Túpac Amaru, who claims descent from the last Inca, seizes the Spanish governor of Tinta.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1781",
+        "action": "region.fill { lat: -15, lon: -70.5, radius_km: 400, label: 'Revolt in the Andes' }",
+        "caption": "A great revolt against Spanish rule spreads.",
+        "source": "src-harvard",
+        "consequence": false
+      },
+      {
+        "span": "1781-05-18",
+        "action": "marker.pin { at: [-13.5167, -71.9788], label: 'Cuzco' }",
+        "caption": "He is executed in Cuzco.",
+        "source": "src-encyc",
+        "consequence": false
+      },
+      {
+        "span": "1783",
+        "action": "pulse { lat: -15, lon: -70.5, radius_km: 500, label: 'The revolt goes on' }",
+        "caption": "Others fight on until about 1783.",
+        "source": "src-harvard",
+        "consequence": true
+      }
+    ]
+  }
 }
