@@ -4,6 +4,7 @@
 export const DEFAULT_T = -499;
 export const state = {
   level: 4,
+  span: 12026, // years on the clock's ruler; set from the scale at start (main.js)
   t: DEFAULT_T,
   fossils: true,
   plateEdges: false,

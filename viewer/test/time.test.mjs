@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { state } from '../app/state.js';
 import * as time from '../app/time.js';
 
-const fresh = { level: 4, t: -500, whole: false, autoWhole: false, alt: 2.4, pins: [], off: new Set(), impOff: new Set(), paleoMa: null };
+const fresh = { level: 4, span: 12026, t: -500, whole: false, autoWhole: false, alt: 2.4, pins: [], off: new Set(), impOff: new Set(), paleoMa: null };
 beforeEach(() => Object.assign(state, structuredClone({ ...fresh, off: [], impOff: [] }), { off: new Set(), impOff: new Set() }));
 
 test('fmtYear: deep time in Ga, Ma and ka', () => {
@@ -38,27 +38,30 @@ test('fmtSpan', () => {
   assert.equal(time.fmtSpan(1234), '1,200 years');
 });
 
-test('range: each scale runs to today; One year is the year of the date', () => {
-  assert.deepEqual(time.range(0), { from: -4.54e9, to: time.NOW });
-  assert.deepEqual(time.range(5), { from: 1500, to: time.NOW });
-  state.t = 1945.4;
-  assert.deepEqual(time.range(6), { from: 1945, to: 1946 });
+test('range: the ruler is centred on the date, kept between the Earth forming and today; One year is the year of the date', () => {
+  state.span = 12026; state.t = -5000;
+  assert.deepEqual(time.range(), { from: -11013, to: 1013 });
+  state.t = 2000;
+  assert.deepEqual(time.range(), { from: time.NOW - 12026, to: time.NOW });
+  state.span = time.MAX_SPAN * 3; state.t = -2e9;
+  assert.deepEqual(time.range(), { from: time.EARTH, to: time.NOW });
+  state.level = 6; state.t = 1945.4;
+  assert.deepEqual(time.range(), { from: 1945, to: 1946 });
 });
 
-test('windowNow: narrows toward the present, never past 3.5% of the scale', () => {
-  state.level = 4; state.t = -500;
-  const w = time.windowNow(), half = (w.to - w.from) / 2;
-  assert.ok(Math.abs(half - (time.NOW + 500) * 0.12) < 1e-9);
-  state.t = 1945;
-  assert.ok(Math.abs((time.windowNow().to - time.windowNow().from) / 2 - Math.max(8, (time.NOW - 1945) * 0.12)) < 1e-9);
-  state.level = 0; state.t = -2.5e9;
-  const deep = time.windowNow();
-  assert.ok(Math.abs((deep.to - deep.from) / 2 - (time.NOW + 4.54e9) * 0.035) < 1);
+test('levelForSpan: the zoom picks the scale whose span it is closest to', () => {
+  for (let i = 0; i < 6; i++) assert.equal(time.levelForSpan(time.LEVELS[i].span), i);
+  assert.equal(time.levelForSpan(1), 6);
+  assert.equal(time.levelForSpan(time.MAX_SPAN), 0);
 });
 
-test('windowNow: Whole period opens the window to the scale', () => {
-  state.whole = true; state.level = 5;
-  assert.deepEqual(time.windowNow(), { from: 1500, to: time.NOW });
+test('windowNow: a fixed share of the ruler either side of the date', () => {
+  state.span = 12026; state.t = -500;
+  const w = time.windowNow();
+  assert.ok(Math.abs((w.to - w.from) / 2 - 12026 * time.WINDOW) < 1e-9);
+  assert.ok(Math.abs((w.to + w.from) / 2 + 500) < 1e-9);
+  state.span = 1000;
+  assert.ok(Math.abs((time.windowNow().to - time.windowNow().from) / 2 - 1000 * time.WINDOW) < 1e-9);
 });
 
 test('scaleIndex: modern records of note also show on Civilization; nothing is kept to One year', () => {
