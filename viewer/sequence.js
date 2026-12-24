@@ -515,8 +515,9 @@
   function frameOf(ctx, pts, alt) {
     const dirs = pts.map(p => anchor(ctx, p.lat, p.lon, 0).normalize()), c = dirs.reduce((s, d) => s.add(d), new THREE.Vector3());
     if (c.lengthSq() < 1e-6) c.copy(dirs[0]); c.normalize();
+    const narrow = clamp(0.75 * innerHeight / innerWidth, 1, 1.5);   // a tall, narrow screen needs more height
     const span = Math.max(...dirs.map(d => d.angleTo(c))), g = ctx.globe.toGeoCoords({ x: c.x * R, y: c.y * R, z: c.z * R });
-    return { lat: g.lat, lng: g.lng, alt: alt ?? clamp(span * 2.3 * clamp(0.75 * innerHeight / innerWidth, 1, 1.5), 0.3, 2.3) };
+    return { lat: g.lat, lng: g.lng, alt: clamp((alt ?? span * 2.3) * narrow, alt == null ? 0.3 : 0.1, 2.4) };
   }
   // the picture builds up, but the newest beat leads: older arrows and points fade back
   function recede() {
@@ -527,7 +528,7 @@
   // draw one story beat. done: draw it finished at once (stepping back and forth). Returns the time it still needs.
   async function story(ctx, id, name, params, year, home, dur, done) {
     const color = params.color || '#ffd98a', labels = params.labels || [], move = f => done || fly(ctx, f.lat, f.lng, f.alt);
-    if (name === 'chart.bars') { ctx.chart?.(labels.map((l, i) => [String(l), (params.values || [])[i]]), params.unit); if (!done) { move(frameOf(ctx, [home], params.alt ?? 1.1)); await wait(dur); } return; }
+    if (name === 'chart.bars') { ctx.chart?.(labels.map((l, i) => [String(l), (params.values || [])[i]]), params.unit); if (!done) { move(frameOf(ctx, [Number.isFinite(params.lat) && Number.isFinite(params.lon) ? { lat: params.lat, lon: params.lon } : { lat: home.lat, lon: home.lng }], params.alt ?? 1.1)); await wait(dur); } return; }
     if (name === 'polity.show') {
       const names = [].concat(params.names || []).map(String), got = await window.Borders?.shapesAt(names, params.as_of ?? Math.floor(year)) || [];
       if (id !== run) return;
@@ -664,11 +665,17 @@
     async function runBeat(i) {
       beatNo = i; recede();
       const beat = beats[i], { name, params } = parseAction(beat.action);
-      const y = spanYear(beat.span); if (y != null && Math.abs(y) < 1e7) { if (reduced) ctx.setTime(y); else glideTime(ctx, y, 800); }
+      const y = spanYear(beat.span), was = ctx.getTime ? ctx.getTime() : y, held = sceneFor(i, name, params);
       ctx.caption(i, beat.caption || '', beat.consequence); ctx.chart?.(null); ctx.image?.(Number.isInteger(beat.media) ? rec.media?.[beat.media] : null);
       const hold = reduced ? 3000 : Math.max(per, String(beat.caption || '').length * 55);    // long enough to read the caption
+      if (y != null && !(held?.type === 'plates' || held?.ma != null)) {
+        const deep = Math.max(Math.abs(y), Math.abs(was)) >= 1e7;
+        if (reduced || (deep && Math.abs(y - was) > 3e8)) ctx.setTime(y);
+        else if (deep) { if (y !== was) await glideTime(ctx, y, ms(1000)); if (id !== run) return; }   // the land moves first, so the beat lands where its place then lay
+        else glideTime(ctx, y, 800);
+      }
       if (STORY.test(name)) { await story(ctx, id, name, params, y ?? startYear, home, hold, false); after(name, params); return; }
-      const sc = sceneFor(i, name, params);
+      const sc = held;
       if (sc) {
         ctx.schematic?.();
         const raw = sc.at ? { lat: sc.at[0], lng: sc.at[1] } : placeOf(i, params), started = performance.now();
@@ -703,7 +710,7 @@
         await tween(hold, k => a(Math.min(1, k * 1.6)));
       } else if (/numbers|counter/.test(name)) {
         const [lo, hi] = Array.isArray(params.range) ? params.range : Number.isFinite(params.value) ? [params.value, params.value] : [params.from || 0, params.to || 0];
-        const d = Math.max(decimals(lo), decimals(hi)), pre = params.prefix ? `${params.prefix} ` : '', post = params.unit ? (/^(%|percent)$/.test(params.unit) ? '%' : ` ${params.unit}`) : '';
+        const d = Math.max(decimals(lo), decimals(hi)), pre = params.prefix ? `${params.prefix} ` : '', post = params.unit ? (/^percent$/.test(params.unit) ? '%' : /^%/.test(params.unit) ? params.unit : ` ${params.unit}`) : '';
         await tween(hold, k => { const e = Math.min(1, k * 2); ctx.caption(i, beat.caption || '', beat.consequence, pre + (lo === hi ? fmt(lo * e, d) : `${fmt(lo * e, d)}–${fmt(hi * e, d)}`) + post); });
       } else { // pulse, layer.*, overlay.*, camera, anything else: a pulse at the beat's place
         const km = params.radius_km || (params.radius_m ? params.radius_m / 1000 : 60);
