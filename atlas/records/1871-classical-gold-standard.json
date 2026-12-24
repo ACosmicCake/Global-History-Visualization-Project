@@ -1,7 +1,7 @@
 {
   "id": "1871-classical-gold-standard",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -139,24 +139,51 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
+        "span": "1821",
+        "action": "marker.pin { at: [51.513889, -0.088333], label: 'London, 1821' }",
+        "caption": "Britain ties the pound to gold. Whoever has a banknote can change it for gold at a fixed price.",
+        "source": "src-ehnet-gold-standard",
+        "consequence": false
+      },
+      {
         "span": "1871",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Under the gold standard a country fixed the price of its currency in gold and let notes and deposits be freely converted.",
-        "source": "src-ehnet-gold-standard"
+        "action": "flow.arcs { from: [51.5139, -0.0883], to: [52.52, 13.4], labels: ['Germany, 1871'] }",
+        "caption": "Germany follows in 1871.",
+        "source": "src-ehnet-gold-standard",
+        "consequence": false
+      },
+      {
+        "span": "1879",
+        "action": "flow.arcs { from: [51.5139, -0.0883], to: [48.86, 2.35, 40.71, -74.01], labels: [France, 'United States'] }",
+        "caption": "France and the United States join in 1878 and 1879, and most countries by 1880.",
+        "source": "src-ehnet-gold-standard",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 45, lon: -20, radius_km: 4500, label: 'One money, in effect' }",
+        "caption": "Prices are stable, growth is fast, and goods, people and capital move freely.",
+        "source": "src-econlib-gold-standard",
+        "consequence": false
       },
       {
         "span": "1914",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Britain, on gold since 1821, was the centre; Germany adopted it in 1871, and France and the United States followed in 1878-79, with most countries by 1880.",
-        "source": "src-ehnet-gold-standard",
+        "action": "marker.pin { at: [51.513889, -0.088333], label: 'August 1914' }",
+        "caption": "War comes, and the system breaks down.",
+        "source": "src-econlib-gold-standard",
         "consequence": true
       }
     ],

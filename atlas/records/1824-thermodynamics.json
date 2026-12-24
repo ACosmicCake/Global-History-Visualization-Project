@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1824-thermodynamics",
@@ -141,24 +141,44 @@
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1824",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1824 the French engineer Sadi Carnot, studying how steam engines work, showed that an engine produces work by moving heat from a hot body to a cold…",
-        "source": "src-lindahall-carnot"
+        "action": "marker.pin { at: [48.85341, 2.3488], label: 'Carnot in Paris' }",
+        "caption": "Sadi Carnot asks how good a steam engine can ever be. Work comes from heat that moves from hot to cold.",
+        "source": "src-lindahall-carnot",
+        "consequence": false
+      },
+      {
+        "span": "1825",
+        "action": "pulse { lat: 48.85341, lon: 2.3488, radius_km: 40, label: 'No perfect engine' }",
+        "caption": "So some heat is always lost. Hardly anyone reads his book.",
+        "source": "src-lindahall-carnot",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "sites.show { at: [52.52, 13.4, 55.87, -4.29], labels: ['Clausius in Berlin', 'Thomson in Glasgow'] }",
+        "caption": "Rudolf Clausius and William Thomson join his idea to the conservation of energy. These are the First and Second Laws.",
+        "source": "src-stanford-thermo",
+        "consequence": false
       },
       {
         "span": "1865",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "His book was little noticed until the 1850s, when Rudolf Clausius and William Thomson (later Lord Kelvin) joined his insight to the conservation of energy, giving the First…",
-        "source": "src-lindahall-carnot",
+        "action": "marker.pin { at: [47.3764, 8.5481], label: 'Entropy, 1865' }",
+        "caption": "Clausius finds a name for what always grows: entropy.",
+        "source": "src-stanford-thermo",
         "consequence": true
       }
     ],

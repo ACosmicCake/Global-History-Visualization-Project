@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1865-us-thirteenth-amendment",
@@ -130,7 +130,7 @@
   ],
   "reviewer_note": "Pin is the Capitol where Congress passed it; ratification was by state legislatures nationwide. NARA gives January 31, 1865 as the date of congressional passage and 1 February 1865 for presidential approval of the resolution.",
   "author": "historian-agent:o-s33",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:54:08.407Z",
   "changelog": [
     {
@@ -142,24 +142,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1865-01-31",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Congress passed the Thirteenth Amendment in January 1865, and it was ratified on 6 December 1865.",
-        "source": "src-nara-13th"
+        "span": "1863",
+        "action": "region.fill { lat: 33, lon: -86, radius_km: 800, label: 'Slavery in the South' }",
+        "caption": "Lincoln’s proclamation has freed people only in the states at war with the Union.",
+        "source": "src-nara-13th",
+        "consequence": false
       },
       {
-        "span": "1865",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It abolished slavery and involuntary servitude throughout the United States, except as punishment for a crime of which a person has been duly convicted, and gave Congress power…",
+        "span": "1865-01-31",
+        "action": "marker.pin { at: [38.8897, -77.0092], label: 'The Capitol, January 1865' }",
+        "caption": "Congress votes to change the Constitution itself.",
         "source": "src-nara-13th",
+        "consequence": false
+      },
+      {
+        "span": "1865-12-06",
+        "action": "polity.show { names: [United States of America], as_of: 1870, label: 'United States', keep: 0 }",
+        "caption": "Enough states have agreed. Slavery and forced labour are abolished throughout the country.",
+        "source": "src-history-13th",
+        "consequence": false
+      },
+      {
+        "span": "1866",
+        "action": "pulse { lat: 38.8897, lon: -77.0092, radius_km: 700, label: 'One exception' }",
+        "caption": "One exception stays in the text: work may still be forced on people as punishment for a crime.",
+        "source": "src-history-13th",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -159,24 +159,44 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1807-08-17",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 17 August 1807 Robert Fulton's North River steamboat left New York City and reached Albany, 150 miles up the Hudson, in about 32 hours: the first commercially…",
-        "source": "src-lindahall-fulton"
+        "action": "route.draw { points: [40.7128, -74.0061, 42.65, -73.75], labels: ['New York', Albany], alt: 0.14 }",
+        "caption": "Robert Fulton’s steamboat goes 150 miles up the Hudson to Albany in about 32 hours.",
+        "source": "src-lindahall-fulton",
+        "consequence": false
+      },
+      {
+        "span": "1820",
+        "action": "route.draw { points: [29.95, -90.07, 35.15, -90.05, 38.63, -90.2], labels: ['New Orleans', Memphis, 'St Louis'] }",
+        "caption": "Steamboats soon change travel on the rivers of America.",
+        "source": "src-nihf-fulton",
+        "consequence": false
+      },
+      {
+        "span": "1838",
+        "action": "route.draw { points: [51.45, -2.6, 40.7128, -74.0061], labels: [Bristol, 'New York'] }",
+        "caption": "The Great Western opens a regular service across the Atlantic.",
+        "source": "src-wiki-ss-great-britain",
+        "consequence": false
       },
       {
         "span": "1845",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Steam river boats soon transformed American transport.",
-        "source": "src-lindahall-fulton",
+        "action": "numbers.counter { value: 14, unit: days across the Atlantic, lat: 47, lon: -35, alt: 0.9 }",
+        "caption": "In 1845 the Great Britain crosses with an iron hull and a screw propeller. No large ship has had both before.",
+        "source": "src-wiki-ss-great-britain",
         "consequence": true
       }
     ],

@@ -1,7 +1,7 @@
 {
   "id": "1803-us-westward-expansion",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -173,24 +173,51 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1803",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "With the Louisiana Purchase of 1803 the United States doubled its size, buying 828,000 square miles west of the Mississippi from France.",
-        "source": "src-archives-louisiana"
+        "action": "polity.show { names: [United States of America], as_of: 1805, label: 'After the Louisiana Purchase', keep: 0 }",
+        "caption": "The United States buys 828,000 square miles from France and doubles in size.",
+        "source": "src-archives-louisiana",
+        "consequence": false
+      },
+      {
+        "span": "1804",
+        "action": "route.draw { points: [38.6246, -90.185, 47.3, -101.4, 46.2, -123.9], labels: ['St Louis', '', Pacific] }",
+        "caption": "Settlers begin to push west. Native nations live on this land.",
+        "source": "src-uh-removal",
+        "consequence": false
+      },
+      {
+        "span": "1830",
+        "action": "numbers.counter { value: 50000, prefix: nearly, unit: people moved to Indian Territory, lat: 35.5, lon: -95 }",
+        "caption": "The Removal Act of 1830 forces eastern nations beyond the Mississippi. The government breaks treaties to do it.",
+        "source": "src-state-removal",
+        "consequence": false
+      },
+      {
+        "span": "1838",
+        "action": "route.draw { points: [35.2, -84.87, 36.17, -86.78, 37.3, -89.5, 35.91, -94.97], labels: ['Cherokee homeland', '', '', 'Indian Territory'] }",
+        "caption": "The road of the Cherokee becomes known as the Trail of Tears.",
+        "source": "src-uh-removal",
+        "consequence": false
       },
       {
         "span": "1887",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The government used war, treaties and the Removal Act of 1830 to move eastern peoples beyond the Mississippi, nearly 50,000 of them to Indian Territory, at times breaking…",
-        "source": "src-archives-louisiana",
+        "action": "region.fill { lat: 43, lon: -103, radius_km: 900, label: 'Reservations broken up' }",
+        "caption": "The Dawes Act of 1887 cuts what is left into single plots.",
+        "source": "src-archives-dawes",
         "consequence": true
       }
     ],

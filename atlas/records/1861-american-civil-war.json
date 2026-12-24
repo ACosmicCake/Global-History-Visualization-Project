@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1861-american-civil-war",
@@ -196,7 +196,7 @@
   ],
   "reviewer_note": "The end date is Lee's surrender at Appomattox, not the last fighting elsewhere. Death figures follow the National Park Service tables; the summary gives no single total. The pin marks the war's opening battle, not the whole war.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:42:35.577Z",
   "changelog": [
     {
@@ -208,24 +208,58 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 48,
     "beats": [
       {
-        "span": "1861-04-12",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After Abraham Lincoln won the 1860 election, seven slave states seceded and formed the Confederacy; four more joined after Confederate forces fired on Fort Sumter in April 1861.",
-        "source": "src-nps-sumter"
+        "span": "1860-12",
+        "action": "polity.show { names: [United States of America, Confederate States of America], as_of: 1863, keep: 0 }",
+        "caption": "After Lincoln’s election seven slave states leave the Union. Four more will follow.",
+        "source": "src-abt-overview",
+        "consequence": false
       },
       {
-        "span": "1865",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Emancipation Proclamation of 1863 and the Thirteenth Amendment of 1865 ended slavery in the United States.",
+        "span": "1861-04-12",
+        "action": "marker.pin { at: [32.7525, -79.874444], label: 'Fort Sumter, 12 April 1861' }",
+        "caption": "Confederate guns fire on Fort Sumter, and the war begins.",
         "source": "src-nps-sumter",
+        "consequence": false
+      },
+      {
+        "span": "1863-01-01",
+        "action": "marker.pin { at: [38.8977, -77.0365], label: 'Washington, 1 January 1863' }",
+        "caption": "Lincoln declares the enslaved people of the rebel states free.",
+        "source": "src-archives-emancipation",
+        "consequence": false
+      },
+      {
+        "span": "1863-07",
+        "action": "sites.show { at: [39.81, -77.23, 32.35, -90.85], labels: [Gettysburg, Vicksburg] }",
+        "caption": "Hundreds of thousands die, in battle and of disease.",
+        "source": "src-nps-facts",
+        "consequence": false
+      },
+      {
+        "span": "1865-04-09",
+        "action": "marker.pin { at: [37.377, -78.797], label: 'Appomattox, 9 April 1865' }",
+        "caption": "General Lee surrenders. The Union has survived.",
+        "source": "src-nps-appomattox",
+        "consequence": false
+      },
+      {
+        "span": "1865-12",
+        "action": "polity.show { names: [United States of America], as_of: 1870, label: 'United States', keep: 0 }",
+        "caption": "The Thirteenth Amendment ends slavery in the whole country.",
+        "source": "src-archives-13th",
         "consequence": true
       }
     ],

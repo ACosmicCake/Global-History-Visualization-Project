@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "confidence": "established",
   "author": "historian-agent:essentials-f1",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1876-invention-of-the-telephone",
   "kind": "event",
   "title": "First intelligible speech over the telephone (Bell and Watson)",
@@ -112,24 +112,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1876",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 10 March 1876 Alexander Graham Bell spoke to his assistant Thomas Watson through his electrical speech apparatus in their attic laboratory at 5 Exeter Place, Boston.",
-        "source": "src-ethw"
+        "span": "1876-03-09",
+        "action": "marker.pin { at: [42.3588336, -71.0578303], label: 'Boston' }",
+        "caption": "In an attic at 5 Exeter Place Alexander Graham Bell and Thomas Watson try to send speech over a wire.",
+        "source": "src-ethw",
+        "consequence": false
       },
       {
-        "span": "1876",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The IEEE records it as the first transmission of intelligible speech over electrical wires, and Bell's notebook entry for that day records the words he used.",
+        "span": "1876-03-10",
+        "action": "pulse { lat: 42.3588336, lon: -71.0578303, radius_km: 10, label: '10 March 1876' }",
+        "caption": "Bell calls his assistant through the machine, and Watson understands the words.",
         "source": "src-ethw",
+        "consequence": false
+      },
+      {
+        "span": "1876-03-11",
+        "action": "marker.pin { at: [42.3588336, -71.0578303], label: 'The notebook' }",
+        "caption": "Bell writes the words into his notebook, where they can still be read.",
+        "source": "src-loc",
         "consequence": true
       }
     ],

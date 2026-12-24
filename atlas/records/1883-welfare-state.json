@@ -1,7 +1,7 @@
 {
   "id": "1883-welfare-state",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -147,24 +147,51 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1883",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Until the later 19th century, European poor relief came mostly from local funds and charities.",
-        "source": "src-ebsco-bismarck"
+        "span": "1880",
+        "action": "region.fill { lat: 50, lon: 8, radius_km: 1000, label: 'Charity' }",
+        "caption": "The poor of Europe depend on local funds and on charity.",
+        "source": "src-enc-welfare-state",
+        "consequence": false
       },
       {
-        "span": "1975",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "In Germany, Otto von Bismarck, seeking to blunt the Social Democrats, passed sickness insurance in 1883, accident insurance and, in 1889, compulsory old-age and disability pensions paid by…",
+        "span": "1883",
+        "action": "marker.pin { at: [52.5187, 13.3761], label: 'Berlin, 1883' }",
+        "caption": "Chancellor Bismarck wants to weaken the Social Democrats. He gives workers insurance against sickness, and then against accidents.",
         "source": "src-ebsco-bismarck",
+        "consequence": false
+      },
+      {
+        "span": "1889",
+        "action": "pulse { lat: 52.5187, lon: 13.3761, radius_km: 400, label: 'Pensions, 1889' }",
+        "caption": "Workers, employers and the state all pay in for old age. No industrial country has had anything so complete.",
+        "source": "src-ebsco-bismarck",
+        "consequence": false
+      },
+      {
+        "span": "1942",
+        "action": "marker.pin { at: [51.5, -0.13], label: 'Beveridge Report, 1942' }",
+        "caption": "In the middle of a war William Beveridge plans security for everyone in Britain.",
+        "source": "src-enc-welfare-state",
+        "consequence": false
+      },
+      {
+        "span": "1960",
+        "action": "region.fill { lat: 52, lon: 8, radius_km: 1300, label: 'Golden age' }",
+        "caption": "From the 1950s to the 1970s the welfare state of Europe is at its height.",
+        "source": "src-enc-welfare-state",
         "consequence": true
       }
     ],

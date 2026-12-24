@@ -1,7 +1,7 @@
 {
   "id": "1871-unification-of-germany",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "The record marks the 1871 proclamation; unification itself took place over several years. The pin is the Palace of Versailles, where the ceremony was held.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T16:48:22.302Z",
   "changelog": [
     {
@@ -152,24 +152,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1871",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 18 January 1871, with France defeated, the German Empire was proclaimed in the Hall of Mirrors at Versailles, and Prussia's King Wilhelm I became German Emperor.",
-        "source": "src-versailles"
+        "span": "1867",
+        "action": "region.fill { lat: 52.7, lon: 11, radius_km: 330, label: 'North German Confederation' }",
+        "caption": "Otto von Bismarck of Prussia has joined all the northern states in one league.",
+        "source": "src-state",
+        "consequence": false
       },
       {
-        "span": "1871",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Chancellor Otto von Bismarck had first formed the North German Confederation, uniting all the states except those in the south, which then joined it during the war.",
+        "span": "1870",
+        "action": "flow.arcs { from: [52.52, 13.4, 48.14, 11.58], to: [48.86, 2.35], labels: ['War with France'] }",
+        "caption": "In the war with France the southern states fight at its side, and then they join it.",
+        "source": "src-state",
+        "consequence": false
+      },
+      {
+        "span": "1871-01-18",
+        "action": "marker.pin { at: [48.8049, 2.1204], label: 'Versailles, 18 January 1871' }",
+        "caption": "In the Hall of Mirrors, in the palace of the French kings, a German Empire is proclaimed. Wilhelm I is its emperor.",
         "source": "src-versailles",
+        "consequence": false
+      },
+      {
+        "span": "1872",
+        "action": "polity.show { names: [German Empire], as_of: 1875, label: 'German Empire', keep: 0 }",
+        "caption": "Between France and Russia there is now a new great power.",
+        "source": "src-state",
         "consequence": true
       }
     ],

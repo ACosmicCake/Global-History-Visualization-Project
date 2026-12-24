@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "person-albert-einstein",
@@ -241,7 +241,7 @@
   ],
   "reviewer_note": "Pin is Bern (patent office years) as a city centroid; Ulm is the birthplace and Princeton the place of death. MacTutor notes one reference gives 1878 but its biography gives 1879. Link to the 1919 eclipse record is thematic only. Nobel page was read through a plain HTTP fetch; WebFetch is blocked there.",
   "author": "historian-agent:essentials-a",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:18.106Z",
   "changelog": [
     {
@@ -258,30 +258,59 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "path",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 31,
+    "duration_s": 48,
     "beats": [
       {
         "span": "1879",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Born in Ulm in 1879, Einstein worked as a technical expert at the Swiss patent office in Bern from 1902 to 1909 and wrote papers in 1905 that…",
-        "source": "src-mactutor-einstein"
+        "action": "route.draw { points: [48.3985, 9.9912, 48.1371, 11.5754], labels: ['Ulm, 1879', Munich], alt: 0.14 }",
+        "caption": "Albert Einstein is born in Ulm. The family soon moves to Munich.",
+        "source": "src-mactutor-einstein",
+        "consequence": false
       },
       {
-        "span": "1879",
-        "action": "path.trace {}",
-        "caption": "The route runs Ulm to Munich to Aarau to Zurich.",
-        "source": "src-mactutor-einstein"
+        "span": "1896",
+        "action": "route.draw { points: [48.1371, 11.5754, 47.3927, 8.0444, 47.3744, 8.541], labels: [Munich, Aarau, 'Zurich, 1896'], alt: 0.16 }",
+        "caption": "He finishes school in Switzerland and studies in Zurich.",
+        "source": "src-mactutor-einstein",
+        "consequence": false
+      },
+      {
+        "span": "1905",
+        "action": "marker.pin { at: [46.9484742, 7.4521749], label: 'Patent office, Bern' }",
+        "caption": "As a clerk in the patent office he writes four papers in one year. One of them is the special theory of relativity.",
+        "source": "src-nobel-einstein",
+        "consequence": false
+      },
+      {
+        "span": "1914",
+        "action": "route.draw { points: [47.3744, 8.541, 50.0875, 14.4213, 52.5174, 13.3951], labels: [Zurich, 'Prague, 1911', 'Berlin, 1914'] }",
+        "caption": "He becomes a professor in Zurich and Prague, and then goes to Berlin.",
+        "source": "src-mactutor-einstein",
+        "consequence": false
+      },
+      {
+        "span": "1933",
+        "action": "route.draw { points: [52.5174, 13.3951, 40.3497, -74.6597], labels: [Berlin, 'Princeton, 1933'] }",
+        "caption": "When the Nazis take power he leaves Germany for America.",
+        "source": "src-mactutor-einstein",
+        "consequence": false
       },
       {
         "span": "1955",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He later held posts in Prague, Zurich and Berlin, moved to Princeton in 1933, and died there in 1955.",
-        "source": "src-mactutor-einstein"
+        "action": "marker.pin { at: [40.3497, -74.6597], label: 'Princeton, 1955' }",
+        "caption": "He dies in Princeton in 1955.",
+        "source": "src-mactutor-einstein",
+        "consequence": true
       }
     ],
     "generated": "template from summary (atlas/tools/animate.mjs)"

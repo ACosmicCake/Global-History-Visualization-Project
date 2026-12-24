@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1910-mexican-revolution",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "A nationwide conflict, so the pin is Mexico City with a 700 km radius, not a battle site. End year 1920 rests on one approximate phrase from the LOC exhibit page. Díaz resignation timing is from the LOC page (\"by the end of the month\" after the 21 May 1911 convention). Least sure of the end date.",
   "author": "historian-agent:o-s41",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -151,25 +151,45 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T10:06:18.378Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1910-11-20",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Mexican Revolution is dated to about 1910-1920.",
-        "source": "src-loc-madero"
+        "action": "marker.pin { at: [29.42, -98.49], label: 'Madero’s call, November 1910' }",
+        "caption": "Francisco Madero calls on Mexicans to rise against Porfirio Díaz, who has ruled for decades.",
+        "source": "src-loc-madero",
+        "consequence": false
       },
       {
-        "span": "1920",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "It began with Francisco Madero's call to arms on 20 November 1910; Díaz resigned the presidency by the end of May 1911 after the Treaty of Ciudad Juárez.",
-        "source": "src-loc-madero",
+        "span": "1911-05",
+        "action": "marker.pin { at: [31.74, -106.49], label: 'Ciudad Juárez, May 1911' }",
+        "caption": "Rebels take Ciudad Juárez, and Díaz resigns.",
+        "source": "src-loc-exhibit",
+        "consequence": false
+      },
+      {
+        "span": "1915",
+        "action": "sites.show { at: [28.63, -106.07, 18.81, -98.95, 19.43, -99.13], labels: [Villa, Zapata, Constitutionalists] }",
+        "caption": "The winners fight one another. The Constitutionalists win, except where Villa and Zapata hold out.",
+        "source": "src-loc-exhibit",
+        "consequence": false
+      },
+      {
+        "span": "1917-02",
+        "action": "marker.pin { at: [20.59, -100.39], label: 'Querétaro, 1917' }",
+        "caption": "A new constitution sets down what the revolution was for. It puts limits on private property.",
+        "source": "src-berkeley-clacs",
         "consequence": true
       }
     ],

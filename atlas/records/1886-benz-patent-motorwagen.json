@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1886-benz-patent-motorwagen",
@@ -132,7 +132,7 @@
   ],
   "reviewer_note": "The pin is the city of Mannheim, where Benz had his factory; the sources opened do not give its address. One source is the carmaker's own public archive, so its praise was left out.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:52:38.046Z",
   "changelog": [
     {
@@ -144,23 +144,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1886-01-29",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 29 January 1886 Carl Benz of Mannheim applied for a patent on his three-wheeled vehicle with a gas engine, and it was granted on 2 November.",
-        "source": "src-dpma-benz"
+        "action": "marker.pin { at: [49.487778, 8.466111], label: 'Mannheim' }",
+        "caption": "Carl Benz applies for a patent on a vehicle with three wheels and a gas engine.",
+        "source": "src-dpma-benz",
+        "consequence": false
       },
       {
-        "span": "1886",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He first drove it in public around Mannheim on 3 July 1886.",
+        "span": "1886-07-03",
+        "action": "pulse { lat: 49.487778, lon: 8.466111, radius_km: 20, label: '3 July 1886' }",
+        "caption": "He drives it through Mannheim in public.",
+        "source": "src-mercedes-benz-archive",
+        "consequence": false
+      },
+      {
+        "span": "1886-11-02",
+        "action": "marker.pin { at: [49.487778, 8.466111], label: 'Patent granted' }",
+        "caption": "It is no carriage with a motor added. Everything is designed as one. The patent is often called the birth certificate of the car.",
         "source": "src-dpma-benz",
         "consequence": true
       }

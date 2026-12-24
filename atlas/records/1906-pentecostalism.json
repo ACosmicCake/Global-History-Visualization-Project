@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1906-pentecostalism",
@@ -121,21 +121,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
+        "span": "1901",
+        "action": "marker.pin { at: [39.05, -95.68], label: 'Topeka, 1901' }",
+        "caption": "At a Bible school in Kansas people begin to speak in tongues.",
+        "source": "src-encyc-pentecostalism",
+        "consequence": false
+      },
+      {
         "span": "1906",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "William J. Seymour leads the Azusa Street Revival in Los Angeles, sparking widespread baptism in the Holy Spirit.",
+        "action": "marker.pin { at: [34.05223, -118.24368], label: 'Azusa Street' }",
+        "caption": "William Seymour, a Black preacher, brings the movement to Los Angeles.",
         "source": "src-encyc-pentecostalism",
         "consequence": false
       },
       {
         "span": "1910",
-        "action": "pulse { radius_km: 1000 }",
-        "caption": "Visitors carry Pentecostalism across the Americas and globally, transforming modern world Christianity.",
+        "action": "flow.arcs { from: [34.05223, -118.24368], to: [41.88, -87.63, 59.91, 10.75, -1.45, -48.5, -26.2, 28.05], labels: ['', '', '', ''] }",
+        "caption": "Visitors carry it across the nation and abroad within a few years.",
+        "source": "src-encyc-pentecostalism",
+        "consequence": false
+      },
+      {
+        "span": "2001",
+        "action": "numbers.counter { value: 535, prefix: about, unit: 'million Pentecostal and charismatic Christians', lat: 5, lon: -20, alt: 1.8 }",
+        "caption": "That was the estimate for 2001. Baptism in the Spirit, tongues and healing are at its heart.",
         "source": "src-encyc-pentecostalism",
         "consequence": true
       }
@@ -143,7 +157,7 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from the Encyclopedia of Religion and NPS pages; added the 1901 Topeka origin and the sourced 2001 estimate; \"interracial gatherings\" dropped (not on the opened pages). Pin is Los Angeles city centre for the Azusa Street mission.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "numbers": [
     {
       "field": "adherents_2001",
@@ -160,6 +174,11 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1783-09-03-treaty-of-paris",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "The pin is central Paris; the pages I opened name Paris but not the building, so uncertainty is 5 km.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:44:07.260Z",
   "changelog": [
     {
@@ -145,24 +145,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1783-09-03",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 3 September 1783 David Hartley for Britain and John Adams, Benjamin Franklin and John Jay for the United States signed the Treaty of Paris.",
-        "source": "src-tah-paris"
+        "span": "1783-08",
+        "action": "flow.arcs { from: [39.95, -75.15, 51.51, -0.13], to: [48.8567, 2.3522], labels: ['Peace talks in Paris'] }",
+        "caption": "John Adams, Benjamin Franklin and John Jay speak for the United States, and David Hartley for Britain.",
+        "source": "src-tah-paris",
+        "consequence": false
       },
       {
-        "span": "1783",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It formally ended the American Revolutionary War.",
+        "span": "1783-09-03",
+        "action": "marker.pin { at: [48.856667, 2.352222], label: 'Paris, 3 September 1783' }",
+        "caption": "They sign. Britain recognises thirteen free, sovereign and independent states.",
         "source": "src-tah-paris",
+        "consequence": false
+      },
+      {
+        "span": "1784",
+        "action": "polity.show { names: [United States of America], as_of: 1786, label: 'United States', keep: 0 }",
+        "caption": "The treaty sets the borders of the new country. The Revolutionary War is over.",
+        "source": "src-hist-paris",
         "consequence": true
       }
     ],
