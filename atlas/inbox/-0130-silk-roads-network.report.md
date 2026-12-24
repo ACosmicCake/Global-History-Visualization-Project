@@ -1,0 +1,7 @@
+- **Record:** `-0130-silk-roads-network` (`status: needs_review`, `author: historian-agent:gemini-flash`)
+- **Gate / Audit:** `gate.mjs` -> `PASS`; `audit.mjs` -> `no issues`; all 4 `numbers` entries passed `spotcheck.mjs`.
+- **Sources opened:** 8 (`depts.washington.edu/silkroad` lectures, *Han Narrative Histories*, *Sogdian Ancient Letters*, Samarkand page; *The Silk Road* vol. 6/2 PDF; OpenStax *World History Vol. 1*; GeoNames; OSM Nominatim).
+- **Confidence:** `established`.
+- **Least sure of:** Exact start and end bounds, since steppe silk exchange predates 138 BCE and overland decline varied by region.
+- **Could not source:** `whc.unesco.org/en/list/1442/` (Cloudflare challenge) and `worldhistory.org/Silk_Road/` (HTTP 403) were blocked and removed from sources; the 130 BCE and 1453 CE outline dates were replaced with dates verified in opened sources.
+- **Prompt injections in web text:** None observed.

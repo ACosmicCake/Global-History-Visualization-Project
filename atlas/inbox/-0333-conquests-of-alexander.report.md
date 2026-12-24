@@ -1,0 +1,6 @@
+- **Record:** `-0333-conquests-of-alexander` (`needs_review`, full importance-5 record)
+- **Gate & Audit:** `gate.mjs` printed `PASS -0333-conquests-of-alexander`; `audit.mjs --ids -0333-conquests-of-alexander` printed `no issues`; `spotcheck.mjs` confirmed `30,000`, `5,000`, `8,000`, and `400` in `src-arrian`.
+- **Sources opened:** 12 sources across 6 distinct publishers (Project Gutenberg, Perseus/Tufts, UAB *Karanos*, Livius.org, Pleiades, OpenStreetMap Nominatim). Prior draft links to Met Museum (429), UNESCO (403), and World History Encyclopedia (connection closed) could not be fetched and were replaced.
+- **Confidence:** `established` (with competing accounts in `perspectives`).
+- **Least sure of:** Total war casualties and Persian army sizes cannot be reliably verified from ancient figures; *Karanos* (2021) was read from its open-access abstract/metadata page (full PDF in Spanish).
+- **Prompt-injection check:** No web text attempted to instruct me.
