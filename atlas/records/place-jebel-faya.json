@@ -1,7 +1,7 @@
 {
   "id": "place-jebel-faya",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -118,7 +118,7 @@
   ],
   "reviewer_note": "Identity of the toolmakers is unresolved (no human bones), so the record claims tools, not fossils; the link to Homo sapiens is contested. Dates differ between the 2011 press summary and the later university abstract. The Science paper itself was not opened.",
   "author": "historian-agent:o-s11",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T04:45:00.432Z",
   "changelog": [
     {
@@ -130,6 +130,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 125,000 years ago",
+        "action": "marker.pin { at: [25.1114, 55.839], label: 'Jebel Faya' }",
+        "caption": "People shelter under a rock in what is now Sharjah.",
+        "source": "src-sciencedaily-faya",
+        "consequence": false
+      },
+      {
+        "span": "c. 125,000 years ago",
+        "action": "flow.arcs { from: [9, 40], to: [25.111, 55.839], labels: ['From East Africa?'] }",
+        "caption": "Their tools of stone look like those of East Africa.",
+        "source": "src-sciencedaily-faya",
+        "consequence": false
+      },
+      {
+        "span": "2011",
+        "action": "numbers.counter { value: 60000, unit: 'years ago: the older idea of when people came', lat: 25.11, lon: 55.84 }",
+        "caption": "So people may have reached Arabia far earlier.",
+        "source": "src-rhul",
+        "consequence": true
+      }
+    ]
+  }
 }

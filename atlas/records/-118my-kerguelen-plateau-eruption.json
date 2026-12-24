@@ -1,7 +1,7 @@
 {
   "id": "-118my-kerguelen-plateau-eruption",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -110,7 +110,7 @@
   ],
   "reviewer_note": "Least sure of the date: the id says 118 Ma but the opened pages give 119 to 95 Ma (Geoscience Australia) or about 110 Ma for the south (ODP 1999). where.paleo is omitted because the GPlates service returned no value (999.99) for this point in MERDITH2021, MULLER2019, PALEOMAP and SETON2012 at 118 to 120 Ma. The Wikidata point is the plateau centre.",
   "author": "historian-agent:o-s90",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:05:26.272Z",
   "changelog": [
     {
@@ -122,6 +122,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 119 million years ago",
+        "action": "marker.pin { at: [-57, 78], label: 'Southern Kerguelen' }",
+        "caption": "Lava pours out in the south of the young Indian Ocean.",
+        "source": "src-odp183",
+        "consequence": false
+      },
+      {
+        "span": "c. 110 million years ago",
+        "action": "region.fill { lat: -54, lon: 75, radius_km: 900, label: 'Kerguelen Plateau' }",
+        "caption": "In millions of years a plateau grows, over 2,200 kilometres long.",
+        "source": "src-ga",
+        "consequence": false
+      },
+      {
+        "span": "c. 95 million years ago",
+        "action": "pulse { lat: -51, lon: 72, radius_km: 900, label: 'Under the sea' }",
+        "caption": "It is one of the largest volcanic plateaus in the world. Today most of it lies under water.",
+        "source": "src-ga",
+        "consequence": true
+      }
+    ]
+  }
 }

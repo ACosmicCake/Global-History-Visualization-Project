@@ -1,7 +1,7 @@
 {
   "id": "-68my-tyrannosaurus-rex",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "species",
@@ -142,7 +142,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-03: summary tightened to the sources (removed 'its fossils show' and the unsupported single-species 'dominant predator' claim; the dominant-predator statement is about tyrannosaurids, from Scientific Reports). Replaced HomeTownLocator, a commercial gazetteer, with the Wikidata point for the Hell Creek Formation; it is a proxy with a wide uncertainty. Start bound of the age range is uncertain: Burke says 66-68 Ma, Wikipedia FA 68-66 Ma.",
   "author": "historian-agent:haiku-a",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-03T18:10:15.262Z",
   "changelog": [
     {
@@ -154,6 +154,39 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 24,
+    "beats": [
+      {
+        "span": "c. 68 million years ago",
+        "action": "region.fill { lat: 46.9, lon: -104, radius_km: 700, label: 'Western North America' }",
+        "caption": "Tyrannosaurus rex lives in river valleys with forests.",
+        "source": "src-ucmp-hellcreek",
+        "consequence": false
+      },
+      {
+        "span": "c. 67 million years ago",
+        "action": "marker.pin { at: [46.9, -101.5], label: 'Top hunter' }",
+        "caption": "No hunter of its time and place is a match for it.",
+        "source": "src-burke2016",
+        "consequence": false
+      },
+      {
+        "span": "c. 66 million years ago",
+        "action": "pulse { lat: 46.9, lon: -104, radius_km: 900, label: 'The end' }",
+        "caption": "It is among the last dinosaurs. Then they all die out, except the birds.",
+        "source": "src-scirep2024",
+        "consequence": true
+      }
+    ]
+  }
 }
