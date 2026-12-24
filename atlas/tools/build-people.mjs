@@ -78,7 +78,8 @@ function yearsOf(time) {
   const units = String(time.attrs.units?.value ?? ''), v = [...time.value].map(Number);
   console.log(`time: ${v.length} steps, ${v[0]} to ${v[v.length - 1]}, units "${units}"`);
   const m = /^(days|years) since (-?\d+)/.exec(units);
-  const ys = !m ? v : v.map(x => Math.round(m[1] === 'days' ? +m[2] + x / 365.2425 : +m[2] + x));
+  const perYear = /^(365_day|noleap)$/.test(String(time.attrs.calendar?.value ?? '')) ? 365 : 365.2425; // HYDE counts years of 365 days, with no leap days
+  const ys = !m ? v : v.map(x => Math.round(m[1] === 'days' ? +m[2] + x / perYear : +m[2] + x));
   if (Math.abs(ys[0] + 10000) > 1 || ys[ys.length - 1] < 2015) throw new Error(`cannot read the years: ${ys[0]} to ${ys[ys.length - 1]}`);
   return ys.map(y => (y === -9999 ? -10000 : y));
 }
