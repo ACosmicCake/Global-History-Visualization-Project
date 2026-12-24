@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1870-battle-of-sedan",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is the town of Sedan (commune centre from a commercial gazetteer), not the battlefield extent. Sources differ on 1 vs 2 September; EBSCO page read only in part.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T03:21:35.155Z",
   "changelog": [
     {
@@ -126,24 +126,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1870",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In the Franco-Prussian War, German forces encircled a French army at the fortress of Sedan in northern France.",
-        "source": "src-ebsco"
+        "span": "1870-09-01",
+        "action": "marker.pin { at: [49.703, 4.943], label: 'Sedan' }",
+        "caption": "German armies surround a French army in the fortress of Sedan.",
+        "source": "src-ebsco",
+        "consequence": false
       },
       {
-        "span": "1870",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "His surrender ended the Second Empire, and a republic that continued the war was proclaimed in Paris.",
+        "span": "1870-09-02",
+        "action": "pulse { lat: 49.7, lon: 4.94, radius_km: 20, label: 'Napoleon III a prisoner' }",
+        "caption": "The French raise the white flag. The emperor himself is captured.",
         "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1870-09-04",
+        "action": "marker.pin { at: [48.8566, 2.3522], label: 'A republic' }",
+        "caption": "In Paris the empire is over. The new republic goes on with the war.",
+        "source": "src-dm",
         "consequence": true
       }
     ],

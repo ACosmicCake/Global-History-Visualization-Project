@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s9",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1945-06-07-brazilian-declaration-women-un",
   "kind": "event",
   "title": "Bertha Lutz and the women delegates at San Francisco, 1945",
@@ -128,27 +128,29 @@
   ],
   "reviewer_note": "Credit is divided: SOAS credits Lutz and Bernardino with Article 8, while the Wilson Center credits Pinto de Vidal with the equal-access amendment. No exact day was confirmed, so the id's 06-07 is unverified.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 24,
     "beats": [
       {
-        "span": "1945",
-        "action": "pulse { radius_km: 8 }",
-        "caption": "At the San Francisco Conference, three Latin American women were among six female delegates out of about 850.",
-        "source": "src-wilson"
+        "span": "1945-04",
+        "action": "flow.arcs { from: [-22.91, -43.17, 18.47, -69.9, -34.9, -56.16], to: [37.775, -122.419], labels: ['San Francisco'] }",
+        "caption": "In San Francisco the world writes the Charter of the United Nations. Of about 850 delegates six are women.",
+        "source": "src-soas",
+        "consequence": false
       },
       {
-        "span": "1945",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "Bertha Lutz of Brazil pressed for sex equality language; SOAS credits her and Minerva Bernardino with Charter Article 8.",
-        "source": "src-soas"
-      },
-      {
-        "span": "1945",
-        "action": "pulse { radius_km: 12 }",
-        "caption": "The Charter preamble now includes the equal rights of men and women.",
+        "span": "1945-06",
+        "action": "marker.pin { at: [37.775, -122.4194], label: 'Bertha Lutz' }",
+        "caption": "Bertha Lutz of Brazil, Minerva Bernardino and Isabel Pinto de Vidal insist that women be named.",
         "source": "src-wilson",
+        "consequence": false
+      },
+      {
+        "span": "1945-06-26",
+        "action": "pulse { lat: 37.78, lon: -122.42, radius_km: 3000, label: '“Equal rights of men and women”' }",
+        "caption": "The Charter names the equal rights of men and women.",
+        "source": "src-frus-un",
         "consequence": true
       }
     ]
@@ -164,6 +166,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

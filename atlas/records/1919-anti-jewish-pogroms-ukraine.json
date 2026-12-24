@@ -1,7 +1,7 @@
 {
   "id": "1919-anti-jewish-pogroms-ukraine",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -120,7 +120,7 @@
   ],
   "reviewer_note": "Death toll is contested: Gergel 31,071, up to 60,000 per other estimates; Shtif and Heifetz give differing Fastiv figures (600 vs 1,500-1,800), and the Encyclopedia says about 1,500. Kyiv is a representative pin only (mass pogroms 17-22 October 1919 per Shtif); events were spread over Ukraine.",
   "author": "historian-agent:o-s43",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:16:56.499Z",
   "changelog": [
     {
@@ -132,23 +132,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1918",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "During the Russian Civil War, Jews in Ukraine suffered waves of pogroms by Directory troops, independent otamans, Bolshevik units and the Volunteer Army.",
-        "source": "src-encukraine-pogrom"
+        "span": "1919",
+        "action": "region.fill { lat: 49.5, lon: 29, radius_km: 350, label: 'Right-Bank Ukraine' }",
+        "caption": "In the civil war after the Russian Revolution Jews are attacked again and again.",
+        "source": "src-encukraine-pogrom",
+        "consequence": false
+      },
+      {
+        "span": "1919",
+        "action": "numbers.counter { value: 887, unit: 'major pogroms, and 349 smaller ones', lat: 49.5, lon: 29 }",
+        "caption": "Troops of several sides take part, Bolshevik units and the Volunteer Army among them.",
+        "source": "src-encukraine-pogrom",
+        "consequence": false
+      },
+      {
+        "span": "1919-10",
+        "action": "marker.pin { at: [50.45, 30.5236], label: 'Kyiv' }",
+        "caption": "In October there are mass pogroms in Kyiv.",
+        "source": "src-obp-shtif",
+        "consequence": false
       },
       {
         "span": "1920",
-        "action": "pulse { radius_km: 480 }",
-        "caption": "Gergel counted 887 major pogroms and 349 lesser attacks in 1918-20, with 31,071 killed; other estimates reach 60,000.",
+        "action": "numbers.counter { range: [31071, 60000], unit: 'dead', lat: 49.5, lon: 29 }",
+        "caption": "One count gives 31,071 dead. Others are higher.",
         "source": "src-encukraine-pogrom",
         "consequence": true
       }

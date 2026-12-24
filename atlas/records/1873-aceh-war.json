@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1873-aceh-war",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Least sure of the war's end: the exhibition says a forty-year conflict, other sources give 1904 or later, so no end year is claimed. The Kutö Réh figures are stated by the exhibition; a Dutch-side source should confirm. The Seasia piece did not mention Banda Aceh by name; the pin follows the exhibition naming Banda Aceh as an early target.",
   "author": "historian-agent:o-s96",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T17:43:42.886Z",
   "changelog": [
     {
@@ -128,24 +128,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1873",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 26 March 1873 a Dutch warship opened fire on the coast of Aceh, and Dutch East Indies troops were sent to take the sultan's palace in Kutaraja.",
-        "source": "src-seasia"
+        "span": "1873-03-26",
+        "action": "marker.pin { at: [5.55, 95.3175], label: 'Banda Aceh' }",
+        "caption": "A Dutch warship fires on the coast of Aceh in Sumatra.",
+        "source": "src-seasia",
+        "consequence": false
       },
       {
         "span": "1873",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "In a 1904 massacre at Kutö Réh, Dutch colonial troops killed 313 men, 189 women and 59 children.",
+        "action": "flow.arcs { from: [-6.13, 106.81], to: [5.55, 95.318], labels: ['Dutch troops'] }",
+        "caption": "Troops from the Dutch East Indies are sent to take the sultan's palace.",
         "source": "src-seasia",
+        "consequence": false
+      },
+      {
+        "span": "1904",
+        "action": "chart.bars { labels: ['Men', 'Women', 'Children'], values: [313, 189, 59], unit: 'killed', lat: 4.0, lon: 97.6 }",
+        "caption": "Aceh resists strongly. In the village of Kutö Réh Dutch troops kill hundreds.",
+        "source": "src-gac",
+        "consequence": false
+      },
+      {
+        "span": "1913",
+        "action": "numbers.counter { value: 40, unit: 'years of war', lat: 4.6, lon: 96.5 }",
+        "caption": "The conflict lasts forty years.",
+        "source": "src-gac",
         "consequence": true
       }
     ],

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Describes forced labour, enslavement and violence against Indigenous people in the rubber districts.",
   "author": "historian-agent:o-s85",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "1879-amazon-rubber-boom",
   "kind": "process",
   "title": "Amazon rubber boom",
@@ -144,24 +144,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1879",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "From 1879 to 1912, by one account, wild rubber tapped in the Amazon basin was shipped via Manaus and Belém to Europe and the United States.",
-        "source": "src-ehnet-rubber"
+        "action": "marker.pin { at: [-3.1189, -60.0217], label: 'Manaus' }",
+        "caption": "The world wants rubber. It comes from wild trees in the Amazon forest.",
+        "source": "src-collector-rubber",
+        "consequence": false
       },
       {
-        "span": "1912",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "One scholar argues debt peonage and forced labour, more than brutality, drove most Indigenous workers; around 1904 Julio César Arana enslaved 13,000 Indians on the lower Putumayo.",
+        "span": "1890",
+        "action": "flow.arcs { from: [-1.46, -48.49], to: [51.5, -0.13, 40.71, -74.0], labels: ['Europe', 'United States'] }",
+        "caption": "It is shipped by way of Manaus and Belém.",
+        "source": "src-collector-rubber",
+        "consequence": false
+      },
+      {
+        "span": "1904",
+        "action": "numbers.counter { value: 13000, unit: 'people enslaved on the Putumayo', lat: -1.5, lon: -73 }",
+        "caption": "The trader Julio César Arana forces Indigenous people to work for him. Many others are trapped by debt.",
         "source": "src-ehnet-rubber",
+        "consequence": false
+      },
+      {
+        "span": "1910",
+        "action": "pulse { lat: 3, lon: 101.7, radius_km: 900, label: 'Plantations in Asia' }",
+        "caption": "Now rubber is grown on plantations in Asia. The boom in the Amazon ends.",
+        "source": "src-wasserstrom-rubber",
         "consequence": true
       }
     ],

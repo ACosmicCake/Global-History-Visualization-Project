@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1920-haiyuan-earthquake",
@@ -116,7 +116,7 @@
   ],
   "reviewer_note": "Pin is a published hypocentre estimate (105.3E, 36.6N), not a surveyed site; magnitude disagrees (USGS 7.8 vs Chinese 8.5). Death toll 'more than 200,000' is a round figure.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:10:06.627Z",
   "changelog": [
     {
@@ -128,24 +128,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1920",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "A very large earthquake struck the Haiyuan area of eastern Gansu on the evening of 16 December 1920.",
-        "source": "src-dh"
+        "span": "1920-12-16",
+        "action": "marker.pin { at: [36.6, 105.3], label: 'Haiyuan' }",
+        "caption": "In the evening a huge earthquake shakes the north-west of China.",
+        "source": "src-dh",
+        "consequence": false
       },
       {
-        "span": "1920",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It killed more than 200,000 people and badly damaged some 20,000 square kilometres, and about 200 km of surface faulting was seen.",
-        "source": "src-dh",
+        "span": "1920-12-16",
+        "action": "route.draw { points: [37.0, 104.3, 36.7, 105.2, 36.0, 106.1], labels: ['', 'A break of 200 km', ''] }",
+        "caption": "The ground is torn open for about 200 kilometres.",
+        "source": "src-sr",
+        "consequence": false
+      },
+      {
+        "span": "1920-12",
+        "action": "numbers.counter { value: 200000, unit: 'dead, or more', lat: 36.6, lon: 105.3 }",
+        "caption": "About 20,000 square kilometres are badly damaged.",
+        "source": "src-usgs",
         "consequence": true
       }
     ],

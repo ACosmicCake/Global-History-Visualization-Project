@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1816-year-without-a-summer",
@@ -104,36 +104,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "April 1815",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Tambora erupts in April 1815, and its sulfate aerosols block sunlight.",
+        "span": "1815-04",
+        "action": "marker.pin { at: [-8.25, 118.0], label: 'Tambora' }",
+        "caption": "The volcano Tambora erupts in Indonesia. Its cloud dims the sun.",
         "source": "src-ebsco-1816",
         "consequence": false
       },
       {
-        "span": "June 1816",
-        "action": "region.fill { radius_km: 2000 }",
-        "caption": "A snowstorm hits northern New England on 7-8 June 1816, and Europe has a cold, dark, wet summer.",
+        "span": "1816-06",
+        "action": "marker.pin { at: [44.3, -72.0], label: 'Snow in June' }",
+        "caption": "The next year it snows in New England in June. In July there is frost in Maine.",
         "source": "src-ebsco-1816",
         "consequence": false
       },
       {
         "span": "1816",
-        "action": "pulse { radius_km: 1500 }",
-        "caption": "Crop failures send grain and oatmeal prices up, in some cases several-fold, and spark riots in European cities.",
+        "action": "region.fill { lat: 48, lon: 8, radius_km: 900, label: 'A cold, wet summer' }",
+        "caption": "In Europe the harvest fails. Bread is dear, and there are riots.",
         "source": "src-ebsco-1816",
+        "consequence": false
+      },
+      {
+        "span": "1816",
+        "action": "numbers.counter { value: 100000, unit: 'dead, at least', lat: 48, lon: 8 }",
+        "caption": "Hunger and illness follow. A study finds that the volcano made such cold far more likely.",
+        "source": "src-iop-1816",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Least sure: the pin is a global placeholder (0,0) because effects were wide with no type site; radii in the animation are visual only. EBSCO notes a concurrent solar lull (Dalton Minimum) and the IOP study finds circulation explains about a quarter of the cooling, so Tambora was not the only factor; the at-least-100,000 deaths figure includes about 11,000 in Indonesia per EBSCO.",
   "author": "historian-agent:o-s71",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -144,6 +151,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T13:24:48.230Z"

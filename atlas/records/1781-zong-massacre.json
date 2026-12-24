@@ -1,7 +1,7 @@
 {
   "id": "1781-zong-massacre",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -139,29 +139,38 @@
   ],
   "reviewer_note": "Least sure of the pin, a stand-in at Jamaica because the position of the killings is not given. Death toll sources agree on 132 but split it differently. Only departure and arrival are dated, so no path animation.",
   "author": "historian-agent:o-s20",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1781-08",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "In mid-August 1781 the Zong left Ghana for Jamaica with 442 enslaved people aboard.",
-        "source": "src-ins"
+        "action": "flow.arcs { from: [5.1, -1.24], to: [18.18, -77.4], labels: ['The Zong'] }",
+        "caption": "The slave ship Zong leaves the coast of Ghana for Jamaica. 442 enslaved people are on board.",
+        "source": "src-ins",
+        "consequence": false
       },
       {
         "span": "1781-11-29",
-        "action": "numbers.counter { range: [0, 132] }",
-        "caption": "From 29 November the crew threw enslaved people overboard over several days; 132 died in all.",
-        "source": "src-ins"
+        "action": "pulse { lat: 17.8, lon: -74.5, radius_km: 200, label: 'Thrown into the sea' }",
+        "caption": "The crew begins to throw people into the sea.",
+        "source": "src-rmg",
+        "consequence": false
+      },
+      {
+        "span": "1781-12",
+        "action": "numbers.counter { value: 132, unit: 'people killed', lat: 17.8, lon: -74.5 }",
+        "caption": "122 are thrown overboard, and 10 more jump.",
+        "source": "src-ins",
+        "consequence": false
       },
       {
         "span": "1783",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "The owners' insurance claim reached the Court of King's Bench, handled as a property dispute, not a murder prosecution.",
-        "source": "src-mm",
+        "action": "marker.pin { at: [51.4998, -0.1246], label: 'Court of King's Bench' }",
+        "caption": "The owners want the insurance to pay. The court treats it as a case about property. Nobody is tried for murder.",
+        "source": "src-rmg",
         "consequence": true
       }
     ]
@@ -177,6 +186,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

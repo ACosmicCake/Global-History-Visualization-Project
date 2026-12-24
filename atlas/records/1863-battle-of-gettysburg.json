@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1863-battle-of-gettysburg",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "Pin is the park visitor center GPS point (recreation.gov), a proxy; fighting spread over several ridges. Casualty range is from Wikipedia only.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T22:41:28.907Z",
   "changelog": [
     {
@@ -129,24 +129,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1863-07-01",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "A three-day American Civil War battle in and around Gettysburg, Pennsylvania, fought in July 1863.",
-        "source": "src-wp"
+        "action": "flow.arcs { from: [38.5, -78.0], to: [39.816, -77.232], labels: [\"Lee's army\"] }",
+        "caption": "Robert E. Lee leads a Confederate army into the North. At Gettysburg it meets the Union army.",
+        "source": "src-nps",
+        "consequence": false
       },
       {
-        "span": "1863",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Sources give 46,000 to 51,000 casualties, and Lee began his retreat on 4 July.",
-        "source": "src-wp",
+        "span": "1863-07-03",
+        "action": "marker.pin { at: [39.8156, -77.2325], label: 'Gettysburg' }",
+        "caption": "After three days George Meade and the Union have held their ground.",
+        "source": "src-nps",
+        "consequence": false
+      },
+      {
+        "span": "1863-07",
+        "action": "numbers.counter { range: [46000, 51000], unit: 'dead, wounded and missing', lat: 39.82, lon: -77.23 }",
+        "caption": "The losses on both sides are huge.",
+        "source": "src-rec",
+        "consequence": false
+      },
+      {
+        "span": "1863-07-04",
+        "action": "flow.arcs { from: [39.816, -77.232], to: [38.5, -78.0], labels: ['Retreat'] }",
+        "caption": "Lee turns back. The invasion of the North is over.",
+        "source": "src-nps",
         "consequence": true
       }
     ],

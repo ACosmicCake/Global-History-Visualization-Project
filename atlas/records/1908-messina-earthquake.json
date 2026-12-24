@@ -1,7 +1,7 @@
 {
   "id": "1908-messina-earthquake",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -100,23 +100,38 @@
   ],
   "reviewer_note": "Magnitude differs between sources: Britannica and ISC give 7.5, while ISC bibliography titles cite Mw 7.1. The tsunami cause is debated (seafloor displacement versus underwater landslide). The death toll is given only as 'more than 80,000' by Britannica. (Drafted by the Wikipedia pipeline from isc.ac.uk, Encyclopaedia Britannica; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1908",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "A powerful earthquake centred under the Strait of Messina struck southern Italy on 28 December 1908, followed by a tsunami.",
-        "source": "src-ref1"
+        "span": "1908-12-28",
+        "action": "marker.pin { at: [38.15, 15.683], label: 'Strait of Messina' }",
+        "caption": "The sea floor shakes between Sicily and the mainland of Italy.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1908",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Messina, Reggio di Calabria and dozens of nearby coastal towns were almost completely destroyed, and more than 80,000 people were killed.",
+        "span": "1908-12-28",
+        "action": "sites.show { at: [38.19, 15.55, 38.11, 15.65], labels: ['Messina', 'Reggio di Calabria'] }",
+        "caption": "Messina and Reggio are almost completely destroyed. A tsunami follows.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1908-12",
+        "action": "numbers.counter { value: 80000, unit: 'dead, or more', lat: 38.15, lon: 15.6 }",
+        "caption": "Dozens of towns on the coast are in ruins.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1909",
+        "action": "flow.arcs { from: [38.19, 15.55], to: [40.71, -74.0], labels: ['Emigration'] }",
+        "caption": "Some who survive move to other parts of Italy, some to the United States.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],
@@ -133,6 +148,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

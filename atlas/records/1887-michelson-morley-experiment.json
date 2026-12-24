@@ -1,7 +1,7 @@
 {
   "id": "1887-michelson-morley-experiment",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -114,7 +114,7 @@
   ],
   "reviewer_note": "Pin is the 1952 commemorative marker (41°30.244′N 81°36.504′W converted to decimal), a proxy for 'near this spot'; exact apparatus site not confirmed. Month from marker text.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:28:44.182Z",
   "changelog": [
     {
@@ -126,23 +126,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1887",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In July 1887 Albert Michelson of Case and Edward Morley of Western Reserve conducted an interferometer experiment in Cleveland to detect Earth's motion through the luminiferous ether.",
-        "source": "src-aps"
+        "span": "1887-07",
+        "action": "marker.pin { at: [41.5041, -81.6084], label: 'Cleveland' }",
+        "caption": "Light was thought to travel in an invisible ether. Michelson and Morley want to feel the Earth move through it.",
+        "source": "src-aps",
+        "consequence": false
       },
       {
-        "span": "1887",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "They found a shift consistent with zero, the first measurement accurate enough to challenge the ether's existence; special relativity later explained the null result.",
+        "span": "1887-07",
+        "action": "pulse { lat: 41.5, lon: -81.61, radius_km: 20, label: 'Two beams of light' }",
+        "caption": "They use an interferometer, an instrument that compares beams of light.",
+        "source": "src-ohio",
+        "consequence": false
+      },
+      {
+        "span": "1887-07",
+        "action": "numbers.counter { value: 0, unit: 'difference, as good as', lat: 41.5, lon: -81.61 }",
+        "caption": "They find no ether. Later Einstein’s special relativity explains why.",
         "source": "src-aps",
         "consequence": true
       }

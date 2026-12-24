@@ -1,7 +1,7 @@
 {
   "id": "1666-great-fire-of-london",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -75,21 +75,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1666-09-02",
-        "action": "pulse { radius_km: 1 }",
-        "caption": "A fire breaks out at Thomas Farynor's bakery on Pudding Lane in the City of London.",
+        "action": "marker.pin { at: [51.5101, -0.0853], label: 'Pudding Lane' }",
+        "caption": "A fire breaks out in a bakery on Pudding Lane.",
         "source": "src-rmg-great-fire",
         "consequence": false
       },
       {
-        "span": "1666-09-06",
-        "action": "pulse { radius_km: 3 }",
-        "caption": "Over four days the flames destroy eighty-five percent of the walled city, leaving tens of thousands homeless.",
+        "span": "1666-09-05",
+        "action": "pulse { lat: 51.513, lon: -0.093, radius_km: 3, label: 'Four days' }",
+        "caption": "It burns for four days. About 85 per cent of the city within the walls is gone.",
+        "source": "src-oxford-great-fire",
+        "consequence": false
+      },
+      {
+        "span": "1666-09",
+        "action": "numbers.counter { value: 13200, unit: 'houses burned', lat: 51.51, lon: -0.09 }",
+        "caption": "86 churches burn too. Between 70,000 and 80,000 people have no home.",
+        "source": "src-oxford-great-fire",
+        "consequence": false
+      },
+      {
+        "span": "1666-09-13",
+        "action": "marker.pin { at: [51.5138, -0.0984], label: 'Brick and stone' }",
+        "caption": "The king decides that London shall be built again in brick or stone.",
         "source": "src-oxford-great-fire",
         "consequence": true
       }
@@ -145,7 +159,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: summary rewritten to the two pages: baker's house and 85 percent from Royal Museums Greenwich, figures for houses, churches and homeless (70,000-80,000) from Oxford; RMG says up to 100,000 homeless. Removed the unsourced claim that the fire transformed building regulations and civic disaster response. Pin is the street named by RMG.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:28.397Z",
   "changelog": [
     {
@@ -157,6 +171,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

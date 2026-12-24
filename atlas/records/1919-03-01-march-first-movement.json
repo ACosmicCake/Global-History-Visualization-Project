@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1919-03-01-march-first-movement",
@@ -132,34 +132,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1919-03-01",
-        "action": "pulse { radius_km: 5 }",
-        "caption": "At Tapgol Park in Seoul a student read the independence declaration from the pavilion while the thirty-three leaders signed it elsewhere.",
-        "source": "src-times"
+        "action": "marker.pin { at: [37.5711, 126.988], label: 'Tapgol Park' }",
+        "caption": "Korea is ruled by Japan. In a park in Seoul a student reads a declaration of independence.",
+        "source": "src-kcp",
+        "consequence": false
       },
       {
         "span": "1919-03-01",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "Marchers carried copies home and protests spread nationwide: an estimated two million people in 1,500 to 1,800 demonstrations.",
-        "source": "src-kcp"
+        "action": "pulse { lat: 37.571, lon: 126.985, radius_km: 3, label: 'Thirty-three leaders' }",
+        "caption": "Its authors sign it in a restaurant nearby and are arrested.",
+        "source": "src-mofa",
+        "consequence": false
       },
       {
         "span": "1919-04",
-        "action": "pulse { radius_km: 900 }",
-        "caption": "Independence was not won, but the movement led to the Korean Provisional Government in Shanghai and some limited cultural freedoms.",
+        "action": "numbers.counter { value: 2, unit: 'million marchers, by estimate', lat: 36.5, lon: 127.8 }",
+        "caption": "Peaceful protests spread through the whole country. Japan answers with violence.",
         "source": "src-kcp",
+        "consequence": false
+      },
+      {
+        "span": "1919-04",
+        "action": "flow.arcs { from: [37.57, 126.98], to: [31.23, 121.47], labels: ['Shanghai'] }",
+        "caption": "In Shanghai Koreans form a government in exile.",
+        "source": "src-mofa",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Casualty totals are left out of the summary because sources disagree; the Korean Culture Project page gives over 7,000 killed, about 16,000 wounded and about 47,000 arrested, and lower Japanese-era counts were not verified on an opened page. The identity of the student who read the declaration is disputed and left unstated. The Provisional Government is given without a day; its April 1919 span is a beat month only. The Korea Culture Project page is a nonprofit newsletter, not scholarship.",
   "author": "historian-agent:o-s13",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -170,6 +179,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T04:53:20.547Z"

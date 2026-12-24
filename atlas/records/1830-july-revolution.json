@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1830-july-revolution",
@@ -105,7 +105,7 @@
   ],
   "reviewer_note": "Pin is the July Column site (CMN page geo.position), a proxy for Paris. Both sources are brief; no casualty figures used.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:20:24.171Z",
   "changelog": [
     {
@@ -117,23 +117,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1830",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In Paris on 27, 28 and 29 July 1830, the Trois Glorieuses, residents raised barricades against Charles X after his ordinances restricting the press.",
-        "source": "src-brown"
+        "span": "1830-07-27",
+        "action": "marker.pin { at: [48.8566, 2.3522], label: 'Paris' }",
+        "caption": "King Charles X limits the freedom of the press. Paris builds barricades.",
+        "source": "src-brown",
+        "consequence": false
       },
       {
-        "span": "1830",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The uprising ended the Bourbon monarchy and brought Louis-Philippe, Duke of Orléans, to the throne as head of a constitutional monarchy, the July Monarchy.",
+        "span": "1830-07-29",
+        "action": "numbers.counter { value: 3, unit: 'days', lat: 48.86, lon: 2.35 }",
+        "caption": "After three days the king has lost.",
+        "source": "src-cmn",
+        "consequence": false
+      },
+      {
+        "span": "1830-08",
+        "action": "pulse { lat: 48.86, lon: 2.35, radius_km: 350, label: 'The July Monarchy' }",
+        "caption": "Louis-Philippe becomes king, but a constitution limits his power.",
         "source": "src-brown",
         "consequence": true
       }

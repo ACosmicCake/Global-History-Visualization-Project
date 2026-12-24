@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1882-chinese-exclusion-act",
@@ -113,7 +113,7 @@
   ],
   "reviewer_note": "Pin is Washington, D.C. as a proxy for a national law. Sources say first significant/broad immigration restriction; 'first law barring a nationality' not stated, so omitted.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:10:12.172Z",
   "changelog": [
     {
@@ -125,24 +125,37 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1882",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The US Congress passed, and President Chester A.",
-        "source": "src-nara"
+        "span": "1882-05-06",
+        "action": "marker.pin { at: [38.8951, -77.0364], label: 'Washington' }",
+        "caption": "President Chester Arthur signs a law against immigrants from China.",
+        "source": "src-nara",
+        "consequence": false
       },
       {
         "span": "1882",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Sources describe it as the first law to place broad restrictions on US immigration.",
+        "action": "flow.arcs { from: [23.13, 113.26], to: [37.77, -122.42], labels: ['Barred'] }",
+        "caption": "For ten years no Chinese workers may enter. Other travellers from China need papers.",
         "source": "src-nara",
+        "consequence": false
+      },
+      {
+        "span": "1882",
+        "action": "pulse { lat: 38.9, lon: -77.04, radius_km: 1500, label: 'A first' }",
+        "caption": "It is the first law to put broad limits on immigration to the United States.",
+        "source": "src-hist",
         "consequence": true
       }
     ],

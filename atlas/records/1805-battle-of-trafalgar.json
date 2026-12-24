@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1805-battle-of-trafalgar",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Sources disagree on fleet sizes (HISTORY: 27 British vs 33 allied ships; Andalucia.com: 33 vs 40) and on enemy ships taken (HISTORY: 19 destroyed; British Battles: 15 captured; Andalucia.com: 17 surrendered); none of these is stated in the summary. Least sure of the no-British-loss claim, which rests on HISTORY alone.",
   "author": "historian-agent:o-s33",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:54:09.349Z",
   "changelog": [
     {
@@ -133,23 +133,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
+        "span": "1805-10",
+        "action": "flow.arcs { from: [36.53, -6.3], to: [36.25, -6.2], labels: ['French and Spanish ships'] }",
+        "caption": "A French and Spanish fleet sails out. Admiral Nelson is waiting.",
+        "source": "src-britishbattles-trafalgar",
+        "consequence": false
+      },
+      {
         "span": "1805-10-21",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 21 October 1805 a British fleet under Admiral Nelson defeated a combined French and Spanish fleet off Cape Trafalgar on Spain's southwest coast.",
-        "source": "src-history-trafalgar"
+        "action": "marker.pin { at: [36.25, -6.2], label: 'Cape Trafalgar' }",
+        "caption": "The British win and do not lose a ship. A French marksman shoots Nelson, and he dies.",
+        "source": "src-history-trafalgar",
+        "consequence": false
       },
       {
         "span": "1805",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The victory ended the threat of a French invasion of Britain and left British naval dominance largely unchallenged.",
+        "action": "pulse { lat: 50.5, lon: 0.5, radius_km: 350, label: 'No invasion' }",
+        "caption": "Britain need not fear an invasion any more. Its navy rules the seas.",
         "source": "src-history-trafalgar",
         "consequence": true
       }

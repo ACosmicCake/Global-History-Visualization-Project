@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s105",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "model": null,
   "id": "1838-battle-of-blood-river",
   "kind": "event",
@@ -136,23 +136,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1838-12-16",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 16 December 1838 about 470 Voortrekkers under Andries Pretorius, formed up in a wagon laager on the Ncome River, defeated a Zulu army sent by King Dingane.",
-        "source": "src-saho-blood-river"
+        "action": "marker.pin { at: [-28.1058, 30.5458], label: 'Ncome River' }",
+        "caption": "About 470 Voortrekkers form a ring of wagons on the river. Andries Pretorius leads them.",
+        "source": "src-saho-blood-river",
+        "consequence": false
       },
       {
-        "span": "1838",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "SAHO gives 10,000–20,000 Zulu attackers and EBSCO about 10,000; both report about 3,000 Zulu dead and no Voortrekkers killed or almost none.",
+        "span": "1838-12-16",
+        "action": "flow.arcs { from: [-28.43, 31.27], to: [-28.106, 30.546], labels: [\"Dingane's army\"] }",
+        "caption": "King Dingane sends an army of ten thousand Zulu or more.",
+        "source": "src-ebsco-blood-river",
+        "consequence": false
+      },
+      {
+        "span": "1838-12-16",
+        "action": "numbers.counter { value: 3000, unit: 'Zulu dead, about', lat: -28.11, lon: 30.55 }",
+        "caption": "Hardly any Voortrekker dies.",
+        "source": "src-saho-blood-river",
+        "consequence": false
+      },
+      {
+        "span": "1938",
+        "action": "pulse { lat: -28.1, lon: 30.55, radius_km: 400, label: 'A national myth' }",
+        "caption": "The victory becomes central to the memory of the Afrikaners.",
         "source": "src-saho-blood-river",
         "consequence": true
       }

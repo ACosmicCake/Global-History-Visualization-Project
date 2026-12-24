@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1777-10-17-battle-of-saratoga",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "The NPS page says the surrender happened about a mile downhill from the Saratoga Monument, not at a pin I can name; the pin is the battlefield park and the 15 km radius also reaches the surrender area near Schuylerville.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:44:06.607Z",
   "changelog": [
     {
@@ -143,24 +143,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1777-09-19",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Between 19 September and 7 October 1777, American and British forces fought at Freeman's Farm and Bemis Heights near Saratoga, New York.",
-        "source": "src-abt-sar"
+        "action": "flow.arcs { from: [45.5, -73.57], to: [42.999, -73.638], labels: ['Burgoyne'] }",
+        "caption": "General Burgoyne's British army meets the Americans at Freeman's Farm near Saratoga.",
+        "source": "src-nps-sar",
+        "consequence": false
       },
       {
-        "span": "1777",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The American victory helped convince France to sign a treaty of alliance with the United States.",
+        "span": "1777-10-07",
+        "action": "marker.pin { at: [42.9989, -73.6375], label: 'Bemis Heights' }",
+        "caption": "They fight again at Bemis Heights.",
         "source": "src-abt-sar",
+        "consequence": false
+      },
+      {
+        "span": "1777-10-17",
+        "action": "marker.pin { at: [43.1, -73.58], label: 'Surrender' }",
+        "caption": "Burgoyne surrenders with his army to Horatio Gates.",
+        "source": "src-abt-sar",
+        "consequence": false
+      },
+      {
+        "span": "1778-02",
+        "action": "flow.arcs { from: [43.0, -73.64], to: [48.857, 2.352], labels: ['France decides'] }",
+        "caption": "The victory helps to win France as an ally.",
+        "source": "src-nps-sar",
         "consequence": true
       }
     ],

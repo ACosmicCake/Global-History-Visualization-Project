@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1894-donghak-peasant-revolution",
@@ -124,7 +124,7 @@
   ],
   "reviewer_note": "Start date differs between the two sources (March vs 8 January raid vs 4 May gathering). Pin is the Gobu township centroid, not a battle site. Jeonju capture date is stated differently (late May/early June by JACAR; \"within a month\" of May 4 by Knowing Korea) so it is not given.",
   "author": "historian-agent:o-s100",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -135,25 +135,45 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T18:09:23.789Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1894",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1894 a peasant army of Donghak followers, led by Jeon Bong-jun, rose at Gobu in Jeolla Province and took the provincial capital Jeonju.",
-        "source": "src-jacar-donghak"
+        "action": "marker.pin { at: [35.608, 126.7641], label: 'Gobu' }",
+        "caption": "Peasants of the Donghak faith rise in the south-west of Korea. Jeon Bong-jun leads them.",
+        "source": "src-knowingkorea-jeon",
+        "consequence": false
       },
       {
-        "span": "1894",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Korea asked Qing China for troops and Japan sent forces of its own, which helped trigger the Sino-Japanese War.",
+        "span": "1894-05",
+        "action": "flow.arcs { from: [35.61, 126.76], to: [35.82, 127.15], labels: ['Jeonju'] }",
+        "caption": "They take Jeonju, the capital of the province.",
         "source": "src-jacar-donghak",
+        "consequence": false
+      },
+      {
+        "span": "1894-06",
+        "action": "flow.arcs { from: [39.1, 117.2, 34.39, 132.45], to: [37.47, 126.62], labels: ['Troops from China and Japan'] }",
+        "caption": "The king asks China for help. Japan sends soldiers too, and the two go to war.",
+        "source": "src-jacar-donghak",
+        "consequence": false
+      },
+      {
+        "span": "1894-12",
+        "action": "pulse { lat: 35.7, lon: 127, radius_km: 120, label: 'The end' }",
+        "caption": "The peasants fight on against the Japanese until December. Jeon is caught and later executed.",
+        "source": "src-knowingkorea-jeon",
         "consequence": true
       }
     ],

@@ -1,7 +1,7 @@
 {
   "id": "1934-negritude-movement",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "movement",
@@ -117,7 +117,7 @@
   ],
   "reviewer_note": "The two pages differ on the first issue (1934 vs a March 1935 issue shown). The Assemblée nationale page says only that the movement formed in Paris between the wars.",
   "author": "historian-agent:o-s86",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T16:18:43.004Z",
   "changelog": [
     {
@@ -129,23 +129,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
+        "span": "1931",
+        "action": "flow.arcs { from: [14.6, -61.07, 14.7, -17.45, 4.92, -52.33], to: [48.853, 2.349], labels: ['Three students in Paris'] }",
+        "caption": "Three students meet in Paris: Césaire from Martinique, Senghor from Senegal and Damas from Guiana.",
+        "source": "src-poets",
+        "consequence": false
+      },
+      {
         "span": "1934",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Négritude movement formed in Paris between the wars among three young students: Aimé Césaire of Martinique, Léopold Sédar Senghor of Senegal and Léon-Gontran Damas of Guiana.",
-        "source": "src-poets"
+        "action": "marker.pin { at: [48.8534, 2.3488], label: 'L'Étudiant noir' }",
+        "caption": "They start a journal. It is the first one devoted to Négritude.",
+        "source": "src-an",
+        "consequence": false
       },
       {
         "span": "1935",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Having met in Paris in 1931, they began publishing the journal L'Étudiant noir in 1934, the first journal devoted to Négritude.",
+        "action": "pulse { lat: 48.85, lon: 2.35, radius_km: 3000, label: 'Négritude' }",
+        "caption": "The movement has a name and a voice.",
         "source": "src-poets",
         "consequence": true
       }
