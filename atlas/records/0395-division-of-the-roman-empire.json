@@ -1,7 +1,7 @@
 {
   "id": "0395-division-of-the-roman-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -133,20 +133,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "395-01-17",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "Emperor Theodosius I dies at Milan, bequeathing imperial administration to his sons Arcadius and Honorius.",
-        "source": "src-livius-theodosius"
+        "span": "0394",
+        "action": "polity.show { names: [Roman Empire], as_of: 390, label: 'Roman Empire', keep: 0 }",
+        "caption": "Theodosius rules the whole Roman world. He is the last who will.",
+        "source": "src-livius-theodosius",
+        "consequence": false
       },
       {
-        "span": "395",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "The partition creates permanently independent eastern and western courts, isolating the western empire during subsequent barbarian migrations.",
+        "span": "0395-01-17",
+        "action": "marker.pin { at: [45.46427, 9.18951], label: 'Milan, 17 January 395' }",
+        "caption": "He dies in Milan and leaves the empire to two young sons.",
+        "source": "src-livius-theodosius",
+        "consequence": false
+      },
+      {
+        "span": "0395-02",
+        "action": "sites.show { at: [45.46, 9.19, 41.01, 28.95], labels: ['Honorius, 10', 'Arcadius, 18'] }",
+        "caption": "Honorius gets the West and Arcadius the East. It is meant as a division of work.",
+        "source": "src-dir-honorius",
+        "consequence": false
+      },
+      {
+        "span": "0410",
+        "action": "polity.show { names: [Western Roman Empire, Eastern Roman Empire], as_of: 410, keep: 0 }",
+        "caption": "Two courts with rival ministers and armies drift apart. The West breaks up, and the East endures.",
         "source": "src-dir-honorius",
         "consequence": true
       }
@@ -154,13 +169,18 @@
   },
   "reviewer_note": "Dating to 17 January 395 CE is fixed by contemporary sources including Ambrose's funeral oration De obitu Theodosii. The pin marks Mediolanum (Milan), the western imperial residence where Theodosius died and where the division took effect.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:54:25.464Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

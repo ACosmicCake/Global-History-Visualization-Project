@@ -1,7 +1,7 @@
 {
   "id": "1100-neo-confucianism",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -143,23 +143,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1130",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Neo-Confucianism revived Confucian philosophy from the mid-9th century and flourished in the Northern Song.",
-        "source": "src-iep-neo-confucian"
+        "span": "1050",
+        "action": "polity.show { names: [Northern Song], as_of: 1050, label: 'Song China', keep: 0 }",
+        "caption": "Thinkers of the Northern Song bring Confucius back to the centre of Chinese thought.",
+        "source": "src-iep-neo-confucian",
+        "consequence": false
       },
       {
-        "span": "1908",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Zhu Xi (1130–1200), who had also studied Daoism and Chan Buddhism, completed its first phase and grouped the Great Learning, Analects, Mencius and Doctrine of the Mean as…",
+        "span": "1180",
+        "action": "marker.pin { at: [26.1367, 118.2304], label: 'Zhu Xi' }",
+        "caption": "Zhu Xi, who has also studied Daoism and Chan Buddhism, completes the system. He puts four short classics first, the Four Books.",
+        "source": "src-sep-zhu-xi",
+        "consequence": false
+      },
+      {
+        "span": "1313",
+        "action": "marker.pin { at: [39.9, 116.4], label: 'The examinations' }",
+        "caption": "In the 14th century it becomes the set course for the state examinations. It will stay so until 1908.",
+        "source": "src-iep-neo-confucian",
+        "consequence": false
+      },
+      {
+        "span": "1500",
+        "action": "flow.arcs { from: [30, 119], to: [37.57, 126.98, 35.02, 135.76, 21.03, 105.85], labels: [Korea, Japan, Vietnam] }",
+        "caption": "It spreads to Korea, Japan and Vietnam, and shapes thought in East Asia for centuries.",
         "source": "src-iep-neo-confucian",
         "consequence": true
       }

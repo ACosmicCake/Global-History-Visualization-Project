@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1839-first-opium-war",
@@ -118,26 +118,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 26,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1838",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "In 1838 the emperor sent Lin Zexu to Canton to end the opium traffic; his seizure of foreign stores eventually brought war.",
-        "source": "src-afe-opium"
+        "action": "flow.arcs { from: [22.57, 88.36], to: [23.13, 113.26], labels: ['Opium from India'] }",
+        "caption": "British traders sell opium to China. The emperor sends Lin Zexu to Canton to put an end to it.",
+        "source": "src-afe-opium",
+        "consequence": false
       },
       {
-        "span": "1842",
-        "action": "pulse { radius_km: 60 }",
-        "caption": "By summer 1842 British ships were preparing to shell Nanjing, and China signed the Treaty of Nanjing, the first unequal treaty.",
-        "source": "src-afe-opium"
+        "span": "1839",
+        "action": "marker.pin { at: [23.13, 113.26], label: 'Canton, 1839' }",
+        "caption": "Lin seizes the opium of the foreigners. Britain answers with war.",
+        "source": "src-afe-opium",
+        "consequence": false
+      },
+      {
+        "span": "1842-08",
+        "action": "route.draw { points: [23.13, 113.26, 30, 122.1, 31.4, 121.5, 32.06, 118.8], labels: [Canton, '', Shanghai, Nanjing] }",
+        "caption": "British warships beat the Chinese forces along the coast and get ready to shell Nanjing.",
+        "source": "src-afe-opium",
+        "consequence": false
+      },
+      {
+        "span": "1842-08-29",
+        "action": "marker.pin { at: [32.06, 118.8], label: 'Treaty of Nanjing' }",
+        "caption": "China signs. It is the first of the treaties that the Chinese call unequal.",
+        "source": "src-afe-opium",
+        "consequence": false
       },
       {
         "span": "1844",
-        "action": "region.fill { radius_km: 100 }",
-        "caption": "The United States signed a similar treaty, Wangxia, in 1844, which opened five treaty ports to Western trade.",
+        "action": "sites.show { at: [23.13, 113.26, 24.48, 118.09, 26.07, 119.3, 29.87, 121.55, 31.23, 121.47], labels: [Canton, Xiamen, Fuzhou, Ningbo, Shanghai] }",
+        "caption": "Five ports are open to Western trade. In 1844 the United States gets a treaty of the same kind.",
         "source": "src-history-state-opium",
         "consequence": true
       }
@@ -154,9 +170,14 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "author": "historian-agent:o-s36",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T09:32:43.939Z"
 }

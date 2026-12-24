@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -136,24 +136,51 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1817",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In the nineteenth century cholera spread from India across the world.",
-        "source": "src-azizi-2010"
+        "action": "marker.pin { at: [23.1697, 89.2137], label: 'Jessore, 1817' }",
+        "caption": "Cholera breaks out in Bengal and does not stop there.",
+        "source": "src-azizi-2010",
+        "consequence": false
       },
       {
-        "span": "1896",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The first pandemic began in 1817 at Jessore near Calcutta and reached the Far East, Muscat, Tehran and Baghdad; a second, from 1829, crossed into Russia, Europe and…",
+        "span": "1821",
+        "action": "flow.arcs { from: [23.1697, 89.2137], to: [13.75, 100.5, 23.61, 58.59, 33.31, 44.37, 35.69, 51.39], labels: ['Far East', Muscat, Baghdad, Tehran] }",
+        "caption": "Trade carries the first pandemic to the Far East and the Middle East.",
         "source": "src-azizi-2010",
+        "consequence": false
+      },
+      {
+        "span": "1832",
+        "action": "flow.arcs { from: [23.1697, 89.2137], to: [55.75, 37.62, 51.51, -0.13, 40.71, -74.01], labels: [Russia, Europe, America] }",
+        "caption": "The second crosses Russia and Europe and reaches America. Pilgrims to Mecca carry later ones.",
+        "source": "src-azizi-2010",
+        "consequence": false
+      },
+      {
+        "span": "1849",
+        "action": "marker.pin { at: [51.5133, -0.1367], label: 'John Snow in London' }",
+        "caption": "The physician John Snow links an outbreak to drinking water fouled with sewage.",
+        "source": "src-azizi-2010",
+        "consequence": false
+      },
+      {
+        "span": "1899",
+        "action": "numbers.counter { value: 6, unit: pandemics by 1899, lat: 25, lon: 60, alt: 1.6 }",
+        "caption": "Millions have died by the time the sixth begins.",
+        "source": "src-who-cholera",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1945-nuclear-age",
@@ -194,13 +194,60 @@
   ],
   "reviewer_note": "Nuclear power and the health effects of testing are outside this outline. The pin at the Trinity site is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-09",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T05:52:27.643Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1945-07-16",
+        "action": "marker.pin { at: [33.676669, -106.475561], label: 'Trinity' }",
+        "caption": "The first nuclear explosion in history takes place in New Mexico.",
+        "source": "src-doe-trinity",
+        "consequence": false
+      },
+      {
+        "span": "1945-08-06",
+        "action": "marker.pin { at: [34.39, 132.45], label: 'Hiroshima' }",
+        "caption": "Three weeks later the United States drops an atomic bomb on Hiroshima.",
+        "source": "src-osti-trinity",
+        "consequence": false
+      },
+      {
+        "span": "1949",
+        "action": "marker.pin { at: [50.44, 77.8], label: 'Soviet test' }",
+        "caption": "The Soviet Union tests a bomb in 1949. Four decades of an enormously expensive arms race follow.",
+        "source": "src-osti-coldwar",
+        "consequence": false
+      },
+      {
+        "span": "1970",
+        "action": "numbers.counter { value: 191, unit: states in the treaty today, lat: 46.2, lon: 6.15 }",
+        "caption": "The Non-Proliferation Treaty enters into force. 191 states have joined it.",
+        "source": "src-un-npt",
+        "consequence": false
+      },
+      {
+        "span": "2006",
+        "action": "sites.show { at: [38, -97, 60, 90, 53, -1.5, 47, 2, 35, 103, 24, 79, 30, 69, 40, 127], labels: ['United States', 'Russia', 'Britain', 'France', 'China', 'India', 'Pakistan', 'North Korea'], style: seat }",
+        "caption": "Eight nations in all have tested nuclear weapons openly.",
+        "source": "src-osti-prolif",
+        "consequence": true
+      }
+    ]
+  }
 }

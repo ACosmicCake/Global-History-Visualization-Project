@@ -1,7 +1,7 @@
 {
   "id": "2017-large-language-models",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -150,24 +150,44 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "2017-06-12",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "In June 2017 researchers at Google described the transformer, a neural network built entirely on attention mechanisms, without the recurrent or convolutional layers then standard, presented at the…",
-        "source": "src-arxiv-transformer"
+        "span": "2017-06",
+        "action": "marker.pin { at: [37.38605, -122.08385], label: 'Mountain View, June 2017' }",
+        "caption": "Researchers at Google describe a new kind of neural network, the transformer. It works by attention alone.",
+        "source": "src-arxiv-transformer",
+        "consequence": false
       },
       {
-        "span": "2026",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "A transformer turns each word of a text into a token and maps how every token relates to every other, which helps it use context when generating text.",
-        "source": "src-arxiv-transformer",
+        "span": "2017-12",
+        "action": "marker.pin { at: [33.76, -118.19], label: 'Long Beach, December 2017' }",
+        "caption": "It weighs how each word of a text relates to every other word. The paper is presented at the NeurIPS conference.",
+        "source": "src-neurips-transformer",
+        "consequence": false
+      },
+      {
+        "span": "2022-11",
+        "action": "marker.pin { at: [37.7625, -122.4148], label: 'ChatGPT' }",
+        "caption": "Large language models are built on it. ChatGPT brings them to the wide public.",
+        "source": "src-mit-genai",
+        "consequence": false
+      },
+      {
+        "span": "2023",
+        "action": "pulse { lat: 35, lon: -30, radius_km: 6500, label: 'Generative AI' }",
+        "caption": "Machines that write are suddenly part of daily life.",
+        "source": "src-mit-genai",
         "consequence": true
       }
     ],

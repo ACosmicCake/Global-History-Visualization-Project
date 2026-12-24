@@ -1,7 +1,7 @@
 {
   "id": "1840-mexican-american-war",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -101,31 +101,51 @@
   ],
   "reviewer_note": "Britannica gives the start as April 1846 and the first clash as 25 April, while the Case Western entry places the skirmish in May 1846. The Wikidata start of 24 April is not stated in the sources. The end year uses the 2 February 1848 treaty signing. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, case.edu; quotes machine-checked.)",
   "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T04:32:46.320Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1846",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "A war between the United States and Mexico, stemming from the 1845 US annexation of Texas and a dispute over whether Texas ended at the Nueces River or…",
-        "source": "src-ref1"
+        "span": "1845",
+        "action": "polity.show { names: [Centralist Mexico, Republic of Texas, United States of America], as_of: 1840, keep: 0 }",
+        "caption": "The United States annexes Texas, which Mexico still regards as its own.",
+        "source": "src-ref1",
+        "consequence": false
       },
       {
-        "span": "1848",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The war also reopened the slavery-extension issue.",
+        "span": "1846-04",
+        "action": "route.draw { points: [27.8, -97.4, 25.88, -97.5], labels: ['Nueces River', 'Rio Grande'], alt: 0.14 }",
+        "caption": "Which river is the border? Fighting starts in the strip between the two.",
         "source": "src-ref1",
+        "consequence": false
+      },
+      {
+        "span": "1847-09",
+        "action": "route.draw { points: [19.2, -96.13, 19.43, -99.13], labels: [Veracruz, 'Mexico City'], alt: 0.16 }",
+        "caption": "American forces land at Veracruz and march inland toward Mexico City. They win the war.",
+        "source": "src-ref2",
+        "consequence": false
+      },
+      {
+        "span": "1848-02-02",
+        "action": "polity.show { names: [Federated Republic of Mexico, United States of America], as_of: 1850, keep: 0 }",
+        "caption": "Mexico gives up more than 500,000 square miles. In the United States the quarrel over slavery in new lands flares up again.",
+        "source": "src-ref2",
         "consequence": true
       }
     ],

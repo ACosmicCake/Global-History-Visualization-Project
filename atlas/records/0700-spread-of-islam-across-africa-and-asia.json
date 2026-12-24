@@ -1,7 +1,7 @@
 {
   "id": "0700-spread-of-islam-across-africa-and-asia",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -155,13 +155,53 @@
   ],
   "reviewer_note": "Force played a part in some places, and the conversion of Iran is debated. Spread in South and Central Asia is not covered yet. The pin at Mecca is a stand-in.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:06:22.273Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0650",
+        "action": "route.draw { points: [30.04, 31.24, 32.9, 13.2, 35.68, 10.1, 34, -5], labels: ['Egypt', '', 'Kairouan', 'Maghreb'] }",
+        "caption": "In the 7th century Arab Muslims conquer North Africa.",
+        "source": "src-whe-islam-africa",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "flow.arcs { from: [34, -5, 35.68, 10.1], to: [16.77, -3, 16.27, -0.04], labels: ['Mali', 'Songhai'] }",
+        "caption": "Merchants, traders, scholars and missionaries carry Islam south to West Africa, for the most part peacefully.",
+        "source": "src-whe-islam-africa",
+        "consequence": false
+      },
+      {
+        "span": "1100",
+        "action": "route.draw { points: [15, 42.9, 11.8, 51.2, 2.04, 45.34, -4.05, 39.67, -8.96, 39.51], labels: ['Arabia', '', '', 'Swahili Coast', 'Kilwa'] }",
+        "caption": "Arab traders bring it down the coast of East Africa.",
+        "source": "src-whe-islam-africa",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "marker.pin { at: [5.1, 97.2], label: 'Pasai, Sumatra' }",
+        "caption": "By the 13th century Muslim sultans rule port cities in Southeast Asia. Pasai in Sumatra is one of them.",
+        "source": "src-encyclopedia-islam-southeast-asia",
+        "consequence": true
+      }
+    ]
+  }
 }

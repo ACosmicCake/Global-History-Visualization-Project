@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1772-partitions-of-poland",
@@ -141,40 +141,61 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1772-08-05",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Russia, Prussia, and Austria sign the First Partition treaty, stripping the Polish-Lithuanian Commonwealth of about one-third of its territory.",
-        "source": "src-ghdi-poland"
+        "span": "1770",
+        "action": "polity.show { names: [Polish-Lithuanian Commonwealth], as_of: 1770, keep: 0 }",
+        "caption": "The Polish-Lithuanian Commonwealth is large, but weaker than its neighbours.",
+        "source": "src-ghdi-poland",
+        "consequence": false
       },
       {
-        "span": "1793",
-        "action": "pulse { radius_km: 250 }",
-        "caption": "Russia and Prussia impose the Second Partition after Polish constitutional reforms, reducing the Commonwealth to a rump state.",
-        "source": "src-ghdi-poland"
+        "span": "1772-08-05",
+        "action": "flow.arcs { from: [59.94, 30.31, 52.52, 13.4, 48.21, 16.37], to: [52.22977, 21.01178], labels: ['Russia, Prussia and Austria'] }",
+        "caption": "Three powers agree to cut off about a third of it.",
+        "source": "src-ghdi-poland",
+        "consequence": false
+      },
+      {
+        "span": "1791-05-03",
+        "action": "marker.pin { at: [52.22977, 21.01178], label: 'Constitution, 1791' }",
+        "caption": "Poland reforms itself and adopts a liberal constitution. Russia and Prussia send troops and take more in 1793.",
+        "source": "src-state-poland",
+        "consequence": false
       },
       {
         "span": "1795-10-24",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The three partitioning powers complete the Third Partition, extinguishing Poland as an independent state until 1918.",
+        "action": "pulse { lat: 52.22977, lon: 21.01178, radius_km: 400, label: '24 October 1795' }",
+        "caption": "After a revolt is crushed the three divide the rest.",
         "source": "src-ghdi-poland",
+        "consequence": false
+      },
+      {
+        "span": "1918",
+        "action": "marker.pin { at: [52.22977, 21.01178], label: 'Poland returns, 1918' }",
+        "caption": "For 123 years there is no Poland on the map.",
+        "source": "src-state-poland",
         "consequence": true
       }
     ]
   },
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from GHDI and the State Department; Congress of Vienna link changed from caused to related (no causal claim on the opened pages). Warsaw is a stand-in pin.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:43.100Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

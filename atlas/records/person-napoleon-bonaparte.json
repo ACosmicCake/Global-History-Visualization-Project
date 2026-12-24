@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-napoleon-bonaparte",
@@ -158,13 +158,60 @@
   ],
   "reviewer_note": "The pin marks his birthplace, not his campaigns, which have their own record.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:56:54.003Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1769-08-15",
+        "action": "marker.pin { at: [41.9189, 8.7381], label: 'Ajaccio' }",
+        "caption": "Napoleon Bonaparte is born in Ajaccio on Corsica.",
+        "source": "src-brown-birth",
+        "consequence": false
+      },
+      {
+        "span": "1799-11",
+        "action": "marker.pin { at: [48.85, 2.35], label: 'Paris' }",
+        "caption": "He is a general by 1793. After the coup of November 1799 he rules France as First Consul.",
+        "source": "src-chateau-versailles",
+        "consequence": false
+      },
+      {
+        "span": "1804-05",
+        "action": "pulse { lat: 48.85, lon: 2.35, radius_km: 300, label: 'Emperor of the French' }",
+        "caption": "In May 1804 he becomes emperor.",
+        "source": "src-chateau-versailles",
+        "consequence": false
+      },
+      {
+        "span": "1812",
+        "action": "polity.show { names: [First French Empire], as_of: 1812, label: 'First French Empire', keep: 0 }",
+        "caption": "He sets out to conquer Europe.",
+        "source": "src-chateau-versailles",
+        "consequence": false
+      },
+      {
+        "span": "1821-05-05",
+        "action": "route.draw { points: [45.9, -1, 25, -20, 0, -15, -15.95, -5.7], labels: ['France', '', '', 'St Helena'] }",
+        "caption": "After his final defeat he is sent to St Helena, where he dies on 5 May 1821.",
+        "source": "src-brown-death",
+        "consequence": true
+      }
+    ]
+  }
 }

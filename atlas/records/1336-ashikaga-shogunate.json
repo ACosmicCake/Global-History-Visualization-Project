@@ -1,7 +1,7 @@
 {
   "id": "1336-ashikaga-shogunate",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -94,28 +94,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1336",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Ashikaga Takauji establishes the second shogunate in Kyoto's Muromachi district as Japan splits between Northern and Southern imperial courts.",
+        "action": "marker.pin { at: [35.02107, 135.75385], label: 'Muromachi, Kyoto' }",
+        "caption": "Ashikaga Takauji founds Japan’s second military government in Kyoto.",
         "source": "src-encyc-takauji",
         "consequence": false
       },
       {
-        "span": "1467–1477",
-        "action": "region.fill { radius_km: 150 }",
-        "caption": "War among vassal barons from 1467 to 1477 destroys shogunal hegemony, leaving autonomous daimyos fighting across Japan's Age of Provincial Wars.",
+        "span": "1337",
+        "action": "sites.show { at: [35.02, 135.75, 34.37, 135.86], labels: ['Northern court', 'Southern court, Yoshino'], alt: 0.14 }",
+        "caption": "Until 1392 there are two emperors, one in the north and one in the south.",
+        "source": "src-encyc-takauji",
+        "consequence": false
+      },
+      {
+        "span": "1467",
+        "action": "pulse { lat: 35.02107, lon: 135.75385, radius_km: 40, label: 'Civil war, 1467 to 1477' }",
+        "caption": "A war among the great lords breaks the shogun’s power. The provinces go their own way.",
         "source": "src-encyc-nobunaga",
-        "consequence": true
+        "consequence": false
+      },
+      {
+        "span": "1490",
+        "action": "marker.pin { at: [35.027, 135.798], label: 'Silver Pavilion' }",
+        "caption": "Meanwhile the shoguns favour Zen art, Noh drama and the tea ceremony. Their taste still shapes Japan.",
+        "source": "src-asianart-tea",
+        "consequence": false
       },
       {
         "span": "1573",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "Oda Nobunaga deposes the last Ashikaga shogun, formally ending the shogunate and clearing the path toward military unification.",
+        "action": "flow.arcs { from: [35.4, 136.75], to: [35.02107, 135.75385], labels: ['Oda Nobunaga'] }",
+        "caption": "The warlord Oda Nobunaga drives the last Ashikaga shogun out.",
         "source": "src-encyc-nobunaga",
         "consequence": true
       }
@@ -219,6 +233,11 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

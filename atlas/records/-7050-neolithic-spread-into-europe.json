@@ -1,7 +1,7 @@
 {
   "id": "-7050-neolithic-spread-into-europe",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -121,23 +121,38 @@
   ],
   "reviewer_note": "A process spanning thousands of years, so the Aegean pin is a loose marker with 1500 km uncertainty, not an origin point. The id year -7050 is not sourced: opened pages give 8000-3000 BCE; I used the sourced range. Migration vs diffusion is still debated; the summary reports what the two papers conclude.",
   "author": "historian-agent:o-s37",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "-7999",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Farming reached Europe from the Near East and Anatolia over several thousand years, between about 8000 and 3000 BCE by one estimate.",
-        "source": "src-haak"
+        "action": "region.fill { lat: 38.5, lon: 33, radius_km: 500, label: 'Farmers of Anatolia' }",
+        "caption": "Farming is established in the Near East and Anatolia.",
+        "source": "src-isern",
+        "consequence": false
       },
       {
-        "span": "-2999",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Models favour movement of people over spread of ideas alone, with only limited mixing with local hunter-gatherers.",
+        "span": "-6500",
+        "action": "flow.arcs { from: [38.5, 30], to: [39.5, 22.4, 44, 21], labels: [Greece, Balkans] }",
+        "caption": "Farmers cross the Aegean and move into the Balkans.",
         "source": "src-haak",
+        "consequence": false
+      },
+      {
+        "span": "-5500",
+        "action": "flow.arcs { from: [44, 21], to: [51, 11, 43.5, 4], labels: ['Central Europe', 'Western Mediterranean'] }",
+        "caption": "Their descendants press on. The DNA of early farmers in central Europe is close to that of Anatolia.",
+        "source": "src-haak",
+        "consequence": false
+      },
+      {
+        "span": "-3000",
+        "action": "region.fill { lat: 50, lon: 8, radius_km: 1300, label: 'A farming continent' }",
+        "caption": "After about 5,000 years farming covers most of Europe. It came mainly with people and not as an idea alone.",
+        "source": "src-isern",
         "consequence": true
       }
     ],
@@ -149,6 +164,11 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

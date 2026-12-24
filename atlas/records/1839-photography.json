@@ -1,7 +1,7 @@
 {
   "id": "1839-photography",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -152,24 +152,44 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1839",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1827 Nicéphore Niépce fixed a view of his estate at Saint-Loup-de-Varennes on a bitumen-coated pewter plate after days of exposure.",
-        "source": "src-hrc-niepce"
+        "span": "1827",
+        "action": "marker.pin { at: [46.7, 4.85], label: 'Saint-Loup-de-Varennes' }",
+        "caption": "Nicéphore Niépce coats a metal plate with bitumen and lets light work on it for days. He has fixed the view of his estate.",
+        "source": "src-hrc-niepce",
+        "consequence": false
       },
       {
-        "span": "1839",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "His partner Louis Daguerre developed a process needing minutes, announced in January 1839; on 19 August 1839 the French government made the daguerreotype freely available to the world…",
-        "source": "src-hrc-niepce",
+        "span": "1839-08-19",
+        "action": "marker.pin { at: [48.8535, 2.3484], label: 'Paris, 1839' }",
+        "caption": "His partner Louis Daguerre needs only minutes. The French government gives the method to the world for free.",
+        "source": "src-ebsco-daguerre",
+        "consequence": false
+      },
+      {
+        "span": "1839-09",
+        "action": "marker.pin { at: [51.51, -0.6], label: 'Herschel in England' }",
+        "caption": "John Herschel finds a better way to fix the image, and he makes up the word photography.",
+        "source": "src-ebsco-daguerre",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "flow.arcs { from: [48.8535, 2.3484], to: [40.71, -74.01, 55.75, 37.62, 28.6, 77.2], labels: ['', '', ''] }",
+        "caption": "It changes art, helps science and alters how people see the world.",
+        "source": "src-fi-daguerreotype",
         "consequence": true
       }
     ],

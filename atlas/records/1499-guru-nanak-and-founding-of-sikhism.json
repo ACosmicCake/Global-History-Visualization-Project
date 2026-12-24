@@ -1,7 +1,7 @@
 {
   "id": "1499-guru-nanak-and-founding-of-sikhism",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "Least sure: 1499 is a traditional date reckoned from the 1469 birth and \"age thirty\"; Patheos says \"around 30\". The Sultanpur setting is also from tradition (a river experience). Kartarpur (founded later) is not pinned here. No Sikh record exists yet in the atlas to link.",
   "author": "historian-agent:o-s70",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:10:28.422Z",
   "changelog": [
     {
@@ -145,24 +145,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1499",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In Sikh tradition, Guru Nanak, born in 1469 at Talwandi in Punjab, had a profound religious experience at about the age of thirty, dated to 1499, while living…",
-        "source": "src-sikhs-nanak"
+        "span": "1469",
+        "action": "marker.pin { at: [31.45, 73.7], label: 'Talwandi, 1469' }",
+        "caption": "Nanak is born in a village of the Punjab.",
+        "source": "src-sikhs-nanak",
+        "consequence": false
       },
       {
         "span": "1499",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He later founded the settlement of Kartarpur on the Ravi, where a community gathered around him.",
-        "source": "src-sikhs-nanak",
+        "action": "marker.pin { at: [31.214677, 75.196019], label: 'Sultanpur Lodhi' }",
+        "caption": "He works in the governor’s stores. At about thirty, tradition says, he has an overwhelming experience of God.",
+        "source": "src-patheos-nanak",
+        "consequence": false
+      },
+      {
+        "span": "1522",
+        "action": "marker.pin { at: [32.09, 75.02], label: 'Kartarpur' }",
+        "caption": "He founds a settlement at Kartarpur on the river Ravi.",
+        "source": "src-gtemple-nanak",
+        "consequence": false
+      },
+      {
+        "span": "1539",
+        "action": "pulse { lat: 31.5, lon: 75, radius_km: 250, label: 'The first Sikhs' }",
+        "caption": "A community gathers around him there. Sikhism grows from it.",
+        "source": "src-gtemple-nanak",
         "consequence": true
       }
     ],

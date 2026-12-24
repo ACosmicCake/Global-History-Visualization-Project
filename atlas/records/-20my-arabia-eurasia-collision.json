@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-20my-arabia-eurasia-collision",
@@ -151,31 +151,44 @@
   ],
   "reviewer_note": "Least sure of the age, which the sources disagree on; the id says 20 Ma but the range here is 42 to 15 Ma. Pin is a proxy (Bitlis). Paleo from the GPlates service for 42.17E 38.49N at 20 Ma: MULLER2019 33.39N 37.54E (used), MERDITH2021 31.02N 39.63E, PALEOMAP 35.59N 40.62E; the models disagree.",
   "author": "historian-agent:o-s112",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T19:12:16.678Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-42000000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "The Arabian plate collided with Eurasia along a zone from eastern Anatolia to the Zagros, and when it began is debated.",
-        "source": "src-mouthereau"
+        "span": "c. 42 million years ago",
+        "action": "flow.arcs { from: [27, 45], to: [38.7, 41], labels: ['Arabia moves north'] }",
+        "caption": "Arabia drifts toward Eurasia. One study has the two touch in eastern Anatolia by about 42 million years ago.",
+        "source": "src-darin",
+        "consequence": false
       },
       {
-        "span": "-15000000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Darin and Umhoefer (2022) argue it began by about 42 Ma in eastern Anatolia and reached the southeastern Zagros by 25 to 15 Ma.",
+        "span": "c. 20 million years ago",
+        "action": "marker.pin { at: [38.4950867, 42.1678372], label: 'Bitlis thrust zone' }",
+        "caption": "Another puts the collision at Bitlis at about 20 million years ago.",
         "source": "src-mouthereau",
+        "consequence": false
+      },
+      {
+        "span": "c. 15 million years ago",
+        "action": "route.draw { points: [38.5, 42.2, 34, 47, 28, 54], labels: [Bitlis, Zagros, ''] }",
+        "caption": "The contact spreads southeast along the line of the Zagros. When it all began is still debated.",
+        "source": "src-darin",
         "consequence": true
       }
     ],

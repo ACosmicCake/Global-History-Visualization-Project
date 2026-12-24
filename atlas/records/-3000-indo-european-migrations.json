@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-3000-indo-european-migrations",
@@ -142,13 +142,53 @@
   ],
   "reviewer_note": "The link between genes and languages is an inference. This covers the move into Europe only, not the whole Indo-European spread. The pin is a stand-in on the steppe.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T21:39:20.223Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "3300 BCE",
+        "action": "region.fill { lat: 49, lon: 46, radius_km: 900, label: 'Yamnaya herders' }",
+        "caption": "Yamnaya herders live on the grasslands north of the Black Sea and the Caspian.",
+        "source": "src-nature-haak2015",
+        "consequence": false
+      },
+      {
+        "span": "2500 BCE",
+        "action": "flow.arcs { from: [49, 46], to: [51.5, 12], labels: ['Move into Central Europe'] }",
+        "caption": "About 4,500 years ago their descendants move into Central Europe in great numbers.",
+        "source": "src-nature-haak2015",
+        "consequence": false
+      },
+      {
+        "span": "2500 BCE",
+        "action": "numbers.counter { value: 75, unit: per cent steppe ancestry, lat: 51.5, lon: 12 }",
+        "caption": "People of the Corded Ware culture in Germany trace about three quarters of their ancestry to the steppe.",
+        "source": "src-mpg-haak2015",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 50, lon: 15, radius_km: 1700, label: 'Indo-European languages' }",
+        "caption": "The authors argue that this migration brought at least some of the Indo-European languages of Europe.",
+        "source": "src-nature-haak2015",
+        "consequence": true
+      }
+    ]
+  }
 }

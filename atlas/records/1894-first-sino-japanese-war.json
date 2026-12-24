@@ -1,7 +1,7 @@
 {
   "id": "1894-first-sino-japanese-war",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -91,22 +91,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1894-07-25",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "Hostilities begin off the Korean coast, leading to rapid Japanese land advances through Pyongyang and into Manchuria.",
+        "span": "1894-06",
+        "action": "flow.arcs { from: [39.9, 116.4, 35.69, 139.69], to: [37.57, 126.98], labels: ['Chinese and Japanese troops'] }",
+        "caption": "Korea cannot put down a rebellion and asks China for help. Japan sends troops as well.",
+        "source": "src-ebsco-sino-japanese",
+        "consequence": false
+      },
+      {
+        "span": "1894-09",
+        "action": "route.draw { points: [37.57, 126.98, 39.03, 125.75, 40.1, 124.4, 38.81, 121.24], labels: [Seoul, Pyongyang, 'Yalu River', 'Port Arthur'] }",
+        "caption": "Japan wins on land, crosses into Manchuria and takes Port Arthur.",
         "source": "src-mit-throwing-off-asia",
         "consequence": false
       },
       {
-        "span": "1895-04-17",
-        "action": "pulse { radius_km: 1000 }",
-        "caption": "China signs the Treaty of Shimonoseki, ceding Taiwan to Japan and transforming the regional balance of power in East Asia.",
+        "span": "1894-09-17",
+        "action": "marker.pin { at: [39.2, 123.1], label: 'Battle of the Yellow Sea' }",
+        "caption": "At sea its new navy defeats the Chinese fleet.",
         "source": "src-ebsco-sino-japanese",
+        "consequence": false
+      },
+      {
+        "span": "1895-04-17",
+        "action": "marker.pin { at: [33.95548, 130.93713], label: 'Shimonoseki, 17 April 1895' }",
+        "caption": "China makes peace. It cedes Taiwan and recognises Korea as independent.",
+        "source": "src-ebsco-sino-japanese",
+        "consequence": false
+      },
+      {
+        "span": "1896",
+        "action": "polity.show { names: [Empire of Japan, Qing Dynasty], as_of: 1900, keep: 0 }",
+        "caption": "Japan is now a major power in East Asia.",
+        "source": "src-mit-throwing-off-asia",
         "consequence": true
       }
     ]
@@ -166,13 +187,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: relaunched record. Start day 25 July was not on the opened pages (month kept); Pescadores and the claim that it hastened the Qing collapse dropped; Meiji link made related. Shimonoseki pin from GeoNames, where the treaty was signed.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:19.406Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

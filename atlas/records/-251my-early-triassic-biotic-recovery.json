@@ -1,7 +1,7 @@
 {
   "id": "-251my-early-triassic-biotic-recovery",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -113,23 +113,31 @@
     }
   ],
   "reviewer_note": "Least sure of the relative roles of episodic heat spikes versus persistent oceanic anoxia in delaying reef and benthic ecosystem recovery until the Middle Triassic.",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-251902000",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Following the end-Permian mass extinction, terrestrial and marine ecosystems endured a protracted recovery spanning the five million years of the Early Triassic until the Middle Triassic Anisian stage.",
-        "source": "src-ics-chart"
+        "span": "c. 251.9 million years ago",
+        "action": "scene.dim { level: 0.4, lat: 20, lon: 40, alt: 2 }",
+        "caption": "The worst extinction of all has just emptied the land and the sea.",
+        "source": "src-ics-chart",
+        "consequence": false
       },
       {
-        "span": "-246700000",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Suppressed by repeated thermal crises and widespread ocean anoxia, global biodiversity remained low while opportunistic disaster taxa dominated, until rebuilt trophic networks and ecological niches allowed modern marine…",
-        "source": "src-ics-chart",
+        "span": "c. 250 million years ago",
+        "action": "pulse { lat: 0, lon: 60, radius_km: 5000, label: 'Hot, with little oxygen' }",
+        "caption": "Heat returns again and again, and wide parts of the sea lose their oxygen. A few hardy species dominate.",
+        "source": "src-sahney-benton-2008",
+        "consequence": false
+      },
+      {
+        "span": "c. 246.7 million years ago",
+        "action": "numbers.counter { value: 5, prefix: about, unit: million years to recover, lat: 20, lon: 40, alt: 2 }",
+        "caption": "Food webs are slowly rebuilt. Modern kinds of sea life spread, and so do the ancestors of dinosaurs and mammals.",
+        "source": "src-sahney-benton-2008",
         "consequence": true
       }
     ],
@@ -141,6 +149,11 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s40",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "polity-achaemenid-empire",
   "kind": "polity",
   "title": "Achaemenid Empire",
@@ -151,6 +151,53 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0550 BCE",
+        "action": "marker.pin { at: [30.19383, 53.16729], label: 'Pasargadae' }",
+        "caption": "Cyrus the Great, king of Persis, defeats Astyages of Media.",
+        "source": "src-livius-achaemenids",
+        "consequence": false
+      },
+      {
+        "span": "0539 BCE",
+        "action": "flow.arcs { from: [30.19, 53.17], to: [32.54, 44.42], labels: ['Cyrus takes Babylon'] }",
+        "caption": "He captures Babylon.",
+        "source": "src-livius-achaemenids",
+        "consequence": false
+      },
+      {
+        "span": "0500 BCE",
+        "action": "polity.show { names: [Achaemenid Empire], as_of: -500, label: 'Achaemenid Empire', keep: 0 }",
+        "caption": "Under Darius the empire stretches from Macedonia to what is now Pakistan.",
+        "source": "src-whe-achaemenid",
+        "consequence": false
+      },
+      {
+        "span": "0490 BCE",
+        "action": "sites.show { at: [30.1939, 53.1673, 29.9355, 52.8915], labels: ['Pasargadae', 'Persepolis'], style: seat }",
+        "caption": "Pasargadae and Persepolis serve as capitals.",
+        "source": "src-whe-achaemenid",
+        "consequence": false
+      },
+      {
+        "span": "0330 BCE",
+        "action": "route.draw { points: [36.84, 36.21, 36.36, 43.25, 29.94, 52.89], labels: ['Issus', 'Gaugamela', 'Persepolis'] }",
+        "caption": "Alexander defeats Darius III at Issus and at Gaugamela, and the empire ends.",
+        "source": "src-livius-achaemenids",
+        "consequence": true
+      }
+    ]
+  }
 }

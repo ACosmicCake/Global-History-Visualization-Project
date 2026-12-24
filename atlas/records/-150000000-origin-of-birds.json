@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-150000000-origin-of-birds",
@@ -81,21 +81,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-160000000",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "Bipedal theropod dinosaurs began evolving small body sizes, feathers, and wings about 160 million years ago.",
+        "span": "c. 165 million years ago",
+        "action": "region.fill { lat: 48.9, lon: 11, radius_km: 900, label: 'Theropods' }",
+        "caption": "Theropods are dinosaurs that walk on two legs and mostly eat meat. Tyrannosaurus will be one of them.",
         "source": "src-nhm",
         "consequence": false
       },
       {
-        "span": "-150000000",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Avian lineages survived the end-Cretaceous extinction to become the only living dinosaurs, diversifying into modern birds.",
+        "span": "c. 160 million years ago",
+        "action": "pulse { lat: 48.9, lon: 11, radius_km: 1500, label: 'Smaller, feathered' }",
+        "caption": "Some lines shrink. They have feathers long before they fly, and perhaps some take to the trees.",
+        "source": "src-nhm",
+        "consequence": false
+      },
+      {
+        "span": "c. 150 million years ago",
+        "action": "marker.pin { at: [48.8903, 10.9681], label: 'Archaeopteryx, Solnhofen' }",
+        "caption": "In the limestone of Solnhofen in Germany lies Archaeopteryx, the oldest known bird.",
+        "source": "src-iugs",
+        "consequence": false
+      },
+      {
+        "span": "c. 66 million years ago",
+        "action": "pulse { lat: 20, lon: -20, radius_km: 6000, label: 'The dinosaurs that survive' }",
+        "caption": "When the other dinosaurs die out, birds live on. They are the only dinosaurs alive today.",
         "source": "src-nhmu",
         "consequence": true
       }
@@ -151,13 +165,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: survival-of-the-K-Pg-extinction and species-richness claims dropped (not on the opened pages); summary rewritten from NHM London and NHM Utah. IUGS gives 48 53 25 N, 10 58 05 E for the Solnhofen-Eichstatt site, matching the pin.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:20.515Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

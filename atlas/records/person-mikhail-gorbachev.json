@@ -1,7 +1,7 @@
 {
   "id": "person-mikhail-gorbachev",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -136,13 +136,60 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: Wikipedia source checked as GA (wiki.mjs); summary rewritten from it and the Nobel Prize facts page. Chernobyl contemporary link dropped. Recent subject: T capped at 2.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:05.968Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1931-03-02",
+        "action": "marker.pin { at: [45.9175, 41.307222], label: 'Privolnoye' }",
+        "caption": "Mikhail Gorbachev is born in a village in southern Russia.",
+        "source": "src-nobelprize-gorbachev",
+        "consequence": false
+      },
+      {
+        "span": "1985",
+        "action": "marker.pin { at: [55.752, 37.6178], label: 'Moscow' }",
+        "caption": "The Communist Party of the Soviet Union elects him general secretary.",
+        "source": "src-nobelprize-gorbachev",
+        "consequence": false
+      },
+      {
+        "span": "1987",
+        "action": "polity.show { names: [Union of Soviet Socialist Republics], as_of: 1987, label: 'Soviet Union', keep: 0 }",
+        "caption": "Glasnost opens up speech and the press. Perestroika tries to loosen the control of the economy.",
+        "source": "src-wiki-gorbachev",
+        "consequence": false
+      },
+      {
+        "span": "1989-11-09",
+        "action": "marker.pin { at: [52.52, 13.4], label: 'Berlin Wall' }",
+        "caption": "He meets Ronald Reagan to limit nuclear arms. In 1989 the Berlin Wall falls, and the Cold War ends peacefully.",
+        "source": "src-nobelprize-gorbachev",
+        "consequence": false
+      },
+      {
+        "span": "1991-12",
+        "action": "polity.show { names: [Russian Federation], as_of: 1992, label: 'Russia', keep: 0 }",
+        "caption": "In 1991 the Soviet Union dissolves. He was its last leader.",
+        "source": "src-wiki-gorbachev",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1957-space-race",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -168,23 +168,50 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1957",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Born of the post-war rivalry between the United States and the Soviet Union, the Space Race followed both powers announcing satellite plans in 1955.",
-        "source": "src-rmg-space-race"
+        "span": "1955",
+        "action": "polity.show { names: [United States of America, Union of Soviet Socialist Republics], as_of: 1955, keep: 0 }",
+        "caption": "Two rivals both announce that they will launch a satellite.",
+        "source": "src-rmg-space-race",
+        "consequence": false
       },
       {
-        "span": "1975",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The Soviets launched Sputnik 1, the first artificial satellite, on 4 October 1957, sparking fear across the globe; the US founded NASA in 1958.",
+        "span": "1957-10-04",
+        "action": "marker.pin { at: [45.9179, 63.4084], label: 'Sputnik, October 1957' }",
+        "caption": "The Soviet Union is first. Fear spreads in the West, and the United States founds NASA.",
+        "source": "src-rmg-space-race",
+        "consequence": false
+      },
+      {
+        "span": "1961-04-12",
+        "action": "marker.pin { at: [45.9179, 63.4084], label: 'Gagarin, April 1961' }",
+        "caption": "Yuri Gagarin is the first human being in space. President Kennedy promises a landing on the Moon within the decade.",
+        "source": "src-miller-space-race",
+        "consequence": false
+      },
+      {
+        "span": "1969-07-16",
+        "action": "marker.pin { at: [28.608, -80.604], label: 'Apollo 11, July 1969' }",
+        "caption": "From Florida three men fly to the Moon, and two of them walk on it.",
+        "source": "src-nasm-space-race",
+        "consequence": false
+      },
+      {
+        "span": "1975-07",
+        "action": "sites.show { at: [28.608, -80.604, 45.9179, 63.4084], labels: [Apollo, Soyuz] }",
+        "caption": "An American and a Soviet ship meet in orbit. The race is over.",
         "source": "src-rmg-space-race",
         "consequence": true
       }

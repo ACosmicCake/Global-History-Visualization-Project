@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1787-united-states-constitution",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "The source gives May 1787 for the opening, so no exact opening day is stated. Ratification came later and is not covered here.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T15:42:36.406Z",
   "changelog": [
     {
@@ -143,24 +143,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1787",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In May 1787 the Constitutional Convention met at the State House in Philadelphia to revise the Articles of Confederation, under which leaders feared the young country might collapse.",
-        "source": "src-nara-constitution"
+        "span": "1787-05",
+        "action": "marker.pin { at: [39.948611, -75.15], label: 'Philadelphia, May 1787' }",
+        "caption": "The thirteen states are loosely joined, and leaders fear a collapse. Delegates meet to repair the rules.",
+        "source": "src-nara-constitution",
+        "consequence": false
       },
       {
-        "span": "1787",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It remains one of the world's longest-lived and most emulated constitutions.",
+        "span": "1787-06",
+        "action": "polity.show { names: [United States of America], as_of: 1786, label: 'United States', keep: 0 }",
+        "caption": "By the middle of June they decide to design a new government instead.",
         "source": "src-nara-constitution",
+        "consequence": false
+      },
+      {
+        "span": "1787-08",
+        "action": "numbers.counter { value: 1808, unit: 'the year until which the slave trade may go on', lat: 39.95, lon: -75.15 }",
+        "caption": "They bargain all summer. One of the compromises protects the slave trade for twenty more years.",
+        "source": "src-nara-constitution",
+        "consequence": false
+      },
+      {
+        "span": "1787-09-17",
+        "action": "numbers.counter { value: 38, unit: delegates sign, lat: 39.948611, lon: -75.15 }",
+        "caption": "The Constitution is signed on 17 September 1787. Few have lasted as long or been copied as often.",
+        "source": "src-unesco-independence-hall",
         "consequence": true
       }
     ],

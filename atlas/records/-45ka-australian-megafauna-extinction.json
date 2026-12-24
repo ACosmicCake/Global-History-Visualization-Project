@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:o-s28",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "-45ka-australian-megafauna-extinction",
   "kind": "process",
   "title": "Australian megafauna extinction",
@@ -124,24 +124,37 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-51200",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Australia's largest land animals disappeared in the late Pleistocene.",
-        "source": "src-anu-roberts"
+        "span": "-58000",
+        "action": "flow.arcs { from: [-9, 125], to: [-14, 131], labels: ['People arrive'] }",
+        "caption": "People reach Australia. Giant animals still live there.",
+        "source": "src-mq-saltre",
+        "consequence": false
       },
       {
-        "span": "-39800",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "Dating of remains from 28 sites put the continent-wide extinction at about 46,400 years ago.",
+        "span": "-44450",
+        "action": "region.fill { lat: -27, lon: 133, radius_km: 1800, label: '28 sites' }",
+        "caption": "Remains from 28 sites put their end at about 46,400 years ago, across the whole continent.",
         "source": "src-anu-roberts",
+        "consequence": false
+      },
+      {
+        "span": "-44000",
+        "action": "numbers.counter { value: 13500, prefix: about, unit: years after people came, lat: -27, lon: 133, alt: 1.3 }",
+        "caption": "A later study finds a long overlap and argues that climate was not the main cause. The question stays open.",
+        "source": "src-mq-saltre",
         "consequence": true
       }
     ],

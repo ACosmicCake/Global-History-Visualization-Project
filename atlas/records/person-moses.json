@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-moses",
@@ -108,13 +108,53 @@
   ],
   "reviewer_note": "Moses is known only from religious tradition. The Jewish Virtual Library article does not address historicity and I opened no source that does; its footnote ties the dates to Seder Olam Rabbah. Encyclopedia.com says Ras Siyagha is the more likely Pisgah though Ras al-Nibaa kept the name; the pin is the mountain, not one peak.",
   "author": "historian-agent:essentials-a",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:32.086Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1300 BCE",
+        "action": "pulse { lat: 30.7, lon: 31.9, radius_km: 150, label: 'Egypt' }",
+        "caption": "In Jewish and biblical tradition Moses leads the Israelites out of Egypt.",
+        "source": "src-jvl-moses",
+        "consequence": false
+      },
+      {
+        "span": "1300 BCE",
+        "action": "marker.pin { at: [28.5394, 33.9753], label: 'Mount Sinai (traditional)' }",
+        "caption": "He brings down the law from Mount Sinai.",
+        "source": "src-jvl-moses",
+        "consequence": false
+      },
+      {
+        "span": "1271 BCE",
+        "action": "marker.pin { at: [31.7681678, 35.725269], label: 'Mount Nebo' }",
+        "caption": "On Mount Nebo he sees the Promised Land and dies, at 120 years old.",
+        "source": "src-ency-nebo",
+        "consequence": false
+      },
+      {
+        "span": "1271 BCE",
+        "action": "pulse { lat: 31.77, lon: 35.73, radius_km: 300, label: 'Dates from tradition' }",
+        "caption": "His dates come from a rabbinic chronology. No independent evidence confirms them.",
+        "source": "src-jvl-moses",
+        "consequence": true
+      }
+    ]
+  }
 }

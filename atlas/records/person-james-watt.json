@@ -1,7 +1,7 @@
 {
   "id": "person-james-watt",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "person",
@@ -137,13 +137,60 @@
   ],
   "reviewer_note": "Sources differ on the condenser: Glasgow University says 1765 (Glasgow Green), the Science Museum Group says 1767 after repairing a Newcomen model; I follow the university. Glasgow dates his instrument-maker work 1756-1764, the Science Museum Group a return in 1757. The pin is the city, not Watt's workshop.",
   "author": "historian-agent:essentials-f2",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:26.746Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1736",
+        "action": "marker.pin { at: [55.95, -4.76], label: 'Greenock' }",
+        "caption": "James Watt is born in Greenock.",
+        "source": "src-gla",
+        "consequence": false
+      },
+      {
+        "span": "1757",
+        "action": "marker.pin { at: [55.861155, -4.2501687], label: 'Glasgow' }",
+        "caption": "He makes mathematical instruments for the University of Glasgow.",
+        "source": "src-gla",
+        "consequence": false
+      },
+      {
+        "span": "1765",
+        "action": "marker.pin { at: [55.85, -4.236], label: 'Glasgow Green' }",
+        "caption": "On a walk across Glasgow Green he thinks of a separate condenser. Steam engines will need far less fuel.",
+        "source": "src-gla",
+        "consequence": false
+      },
+      {
+        "span": "1774",
+        "action": "flow.arcs { from: [55.86, -4.25], to: [52.4995, -1.927], labels: ['Soho, Birmingham'] }",
+        "caption": "He moves to Birmingham as the partner of Matthew Boulton.",
+        "source": "src-bham",
+        "consequence": false
+      },
+      {
+        "span": "1819",
+        "action": "marker.pin { at: [52.51, -1.93], label: 'Heathfield' }",
+        "caption": "He dies at Heathfield in 1819.",
+        "source": "src-bham",
+        "consequence": true
+      }
+    ]
+  }
 }

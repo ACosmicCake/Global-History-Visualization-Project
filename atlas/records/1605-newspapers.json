@@ -1,7 +1,7 @@
 {
   "id": "1605-newspapers",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -142,23 +142,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1605",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1605 Johann Carolus, a Strasbourg news agent who sold handwritten weekly newsletters to subscribers, acquired a press and sought a monopoly from the city council to print…",
-        "source": "src-historytoday-newspaper"
+        "action": "marker.pin { at: [48.5846, 7.7507], label: 'Strasbourg' }",
+        "caption": "Johann Carolus sells news written out by hand every week. He buys a press and starts to print it.",
+        "source": "src-historytoday-newspaper",
+        "consequence": false
       },
       {
         "span": "1609",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "His Relation, whose earliest surviving issues date from 1609, is widely counted as the first printed newspaper.",
+        "action": "pulse { lat: 48.5846, lon: 7.7507, radius_km: 40, label: 'Relation' }",
+        "caption": "The oldest copies of his Relation that survive are from 1609. It is widely counted as the first newspaper.",
+        "source": "src-hoi-relation",
+        "consequence": false
+      },
+      {
+        "span": "1631",
+        "action": "flow.arcs { from: [48.5846, 7.7507], to: [52.37, 4.9, 48.86, 2.35, 51.51, -0.09], labels: [Amsterdam, Paris, London] }",
+        "caption": "Papers spread to the Low Countries, Paris and London. Few people read them yet.",
+        "source": "src-historytoday-newspaper",
+        "consequence": false
+      },
+      {
+        "span": "1850",
+        "action": "pulse { lat: 51, lon: 0, radius_km: 900, label: 'Steam presses' }",
+        "caption": "In the 19th century steam presses print daily papers for the many. They become central to public life.",
         "source": "src-historytoday-newspaper",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-thomas-aquinas",
@@ -129,21 +129,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1225",
-        "action": "pulse { radius_km: 15 }",
-        "caption": "Thomas Aquinas is born near Aquino at the castle of Roccasecca.",
+        "action": "marker.pin { at: [41.55132, 13.66711], label: 'Roccasecca' }",
+        "caption": "Thomas is born into a noble family with a castle at Roccasecca.",
         "source": "src-iep-aquinas",
         "consequence": false
       },
       {
+        "span": "1244",
+        "action": "marker.pin { at: [40.85, 14.27], label: 'Naples' }",
+        "caption": "As a student in Naples he joins the Dominicans, a new order of preaching friars.",
+        "source": "src-sep-aquinas",
+        "consequence": false
+      },
+      {
+        "span": "1250",
+        "action": "route.draw { points: [40.85, 14.27, 48.85, 2.35, 50.94, 6.96], labels: [Naples, Paris, Cologne] }",
+        "caption": "He studies in Paris, and in Cologne under Albert the Great.",
+        "source": "src-iep-aquinas",
+        "consequence": false
+      },
+      {
+        "span": "1270",
+        "action": "marker.pin { at: [48.8467, 2.3431], label: 'University of Paris' }",
+        "caption": "In Paris he teaches theology. In his Summa theologiae he brings Aristotle and Christian faith together.",
+        "source": "src-sep-aquinas",
+        "consequence": false
+      },
+      {
         "span": "1274-03-07",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "Aquinas dies at Fossanova Abbey, leaving a philosophical synthesis of Christian theology and Aristotelian philosophy.",
+        "action": "marker.pin { at: [41.437, 13.387], label: 'Fossanova Abbey' }",
+        "caption": "He dies in 1274. In 1879 the pope holds him up as the model of a Christian philosopher.",
         "source": "src-sep-aquinas",
         "consequence": true
       }
@@ -151,13 +172,18 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from SEP and IEP; unrelated Magna Carta and Holy Roman Empire links replaced with Aristotle and the rise of universities. Pin at Roccasecca, the family castle (SEP: born near Aquino).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:36:47.834Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

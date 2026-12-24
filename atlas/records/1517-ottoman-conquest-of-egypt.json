@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1517-ottoman-conquest-of-egypt",
@@ -139,30 +139,50 @@
   ],
   "reviewer_note": "Battle date differs by a day between sources (22 vs 23 Jan 1517); pin is Cairo as proxy for the nearby Raydaniyah battlefield.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T21:47:09.933Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1517",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In January 1517 Ottoman forces under Sultan Selim I defeated the Mamluk army at Raydaniyah, just outside Cairo, and took Egypt.",
-        "source": "src-ebsco"
+        "span": "1516",
+        "action": "flow.arcs { from: [41.01, 28.95], to: [36.2, 37.16], labels: ['Selim I'] }",
+        "caption": "The Ottoman sultan Selim I marches against the Mamluks, who rule Egypt and Syria.",
+        "source": "src-historynet",
+        "consequence": false
       },
       {
-        "span": "1517",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The campaign ended the Mamluk sultanate as an independent power, which was folded into the Ottoman Empire, though Mamluks stayed active in Egyptian affairs until 1811.",
+        "span": "1517-01-22",
+        "action": "marker.pin { at: [30.0626, 31.2497], label: 'Raydaniyah' }",
+        "caption": "Outside Cairo his army beats them.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1517-02",
+        "action": "polity.show { names: [Ottoman Empire], as_of: 1530, label: 'Ottoman Empire', keep: 0 }",
+        "caption": "Egypt joins the Ottoman Empire.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1811",
+        "action": "marker.pin { at: [30.03, 31.26], label: 'Cairo, 1811' }",
+        "caption": "Mamluks keep much power in the country all the same, until 1811.",
         "source": "src-ebsco",
         "consequence": true
       }

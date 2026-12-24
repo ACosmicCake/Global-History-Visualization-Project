@@ -1,7 +1,7 @@
 {
   "id": "1981-hiv-aids-pandemic",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -125,24 +125,31 @@
   ],
   "reviewer_note": "Pin is Los Angeles, the sourced first-reported location, not an origin of the virus (origin is not claimed). WHO cumulative death range is given as printed with no stated year. CDC page itself notes June 4 vs 5; 5 June used.",
   "author": "historian-agent:o-s73",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 24,
     "beats": [
       {
         "span": "1981-06-05",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "CDC reports Pneumocystis pneumonia in five young men at three Los Angeles hospitals; two died.",
+        "action": "marker.pin { at: [34.0536923, -118.2427676], label: 'Los Angeles, 5 June 1981' }",
+        "caption": "A short report describes five young men with a rare pneumonia. Two have died. These are the first reported cases of AIDS.",
         "source": "src-mmwr",
         "consequence": false
       },
       {
         "span": "1985",
-        "action": "region.fill { radius_km: 2000 }",
-        "caption": "The United Nations states that every region of the world has reported at least one HIV case.",
+        "action": "sites.show { at: [38, -97, -10, -55, 50, 10, -5, 25, 20, 78, -25, 134], labels: [Americas, '', Europe, Africa, Asia, Oceania] }",
+        "caption": "By 1985 every region of the world has at least one case of HIV.",
         "source": "src-hivgov",
+        "consequence": false
+      },
+      {
+        "span": "2024",
+        "action": "numbers.counter { value: 44200000, prefix: about, unit: deaths so far, lat: -5, lon: 25, alt: 1.6 }",
+        "caption": "The World Health Organization gives a range from 33.8 to 61.1 million.",
+        "source": "src-who",
         "consequence": true
       }
     ]
@@ -158,6 +165,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

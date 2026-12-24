@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-7000-dairying-and-lactase-persistence",
@@ -81,22 +81,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "c. 7000 BCE",
-        "action": "pulse { radius_km: 250 }",
-        "caption": "Neolithic farming communities in northwestern Anatolia began processing ruminant milk in ceramic vessels.",
+        "span": "-6500",
+        "action": "marker.pin { at: [40.2666, 29.6021], label: 'Barcın Höyük, Anatolia' }",
+        "caption": "Traces of fat in old pots show that people here already milk their animals.",
         "source": "src-evershed2022",
         "consequence": false
       },
       {
-        "span": "c. 5500 BCE",
-        "action": "region.fill { radius_km: 1500 }",
-        "caption": "Strong natural selection favoured the lactase persistence allele, allowing adult milk digestion across European populations.",
+        "span": "-5500",
+        "action": "region.fill { lat: 46.5, lon: 18, radius_km: 450, label: 'A new gene is favoured' }",
+        "caption": "Most adults cannot digest milk sugar. Between the Balkans and central Europe a variant that lets them do so starts to spread.",
         "source": "src-itan2009",
+        "consequence": false
+      },
+      {
+        "span": "-3000",
+        "action": "region.fill { lat: 50, lon: 10, radius_km: 1400, label: 'Milk across Europe' }",
+        "caption": "Milk is used widely in Neolithic Europe long before most adults can digest it well.",
+        "source": "src-evershed2022",
+        "consequence": false
+      },
+      {
+        "span": "2000",
+        "action": "sites.show { at: [52, 5, 2, 36, 25, 45, 28, 75], labels: [Europe, 'East Africa', 'Middle East', 'South Asia'] }",
+        "caption": "In parts of four regions this became the most strongly selected single-gene trait of the last 10,000 years.",
+        "source": "src-evershed2022",
         "consequence": true
       }
     ]
@@ -152,13 +166,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: end -1500 unsourced, so the record marks the onset; famine-resilience claim softened (Evershed et al. favour famine and disease as selective factors, but this is not stated in the summary). Barcin Hoyuk is a stand-in pin in north-west Anatolia (Wikidata).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:23.813Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

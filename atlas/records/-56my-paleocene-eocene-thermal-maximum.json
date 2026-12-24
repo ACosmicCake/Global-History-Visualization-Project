@@ -1,7 +1,7 @@
 {
   "id": "-56my-paleocene-eocene-thermal-maximum",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -77,21 +77,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "c. 56 Ma",
-        "action": "pulse { radius_km: 5000 }",
-        "caption": "Massive carbon injection into the atmosphere triggers rapid global heating and ocean acidification.",
+        "span": "c. 56 million years ago",
+        "action": "pulse { lat: 62, lon: -10, radius_km: 1500, label: 'Carbon pours out' }",
+        "caption": "In a short time, as geology goes, thousands of gigatons of carbon enter the air.",
         "source": "src-chen2026-natcom",
         "consequence": false
       },
       {
-        "span": "c. 55.9 Ma",
-        "action": "pulse { radius_km: 8000 }",
-        "caption": "Widespread extinction of benthic marine organisms coincides with mammalian dispersals toward the poles.",
+        "span": "c. 55.95 million years ago",
+        "action": "numbers.counter { range: [5, 8], unit: '°C warmer worldwide', lat: 20, lon: 0, alt: 2 }",
+        "caption": "The whole Earth heats up. The sea turns more acid and loses oxygen.",
+        "source": "src-chen2026-natcom",
+        "consequence": false
+      },
+      {
+        "span": "c. 55.9 million years ago",
+        "action": "flow.arcs { from: [30, -100, 20, 80], to: [70, -90, 65, 90], labels: ['Toward the poles', ''] }",
+        "caption": "Many small creatures of the deep sea die out. On land mammals move toward the poles, and some become dwarfs.",
+        "source": "src-climate-gov-petm",
+        "consequence": false
+      },
+      {
+        "span": "c. 55.8 million years ago",
+        "action": "scene.dim { level: 0.7, lat: 20, lon: 0, alt: 2 }",
+        "caption": "It is the closest match in the deep past to what greenhouse gases are doing now.",
         "source": "src-climate-gov-petm",
         "consequence": true
       }
@@ -137,7 +151,7 @@
   ],
   "reviewer_note": "Least sure of the primary carbon trigger mechanism, which remains debated between North Atlantic magmatism, methane clathrate release, and permafrost thaw.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:26:30.191Z",
   "changelog": [
     {
@@ -149,6 +163,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

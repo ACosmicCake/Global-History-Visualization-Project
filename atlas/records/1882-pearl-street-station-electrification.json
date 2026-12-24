@@ -1,7 +1,7 @@
 {
   "id": "1882-pearl-street-station-electrification",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -134,30 +134,43 @@
     }
   ],
   "reviewer_note": "This is one station, in one country. Sources differ on when it finally closed.",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T22:15:08.614Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1882-09-04",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On September 4, 1882, Thomas Edison's Pearl Street Station in New York City became the first commercial central electric power station in the United States.",
-        "source": "src-census-pearl-street"
+        "action": "marker.pin { at: [40.7078, -74.0047], label: 'Pearl Street, 4 September 1882' }",
+        "caption": "Thomas Edison starts a power station in lower Manhattan.",
+        "source": "src-census-pearl-street",
+        "consequence": false
       },
       {
-        "span": "1882",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It stayed in operation until a fire partially destroyed it in January 1890.",
+        "span": "1882-09-05",
+        "action": "pulse { lat: 40.7078, lon: -74.0047, radius_km: 8, label: 'Current for sale' }",
+        "caption": "It is the first in the United States to sell electricity from one centre to its customers.",
+        "source": "src-rutgers-edison-pearl-street",
+        "consequence": false
+      },
+      {
+        "span": "1890-01",
+        "action": "marker.pin { at: [40.7078, -74.0047], label: 'Fire, 1890' }",
+        "caption": "It runs until a fire destroys part of it in January 1890.",
         "source": "src-census-pearl-street",
         "consequence": true
       }

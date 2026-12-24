@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s51",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "person-johannes-gutenberg",
   "kind": "person",
   "title": "Johannes Gutenberg",
@@ -137,6 +137,53 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1398",
+        "action": "marker.pin { at: [49.9995205, 8.2736253], label: 'Mainz' }",
+        "caption": "Johannes Gutenberg is born in Mainz around 1398. He trains as a goldsmith.",
+        "source": "src-encyc-gutenberg",
+        "consequence": false
+      },
+      {
+        "span": "1440",
+        "action": "flow.arcs { from: [50, 8.27], to: [48.58, 7.75], labels: ['Strasbourg'] }",
+        "caption": "He spends years in Strasbourg.",
+        "source": "src-encyc-gutenberg",
+        "consequence": false
+      },
+      {
+        "span": "1450",
+        "action": "marker.pin { at: [50, 8.27], label: 'Printing in Mainz' }",
+        "caption": "By 1450 he is printing in Mainz, with money borrowed from Johann Fust.",
+        "source": "src-encyc-gutenberg",
+        "consequence": false
+      },
+      {
+        "span": "1455",
+        "action": "pulse { lat: 50, lon: 8.27, radius_km: 40, label: 'Fust sues' }",
+        "caption": "Fust takes him to court, and in 1455 their partnership ends.",
+        "source": "src-encyc-gutenberg",
+        "consequence": false
+      },
+      {
+        "span": "1468",
+        "action": "pulse { lat: 50, lon: 8.27, radius_km: 900, label: 'His method outlives him' }",
+        "caption": "Gutenberg dies in Mainz in 1468.",
+        "source": "src-gg-final-years",
+        "consequence": true
+      }
+    ]
+  }
 }

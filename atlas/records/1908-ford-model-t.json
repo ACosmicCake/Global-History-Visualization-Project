@@ -1,7 +1,7 @@
 {
   "id": "1908-ford-model-t",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -112,30 +112,43 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-03: summary confirmed on the Detroit Historical Museum and Ford pages (the Piquette plant and hand assembly are on the museum page only). as_recorded values made exact. Ford's page says the first car shipped to a customer on 1 October 1908.",
   "author": "historian-agent:haiku-b",
-  "updated": "2026-11-03",
+  "updated": "2026-12-24",
   "published_at": "2026-11-03T18:10:19.756Z",
   "changelog": [
     {
       "date": "2026-11-03",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1908",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Henry Ford introduced the Model T on 1 October 1908; it was built by hand at the Piquette Avenue plant in Detroit.",
-        "source": "src-dhm"
+        "span": "1908-10-01",
+        "action": "marker.pin { at: [42.3691544, -83.0654987], label: 'Piquette Avenue, Detroit' }",
+        "caption": "Henry Ford brings out the Model T. The first ones are built by hand.",
+        "source": "src-dhm",
+        "consequence": false
       },
       {
-        "span": "1927",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Its price fell from about $850 in 1909 to $260 by 1924, and more than 15 million were built before production ended in May 1927.",
+        "span": "1924",
+        "action": "chart.bars { labels: ['1909', '1924'], values: [850, 260], unit: dollars for a Model T, lat: 42.37, lon: -83.07 }",
+        "caption": "The price falls and falls.",
+        "source": "src-ford",
+        "consequence": false
+      },
+      {
+        "span": "1927-05",
+        "action": "numbers.counter { value: 15000000, prefix: more than, unit: built by May 1927, lat: 40, lon: -90, alt: 1 }",
+        "caption": "When production stops, the car is no longer a toy of the rich.",
         "source": "src-dhm",
         "consequence": true
       }

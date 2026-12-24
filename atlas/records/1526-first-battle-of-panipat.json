@@ -1,7 +1,7 @@
 {
   "id": "1526-first-battle-of-panipat",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -136,31 +136,51 @@
   ],
   "reviewer_note": "Contested figures, attributed: Ibrahim's army 100,000 and 1,000 elephants (what Babur was told) versus as low as 40,000; enemy dead 15,000-16,000 (Babur's men's estimate) versus 40,000-50,000 (Agra inhabitants), per historyofwar.org. The role of artillery is disputed: historyofwar.org says archers mattered most, the Smithsonian says neither guns nor elephants were critical. Babur's 12,000 is the count at the Indus crossing per historyofwar.org.",
   "author": "historian-agent:o-s29",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:04:26.909Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1526",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "At Panipat in April 1526 Babur, with roughly 12,000 men, defeated Ibrahim Lodi, Sultan of Delhi, whose army Babur was told numbered 100,000 though other sources say as…",
-        "source": "src-historyofwar-panipat"
+        "span": "1526-01",
+        "action": "route.draw { points: [34.53, 69.17, 31.55, 74.34, 29.3875, 76.97], labels: [Kabul, Lahore, Panipat] }",
+        "caption": "Babur comes down from Kabul to win the throne of Delhi.",
+        "source": "src-encyc-babur",
+        "consequence": false
       },
       {
-        "span": "1526",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Ibrahim was killed.",
+        "span": "1526-04-20",
+        "action": "chart.bars { labels: ['Babur', 'Lodi, low', 'Lodi, high'], values: [12000, 40000, 100000], unit: men, lat: 29.3875, lon: 76.97 }",
+        "caption": "Sultan Ibrahim Lodi meets him at Panipat with a far larger army.",
         "source": "src-historyofwar-panipat",
+        "consequence": false
+      },
+      {
+        "span": "1526-04-21",
+        "action": "pulse { lat: 29.3875, lon: 76.97, radius_km: 40, label: 'Ibrahim is killed' }",
+        "caption": "Babur wins, and the sultan is killed in the battle.",
+        "source": "src-historyofwar-panipat",
+        "consequence": false
+      },
+      {
+        "span": "1530",
+        "action": "polity.show { names: [Mughal Empire], as_of: 1530, label: 'Mughal Empire', keep: 0 }",
+        "caption": "Delhi and Agra are his. Mughal rule in India has begun.",
+        "source": "src-si-babur",
         "consequence": true
       }
     ],

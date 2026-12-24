@@ -1,7 +1,7 @@
 {
   "id": "1861-unification-of-italy",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "The date marks the proclamation; unification was completed by 1871. The pin is the city of Turin.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:31.331Z",
   "changelog": [
     {
@@ -140,24 +140,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1861",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The unification of Italy was proclaimed on 17 March 1861 at Palazzo Carignano in Turin, where the Chamber of Deputies sat.",
-        "source": "src-museo"
+        "span": "1859",
+        "action": "polity.show { names: [Kingdom of Sardinia], as_of: 1855, label: 'Kingdom of Sardinia', keep: 0 }",
+        "caption": "Italy is a patchwork of states. The House of Savoy in Turin takes the lead.",
+        "source": "src-state",
+        "consequence": false
       },
       {
-        "span": "1861",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The new Kingdom of Italy joined most of the peninsula under the House of Savoy, with Victor Emmanuel II as its first king.",
+        "span": "1860-05",
+        "action": "flow.arcs { from: [45.07, 7.69], to: [45.46, 9.19, 43.77, 11.26, 40.85, 14.27], labels: [Milan, Florence, Naples] }",
+        "caption": "Most of the peninsula joins it.",
+        "source": "src-state",
+        "consequence": false
+      },
+      {
+        "span": "1861-03-17",
+        "action": "marker.pin { at: [45.0705, 7.6868], label: 'Turin, 17 March 1861' }",
+        "caption": "The Kingdom of Italy is proclaimed in Turin, with Victor Emmanuel II as king.",
         "source": "src-museo",
+        "consequence": false
+      },
+      {
+        "span": "1871",
+        "action": "sites.show { at: [45.44, 12.34, 41.89, 12.51], labels: ['Venetia, 1866', 'Rome, by 1871'] }",
+        "caption": "Venetia and Rome are still missing. By 1871 both have joined.",
+        "source": "src-state",
         "consequence": true
       }
     ],

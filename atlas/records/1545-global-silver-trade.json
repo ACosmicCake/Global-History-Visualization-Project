@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1545-global-silver-trade",
@@ -152,13 +152,60 @@
   ],
   "reviewer_note": "Estimates of how much silver reached China vary and are not given here. The pin marks Potosí.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-09",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T05:52:25.010Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1545",
+        "action": "marker.pin { at: [-19.58361, -65.75306], label: 'Potosí' }",
+        "caption": "Silver is found at Potosí in the Andes. Mining grows through forced labour.",
+        "source": "src-unesco-420",
+        "consequence": false
+      },
+      {
+        "span": "1548",
+        "action": "marker.pin { at: [22.77, -102.57], label: 'Zacatecas' }",
+        "caption": "In Mexico the mines of Zacatecas begin work under Spanish control.",
+        "source": "src-whe-conquistador-silver",
+        "consequence": false
+      },
+      {
+        "span": "1565",
+        "action": "route.draw { points: [16.85, -99.9, 13, -140, 13, 170, 14.59, 120.97, 24.5, 118.1], labels: ['Mexico', '', '', 'Manila', 'China'] }",
+        "caption": "From 1565 galleons carry American silver over the Pacific to Manila. They bring back silk, spices and porcelain.",
+        "source": "src-ebsco-galleon",
+        "consequence": false
+      },
+      {
+        "span": "1600",
+        "action": "flow.arcs { from: [9.55, -79.65, 19.2, -96.1], to: [37.39, -5.99], labels: ['25,000 tons to Spain'] }",
+        "caption": "By 1600, 25,000 tons have reached Spain. Prices rise by 400 per cent over the century.",
+        "source": "src-whe-conquistador-silver",
+        "consequence": false
+      },
+      {
+        "span": "1815",
+        "action": "pulse { lat: 33, lon: 112, radius_km: 1200, label: 'Silver for China' }",
+        "caption": "China bases its currency on silver and draws it in. The galleons sail until 1815.",
+        "source": "src-ebsco-galleon",
+        "consequence": true
+      }
+    ]
+  }
 }

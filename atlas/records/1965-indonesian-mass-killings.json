@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1965-indonesian-mass-killings",
@@ -138,26 +138,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1965-09-30",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Senior Indonesian generals were kidnapped and killed on 30 September 1965; a purge of suspected communists followed.",
-        "source": "src-npr-purge"
+        "action": "marker.pin { at: [-6.2, 106.85], label: 'Jakarta, 30 September 1965' }",
+        "caption": "Senior generals are kidnapped and killed.",
+        "source": "src-npr-purge",
+        "consequence": false
+      },
+      {
+        "span": "1965-10",
+        "action": "region.fill { lat: -7.3, lon: 110.4, radius_km: 350, label: 'A purge begins' }",
+        "caption": "The army blames the communists. Killings of suspected leftists sweep Java and other islands.",
+        "source": "src-npr-purge",
+        "consequence": false
       },
       {
         "span": "1966",
-        "action": "numbers.counter { range: [600000, 1000000] }",
-        "caption": "Indonesia’s National Commission on Human Rights estimated the purge killed between 600,000 and 1 million people; other estimates differ.",
-        "source": "src-npr-purge"
+        "action": "numbers.counter { range: [500000, 1000000], unit: dead by most estimates, lat: -7.3, lon: 110.4, alt: 0.6 }",
+        "caption": "One former general speaks of two million.",
+        "source": "src-npr-purge",
+        "consequence": false
       },
       {
-        "span": "1966",
-        "action": "region.fill { radius_km: 500 }",
-        "caption": "Robinson concludes the violence was a deliberate Army-led campaign that left some 500,000 dead and over a million detained.",
+        "span": "1967",
+        "action": "numbers.counter { value: 1000000, prefix: more than, unit: people detained, lat: -5, lon: 113, alt: 1 }",
+        "caption": "The historian Geoffrey Robinson concludes that this was no blind fury but a campaign led by the army.",
         "source": "src-princeton-killing",
         "consequence": true
       }
@@ -165,13 +174,18 @@
   },
   "reviewer_note": "Toll is attributed, not asserted: ~500,000 (Princeton UP blurb, Chandra), 600,000-1 million (National Commission on Human Rights via NPR, 2012), about 2 million (a former general, per NPR). Pin is Java as a coarse locator; killings were archipelago-wide. Least sure: exact start date of the purge.",
   "author": "historian-agent:o-s60",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:36:56.595Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

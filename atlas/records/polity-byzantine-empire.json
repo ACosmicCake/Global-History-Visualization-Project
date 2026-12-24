@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-byzantine-empire",
@@ -203,7 +203,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-02: removed 'the continuation of the Roman Empire', which World History Encyclopedia qualifies, and the claim that it carried Roman law, Greek letters and Christianity into eastern Europe, which no opened source states.",
   "author": "historian-agent:oss-xiaomi-mimo-v2.6-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-11-02",
@@ -214,7 +214,54 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-11-02T16:56:12.992Z"
+  "published_at": "2026-11-02T16:56:12.992Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0330",
+        "action": "marker.pin { at: [41.0083, 28.98], label: 'Constantinople' }",
+        "caption": "Constantine opens his new capital on the Bosporus.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "0565",
+        "action": "polity.show { names: [Eastern Roman Empire], as_of: 565, label: 'Eastern Roman Empire', keep: 0 }",
+        "caption": "The Eastern Roman Empire outlives the western one. Its language is Greek and its faith is Christian.",
+        "source": "src-whe",
+        "consequence": false
+      },
+      {
+        "span": "1025",
+        "action": "polity.show { names: [Byzantine Empire], as_of: 1025, label: 'Byzantine Empire', keep: 0 }",
+        "caption": "Its people call themselves Romans. Historians of the 16th century will invent the name Byzantine.",
+        "source": "src-doaks",
+        "consequence": false
+      },
+      {
+        "span": "1453-05-29",
+        "action": "marker.pin { at: [41.0083, 28.98], label: 'Constantinople falls' }",
+        "caption": "The Ottoman Turks take Constantinople, and the empire ends.",
+        "source": "src-loc",
+        "consequence": false
+      },
+      {
+        "span": "1453",
+        "action": "pulse { lat: 45, lon: 30, radius_km: 1500, label: 'Religion, art and law' }",
+        "caption": "Its religion, art, architecture and laws live on in many states.",
+        "source": "src-whe",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1919-06-28-treaty-of-versailles",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "Pin is the Chateau de Versailles; the opened pages say only \"Done at Versailles\". The USHMM page gives 7 May 1919 for presentation of the treaty to Germany, not the signing, so it supports only the army and territory terms.",
   "author": "historian-agent:o-s50",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:40:17.639Z",
   "changelog": [
     {
@@ -152,23 +152,43 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1919-06-28",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Treaty of Versailles was signed on 28 June 1919 at Versailles, closing the Paris Peace Conference, between the Allied and Associated Powers and Germany.",
-        "source": "src-tna-versailles"
+        "span": "1919-01",
+        "action": "flow.arcs { from: [51.51, -0.13, 41.9, 12.5, 38.9, -77.04], to: [48.86, 2.35], labels: ['Peace conference in Paris'] }",
+        "caption": "The winners of the First World War meet in Paris to decide the terms.",
+        "source": "src-nam-versailles",
+        "consequence": false
       },
       {
-        "span": "1919",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Its 440 articles in 15 parts capped the German army at 100,000 men, cost Germany 13 percent of its territory and made it accept responsibility for the war.",
+        "span": "1919-06-28",
+        "action": "marker.pin { at: [48.8044252, 2.1202853], label: 'Versailles, 28 June 1919' }",
+        "caption": "Germany signs in the palace of Versailles. The treaty has 440 articles.",
+        "source": "src-tna-versailles",
+        "consequence": false
+      },
+      {
+        "span": "1919-07",
+        "action": "numbers.counter { value: 13, unit: per cent of its territory lost, lat: 51.5, lon: 11 }",
+        "caption": "Germany loses land and may keep an army of only 100,000 men. It must accept responsibility for the war.",
+        "source": "src-ushmm-versailles",
+        "consequence": false
+      },
+      {
+        "span": "1920-01",
+        "action": "marker.pin { at: [46.2, 6.15], label: 'League of Nations, Geneva' }",
+        "caption": "The same treaty creates the League of Nations, which is meant to prevent the next war.",
         "source": "src-tna-versailles",
         "consequence": true
       }

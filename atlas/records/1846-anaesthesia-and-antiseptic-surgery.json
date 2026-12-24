@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1846-anaesthesia-and-antiseptic-surgery",
@@ -86,21 +86,36 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1846-10-16",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "William Morton demonstrates surgical ether anaesthesia at Massachusetts General Hospital's Ether Dome in Boston.",
-        "source": "src-sciencemuseum-morton"
+        "action": "marker.pin { at: [42.363528, -71.067861], label: 'Ether Dome, Boston' }",
+        "caption": "The dentist William Morton lets a patient breathe ether. A surgeon cuts out a tumour, and the patient feels no pain.",
+        "source": "src-sciencemuseum-morton",
+        "consequence": false
+      },
+      {
+        "span": "1865",
+        "action": "marker.pin { at: [55.86, -4.24], label: 'Lister in Glasgow' }",
+        "caption": "But wounds still rot. Joseph Lister has read Pasteur, and he kills the germs with carbolic acid.",
+        "source": "src-pmc-lister",
+        "consequence": false
       },
       {
         "span": "1867",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "Joseph Lister introduces carbolic antisepsis in surgery, drastically reducing fatal post-operative wound sepsis.",
+        "action": "pulse { lat: 55.86, lon: -4.24, radius_km: 300, label: 'The Lancet, 1867' }",
+        "caption": "He publishes his results in 1867.",
         "source": "src-pmc-lister",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 48, lon: -20, radius_km: 3800, label: 'Modern surgery' }",
+        "caption": "Without pain and with far less infection, surgeons can dare long operations. Many more patients live.",
+        "source": "src-pmc-surgery-history",
         "consequence": true
       }
     ]
@@ -176,13 +191,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: as_recorded trimmed to short page phrases; summary rewritten from the Science Museum Group record and the two PMC reviews. Pin from Wikidata for the Ether Dome; Glasgow is named in the summary only.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:11.713Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

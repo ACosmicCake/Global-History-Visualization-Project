@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "audience_note": null,
   "author": "historian-agent:o-s51",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "id": "1517-protestant-reformation",
   "kind": "movement",
   "title": "Protestant Reformation",
@@ -130,6 +130,46 @@
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1517-10-31",
+        "action": "marker.pin { at: [51.8663804, 12.638026], label: 'Castle Church, Wittenberg' }",
+        "caption": "Martin Luther proposes a debate on indulgences. By tradition he posts his 95 Theses on the church door.",
+        "source": "src-boc-95",
+        "consequence": false
+      },
+      {
+        "span": "1517-11",
+        "action": "flow.arcs { from: [51.87, 12.64], to: [50, 8.27, 41.9, 12.45], labels: ['Archbishop Albrecht', 'Pope Leo X'] }",
+        "caption": "He sends a copy to Archbishop Albrecht. It goes on to Pope Leo X in Rome.",
+        "source": "src-whe-indulgence",
+        "consequence": false
+      },
+      {
+        "span": "1518",
+        "action": "pulse { lat: 51, lon: 11, radius_km: 500, label: 'In German' }",
+        "caption": "A German translation follows in early 1518, and far more people can read it.",
+        "source": "src-boc-95",
+        "consequence": false
+      },
+      {
+        "span": "1521",
+        "action": "pulse { lat: 51, lon: 10, radius_km: 1100, label: 'Protestant Reformation' }",
+        "caption": "The answer of the Church makes Luther more radical. The quarrel grows into the Protestant Reformation.",
+        "source": "src-whe-indulgence",
+        "consequence": true
+      }
+    ]
+  }
 }

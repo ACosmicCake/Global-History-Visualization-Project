@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-augustus",
@@ -142,13 +142,53 @@
   ],
   "reviewer_note": "Least sure of the extent to which his constitutional settlement was conceived as an entirely new monarchy or a pragmatic sequence of ad hoc emergency powers.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T07:35:32.115Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0044 BCE",
+        "action": "marker.pin { at: [41.8955, 12.4733], label: 'Caesar murdered' }",
+        "caption": "Julius Caesar is murdered. Gaius Octavius, his adopted son and heir, is eighteen.",
+        "source": "src-livius-augustus",
+        "consequence": false
+      },
+      {
+        "span": "0027 BCE",
+        "action": "polity.show { names: [Roman Empire], as_of: -27, label: 'Roman Empire', keep: 0 }",
+        "caption": "After years of civil war he alone rules the Roman world. He becomes Augustus, the first emperor.",
+        "source": "src-livius-augustus",
+        "consequence": false
+      },
+      {
+        "span": "0020 BCE",
+        "action": "marker.pin { at: [41.8925, 12.4853], label: 'Rome' }",
+        "caption": "He keeps the outward forms of the Republic, but holds the power of army, state and religion himself.",
+        "source": "src-suetonius-augustus",
+        "consequence": false
+      },
+      {
+        "span": "0014",
+        "action": "pulse { lat: 41, lon: 15, radius_km: 2200, label: 'Pax Romana' }",
+        "caption": "He dies on 19 August 14 CE. The peace that began with him will last for two centuries.",
+        "source": "src-livius-augustus",
+        "consequence": true
+      }
+    ]
+  }
 }

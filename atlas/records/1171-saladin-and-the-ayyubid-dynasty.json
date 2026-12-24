@@ -1,7 +1,7 @@
 {
   "id": "1171-saladin-and-the-ayyubid-dynasty",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -167,23 +167,50 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1171",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Saladin, a Kurdish commander, became vizier of Fatimid Egypt in 1169.",
-        "source": "src-enc-ayyubids"
+        "action": "marker.pin { at: [30.0444, 31.2357], label: 'Cairo' }",
+        "caption": "Saladin, a Kurdish commander, is vizier of Egypt. When the last Fatimid caliph dies he takes control and restores Sunni rule.",
+        "source": "src-enc-ayyubids",
+        "consequence": false
+      },
+      {
+        "span": "1183",
+        "action": "sites.show { at: [30.04, 31.24, 33.51, 36.29, 36.2, 37.16], labels: [Egypt, Damascus, Aleppo] }",
+        "caption": "He unites Egypt, Syria and northern Mesopotamia.",
+        "source": "src-history-saladin",
+        "consequence": false
+      },
+      {
+        "span": "1187-07",
+        "action": "marker.pin { at: [32.8, 35.44], label: 'Hattin' }",
+        "caption": "He defeats the Crusaders at Hattin.",
+        "source": "src-history-saladin",
+        "consequence": false
+      },
+      {
+        "span": "1187-10",
+        "action": "marker.pin { at: [31.77778, 35.23167], label: 'Jerusalem' }",
+        "caption": "Jerusalem falls to him. Most of his realm survives the Third Crusade.",
+        "source": "src-history-saladin",
+        "consequence": false
       },
       {
         "span": "1260",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "When the last Fatimid caliph died in 1171 he took control, restored Sunni rule and founded the Ayyubid dynasty.",
+        "action": "sites.show { at: [30.04, 31.24, 33.51, 36.29], labels: ['Mamluks, 1250', 'Mongols, 1260'] }",
+        "caption": "His heirs lose Egypt to the Mamluks and Syria to the Mongols.",
         "source": "src-enc-ayyubids",
         "consequence": true
       }

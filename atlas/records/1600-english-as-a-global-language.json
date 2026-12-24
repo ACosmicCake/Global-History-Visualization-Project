@@ -1,7 +1,7 @@
 {
   "id": "1600-english-as-a-global-language",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -158,13 +158,53 @@
     }
   ],
   "reviewer_note": "The sources are thin on how the language spread, and the start date comes from one study's remark. Later American influence is not covered yet. The pin at London is a stand-in.",
-  "updated": "2026-11-05",
+  "updated": "2026-12-24",
   "published_at": "2026-11-05T04:35:06.400Z",
   "changelog": [
     {
       "date": "2026-11-05",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1600",
+        "action": "marker.pin { at: [51.5085, -0.1257], label: 'London' }",
+        "caption": "The East India Company receives its royal charter, with a monopoly of English trade in the Indian Ocean.",
+        "source": "src-rmg-east-india-company",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "flow.arcs { from: [51.51, -0.13], to: [19, 72.8], labels: ['Indian Ocean trade'] }",
+        "caption": "English travels with trade and empire.",
+        "source": "src-tna-17th-century",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 25, lon: 0, radius_km: 5000, label: 'A shared language' }",
+        "caption": "It has become a shared language of the world, for example in universities.",
+        "source": "src-pmc-global-english",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 51.5, lon: -0.13, radius_km: 2000, label: 'A free ride' }",
+        "caption": "One study says English has had a free ride on the back of global capitalism since the 1600s.",
+        "source": "src-pmc-global-english",
+        "consequence": true
+      }
+    ]
+  }
 }

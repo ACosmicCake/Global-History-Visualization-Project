@@ -1,7 +1,7 @@
 {
   "id": "1519-habsburg-monarchy-charles-v",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
@@ -133,24 +133,51 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
+        "span": "1500",
+        "action": "marker.pin { at: [51.0592, 3.71574], label: 'Ghent, 1500' }",
+        "caption": "Charles is born in Ghent. Through his parents and grandparents he will inherit half of Europe.",
+        "source": "src-whe-charles-v",
+        "consequence": false
+      },
+      {
         "span": "1519",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Through a chain of inheritances, Charles of Habsburg became king of Castile and Aragon in 1516 and, in 1519, ruler of the Austrian lands and Holy Roman Emperor…",
-        "source": "src-whe-charles-v"
+        "action": "sites.show { at: [40.4, -3.7, 48.21, 16.37, 50.85, 4.35, 40.85, 14.27], labels: ['Spain, 1516', 'Austria, 1519', 'Low Countries', Naples] }",
+        "caption": "By the age of nineteen he is king of Spain, ruler of Austria and Holy Roman Emperor.",
+        "source": "src-habsburger-charles-v",
+        "consequence": false
+      },
+      {
+        "span": "1533",
+        "action": "flow.arcs { from: [37.39, -5.98], to: [19.43, -99.13, -13.52, -71.97], labels: ['Aztec lands', 'Inca lands'] }",
+        "caption": "In his reign Spain conquers Mexico and Peru.",
+        "source": "src-whe-charles-v",
+        "consequence": false
+      },
+      {
+        "span": "1540",
+        "action": "sites.show { at: [48.86, 2.35, 41.01, 28.95, 51.87, 12.64], labels: [France, Ottomans, Protestants] }",
+        "caption": "He is at war all his life, with France, with the Ottomans and with the Protestant princes.",
+        "source": "src-whe-charles-v",
+        "consequence": false
       },
       {
         "span": "1556",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "His reign saw Spain conquer the Aztec and Inca realms, and constant wars with France, with the Ottomans under Suleiman and against the spread of Protestantism.",
-        "source": "src-whe-charles-v",
+        "action": "sites.show { at: [40.4, -3.7, 48.21, 16.37], labels: ['Spanish line', 'Austrian line'] }",
+        "caption": "In 1556 he gives up his crowns. The family divides in two.",
+        "source": "src-habsburger-charles-v",
         "consequence": true
       }
     ],

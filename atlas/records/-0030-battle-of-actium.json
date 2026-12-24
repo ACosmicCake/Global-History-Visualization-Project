@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "-0030-battle-of-actium",
@@ -140,20 +140,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-0030-09-02",
-        "action": "pulse { radius_km: 15 }",
-        "caption": "On 2 September 31 BCE, Agrippa's fleet defeated Antony and Cleopatra off Actium in the Ionian Sea.",
-        "source": "src-livius-actium"
+        "span": "-0031",
+        "action": "sites.show { at: [41.9, 12.5, 31.2, 29.9], labels: ['Octavian in Rome', 'Antony and Cleopatra'] }",
+        "caption": "Two sides fight for the Roman world.",
+        "source": "src-worldhistory-actium",
+        "consequence": false
       },
       {
-        "span": "-0029",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "The victory ended the Roman Republic's civil wars and paved the way for Octavian to become emperor Augustus.",
+        "span": "-0030-09-02",
+        "action": "marker.pin { at: [38.953891, 20.765852], label: 'Actium, 2 September' }",
+        "caption": "Their fleets meet off the cape of Actium. Agrippa commands for Octavian and wins.",
+        "source": "src-livius-actium",
+        "consequence": false
+      },
+      {
+        "span": "-0030-09-03",
+        "action": "flow.arcs { from: [38.953891, 20.765852], to: [31.2, 29.9], labels: ['Flight to Egypt'] }",
+        "caption": "Antony and Cleopatra flee to Alexandria. The next year both kill themselves.",
+        "source": "src-livius-actium",
+        "consequence": false
+      },
+      {
+        "span": "-0026",
+        "action": "polity.show { names: [Roman Empire], as_of: -20, label: 'Rome under one man', keep: 0 }",
+        "caption": "The civil wars are over, and so is the Republic. Octavian becomes the first emperor, Augustus.",
         "source": "src-worldhistory-actium",
         "consequence": true
       }
@@ -161,7 +176,7 @@
   },
   "reviewer_note": "Least sure of the exact size of each opposing fleet, which ancient sources likely inflated for rhetorical dramatic effect.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:26:26.303Z",
   "changelog": [
     {
@@ -173,6 +188,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

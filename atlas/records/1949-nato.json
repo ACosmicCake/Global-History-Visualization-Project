@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1949-nato",
@@ -68,21 +68,35 @@
   "confidence": "established",
   "audience_note": null,
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1949-04-04",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Representatives of twelve North American and Western European nations sign the North Atlantic Treaty in Washington.",
+        "action": "marker.pin { at: [38.892611, -77.029697], label: 'Washington, 4 April 1949' }",
+        "caption": "Twelve countries of Europe and North America sign a treaty.",
+        "source": "src-nato-treaty1949",
+        "consequence": false
+      },
+      {
+        "span": "1949-04-05",
+        "action": "sites.show { at: [38.9, -77, 45.4, -75.7, 51.5, -0.1, 48.9, 2.4, 50.9, 4.4, 52.1, 4.3, 49.6, 6.1, 55.7, 12.6, 59.9, 10.8, 64.1, -21.9, 38.7, -9.1, 41.9, 12.5], labels: ['United States', Canada, Britain, France, '', '', '', Denmark, Norway, Iceland, Portugal, Italy] }",
+        "caption": "An attack on one is an attack on all. The treaty is aimed at the Soviet Union.",
         "source": "src-nato-treaty1949",
         "consequence": false
       },
       {
         "span": "1949-08-24",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The treaty enters into force, establishing the primary collective defense framework that shaped Cold War geopolitics.",
+        "action": "pulse { lat: 38.9, lon: -77, radius_km: 900, label: 'A first for America' }",
+        "caption": "The United States has never before joined such an alliance in peacetime outside its own hemisphere.",
+        "source": "src-state-nato1949",
+        "consequence": false
+      },
+      {
+        "span": "1955",
+        "action": "sites.show { at: [50.73, 7.1, 52.23, 21.01], labels: ['West Germany joins', 'Warsaw Pact'] }",
+        "caption": "When West Germany joins in 1955 the Soviet bloc forms an alliance of its own.",
         "source": "src-state-nato1949",
         "consequence": true
       }
@@ -160,13 +174,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: NATO treaty URL updated to its current address (the old one redirects); summary rewritten from the treaty text and State Department page. Pin coordinates from Wikidata for the signing hall.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T07:59:18.918Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

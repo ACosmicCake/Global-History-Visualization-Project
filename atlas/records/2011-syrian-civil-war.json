@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "2011-syrian-civil-war",
@@ -135,20 +135,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 40,
     "beats": [
       {
         "span": "2011-03",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "Anti-government protests erupt across Syria and meet violent state repression, triggering armed conflict.",
-        "source": "src-state-syria"
+        "action": "marker.pin { at: [32.62, 36.1], label: 'Daraa, March 2011' }",
+        "caption": "Students are arrested for graffiti against the regime. The brutal response sets off protest across the country.",
+        "source": "src-state-syria",
+        "consequence": false
+      },
+      {
+        "span": "2012",
+        "action": "sites.show { at: [33.51, 36.29, 34.73, 36.71, 36.2, 37.16], labels: [Damascus, Homs, Aleppo] }",
+        "caption": "Protest turns into civil war between President Assad’s army and rebel groups.",
+        "source": "src-state-syria",
+        "consequence": false
+      },
+      {
+        "span": "2013",
+        "action": "marker.pin { at: [35.95, 39.01], label: 'Raqqa' }",
+        "caption": "From 2013 the so-called Islamic State seizes land. A coalition led by the United States fights it.",
+        "source": "src-cfr-syria",
+        "consequence": false
+      },
+      {
+        "span": "2015-09",
+        "action": "flow.arcs { from: [55.75, 37.62, 39.93, 32.86], to: [35.4, 36, 36.6, 38], labels: ['Russian air strikes', 'Turkish army'] }",
+        "caption": "Russia bombs for the government, and Turkey attacks Kurdish forces.",
+        "source": "src-cfr-syria",
+        "consequence": false
       },
       {
         "span": "2024-12",
-        "action": "region.fill { radius_km: 300 }",
-        "caption": "The collapse and ouster of the Assad regime concludes the civil war after more than a decade of devastation.",
+        "action": "numbers.counter { value: 580000, prefix: over, unit: dead (UN estimates), lat: 35, lon: 38 }",
+        "caption": "In December 2024 Assad is overthrown.",
         "source": "src-cfr-syria",
         "consequence": true
       }
@@ -156,13 +178,18 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from the State Department and CFR; the UN estimate of at least 580,000 dead and over half the population displaced is from CFR. Recent subject: T capped at 2. Damascus is a stand-in pin.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T08:16:45.363Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

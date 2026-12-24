@@ -1,7 +1,7 @@
 {
   "id": "1903-wright-brothers-first-flight",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -127,30 +127,43 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-03: summary reworded to what the NPS pages state. The second source is EBSCO Research Starters, a reference service, not an institution; the Library of Congress and Smithsonian pages could not be opened. NPS is the institutional source.",
   "author": "historian-agent:haiku-b",
-  "updated": "2026-11-03",
+  "updated": "2026-12-24",
   "published_at": "2026-11-03T18:10:18.757Z",
   "changelog": [
     {
       "date": "2026-11-03",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1903",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 17 December 1903 Orville Wright piloted the Wright Flyer about 120 feet at Kill Devil Hills on North Carolina's Outer Banks, the first of four flights that…",
-        "source": "src-nps-first"
+        "span": "1903-12",
+        "action": "route.draw { points: [39.76, -84.19, 36.0159473, -75.6702913], labels: [Dayton, 'Kill Devil Hills'] }",
+        "caption": "Wilbur and Orville Wright take their machine from Ohio to the windy dunes of North Carolina.",
+        "source": "src-nps-home",
+        "consequence": false
       },
       {
-        "span": "1903",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The National Park Service dates the brothers' first successful airplane flights to this day.",
+        "span": "1903-12-17",
+        "action": "marker.pin { at: [36.0159473, -75.6702913], label: '17 December 1903' }",
+        "caption": "Orville lies down on the wing and takes off.",
+        "source": "src-nps-first",
+        "consequence": false
+      },
+      {
+        "span": "1903-12-17T12:00",
+        "action": "numbers.counter { value: 120, prefix: about, unit: feet on the first flight, lat: 36.016, lon: -75.67 }",
+        "caption": "It is the first of four flights that day.",
         "source": "src-nps-first",
         "consequence": true
       }

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
+  "record_version": 4,
   "tier": "outline",
   "status": "outline",
   "id": "1968-treaty-on-the-non-proliferation-of-nuclear-weapons",
@@ -140,7 +140,7 @@
   ],
   "reviewer_note": "Pin is a proxy (Washington, one of three signing capitals). 'Opened 1968' vs 'in force 1970' span used for when.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T01:58:35.309Z",
   "changelog": [
     {
@@ -157,24 +157,44 @@
       "date": "2026-11-04",
       "version": 3,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 4,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1968",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "The Non-Proliferation Treaty was opened for signature on 1 July 1968 in London, Moscow and Washington, and the UK, USSR, USA and over fifty other states signed that…",
-        "source": "src-un-avl"
+        "span": "1968-07-01",
+        "action": "sites.show { at: [51.51, -0.13, 55.75, 37.62, 38.8951, -77.0364], labels: [London, Moscow, Washington] }",
+        "caption": "The treaty is opened in three capitals. More than fifty countries sign on the first day.",
+        "source": "src-histstate",
+        "consequence": false
       },
       {
-        "span": "1970",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "It took effect on 5 March 1970 and was extended indefinitely on 11 May 1995; 191 states have joined.",
+        "span": "1970-03-05",
+        "action": "pulse { lat: 38.8951, lon: -77.0364, radius_km: 900, label: 'In force, 5 March 1970' }",
+        "caption": "It becomes law among them. Its aim is to stop the spread of nuclear weapons.",
         "source": "src-un-avl",
+        "consequence": false
+      },
+      {
+        "span": "1995-05-11",
+        "action": "marker.pin { at: [40.75, -73.97], label: 'New York, 1995' }",
+        "caption": "The members agree to keep it without any end date.",
+        "source": "src-unoda",
+        "consequence": false
+      },
+      {
+        "span": "2003",
+        "action": "numbers.counter { value: 191, unit: states have joined, lat: 25, lon: 10, alt: 1.8 }",
+        "caption": "Hardly any other arms treaty has so many members.",
+        "source": "src-unoda",
         "consequence": true
       }
     ],

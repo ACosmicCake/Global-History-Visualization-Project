@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-aristotle",
@@ -134,13 +134,53 @@
   ],
   "reviewer_note": "Pin is a city centroid; the Lyceum site was not looked up. Alexander link is carried because MacTutor places Aristotle's death the year after Alexander's. Years are astronomical (384 BCE = -383).",
   "author": "historian-agent:essentials-a",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:19.227Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0384 BCE",
+        "action": "marker.pin { at: [40.53, 23.75], label: 'Stagira' }",
+        "caption": "Aristotle is born at Stagira, on the northern coast of the Aegean.",
+        "source": "src-sep-aristotle",
+        "consequence": false
+      },
+      {
+        "span": "0367 BCE",
+        "action": "flow.arcs { from: [40.53, 23.75], to: [37.99, 23.71], labels: ['To the Academy'] }",
+        "caption": "At about seventeen he goes to Athens to study at the Academy of Plato.",
+        "source": "src-sep-aristotle",
+        "consequence": false
+      },
+      {
+        "span": "0335 BCE",
+        "action": "marker.pin { at: [37.9744, 23.7439], label: 'The Lyceum' }",
+        "caption": "He founds his own school, the Lyceum.",
+        "source": "src-sep-aristotle",
+        "consequence": false
+      },
+      {
+        "span": "0322 BCE",
+        "action": "flow.arcs { from: [37.97, 23.74], to: [38.46, 23.6], labels: ['To Chalcis'] }",
+        "caption": "He leaves Athens in 323 BCE and dies the next year at Chalcis on Euboea.",
+        "source": "src-sep-aristotle",
+        "consequence": true
+      }
+    ]
+  }
 }

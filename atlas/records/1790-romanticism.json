@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1790-romanticism",
@@ -135,20 +135,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1798",
-        "action": "pulse { radius_km: 150 }",
-        "caption": "In 1798, the Jena circle and British publications like Lyrical Ballads launched European Romanticism.",
-        "source": "src-oxford-romanticism"
+        "span": "1762",
+        "action": "marker.pin { at: [48.85, 2.35], label: 'Rousseau' }",
+        "caption": "Rousseau teaches that passion speaks truer than reason.",
+        "source": "src-oxford-romanticism",
+        "consequence": false
       },
       {
-        "span": "1825",
-        "action": "pulse { radius_km: 800 }",
-        "caption": "Romantic aesthetics transformed literature, philosophy, visual art, and music across Europe and North America.",
+        "span": "1798",
+        "action": "marker.pin { at: [50.9319, 11.5906], label: 'Jena, 1798' }",
+        "caption": "In Jena the Schlegel brothers and Novalis print their Athenaeum. The word Romantic comes from this circle.",
+        "source": "src-sep-schlegel",
+        "consequence": false
+      },
+      {
+        "span": "1798-10",
+        "action": "marker.pin { at: [54.46, -3.02], label: 'Lyrical Ballads' }",
+        "caption": "In the same year Wordsworth and Coleridge publish Lyrical Ballads in England.",
+        "source": "src-oxford-romanticism",
+        "consequence": false
+      },
+      {
+        "span": "1820",
+        "action": "pulse { lat: 48, lon: 6, radius_km: 1100, label: 'All the arts' }",
+        "caption": "Keats and Shelley follow. Imagination, feeling and nature stand at the centre of poetry, painting and music.",
         "source": "src-oxford-romanticism",
         "consequence": true
       }
@@ -156,13 +171,18 @@
   },
   "reviewer_note": "Coordinator review 2026-11-13: dates set to the Oxford Companion's 1785-1825 (end 1850 unsourced); Industrial Revolution causal link dropped and Enlightenment link made related, as neither cause is stated on the opened pages. Jena pin from GeoNames.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:14.243Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1834-refrigeration-and-cold-chain",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -76,22 +76,43 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1834-08-14",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Jacob Perkins patents the closed-cycle vapor-compression refrigerator in London, constructing the first working prototype with John Hague.",
+        "span": "1756",
+        "action": "marker.pin { at: [55.95, -3.19], label: 'Edinburgh, 1756' }",
+        "caption": "Artificial cooling is shown for the first time.",
+        "source": "src-asme-perkins",
+        "consequence": false
+      },
+      {
+        "span": "1834",
+        "action": "marker.pin { at: [51.50853, -0.12574], label: 'Perkins in London' }",
+        "caption": "Jacob Perkins patents a machine that makes ice without a break. He never sells one.",
+        "source": "src-asme-perkins",
+        "consequence": false
+      },
+      {
+        "span": "1851",
+        "action": "marker.pin { at: [-38.15, 144.36], label: 'Harrison in Geelong' }",
+        "caption": "In Australia James Harrison builds an ice machine.",
+        "source": "src-asme-perkins",
+        "consequence": false
+      },
+      {
+        "span": "1875",
+        "action": "marker.pin { at: [48.14, 11.58], label: 'Linde in Munich' }",
+        "caption": "Carl von Linde’s machines bring cooling into business.",
         "source": "src-asme-perkins",
         "consequence": false
       },
       {
         "span": "1880",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Refrigerated steamships transport frozen meat from Australia and the Americas to Europe, establishing transoceanic cold chains.",
-        "source": "src-nist-cryogenics",
+        "action": "pulse { lat: 50, lon: 5, radius_km: 900, label: 'Less natural ice' }",
+        "caption": "Machines come to replace natural ice for keeping food fresh.",
+        "source": "src-asme-perkins",
         "consequence": true
       }
     ]
@@ -151,13 +172,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: refrigerated rail, ships and meat-trade claims (the cold chain) are not on the opened ASME and NIST pages and were dropped; end moved from c. 1930 to the 1870s commercialisation. Loose transport links dropped. London pin is where Perkins took out the patent (NIST: an American who had moved to England).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:09.796Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1923-founding-of-the-turkish-republic",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -133,7 +133,7 @@
   ],
   "reviewer_note": "One source is an official Turkish government message and is used only for the date. The summary leaves out its description of the victory. Whether Atatürk was a reformer or a dictator is discussed in the other source.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:33.135Z",
   "changelog": [
     {
@@ -145,24 +145,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1923",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After the Turkish War of National Independence, the sultanate was abolished by a vote of the Grand National Assembly in November 1922, ending Ottoman imperial rule.",
-        "source": "src-mfa-turkey"
+        "span": "1920",
+        "action": "marker.pin { at: [39.9199, 32.8543], label: 'Ankara' }",
+        "caption": "The Ottoman Empire has lost the war. In Ankara a national assembly leads the fight for independence.",
+        "source": "src-encycl-turkey",
+        "consequence": false
       },
       {
-        "span": "1923",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The Republic of Turkey was officially declared on 29 October 1923, with Ankara as its capital and Mustafa Kemal Atatürk as its first president.",
+        "span": "1922-11",
+        "action": "marker.pin { at: [41.01384, 28.94966], label: 'The last sultan' }",
+        "caption": "The assembly abolishes the sultanate, and Ottoman rule ends.",
         "source": "src-mfa-turkey",
+        "consequence": false
+      },
+      {
+        "span": "1923-10-29",
+        "action": "marker.pin { at: [39.9199, 32.8543], label: 'Ankara, 29 October 1923' }",
+        "caption": "The Republic is declared. Mustafa Kemal, later called Atatürk, is its first president.",
+        "source": "src-mfa-turkey",
+        "consequence": false
+      },
+      {
+        "span": "1925",
+        "action": "polity.show { names: [Republic of Turkey], as_of: 1925, label: 'Republic of Turkey', keep: 0 }",
+        "caption": "The new state rests on ideas such as nationalism, republicanism and secularism.",
+        "source": "src-encycl-turkey",
         "consequence": true
       }
     ],

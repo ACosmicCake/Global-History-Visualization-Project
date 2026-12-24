@@ -1,7 +1,7 @@
 {
   "id": "1510-toungoo-empire",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "polity",
@@ -93,28 +93,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1510",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Mingyinyo founds Ketumati (Taungoo) on the Sittaung River; after Ava falls in 1527, Burman refugees gather there.",
+        "action": "marker.pin { at: [18.94291, 96.43408], label: 'Taungoo' }",
+        "caption": "Burma has been divided since the fall of Pagan. Mingyinyo founds a city on the Sittaung River.",
         "source": "src-harvey1925",
         "consequence": false
       },
       {
-        "span": "1539–1569",
-        "action": "region.fill { radius_km: 500 }",
-        "caption": "Tabinshwehti and Bayinnaung conquer Pegu, unite Upper and Lower Burma in 1555, and capture Ayutthaya in 1569.",
+        "span": "1527",
+        "action": "flow.arcs { from: [21.86, 95.98], to: [18.94291, 96.43408], labels: ['Refugees from Ava'] }",
+        "caption": "When Ava falls Burman refugees gather there.",
+        "source": "src-harvey1925",
+        "consequence": false
+      },
+      {
+        "span": "1539",
+        "action": "marker.pin { at: [17.34, 96.48], label: 'Pegu' }",
+        "caption": "With Portuguese mercenaries and guns King Tabinshwehti takes Pegu.",
         "source": "src-seekins1983",
-        "consequence": true
+        "consequence": false
+      },
+      {
+        "span": "1569",
+        "action": "polity.show { names: [First Toungoo Empire], as_of: 1580, label: 'Toungoo Empire', keep: 0 }",
+        "caption": "Bayinnaung conquers the Shan states and in 1569 Ayutthaya. All Burma is under one king.",
+        "source": "src-seekins1983",
+        "consequence": false
       },
       {
         "span": "1752",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "After ruling from Ava under restored monarchs, the Toungoo dynasty ends when Mon-led forces capture Ava in 1752.",
+        "action": "pulse { lat: 21.86, lon: 95.98, radius_km: 150, label: 'Ava, 1752' }",
+        "caption": "Pegu is lost in 1599, and the kings move to Ava. In 1752 Mon forces sack it, and the dynasty ends.",
         "source": "src-seekins1983",
         "consequence": true
       }
@@ -197,6 +211,11 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

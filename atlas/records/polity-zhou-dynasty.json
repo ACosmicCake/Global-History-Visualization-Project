@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "id": "polity-zhou-dynasty",
   "kind": "polity",
   "title": "Zhou dynasty and the Warring States",
@@ -148,6 +148,53 @@
       "date": "2026-11-04",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1046 BCE",
+        "action": "flow.arcs { from: [34.2, 108.7], to: [35.6, 114.2], labels: ['Zhou overthrow the Shang'] }",
+        "caption": "The Zhou overthrow the Shang. They say the Mandate of Heaven has passed to them.",
+        "source": "src-whe-zhou",
+        "consequence": false
+      },
+      {
+        "span": "1000 BCE",
+        "action": "polity.show { names: [Zhou Dynasty], as_of: -1000, label: 'Zhou dynasty', keep: 0 }",
+        "caption": "Their kings rule northern China. No dynasty in the history of China will last longer.",
+        "source": "src-whe-zhou",
+        "consequence": false
+      },
+      {
+        "span": "0771 BCE",
+        "action": "flow.arcs { from: [34.2, 108.7], to: [34.67, 112.44], labels: ['Capital moves east'] }",
+        "caption": "Nobles move the capital east to Luoyang. The power of the kings slowly breaks down.",
+        "source": "src-whe-zhou",
+        "consequence": false
+      },
+      {
+        "span": "0475 BCE",
+        "action": "numbers.counter { value: 7, unit: strong rivals, lat: 34.7, lon: 112.4 }",
+        "caption": "In the Warring States period small states are swallowed up until seven strong rivals remain.",
+        "source": "src-si-zhou",
+        "consequence": false
+      },
+      {
+        "span": "0221 BCE",
+        "action": "flow.arcs { from: [34.34, 108.7], to: [34.6, 113.6, 36.6, 114.5, 30.35, 112.2, 36.8, 118.3], labels: ['Han', 'Zhao', 'Chu', 'Qi'], keep: 0 }",
+        "caption": "Qin conquers the others and unites China. Confucianism and Daoism, born in these centuries, live on.",
+        "source": "src-si-zhou",
+        "consequence": true
+      }
+    ]
+  }
 }

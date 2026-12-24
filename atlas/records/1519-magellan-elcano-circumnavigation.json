@@ -1,7 +1,7 @@
 {
   "id": "1519-magellan-elcano-circumnavigation",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -79,21 +79,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1519",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Magellan's fleet of five ships departs Spain seeking a westward passage to the Spice Islands.",
+        "span": "1519-09",
+        "action": "marker.pin { at: [36.7781, -6.3515], label: 'Sanlúcar, 1519' }",
+        "caption": "Five ships leave Spain. Ferdinand Magellan wants to reach the Spice Islands by sailing west.",
         "source": "src-fordham-magellan",
         "consequence": false
       },
       {
-        "span": "1522",
-        "action": "pulse { radius_km: 300 }",
-        "caption": "The Victoria returns to Sanlúcar de Barrameda under Elcano, completing the first global circumnavigation.",
+        "span": "1520-11",
+        "action": "route.draw { points: [36.7781, -6.3515, -22.9, -43.2, -49.3, -67.7, -52.5, -70], labels: [Spain, Rio, 'Patagonia', 'Strait of Magellan'] }",
+        "caption": "Far in the south he finds a strait through the land.",
+        "source": "src-fordham-magellan",
+        "consequence": false
+      },
+      {
+        "span": "1521-03",
+        "action": "route.draw { points: [-52.5, -74, -15, -140, 13.4, 144.8, 10.3, 124], labels: ['', 'Pacific Ocean', Guam, Philippines] }",
+        "caption": "The ocean beyond is far wider than anyone thought.",
+        "source": "src-pigafetta-gutenberg",
+        "consequence": false
+      },
+      {
+        "span": "1521-04-27",
+        "action": "marker.pin { at: [10.31, 124.01], label: 'Mactan' }",
+        "caption": "In the Philippines Magellan joins a local war and is killed.",
+        "source": "src-pigafetta-gutenberg",
+        "consequence": false
+      },
+      {
+        "span": "1522-09-06",
+        "action": "route.draw { points: [0.8, 127.4, -34.36, 18.47, 14.9, -23.5, 36.7781, -6.3515], labels: ['Spice Islands', Cape, '', Spain] }",
+        "caption": "Juan Sebastián Elcano brings one ship home, the Victoria. For the first time people have sailed around the world.",
         "source": "src-pigafetta-gutenberg",
         "consequence": true
       }
@@ -154,7 +175,7 @@
   ],
   "reviewer_note": "Least sure of differing arrival dates given across accounts between Sanlúcar de Barrameda (6 September) and Seville (8 September).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:26:29.548Z",
   "changelog": [
     {
@@ -166,6 +187,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

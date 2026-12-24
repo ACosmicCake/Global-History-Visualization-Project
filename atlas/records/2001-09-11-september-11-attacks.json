@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "2001-09-11-september-11-attacks",
@@ -121,7 +121,7 @@
   ],
   "reviewer_note": "Death tolls differ by source and are attributed, not reconciled: the 9/11 Memorial FAQ gives 2,977 victims (2,753 in New York, 184 at the Pentagon, 40 on Flight 93); HISTORY gives 2,996 including the 19 hijackers and its own breakdown (2,753 / 189 / 44), which does not sum to its total. Pin is at the WTC site; the Pentagon and Pennsylvania sites are not separately pinned. Least sure of which tally to feature.",
   "author": "historian-agent:o-s33",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:54:07.828Z",
   "changelog": [
     {
@@ -133,23 +133,50 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "2001-09-11",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "On the morning of 11 September 2001, 19 al-Qaeda members hijacked four airliners.",
-        "source": "src-911memorial-faq"
+        "span": "2001-09-11T08:00",
+        "action": "flow.arcs { from: [42.36, -71.01, 38.95, -77.46, 40.69, -74.17], to: [40.7114, -74.0125, 38.871, -77.056, 40.05, -78.9], labels: ['New York', Pentagon, Pennsylvania] }",
+        "caption": "Nineteen members of al-Qaeda hijack four airliners.",
+        "source": "src-history-911",
+        "consequence": false
       },
       {
-        "span": "2001",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Both towers collapsed.",
+        "span": "2001-09-11T08:46",
+        "action": "marker.pin { at: [40.7114, -74.0125], label: 'World Trade Center' }",
+        "caption": "Two of the planes are flown into the Twin Towers in New York.",
+        "source": "src-911memorial-faq",
+        "consequence": false
+      },
+      {
+        "span": "2001-09-11T09:37",
+        "action": "marker.pin { at: [38.871, -77.056], label: 'The Pentagon' }",
+        "caption": "A third hits the Pentagon.",
+        "source": "src-911memorial-faq",
+        "consequence": false
+      },
+      {
+        "span": "2001-09-11T10:03",
+        "action": "marker.pin { at: [40.051, -78.905], label: 'Shanksville' }",
+        "caption": "In the fourth passengers fight back. It crashes in a field in Pennsylvania.",
+        "source": "src-history-911",
+        "consequence": false
+      },
+      {
+        "span": "2001-09-11T10:28",
+        "action": "numbers.counter { value: 2977, unit: victims, lat: 40.7114, lon: -74.0125 }",
+        "caption": "Both towers have collapsed.",
         "source": "src-911memorial-faq",
         "consequence": true
       }

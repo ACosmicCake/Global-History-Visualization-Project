@@ -1,7 +1,7 @@
 {
   "id": "1682-peter-the-great-reforms",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -164,24 +164,51 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1682",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Peter I, tsar from 1682 and emperor from 1721 until his death in 1725, set out to put Russia on a level with the powers of Western Europe.",
-        "source": "src-unesco-spb"
+        "action": "marker.pin { at: [55.752, 37.6178], label: 'Moscow, 1682' }",
+        "caption": "Peter becomes tsar. He wants to make Russia equal to the powers of the West.",
+        "source": "src-whe-peter",
+        "consequence": false
       },
       {
-        "span": "1725",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "He built Russia's first navy, began industry and schools, taxed beards and ordered Western dress, replaced the patriarch with a synod under state control, and in 1722 introduced…",
+        "span": "1697",
+        "action": "route.draw { points: [55.752, 37.6178, 54.71, 20.51, 52.44, 4.83, 51.48, -0.03], labels: [Moscow, '', Zaandam, London] }",
+        "caption": "He tours the West for more than a year, and works on ships with his own hands.",
+        "source": "src-ebsco-peter",
+        "consequence": false
+      },
+      {
+        "span": "1703",
+        "action": "marker.pin { at: [59.95, 30.3167], label: 'St Petersburg, 1703' }",
+        "caption": "He founds a new capital by the Baltic Sea.",
         "source": "src-unesco-spb",
+        "consequence": false
+      },
+      {
+        "span": "1710",
+        "action": "region.fill { lat: 57, lon: 38, radius_km: 900, label: 'Beards and ranks' }",
+        "caption": "He builds a navy, opens schools, taxes beards and orders Western dress. In 1722 a Table of Ranks sets out careers in his service.",
+        "source": "src-fordham-peter",
+        "consequence": false
+      },
+      {
+        "span": "1721",
+        "action": "polity.show { names: [Russian Empire], as_of: 1721, label: 'Russian Empire', keep: 0 }",
+        "caption": "He puts the Church under state control. From 1721 he is emperor.",
+        "source": "src-whe-peter",
         "consequence": true
       }
     ],

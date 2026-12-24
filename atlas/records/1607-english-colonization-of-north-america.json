@@ -1,7 +1,7 @@
 {
   "id": "1607-english-colonization-of-north-america",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -154,24 +154,51 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1607",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "After failed attempts at Roanoke and Newfoundland, the Virginia Company of London founded Jamestown on the James River in 1607, England's first permanent settlement in North America.",
-        "source": "src-nps-jamestown"
+        "span": "1587",
+        "action": "sites.show { at: [35.94, -75.71, 47.56, -52.71], labels: [Roanoke, Newfoundland] }",
+        "caption": "England’s first attempts to settle in America fail.",
+        "source": "src-uh-colonization",
+        "consequence": false
       },
       {
-        "span": "1776",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Disease, hunger and conflict with the Powhatan confederacy marked its first years, until tobacco became a cash crop.",
+        "span": "1607",
+        "action": "marker.pin { at: [37.2092, -76.7775], label: 'Jamestown' }",
+        "caption": "The Virginia Company founds Jamestown. Sickness, hunger and war with the Powhatan nearly end it, until tobacco pays.",
         "source": "src-nps-jamestown",
+        "consequence": false
+      },
+      {
+        "span": "1619",
+        "action": "flow.arcs { from: [-8.8, 13.2], to: [37.2092, -76.7775], labels: ['First Africans in Virginia'] }",
+        "caption": "In 1619 an elected assembly meets for the first time. In the same year the first Africans are brought there by force.",
+        "source": "src-nps-jamestown",
+        "consequence": false
+      },
+      {
+        "span": "1700",
+        "action": "sites.show { at: [42.36, -71.06, 40.71, -74.01, 39.95, -75.17, 32.78, -79.93], labels: [Boston, 'New York', Philadelphia, Charleston] }",
+        "caption": "English colonies line the coast.",
+        "source": "src-uh-colonization",
+        "consequence": false
+      },
+      {
+        "span": "1776-07-04",
+        "action": "marker.pin { at: [39.9489, -75.15], label: 'Philadelphia, 1776' }",
+        "caption": "Thirteen of them declare their independence.",
+        "source": "src-state-declaration",
         "consequence": true
       }
     ],

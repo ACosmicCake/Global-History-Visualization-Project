@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1958-great-chinese-famine",
@@ -117,22 +117,37 @@
   ],
   "reviewer_note": "Least sure of: the Carnegie \"official 15 million\" figure, which that article does not source; pin is the country centroid. Id says 1958 but the cited sources date the famine from 1959.",
   "author": "historian-agent:o-s57",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1959",
-        "action": "region.fill { radius_km: 1000 }",
-        "caption": "Smil dates the famine from spring 1959, following the Great Leap Forward.",
-        "source": "src-smil-famine"
+        "span": "1958",
+        "action": "region.fill { lat: 34, lon: 111, radius_km: 1100, label: 'Great Leap Forward' }",
+        "caption": "The government drives the whole country into a Great Leap Forward.",
+        "source": "src-smil-famine",
+        "consequence": false
+      },
+      {
+        "span": "1959-04",
+        "action": "scene.dim { level: 0.4, lat: 34, lon: 108, alt: 1.1 }",
+        "caption": "In the spring of 1959 famine begins.",
+        "source": "src-smil-famine",
+        "consequence": false
       },
       {
         "span": "1961",
-        "action": "region.fill { radius_km: 1500 }",
-        "caption": "Estimates of the dead vary by author, from 16.5 million to about 30 million in Smil's account.",
+        "action": "numbers.counter { range: [15, 30], unit: 'million dead, by different estimates', lat: 34, lon: 108, alt: 1.1 }",
+        "caption": "It lasts until the end of 1961.",
+        "source": "src-carnegie-famine",
+        "consequence": false
+      },
+      {
+        "span": "1962",
+        "action": "marker.pin { at: [39.9, 116.4], label: 'Who was to blame?' }",
+        "caption": "Officials blame drought and debts to the Soviet Union. The scholar Vaclav Smil calls it largely the work of people.",
         "source": "src-smil-famine",
         "consequence": true
       }
@@ -149,6 +164,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

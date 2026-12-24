@@ -1,7 +1,7 @@
 {
   "id": "-2499-pearl-millet-domestication-sahel",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -134,31 +134,44 @@
   ],
   "reviewer_note": "Least sure of the dating basis: the Manning et al. 2011 paper itself could not be opened (ScienceDirect blocked), so its dates are read from later papers that cite it (Scientific Reports 2025, African Archaeological Review 2021) and the paper is confirmed only through its Crossref record. The pin is the Tilemsi commune, a proxy for the Lower Tilemsi Valley sites.",
   "author": "historian-agent:o-s6",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T03:55:50.921Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "-2499",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "Pearl millet was domesticated from a wild West African grass in the Sahel.",
-        "source": "src-scirep-2025"
+        "span": "-2999",
+        "action": "region.fill { lat: 18, lon: -2, radius_km: 700, label: 'Wild millet of the Sahel' }",
+        "caption": "A wild grass grows on the southern edge of the Sahara.",
+        "source": "src-aar-2021",
+        "consequence": false
       },
       {
-        "span": "-2499",
-        "action": "pulse { radius_km: 128 }",
-        "caption": "The crop later spread east across Africa and to South Asia.",
+        "span": "-2475",
+        "action": "marker.pin { at: [16.250833, -0.205833], label: 'Lower Tilemsi Valley, Mali' }",
+        "caption": "Potters mix chaff into their clay. Its shape shows that the millet is already tamed.",
         "source": "src-scirep-2025",
+        "consequence": false
+      },
+      {
+        "span": "-1800",
+        "action": "flow.arcs { from: [16.25, -0.2], to: [14, 30, 22, 73], labels: ['East across Africa', 'South Asia'] }",
+        "caption": "The crop moves east through Africa and on to South Asia.",
+        "source": "src-aar-2021",
         "consequence": true
       }
     ],

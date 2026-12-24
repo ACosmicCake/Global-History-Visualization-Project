@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "polity-abbasid-caliphate",
@@ -176,7 +176,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-02: tightened wording to the sources ('for most of its history' and 'provincial dynasties gradually eroded' were not stated). GeoNames search page replaced by the Baghdad place page.",
   "author": "historian-agent:oss-xiaomi-mimo-v2.6-flash",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-11-02",
@@ -187,7 +187,54 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
-  "published_at": "2026-11-02T16:56:12.322Z"
+  "published_at": "2026-11-02T16:56:12.322Z",
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0750",
+        "action": "flow.arcs { from: [37.66, 62.16], to: [33.51, 36.31], labels: ['From Khorasan'] }",
+        "caption": "A movement from Khorasan drives out the Umayyad caliphs.",
+        "source": "src-iranica-abbasid",
+        "consequence": false
+      },
+      {
+        "span": "0762",
+        "action": "marker.pin { at: [33.340582, 44.400876], label: 'Baghdad' }",
+        "caption": "Baghdad becomes the capital.",
+        "source": "src-whe-abbasid",
+        "consequence": false
+      },
+      {
+        "span": "0800",
+        "action": "polity.show { names: [Abbasid Caliphate], as_of: 800, label: 'Abbasid Caliphate', keep: 0 }",
+        "caption": "Harun al-Rashid, the best known of the caliphs, rules from 786 to 809.",
+        "source": "src-whe-abbasid",
+        "consequence": false
+      },
+      {
+        "span": "0836",
+        "action": "flow.arcs { from: [33.34, 44.4], to: [34.2, 43.87], labels: ['Samarra'] }",
+        "caption": "From 836 to 892 the caliphs live in a second capital, Samarra. Later, local rulers break away.",
+        "source": "src-unesco-samarra",
+        "consequence": false
+      },
+      {
+        "span": "1258",
+        "action": "flow.arcs { from: [36.3, 49], to: [33.34, 44.4], labels: ['Mongols'] }",
+        "caption": "The Mongols destroy Baghdad. Shadow caliphs live on in Egypt until 1517.",
+        "source": "src-iranica-abbasid",
+        "consequence": true
+      }
+    ]
+  }
 }

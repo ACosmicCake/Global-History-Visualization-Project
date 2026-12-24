@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1944-bretton-woods-conference",
@@ -158,7 +158,7 @@
   ],
   "reviewer_note": "Pin is the Mount Washington Hotel site (OSM-derived and marker coordinates agree within ~0.5 km). Start 1 July and 'by 22 July' come from the World Bank archives page; 22 July as the end is inferred from 'by July 22', which does not strictly say it ended that day.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T20:58:24.373Z",
   "changelog": [
     {
@@ -170,23 +170,36 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
-        "span": "1944",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In July 1944, delegates from 44 nations met at the Mount Washington Hotel in Bretton Woods, New Hampshire, for the United Nations Monetary and Financial Conference.",
-        "source": "src-wb"
+        "span": "1944-07-01",
+        "action": "marker.pin { at: [44.25736, -71.43924], label: 'Bretton Woods' }",
+        "caption": "The war is still on. Delegates of 44 nations meet in a hotel in the mountains of New Hampshire.",
+        "source": "src-fedres",
+        "consequence": false
       },
       {
-        "span": "1944",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "They agreed to create the International Monetary Fund and what became the World Bank, shaping the postwar international economy.",
+        "span": "1944-07-22",
+        "action": "numbers.counter { value: 44, unit: nations, lat: 44.257, lon: -71.439 }",
+        "caption": "In three weeks they agree on the money system of the world after the war.",
+        "source": "src-ohs",
+        "consequence": false
+      },
+      {
+        "span": "1945-12",
+        "action": "marker.pin { at: [38.899, -77.042], label: 'Washington' }",
+        "caption": "They create the International Monetary Fund and what will be the World Bank.",
         "source": "src-wb",
         "consequence": true
       }

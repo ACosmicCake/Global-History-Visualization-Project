@@ -1,7 +1,7 @@
 {
   "id": "1861-emancipation-of-russian-serfs",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -128,7 +128,7 @@
   ],
   "reviewer_note": "Sources give the Old Style and New Style dates. The pin is Saint Petersburg, the imperial capital, as a proxy for a reform across the empire.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:32.570Z",
   "changelog": [
     {
@@ -140,24 +140,44 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1861",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "On 3 March 1861 (19 February in the Russian calendar of the time), Emperor Alexander II issued the Emancipation Manifesto, abolishing serfdom in Russia.",
-        "source": "src-loc-serfs"
+        "span": "1860",
+        "action": "polity.show { names: [Russian Empire], as_of: 1860, label: 'Russian Empire', keep: 0 }",
+        "caption": "In Russia millions of peasants belong to their lords.",
+        "source": "src-encycl-serfs",
+        "consequence": false
       },
       {
-        "span": "1861",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "Approximately 23 million serfs gained personal freedom and a grant of land.",
+        "span": "1861-03-03",
+        "action": "marker.pin { at: [59.9386, 30.3141], label: 'St Petersburg, 3 March 1861' }",
+        "caption": "Emperor Alexander II signs a manifesto that ends serfdom.",
         "source": "src-loc-serfs",
+        "consequence": false
+      },
+      {
+        "span": "1861-04",
+        "action": "numbers.counter { value: 23000000, prefix: about, unit: serfs set free, lat: 55, lon: 42, alt: 1.2 }",
+        "caption": "They become free people with full rights.",
+        "source": "src-loc-serfs",
+        "consequence": false
+      },
+      {
+        "span": "1863",
+        "action": "region.fill { lat: 54, lon: 40, radius_km: 900, label: 'Land, but not their own' }",
+        "caption": "The nobles still own the land. They must let the peasants use it for good.",
+        "source": "src-encycl-serfs",
         "consequence": true
       }
     ],

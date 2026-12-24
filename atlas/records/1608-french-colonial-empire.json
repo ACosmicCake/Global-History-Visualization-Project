@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1608-french-colonial-empire",
@@ -174,13 +174,67 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-12: the draft had only a Champlain biography and a US-Algeria relations page; Caribbean, India and Indochina claims were unsourced. Added TCE New France, UPenn French West Africa and State Dept Dien Bien Phu pages and rewrote the summary to them. Caribbean and Indian Ocean holdings and the territories still French today are not covered by the opened sources; add at expansion. The polity-first-french-empire and 1830 Algiers records are linked.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-12",
+  "updated": "2026-12-24",
   "published_at": "2026-11-12T17:37:34.933Z",
   "changelog": [
     {
       "date": "2026-11-12",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 48,
+    "beats": [
+      {
+        "span": "1608",
+        "action": "flow.arcs { from: [49.42, 0.23], to: [46.81, -71.21], labels: ['Quebec'] }",
+        "caption": "Samuel de Champlain founds Quebec.",
+        "source": "src-tce-champlain",
+        "consequence": false
+      },
+      {
+        "span": "1750",
+        "action": "region.fill { lat: 42, lon: -83, radius_km: 1300, label: 'New France' }",
+        "caption": "At its peak New France stretches from the Gulf of St. Lawrence to Louisiana. In 1763 it goes to Britain.",
+        "source": "src-tce-new-france",
+        "consequence": false
+      },
+      {
+        "span": "1830",
+        "action": "flow.arcs { from: [43.3, 5.37], to: [36.75, 3.06], labels: ['Algiers'] }",
+        "caption": "With the conquest of Algeria a second expansion begins.",
+        "source": "src-history-state-gov-algeria",
+        "consequence": false
+      },
+      {
+        "span": "1920",
+        "action": "sites.show { at: [36.75, 3.06, 14.69, -17.44, 21.03, 105.85], labels: ['Algeria', 'French West Africa', 'Indochina'], style: seat }",
+        "caption": "It takes in Indochina and French West Africa, which is run as one federation from Senegal.",
+        "source": "src-upenn-french-west-africa",
+        "consequence": false
+      },
+      {
+        "span": "1954",
+        "action": "marker.pin { at: [21.39, 103.02], label: 'Dien Bien Phu' }",
+        "caption": "Dien Bien Phu falls in 1954, and France leaves Indochina.",
+        "source": "src-state-dien-bien-phu",
+        "consequence": false
+      },
+      {
+        "span": "1962",
+        "action": "marker.pin { at: [36.75, 3.06], label: 'Algeria independent' }",
+        "caption": "French West Africa is independent by 1960, and Algeria in 1962.",
+        "source": "src-history-state-gov-algeria",
+        "consequence": true
+      }
+    ]
+  }
 }

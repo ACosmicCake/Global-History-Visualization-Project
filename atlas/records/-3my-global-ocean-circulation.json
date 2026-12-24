@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "-3my-global-ocean-circulation",
@@ -128,13 +128,53 @@
   ],
   "reviewer_note": "Reconstructions of past circulation rest on ocean sediment proxies and models. The dates cover the seaway changes, not the whole history of ocean circulation.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-09",
+  "updated": "2026-12-24",
   "published_at": "2026-11-09T05:52:17.554Z",
   "changelog": [
     {
       "date": "2026-11-09",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "c. 4.5 million years ago",
+        "action": "pulse { lat: 9, lon: -79.8, radius_km: 700, label: 'Seaway narrows' }",
+        "caption": "The seaway between the Americas narrows from about 4.8 million years ago. The Atlantic circulation grows stronger.",
+        "source": "src-karas2017",
+        "consequence": false
+      },
+      {
+        "span": "c. 3.5 million years ago",
+        "action": "pulse { lat: -3, lon: 125, radius_km: 900, label: 'Indonesian Seaway' }",
+        "caption": "Between about 4 and 3 million years ago the Indonesian Seaway narrows as well.",
+        "source": "src-karas2017",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "route.draw { points: [26, -80, 40, -60, 52, -30, 69, 0], labels: ['Gulf Stream', '', '', 'Norwegian Sea'] }",
+        "caption": "Today the Gulf Stream carries warm water to the Norwegian Sea, where it cools, grows denser and sinks.",
+        "source": "src-noaa-conveyor",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "route.draw { points: [69, 0, 45, -35, 0, -30, -45, -20, -55, 60, -40, 170, 20, 170], labels: ['Sinks here', '', '', '', '', '', 'Rises slowly'], color: ice }",
+        "caption": "From there deep water moves through the oceans of the world, driven by temperature and salt.",
+        "source": "src-noaa-conveyor",
+        "consequence": true
+      }
+    ]
+  }
 }

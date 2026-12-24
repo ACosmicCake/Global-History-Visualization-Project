@@ -1,7 +1,7 @@
 {
   "id": "1955-east-asian-economic-miracle",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -140,24 +140,44 @@
       "date": "2026-11-13",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1955",
-        "action": "pulse { radius_km: 50 }",
-        "caption": "Japan's economy grew about ten percent a year from the mid-1950s to the oil shocks of the early 1970s, and more modestly until the early 1990s.",
-        "source": "src-stanford-japan-economy"
+        "span": "1950",
+        "action": "flow.arcs { from: [37.8, -122.4], to: [35.689, 139.692], labels: ['American orders'] }",
+        "caption": "American purchases for the Korean War give Japan’s ruined industry a start.",
+        "source": "src-stanford-japan-economy",
+        "consequence": false
       },
       {
-        "span": "1991",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "High savings funded cheap expansion, a well-educated workforce moved off the farms, and American purchases in the Korean War and a postwar boom in free trade helped.",
+        "span": "1960",
+        "action": "numbers.counter { value: 10, prefix: about, unit: per cent growth a year, lat: 35.689, lon: 139.692 }",
+        "caption": "From the mid-1950s Japan’s economy grows at this rate for nearly twenty years. People save, study and leave the farms for factories.",
         "source": "src-stanford-japan-economy",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "sites.show { at: [22.3, 114.2, 1.29, 103.85, 37.57, 126.98, 25.03, 121.57], labels: ['Hong Kong', Singapore, 'South Korea', Taiwan] }",
+        "caption": "Four more economies take off after it.",
+        "source": "src-nber-young1994",
+        "consequence": false
+      },
+      {
+        "span": "1990",
+        "action": "pulse { lat: 28, lon: 122, radius_km: 1700, label: 'No miracle?' }",
+        "caption": "One study finds little magic in it. More people worked, learned more and were given more machines.",
+        "source": "src-nber-young1994",
         "consequence": true
       }
     ],

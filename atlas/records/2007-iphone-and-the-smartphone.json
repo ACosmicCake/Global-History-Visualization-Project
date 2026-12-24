@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "2007-iphone-and-the-smartphone",
@@ -144,26 +144,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "2007-01-09",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "Apple introduces the iPhone at Macworld in San Francisco as a phone, touch iPod and internet device in one.",
-        "source": "src-apple-iphone"
+        "action": "marker.pin { at: [37.784, -122.401], label: 'San Francisco, 9 January 2007' }",
+        "caption": "Apple shows a phone, a music player and an internet device that are one and the same thing. A finger is enough to work it.",
+        "source": "src-apple-iphone",
+        "consequence": false
       },
       {
         "span": "2007-06-29",
-        "action": "pulse { radius_km: 80 }",
-        "caption": "The iPhone ships in the United States.",
-        "source": "src-chm-iphone"
+        "action": "pulse { lat: 39, lon: -97, radius_km: 1800, label: 'On sale, 29 June' }",
+        "caption": "It goes on sale in the United States.",
+        "source": "src-chm-iphone",
+        "consequence": false
       },
       {
         "span": "2007-09",
-        "action": "numbers.counter { range: [1000000, 1000000000] }",
-        "caption": "Apple sold a million within three months; the museum reports over a billion sold to date.",
+        "action": "numbers.counter { value: 1000000, unit: sold in three months, lat: 39, lon: -97, alt: 1.1 }",
+        "caption": "A million people buy one.",
+        "source": "src-chm-iphone",
+        "consequence": false
+      },
+      {
+        "span": "2017",
+        "action": "numbers.counter { value: 1000000000, prefix: over, unit: sold in the years since, lat: 25, lon: 20, alt: 1.8 }",
+        "caption": "The computer now fits in the pocket.",
         "source": "src-chm-iphone",
         "consequence": true
       }
@@ -171,13 +180,18 @@
   },
   "reviewer_note": "Pinned at San Francisco city centre rather than the Moscone venue, since no venue coordinates were opened. The \"over a billion\" figure is as of the 2017 museum post. Smartphones existed earlier; the title mirrors the queue.",
   "author": "historian-agent:essentials-c",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T14:56:13.886Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

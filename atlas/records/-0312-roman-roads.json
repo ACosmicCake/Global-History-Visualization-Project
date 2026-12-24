@@ -1,7 +1,7 @@
 {
   "id": "-0312-roman-roads",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -141,23 +141,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "-311",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "Rome's road building began with the Via Appia, started in 312 BCE under Appius Claudius Caecus to carry troops south toward Capua and later Brindisi.",
-        "source": "src-tgs-roman"
+        "span": "-0312",
+        "action": "route.draw { points: [41.8735, 12.5014, 41.1, 14.21], labels: [Rome, Capua], alt: 0.14 }",
+        "caption": "Appius Claudius starts a road to move troops south, from Rome to Capua. It is the Via Appia.",
+        "source": "src-sciam-roman-roads",
+        "consequence": false
       },
       {
-        "span": "125",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "For the first time an area the size of the European Union was linked for the movement of people, goods, ideas and disease.",
+        "span": "-0200",
+        "action": "route.draw { points: [41.1, 14.21, 40.63, 17.94], labels: [Capua, Brindisi], alt: 0.18 }",
+        "caption": "Later it goes on to the port of Brindisi.",
+        "source": "src-sciam-roman-roads",
+        "consequence": false
+      },
+      {
+        "span": "0117",
+        "action": "polity.show { names: [Roman Empire], as_of: 117, label: 'Roman Empire', keep: 0 }",
+        "caption": "Roads serve armies, government and trade in every province.",
+        "source": "src-tgs-roman",
+        "consequence": false
+      },
+      {
+        "span": "0150",
+        "action": "numbers.counter { value: 300000, prefix: about, unit: kilometres of road, lat: 42, lon: 14, alt: 1 }",
+        "caption": "A new map nearly doubles older totals. Only 2.7 per cent of the network can be placed exactly.",
         "source": "src-tgs-roman",
         "consequence": true
       }

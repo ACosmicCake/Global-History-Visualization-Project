@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "0938-dai-viet-independence",
@@ -161,24 +161,51 @@
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "938",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 938 the Vietnamese leader Ngo Quyen defeated a Chinese force at the Bach Dang River estuary near Haiphong and proclaimed an independent Vietnam.",
-        "source": "src-encyc-bachdang"
+        "span": "0930",
+        "action": "marker.pin { at: [21.0245, 105.84], label: 'Red River Delta' }",
+        "caption": "China has ruled northern Vietnam, on and off, since about 111 BCE.",
+        "source": "src-columbia-afe-vietnam",
+        "consequence": false
       },
       {
-        "span": "938",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The victory ended the Chinese political rule over the north that had begun when the Han emperor Wudi conquered Nan Yue around 111 BCE.",
+        "span": "0938",
+        "action": "flow.arcs { from: [21.5, 109.5], to: [20.8442, 106.6317], labels: ['Chinese fleet'] }",
+        "caption": "A Chinese force sails into the mouth of the Bach Dang River.",
         "source": "src-encyc-bachdang",
+        "consequence": false
+      },
+      {
+        "span": "0938-12",
+        "action": "pulse { lat: 20.8442, lon: 106.6317, radius_km: 60, label: 'Ngo Quyen wins' }",
+        "caption": "Ngo Quyen destroys it there and proclaims an independent state.",
+        "source": "src-encyc-bachdang",
+        "consequence": false
+      },
+      {
+        "span": "1010",
+        "action": "marker.pin { at: [21.0245, 105.84], label: 'Dai Viet' }",
+        "caption": "Vietnamese dynasties follow. Under the Ly the country is called Dai Viet.",
+        "source": "src-columbia-afe-vietnam",
+        "consequence": false
+      },
+      {
+        "span": "1288",
+        "action": "pulse { lat: 20.8442, lon: 106.6317, radius_km: 60, label: '981 and 1288' }",
+        "caption": "Twice more, in 981 and 1288, invaders are beaten in the same waters.",
+        "source": "src-ina-bachdang",
         "consequence": true
       }
     ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "person-qin-shi-huang",
@@ -171,13 +171,60 @@
   ],
   "reviewer_note": "Cause of death is traditionally an accidental mercury elixir, possibly assassination or suicide (World History Encyclopedia). Pin at Xianyang, the capital named by Futura Sciences.",
   "author": "historian-agent:o-s31",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T08:35:54.680Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "0246 BCE",
+        "action": "marker.pin { at: [34.33778, 108.70261], label: 'Xianyang' }",
+        "caption": "Ying Zheng becomes king of Qin as a boy.",
+        "source": "src-wh-qsh",
+        "consequence": false
+      },
+      {
+        "span": "0221 BCE",
+        "action": "flow.arcs { from: [34.34, 108.7], to: [34.6, 113.6, 36.6, 114.5, 34.8, 114.3, 30.35, 112.2, 39.9, 116.4, 36.8, 118.3], labels: ['Han', 'Zhao', 'Wei', 'Chu', 'Yan', 'Qi'] }",
+        "caption": "By 221 BCE he has defeated the other states. He calls himself First Emperor.",
+        "source": "src-wh-qsh",
+        "consequence": false
+      },
+      {
+        "span": "0218 BCE",
+        "action": "polity.show { names: [Qin Dynasty], as_of: -218, label: 'Qin', keep: 0 }",
+        "caption": "One government now sets the same weights, measures, coins and writing for all of China.",
+        "source": "src-si-qin",
+        "consequence": false
+      },
+      {
+        "span": "0214 BCE",
+        "action": "route.draw { points: [35.4, 103.9, 38.5, 106.3, 40.8, 109.9, 41.3, 114, 41.2, 119, 40.5, 124], labels: ['', '', 'First Great Wall', '', '', ''] }",
+        "caption": "Workers build new roads and a first Great Wall.",
+        "source": "src-wh-qin",
+        "consequence": false
+      },
+      {
+        "span": "0210 BCE",
+        "action": "marker.pin { at: [34.3815, 109.254], label: 'Tomb of the First Emperor' }",
+        "caption": "He dies in 210 BCE.",
+        "source": "src-wh-qsh",
+        "consequence": true
+      }
+    ]
+  }
 }

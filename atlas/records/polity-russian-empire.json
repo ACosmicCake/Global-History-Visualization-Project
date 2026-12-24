@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "polity-russian-empire",
@@ -174,13 +174,60 @@
   ],
   "reviewer_note": "The summary omits the empire's area because the sources opened do not state it. The pin is Saint Petersburg.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:30.237Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1703",
+        "action": "marker.pin { at: [59.9386, 30.3141], label: 'Saint Petersburg' }",
+        "caption": "Peter the Great begins a new city on the Baltic. It becomes the capital.",
+        "source": "src-unesco-540",
+        "consequence": false
+      },
+      {
+        "span": "1721",
+        "action": "polity.show { names: [Russian Empire], as_of: 1721, label: 'Russian Empire', keep: 0 }",
+        "caption": "In 1721 he proclaims Russia an empire and himself Emperor of All Russia.",
+        "source": "src-ulethbridge-peter",
+        "consequence": false
+      },
+      {
+        "span": "1861",
+        "action": "numbers.counter { value: 23, unit: million serfs freed, lat: 55.75, lon: 45 }",
+        "caption": "An emancipation manifesto frees about 23 million serfs.",
+        "source": "src-loc-serfs",
+        "consequence": false
+      },
+      {
+        "span": "1914",
+        "action": "polity.show { names: [Russian Empire], as_of: 1914, label: 'Russian Empire', keep: 0 }",
+        "caption": "In the First World War its huge armies suffer enormous losses.",
+        "source": "src-openstax-world-11-5",
+        "consequence": false
+      },
+      {
+        "span": "1917",
+        "action": "marker.pin { at: [59.9386, 30.3141], label: 'February Revolution' }",
+        "caption": "The February Revolution forces Tsar Nicholas II to give up the throne. Three hundred years of Romanov rule end.",
+        "source": "src-openstax-world-11-5",
+        "consequence": true
+      }
+    ]
+  }
 }

@@ -1,7 +1,7 @@
 {
   "id": "1920-radio-broadcasting",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -143,24 +143,44 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
-        "span": "1920",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Before the 1920s, radio served mainly wireless telegraphy and military needs.",
-        "source": "src-fcc-kdka"
+        "span": "1915",
+        "action": "flow.arcs { from: [50.1, -5.3], to: [47.57, -52.71], labels: ['Wireless telegraph'] }",
+        "caption": "Until now radio carries messages from one station to another, and it serves the armed forces.",
+        "source": "src-ebsco-radio-mass",
+        "consequence": false
+      },
+      {
+        "span": "1920-11-02",
+        "action": "marker.pin { at: [40.4407, -80.0026], label: 'KDKA, Pittsburgh' }",
+        "caption": "In Pittsburgh a new station reads out the results of the presidential election to whoever is listening.",
+        "source": "src-fcc-kdka",
+        "consequence": false
+      },
+      {
+        "span": "1922",
+        "action": "sites.show { at: [40.44, -80, 40.71, -74.01, 41.88, -87.63, 34.05, -118.24], labels: [Pittsburgh, 'New York', Chicago, 'Los Angeles'] }",
+        "caption": "Stations multiply, and advertising pays for them.",
+        "source": "src-ebsco-radio-mass",
+        "consequence": false
       },
       {
         "span": "1929",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "In 1920 Westinghouse, building on engineer Frank Conrad's amateur music broadcasts, launched KDKA in Pittsburgh, widely recognised as the first commercial station; its first scheduled broadcast, on 2…",
-        "source": "src-fcc-kdka",
+        "action": "pulse { lat: 40, lon: -95, radius_km: 1900, label: 'One audience' }",
+        "caption": "By the end of the decade a whole nation hears the same news, sport and music at the same time.",
+        "source": "src-ebsco-radio-mass",
         "consequence": true
       }
     ],

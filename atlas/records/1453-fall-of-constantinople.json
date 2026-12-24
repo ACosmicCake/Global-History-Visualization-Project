@@ -1,7 +1,7 @@
 {
   "id": "1453-fall-of-constantinople",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -131,7 +131,7 @@
   ],
   "reviewer_note": "Pin is the GeoNames city point for Istanbul, not a specific wall section. EBSCO gives about 7,000 defenders and the UC Libraries post about 5,000 Greeks plus under 2,000 foreigners, so forces are approximate; the fate of Constantine XI is not stated because the pages disagree in detail. UC Libraries gives an Ottoman army of ca. 80,000 where EBSCO says about 120,000, and 7,000 defenders; the army size is therefore not in the record's claims beyond the attributed EBSCO count.",
   "author": "historian-agent:o-s48",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T10:41:26.061Z",
   "changelog": [
     {
@@ -143,23 +143,50 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1453",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "Ottoman forces under Sultan Mehmed II began their assault on Constantinople on 6 April 1453; EBSCO counts about 120,000 attackers against about 7,000 defenders under Emperor Constantine XI.",
-        "source": "src-ebsco"
+        "span": "1452",
+        "action": "polity.show { names: [Byzantine Empire, Ottoman Empire], as_of: 1450, keep: 0 }",
+        "caption": "Little is left of the Byzantine Empire. The Ottomans surround its capital.",
+        "source": "src-ebsco",
+        "consequence": false
       },
       {
-        "span": "1453",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "The city was looted for three days and became Mehmed's capital, ending centuries of Byzantine rule.",
+        "span": "1453-04-06",
+        "action": "flow.arcs { from: [41.68, 26.56], to: [41.0138, 28.9497], labels: ['Mehmed II'] }",
+        "caption": "Sultan Mehmed II lays siege to Constantinople.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1453-05",
+        "action": "chart.bars { labels: ['Attackers', 'Defenders'], values: [120000, 7000], unit: men (one count), lat: 41.0138, lon: 28.9497 }",
+        "caption": "The emperor, Constantine XI, has very few men on the walls.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1453-05-29",
+        "action": "pulse { lat: 41.0138, lon: 28.9497, radius_km: 20, label: '29 May 1453' }",
+        "caption": "After nearly two months the Janissaries break in. The city is looted for three days.",
+        "source": "src-uc",
+        "consequence": false
+      },
+      {
+        "span": "1454",
+        "action": "marker.pin { at: [41.0138, 28.9497], label: 'Capital of the Ottomans' }",
+        "caption": "Mehmed makes it his capital. The Byzantine Empire is at an end.",
         "source": "src-ebsco",
         "consequence": true
       }

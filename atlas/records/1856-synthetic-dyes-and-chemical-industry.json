@@ -1,7 +1,7 @@
 {
   "id": "1856-synthetic-dyes-and-chemical-industry",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "process",
@@ -136,23 +136,43 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1856",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In 1856 the 18-year-old William Henry Perkin, trying to make quinine from coal-tar chemicals, instead produced mauve (aniline purple), the first commercialised synthetic dye.",
-        "source": "src-shi-perkin"
+        "action": "marker.pin { at: [51.51, -0.058], label: 'London, 1856' }",
+        "caption": "William Perkin is 18 and wants to make quinine from coal tar. He gets a purple sludge that dyes silk.",
+        "source": "src-shi-perkin",
+        "consequence": false
+      },
+      {
+        "span": "1857",
+        "action": "marker.pin { at: [51.5421, -0.3448], label: 'Factory at Greenford' }",
+        "caption": "He builds a factory. Mauve becomes the fashion, and Queen Victoria wears it in 1862.",
+        "source": "src-ic-mauveine",
+        "consequence": false
       },
       {
         "span": "1869",
-        "action": "pulse { radius_km: 48 }",
-        "caption": "In 1857 he set up a factory at Greenford, west London, and the new colour became fashionable, worn by Queen Victoria in 1862.",
+        "action": "marker.pin { at: [49.48, 8.44], label: 'BASF' }",
+        "caption": "He finds a way to make the red dye alizarin. The German firm BASF files its patent one day earlier.",
+        "source": "src-shi-perkin",
+        "consequence": false
+      },
+      {
+        "span": "1900",
+        "action": "pulse { lat: 50.5, lon: 5, radius_km: 700, label: 'Dyes, then medicines' }",
+        "caption": "From dyes grows a whole chemical industry, and from it the making of medicines.",
         "source": "src-shi-perkin",
         "consequence": true
       }

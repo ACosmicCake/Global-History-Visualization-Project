@@ -1,7 +1,7 @@
 {
   "id": "1545-silver-of-potosi",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -132,28 +132,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 25,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1545",
-        "action": "pulse { radius_km: 20 }",
-        "caption": "Silver is discovered at the Cerro Rico (Rich Hill), and Spaniards and Andeans rush to work the ores.",
+        "action": "marker.pin { at: [-19.5891, -65.7533], label: 'Cerro Rico' }",
+        "caption": "Silver is found in a mountain high in the Andes. People call it Cerro Rico, the Rich Hill.",
         "source": "src-ency-potosi",
         "consequence": false
       },
       {
         "span": "1573",
-        "action": "numbers.counter { range: [0, 13400] }",
-        "caption": "Viceroy Toledo adapts the Inca mita into rotating forced indigenous labour, as many as 13,400 workers a year.",
+        "action": "numbers.counter { value: 13400, prefix: up to, unit: forced workers a year, lat: -19.5891, lon: -65.7533 }",
+        "caption": "The Spanish viceroy turns an Inca duty, the mita, into forced labour for the mines.",
         "source": "src-ency-potosi",
         "consequence": false
       },
       {
+        "span": "1590",
+        "action": "flow.arcs { from: [-19.5891, -65.7533], to: [37.39, -5.98], labels: ['Silver to Seville'] }",
+        "caption": "Its silver goes out to Spain and the world.",
+        "source": "src-rapoport-potosi",
+        "consequence": false
+      },
+      {
         "span": "1600",
-        "action": "region.fill { radius_km: 30 }",
-        "caption": "Potosi has more than 100,000 inhabitants.",
+        "action": "numbers.counter { value: 100000, prefix: more than, unit: inhabitants, lat: -19.5891, lon: -65.7533 }",
+        "caption": "By 1600 a great city lives on the mountain.",
         "source": "src-ency-potosi",
         "consequence": true
       }
@@ -161,7 +168,7 @@
   },
   "reviewer_note": "Least sure: labour figures vary by entry (13,000 to 14,000). African forced labour rests on the Rapoport Center page only; Encyclopedia.com does not describe Africans in the mines. UNESCO and IISH pages were not reachable. Another entry in the same source says Potosi was founded in 1547. Point is the city, not the mountain.",
   "author": "historian-agent:o-s55",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T11:13:36.043Z",
   "changelog": [
     {
@@ -173,6 +180,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

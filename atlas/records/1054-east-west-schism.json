@@ -1,7 +1,7 @@
 {
   "id": "1054-east-west-schism",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -122,13 +122,60 @@
   ],
   "reviewer_note": "Whether 1054 was \"the\" schism is contested: EBSCO says it is unclear whether a state of schism existed, and Christian History Institute says scholars reject 1054 as the start. The day-level date rests on one source; EBSCO gives only 1054. The Wikidata pin is the present building.",
   "author": "historian-agent:o-s114",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T19:36:51.104Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1054",
+        "action": "flow.arcs { from: [41.9, 12.45], to: [41.008, 28.98], labels: ['Cardinal Humbert'] }",
+        "caption": "Pope Leo IX has sent Cardinal Humbert to Constantinople.",
+        "source": "src-chi-1054",
+        "consequence": false
+      },
+      {
+        "span": "1054-07-16",
+        "action": "marker.pin { at: [41.00833, 28.98], label: 'Hagia Sophia' }",
+        "caption": "On 16 July Humbert lays a bull on the altar of Hagia Sophia. It excommunicates Patriarch Michael Cerularius.",
+        "source": "src-chi-1054",
+        "consequence": false
+      },
+      {
+        "span": "1054-07",
+        "action": "pulse { lat: 41.008, lon: 28.98, radius_km: 40, label: 'And in return' }",
+        "caption": "The patriarch's synod excommunicates the legates.",
+        "source": "src-chi-1054",
+        "consequence": false
+      },
+      {
+        "span": "1204",
+        "action": "marker.pin { at: [41.008, 28.98], label: 'Sack of 1204' }",
+        "caption": "Talks go on for a long time. Later events, such as the sack of the city in 1204, deepen the break.",
+        "source": "src-ebsco-1054",
+        "consequence": false
+      },
+      {
+        "span": "1204",
+        "action": "sites.show { at: [41.9, 12.45, 41.008, 28.98], labels: ['Catholic', 'Orthodox'], style: seat }",
+        "caption": "Later tradition saw 1054 as the start of the split. Scholars now reject that view.",
+        "source": "src-chi-1054",
+        "consequence": true
+      }
+    ]
+  }
 }

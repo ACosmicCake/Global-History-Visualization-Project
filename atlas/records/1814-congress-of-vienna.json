@@ -1,7 +1,7 @@
 {
   "id": "1814-congress-of-vienna",
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -82,21 +82,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
         "span": "1814-09",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "Diplomats from Austria, Britain, Prussia, Russia, and France assemble in Vienna to restructure post-Napoleonic Europe.",
+        "action": "marker.pin { at: [48.2083, 16.3639], label: 'Vienna, September 1814' }",
+        "caption": "After decades of war envoys of about 200 states and princes gather in Vienna.",
         "source": "src-harvard-vienna",
         "consequence": false
       },
       {
+        "span": "1815-01",
+        "action": "sites.show { at: [51.5, -0.13, 48.86, 2.35, 52.52, 13.4, 48.21, 16.37, 59.94, 30.31], labels: [Britain, France, Prussia, Austria, Russia] }",
+        "caption": "Five powers matter most. They want a balance in which none can rule the rest.",
+        "source": "src-brown-vienna",
+        "consequence": false
+      },
+      {
         "span": "1815-06",
-        "action": "region.fill { radius_km: 500 }",
-        "caption": "The Final Act establishes the Congress System, averting general European war for nearly a century until 1914.",
+        "action": "polity.show { names: [Austrian Empire, Kingdom of Prussia, Russian Empire, German Confederation], as_of: 1815, keep: 0 }",
+        "caption": "New borders are drawn. People who hope for nations of their own are not always happy with them.",
+        "source": "src-brown-vienna",
+        "consequence": false
+      },
+      {
+        "span": "1816",
+        "action": "pulse { lat: 49, lon: 12, radius_km: 1300, label: 'Meet before you fight' }",
+        "caption": "The powers agree to hold regular conferences, so that quarrels need not end in war.",
         "source": "src-harvard-vienna",
         "consequence": true
       }
@@ -153,7 +167,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: removed 'redrew frontiers', 'averted warfare for almost a century' and 'suppressed liberal movements', none stated on the two pages. Brown's page gives the balance-of-power and nationalist-discontent points. Pin is the Ballhausplatz, the Austrian chancellery.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:29.842Z",
   "changelog": [
     {
@@ -165,6 +179,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

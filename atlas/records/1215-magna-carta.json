@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1215-magna-carta",
@@ -114,28 +114,42 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 40,
     "beats": [
       {
         "span": "1215-05",
-        "action": "pulse { radius_km: 30 }",
-        "caption": "In May 1215 the barons and church representatives publicly withdraw their loyalty to King John, who then must negotiate.",
+        "action": "marker.pin { at: [51.50853, -0.12574], label: 'The barons rebel' }",
+        "caption": "The barons renounce their loyalty to King John, and he has to talk.",
         "source": "src-loc-mc",
         "consequence": false
       },
       {
         "span": "1215-06-15",
-        "action": "pulse { radius_km: 10 }",
-        "caption": "At Runnymede on 15 June, John seals the charter, which binds the king and sets a council of 25 barons to enforce it.",
+        "action": "marker.pin { at: [51.4333, -0.5333], label: 'Runnymede, 15 June 1215' }",
+        "caption": "In a meadow by the Thames John seals a charter. It promises liberties to the Church and to free men.",
+        "source": "src-tna-mc",
+        "consequence": false
+      },
+      {
+        "span": "1215-07",
+        "action": "numbers.counter { value: 25, unit: barons to see that he keeps it, lat: 51.4333, lon: -0.5333 }",
+        "caption": "Even the king is now bound by written law.",
         "source": "src-tna-mc",
         "consequence": false
       },
       {
         "span": "1215-08",
-        "action": "region.fill { radius_km: 100 }",
-        "caption": "Pope Innocent III declares the charter void in August and civil war breaks out in September, but reissues follow in 1216, 1217 and 1225.",
+        "action": "flow.arcs { from: [41.9, 12.45], to: [51.43, -0.53], labels: ['The pope says no'] }",
+        "caption": "In August Pope Innocent III declares it void, and civil war breaks out.",
+        "source": "src-tna-mc",
+        "consequence": false
+      },
+      {
+        "span": "1225",
+        "action": "pulse { lat: 51.4333, lon: -0.5333, radius_km: 250, label: '1216, 1217, 1225' }",
+        "caption": "It is issued again three times, and so it lives on.",
         "source": "src-tna-mc",
         "consequence": true
       }
@@ -143,7 +157,7 @@
   },
   "reviewer_note": "The animation consequence beat rests on the National Archives page. Runnymede pin is the GeoNames meadow point; the exact sealing spot on the meadow is not given.",
   "author": "historian-agent:o-s65",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -154,6 +168,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T12:13:01.181Z"

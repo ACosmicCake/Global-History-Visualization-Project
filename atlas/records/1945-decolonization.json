@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1945-decolonization",
@@ -171,13 +171,60 @@
   ],
   "reviewer_note": "The process has no firm end: the UN still lists 17 territories, so 1990 is a working date. The pin is UN headquarters, a proxy for a worldwide process.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T17:00:30.769Z",
   "changelog": [
     {
       "date": "2026-11-04",
       "version": 1,
       "change": "new"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 40,
+    "beats": [
+      {
+        "span": "1945",
+        "action": "numbers.counter { value: 750, unit: million people under colonial rule, lat: 10, lon: 25 }",
+        "caption": "When the United Nations is founded, nearly a third of the world lives in territories ruled by colonial powers.",
+        "source": "src-un-decolonization",
+        "consequence": false
+      },
+      {
+        "span": "1947",
+        "action": "marker.pin { at: [28.61, 77.21], label: 'India' }",
+        "caption": "In Asia and Africa three dozen new states win autonomy or independence between 1945 and 1960.",
+        "source": "src-state-gov-decolonization",
+        "consequence": false
+      },
+      {
+        "span": "1960",
+        "action": "sites.show { at: [14.69, -17.44, 5.6, -0.19, 9.06, 7.49, 3.87, 11.52, -4.32, 15.31, 2.04, 45.34], labels: ['Senegal', 'Ghana', 'Nigeria', 'Cameroon', 'Congo', 'Somalia'], style: seat }",
+        "caption": "By 1960 much of Africa governs itself.",
+        "source": "src-state-gov-decolonization",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 80, unit: former colonies independent, lat: 10, lon: 25 }",
+        "caption": "Eighty former colonies have become independent since 1945.",
+        "source": "src-un-decolonization",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "numbers.counter { value: 17, unit: territories not yet self-governing, lat: 10, lon: -30 }",
+        "caption": "Fewer than 2 million people live in the 17 territories that remain.",
+        "source": "src-un-decolonization",
+        "consequence": true
+      }
+    ]
+  }
 }

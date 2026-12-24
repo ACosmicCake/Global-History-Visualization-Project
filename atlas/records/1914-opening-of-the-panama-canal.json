@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1914-opening-of-the-panama-canal",
@@ -129,7 +129,7 @@
   ],
   "reviewer_note": "Single point on the canal from Wikidata (9.12, -79.75); the waterway is about 80 km long so uncertainty is 40 km. The 15 August date is on the Embassy of Panama page only; the State page says 1914. The first transit by SS Ancon is not on an opened government page, so it is not claimed. Least sure of the exact date being corroborated by a second publisher.",
   "author": "historian-agent:o-s41",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -140,24 +140,51 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "published_at": "2026-10-22T10:06:19.064Z",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1914-08-15",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "The United States finished the Panama Canal on 15 August 1914, joining the Atlantic and Pacific oceans by an 80-kilometre waterway of two-lane locks.",
-        "source": "src-embassy-panama"
+        "span": "1880",
+        "action": "flow.arcs { from: [48.86, 2.35], to: [9.12, -79.75], labels: ['The French try first'] }",
+        "caption": "A French company begins to dig. It fails, and about 20,000 people lose their lives.",
+        "source": "src-embassy-panama",
+        "consequence": false
       },
       {
-        "span": "1914",
-        "action": "pulse { radius_km: 64 }",
-        "caption": "It followed the 1903 Hay-Bunau-Varilla Treaty, which granted a ten-mile-wide strip, and a French attempt that began in 1880 and failed with about 20,000 lives lost.",
+        "span": "1903",
+        "action": "marker.pin { at: [9.12, -79.75], label: 'The Canal Zone' }",
+        "caption": "A treaty gives the United States a strip of land ten miles wide.",
+        "source": "src-state-panama",
+        "consequence": false
+      },
+      {
+        "span": "1914-08-15",
+        "action": "route.draw { points: [9.35, -79.92, 9.12, -79.75, 8.93, -79.56], labels: [Atlantic, '80 kilometres', Pacific], alt: 0.12 }",
+        "caption": "The canal opens. Locks lift ships over the land from one ocean to the other.",
+        "source": "src-embassy-panama",
+        "consequence": false
+      },
+      {
+        "span": "1915",
+        "action": "route.draw { points: [40.71, -74.01, 20, -73.8, 9.12, -79.75, 12, -90, 37.77, -122.42], labels: ['New York', '', Panama, '', 'San Francisco'] }",
+        "caption": "Ships no longer have to go around South America.",
+        "source": "src-state-panama",
+        "consequence": false
+      },
+      {
+        "span": "1999-12-31",
+        "action": "marker.pin { at: [9.12, -79.75], label: 'Noon, 31 December 1999' }",
+        "caption": "Panama takes the canal over.",
         "source": "src-embassy-panama",
         "consequence": true
       }

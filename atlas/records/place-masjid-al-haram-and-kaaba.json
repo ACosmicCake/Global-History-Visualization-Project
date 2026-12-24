@@ -1,7 +1,7 @@
 {
   "id": "place-masjid-al-haram-and-kaaba",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "place",
@@ -257,13 +257,53 @@
   },
   "reviewer_note": "Sacred site; described neutrally. Shape block: Archnet calls it a cubical structure and gives only height and exterior plan. Height is the least sure figure: Archnet says 15 m with a 10.5 m by 12 m plan; other pages seen (Al Jazeera) say 13.1 m high, 12.8 m long and 11.03 m wide, and Saudipedia gives side lengths of 9.90 to 12.04 m with no height. Only the Archnet figures are used, so the three model values describe one structure. Dates differ by a year between sources (683/684/685; 692/693; 1629/1630/1631); start 683 is QNL's. Archnet could not be re-fetched by script (bot check) and was read in the browser pane.",
   "author": "historian-agent:m-17",
-  "updated": "2026-10-22",
+  "updated": "2026-12-24",
   "published_at": "2026-10-22T13:20:01.395Z",
   "changelog": [
     {
       "date": "2026-10-22",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "0683",
+        "action": "marker.pin { at: [21.4225079, 39.826189], label: 'The Kaaba, Mecca' }",
+        "caption": "The Kaaba stands at the centre of the great mosque in Mecca. In 683 and 684 Ibn al-Zubayr rebuilds it.",
+        "source": "src-archnet-kaaba",
+        "consequence": false
+      },
+      {
+        "span": "1000",
+        "action": "flow.arcs { from: [33.51, 36.31, 30.04, 31.24, 34.02, -5, 35.69, 51.39, -6.16, 39.2, -6.2, 106.8], to: [21.4225, 39.8262], labels: ['Prayer faces Mecca'] }",
+        "caption": "Muslims everywhere turn towards it in their daily prayers.",
+        "source": "src-qnl-kaaba",
+        "consequence": false
+      },
+      {
+        "span": "1631",
+        "action": "pulse { lat: 21.4225, lon: 39.8262, radius_km: 20, label: 'Rebuilt after floods' }",
+        "caption": "After floods the Ottoman sultan Murad IV has it rebuilt in 1630 and 1631.",
+        "source": "src-archnet-kaaba",
+        "consequence": false
+      },
+      {
+        "span": "2025",
+        "action": "pulse { lat: 21.4225, lon: 39.8262, radius_km: 3000, label: 'The pilgrimage' }",
+        "caption": "Every year pilgrims come to walk around it.",
+        "source": "src-saudipedia-grandmosque",
+        "consequence": true
+      }
+    ]
+  }
 }

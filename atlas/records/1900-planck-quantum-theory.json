@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "id": "1900-planck-quantum-theory",
@@ -90,21 +90,29 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
     "duration_s": 24,
     "beats": [
       {
         "span": "1900-10-19",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "In Berlin, Max Planck presents his empirical blackbody radiation law to the German Physical Society.",
-        "source": "src-mpg-planck"
+        "action": "marker.pin { at: [52.52437, 13.41053], label: 'Berlin, October 1900' }",
+        "caption": "Max Planck presents a formula for the light that hot bodies give off. It fits the measurements exactly.",
+        "source": "src-mpg-planck",
+        "consequence": false
       },
       {
         "span": "1900-12-14",
-        "action": "pulse { radius_km: 100 }",
-        "caption": "Planck derives the radiation law by proposing that energy is emitted in discrete quanta, inaugurating quantum physics.",
+        "action": "pulse { lat: 52.52437, lon: 13.41053, radius_km: 20, label: 'Quanta' }",
+        "caption": "To explain it he has to assume that energy comes in small packets, quanta.",
         "source": "src-nobel-planck-1918",
+        "consequence": false
+      },
+      {
+        "span": "1901",
+        "action": "pulse { lat: 52.52437, lon: 13.41053, radius_km: 900, label: 'Planck’s constant' }",
+        "caption": "A new constant of nature sets their size. A revolution in physics starts here.",
+        "source": "src-aip-planck",
         "consequence": true
       }
     ]
@@ -174,7 +182,7 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-04: removed the December date and 'inaugurated quantum physics', and the high-frequency details, which the opened pages do not state. The MPG page gives 19 October 1900; Berlin is from the AIP biography (Planck was at Berlin until 1926). Pin is Berlin as a city point.",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "published_at": "2026-11-04T06:57:35.210Z",
   "changelog": [
     {
@@ -186,6 +194,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "1526-ottoman-habsburg-wars",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -150,23 +150,50 @@
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1526",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "After Suleiman's army crushed the Hungarians at Mohács on 28 August 1526, killing King Louis II, the Habsburg Ferdinand claimed Hungary and Bohemia, and the two empires became…",
-        "source": "src-enc-austro-ottoman"
+        "span": "1526-08",
+        "action": "marker.pin { at: [45.9934, 18.6821], label: 'Mohács' }",
+        "caption": "The Ottomans crush the Hungarians, and King Louis II dies. The Habsburg Ferdinand claims his crown.",
+        "source": "src-habsburger-mohacs",
+        "consequence": false
       },
       {
-        "span": "1739",
-        "action": "pulse { radius_km: 640 }",
-        "caption": "The Ottomans besieged Vienna in 1529 and again in 1683, and Hungary was long divided between Habsburg Royal Hungary and Ottoman-dominated lands.",
+        "span": "1529",
+        "action": "flow.arcs { from: [41.01, 28.95], to: [48.2082, 16.3738], labels: ['Vienna, 1529'] }",
+        "caption": "Three years later Suleiman’s army stands before Vienna. It has to turn back.",
+        "source": "src-enc-austro-ottoman",
+        "consequence": false
+      },
+      {
+        "span": "1550",
+        "action": "polity.show { names: [Ottoman Empire, Habsburg Monarchy], as_of: 1550, keep: 0 }",
+        "caption": "For a long time Hungary is split between the two empires.",
+        "source": "src-enc-austro-ottoman",
+        "consequence": false
+      },
+      {
+        "span": "1683",
+        "action": "pulse { lat: 48.2082, lon: 16.3738, radius_km: 120, label: 'Vienna, 1683' }",
+        "caption": "A second siege of Vienna fails in 1683, and the tide turns.",
+        "source": "src-enc-austro-ottoman",
+        "consequence": false
+      },
+      {
+        "span": "1699",
+        "action": "marker.pin { at: [45.2, 19.93], label: 'Carlowitz, 1699' }",
+        "caption": "At Carlowitz the Ottomans accept their losses. The last war of the series ends in 1739.",
         "source": "src-enc-austro-ottoman",
         "consequence": true
       }

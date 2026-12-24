@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "id": "1928-discovery-of-penicillin",
@@ -116,13 +116,53 @@
   ],
   "reviewer_note": "Month from AAI only; NHS page gives 1928. Pin is the hospital (Wikidata coordinates, seen via search snippet; direct fetch failed). Lab is within hospital site.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-10-23",
+  "updated": "2026-12-24",
   "published_at": "2026-10-23T05:53:42.238Z",
   "changelog": [
     {
       "date": "2026-10-23",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
-  ]
+  ],
+  "animation": {
+    "spec_version": 1,
+    "template": "process",
+    "duration_s": 32,
+    "beats": [
+      {
+        "span": "1928-09",
+        "action": "marker.pin { at: [51.51722, -0.17306], label: 'St Mary's Hospital, London' }",
+        "caption": "Alexander Fleming comes back from holiday to his laboratory at the hospital.",
+        "source": "src-imperial",
+        "consequence": false
+      },
+      {
+        "span": "1928-09",
+        "action": "pulse { lat: 51.517, lon: -0.173, radius_km: 3, label: 'A ring without bacteria' }",
+        "caption": "Mould has got into one of his cultures. Around it the bacteria are gone.",
+        "source": "src-imperial",
+        "consequence": false
+      },
+      {
+        "span": "1929",
+        "action": "pulse { lat: 51.517, lon: -0.173, radius_km: 30, label: 'Penicillium notatum' }",
+        "caption": "He identifies the mould as Penicillium notatum and names the substance it makes penicillin.",
+        "source": "src-aai",
+        "consequence": false
+      },
+      {
+        "span": "1945",
+        "action": "marker.pin { at: [59.33, 18.07], label: 'Nobel Prize, Stockholm' }",
+        "caption": "He shares the Nobel Prize of 1945 for the discovery.",
+        "source": "src-imperial",
+        "consequence": true
+      }
+    ]
+  }
 }

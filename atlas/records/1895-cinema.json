@@ -1,7 +1,7 @@
 {
   "id": "1895-cinema",
   "schema_version": "1.0.0",
-  "record_version": 1,
+  "record_version": 2,
   "tier": "outline",
   "status": "outline",
   "kind": "event",
@@ -79,21 +79,35 @@
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 32,
     "beats": [
       {
+        "span": "1894",
+        "action": "marker.pin { at: [40.75, -73.99], label: 'Kinetoscope, 1894' }",
+        "caption": "Edison’s machine shows a scene of 17 seconds to one person at a time, who looks into a box.",
+        "source": "src-bfi-origins",
+        "consequence": false
+      },
+      {
+        "span": "1895-11",
+        "action": "sites.show { at: [40.75, -73.99, 52.52, 13.4], labels: ['New York, May', 'Berlin, November'] }",
+        "caption": "In 1895 inventors in New York and Berlin throw moving pictures on a screen, for an audience that pays.",
+        "source": "src-bfi-origins",
+        "consequence": false
+      },
+      {
         "span": "1895-12-28",
-        "action": "pulse { radius_km: 25 }",
-        "caption": "The Lumière brothers present the first commercial screening of projected motion pictures at the Grand Café in Paris.",
+        "action": "numbers.counter { value: 33, unit: paying guests, lat: 48.8713, lon: 2.3318 }",
+        "caption": "In a Paris café the Lumière brothers show ten short films.",
         "source": "src-institut-lumiere",
         "consequence": false
       },
       {
-        "span": "1905",
-        "action": "pulse { radius_km: 500 }",
-        "caption": "Projected film rapidly spreads internationally, inaugurating permanent movie theaters and a global cinematic mass entertainment industry.",
+        "span": "1897",
+        "action": "flow.arcs { from: [48.86, 2.35], to: [40.71, -74.01, 19.08, 72.88, 35.69, 139.69, 30.04, 31.24], labels: ['', '', '', ''] }",
+        "caption": "Their operators travel the world with a camera that is also a projector.",
         "source": "src-bfi-origins",
         "consequence": true
       }
@@ -154,13 +168,18 @@
   ],
   "reviewer_note": "Coordinator review 2026-11-13: the draft called the Paris show the first public screening; BFI says that is not true, naming the Eidoloscope (May 1895) and Skladanowskys (November 1895) as earlier paying shows, so the summary now says so. 33 spectators and ten films from the Institut Lumiere. Paris pin is the city (GeoNames).",
   "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-11-13",
+  "updated": "2026-12-24",
   "published_at": "2026-11-13T16:00:11.022Z",
   "changelog": [
     {
       "date": "2026-11-13",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 2,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ]
 }

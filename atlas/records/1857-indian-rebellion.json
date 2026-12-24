@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
+  "record_version": 3,
   "tier": "outline",
   "status": "outline",
   "audience_note": "Describes massacres of civilians by both sides and mass executions, including prisoners blown from cannon, and contested death tolls.",
   "author": "historian-agent:o-s30",
-  "updated": "2026-11-04",
+  "updated": "2026-12-24",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,6 +16,11 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-24",
+      "version": 3,
+      "change": "Rebuilt the sequence so that every step shows its place"
     }
   ],
   "id": "1857-indian-rebellion",
@@ -147,26 +152,42 @@
   ],
   "reviewer_note": "Death tolls are attributed and unreconciled: the museum says more than 100,000 Indians were killed; OER Project says over 50,000 sepoys and about 100,000 civilians died in suppression and revenge, plus a famine with no figure. The museum page gives both 1859 and 8 July 1858 as endpoints. Pin is Meerut but the rebellion spread across northern India; the day of the outbreak was not stated on an opened page.",
   "animation": {
-    "template": "point",
+    "template": "process",
     "spec_version": 1,
-    "duration_s": 28,
+    "duration_s": 40,
     "beats": [
       {
-        "span": "1857-05",
-        "action": "pulse { radius_km: 40 }",
-        "caption": "In May 1857 sepoys at Meerut shoot their British officers and march on Delhi.",
-        "source": "src-rhr-1857"
+        "span": "1857-05-10",
+        "action": "marker.pin { at: [28.98, 77.706389], label: 'Meerut, May 1857' }",
+        "caption": "Indian soldiers of the East India Company shoot their British officers.",
+        "source": "src-rhr-1857",
+        "consequence": false
+      },
+      {
+        "span": "1857-05-11",
+        "action": "route.draw { points: [28.98, 77.7064, 28.65, 77.23], labels: [Meerut, Delhi], alt: 0.12 }",
+        "caption": "They march on Delhi.",
+        "source": "src-rhr-1857",
+        "consequence": false
+      },
+      {
+        "span": "1857-07",
+        "action": "sites.show { at: [28.65, 77.23, 26.45, 80.33, 26.85, 80.95, 25.45, 78.57], labels: [Delhi, Kanpur, Lucknow, Jhansi] }",
+        "caption": "Revolt spreads across northern India.",
+        "source": "src-oer-1857",
+        "consequence": false
       },
       {
         "span": "1857-09-14",
-        "action": "region.fill { radius_km: 300 }",
-        "caption": "Revolt spreads across the north; on 14 September British forces storm Delhi, and civilians are killed in revenge.",
-        "source": "src-rhr-1857"
+        "action": "pulse { lat: 28.65, lon: 77.23, radius_km: 60, label: 'Delhi is stormed' }",
+        "caption": "The British storm Delhi and take revenge on civilians.",
+        "source": "src-rhr-1857",
+        "consequence": false
       },
       {
         "span": "1858-07-08",
-        "action": "pulse { radius_km: 400 }",
-        "caption": "A peace treaty ends the rebellion; the Company is dissolved and the Crown rules. One museum puts Indian deaths above 100,000.",
+        "action": "numbers.counter { value: 100000, prefix: more than, unit: Indian dead (one estimate), lat: 27, lon: 79 }",
+        "caption": "After the peace the Company is dissolved, and the British crown rules India itself.",
         "source": "src-rhr-1857",
         "consequence": true
       }
