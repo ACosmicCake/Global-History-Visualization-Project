@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "person-paul-the-apostle",
   "kind": "person",
   "title": "Paul the Apostle",
-  "summary": "Paul the Apostle, known in Christian tradition as Paul of Tarsus, said he received a vision of the resurrected Jesus commissioning him as apostle to the gentiles. He made missionary journeys across Asia Minor, Greece and Rome, and reached Corinth in about the year 50. Later Christians turned to his writings when forming doctrine, and he could be viewed as the founder of Christianity as a separate religion.",
+  "summary": "Paul first persecuted the followers of Jesus and then became one of them. He carried their message to people who were not Jews. His letters are the oldest Christian writings we have.",
   "when": {
     "start": {
       "year": 5
@@ -54,8 +53,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-wd-tarsus"
-    ]
+      "src-wd-tarsus",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-whe-paul"
   },
   "regions": [
     "western_asia",
@@ -75,24 +76,27 @@
   "related": [
     {
       "id": "0030-origins-of-early-christianity",
-      "type": "related",
-      "because": "Paul became a follower of the Jesus movement and preached the message of the early Jerusalem community."
+      "type": "part_of"
     },
     {
       "id": "0050-spread-of-christianity",
-      "type": "related",
-      "because": "Paul's missionary journeys and letters across the Mediterranean were central to the spread of Christianity to Gentiles."
-    },
-    {
-      "id": "0064-neronian-persecution-of-christians",
-      "type": "contemporary"
+      "type": "caused",
+      "because": "He founded communities in many cities and opened them to people who were not Jews."
     },
     {
       "id": "person-jesus-of-nazareth",
       "type": "related"
     },
     {
-      "id": "0030-crucifixion-of-jesus",
+      "id": "0100-new-testament",
+      "type": "related"
+    },
+    {
+      "id": "person-augustine-of-hippo",
+      "type": "related"
+    },
+    {
+      "id": "person-martin-luther",
       "type": "related"
     }
   ],
@@ -145,9 +149,58 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-tab",
+      "url": "https://www.biblicalarchaeology.org/daily/people-cultures-in-the-bible/people-in-the-bible/the-quest-for-the-historical-paul/",
+      "title": "The Quest for the Historical Paul",
+      "publisher": "Biblical Archaeology Society",
+      "author": "James Tabor",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-mar",
+      "url": "https://www.bartehrman.com/?p=19102",
+      "title": "Pauline Chronology: Reconstructing the Timeline of Paul’s Letters",
+      "publisher": "Bart D. Ehrman (website)",
+      "author": "Marko Marina",
+      "date_published": "2025-03-28",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/turkey/tarsus",
+      "title": "Tarsus coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Dates are approximate. His own letters often conflict with the account in Acts, and his birthplace comes from Acts. The end date is traditional and uncertain.",
+  "reviewer_note": "Almost every date is worked out from the Gallio inscription and differs by a few years between scholars. Birth in Tarsus and Roman citizenship are known only from Acts; Jerome names Gischala in Galilee. The execution under Nero is later tradition. Verses on women and slaves: the authorship question follows the four-tier view in Tabor. Counterfactual is a judgement.",
   "published_at": "2026-11-04T21:56:50.047Z",
   "changelog": [
     {
@@ -159,48 +212,249 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "duration_s": 160,
     "beats": [
       {
         "span": "0005",
-        "action": "marker.pin { at: [36.91667, 34.9], label: 'Tarsus' }",
-        "caption": "Paul comes from Tarsus, now in southern Turkey.",
+        "action": "marker.pin { at: [36.917, 34.893], label: 'Tarsus' }",
+        "caption": "Saul, later called Paul, is born, probably in Tarsus. His family are Jews in the Roman Empire.",
         "source": "src-whe-paul",
         "consequence": false
       },
       {
-        "span": "0034",
-        "action": "marker.pin { at: [33.51, 36.31], label: 'Near Damascus' }",
-        "caption": "He says that the risen Jesus appeared to him and sent him to the gentiles.",
+        "span": "0035",
+        "action": "pulse { lat: 33.4, lon: 36.2, radius_km: 130, label: 'The vision' }",
+        "caption": "He is persecuting the followers of Jesus. Near Damascus he has a vision, and it turns his life around.",
         "source": "src-whe-paul",
+        "consequence": true
+      },
+      {
+        "span": "0038",
+        "action": "flow.arcs { from: [33.51, 36.29], to: [31.78, 35.23], labels: ['Jerusalem'] }",
+        "caption": "Some years later he goes to Jerusalem. He gets to know Peter and James, the brother of Jesus.",
+        "source": "src-mar",
         "consequence": false
+      },
+      {
+        "span": "0042",
+        "action": "marker.pin { at: [36.2, 36.16], label: 'Antioch' }",
+        "caption": "In Antioch Jews and non-Jews eat at one table. The word “Christian” probably comes from here.",
+        "source": "src-pbs-paul",
+        "consequence": true
+      },
+      {
+        "span": "0048",
+        "action": "flow.arcs { from: [36.20, 36.16], to: [31.78, 35.23], labels: ['The agreement'] }",
+        "caption": "Must non-Jews be circumcised? In Jerusalem Paul and Peter agree: no. Paul is to go to the non-Jews.",
+        "source": "src-pbs-paul",
+        "consequence": true
+      },
+      {
+        "span": "0049",
+        "action": "route.draw { points: [36.20, 36.16, 38.3, 31.2, 39.76, 26.16, 41.01, 24.28, 40.64, 22.94, 37.91, 22.88], labels: ['Antioch', '', '', 'Philippi', 'Thessalonica', 'Corinth'] }",
+        "caption": "He crosses over to Europe. In one city after another a small community comes into being.",
+        "source": "src-pbs-paul",
+        "consequence": true
       },
       {
         "span": "0050",
-        "action": "route.draw { points: [36.2, 36.16, 37.87, 32.48, 39.75, 26.16, 41.01, 24.29, 37.9, 22.88], labels: ['Antioch', '', '', 'Philippi', 'Corinth'] }",
-        "caption": "He travels through Asia Minor and Greece, and reaches Corinth in about the year 50.",
-        "source": "src-pbs-paul",
+        "action": "flow.arcs { from: [37.91, 22.88], to: [40.64, 22.94], labels: ['A letter'] }",
+        "caption": "From Corinth he writes to the people in Thessalonica. It is the oldest Christian text that has survived.",
+        "source": "src-mar",
+        "consequence": true
+      },
+      {
+        "span": "0051",
+        "action": "marker.pin { at: [37.906, 22.879], label: 'Before the governor' }",
+        "caption": "He is said to have stood before the Roman governor Gallio. This gives scholars a firm date for his life.",
+        "source": "src-mar",
         "consequence": false
       },
       {
+        "span": "0054",
+        "action": "flow.arcs { from: [37.94, 27.34], to: [37.91, 22.88, 39.5, 32.8], labels: ['Corinth', 'Galatia'] }",
+        "caption": "From Ephesus he keeps his communities together with letters. He comforts, argues and scolds.",
+        "source": "src-mar",
+        "consequence": false
+      },
+      {
+        "span": "0057",
+        "action": "flow.arcs { from: [37.91, 22.88], to: [31.78, 35.23], labels: ['With the collection'] }",
+        "caption": "He takes money for the poor to Jerusalem. There he is arrested.",
+        "source": "src-pbs-paul",
+        "consequence": true
+      },
+      {
         "span": "0060",
-        "action": "flow.arcs { from: [37.9, 22.88], to: [41.89, 12.49], labels: ['Rome'] }",
-        "caption": "He plans to go on to Rome. How he dies is unknown, but a long tradition places his tomb there.",
+        "action": "route.draw { points: [31.78, 35.23, 34.8, 25.5, 35.9, 14.4, 41.89, 12.48], labels: ['Jerusalem', '', '', 'Rome'] }",
+        "caption": "As a prisoner he is taken to Rome. He had wanted to go on to Spain.",
         "source": "src-whe-paul",
         "consequence": false
       },
       {
-        "span": "0067",
-        "action": "pulse { lat: 39, lon: 24, radius_km: 1100, label: 'His letters' }",
-        "caption": "Later Christians turn to his writings when they form their doctrine.",
+        "span": "0064",
+        "action": "marker.pin { at: [41.859, 12.477], label: 'Death in Rome' }",
+        "caption": "Later writers say that he was beheaded under Nero. His grave is shown outside the old city walls.",
+        "source": "src-whe-paul",
+        "consequence": false
+      },
+      {
+        "span": "0100",
+        "action": "sites.show { at: [41.89, 12.48, 37.91, 22.88, 37.94, 27.34, 36.20, 36.16], labels: ['Rome', 'Corinth', 'Ephesus', 'Antioch'] }",
+        "caption": "His letters are copied and read in many communities. New letters appear under his name.",
+        "source": "src-tab",
+        "consequence": true
+      },
+      {
+        "span": "1517",
+        "action": "marker.pin { at: [51.867, 12.647], label: 'Wittenberg' }",
+        "caption": "Martin Luther finds in Paul that faith alone saves. This helps to split the Church.",
         "source": "src-whe-paul",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Peter and Paul on the base of a glass bowl, gold leaf, late fourth century",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/463714/945473/main-image",
+      "source_url": "https://www.metmuseum.org/toah/works-of-art/16.174.3",
+      "license": "Public domain",
+      "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "credit": "The Metropolitan Museum of Art, Rogers Fund, 1916",
+      "verified": true
+    },
+    {
+      "type": "map",
+      "title": "Paul's missionary journeys (modern map)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Biblica_Open_Bible_Map_16_17_Paul_missionary_journeys_map.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Biblica_Open_Bible_Map_16_17_Paul_missionary_journeys_map.png",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Biblica, Inc. / Biblica Open Study Bible Resources",
+      "verified": true
+    }
+  ],
+  "card": "He never tells us that he met Jesus in life. Yet hardly anyone did more to turn a small Jewish movement into a religion for everyone. We know him from letters, some of them angry, some of them tender.",
+  "what": "Paul was a Jew and a strict Pharisee. He was probably born in Tarsus, in what is now southern Turkey, in the first years of our era. At first he fought against the followers of Jesus. Then, around the year 35, he had a vision near Damascus. He was sure that the risen Jesus had spoken to him and sent him to the non-Jews.\n\nFor some twenty-five years he travelled through Syria, Asia Minor and Greece. He worked with his hands to earn his living. In Philippi, Thessalonica, Corinth and other cities he founded small communities. They met in private houses.\n\nWhen he had moved on, he wrote to them. Seven of these letters are generally accepted as his own. The oldest is from about the year 50.\n\nIn the end he brought money he had collected to the poor of Jerusalem. There he was arrested. He came to Rome as a prisoner. According to later tradition he was beheaded there under the emperor Nero.",
+  "how": "Did a man have to become a Jew before he could follow Jesus? That was the great dispute. It meant circumcision, and rules about food and the Sabbath. In Antioch non-Jews had been accepted without all this. Others found that wrong.\n\nAround 48 or 49 the two sides met in Jerusalem. They agreed that Paul would go to the non-Jews and Peter to the Jews, and that circumcision was not needed. But the quarrel went on. In Antioch Paul openly accused Peter of no longer eating with non-Jews. In his letter to the Galatians he wrote that people are saved by faith and not by the works of the Law.\n\nHe worked in cities on main roads and by the sea. Corinth had two harbours, and people from everywhere came through it. From there news travelled on by itself.\n\nHow do we know the dates? The Book of Acts says that Paul stood before the governor Gallio in Corinth. Gallio held office there in 51 and 52. From this one point scholars work out the rest, forwards and backwards.",
+  "why_it_matters": "Paul expected the world to end soon. He did not mean to found a new religion. But by opening the communities to everyone, he helped it to grow away from Judaism.\n\nHis letters were copied, collected and later put into the New Testament. Augustine read them, and so did Martin Luther. Luther’s idea that people are saved by faith alone came from Paul, and it helped to split the Church.\n\nHis words were also used to justify harm. Lines about wives who should obey and slaves who should serve stand in letters under his name. Most scholars think that others wrote several of these letters after his death.\n\nWhat if Paul had lost the argument over circumcision? The followers of Jesus might have remained a group within Judaism. Perhaps they would have disappeared like other groups of that time. Perhaps others would have opened the door, for in Antioch it had already begun without him. But the movement would hardly have spread so fast through the cities of the Roman Empire.",
+  "who": [
+    {
+      "name": "Paul",
+      "role": "Pharisee who became a missionary to the non-Jews",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Peter",
+      "role": "follower of Jesus with whom Paul agreed and quarrelled",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "James",
+      "role": "leader of the community in Jerusalem",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Barnabas",
+      "role": "companion on early journeys",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Phoebe",
+      "role": "carried the letter to the Romans",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gallio",
+      "role": "Roman governor before whom Paul is said to have stood in Corinth",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "James Tabor, scholar of religion",
+      "account": "Only the seven genuine letters are a safe guide. Where the Book of Acts says something else, Paul’s own words must count.",
+      "sources": [
+        "src-tab"
+      ]
+    },
+    {
+      "holder": "The Book of Acts, late 1st or early 2nd century",
+      "account": "It tells the story of a Roman citizen from Tarsus who studied in Jerusalem. Tabor doubts both the citizenship and the famous teacher.",
+      "sources": [
+        "src-tab"
+      ]
+    },
+    {
+      "holder": "Holland Lee Hendrix, scholar of early Christianity",
+      "account": "The message that the present world would soon end must have sounded threatening to people who depended on Rome.",
+      "sources": [
+        "src-pbs-paul"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "letters",
+      "label": "Letters generally accepted as Paul’s own",
+      "low": 7,
+      "high": 7,
+      "unit": "letters",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-whe-paul",
+      "note": "Fourteen are traditionally linked with his name."
+    },
+    {
+      "field": "corinth",
+      "label": "Length of his first stay in Corinth",
+      "low": 18,
+      "high": 18,
+      "unit": "months",
+      "estimate": true,
+      "as_of": "c. 50 to 52",
+      "source": "src-mar",
+      "note": "Taken from the Book of Acts, about 50 to 52."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Παῦλος",
+      "language": "grc",
+      "transliteration": "Paulos",
+      "period": "Name in his Greek letters"
+    },
+    {
+      "name": "Saul of Tarsus",
+      "language": "en",
+      "period": "Hebrew name in the Book of Acts"
+    }
+  ],
+  "layers": [
+    "people",
+    "civilizations"
+  ]
 }

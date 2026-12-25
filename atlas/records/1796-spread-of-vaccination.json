@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1796-spread-of-vaccination",
   "kind": "process",
   "title": "The spread of vaccination",
-  "summary": "In May 1796 the English physician Edward Jenner inoculated a boy with matter from a cowpox sore, the basis of vaccination against smallpox. In 1885 Louis Pasteur prevented rabies through vaccination, and Jonas Salk developed the first effective polio vaccine in 1952–55. In 1974 the World Health Organization set up its programme to bring immunization to the whole world. In 1980 the World Health Assembly declared smallpox eradicated. Immunization has saved at least 154 million lives in the past 50 years.",
+  "summary": "In 1796 Edward Jenner showed that harmless cowpox protects against deadly smallpox. Within ten years his vaccine had gone round the world, often from child to child. Vaccines have since saved many millions of lives.",
   "when": {
     "start": {
       "year": 1796
@@ -47,8 +46,10 @@
     },
     "uncertainty_km": 4000,
     "coordinate_sources": [
-      "src-geonames-berkeley"
-    ]
+      "src-geonames-berkeley",
+      "src-osm"
+    ],
+    "historical_geography_source": "src-who-history-vaccination"
   },
   "regions": [
     "global",
@@ -64,11 +65,20 @@
     "justification": "Vaccination eradicated smallpox and has saved at least 154 million lives in 50 years."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Describes experiments on children and deaths from disease.",
   "related": [
     {
+      "id": "1980-eradication-of-smallpox",
+      "type": "caused",
+      "because": "Vaccinating people everywhere left the smallpox virus nobody else to infect."
+    },
+    {
       "id": "1796-jenner-smallpox-vaccination",
-      "type": "part_of"
+      "type": "related"
+    },
+    {
+      "id": "0001-smallpox-in-human-history",
+      "type": "related"
     },
     {
       "id": "1885-pasteur-rabies-vaccine",
@@ -79,7 +89,7 @@
       "type": "related"
     },
     {
-      "id": "0001-smallpox-in-human-history",
+      "id": "2019-covid-19-pandemic",
       "type": "related"
     }
   ],
@@ -141,12 +151,93 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "Lives saved by immunization"
+      "supports": [
+        "Lives saved by immunization"
+      ]
+    },
+    {
+      "id": "src-ben",
+      "url": "https://theconversation.com/eradicating-smallpox-the-global-vaccination-push-that-brought-the-world-arm-to-arm-162091",
+      "title": "Eradicating smallpox: the global vaccination push that brought the world “arm-to-arm”",
+      "publisher": "The Conversation",
+      "author": "Michael Bennett",
+      "date_published": "2021-07-22",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-pah",
+      "url": "https://www3.paho.org/English/DD/PIN/Number11_article6.htm",
+      "title": "Balmis expedition",
+      "publisher": "Pan American Health Organization",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tue",
+      "url": "https://jech.bmj.com/content/56/11/802.1",
+      "title": "Francisco Xavier Balmis (1753–1819), a pioneer of international vaccination",
+      "publisher": "Journal of Epidemiology & Community Health, BMJ",
+      "author": "J. Tuells",
+      "date_published": "2002-11",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bmj",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1123944",
+      "title": "Anti-vaccinationists past and present",
+      "publisher": "BMJ, via PubMed Central",
+      "author": "Robert M. Wolfe and Lisa K. Sharp",
+      "date_published": "2002-08-24",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://nominatim.openstreetmap.org/search?q=Berkeley,+Gloucestershire,+UK&format=json&limit=1",
+      "title": "Berkeley, Gloucestershire, United Kingdom (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": "OpenStreetMap contributors",
+      "date_published": "n.d.",
+      "accessed": "2026-12-04",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Variolation came before vaccination and has its own history. The pin at Berkeley is a stand-in for a worldwide process.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "154 million is a modelled estimate. The size of the Leicester march (up to 100,000) is the upper figure in the source. Counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-09T05:52:26.717Z",
   "changelog": [
     {
@@ -158,56 +249,238 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 160,
     "beats": [
       {
         "span": "1796-05",
-        "action": "marker.pin { at: [51.69111, -2.45917], label: 'Berkeley, 1796' }",
-        "caption": "Edward Jenner scratches matter from a cowpox sore into a boy’s arm. It protects him from smallpox.",
-        "source": "src-cdc-smallpox-history",
+        "action": "marker.pin { at: [51.691, -2.459], label: 'Berkeley' }",
+        "caption": "Edward Jenner vaccinates James Phipps, who is eight, with cowpox. Smallpox can no longer harm the boy.",
+        "source": "src-who-history-vaccination",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1800",
+        "action": "flow.arcs { from: [51.51, -0.13], to: [48.21, 16.37, 48.85, 2.35, 52.52, 13.40], labels: ['Vienna', 'Paris', 'Berlin'] }",
+        "caption": "Threads soaked in vaccine go by post to doctors all over Europe. Many arrive dried out.",
+        "source": "src-ben",
         "consequence": false
       },
       {
-        "span": "1885",
-        "action": "marker.pin { at: [48.84, 2.31], label: 'Pasteur in Paris' }",
-        "caption": "Louis Pasteur uses a vaccine to prevent rabies.",
-        "source": "src-who-history-vaccination",
+        "span": "1802",
+        "action": "route.draw { points: [48.21, 16.37, 41.01, 28.98, 33.31, 44.37, 30.5, 47.8, 18.96, 72.82], labels: ['Vienna', '', 'Baghdad', '', 'Bombay'] }",
+        "caption": "From Vienna the vaccine travels by way of Baghdad to India.",
+        "source": "src-ben",
+        "consequence": true
+      },
+      {
+        "span": "1803-11",
+        "action": "flow.arcs { from: [43.37, -8.40], to: [18.47, -66.11], labels: ['Puerto Rico'] }",
+        "caption": "A Spanish ship leaves with orphan boys on board. The vaccine is passed on from one arm to the next.",
+        "source": "src-tue",
+        "consequence": true
+      },
+      {
+        "span": "1804-05",
+        "action": "route.draw { points: [10.39, -75.51, 4.71, -74.07, -0.18, -78.47, -12.05, -77.04, -17.39, -66.16], labels: ['Cartagena', 'Bogotá', 'Quito', 'Lima', 'Cochabamba'] }",
+        "caption": "José Salvany takes it through the Andes, though he is ill himself. He dies on the journey at the age of 34.",
+        "source": "src-pah",
+        "consequence": true
+      },
+      {
+        "span": "1805",
+        "action": "flow.arcs { from: [16.85, -99.88], to: [14.60, 120.98, 22.19, 113.54], labels: ['Manila', 'Macao'] }",
+        "caption": "Balmis goes on across the Pacific to the Philippines and China.",
+        "source": "src-ben",
+        "consequence": true
+      },
+      {
+        "span": "1853",
+        "action": "pulse { lat: 52.5, lon: -1.5, radius_km: 260, label: 'Compulsion' }",
+        "caption": "Britain makes the vaccination of babies compulsory. In some towns there are riots.",
+        "source": "src-bmj",
         "consequence": false
       },
       {
-        "span": "1955",
-        "action": "marker.pin { at: [40.44, -79.95], label: 'Salk in Pittsburgh' }",
-        "caption": "Jonas Salk makes the first effective vaccine against polio.",
+        "span": "1885-03",
+        "action": "marker.pin { at: [52.634, -1.133], label: 'Leicester' }",
+        "caption": "Up to 100,000 people march against compulsion. Later, parents may refuse.",
+        "source": "src-bmj",
+        "consequence": true,
+        "media": 1
+      },
+      {
+        "span": "1885-07",
+        "action": "marker.pin { at: [48.84, 2.31], label: 'Paris' }",
+        "caption": "Louis Pasteur vaccinates a boy who has been bitten by a rabid dog. Vaccines now come from the laboratory.",
         "source": "src-who-history-vaccination",
-        "consequence": false
+        "consequence": true
+      },
+      {
+        "span": "1954",
+        "action": "pulse { lat: 40.0, lon: -85.0, radius_km: 900, label: 'The polio trial' }",
+        "caption": "More than 1.3 million children in North America take part in the trial of Jonas Salk’s polio vaccine.",
+        "source": "src-who-history-vaccination",
+        "consequence": true
       },
       {
         "span": "1974",
-        "action": "flow.arcs { from: [46.23, 6.13], to: [9, 8, 28.6, 77.2, -15.8, -47.9, -6.2, 106.8], labels: ['', '', '', ''] }",
-        "caption": "The World Health Organization starts a programme to reach every child in the world.",
-        "source": "src-who-history-vaccination",
-        "consequence": false
-      },
-      {
-        "span": "1980",
-        "action": "pulse { lat: 5, lon: 45, radius_km: 6500, label: 'Smallpox is gone' }",
-        "caption": "In 1980 smallpox is declared wiped out.",
-        "source": "src-cdc-smallpox-history",
-        "consequence": false
-      },
-      {
-        "span": "2024",
-        "action": "numbers.counter { value: 154000000, prefix: at least, unit: lives saved in 50 years, lat: 10, lon: 40, alt: 1.8 }",
-        "caption": "That is the count for all vaccines since 1974.",
+        "action": "flow.arcs { from: [46.23, 6.13], to: [9.06, 7.49, 28.61, 77.21, -15.8, -47.9, -6.2, 106.8, 30.04, 31.24], labels: ['For every child', '', '', '', ''] }",
+        "caption": "The World Health Organization starts a programme for every child. In fifty years 154 million lives are saved.",
         "source": "src-who-154m",
         "consequence": true
+      },
+      {
+        "span": "1980-05",
+        "action": "marker.pin { at: [46.232, 6.134], label: 'Smallpox is gone' }",
+        "caption": "In Geneva the World Health Assembly declares smallpox wiped out. No other human disease has been.",
+        "source": "src-who-history-vaccination",
+        "consequence": true
+      },
+      {
+        "span": "2019",
+        "action": "sites.show { at: [7.95, -1.02, -13.25, 34.30, -0.02, 37.91], labels: ['Ghana', 'Malawi', 'Kenya'] }",
+        "caption": "Three African countries are the first to use a vaccine against malaria on a large scale.",
+        "source": "src-who-history-vaccination",
+        "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Edward Jenner vaccinating a boy, oil painting by E.-E. Hillemacher (Wellcome Collection)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Edward_Jenner_vaccinating_a_boy._Oil_painting_by_E.-E._Hille_Wellcome_L0029093.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Eugène Ernest Hillemacher (Wellcome Collection)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The Cow-Pock—or—the Wonderful Effects of the New Inoculation!, satirical hand-colored etching by James Gillray (1802)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/The_cow-pock_-_or_-_the_wonderful_effects_of_the_new_inoculation_-_Js._Gillray%2C_del._%26_ft._LCCN94509853.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_cow-pock_-_or_-_the_wonderful_effects_of_the_new_inoculation_-_Js._Gillray,_del._%26_ft._LCCN94509853.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Gillray, James, 1756-1815, artist / Library of Congress Catalog: https://lccn.loc.gov/94509853 Image download: https://cdn.loc.gov/service/pnp/cph/3g00000/3g03000/3g03100/3g03147v.jpg Original url: https://www.loc.gov/pictures/item/94509853/",
+      "verified": true
+    }
+  ],
+  "card": "In 1803 a ship left Spain with 22 orphan boys on board. They carried the vaccine in their own bodies, from arm to arm, over the ocean. Without them it would have dried up on the way.",
+  "what": "Smallpox killed about three in ten of those who caught it. In May 1796 the English country doctor Edward Jenner scratched matter from a cowpox blister into the arm of an eight-year-old boy, James Phipps. Two months later he gave him real smallpox. The boy stayed healthy.\n\nThe method spread with astonishing speed. By 1805 people were being vaccinated on every inhabited continent. By 1815 it was several million, about half of them outside Europe.\n\nFor a long time there was only this one vaccine. Then Louis Pasteur and others learned to make vaccines in the laboratory. Against rabies one was first used in 1885. In the 20th century came vaccines against diphtheria, whooping cough, polio, measles and many more.\n\nIn 1967 the World Health Organization began its great campaign against smallpox. In 1980 it could announce that the disease was gone. In 1974 it had also started a programme to vaccinate all the children of the world.",
+  "how": "A vaccine shows the body a harmless form of a germ, or a part of it. The body learns to recognise it. When the real disease comes, it is prepared.\n\nPeople had used something similar before. In several parts of the world they gave healthy people a little real smallpox. That often protected them, but some died of it. Cowpox was much safer.\n\nThe hardest thing was transport. There were no refrigerators. Doctors sent threads soaked in vaccine by post, and most arrived useless. So they used living people. The matter from one child’s blister was scratched into the next child’s arm, every nine or ten days. In this way the Spanish doctor Francisco Balmis took the vaccine to the Americas and on to Asia. The children were orphans, and nobody asked them.\n\nThere was resistance from the beginning. In 1853 Britain made vaccination of babies compulsory, and there were riots. In 1885 up to 100,000 people marched in Leicester. From 1898 parents with objections could be excused.",
+  "why_it_matters": "According to a study led by the World Health Organization, vaccines have saved at least 154 million lives since 1974. Most of them were babies. The measles vaccine alone accounts for 94 million.\n\nWhen the world programme began, fewer than 5 percent of babies had access to routine vaccination. Now 84 percent receive three doses against diphtheria, tetanus and whooping cough. But it is not shared out fairly. In 2021 most of the doses against COVID-19 went to richer countries.\n\nSuccess also has a danger of its own. When a disease has become rare, people forget how bad it was. Then fewer of them are vaccinated, and it comes back.\n\nWhat if nobody had listened to Jenner? The older method would have been used for longer, and it cost lives. In the 19th century others learned to weaken germs, so vaccines would probably have come all the same. But several decades without cowpox vaccine would have meant millions more deaths from smallpox.",
+  "who": [
+    {
+      "name": "Edward Jenner",
+      "role": "country doctor who made cowpox vaccination known",
+      "type": "person",
+      "record_id": "person-edward-jenner"
+    },
+    {
+      "name": "James Phipps",
+      "role": "eight-year-old boy vaccinated in 1796",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Francisco Balmis",
+      "role": "led the Spanish expedition round the world",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "José Salvany",
+      "role": "took the vaccine through the Andes and died there",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Louis Pasteur",
+      "role": "made vaccines in the laboratory",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jonas Salk",
+      "role": "developed the first effective polio vaccine",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Michael Bennett, historian",
+      "account": "It was not one planned campaign. It was a network of doctors, mothers, officials and postbags.",
+      "sources": [
+        "src-ben"
+      ]
+    },
+    {
+      "holder": "Opponents in Victorian Britain",
+      "account": "The state had no right to force a parent to have a child vaccinated. They founded a league against compulsion.",
+      "sources": [
+        "src-bmj"
+      ]
+    },
+    {
+      "holder": "World Health Organization, 2024",
+      "account": "No other single measure in health care has done so much to let babies live to see their first birthday.",
+      "sources": [
+        "src-who-154m"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "lives",
+      "label": "Lives saved by vaccines in 50 years",
+      "low": 154000000,
+      "high": 154000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1974 to 2024",
+      "source": "src-who-154m",
+      "note": "The study says “at least”."
+    },
+    {
+      "field": "boys",
+      "label": "Orphan children on the Balmis expedition",
+      "low": 21,
+      "high": 22,
+      "unit": "children",
+      "estimate": false,
+      "as_of": "1803 to 1804",
+      "source": "src-pah",
+      "note": "Sources count 21 or 22 at different points of the journey."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Vaccination",
+      "language": "en",
+      "period": "From vacca, Latin for cow"
+    }
+  ],
+  "layers": [
+    "epidemics",
+    "people"
+  ]
 }
