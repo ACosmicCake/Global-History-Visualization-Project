@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "-1500-steppe-pastoral-nomadism",
   "kind": "process",
-  "title": "Mounted pastoral nomadism on the Eurasian steppe",
-  "summary": "Domestic horses spread after about 2200 BCE, but one analysis finds widespread riding began only after about 1500 BCE, though others argue for earlier riding. In the Mongolian Altai, isotope study of horses buried 3,000 years ago at Burgast reveals patterns of mobile pastoralism: herds moved seasonally.",
+  "title": "The steppe becomes a land of riders",
+  "summary": "From Hungary to Mongolia stretches a sea of grass, too dry for fields. People there learned to live from horses and sheep and to move with the seasons. With the bow they became the most feared warriors in the world, for almost 3,000 years.",
   "when": {
     "start": {
       "year": -1499
@@ -18,7 +17,7 @@
     },
     "precision": "century",
     "uncertainty": {
-      "note": "Science Advances (Anthony et al. 2026) cites models dating widespread riding to after c. 1500 BCE; PLOS One (Zazzo et al. 2025) dates mobile horse pastoralism in western Mongolia to the Late Bronze Age (c. 1200 BCE / 3000 years ago)."
+      "note": "People lived with herds and wagons on the steppe from about 3200 BCE. How early they rode is disputed. Mounted nomads with bows can be traced from about 1200 BCE."
     },
     "as_recorded": [
       {
@@ -50,8 +49,10 @@
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-geonames-bayan-olgiy"
-    ]
+      "src-geonames-bayan-olgiy",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-plosone-zazzo"
   },
   "regions": [
     "central_asia",
@@ -67,17 +68,33 @@
     "justification": "Mounted pastoral nomadism revolutionized human mobility, continental trade, and military strategy across the Eurasian steppe, linking East Asia and Western Eurasia for millennia."
   },
   "confidence": "contested",
-  "audience_note": null,
+  "audience_note": "Mentions war.",
   "related": [
     {
+      "id": "-2200-domestication-of-the-horse",
+      "type": "caused_by",
+      "because": "Only tamed horses made it possible to guard large herds on the open plain."
+    },
+    {
+      "id": "1206-mongol-conquests",
+      "type": "caused",
+      "because": "The Mongol armies were herders with the skills of this way of life."
+    },
+    {
       "id": "-0700-scythians-saka-steppe-culture",
-      "type": "related",
-      "because": "Late Bronze Age mounted pastoral nomadism provided the technological and pastoral economic foundation for the emergence of the Scythian and Saka cultures across Eurasia."
+      "type": "related"
+    },
+    {
+      "id": "polity-xiongnu",
+      "type": "related"
     },
     {
       "id": "-0130-silk-roads-network",
-      "type": "related",
-      "because": "Steppe pastoral mobility opened early trans-Eurasian communication corridors that preceded the formal Silk Roads trade network."
+      "type": "related"
+    },
+    {
+      "id": "0375-hunnic-advance-into-europe",
+      "type": "related"
     }
   ],
   "sources": [
@@ -127,9 +144,90 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-fes",
+      "url": "https://festival.si.edu/2002/the-silk-road/nomads-by-alma-kunanbay/smithsonian",
+      "title": "Nomads",
+      "publisher": "Smithsonian Folklife Festival",
+      "author": "Alma Kunanbay",
+      "date_published": "2002",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-ebs",
+      "url": "https://www.ebsco.com/research-starters/military-history-and-science/nomadic-warriors-eurasian-steppe",
+      "title": "Nomadic Warriors of the Eurasian Steppe",
+      "publisher": "EBSCO Research Starters",
+      "author": "John D. Windhausen",
+      "date_published": "2019",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "why_it_matters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-xio",
+      "url": "https://www.iranicaonline.org/articles/xiongnu/",
+      "title": "Xiongnu",
+      "publisher": "Encyclopaedia Iranica (Center for Iranian Studies, Columbia University)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-21",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what"
+      ]
+    },
+    {
+      "id": "src-mon",
+      "url": "https://www.worldhistory.org/Mongol_Empire/",
+      "title": "Mongol Empire",
+      "publisher": "World History Encyclopedia",
+      "author": "Mark Cartwright",
+      "date_published": "2019-10-18",
+      "accessed": "2026-11-08",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/mongolia/olgii",
+      "title": "Ölgii coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "When riding began is disputed. These two papers show early mounted herding, not its wider effects. The pin is in western Mongolia.",
+  "reviewer_note": "The size of the steppe, trousers, stirrups, polo and yoghurt, the dependence on neighbours and the end through guns are general knowledge. Scholars argue about when riding began: Anthony and colleagues (2026) see it well before 2200 BCE. The voices are composed; the birds and clouds echo Chinese texts. The counterfactual is a judgement.",
   "published_at": "2026-11-05T00:04:31.710Z",
   "changelog": [
     {
@@ -141,34 +239,195 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
+    "duration_s": 125,
     "beats": [
       {
-        "span": "2200 BCE",
-        "action": "pulse { lat: 47, lon: 46, radius_km: 700, label: 'Domestic horses' }",
-        "caption": "After about 2200 BCE domestic horses spread across the steppe.",
+        "span": "-3200",
+        "action": "flow.arcs { from: [48.0, 45.0], to: [46.0, 30.0, 50.0, 88.0], labels: ['Black Sea', 'Altai'], alt: 1.2 }",
+        "caption": "With ox wagons and herds families move out onto the plains. They still have no fields and no cities to return to.",
         "source": "src-sciadv-anthony",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "1500 BCE",
-        "action": "route.draw { points: [47, 34, 49, 50, 50, 68, 49.5, 89], labels: ['Black Sea steppe', '', '', 'Altai'] }",
-        "caption": "Riding becomes widespread after about 1500 BCE, one analysis finds. Others argue that people rode earlier.",
+        "span": "-1200",
+        "action": "route.draw { points: [47.0, 32.0, 49.0, 52.0, 49.5, 72.0, 49.0, 89.0, 47.5, 105.0], labels: ['Ukraine', 'Volga', 'Kazakhstan', 'Altai', 'Mongolia'], alt: 1.5 }",
+        "caption": "A short, strong bow can be shot from horseback. Herders become warriors.",
         "source": "src-sciadv-anthony",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "1000 BCE",
-        "action": "marker.pin { at: [49.5, 89], label: 'Burgast, Mongolian Altai' }",
-        "caption": "At Burgast horses are buried 3,000 years ago. Isotopes in their remains show that herds moved with the seasons.",
+        "span": "-1000",
+        "action": "marker.pin { at: [49.0, 89.5], label: 'Burgast', alt: 0.4 }",
+        "caption": "In the Altai seven horses are buried. Their teeth tell of four or five moves a year.",
         "source": "src-plosone-zazzo",
+        "consequence": false
+      },
+      {
+        "span": "-0650",
+        "action": "flow.arcs { from: [52.08, 93.66], to: [47.5, 34.0, 36.0, 48.0], labels: ['Scythia', 'Media'], alt: 1.3 }",
+        "caption": "From Siberia to the Black Sea riders share one art and one way of life. The Scythians raid as far as Persia.",
+        "source": "src-ebs",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "-0198",
+        "action": "flow.arcs { from: [47.5, 104.0], to: [34.3, 108.9], labels: ['Chang’an'], alt: 0.8 }",
+        "caption": "The Xiongnu unite the east. China’s emperor buys peace with silk, grain and princesses.",
+        "source": "src-xio",
+        "consequence": true
+      },
+      {
+        "span": "0451",
+        "action": "route.draw { points: [48.0, 45.0, 47.0, 20.0, 48.3, 4.1], labels: ['Volga', 'Hungary', 'Troyes'], alt: 0.9 }",
+        "caption": "The Huns under Attila ride as far as Gaul. Rome pays tribute.",
+        "source": "src-ebs",
+        "consequence": true
+      },
+      {
+        "span": "1260",
+        "action": "flow.arcs { from: [47.2, 102.8], to: [51.2, 16.2, 33.3, 44.4, 39.9, 116.4], labels: ['Silesia', 'Baghdad', 'Beijing'], alt: 1.7 }",
+        "caption": "The Mongols build the largest land empire in history, with the skills of herders.",
+        "source": "src-mon",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Cheekpiece of a horse’s bit, shaped as a horse’s head and hoof, Scythian, about 7th century BCE",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/324818/710201/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/324818",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art",
+      "verified": true
+    }
+  ],
+  "card": "A house that is taken down in an hour. A dining table that walks along. A child that learns to ride before it can run properly. For farmers it was chaos. In truth it followed a precise calendar.",
+  "what": "The Eurasian steppe is 8,000 kilometres long. The rain is enough for grass but not for grain. People cannot eat grass. Sheep, goats, cattle, camels and horses can.\n\nFrom about 3200 BCE herders moved out onto the plains with ox wagons. It took longer before a whole people lived in the saddle. Around 1200 BCE a short, strong bow appeared that could be shot from horseback. In the west of Mongolia, at Burgast, seven horses were buried around 1000 BCE. Their teeth show that they had changed pasture four or five times a year, never very far.\n\nThat is how nomads lived, and some still do: in spring where lambs are born, in summer high up, in autumn lower down, in winter in a sheltered valley. They lived in round tents of felt and drank fermented mare’s milk.\n\nFrom the 8th century BCE on, states of riders arose: the Scythians, the Xiongnu, the Huns, the Turks and finally the Mongols.",
+  "how": "It is not wandering but farming with legs. If a herd stays, it eats the ground bare. If it moves on, the grass recovers. Someone on horseback can guard several times as many animals as someone on foot, and more animals need more pasture. Each step demanded the next.\n\nThe same skills made warriors. Every herder could ride and shoot, protect a herd and move it in formation. No general had to train them. They attacked, pretended to flee, turned in the saddle and shot. When a farming army finally gave chase, there was no city that it could capture.\n\nBut nomads could not do without neighbours. They needed grain, iron, tea and silk. They got them by trade, by marriage, as tribute or by raids, whichever was easiest. A chief who could bring home the most goods from China gathered the most followers. In this way the great empires of the steppe came about.",
+  "why_it_matters": "For almost 3,000 years the steppe set the rhythm of Asia and Europe. China built walls against it. Persia, Rome and Baghdad trembled before it. At the same time the nomads kept the Silk Road open: they supplied animals, guides, wells and safety.\n\nMuch that seems ordinary to us comes from them. Trousers and stirrups are riders’ inventions. Polo and yoghurt come from this world.\n\nGuns ended their superiority, and later borders and collective farms ended their freedom. In Mongolia many families still move with their herds.\n\nWhat if the horse had died out on the steppe, as it did in America? There would have been herders, but on foot and with ox carts. No Attila and no Genghis Khan would have crossed a continent. China would have been safer and perhaps never united so tightly against the north. The Silk Road would have carried far less.",
+  "who": [
+    {
+      "name": "The herders of Burgast",
+      "role": "buried their horses in the Altai around 1000 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The Scythians",
+      "role": "the first great rider people of whom we have reports",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Modun",
+      "role": "founder of the empire of the Xiongnu, from 209 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Women of the steppe",
+      "role": "ran the camps, and some fought too",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A herder in the Altai",
+      "account": "You ask me where my home is. In which month?",
+      "sources": [
+        "src-fes"
+      ]
+    },
+    {
+      "holder": "A Chinese border official",
+      "account": "They come like birds and vanish like clouds. How do you punish a cloud?",
+      "sources": [
+        "src-xio"
+      ]
+    },
+    {
+      "holder": "A woman taking down the tent",
+      "account": "The men say they conquered the world. Who packed it onto the camels?",
+      "sources": [
+        "src-fes"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "mov",
+      "label": "Moves of the Burgast horses per year",
+      "low": 4,
+      "high": 5,
+      "unit": "moves",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-plosone-zazzo",
+      "note": "At least; read from their teeth."
+    },
+    {
+      "field": "dis",
+      "label": "Distance herders near Burgast cover today in a year",
+      "low": 30,
+      "high": 270,
+      "unit": "km",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-plosone-zazzo",
+      "note": "From camp to camp, all moves together."
+    },
+    {
+      "field": "bur",
+      "label": "Date of the horse burials at Burgast",
+      "low": -1104,
+      "high": -939,
+      "unit": "year",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-plosone-zazzo",
+      "note": "Calibrated radiocarbon dates."
+    },
+    {
+      "field": "wom",
+      "label": "Women among the warriors of the steppe",
+      "low": 15,
+      "high": 18,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-ebs",
+      "note": "Estimate; “may have made up”."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Eurasian steppe nomads",
+      "language": "en",
+      "period": "Everyday name"
+    }
+  ],
+  "layers": [
+    "people",
+    "economy"
+  ]
 }

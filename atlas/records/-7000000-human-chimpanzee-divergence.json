@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "-7000000-human-chimpanzee-divergence",
   "kind": "process",
-  "title": "Divergence of humans and chimpanzees",
-  "summary": "DNA evidence shows that our species and chimpanzees diverged from a common ancestor that lived between 8 and 6 million years ago, according to the Smithsonian. A study using generation times in wild chimpanzees and gorillas puts the split at at least 7 to 8 million years. The difference between the human and chimpanzee genomes in the aspects studied is about 1.2%.",
+  "title": "Humans and chimpanzees part ways",
+  "summary": "About 7 million years ago there lived in Africa a species of ape whose descendants are today both humans and chimpanzees. We do not descend from the chimpanzee. We share great-grandparents with it, 250,000 generations back.",
   "when": {
     "start": {
       "year": -8000000
@@ -47,8 +46,18 @@
     },
     "uncertainty_km": 5000,
     "coordinate_sources": [
-      "src-wd-toros-menalla"
-    ]
+      "src-wd-toros-menalla",
+      "src-sah"
+    ],
+    "paleo": {
+      "lat": 14.98,
+      "lon": 15.85,
+      "age_ma": 7,
+      "plate_model": "MULLER2019",
+      "source": "src-gpl",
+      "note": "Model spread at 7 Ma: MULLER2019 (14.98 N, 15.85 E), MERDITH2021 (12.59 N, 17.31 E), PALEOMAP (16.01 N, 17.04 E)."
+    },
+    "historical_geography_source": "src-con"
   },
   "regions": [
     "sub_saharan_africa"
@@ -66,24 +75,28 @@
   "audience_note": null,
   "related": [
     {
-      "id": "-2my-dmanisi-hominins",
+      "id": "-7my-evolution-of-human-bipedalism",
+      "type": "caused",
+      "because": "After the split, walking upright became the mark of our own line."
+    },
+    {
+      "id": "species-sahelanthropus-tchadensis",
       "type": "related"
     },
     {
-      "id": "-1800ka-homo-erectus-dispersal-from-africa",
+      "id": "-4400ka-ardipithecus-ramidus",
       "type": "related"
     },
     {
-      "id": "-1000000-control-of-fire",
+      "id": "-3200ka-lucy-australopithecus-afarensis",
       "type": "related"
     },
     {
       "id": "-300ka-rise-of-homo-sapiens",
-      "type": "related",
-      "because": "The divergence of the hominin lineage from chimpanzees was the foundational split that led to early Homo sapiens."
+      "type": "related"
     },
     {
-      "id": "-40ka-extinction-of-neanderthals",
+      "id": "-1800ka-homo-erectus-dispersal-from-africa",
       "type": "related"
     }
   ],
@@ -134,11 +147,89 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-con",
+      "url": "https://theconversation.com/breakthrough-shows-humans-were-already-standing-on-their-own-two-feet-7-million-years-ago-189256",
+      "title": "Humans were already standing on their own two feet 7 million years ago",
+      "publisher": "The Conversation",
+      "author": null,
+      "date_published": "2022",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-gpl",
+      "url": "https://gws.gplates.org/reconstruct/reconstruct_points/?points=17.4833,16.25&time=7&model=MULLER2019",
+      "title": "GPlates Web Service plate reconstruction at 7 Ma (MULLER2019, MERDITH2021, PALEOMAP)",
+      "publisher": "EarthByte / GPlates Web Service",
+      "author": "Müller et al. / EarthByte",
+      "date_published": "2019",
+      "accessed": "2026-12-04",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.paleo"
+      ]
+    },
+    {
+      "id": "src-lae",
+      "url": "https://humanorigins.si.edu/evidence/behavior/footprints/laetoli-footprint-trails",
+      "title": "Laetoli Footprint Trails",
+      "publisher": "Smithsonian National Museum of Natural History, Human Origins Program",
+      "author": "Smithsonian Human Origins Program",
+      "date_published": "2024-07-08",
+      "accessed": "2026-12-04",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sah",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/fossils/tm-266-01-060-1",
+      "title": "TM 266-01-060-1",
+      "publisher": "Smithsonian National Museum of Natural History, Human Origins Program",
+      "author": "Smithsonian National Museum of Natural History, Human Origins Program",
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what",
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-ard",
+      "url": "https://newsarchive.berkeley.edu/news/media/releases/2009/12/17_breakthrough_2009.shtml",
+      "title": "Discovery of 4.4 million-year-old \"Ardi\" named Breakthrough of the Year",
+      "publisher": "UC Berkeley NewsCenter",
+      "author": "Robert Sanders",
+      "date_published": "2009-12-17",
+      "accessed": "2026-10-22",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what"
+      ]
     }
   ],
-  "reviewer_note": "Estimates depend on mutation rates and generation times. The place of the split is unknown. The pin marks Toros-Menalla in Chad, the Sahelanthropus site, as a stand-in.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The row of mothers is a calculation: about 250,000 generations of 28 years, one metre each. Interbreeding after the split, chimpanzee behaviour and the reception of the idea are general knowledge. Whether Sahelanthropus walked upright is disputed. The voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-05T04:35:14.770Z",
   "changelog": [
     {
@@ -150,34 +241,199 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
+    "duration_s": 120,
     "beats": [
       {
-        "span": "c. 8 million years ago",
-        "action": "region.fill { lat: 5, lon: 20, radius_km: 1700, label: 'Africa' }",
-        "caption": "A population of apes lives in Africa. It is the last ancestor that people and chimpanzees share.",
+        "span": "-8000000",
+        "action": "region.fill { lat: 3, lon: 20, radius_km: 1700, label: 'Forests of central Africa', alt: 1.4 }",
+        "caption": "In the forests of Africa lives an ape. Its descendants will be us, and also the chimpanzees.",
         "source": "src-si-genetics",
         "consequence": false
       },
       {
-        "span": "c. 7 million years ago",
-        "action": "numbers.counter { range: [6, 8], unit: million years ago, lat: 5, lon: 20 }",
-        "caption": "DNA puts the split between 8 and 6 million years ago. Generation times in wild apes suggest 7 to 8 million or more.",
+        "span": "-7000000",
+        "action": "marker.pin { at: [16.2417, 17.475], label: 'Toros-Menalla', alt: 0.7 }",
+        "caption": "In Chad lives Sahelanthropus, soon after the split. It may already be walking on two legs.",
+        "source": "src-con",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "-6000000",
+        "action": "sites.show { at: [1.0, 13.0, 1.0, 37.0], labels: ['Forest: line of the chimpanzees', 'East: line of the humans'], alt: 1.4 }",
+        "caption": "The two lines no longer meet. In the west the forest remains, in the east there is more and more open land.",
         "source": "src-pnas-langergraber2012",
+        "consequence": true
+      },
+      {
+        "span": "-4400000",
+        "action": "marker.pin { at: [10.0, 40.0], label: 'Ardipithecus', alt: 0.6 }",
+        "caption": "In Ethiopia lives Ardipithecus. It climbs trees and walks upright on the ground.",
+        "source": "src-ard",
         "consequence": false
       },
       {
-        "span": "2025",
-        "action": "numbers.counter { value: 1.2, unit: per cent difference in DNA, lat: 5, lon: 20 }",
-        "caption": "The parts of the two genomes that were compared differ by about 1.2 per cent.",
+        "span": "-3600000",
+        "action": "marker.pin { at: [-2.996, 35.352], label: 'Laetoli', alt: 0.5 }",
+        "caption": "Three figures walk through wet volcanic ash. Their footprints look like ours.",
+        "source": "src-lae",
+        "consequence": true,
+        "media": 1
+      },
+      {
+        "span": "-2000000",
+        "action": "sites.show { at: [3.0, 22.0, -2.0, 22.0], labels: ['Chimpanzees', 'Bonobos'], alt: 0.7 }",
+        "caption": "The cousins divide as well. North of the Congo live the chimpanzees, south of it the bonobos.",
+        "source": "src-pnas-langergraber2012",
+        "consequence": true
+      },
+      {
+        "span": "2012",
+        "action": "chart.bars { labels: ['Chimpanzee', 'Gorilla', 'Orangutan', 'Rhesus monkey'], values: [1.2, 1.6, 3.1, 7], unit: '% different from us', lat: 0, lon: 20 }",
+        "caption": "Our genes tell the story. The chimpanzee is more closely related to us than to the gorilla.",
         "source": "src-si-genetics",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Cast of the Sahelanthropus tchadensis (Toumaï) cranium from Toros-Menalla, Chad (c. 7 million years old)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Sahelanthropus_tchadensis_%28Touma%C3%AF%29.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sahelanthropus_tchadensis_(Touma%C3%AF).JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Scailyna / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Replica of the 3.6-million-year-old Laetoli hominin footprint trail (National Museum of Nature and Science, Tokyo)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Laetoli_footprints_replica.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Laetoli_footprints_replica.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Momotarou2012 / Own work",
+      "verified": true
+    }
+  ],
+  "card": "Imagine your mother, her mother and so on, holding hands in a row. After a walk of some 250 kilometres you reach a female. In the other direction stands another row. At its end sits a chimpanzee.",
+  "what": "Until about 7 million years ago the ancestors of humans and chimpanzees were one and the same species. Then the group split. It was not a day, and presumably not even one century. Both sides probably went on having children together for a long time.\n\nNobody has found the common ancestor. But we know animals from the time soon after. In the desert of Chad lay the skull of Sahelanthropus, about 7 million years old, with small canine teeth. A thigh bone from the same place suggests that it could already walk upright. Its brain was the size of a chimpanzee’s.\n\nIn Ethiopia lived Ardipithecus 4.4 million years ago, at home both in trees and on the ground. The footprints of Laetoli in Tanzania are 3.6 million years old, and look like ours.\n\nThe ancestors of chimpanzees changed as well. About 2 million years ago they split again, into chimpanzee and bonobo. Of them there are almost no fossils, because bones rot in the rainforest.",
+  "how": "How does one date something for which there is no bone? With a clock in the blood. In every child there are a few dozen new spelling mistakes in the genome. Compare two species, count the differences, and you know roughly how many generations lie in between.\n\nFor this one needs to know how long a generation lasts. A team recorded the births and parents of wild chimpanzees and gorillas. Chimpanzees are on average about 25 years old when their young are born, humans 29. That gave a split at least 7 to 8 million years ago, earlier than had been thought.\n\nThe difference in the shared letters is only about 1.2 percent. If you add pieces that were lost, doubled or inserted, 4 to 5 percent come on top.\n\nWhy did it happen? Africa was getting drier, and open country spread between the forests. For a long time this was thought to be why we stood up. But the oldest upright walkers lived among trees.",
+  "why_it_matters": "In the 19th century this idea was a scandal. If humans and apes are cousins, then we are not the crown set upon creation, but a twig on a large bush.\n\nThat has consequences. Many diseases and many feelings can be understood only if one knows the kinship. Chimpanzees use tools, wage war, console one another and mourn. The gulf between us is large but not bottomless.\n\nAnd our cousins are in danger. All great apes are threatened with extinction, because of us.\n\nWhat if the group had not divided? In evolution there is no plan that aims at humans. Species split when groups stop meeting: because of a river, a dry spell, a chance. If the forest had stayed closed, there would perhaps be only one kind of large ape in Africa today, clever and shy, living in the trees. Nobody would be asking the question.",
+  "who": [
+    {
+      "name": "The last common ancestor",
+      "role": "an ape in Africa, still without a fossil",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Michel Brunet",
+      "role": "leader of the team that found Sahelanthropus",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Linda Vigilant and Kevin Langergraber",
+      "role": "calibrated the genetic clock with wild apes",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A geneticist",
+      "account": "I have never seen the ancestor. I only count the typing errors its children have made since.",
+      "sources": [
+        "src-pnas-langergraber2012"
+      ]
+    },
+    {
+      "holder": "A fossil hunter in Chad",
+      "account": "Thirteen thousand eight hundred fossils, and only one large primate among them. You need patience.",
+      "sources": [
+        "src-con"
+      ]
+    },
+    {
+      "holder": "A visitor to the zoo",
+      "account": "It looked at me, then at my hands, then at its own.",
+      "sources": [
+        "src-si-genetics"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "spl",
+      "label": "Time since humans and chimpanzees separated",
+      "low": 7000000,
+      "high": 13000000,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-pnas-langergraber2012",
+      "note": "From wild ape generations; the Smithsonian gives 6 to 8 million."
+    },
+    {
+      "field": "dif",
+      "label": "Difference in the shared letters of the genome",
+      "low": 1.2,
+      "high": 1.2,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-si-genetics",
+      "note": "Lost and doubled pieces add another 4 to 5 percent."
+    },
+    {
+      "field": "gen",
+      "label": "Average length of a chimpanzee generation",
+      "low": 22.5,
+      "high": 28.9,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-pnas-langergraber2012",
+      "note": "Average 24.6; humans about 29."
+    },
+    {
+      "field": "gor",
+      "label": "Difference between gorillas and humans",
+      "low": 1.6,
+      "high": 1.6,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-si-genetics",
+      "note": "The chimpanzee is closer to us than to the gorilla."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Chimpanzee–human last common ancestor",
+      "language": "en",
+      "period": "Research term"
+    }
+  ],
+  "layers": [
+    "life"
+  ]
 }
