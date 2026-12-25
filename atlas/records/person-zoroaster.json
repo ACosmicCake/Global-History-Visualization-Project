@@ -1,15 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s72",
-  "updated": "2026-12-24",
+  "record_version": 5,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "audience_note": null,
   "id": "person-zoroaster",
   "kind": "person",
-  "title": "Zoroaster (Zarathushtra)",
-  "summary": "Zoroaster, or Zarathushtra, is the Iranian religious reformer credited with the Gathas and with founding Zoroastrianism. His dates and homeland are unsettled: Encyclopaedia Iranica suggests about 1000 BCE give or take a century, other proposals and tradition differ, and he is placed somewhere in eastern Iran.",
+  "title": "Zoroaster",
+  "summary": "A priest in the east of Iran taught that the world is a struggle between truth and lie, and that each person must choose a side. His songs are still sung. Three Persian empires honoured the god he preached, but nobody knows when he lived.",
   "when": {
     "start": {
       "year": -1749
@@ -23,7 +22,7 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Range runs from the earliest proposal named by Iranica (ca. 1750 BCE) to the end of the traditional 628-551 BCE span. There is no consensus."
+      "note": "No firm date exists. Proposals run from about 1750 BCE to the 6th century BCE. Encyclopaedia Iranica leans to about 1000 BCE, give or take a century."
     },
     "as_recorded": [
       {
@@ -62,7 +61,8 @@
     "coordinate_sources": [
       "src-iranica-zoroaster",
       "src-gn-mashhad"
-    ]
+    ],
+    "historical_geography_source": "src-iranica-zoroaster"
   },
   "regions": [
     "western_asia",
@@ -80,7 +80,28 @@
   "confidence": "contested",
   "related": [
     {
+      "id": "polity-sasanian-empire",
+      "type": "caused",
+      "because": "The Sasanian kings made the religion that goes back to him the faith of their state."
+    },
+    {
       "id": "polity-achaemenid-empire",
+      "type": "related"
+    },
+    {
+      "id": "0242-mani-and-manichaeism",
+      "type": "related"
+    },
+    {
+      "id": "-1000-origins-of-judaism",
+      "type": "related"
+    },
+    {
+      "id": "-2000-indo-iranian-migrations",
+      "type": "related"
+    },
+    {
+      "id": "0632-early-muslim-conquests",
       "type": "related"
     }
   ],
@@ -148,9 +169,56 @@
         "where",
         "summary"
       ]
+    },
+    {
+      "id": "src-pbs",
+      "url": "https://www.pbs.org/newshour/arts/ancient-but-small-in-number-zoroastrians-confront-depletion-of-their-faith",
+      "title": "Ancient but small in number, Zoroastrians confront depletion of their faith",
+      "publisher": "PBS NewsHour / Associated Press",
+      "author": null,
+      "date_published": "2022-07-01",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "numbers",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-par",
+      "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/parsis",
+      "title": "Parsis",
+      "publisher": "Encyclopedia.com",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-ohr",
+      "url": "https://www.metmuseum.org/art/collection/search/327535",
+      "title": "Drawing of Sasanian rock relief: Ardashir I and the Zoroastrian divinity Ohrmazd",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Contested. Iranica: nothing in the Gathas locates him; Avesta geography points to eastern Iran, perhaps the northeast rather than Sistan; later traditions say Azarbaijan and Media; arguments for Chorasmia and Sogdiana are called inconclusive. The pin at Mashhad is only a coarse marker for that region (1000 km); no source names Mashhad.",
+  "reviewer_note": "Place and date are uncertain; the pin at Mashhad is only a marker for eastern Iran. The biography is tradition. That Nowruz is celebrated by hundreds of millions, and the link between Zoroastrian and Jewish ideas, are widely stated but the second is disputed. The counterfactual is a judgement.",
   "published_at": "2026-10-22T13:26:43.087Z",
   "changelog": [
     {
@@ -162,34 +230,221 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
+    "duration_s": 150,
     "beats": [
       {
-        "span": "1000 BCE",
-        "action": "region.fill { lat: 35.5, lon: 61, radius_km: 600, label: 'Eastern Iran' }",
-        "caption": "Zoroaster lives somewhere in eastern Iran, perhaps about 1000 BCE. The place and the date are both unsettled.",
+        "span": "-1030",
+        "action": "pulse { lat: 36.3, lon: 59.6, radius_km: 700, label: 'Somewhere in eastern Iran', alt: 0.7 }",
+        "caption": "A priest is born among herders. Neither the year nor the village is known, and scholars argue about both.",
         "source": "src-iranica-zoroaster",
         "consequence": false
       },
       {
-        "span": "1000 BCE",
-        "action": "pulse { lat: 36.298, lon: 59.6057, radius_km: 250, label: 'The Gathas' }",
-        "caption": "He is a religious reformer, and the hymns called the Gathas are credited to him.",
-        "source": "src-iranica-zoroaster",
-        "consequence": false
-      },
-      {
-        "span": "0550 BCE",
-        "action": "pulse { lat: 32, lon: 54, radius_km: 900, label: 'Zoroastrianism' }",
-        "caption": "The religion that carries his name, Zoroastrianism, grows from his teaching.",
+        "span": "-1000",
+        "action": "marker.pin { at: [36.3, 59.6], label: 'The vision' }",
+        "caption": "At 30, tradition says, he meets the Wise Lord at a spring festival. He begins to preach.",
         "source": "src-whe-zoroaster",
+        "consequence": true
+      },
+      {
+        "span": "-0990",
+        "action": "sites.show { at: [36.3, 59.6, 36.76, 66.9], labels: ['Turned away at home', 'Heard by Prince Vishtaspa'], alt: 0.6 }",
+        "caption": "His own people mock him. A prince further off listens, and tradition later places that court at Balkh.",
+        "source": "src-whe-zoroaster",
+        "consequence": true
+      },
+      {
+        "span": "-0953",
+        "action": "pulse { lat: 36.76, lon: 66.9, radius_km: 400, label: 'Songs learned by heart' }",
+        "caption": "He dies, killed at 77 according to legend. Priests recite his hymns syllable by syllable to their sons.",
+        "source": "src-iranica-zoroaster",
+        "consequence": false
+      },
+      {
+        "span": "-0520",
+        "action": "polity.show { names: ['Achaemenid Empire'], year: -500, label: 'Persian Empire', alt: 1.0 }",
+        "caption": "Darius carves into a cliff that he rules by the favour of Ahura Mazda. A herders’ god now has an empire.",
+        "source": "src-whe-zoroaster",
+        "consequence": true
+      },
+      {
+        "span": "0230",
+        "action": "marker.pin { at: [29.988, 52.874], label: 'Naqsh-i Rustam' }",
+        "caption": "King Ardashir has himself carved in rock as he receives his ring of power from Ahura Mazda.",
+        "source": "src-ohr",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "0500",
+        "action": "polity.show { names: ['Sasanian Empire'], year: 500, label: 'Sasanian Empire', alt: 0.9 }",
+        "caption": "The faith now belongs to the state. The old hymns are written down at last in the Avesta.",
+        "source": "src-whe-zoroaster",
+        "consequence": true
+      },
+      {
+        "span": "0651",
+        "action": "flow.arcs { from: [33.09, 44.58], to: [36.3, 59.6], labels: ['Ctesiphon to the east'], alt: 0.7 }",
+        "caption": "Arab armies have toppled the Sasanian Empire. Over the centuries most Iranians become Muslims.",
+        "source": "src-whe-zoroaster",
+        "consequence": true
+      },
+      {
+        "span": "0936",
+        "action": "route.draw { points: [27.1, 56.45, 20.71, 70.98, 20.2, 72.8], labels: ['Hormuz', 'Diu', 'Sanjan'], alt: 0.6 }",
+        "caption": "Zoroastrians sail to India. They land at Sanjan, by their tradition in 936. There they are called Parsis, Persians.",
+        "source": "src-par",
+        "consequence": true
+      },
+      {
+        "span": "2022",
+        "action": "sites.show { at: [31.9, 54.37, 19.08, 72.88, 40.71, -74.0], labels: ['Yazd', 'Mumbai', 'New York'], alt: 2.0 }",
+        "caption": "About 125,000 Zoroastrians are left in the world. More of them now live in North America than in Iran.",
+        "source": "src-pbs",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Ardashir I receives the ring of power from Ahura Mazda: drawing of a rock relief, 1812",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/327535/1608905/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/327535",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art",
+      "verified": true
+    }
+  ],
+  "card": "Every person has a choice between truth and lie, and one day will answer for it. That thought sounds familiar. One of the first to put it into words was an Iranian priest about whom we know almost nothing.",
+  "what": "Zarathushtra, whom the Greeks called Zoroaster, probably lived in the east of Iran. His people kept cattle. They honoured many gods and slaughtered animals for them. He himself was a priest.\n\nTradition says that he left home at 20. At 30, during a spring festival, he had a vision. He saw a shining being that led him to Ahura Mazda, the Wise Lord. From then on he preached that this god stood above all others. At home nobody wanted to hear it.\n\nHe moved on and found a protector, Prince Vishtaspa. According to legend he healed the prince’s favourite horse. The court took on the new teaching, and it spread.\n\nSeventeen old hymns, the Gathas, are thought to be his own words. Priests passed them on by heart for many centuries. Only under the Sasanian kings, who ruled Iran from 224 CE, were they written down in the Avesta, the holy book of the Zoroastrians. Legend says that he was killed at 77 by a hostile priest.",
+  "how": "His teaching is simple to state. Two spirits stand against each other. One chose truth, which he called asha. The other chose the lie, druj. Every person faces the same choice every day. Good thoughts, good words, good deeds: that is how to help the truth win.\n\nAfter death each soul is judged by what it has done. In the end evil will be defeated and the world made whole.\n\nThat was new. In many old religions gods wanted gifts above all. Here a god wanted decency, from the poor just as from the king.\n\nHow do we know this if nobody wrote it down for so long? The language helps. The Gathas are in a very old Iranian language, close to that of the Rig Veda in India. Because the priests had to recite every syllable exactly, the old words survived. From this many scholars conclude that he lived around 1000 BCE, much earlier than a later tradition claims.",
+  "why_it_matters": "The Persian kings Darius and Xerxes thanked Ahura Mazda in their inscriptions. Under the Sasanians the religion belonged to the state. After the Arab conquest in the 7th century most Iranians slowly became Muslims. Some Zoroastrians went by sea to India, where they are called Parsis, that is, Persians.\n\nHeaven and hell, a judgement, an end of time, a power of evil: many scholars think that Jews met such ideas under Persian rule and that they passed on from there to Christianity and Islam. How much was really borrowed is disputed.\n\nToday there are only about 125,000 Zoroastrians. Yet the spring festival Nowruz, which they helped to shape, is celebrated by hundreds of millions.\n\nWhat if Prince Vishtaspa had sent the wandering priest away? His songs would perhaps have been forgotten like those of countless others. The Persian kings would then have thanked another god. Whether the Jews in Babylon would have imagined the end of the world in the same way, nobody can say.",
+  "who": [
+    {
+      "name": "Zoroaster (Zarathushtra)",
+      "role": "priest and poet from eastern Iran",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Vishtaspa",
+      "role": "prince who protected him",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ardashir I",
+      "role": "founder of the Sasanian Empire, which made the faith its own",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The magi",
+      "role": "priests who tended the fires and learned the hymns by heart",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The Parsis",
+      "role": "Zoroastrians who found a new home in India",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A priest of the old gods",
+      "account": "He says our offerings serve the lie. Who gave this man the right to judge us?",
+      "sources": [
+        "src-iranica-zoroaster"
+      ]
+    },
+    {
+      "holder": "A herder who heard him",
+      "account": "He says my deeds count as much as those of the prince. Nobody has ever told me that.",
+      "sources": [
+        "src-iranica-zoroaster"
+      ]
+    },
+    {
+      "holder": "A Zoroastrian in New York today",
+      "account": "We are few. Every wedding, every child is a question of whether it goes on.",
+      "sources": [
+        "src-pbs"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "now",
+      "label": "Zoroastrians worldwide",
+      "low": 125000,
+      "high": 125000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2022",
+      "source": "src-pbs",
+      "note": "Figure from a news report; counts differ."
+    },
+    {
+      "field": "par",
+      "label": "Parsis in India",
+      "low": 69601,
+      "high": 69601,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "2001",
+      "source": "src-par",
+      "note": "Indian census."
+    },
+    {
+      "field": "gat",
+      "label": "Hymns ascribed to Zoroaster himself (Gathas)",
+      "low": 17,
+      "high": 17,
+      "unit": "hymns",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-iranica-zoroaster",
+      "note": "The Gathas are arranged in five groups."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Zarathushtra",
+      "language": "ae",
+      "period": "In the Avesta"
+    },
+    {
+      "name": "Zarathustra",
+      "language": "en",
+      "period": "Common spelling"
+    }
+  ],
+  "layers": [
+    "people",
+    "civilizations"
+  ]
 }

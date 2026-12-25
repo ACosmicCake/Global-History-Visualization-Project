@@ -1,14 +1,13 @@
 {
   "id": "polity-portuguese-empire",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "kind": "polity",
-  "title": "Portuguese Empire",
-  "summary": "Portugal's colonial empire, the first established by a European power, began to take shape with the 1415 conquest of Ceuta. It eventually stretched from the Americas to Japan, often as a string of coastal bases. In 1498 Vasco da Gama opened a direct sea route to Asia. Its trade carried gold, spices and silk, and also enslaved people from Africa. It gave up Macao, its last colony, in 1999.",
+  "title": "The Portuguese Empire",
+  "summary": "A small country on the edge of Europe built the first empire that spanned the world. It did so with ships, cannons and forts rather than large armies. It lasted almost 600 years and shipped more enslaved people than any other.",
   "when": {
     "start": {
       "year": 1415
@@ -22,7 +21,7 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "The empire is dated from the 1415 conquest of Ceuta to the 1999 handover of Macau."
+      "note": "The empire is counted from the capture of Ceuta in 1415 to the handover of Macau in 1999. Some let it end in 1975, with the independence of the African colonies."
     },
     "as_recorded": [
       {
@@ -54,8 +53,10 @@
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-wd-lisbon"
-    ]
+      "src-wd-lisbon",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-whe-portuguese"
   },
   "regions": [
     "europe",
@@ -75,22 +76,37 @@
     "justification": "First global European maritime empire, initiating the European expansion that created transatlantic commercial systems, maritime routes to Asia, and global colonial trade."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Describes the slave trade, forced labour and colonial war.",
   "related": [
     {
-      "id": "1511-portuguese-capture-of-malacca",
-      "type": "has_part"
-    },
-    {
-      "id": "1808-portuguese-court-flight-to-brazil",
-      "type": "has_part"
-    },
-    {
-      "id": "1492-columbus-first-voyage",
-      "type": "contemporary"
+      "id": "1501-transatlantic-slave-trade",
+      "type": "caused",
+      "because": "Portuguese ships carried enslaved Africans to Brazil to work on sugar estates."
     },
     {
       "id": "1418-age-of-discovery",
+      "type": "caused_by",
+      "because": "The voyages along Africa showed the Portuguese the way to bases and profits."
+    },
+    {
+      "id": "1974-carnation-revolution",
+      "type": "caused",
+      "because": "Long wars in the African colonies turned the officers against the dictatorship."
+    },
+    {
+      "id": "1498-vasco-da-gama-reaches-calicut",
+      "type": "related"
+    },
+    {
+      "id": "1511-portuguese-capture-of-malacca",
+      "type": "related"
+    },
+    {
+      "id": "1808-portuguese-court-flight-to-brazil",
+      "type": "related"
+    },
+    {
+      "id": "person-amilcar-cabral",
       "type": "related"
     }
   ],
@@ -143,19 +159,101 @@
       ]
     },
     {
-      "id": "src-mariners-gama",
-      "url": "https://exploration.marinersmuseum.org/subject/vasco-da-gama/",
-      "title": "Vasco da Gama",
-      "publisher": "The Mariners' Museum and Park",
-      "author": "The Mariners' Museum",
-      "date_published": "n.d.",
-      "accessed": "2026-11-04",
-      "class": "museum",
+      "id": "src-eb7",
+      "url": "https://www.ebsco.com/research-starters/history/portugal-grants-independence-its-african-colonies",
+      "title": "Portugal Grants Independence to Its African Colonies",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
       "opened": true,
-      "supports": "Da Gama found a direct sea route to Asia and reached India on 20 May 1498"
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-glo",
+      "url": "https://globalvoices.org/2021/10/12/three-graphics-that-explain-portuguese-colonialism/",
+      "title": "Three graphics that explain Portuguese colonialism",
+      "publisher": "Global Voices",
+      "author": null,
+      "date_published": "2021-10-12",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-pla",
+      "url": "https://www.metmuseum.org/art/collection/search/316490",
+      "title": "Plaque with Two Portuguese Merchants",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sv",
+      "url": "https://legacy.slavevoyages.org/assessment/estimates",
+      "title": "Trans-Atlantic Slave Trade Database: Estimates (embarked captives by period and flag, 1501-1875)",
+      "publisher": "SlaveVoyages (Emory University and partner institutions)",
+      "author": "David Eltis, David Richardson and the SlaveVoyages team",
+      "date_published": "continuously updated",
+      "accessed": "2026-10-21",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "numbers",
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gam",
+      "url": "https://www.worldhistory.org/Vasco_da_Gama/",
+      "title": "Vasco da Gama",
+      "publisher": "World History Encyclopedia",
+      "author": "World History Encyclopedia",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/portugal/lisbon",
+      "title": "Lisbon coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Pin marks Lisbon, the capital of Portugal. Dates mark the first conquest and the last handover, though most colonies became independent earlier.",
+  "reviewer_note": "The population around 1500, chillies and vindaloo, the spread of the language and the role of outside powers in the civil wars are general knowledge. The perspectives are composed. The number of settlers who left is given as about 650,000 by Encyclopedia.com. The counterfactual is a judgement.",
   "published_at": "2026-11-04T21:56:51.634Z",
   "changelog": [
     {
@@ -167,41 +265,225 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 165,
     "beats": [
       {
         "span": "1415",
-        "action": "flow.arcs { from: [38.71, -9.14], to: [35.89, -5.31], labels: ['Ceuta'] }",
-        "caption": "Portugal conquers Ceuta. The first colonial empire of a European power begins.",
+        "action": "flow.arcs { from: [38.71, -9.14], to: [35.89, -5.31], labels: ['Ceuta'], alt: 0.35 }",
+        "caption": "A Portuguese fleet takes Ceuta in Morocco. It is the first piece of an empire that will last almost 600 years.",
+        "source": "src-encyc-portuguese",
+        "consequence": true
+      },
+      {
+        "span": "1444",
+        "action": "route.draw { points: [20.5, -16.6, 32.7, -17.0, 37.1, -8.67], labels: ['West Africa', 'Madeira', 'Lagos'], alt: 0.7 }",
+        "caption": "In Lagos 235 captured Africans are sold. Sugar cane is already growing on Madeira. The two will belong together.",
+        "source": "src-glo",
+        "consequence": true
+      },
+      {
+        "span": "1498-05",
+        "action": "route.draw { points: [38.7, -9.1, 14.9, -23.5, -34.4, 18.5, -3.2, 40.1, 11.25, 75.78], labels: ['Lisbon', 'Cape Verde', 'Cape of Good Hope', 'Malindi', 'Calicut'], alt: 1.8 }",
+        "caption": "Vasco da Gama sails around Africa to India. The pepper route no longer leads only through Muslim lands.",
+        "source": "src-gam",
+        "consequence": true
+      },
+      {
+        "span": "1511",
+        "action": "sites.show { at: [15.5, 73.83, 2.19, 102.25, 27.1, 56.45], labels: ['Goa', 'Malacca', 'Hormuz'], alt: 1.3 }",
+        "caption": "Within five years the Portuguese seize Goa, Malacca and Hormuz. With a few forts they press duties from a whole ocean.",
+        "source": "src-whe-portuguese",
+        "consequence": true
+      },
+      {
+        "span": "1550",
+        "action": "marker.pin { at: [6.33, 5.62], label: 'Benin' }",
+        "caption": "An artist in Benin casts two Portuguese merchants in brass. They come for pepper, ivory and people.",
+        "source": "src-pla",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1557",
+        "action": "sites.show { at: [22.19, 113.54, 32.75, 129.88], labels: ['Macau', 'Nagasaki'], alt: 0.8 }",
+        "caption": "Merchants settle in Macau and soon trade between China and Japan. China allows it, for as long as they pay.",
         "source": "src-whe-portuguese",
         "consequence": false
       },
       {
-        "span": "1498",
-        "action": "route.draw { points: [38.71, -9.14, 15, -24, -20, -25, -35, 18, -4, 40, 11.25, 75.77], labels: ['Lisbon', '', '', 'Cape of Good Hope', '', 'Calicut'] }",
-        "caption": "Vasco da Gama opens a direct sea route to Asia.",
-        "source": "src-mariners-gama",
-        "consequence": false
-      },
-      {
-        "span": "1580",
-        "action": "sites.show { at: [38.71, -9.14, -12.97, -38.5, -8.84, 13.23, -15.03, 40.73, 15.5, 73.83, 2.19, 102.25, 22.19, 113.54, 32.75, 129.88], labels: ['Lisbon', 'Brazil', 'Angola', 'Mozambique', 'Goa', 'Malacca', 'Macao', 'Nagasaki'] }",
-        "caption": "A string of bases reaches from the Americas to Japan. Gold, spices, silk and enslaved people pass through them.",
+        "span": "1600",
+        "action": "flow.arcs { from: [-8.84, 13.23], to: [-12.97, -38.5, -8.05, -34.9], labels: ['Salvador', 'Recife'], alt: 1.1 }",
+        "caption": "About 10,000 people a year are shipped out of Angola in chains. Brazil’s sugar is grown by their hands.",
         "source": "src-whe-portuguese",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "1999",
-        "action": "marker.pin { at: [22.19, 113.54], label: 'Macao' }",
-        "caption": "In 1999 Portugal gives up Macao, its last colony.",
+        "span": "1822-09",
+        "action": "flow.arcs { from: [-23.57, -46.61], to: [38.71, -9.14], labels: ['Free from Lisbon'], alt: 1.2 }",
+        "caption": "The largest colony breaks away. A Portuguese prince proclaims the independence of Brazil himself.",
+        "source": "src-whe-portuguese",
+        "consequence": true
+      },
+      {
+        "span": "1875",
+        "action": "chart.bars { labels: ['Portugal and Brazil', 'Britain', 'France'], values: [5.8, 3.3, 1.4], unit: 'million', lat: 0, lon: -25 }",
+        "caption": "The reckoning of the Atlantic slave trade: no flag carried more captured people than the Portuguese and Brazilian.",
+        "source": "src-sv",
+        "consequence": true
+      },
+      {
+        "span": "1961",
+        "action": "sites.show { at: [-8.84, 13.23, 11.86, -15.6, -25.97, 32.57, 15.5, 73.83], labels: ['Angola', 'Guinea', 'Mozambique', 'Goa'], alt: 1.5 }",
+        "caption": "India takes Goa, and Angola rises up. Guinea and Mozambique follow. Lisbon sends its army instead of giving way.",
+        "source": "src-eb7",
+        "consequence": true
+      },
+      {
+        "span": "1974-04",
+        "action": "marker.pin { at: [38.7223, -9.1393], label: 'Carnations in Lisbon' }",
+        "caption": "Officers who no longer want to fight in Africa overthrow the dictatorship. By the end of 1975 the African colonies are free.",
+        "source": "src-eb7",
+        "consequence": true
+      },
+      {
+        "span": "1999-12",
+        "action": "marker.pin { at: [22.19, 113.54], label: 'Macau' }",
+        "caption": "The last flag comes down. Macau, Portuguese since 1557, goes back to China.",
         "source": "src-encyc-portuguese",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Two Portuguese merchants on a brass plaque from Benin, about 1540–70",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/316490/2316086/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/316490",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art",
+      "verified": true
+    }
+  ],
+  "card": "Around 1500 about a million people lived in Portugal. A hundred years later its flag flew in Brazil, Angola, India and China. How does a dwarf get hold of the world, and who paid for it?",
+  "what": "In 1415 the Portuguese took Ceuta on the coast of Morocco. Then they felt their way down along Africa, bay by bay. They planted sugar cane on Madeira and other islands. From 1444 they sold captured Africans in Lagos in the south of Portugal.\n\nIn 1498 Vasco da Gama reached India by sea. Two years later Cabral landed in Brazil. In quick succession the Portuguese seized Goa in 1510, Malacca in 1511 and Hormuz in 1515. From about 1557 they lived in Macau in China.\n\nIn the 17th century the Dutch took away many of their Asian ports. Now Brazil became the heart of the empire, with sugar and later gold. The work was done by enslaved Africans. Ships under the Portuguese and Brazilian flags carried more than 5.8 million people away.\n\nIn 1822 Brazil became independent. In Africa Portugal stayed until 1975. Macau was handed back to China only in 1999.",
+  "how": "The Portuguese could never have conquered India. They were far too few. So they did not take the land, but the sea. They built forts at the narrow places through which trade had to pass. Whoever wanted to ship pepper needed a Portuguese pass and paid duty. Otherwise the cannons spoke.\n\nThese customs brought in about 60 percent of the income in the East. But the ocean was large, and many merchants simply sailed around the forts.\n\nIn Brazil it was different. There settlers lived on great estates and needed hands. The Indigenous people died of diseases or fled inland. So Portugal fetched people from Angola, on the other side of the Atlantic. In the late 16th century about 10,000 a year left Angola in chains.\n\nIn the 20th century other empires let go. The dictator Salazar did not. From 1961 his soldiers fought in Angola, then in Guinea and Mozambique. In the end the officers had had enough and overthrew their own government.",
+  "why_it_matters": "Portuguese is spoken today by far more people outside Portugal than inside it, most of them in Brazil. Chillies reached India on Portuguese ships. Without them there would be no vindaloo.\n\nThe other legacy is heavier. Portugal began the Atlantic slave trade and carried almost half of all its victims. Forced labour continued in its African colonies until the 1960s. When independence came, it came in a rush. Several hundred thousand settlers left, and in Angola and Mozambique civil wars followed.\n\nWhat if Portugal had granted its colonies freedom around 1960, as France did for most of its own? Thirteen years of war would have been spared, and new states could have trained teachers, doctors and engineers in peace. Whether that would have prevented the civil wars in Angola and Mozambique is uncertain, since other powers fuelled them. The dictatorship in Lisbon might have lasted longer, for it was the war that broke it.",
+  "who": [
+    {
+      "name": "Henry the Navigator",
+      "role": "prince who paid for voyages along Africa",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Vasco da Gama",
+      "role": "opened the sea route to India",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Afonso de Albuquerque",
+      "role": "conquered Goa, Malacca and Hormuz",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "António de Oliveira Salazar",
+      "role": "dictator who refused to give up the colonies",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Amílcar Cabral",
+      "role": "led the struggle for freedom in Guinea-Bissau",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A captain at Malacca, 1511",
+      "account": "Whoever holds this strait holds the pepper. We are few, but our guns reach far.",
+      "sources": [
+        "src-whe-portuguese"
+      ]
+    },
+    {
+      "holder": "A woman taken from Angola",
+      "account": "They branded me, baptised me and shut me in the dark. Nobody asked what I was called.",
+      "sources": [
+        "src-whe-portuguese"
+      ]
+    },
+    {
+      "holder": "A young officer in Guinea, 1973",
+      "account": "We cannot win this war. The only question is how many more must die until Lisbon sees it.",
+      "sources": [
+        "src-eb7"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "emb",
+      "label": "Enslaved people carried on Portuguese and Brazilian ships",
+      "low": 5848266,
+      "high": 5848266,
+      "unit": "people",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-sv",
+      "note": "Estimate of the SlaveVoyages database, 1501 to 1875."
+    },
+    {
+      "field": "cus",
+      "label": "Share of customs in the income from the East",
+      "low": 60,
+      "high": 60,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-whe-portuguese",
+      "note": "Approximate."
+    },
+    {
+      "field": "sol",
+      "label": "Portuguese soldiers in the colonial wars",
+      "low": 200000,
+      "high": 200000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1974",
+      "source": "src-eb7",
+      "note": "“Nearly 200,000”."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Império Português",
+      "language": "pt",
+      "period": "In Portuguese"
+    }
+  ],
+  "layers": [
+    "empires",
+    "trade"
+  ]
 }

@@ -1,14 +1,13 @@
 {
   "id": "0500-positional-numerals-and-zero",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 5,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "kind": "process",
-  "title": "Positional numerals and zero",
-  "summary": "Around 500 CE the Indian mathematician Aryabhata devised a positional number system, though it had no zero. In 628 CE Brahmagupta's Brahmasphutasiddhanta became the first text to treat zero as a number in its own right and to discuss its arithmetic. Earlier signs of a placeholder zero appear in the Bakhshali manuscript, which has its own record.",
+  "title": "Zero and our numerals",
+  "summary": "Ten signs are enough to write any number, however large. Indian scholars worked out this system around 1,500 years ago and made nothing itself into a number. Through Baghdad and North Africa it came to Europe, where merchants at first distrusted it.",
   "when": {
     "start": {
       "year": 499
@@ -22,7 +21,7 @@
       "start_plus_years": 1,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Aryabhata finished the Aryabhatiya in 499 CE; Brahmagupta composed the Brahmasphutasiddhanta in 628 CE."
+      "note": "The dates mark two books, that of Aryabhata in 499 and that of Brahmagupta in 628. Signs for an empty place are older in Babylonia and among the Maya. The leaves of the Bakhshali manuscript are of very different ages."
     },
     "as_recorded": [
       {
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 1500,
     "coordinate_sources": [
-      "src-gn-patna"
-    ]
+      "src-gn-patna",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-mactutor-zero"
   },
   "regions": [
     "southern_asia"
@@ -67,6 +68,16 @@
   "audience_note": null,
   "related": [
     {
+      "id": "0820-algebra",
+      "type": "caused",
+      "because": "Al-Khwarizmi could calculate with Indian figures in Baghdad, and he wrote textbooks for both."
+    },
+    {
+      "id": "1300-origins-of-modern-banking",
+      "type": "caused",
+      "because": "Merchants and bankers in Italy learned to calculate quickly on paper."
+    },
+    {
       "id": "person-aryabhata",
       "type": "related"
     },
@@ -75,11 +86,19 @@
       "type": "related"
     },
     {
-      "id": "polity-gupta-empire",
+      "id": "0300-bakhshali-manuscript",
       "type": "related"
     },
     {
-      "id": "0300-bakhshali-manuscript",
+      "id": "person-al-khwarizmi",
+      "type": "related"
+    },
+    {
+      "id": "-0036-maya-long-count",
+      "type": "related"
+    },
+    {
+      "id": "0750-islamic-golden-age",
       "type": "related"
     }
   ],
@@ -123,10 +142,111 @@
       "title": "Patna",
       "url": "https://www.geonames.org/1260086/patna.html",
       "accessed": "2026-11-04",
-      "opened": true
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-ind",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Indian_numerals/",
+      "title": "Indian numerals",
+      "publisher": "MacTutor, University of St Andrews",
+      "author": "J. J. O’Connor, E. F. Robertson",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-ara",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Arabic_numerals/",
+      "title": "The Arabic numeral system",
+      "publisher": "MacTutor, University of St Andrews",
+      "author": "J. J. O’Connor, E. F. Robertson",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-fib",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci.html",
+      "title": "Leonardo Pisano Fibonacci",
+      "publisher": "MacTutor, University of St Andrews",
+      "author": "J. J. O’Connor, E. F. Robertson",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-smi",
+      "url": "https://www.smithsonianmag.com/history/origin-number-zero-180953392/",
+      "title": "The Origin of the Number Zero",
+      "publisher": "Smithsonian Magazine",
+      "author": "Amir Aczel",
+      "date_published": "2014-11-20",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-rei",
+      "url": "https://wellcomecollection.org/works/s326qf59",
+      "title": "G. Reisch, Margarita philosophica",
+      "publisher": "Wellcome Collection",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/india/patna",
+      "title": "Patna coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "The sources do not say where either man worked, so the pin at Patna is a stand-in for northern India. The later spread of these numerals is not covered here.",
+  "reviewer_note": "The ban in Florence in 1299, the origin of the words zero, cipher and algorithm, and the contest between counters and pen are general knowledge. The date of the visit to Baghdad is given as 773 or 776. How old the oldest leaf of the Bakhshali manuscript is remains disputed. Fibonacci’s and Sebokht’s words are paraphrased. The counterfactual is a judgement.",
   "published_at": "2026-11-04T21:39:21.429Z",
   "changelog": [
     {
@@ -138,35 +258,225 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "0500",
-        "action": "marker.pin { at: [25.6093, 85.1235], label: 'Aryabhata' }",
-        "caption": "Aryabhata writes numbers so that the place of a sign gives its size. He still has no zero.",
+        "span": "-0400",
+        "action": "marker.pin { at: [32.54, 44.6], label: 'Babylonia' }",
+        "caption": "Scribes in Babylonia mark an empty place in a number with two small wedges. It is a gap, not yet a number.",
         "source": "src-mactutor-zero",
         "consequence": false
+      },
+      {
+        "span": "-0250",
+        "action": "pulse { lat: 24, lon: 80, radius_km: 700, label: 'India' }",
+        "caption": "In India people write digits of their own. They are the ancestors of our 1, 2 and 3.",
+        "source": "src-ind",
+        "consequence": true
+      },
+      {
+        "span": "0499",
+        "action": "marker.pin { at: [25.5941, 85.1376], label: 'Aryabhata' }",
+        "caption": "Near today’s Patna Aryabhata finishes a book of astronomy. In it he counts in places: ones, tens, hundreds.",
+        "source": "src-mactutor-zero",
+        "consequence": true
       },
       {
         "span": "0628",
-        "action": "marker.pin { at: [25, 72.25], label: 'Brahmagupta, 628' }",
-        "caption": "Brahmagupta treats zero as a number like any other and gives rules for reckoning with it.",
+        "action": "marker.pin { at: [25.0071, 72.2653], label: 'Brahmagupta' }",
+        "caption": "Brahmagupta treats zero as a number and writes down rules for it. Nobody has done that before.",
         "source": "src-sciencemuseum-zero",
+        "consequence": true
+      },
+      {
+        "span": "0662",
+        "action": "marker.pin { at: [35.95, 38.35], label: 'Keneshra' }",
+        "caption": "On the Euphrates a Syrian bishop praises the Indians: they calculate with nine signs, better than words can say.",
+        "source": "src-ara",
+        "consequence": true
+      },
+      {
+        "span": "0665",
+        "action": "pulse { lat: 17.2, lon: -89.6, radius_km: 250, label: 'The Maya' }",
+        "caption": "On the other side of the world the Maya use a zero too. They count in twenties and found it on their own.",
+        "source": "src-mactutor-zero",
         "consequence": false
       },
       {
-        "span": "0830",
-        "action": "flow.arcs { from: [25, 72.25], to: [33.34, 44.4, 43.7, 10.4], labels: [Baghdad, Europe] }",
-        "caption": "The Indian figures travel west through the Islamic world to Europe.",
-        "source": "src-mactutor-zero",
+        "span": "0683",
+        "action": "marker.pin { at: [12.79, 105.97], label: 'Sambor' }",
+        "caption": "On a stone in Cambodia someone writes the year 605 with a dot in the middle. It is the oldest dated zero of our system.",
+        "source": "src-smi",
+        "consequence": true
+      },
+      {
+        "span": "0776",
+        "action": "flow.arcs { from: [25.01, 72.27], to: [33.34, 44.4], labels: ['Baghdad'], alt: 0.7 }",
+        "caption": "An Indian scholar comes to the caliph’s court with a book on the stars. It is translated into Arabic.",
+        "source": "src-ara",
+        "consequence": true
+      },
+      {
+        "span": "0976",
+        "action": "marker.pin { at: [42.42, -2.55], label: 'Albelda' }",
+        "caption": "A monk in the north of Spain copies the Indian figures into a book. He leaves out zero.",
+        "source": "src-ara",
+        "consequence": false
+      },
+      {
+        "span": "1202",
+        "action": "flow.arcs { from: [36.75, 5.06], to: [43.72, 10.4], labels: ['Pisa'], alt: 0.35 }",
+        "caption": "As a boy Fibonacci learned the figures in a North African port. In Pisa he now writes a book about them.",
+        "source": "src-fib",
+        "consequence": true
+      },
+      {
+        "span": "1503",
+        "action": "marker.pin { at: [47.9959, 7.8522], label: 'Two ways of reckoning' }",
+        "caption": "A picture shows the contest: one man reckons with figures, the other with counters. Dame Arithmetic watches them.",
+        "source": "src-rei",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2020",
+        "action": "chart.bars { labels: ['XXXVIII', '38'], values: [7, 2], unit: 'signs', lat: 25, lon: 60 }",
+        "caption": "The same number, written in the old way and the new. Ten signs now serve almost the whole world.",
+        "source": "src-ind",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Reckoning with figures and with counters: woodcut from the Margarita philosophica by Gregor Reisch, early 16th century",
+      "file_url": "https://iiif.wellcomecollection.org/image/L0025515/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/s326qf59",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "Multiply 48 by 27. Easy on paper. Now try it with XLVIII and XXVII. That is why merchants in Rome pushed pebbles around on a board. What they were missing was a sign for nothing.",
+  "what": "With Roman numerals every sign has a fixed value. X is always ten. In our system the place counts: in 333 the same sign means three hundred, thirty and three. But then one needs a sign for an empty place. Otherwise 25, 205 and 250 look the same.\n\nThe Babylonians had marked such gaps with two small wedges around 400 BCE. The Maya in Central America had a zero as well, quite independently. But nobody calculated with it as with other numbers.\n\nIn India nine signs for the digits had been in use for a long time. Around 500 Aryabhata counted in places. In 628 Brahmagupta wrote down rules for zero: a number minus itself is zero, and any number times zero is zero.\n\nIn 773 or 776 an Indian scholar came to the caliph in Baghdad. Al-Khwarizmi wrote a book about reckoning with the Indian signs. In 1202 the merchant’s son Fibonacci from Pisa made them known in Italy.",
+  "how": "The word travelled along with the sign. In Sanskrit zero is called shunya, “empty”. The Arabs translated that as sifr. Fibonacci turned it into zephirum, and that became zero. Sifr also gave us cipher, a word for digits and for secret writing.\n\nFrom al-Khwarizmi’s name came the word algorithm. At first that simply meant reckoning with the new figures.\n\nWhy did it take Europe so long? People had a good tool, the counting board. And the new figures seemed suspicious: with one stroke a 0 becomes a 6 or a 9. In 1299 Florence forbade its money changers to write them in their books. For two centuries the two camps competed, one with counters, the other with pen and paper. Printing and cheap paper helped the figures to win.\n\nZero remains odd. You may add it and multiply by it. But dividing by zero makes no sense. Brahmagupta tried it and got it wrong. That problem kept scholars busy for a thousand years.",
+  "why_it_matters": "Today the ten figures are probably the only writing that is understood in almost every country. Without them there would be no long calculations on paper, no logarithms, no accounts as we know them. Computers manage with only two figures, 0 and 1.\n\nIt is a story without a single inventor. Babylonians, Indians, Khmer, Arabs, Berbers and Italians all added something. The name “Arabic numerals” hides the Indian share. The Arabs themselves called them Indian.\n\nIt also shows that a good idea does not win by itself. It lay in European libraries for 200 years before anyone used it for shopping.\n\nWhat if zero had not found its way out of India? Reckoning would have gone on, for the Chinese and Romans also built bridges and collected taxes. But science in Baghdad and later in Europe would have crept along. Tables of the stars, needed at sea, were full of long calculations. Somebody would probably have found the trick again, as the Maya did. It might have taken centuries.",
+  "who": [
+    {
+      "name": "Aryabhata",
+      "role": "astronomer in India, counted in places around 499",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Brahmagupta",
+      "role": "wrote rules for calculating with zero in 628",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Severus Sebokht",
+      "role": "Syrian bishop who praised the nine Indian signs in 662",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Al-Khwarizmi",
+      "role": "explained the Indian figures in Baghdad",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Fibonacci",
+      "role": "brought them to the merchants of Italy in 1202",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Bishop Severus Sebokht in 662",
+      "account": "The Greeks think that they alone know everything. But the Indians calculate better, with only nine signs.",
+      "sources": [
+        "src-ara"
+      ]
+    },
+    {
+      "holder": "A money changer in Florence around 1300",
+      "account": "These foreign figures are easy to forge. I trust my counters and my Roman numerals.",
+      "sources": [
+        "src-fib",
+        "src-mactutor-zero"
+      ]
+    },
+    {
+      "holder": "Fibonacci",
+      "account": "I have learned many ways of reckoning. Compared with the art of the Indians all of them are nearly mistakes.",
+      "sources": [
+        "src-fib"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "kh",
+      "label": "Oldest firmly dated zero in the family of our numerals",
+      "low": 683,
+      "high": 683,
+      "unit": "year CE",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-smi",
+      "note": "A dot on a stone in Cambodia, in the year 605 of the Shaka calendar."
+    },
+    {
+      "field": "gw",
+      "label": "The zero of Gwalior in India",
+      "low": 876,
+      "high": 876,
+      "unit": "year CE",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-ind",
+      "note": "For a long time regarded as the oldest dated one."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Hindu–Arabic numerals",
+      "language": "en",
+      "period": "Common name today"
+    },
+    {
+      "name": "शून्य shunya",
+      "language": "sa",
+      "period": "Sanskrit word for zero"
+    }
+  ],
+  "layers": [
+    "technology",
+    "civilizations"
+  ]
 }
