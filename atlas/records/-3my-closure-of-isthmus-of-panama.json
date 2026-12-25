@@ -1,12 +1,11 @@
 {
   "id": "-3my-closure-of-isthmus-of-panama",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "process",
-  "title": "Closure of the Isthmus of Panama",
-  "summary": "Between three and 2.8 million years ago, the tectonic uplift and emergence of the Isthmus of Panama severed the Central American Seaway between the Atlantic and Pacific oceans. This land bridge rerouted ocean currents to form the modern Gulf Stream, profoundly influencing global climate, while enabling the Great American Biotic Interchange of terrestrial mammals and plants between North and South America and permanently isolating marine populations.",
+  "title": "A strip of land joins the Americas",
+  "summary": "For tens of millions of years South America was a separate continent. Then volcanoes and sediment built a bridge, which was finished about 2.8 million years ago. Animals crossed it in both directions, and the sea currents changed course.",
   "when": {
     "start": {
       "year": -3000000
@@ -47,8 +46,13 @@
     },
     "uncertainty_km": 100,
     "coordinate_sources": [
-      "src-geonames-panama"
-    ]
+      "src-geonames-panama",
+      "src-nas"
+    ],
+    "historical_geography_source": "src-odea2016",
+    "paleo": {
+      "not_applicable": "In 3 million years the plates here moved less than about 100 kilometres, which the marker cannot show."
+    }
   },
   "regions": [
     "latin_america_caribbean",
@@ -67,46 +71,74 @@
   "audience_note": null,
   "related": [
     {
-      "id": "-13ka-megafaunal-extinction-in-the-americas",
-      "type": "related",
-      "because": "The megafauna involved in the late Pleistocene American extinctions descended from the interchange across the Panama isthmus."
+      "id": "-2700000-great-american-biotic-interchange",
+      "type": "caused",
+      "because": "Only over the finished land bridge could animals cross in large numbers."
     },
     {
-      "id": "1912-01-06-wegener-continental-drift-lecture",
+      "id": "-3my-global-ocean-circulation",
+      "type": "caused",
+      "because": "With the strait closed, warm salty water was forced to the north."
+    },
+    {
+      "id": "-2580ka-onset-of-northern-hemisphere-glaciation",
+      "type": "related"
+    },
+    {
+      "id": "1914-opening-of-the-panama-canal",
+      "type": "related"
+    },
+    {
+      "id": "-3my-pliocene-warm-period",
       "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 110,
     "beats": [
       {
-        "span": "c. 4 million years ago",
-        "action": "flow.arcs { from: [8, -84], to: [14, -74], labels: ['Pacific water flows through'], alt: 0.5 }",
-        "caption": "A seaway still joins the Pacific and the Atlantic. Rising crust and sediment are slowly closing it.",
-        "source": "src-nasa-panama",
+        "span": "-20000000",
+        "action": "region.fill { lat: 9.0, lon: -80.0, radius_km: 350, label: 'Open sea', alt: 0.9 }",
+        "caption": "Between the Americas lies the sea. Whales swim from one ocean into the other.",
+        "source": "src-nas",
         "consequence": false
       },
       {
-        "span": "c. 3 million years ago",
-        "action": "marker.pin { at: [9, -80], label: 'The isthmus closes' }",
-        "caption": "Between 3 and 2.8 million years ago the last gap shuts. Sea creatures on the two sides are cut off for good.",
+        "span": "-9200000",
+        "action": "sites.show { at: [9.8, -84.0, 8.4, -81.5, 8.9, -78.5], labels: ['Costa Rica', 'Volcanic islands', 'Darién'], alt: 0.45 }",
+        "caption": "Volcanoes rise from the water as islands. The deep passage closes, and only shallow water remains.",
         "source": "src-odea2016",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "c. 2.8 million years ago",
-        "action": "flow.arcs { from: [23, -85], to: [35, -73, 50, -30], labels: ['Gulf Stream', ''] }",
-        "caption": "Blocked in the west, warm water turns north and forms the Gulf Stream as we know it. The climate of the world shifts.",
-        "source": "src-nasa-panama",
-        "consequence": false
+        "span": "-4500000",
+        "action": "flow.arcs { from: [14.0, -70.0], to: [26.0, -80.0, 40.0, -50.0, 55.0, -15.0], labels: ['Florida', 'North Atlantic', 'Europe'], alt: 1.4 }",
+        "caption": "The gap narrows. More warm, salty water has to flow north out of the Caribbean.",
+        "source": "src-kar",
+        "consequence": true
       },
       {
-        "span": "c. 2.6 million years ago",
-        "action": "flow.arcs { from: [9, -80], to: [35, -100, -15, -60], labels: ['Animals go north', 'Animals go south'] }",
-        "caption": "The new bridge lets land animals and plants cross. North and South America trade species.",
+        "span": "-2800000",
+        "action": "marker.pin { at: [9.0, -80.0], label: 'The bridge is finished', alt: 0.35 }",
+        "caption": "About 2.8 million years ago land joins the two continents.",
         "source": "src-odea2016",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "-2600000",
+        "action": "flow.arcs { from: [9.0, -80.0], to: [35.0, -100.0, -34.0, -61.0], labels: ['Armadillos and sloths go north', 'Cats, dogs and horses go south'], alt: 1.6 }",
+        "caption": "Animals that never met now cross the bridge. Many southern species will not survive this.",
+        "source": "src-ucm",
+        "consequence": true
+      },
+      {
+        "span": "1914-08",
+        "action": "marker.pin { at: [9.08, -79.68], label: 'Panama Canal', alt: 0.35 }",
+        "caption": "People cut the bridge open again, for ships. The two oceans touch once more.",
+        "source": "src-nas",
         "consequence": true
       }
     ]
@@ -162,11 +194,62 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-ucm",
+      "url": "https://ucmp.berkeley.edu/tertiary/pliocene.php",
+      "title": "The Pliocene Epoch",
+      "publisher": "UC Museum of Paleontology, Berkeley",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-kar",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5215318/",
+      "title": "Pliocene oceanic seaways and global climate",
+      "publisher": "Scientific Reports (Springer Nature, via PubMed Central)",
+      "author": "Cyrus Karas, Dirk Nürnberg, et al.",
+      "date_published": "2017-01-05",
+      "accessed": "2026-11-09",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "how",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-nas",
+      "url": "https://science.nasa.gov/earth/earth-observatory/panama-isthmus-that-changed-the-world-4073/",
+      "title": "Panama: Isthmus that Changed the World",
+      "publisher": "NASA Earth Observatory",
+      "author": null,
+      "date_published": "2003-12-31",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "media",
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the timing of earlier transient shoals versus the definitive 2.8 Ma complete land bridge closure.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The width of the isthmus, the snapping shrimp, reefs on the Caribbean side and the salt carried by the trade winds are general knowledge. That South America was an island for so long is simplified: it was joined to Antarctica until about 35 million years ago. The voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-10-22T08:26:29.219Z",
   "changelog": [
     {
@@ -178,6 +261,133 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Isthmus of Panama, elevation measured by radar from the Space Shuttle Endeavour, 2000",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/4000/4073/Panama_SRTM.jpg",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/panama-isthmus-that-changed-the-world-4073/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "SRTM Team NASA/JPL/NIMA",
+      "verified": true
+    }
+  ],
+  "card": "At its narrowest point Panama is about 50 kilometres wide. Seldom has so little land changed so much: two oceans, two continents and presumably the climate of half the world.",
+  "what": "Twenty million years ago whales could swim from the Atlantic into the Pacific, between North and South America. On the sea floor one plate was pushing under another. Volcanoes arose, and some rose out of the water as islands. Currents washed sand and mud into the gaps between them.\n\nThe deep passage closed about 9 million years ago. In shallow water the seas remained connected for a long time. Snails and sea urchins on both sides still had young with one another until about 3.2 million years ago. By about 2.8 million years ago the bridge was finished.\n\nSouth America had been separated for a very long time. Strange animals lived there: sloths as large as elephants, armadillos like small cars, and big birds that hunted. Now cats, dogs, bears, horses and the ancestors of the llama came from the north. Opossums, armadillos and porcupines moved the other way.\n\nMany of the southern animals did not survive the encounter for long.",
+  "how": "How does one date a bridge? One looks at what it separates and at what it joins. In the sea on both sides the same species lived at first. When the water was cut off, they developed apart. The differences in their genes show since when. On land it is the reverse: suddenly there are bones of northern animals in the south. All these clocks point to about 3 million years.\n\nSome geologists disagree. They found grains of rock from Panama in South America that are 13 to 15 million years old, and concluded that there was land much earlier. Others reply that single islands and short bridges would explain that as well.\n\nFor the sea the wall had a great effect. In the Caribbean the sun evaporates much water, and the trade winds carry it over the isthmus to the Pacific. The salt stays behind. The Atlantic became saltier and heavier, and more warm water flowed north, as the Gulf Stream.",
+  "why_it_matters": "The strip of land made one sea into two. On the Caribbean side the water became clear and poor in food, ideal for coral reefs. The Pacific side stayed cool, green and full of fish.\n\nIt gave northern Europe a warmer sea. Some researchers think it also brought the snow for the ice sheets of the north. Models do not agree on this.\n\nIt joined two worlds of animals. Llamas and jaguars in South America came from the north. And at some point people walked over the same bridge.\n\nIn 1914 they cut it open again. Since then ships have used the Panama Canal to save themselves the long way around the south of the continent.\n\nWhat if the gap had stayed open? Ships would have had a free passage, and Magellan would have been unnecessary. The Caribbean would have fewer reefs. The large hunting birds and giant sloths of the south might have lived until humans came by raft, and nobody can say how that meeting would have gone.",
+  "who": [
+    {
+      "name": "Aaron O’Dea",
+      "role": "palaeontologist in Panama who weighed all the evidence",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Giant sloths",
+      "role": "moved from south to north",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Cats, horses and llamas",
+      "role": "moved from north to south",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A biologist on the beach of Panama",
+      "account": "The snapping shrimp here and over there look like twins. Put them together and they snap at each other.",
+      "sources": [
+        "src-odea2016"
+      ]
+    },
+    {
+      "holder": "A geologist who sees it differently",
+      "account": "I have a grain of sand in my hand that crossed far too early. Explain that to me.",
+      "sources": [
+        "src-odea2016"
+      ]
+    },
+    {
+      "holder": "A ship’s captain waiting for the canal",
+      "account": "Three million years ago I would not have had to pay.",
+      "sources": [
+        "src-nas"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "dat",
+      "label": "Completion of the bridge",
+      "low": 2800000,
+      "high": 2800000,
+      "unit": "years ago",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-odea2016",
+      "note": "Short floods possible until about 2.45 million years ago."
+    },
+    {
+      "field": "dee",
+      "label": "Closing of the deep passages",
+      "low": 9200000,
+      "high": 9200000,
+      "unit": "years ago",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-odea2016",
+      "note": "About."
+    },
+    {
+      "field": "gen",
+      "label": "Last exchange of genes between sea animals of both sides",
+      "low": 3200000,
+      "high": 3200000,
+      "unit": "years ago",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-odea2016",
+      "note": "In shallow water."
+    },
+    {
+      "field": "cri",
+      "label": "Time when the narrowed strait changed the currents",
+      "low": 4000000,
+      "high": 4800000,
+      "unit": "years ago",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-kar",
+      "note": "Before the final closing."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Closure of the Central American Seaway",
+      "language": "en",
+      "period": "Scientific name"
+    }
+  ],
+  "layers": [
+    "earth",
+    "climate",
+    "life"
   ]
 }
