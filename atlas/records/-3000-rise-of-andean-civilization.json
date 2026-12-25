@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "-3000-rise-of-andean-civilization",
   "kind": "process",
-  "title": "Rise of Andean civilization",
-  "summary": "In the Initial Formative period, from 3000 to 1800 BCE, the Sacred City of Caral and 24 other centres with monumental architecture rose in coastal Peru. Researchers there call this the earliest civilization of the Americas. Its settlements had public buildings and sunken circular plazas. Scholars debate how far it rested on rich coastal fisheries, with farming added later.",
+  "title": "The first cities of Peru",
+  "summary": "While the pyramids were rising in Egypt, people on the coast of Peru were building pyramids too. They knew neither pottery nor writing nor the wheel, and they traded cotton for fish. In the Supe valley stood the oldest cities of the Americas.",
   "when": {
     "start": {
       "year": -2999
@@ -18,7 +17,7 @@
     },
     "precision": "century",
     "uncertainty": {
-      "note": "Scientific Reports (Huamán et al. 2023) dates the Initial Formative / Caral urban complex to 3000–1800 BCE; Encyclopedia.com dates the Late Archaic Caral civilization to 3000–2000 BCE."
+      "note": "Radiocarbon dates at Caral itself run from about 2860 to 1970 BCE. The region is usually dated 3000 to 1800 BCE."
     },
     "as_recorded": [
       {
@@ -45,8 +44,10 @@
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-wd-caral"
-    ]
+      "src-wd-caral",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-une"
   },
   "regions": [
     "latin_america_caribbean"
@@ -64,14 +65,29 @@
   "audience_note": null,
   "related": [
     {
+      "id": "-5000-domestication-of-cotton",
+      "type": "caused_by",
+      "because": "Cotton for fishing nets was the most important good in the exchange with the coast."
+    },
+    {
       "id": "place-caral",
-      "type": "same_place",
-      "because": "The Sacred City of Caral in the Supe Valley serves as the type site and primary urban center of early Andean civilization."
+      "type": "related"
     },
     {
       "id": "-6000-andean-potato-domestication",
-      "type": "related",
-      "because": "Earlier agricultural domestications in the Andes provided the dietary foundation for subsequent sedentary population growth."
+      "type": "related"
+    },
+    {
+      "id": "place-chavin-de-huantar",
+      "type": "related"
+    },
+    {
+      "id": "1450-inca-khipu",
+      "type": "related"
+    },
+    {
+      "id": "-2588-construction-of-the-great-pyramid",
+      "type": "related"
     }
   ],
   "sources": [
@@ -122,9 +138,89 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-smi",
+      "url": "https://www.smithsonianmag.com/history/first-city-in-the-new-world-66643778/",
+      "title": "First City in the New World?",
+      "publisher": "Smithsonian Magazine",
+      "author": null,
+      "date_published": "2002",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-une",
+      "url": "https://whc.unesco.org/en/list/1269/",
+      "title": "Sacred City of Caral-Supe",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-his",
+      "url": "https://www.history.com/articles/caral-peru-norte-chico-oldest-civilization-western-hemisphere",
+      "title": "Caral, Peru: oldest civilization in the Western Hemisphere",
+      "publisher": "History.com",
+      "author": "Ratha Tep",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/peru/huacho",
+      "title": "Huacho coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-cup",
+      "url": "https://www.metmuseum.org/art/collection/search/309519",
+      "title": "Stirrup-spout bottle with feline and snake",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The claim of earliest civilization comes partly from the team working at Caral. The pin marks Caral. Later Andean states have their own records.",
+  "reviewer_note": "Whether Caral was peaceful, and how much the maritime economy explains, is debated. The absence of pottery before about 1800 BCE and the later chain from Chavín to the Incas are general knowledge. The image shows a later work from the Andes because no free photograph of Caral with a suitable licence was found. The counterfactual is a judgement.",
   "published_at": "2026-11-05T00:04:33.011Z",
   "changelog": [
     {
@@ -136,42 +232,207 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 135,
     "beats": [
       {
-        "span": "3000 BCE",
-        "action": "marker.pin { at: [-10.8936, -77.5203], label: 'Caral' }",
-        "caption": "In a dry valley on the coast of Peru people begin to raise public buildings and sunken round plazas.",
-        "source": "src-encyclopedia-caral",
+        "span": "-3000",
+        "action": "sites.show { at: [-10.89, -77.52, -10.72, -77.75], labels: ['Supe valley', 'Pativilca valley'], alt: 0.1 }",
+        "caption": "In the middle of the desert small rivers reach the Pacific. In their valleys the first towns of the Americas grow.",
+        "source": "src-une",
+        "consequence": true
+      },
+      {
+        "span": "-2800",
+        "action": "flow.arcs { from: [-10.815, -77.74], to: [-10.89, -77.52], labels: ['Dried fish for Caral'], alt: 0.1 }",
+        "caption": "Fishermen bring anchovies inland. In return they receive cotton, from which they knot their nets.",
+        "source": "src-smi",
+        "consequence": true
+      },
+      {
+        "span": "-2627",
+        "action": "marker.pin { at: [-10.8936, -77.5203], label: 'Pirámide Mayor' }",
+        "caption": "Workers haul reed bags full of stones up the slope. Bag by bag the largest pyramid of Caral grows.",
+        "source": "src-smi",
+        "consequence": true
+      },
+      {
+        "span": "-2560",
+        "action": "sites.show { at: [-10.89, -77.52, 29.98, 31.13], labels: ['Caral', 'Giza'], alt: 2.3 }",
+        "caption": "At the same time the Great Pyramid is rising in Egypt. Neither people knows that the other exists.",
+        "source": "src-smi",
         "consequence": false
       },
       {
-        "span": "2500 BCE",
-        "action": "region.fill { lat: -10.9, lon: -77.6, radius_km: 110, label: '25 centres' }",
-        "caption": "Caral is one of 25 centres with monumental buildings. Researchers there call it the earliest civilization of the Americas.",
-        "source": "src-scirep-caral",
+        "span": "-2400",
+        "action": "flow.arcs { from: [-10.89, -77.52], to: [-9.3, -76.0, -10.1, -76.5, -4.0, -80.8], labels: ['Rainforest', 'High Andes', 'Northern coast'], alt: 0.6 }",
+        "caption": "Snails, dyes and coca reach the city from afar. Caral links the sea, the mountains and the forest.",
+        "source": "src-smi",
+        "consequence": true
+      },
+      {
+        "span": "-2200",
+        "action": "marker.pin { at: [-10.895, -77.519], label: 'The sunken court' }",
+        "caption": "Music sounds in the round court. Thirty-two flutes of pelican and condor bone are later found there.",
+        "source": "src-smi",
         "consequence": false
       },
       {
-        "span": "2000 BCE",
-        "action": "flow.arcs { from: [-11.05, -77.75], to: [-10.8936, -77.5203], labels: ['Fish from the coast'], alt: 0.12 }",
-        "caption": "How did they live? Scholars debate how much rested on rich sea fishing, with farming added later.",
-        "source": "src-scirep-caral",
-        "consequence": false
+        "span": "-1800",
+        "action": "pulse { lat: -10.89, lon: -77.52, radius_km: 60, label: 'Abandoned' }",
+        "caption": "People cover some of the buildings with earth and leave. The reason is unknown to this day.",
+        "source": "src-his",
+        "consequence": true
       },
       {
-        "span": "1800 BCE",
-        "action": "pulse { lat: -10.8936, lon: -77.5203, radius_km: 150, label: 'The era ends' }",
-        "caption": "The Initial Formative period closes around 1800 BCE.",
-        "source": "src-scirep-caral",
+        "span": "-0900",
+        "action": "sites.show { at: [-9.594, -77.178, -8.13, -78.99, -13.52, -71.97], labels: ['Chavín', 'Later Moche', 'Later Cusco'], alt: 0.6 }",
+        "caption": "The idea lives on. In Chavín a new temple draws pilgrims, and one day the Incas will follow.",
+        "source": "src-cup",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2001-04",
+        "action": "marker.pin { at: [-10.8936, -77.5203], label: 'Older than thought' }",
+        "caption": "Researchers date the reed bags. Caral turns out to be a good 4,600 years old, and the history of America gains an age.",
+        "source": "src-smi",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Bottle with a jaguar and a snake, Cupisnique culture, northern Peru, 1200–800 BCE",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/309519/2082896/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/309519",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art",
+      "verified": true
+    }
+  ],
+  "card": "No pots, no writing, no wheel, no walls. And yet six pyramids and an arena for concerts with flutes of condor bone. In Peru a civilisation began that breaks almost every rule in the textbook.",
+  "what": "The coast of Peru is one of the driest deserts on Earth. But rivers from the Andes cut green strips through it. In one of these valleys, that of the Supe, a dozen and a half settlements with monuments grew up from about 3000 BCE.\n\nThe best known is Caral, 26 kilometres from the sea. Six large pyramids of stone and earth stand there around squares and round sunken courts. In one of them excavators found 32 flutes made of pelican and condor bones.\n\nPeople lived on squash, beans, sweet potatoes and above all on fish. Maize was known but hardly mattered. Pottery did not exist yet. The powerful lived on top of the mounds, craftsmen at their foot and workers on the edge of the city. A bundle of knotted cords was also found, perhaps an ancestor of the Inca khipu.\n\nAfter about a thousand years, between 1900 and 1600 BCE, Caral was abandoned. People carefully covered some of the buildings with earth. Nobody knows why they left.",
+  "how": "How does a city arise in a desert? The archaeologist Ruth Shady, who has dug there since the 1990s, gives a surprising answer: through nets.\n\nThe sea off Peru is full of anchovies. To catch them in quantity, fishermen needed nets, and for nets they needed cotton. That grew inland on watered fields. So farmers and fishermen exchanged cotton for dried fish. Whoever organised the exchange became powerful.\n\nBuilding was a shared task. Workers filled bags woven from reeds with stones, carried them up and laid them bag and all into the walls. Because reeds can be dated, these bags revealed how old the city is.\n\nGoods came from far away: snails from the coast, fruits from the rainforest, coca from the mountains. So far no walls and hardly any weapons have been found at Caral. Perhaps faith and trade held people together more than fear did. But that remains an assumption.",
+  "why_it_matters": "Caral shows that people invented cities several times, independently of one another. Nobody in Peru knew anything of Egypt or Sumer. Even so they built pyramids. A pyramid is simply the shape that a high pile of stones takes if it is not to fall down.\n\nIt also shows what one can do without. Elsewhere grain, pottery and writing are regarded as steps towards a city. In Peru fish and cotton were enough to begin with.\n\nMuch of what later marked the Andes is already there: temples, trade between coast, mountains and forest, cords as memory. The line runs on through Chavín, Moche and Wari to the Incas, over more than 4,000 years.\n\nWhat if the cold current off Peru had not brought so many fish? Then the people of the coast would probably have had to wait until maize gave good harvests. The first cities of the Andes might have appeared a thousand years later, and perhaps higher up, where potatoes grew.",
+  "who": [
+    {
+      "name": "The builders of Caral",
+      "role": "farmers and craftsmen; no names have come down to us",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The fishermen of Áspero",
+      "role": "supplied anchovies from the coast",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ruth Shady",
+      "role": "Peruvian archaeologist who made Caral known",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A fisherman on the coast",
+      "account": "They have the cotton, we have the fish. Without their nets my boat stays empty.",
+      "sources": [
+        "src-smi"
+      ]
+    },
+    {
+      "holder": "Ruth Shady, in essence",
+      "account": "This city was not built by conquerors. Exchange made it great.",
+      "sources": [
+        "src-his"
+      ]
+    },
+    {
+      "holder": "A sceptical colleague",
+      "account": "No walls found does not mean no quarrels. We have dug up only a small part.",
+      "sources": [
+        "src-his"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "pyr",
+      "label": "Large pyramids at Caral",
+      "low": 6,
+      "high": 6,
+      "unit": "pyramids",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-une",
+      "note": "Four of them stand in the central zone."
+    },
+    {
+      "field": "set",
+      "label": "Settlements of the same period in the area",
+      "low": 18,
+      "high": 18,
+      "unit": "settlements",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-une",
+      "note": "Including Caral."
+    },
+    {
+      "field": "flu",
+      "label": "Flutes of pelican and condor bone found together",
+      "low": 32,
+      "high": 32,
+      "unit": "flutes",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-smi",
+      "note": "Found in the sunken court of the amphitheatre."
+    },
+    {
+      "field": "dat",
+      "label": "Radiocarbon dates of the occupation of Caral",
+      "low": 1970,
+      "high": 2860,
+      "unit": "BCE",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-scirep-caral",
+      "note": "Calibrated dates."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Caral-Supe civilization",
+      "language": "en",
+      "period": "After the main site"
+    },
+    {
+      "name": "Norte Chico civilization",
+      "language": "en",
+      "period": "After the region"
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ]
 }

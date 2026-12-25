@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 3,
+  "status": "draft",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "-1500-rise-of-mesoamerican-civilization",
   "kind": "process",
-  "title": "Rise of Mesoamerican civilization",
-  "summary": "The Olmec of Mexico's Gulf lowlands were one of the earliest complex societies of ancient Mesoamerica. San Lorenzo, occupied from about 1500 BCE, flourished between 1200 and 850 BCE and left 129 stone monuments, including ten colossal heads. Olmec influence and trade spread from 1200 BCE as far south as present-day Nicaragua. Scholars still debate whether the Olmec were a mother culture for later Mesoamerica.",
+  "title": "The rise of Mesoamerica",
+  "summary": "On the swampy Gulf of Mexico people heaped up a hill and carved giant heads from basalt. The Olmec founded no empire. Yet much of what the Maya and Aztecs later believed and did is found with them for the first time.",
   "when": {
     "start": {
       "year": -1500
@@ -18,7 +17,7 @@
     },
     "precision": "century",
     "uncertainty": {
-      "note": "Encyclopedia.com dates initial occupation at the premier Early Formative capital of San Lorenzo to about 1500 BCE with peak prosperity 1200–850 BCE; World History Encyclopedia dates the Olmec civilization from c. 1200 BCE to c. 400 BCE."
+      "note": "San Lorenzo was settled from about 1500 BCE or earlier. The Olmec period is usually counted from about 1200 to 400 BCE."
     },
     "as_recorded": [
       {
@@ -45,8 +44,10 @@
     },
     "uncertainty_km": 500,
     "coordinate_sources": [
-      "src-wd-sanlorenzo"
-    ]
+      "src-wd-sanlorenzo",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-encyclopedia-sanlorenzo"
   },
   "regions": [
     "latin_america_caribbean"
@@ -61,17 +62,33 @@
     "justification": "The Early Formative emergence of Olmec monumental architecture, elite governance, and ritual cosmology created the cultural template for all later Mesoamerican civilizations."
   },
   "confidence": "contested",
-  "audience_note": null,
+  "audience_note": "Mentions human sacrifice in passing.",
   "related": [
     {
+      "id": "-6750-maize-domestication-central-balsas",
+      "type": "caused_by",
+      "because": "Maize fed the larger villages from which the first centres arose."
+    },
+    {
+      "id": "0250-classic-maya-period",
+      "type": "caused",
+      "because": "The Maya took over the ballgame, the maize god and much of the image of kings."
+    },
+    {
       "id": "-1200-olmec-san-lorenzo",
-      "type": "has_part",
-      "because": "San Lorenzo served as the premier Early Formative capital and ceremonial center during the rise of Mesoamerican civilization."
+      "type": "related"
+    },
+    {
+      "id": "-1199-olmec-civilization",
+      "type": "related"
     },
     {
       "id": "-1649-mesoamerican-ballgame-origins",
-      "type": "related",
-      "because": "Early ballcourt construction at Paso de la Amada reflects the emergence of public ceremonial architecture during the Formative period."
+      "type": "related"
+    },
+    {
+      "id": "-3000-rise-of-andean-civilization",
+      "type": "related"
     }
   ],
   "sources": [
@@ -122,19 +139,116 @@
       ]
     },
     {
-      "id": "src-doaks-olmec",
-      "url": "https://www.doaks.org/resources/olmec-art/introduction",
-      "title": "Introduction: The Origin and Development of Olmec Research",
-      "publisher": "Dumbarton Oaks Research Library and Collection",
-      "author": "Dumbarton Oaks",
-      "date_published": "n.d.",
-      "accessed": "2026-11-04",
-      "class": "museum",
+      "id": "src-mao",
+      "url": "https://www.metmuseum.org/essays/olmec-art",
+      "title": "Olmec Art",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
       "opened": true,
-      "supports": "Olmec among the earliest complex societies of Mesoamerica; debate over a mother culture"
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-cac",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3102397",
+      "title": "Cacao use and the San Lorenzo Olmec",
+      "publisher": "PNAS",
+      "author": "Terry Powis et al.",
+      "date_published": "2011",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cas",
+      "url": "https://www.scientificamerican.com/article/stone-etchings-represent/",
+      "title": "Stone Etchings Represent Earliest New World Writing",
+      "publisher": "Scientific American",
+      "author": null,
+      "date_published": "2006",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-hel",
+      "url": "https://www.metmuseum.org/art/collection/search/313327",
+      "title": "Seated hollow figure with helmet",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-fac",
+      "url": "https://www.metmuseum.org/art/collection/search/310279",
+      "title": "Face",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ulm",
+      "url": "https://www.history.co.uk/articles/the-mesoamerican-ballgame-ancient-sport",
+      "title": "The Mesoamerican ballgame: an ancient sport",
+      "publisher": "Sky HISTORY",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/mexico/minatitlan",
+      "title": "Minatitlán coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Whether the Olmec led or were one of several peer societies is contested. The pin marks San Lorenzo, and other early centres existed.",
+  "reviewer_note": "Whether the Olmec were a “mother culture” is debated. The explanation through river banks is one of several. The researcher in Oaxaca is composed and stands for the “sister culture” view. The counterfactual is a judgement.",
   "published_at": "2026-11-05T00:04:32.372Z",
   "changelog": [
     {
@@ -146,42 +260,232 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 145,
     "beats": [
       {
-        "span": "1500 BCE",
+        "span": "-1650",
+        "action": "sites.show { at: [17.73, -94.8, 14.877, -92.491], labels: ['El Manatí: rubber balls', 'Paso de la Amada: ball court'], alt: 0.4 }",
+        "caption": "At a spring near the Gulf people offer rubber balls. On the Pacific the oldest known ball court is built.",
+        "source": "src-mao",
+        "consequence": true
+      },
+      {
+        "span": "-1500",
         "action": "marker.pin { at: [17.7333, -94.8], label: 'San Lorenzo' }",
-        "caption": "On the hot lowlands of the Gulf of Mexico the Olmec settle at San Lorenzo.",
+        "caption": "On a rise above the river a village grows. Basket by basket its people turn the hill into a plateau.",
         "source": "src-encyclopedia-sanlorenzo",
+        "consequence": true
+      },
+      {
+        "span": "-1400",
+        "action": "pulse { lat: 17.7333, lon: -94.8, radius_km: 60, label: 'Bowls of cacao' }",
+        "caption": "They drink cacao from fine bowls. Traces of it still cling to the shards today.",
+        "source": "src-cac",
         "consequence": false
       },
       {
-        "span": "1100 BCE",
-        "action": "numbers.counter { value: 129, unit: 'stone monuments at San Lorenzo', lat: 17.7333, lon: -94.8 }",
-        "caption": "The town flourishes from about 1200 to 850 BCE. Among its monuments are ten colossal stone heads.",
-        "source": "src-encyclopedia-sanlorenzo",
-        "consequence": false
-      },
-      {
-        "span": "1000 BCE",
-        "action": "flow.arcs { from: [17.7333, -94.8], to: [12.5, -86], labels: ['as far as Nicaragua'] }",
-        "caption": "Olmec goods and ideas travel far to the south.",
+        "span": "-1200",
+        "action": "route.draw { points: [18.45, -95.05, 18.1, -95.4, 17.95, -94.95, 17.733, -94.8], labels: ['Tuxtla mountains', 'By raft', 'Swamps', 'San Lorenzo'], alt: 0.13 }",
+        "caption": "Blocks of basalt weighing tonnes are dragged from the mountains and moved by water. They become the faces of rulers.",
         "source": "src-whe-olmec",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "-0399",
-        "action": "region.fill { lat: 17.5, lon: -94.5, radius_km: 900, label: 'Mother or sister?' }",
-        "caption": "Was this the mother of all later cultures in the region, or one of several sisters? Scholars still debate it.",
-        "source": "src-doaks-olmec",
+        "span": "-1100",
+        "action": "marker.pin { at: [17.7333, -94.8], label: 'Helmets and ballplayers' }",
+        "caption": "Figures wear helmets like the giant heads. Perhaps they show ballplayers, perhaps warriors.",
+        "source": "src-hel",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "-1000",
+        "action": "flow.arcs { from: [17.733, -94.8], to: [17.06, -96.73, 19.2, -98.9, 14.88, -92.49, 13.7, -89.2, 12.1, -86.3], labels: ['Oaxaca', 'Valley of Mexico', 'Pacific coast', 'El Salvador', 'Nicaragua'], alt: 0.75 }",
+        "caption": "Jade, obsidian and mirrors travel far, and with them pictures of jaguars and maize gods.",
+        "source": "src-whe-olmec",
+        "consequence": true
+      },
+      {
+        "span": "-0900",
+        "action": "flow.arcs { from: [17.733, -94.8], to: [18.103, -94.04], labels: ['La Venta'], alt: 0.15 }",
+        "caption": "San Lorenzo falls, and its monuments are broken and buried. La Venta becomes the new centre.",
+        "source": "src-whe-olmec",
+        "consequence": true
+      },
+      {
+        "span": "-0890",
+        "action": "marker.pin { at: [17.85, -94.75], label: 'Cascajal' }",
+        "caption": "Someone scratches 62 signs into a block of stone. It may be the oldest writing in the Americas.",
+        "source": "src-cas",
+        "consequence": true
+      },
+      {
+        "span": "-0600",
+        "action": "marker.pin { at: [18.103, -94.04], label: 'La Venta' }",
+        "caption": "Carvers shape hard stone into faces with drooping mouths. Such pieces will still be treasured by the Aztecs.",
+        "source": "src-fac",
+        "consequence": true,
+        "media": 1
+      },
+      {
+        "span": "-0400",
+        "action": "sites.show { at: [17.222, -89.624, 17.044, -96.768, 19.69, -98.84], labels: ['Maya', 'Zapotecs', 'Later Teotihuacan'], alt: 0.7 }",
+        "caption": "La Venta is deserted. Others carry on with ballgame, pyramids and maize gods for almost two thousand years.",
+        "source": "src-mao",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Seated hollow figure with a helmet, Olmec, 1200–800 BCE",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/313327/682955/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/313327",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Olmec face, 900–400 BCE",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/310279/2165177/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/310279",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art",
+      "verified": true
+    }
+  ],
+  "card": "Eight tonnes of stone, 80 kilometres of swamp, no wheel and no draught animal. Someone wanted this head very badly. It wears a helmet and looks as if it knew an answer that we do not.",
+  "what": "From about 1500 BCE a village on a rise above the Coatzacoalcos river grew into the first large centre of Mesoamerica. Today it is called San Lorenzo. Its people reshaped the whole hill by hand into a plateau with terraces.\n\nAt its height, between 1200 and 850 BCE, 129 stone monuments stood there, among them ten colossal heads. They are probably portraits of rulers. Each one is different. The largest are almost three metres high.\n\nPeople drank cacao there and offered rubber balls to a spring in nearby El Manatí. They traded jade, obsidian and polished mirrors as far as Central America. We call them Olmec, an Aztec word for “rubber people”. What they called themselves nobody knows.\n\nAround 900 BCE many of the monuments in San Lorenzo were damaged and buried. La Venta became the new centre, with a pyramid of earth. After 400 BCE it too was deserted.",
+  "how": "It began with maize. On the riverbanks the floods left fresh mud every year. Whoever owned these strips could harvest several times and had something to give away. Those who gave became leaders. Those who took owed them something.\n\nThe heads show what such leaders were capable of. The basalt came from the Tuxtla mountains. Hundreds of people must have dragged the blocks to the water and moved them on by raft. There were no wheels and no oxen, only ropes, rollers and patience. A ruler who could demand that no longer needed to explain his power.\n\nReligion helped. Many figures show beings that are half human and half jaguar, and also a maize god. Whoever stood between people and gods was in charge of rain and harvest.\n\nThese ideas spread with the trade, not by conquest. In Oaxaca, in the valley of Mexico and on the Pacific coast people copied Olmec motifs and added their own.",
+  "why_it_matters": "Ballgame, pyramid, maize god, cacao, jade for the dead, blood for the gods: this package held together a region from Mexico to Honduras for more than 2,000 years. The Aztecs placed a mask in their main temple that was already about 2,000 years old. It was Olmec.\n\nIt is disputed whether the Olmec were the mother of all these cultures or only one sister among several. The oldest known ball court lies elsewhere, on the Pacific coast of Chiapas.\n\nOn a stone from Cascajal are 62 signs, perhaps the oldest writing in the Americas. Nobody can read it. In Mexico a form of the ballgame with the hip is still played.\n\nWhat if the river had flooded the hill at San Lorenzo for good? Neighbours in Oaxaca and on the Pacific were ready with villages, maize and ball courts. A great culture would probably have arisen there. But the gods and symbols of the Maya and Aztecs would very likely have looked different.",
+  "who": [
+    {
+      "name": "The rulers of San Lorenzo",
+      "role": "known only through their stone faces",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The people of La Venta",
+      "role": "built a pyramid of earth and buried mosaics",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The stone carvers",
+      "role": "worked basalt without metal",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ann Cyphers",
+      "role": "archaeologist who has led the digs at San Lorenzo",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A hauler of stone",
+      "account": "For weeks we pulled his face through the mud. Now he looks down on us and says nothing.",
+      "sources": [
+        "src-whe-olmec"
+      ]
+    },
+    {
+      "holder": "A ruler of San Lorenzo",
+      "account": "My father sits here in stone. Whoever comes up the river sees him first.",
+      "sources": [
+        "src-encyclopedia-sanlorenzo"
+      ]
+    },
+    {
+      "holder": "A researcher in Oaxaca",
+      "account": "Our valley did not wait for the Olmec. We gave and took at the same time.",
+      "sources": [
+        "src-ulm"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "mon",
+      "label": "Stone monuments at San Lorenzo",
+      "low": 129,
+      "high": 129,
+      "unit": "monuments",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-encyclopedia-sanlorenzo",
+      "note": "Together about 500 tonnes."
+    },
+    {
+      "field": "hea",
+      "label": "Colossal heads known",
+      "low": 17,
+      "high": 17,
+      "unit": "heads",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-whe-olmec",
+      "note": "Ten of them come from San Lorenzo."
+    },
+    {
+      "field": "wei",
+      "label": "Weight of a colossal head",
+      "low": 8,
+      "high": 8,
+      "unit": "tonnes",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-whe-olmec",
+      "note": "Some are lighter, some heavier."
+    },
+    {
+      "field": "sig",
+      "label": "Signs on the Cascajal stone",
+      "low": 62,
+      "high": 62,
+      "unit": "signs",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-cas",
+      "note": "Dated to about 900 BCE."
+    },
+    {
+      "field": "cou",
+      "label": "Possible ball courts found in Mesoamerica",
+      "low": 2300,
+      "high": 2300,
+      "unit": "courts",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-ulm",
+      "note": "“More than 2,300”."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Olmec civilization",
+      "language": "en",
+      "period": "The earliest centre"
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ]
 }
