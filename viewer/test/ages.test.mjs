@@ -35,9 +35,11 @@ test('ageAt names the age of a date', () => {
   assert.equal(ageAt(NOW).name, 'Since 1945');
 });
 test('the strip ends today and at the start of the Earth', () => {
-  assert.equal(clampT(9999), presentT());
+  // The clock moves between the two readings, so "today" is compared to within half a minute.
+  const isToday = t => assert.ok(Math.abs(t - presentT()) < 1e-6, `${t}`);
+  isToday(clampT(9999));
   assert.equal(clampT(-9e9), EARTH);
-  assert.equal(tOf(1e9), presentT());
+  isToday(tOf(1e9));
   assert.equal(tOf(-50), EARTH);
   assert.equal(presentT(new Date(Date.UTC(2025, 0, 1))), 2025);
 });
