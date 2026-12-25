@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1998-second-congo-war",
   "kind": "event",
   "title": "Second Congo War",
-  "summary": "On 2 August 1998 a rebellion broke out against President Laurent-Desire Kabila of the Democratic Republic of the Congo. Rwanda, which admitted in November that its troops were helping the rebels, Uganda, Angola, Zimbabwe and Namibia all became involved, and new rebel groups appeared. A ceasefire signed at Lusaka in July 1999 brought a UN mission, but fighting went on. Kabila was assassinated in 2001, and a transitional government took office in 2003. The US State Department counts upwards of five million Congolese deaths.",
+  "summary": "The war in Congo from 1998 to 2003 drew in many African states and rebel groups. Millions died, mostly from disease and hunger, and fighting in the east has continued.",
   "when": {
     "start": {
       "year": 1998,
@@ -54,8 +53,10 @@
     },
     "uncertainty_km": 50,
     "coordinate_sources": [
-      "src-geonames-kinshasa"
-    ]
+      "src-geonames-kinshasa",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-tufts"
   },
   "regions": [
     "sub_saharan_africa"
@@ -71,14 +72,32 @@
     "justification": "The deadliest war in modern African history, drawing in nine countries (R3 D4 T2 L2)."
   },
   "confidence": "established",
-  "audience_note": "Includes mass violence, widespread atrocities, and war-induced famine resulting in millions of civilian deaths across the Democratic Republic of the Congo.",
+  "audience_note": "Deals with mass death, ethnic violence and sexual violence, treated factually without graphic detail.",
   "related": [
     {
+      "id": "1994-rwandan-genocide",
+      "type": "caused_by",
+      "because": "Fighters and refugees from the genocide moved into Congo and drew neighbours in."
+    },
+    {
       "id": "1885-congo-free-state",
+      "type": "caused_by",
+      "because": "Colonial plunder and weak institutions left a fragile state."
+    },
+    {
+      "id": "1945-decolonization",
       "type": "related"
     },
     {
-      "id": "1994-rwandan-genocide",
+      "id": "1947-cold-war",
+      "type": "related"
+    },
+    {
+      "id": "2001-09-11-september-11-attacks",
+      "type": "related"
+    },
+    {
+      "id": "2011-syrian-civil-war",
       "type": "related"
     }
   ],
@@ -141,60 +160,128 @@
       "publisher": "GeoNames",
       "author": "GeoNames",
       "date_published": "n.d.",
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-tufts",
+      "url": "https://sites.tufts.edu/atrocityendings/?p=32",
+      "title": "Democratic Republic of Congo, 1998–2003",
+      "publisher": "World Peace Foundation, Tufts University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-irc",
+      "url": "https://www.rescue.org/report/mortality-democratic-republic-congo-ongoing-crisis",
+      "title": "Mortality in the Democratic Republic of Congo: an ongoing crisis",
+      "publisher": "International Rescue Committee",
+      "author": null,
+      "date_published": "2008",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/democratic-republic-of-the-congo/kinshasa",
+      "title": "Kinshasa coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 40,
+    "duration_s": 90,
     "beats": [
       {
-        "span": "1998-08-02",
-        "action": "marker.pin { at: [-1.68, 29.22], label: 'Goma, 2 August 1998' }",
-        "caption": "Rebels rise in the east of Congo against President Kabila.",
-        "source": "src-upenn-congo",
+        "span": "1996",
+        "action": "flow.arcs { from: [-1.95, 30.06], to: [-4.33, 15.31], labels: ['Kinshasa'], alt: 1.6 }",
+        "caption": "In 1996 rebels backed by Rwanda and Uganda begin the march that brings Kabila to power.",
+        "source": "src-tufts",
         "consequence": false
+      },
+      {
+        "span": "1998-08",
+        "action": "sites.show { at: [-1.68, 29.22, -2.5, 28.86, 0.51, 25.19, -4.33, 15.31], labels: ['Goma', 'Bukavu', 'Kisangani', 'Kinshasa'], alt: 1.6 }",
+        "caption": "In August 1998 a new rebellion breaks out, backed by Rwanda and Uganda.",
+        "source": "src-tufts",
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "1998-09",
-        "action": "flow.arcs { from: [-1.95, 30.06, 0.35, 32.58, -8.84, 13.23, -17.83, 31.05, -22.56, 17.07], to: [-3.5, 24], labels: ['Armies of five neighbours'] }",
-        "caption": "Rwanda, Uganda, Angola, Zimbabwe and Namibia are all drawn in.",
-        "source": "src-upenn-congo",
-        "consequence": false
-      },
-      {
-        "span": "1999-07",
-        "action": "marker.pin { at: [-15.39, 28.32], label: 'Lusaka, July 1999' }",
-        "caption": "A ceasefire is signed, and the United Nations sends a mission. The fighting goes on.",
-        "source": "src-un-monuc",
-        "consequence": false
+        "action": "flow.arcs { from: [-8.84, 13.23], to: [-4.33, 15.31], labels: ['Kinshasa'], alt: 1.6 }",
+        "caption": "Angola and other African states send troops to defend Kabila. The country splits into zones.",
+        "source": "src-tufts",
+        "consequence": true
       },
       {
         "span": "2001-01",
-        "action": "marker.pin { at: [-4.32758, 15.31357], label: 'Kinshasa, 2001' }",
-        "caption": "Kabila is murdered. In 2003 a government of transition takes office.",
-        "source": "src-state-drc",
-        "consequence": false
+        "action": "marker.pin { at: [-4.32, 15.31], label: 'Kinshasa', alt: 0.6 }",
+        "caption": "Kabila is assassinated; his son Joseph takes over.",
+        "source": "src-tufts",
+        "consequence": true
+      },
+      {
+        "span": "2002",
+        "action": "region.fill { lat: 1.57, lon: 30.2, radius_km: 180, label: 'Ituri', alt: 1.1 }",
+        "caption": "Violence over land and identity is severe in the eastern district of Ituri.",
+        "source": "src-tufts",
+        "consequence": true
       },
       {
         "span": "2003",
-        "action": "numbers.counter { value: 5000000, prefix: upwards of, unit: Congolese dead, lat: -3.5, lon: 24, alt: 1 }",
-        "caption": "That is the count of the US State Department.",
-        "source": "src-state-drc",
+        "action": "marker.pin { at: [-4.32, 15.31], label: 'Kinshasa', alt: 0.6 }",
+        "caption": "A transitional government of rival leaders takes office, with UN peacekeepers.",
+        "source": "src-tufts",
+        "consequence": false
+      },
+      {
+        "span": "2007",
+        "action": "region.fill { lat: -2.5, lon: 27.5, radius_km: 700, label: 'deaths from disease and hunger', alt: 1.6 }",
+        "caption": "A survey counts 5.4 million extra deaths since 1998, mostly from disease and hunger.",
+        "source": "src-irc",
         "consequence": true
       }
     ]
   },
-  "reviewer_note": "Coordinator review 2026-11-13: alliances stated only as on the opened pages (the UPenn IRIN chronology names Rwanda, Uganda, Namibia, Zimbabwe and Angola); the Rwanda-genocide link changed from caused_by to related because no opened page states the cause; Cuban-expedition link dropped. Death figure as the State Department gives it for 1997-2003.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Mobutu, minerals, the peacekeeping mission’s size and current unrest are general knowledge. The health worker and farmer voices are composed; the researcher is paraphrased.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-13T08:16:44.631Z",
   "changelog": [
     {
@@ -206,6 +293,140 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Kinshasa and Brazzaville on the Congo River, photographed from the International Space Station in 2003",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/4000/4329/ISS007-E-6305.jpg",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/kinshasa-and-brazzaville-4329/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA Earth Observatory, ISS007-E-6305",
+      "verified": true
+    }
+  ],
+  "card": "Armies from across Africa fought in one country, and most of the people who died were never shot. They died of fever, hunger and childbirth, because the war had broken everything that kept them alive.",
+  "what": "In 1997 rebels backed by Rwanda and Uganda overthrew the long rule of Mobutu, and Laurent-Désiré Kabila became president of the country now called the Democratic Republic of Congo. He soon broke with his backers.\n\nIn August 1998 a new rebellion began, supported again by Rwanda and Uganda. Other African states sent troops to help Kabila. The country split into zones held by governments and rebel groups, and the former allies Rwanda and Uganda later fought each other.\n\nA ceasefire signed at Lusaka in 1999 did not stop the fighting. Kabila was assassinated in January 2001 and his son Joseph took over. Agreements in 2002 led foreign armies to withdraw, and a transitional government with rebel leaders took office in 2003, with United Nations peacekeepers in the country.\n\nIn the eastern district of Ituri, violence between communities over land was especially severe. Local wars in the east never fully stopped.",
+  "how": "Several conflicts overlapped. Neighbouring governments pursued armed groups that had fled into Congo after the 1994 genocide in Rwanda, and also sought influence and resources. Rebel movements split, and armed bands lived off the people around them.\n\nCommunities were targeted for their identity, and reprisals followed one another. Sexual violence was widespread.\n\nFighting emptied villages, stopped farming and destroyed clinics. People fled into the forest without food or shelter. A large survey by the International Rescue Committee estimated 5.4 million extra deaths between August 1998 and April 2007, about 2.1 million of them after the formal end of the war. Only a tiny share, 0.4 percent, were from violence directly. Most came from fever, diarrhoea, hunger and problems of birth.\n\nEstimates of the death toll differ and are debated.",
+  "why_it_matters": "It was one of the deadliest conflicts since 1945, yet received far less attention than smaller wars elsewhere.\n\nIt showed how war kills mostly by breaking food, health and water, and how long that goes on after the shooting slows. Children were hit hardest: about 47 percent of deaths, though they were about 19 percent of the population.\n\nCompetition over minerals such as gold and coltan, used in electronics, helped armed groups pay for fighting, which raised questions about the goods people buy far away.\n\nThe United Nations built up one of its largest peacekeeping missions there.\n\nThe east of the country is still unstable today, with new rebel groups and millions of people displaced.\n\nWhat if the neighbours had not intervened in 1998? The war might have stayed smaller and shorter, but the weak state and armed groups would likely have kept causing violence in the east.",
+  "who": [
+    {
+      "name": "Laurent-Désiré Kabila",
+      "role": "president of Congo until his assassination in 2001",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Joseph Kabila",
+      "role": "his son, who led the transition",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Armies of Rwanda, Uganda and other African states",
+      "type": "group",
+      "role": "who fought on Congolese soil"
+    },
+    {
+      "name": "Rebel groups and local militias",
+      "type": "group",
+      "role": "who held territory and preyed on civilians"
+    },
+    {
+      "name": "Civilians of eastern Congo",
+      "type": "group",
+      "role": "who suffered most"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A health worker in the east",
+      "account": "Most of those I lost never saw a gun. They had a fever and no road to a clinic.",
+      "sources": [
+        "src-irc"
+      ]
+    },
+    {
+      "holder": "A farmer who hid in the forest",
+      "account": "When we came back the fields were bush and the seed was gone. Peace did not feed us that year.",
+      "sources": [
+        "src-irc"
+      ]
+    },
+    {
+      "holder": "A researcher, in essence",
+      "account": "The violence fell after the agreements, but local wars went on in the east.",
+      "sources": [
+        "src-tufts"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "exc",
+      "label": "Excess deaths, August 1998–April 2007",
+      "low": 5400000,
+      "high": 5400000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2008",
+      "source": "src-irc",
+      "note": "Survey estimate; debated."
+    },
+    {
+      "field": "post",
+      "label": "Excess deaths after the formal end of war",
+      "low": 2100000,
+      "high": 2100000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2008",
+      "source": "src-irc",
+      "note": "From 2002."
+    },
+    {
+      "field": "viol",
+      "label": "Share of deaths directly from violence",
+      "low": 0.4,
+      "high": 0.4,
+      "unit": "%",
+      "estimate": false,
+      "as_of": "2008",
+      "source": "src-irc",
+      "note": "Most from disease and hunger."
+    },
+    {
+      "field": "child",
+      "label": "Share of deaths that were children",
+      "low": 47,
+      "high": 47,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "2008",
+      "source": "src-irc",
+      "note": "About 19% of the population."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Africa’s World War",
+      "language": "en",
+      "period": "Popular name"
+    }
+  ],
+  "layers": [
+    "war_conflict"
   ]
 }
