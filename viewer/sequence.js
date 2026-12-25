@@ -485,7 +485,8 @@
     g.globalAlpha = 1; m.material.map.needsUpdate = true;
   }
   // a name on the globe, hidden while its place is on the far side or its box would cover a newer name
-  function tag(ctx, lat, lon, text, color = '#fff4d8') {
+  // raw: the present-day place the name belongs to, where lat and lon are the spot its plate has carried it to
+  function tag(ctx, lat, lon, text, color = '#fff4d8', raw = { lat, lng: lon }) {
     if (!text || tags.some(t => t.text === String(text) && Math.abs(t.lat - lat) + Math.abs(t.lon - lon) < 1)) return;
     const c = document.createElement('canvas'), g = c.getContext('2d'), res = 3, font = `600 ${13 * res}px Spectral, Georgia, serif`;
     g.font = font; c.width = Math.ceil(g.measureText(text).width) + 12 * res; c.height = 20 * res;
@@ -493,7 +494,7 @@
     g.strokeText(text, 6 * res, c.height / 2); g.fillStyle = color; g.fillText(text, 6 * res, c.height / 2);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false }));
     s.renderOrder = 9; s.center.set(0.5, -0.35); s.visible = false; s.raycast = () => {};
-    pinTo({ lat, lng: lon }).add(s); s.position.copy(anchor(ctx, lat, lon, 0.006));
+    pinTo(raw).add(s); s.position.copy(anchor(ctx, lat, lon, 0.006));
     tags.push({ s, beat: beatNo, lat, lon, text: String(text), w: c.width / res, h: c.height / res });
   }
   const _tp = new THREE.Vector3();
@@ -664,7 +665,7 @@
         dropOldRealms(name, params, spanYear(beats[j].span));
         if (STORY.test(name)) { if (name !== 'chart.bars') await story(ctx, id, name, params, spanYear(beats[j].span) ?? startYear, home, 0, true); if (id !== run) return; after(name, params); continue; }
         if (isPath(name, params)) { trace = trace || traceLine(ctx, wpAll, color); trace.draw(pathEnd(params)); }
-        if (params.label && located(params)) tag(ctx, raw.lat, raw.lng, params.label);
+        if (params.label && located(params)) tag(ctx, at.lat, at.lng, params.label, undefined, raw);
         if (isPath(name, params)) { /* drawn above */ }
         else if (/region|fill|area|front/.test(name)) area(ctx, at, params.radius_km || (params.radius_m ? params.radius_m / 1000 : 200), params.color ? new THREE.Color(params.color) : color, pinTo(raw))(1);
         after(name, params);
@@ -733,7 +734,7 @@
         after(name, params); return;
       }
       const raw = placeOf(i, params), at = ride(raw);
-      if (params.label && located(params)) tag(ctx, raw.lat, raw.lng, params.label);   // a beat that names its own place writes the name there
+      if (params.label && located(params)) tag(ctx, at.lat, at.lng, params.label, undefined, raw);   // a beat that names its own place writes the name there
       if (isPath(name, params)) {
         trace = trace || traceLine(ctx, wpAll, color);
         const from = trace.drawn, to = pathEnd(params);
