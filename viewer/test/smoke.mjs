@@ -222,6 +222,18 @@ async function run(name, opts, budget) {
   await at(1900);
   check((await beijing()) > then && then > 0, `Beijing grows between 1500 and 1900 (${Math.round(then)} to ${Math.round(await beijing())})`);
   check(/million|billion/.test(await page.evaluate(() => document.querySelector('.earth-row')?.textContent)) || (await soon(() => /[mb]illion people/.test(document.querySelector('.earth-row')?.textContent))), 'the list says how many people were alive');
+  // names keep their size as the globe is zoomed and turned fast: one drawn before it was sized filled the screen for a frame
+  const tallest = await page.evaluate(async () => {
+    const g = window.atlas.globe, frame = () => new Promise(requestAnimationFrame); let most = 0;
+    for (let i = 0; i < 24; i++) {
+      g.pointOfView({ lat: 20 + 25 * Math.sin(i), lng: i * 45, altitude: [2.5, 0.9, 0.35][i % 3] }, 0);
+      await frame();
+      const px = 2 / (g.renderer().domElement.clientHeight * g.camera().projectionMatrix.elements[5]);
+      g.scene().traverseVisible(o => { if (o.isSprite && !o.material.sizeAttenuation) most = Math.max(most, o.scale.y / px); });
+    }
+    return Math.round(most);
+  });
+  check(tallest > 0 && tallest < 120, `no name or pin grows large while the globe moves fast (tallest ${tallest}px)`);
   await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 45, lng: 12, altitude: 0.9 }, 0));
   await soon(async () => {   // until the dots have stood still for half a second: a phone's view eases as its sheet moves
     const { onScreen } = await import('./app/people.js'), at = onScreen.slice(0, 9).map(([c, x, y]) => `${c.name} ${Math.round(x)} ${Math.round(y)}`).join(), w = (window.__dots ||= {});
