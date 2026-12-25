@@ -1,12 +1,11 @@
 {
   "id": "-8000-spinning-and-weaving",
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "kind": "process",
-  "title": "The invention of spinning and weaving",
-  "summary": "Spinning twists fibres into continuous yarn; weaving interlaces yarn into cloth. More than a hundred perforated pebbles from the 12,000-year-old Natufian village of Nahal Ein-Gev II in Israel are interpreted as spindle whorls, flywheels for spinning fibres, among the earliest rotational tools. Woven textiles from Catalhoyuk in Anatolia, a town occupied between 7400 and 6200 BCE, are among the earliest known in the Near East and Europe; new analysis shows they were made from local oak bast rather than flax, so tree fibres mattered more than once thought.",
+  "title": "Spinning and weaving",
+  "summary": "Fibres that tear between two fingers become strong when they are twisted. From twist came thread, from thread cloth. For thousands of years this work filled the days of women. In the end it set off the Industrial Revolution.",
   "when": {
     "start": {
       "year": -10000
@@ -20,7 +19,7 @@
       "start_plus_years": 1000,
       "end_minus_years": 500,
       "end_plus_years": 500,
-      "note": "Earliest rotary spinning apparatus attested by perforated pebble spindle whorls at Nahal Ein Gev II (c. 12,000 BP / 10,000 BCE); earliest widely documented woven bast textiles preserved at Neolithic Çatalhöyük (occupation c. 7400–6200 BCE)."
+      "note": "Twisted cords are much older than the first spindles. The oldest probable spindle whorls are about 12,000 years old, the oldest surviving woven cloth 8,500 to 8,700."
     },
     "as_recorded": [
       {
@@ -52,8 +51,10 @@
     },
     "uncertainty_km": 500,
     "coordinate_sources": [
-      "src-unesco-catalhoyuk"
-    ]
+      "src-unesco-catalhoyuk",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-unesco-catalhoyuk"
   },
   "regions": [
     "western_asia"
@@ -71,47 +72,82 @@
   "audience_note": null,
   "related": [
     {
-      "id": "place-catalhoyuk",
-      "type": "same_place"
+      "id": "1760-industrial-revolution",
+      "type": "caused",
+      "because": "Machines for spinning cotton were the start of the factory age."
     },
     {
-      "id": "-10000-neolithic-revolution",
-      "type": "related"
+      "id": "-3500-invention-of-the-sail",
+      "type": "caused",
+      "because": "Without woven cloth there would have been no sail."
     },
     {
       "id": "-12000-natufian-culture",
-      "type": "contemporary"
+      "type": "related"
+    },
+    {
+      "id": "place-catalhoyuk",
+      "type": "related"
+    },
+    {
+      "id": "-5000-domestication-of-cotton",
+      "type": "related"
+    },
+    {
+      "id": "-2700-sericulture-and-silk",
+      "type": "related"
     },
     {
       "id": "-40000-sewn-clothing-and-eyed-needle",
-      "type": "related",
-      "because": "Sewing and fitted clothing preceded woven cloth; both are textile technologies."
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 110,
     "beats": [
       {
-        "span": "-9999",
-        "action": "marker.pin { at: [32.78, 35.65], label: 'Nahal Ein Gev II' }",
-        "caption": "By the Sea of Galilee villagers drill holes through more than a hundred pebbles. They seem to be spindle whorls, which spin fibre into thread.",
+        "span": "-10000",
+        "action": "marker.pin { at: [32.78, 35.64], label: 'Nahal Ein Gev II', alt: 0.3 }",
+        "caption": "Someone sticks a pebble with a hole on a stick and lets it spin. Loose fibres turn into a firm thread.",
         "source": "src-plos-whorls",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "6500 BCE",
-        "action": "marker.pin { at: [37.666667, 32.828056], label: 'Çatalhöyük' }",
-        "caption": "In the crowded town of Çatalhöyük people weave cloth. Scraps of it survive, among the oldest known.",
-        "source": "src-unesco-catalhoyuk",
-        "consequence": false
+        "span": "-6600",
+        "action": "marker.pin { at: [37.6667, 32.8281], label: 'Çatalhöyük', alt: 0.3 }",
+        "caption": "In a town of mud houses people wrap a child in cloth before the burial. It is woven from the bast of oak trees.",
+        "source": "src-phy",
+        "consequence": true
       },
       {
-        "span": "6200 BCE",
-        "action": "pulse { lat: 37.666667, lon: 32.828056, radius_km: 250, label: 'Oak, not flax' }",
-        "caption": "Its threads turn out to be bast from local oak trees. Tree fibre came before flax here.",
-        "source": "src-cambridge-catalhoyuk",
+        "span": "-5000",
+        "action": "sites.show { at: [29.21, 67.67, 30.0, 31.2, 33.0, 44.4, 30.8, 120.1], labels: ['Cotton', 'Flax', 'Wool', 'Silk'], alt: 1.4 }",
+        "caption": "Each region finds its own fibre: cotton near the Indus, flax on the Nile, later wool in Mesopotamia and silk in China.",
+        "source": "src-har",
+        "consequence": true
+      },
+      {
+        "span": "-0540",
+        "action": "marker.pin { at: [37.98, 23.73], label: 'Athens' }",
+        "caption": "A painter shows on an oil flask what fills the days of women: weighing wool, spinning, weaving, folding.",
+        "source": "src-lek",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1764",
+        "action": "marker.pin { at: [53.75, -2.48], label: 'Lancashire', alt: 0.3 }",
+        "caption": "James Hargreaves builds a machine that spins eight threads at once. Soon neighbours smash it, fearing for their work.",
+        "source": "src-tex",
+        "consequence": true
+      },
+      {
+        "span": "1788",
+        "action": "chart.bars { labels: ['Spinning wheel', 'First jenny', 'Later jenny', 'Mule'], values: [1, 8, 120, 1320], unit: 'threads', lat: 53.5, lon: -2.3, alt: 0.5 }",
+        "caption": "One machine, ever more threads. Ten thousand years of handwork come to an end within a single lifetime.",
+        "source": "src-tex",
         "consequence": true
       }
     ]
@@ -168,11 +204,90 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-phy",
+      "url": "https://phys.org/news/2021-11-unearthed-textiles-stone-age-settlement.html",
+      "title": "Unearthed textiles from Stone Age settlement reveals history of clothes making",
+      "publisher": "Phys.org / NTNU",
+      "author": null,
+      "date_published": "2021-11",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-lek",
+      "url": "https://www.metmuseum.org/art/collection/search/253348",
+      "title": "Terracotta lekythos: women making woolen cloth",
+      "publisher": "The Metropolitan Museum of Art",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tex",
+      "url": "https://www.worldhistory.org/article/2183/the-textile-industry-in-the-british-industrial-rev/",
+      "title": "The Textile Industry in the British Industrial Revolution",
+      "publisher": "World History Encyclopedia",
+      "author": "Mark Cartwright",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/turkey/konya",
+      "title": "Konya coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-har",
+      "url": "https://www.harappa.com/content/first-evidence-cotton-neolithic-mehrgarh-pakistan",
+      "title": "First Evidence of Cotton at Neolithic Mehrgarh, Pakistan",
+      "publisher": "Harappa.com",
+      "author": "Christophe Moulherat, Margareta Tengberg, Jérôme-François Haquet, Benoît Mille",
+      "date_published": "2002",
+      "accessed": "2026-11-08",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: relaunched with the scope widened to spinning and weaving as a technology. Thin: the opened pages cover the Natufian whorls (Yashuv and Grosman 2024) and Catalhoyuk textiles (Antiquity 2021); earlier cordage is not covered. Insulation and lashing claims dropped. UNESCO gives N37 40 0 E32 49 41 for Catalhoyuk.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "That the pebbles are spindle whorls is likely but not proven. The ratio of spinners to weavers, the word origins, the smashing of jennies, Indian hand spinners and today’s clothing industry are general knowledge. The voices are composed or summarised. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-13T16:00:20.780Z",
   "changelog": [
     {
@@ -189,6 +304,138 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Women spinning, weighing wool and weaving on an upright loom, Athens, about 550–530 BCE",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/253348/2236286/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/253348",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "The Metropolitan Museum of Art",
+      "verified": true
+    }
+  ],
+  "card": "Every shirt before 1770 began with a hand and a small spinning weight. Some shirts had many kilometres of thread in them. Think of that the next time you throw away a T-shirt.",
+  "what": "On the Sea of Galilee, in the 12,000-year-old village of Nahal Ein Gev II, more than a hundred pebbles with a hole in the middle were found. Researchers tried out copies. On a stick they spin round evenly and twist flax and wool into yarn. They are probably the oldest spindle whorls.\n\nThe oldest woven cloth that has survived comes from Çatalhöyük in Turkey. It is around 8,600 years old. For decades experts argued whether it was wool or linen. The answer was: neither. It was made of bast, the soft layer beneath the bark of oak trees.\n\nLater came flax in Egypt, cotton on the Indus and in Peru, wool in Mesopotamia and silk in China. Each time people used what grew or grazed nearby.\n\nA loom does the same everywhere. It holds one set of threads tight, and another is passed through, over and under, row after row, until cloth hangs there.",
+  "how": "A spindle is a stick with a weight. One attaches some fibres, gives it a twirl and lets it hang. The weight keeps the rotation going, and the fibres wind around one another. The harder they are pulled, the more firmly they grip. That is the whole secret of thread.\n\nSpinning is slow. Weavers use up yarn far faster than one person can spin it. So a loom needed several spinners. Women spun while walking, talking and watching the children. In many languages “distaff” or “spinster” came to stand for women themselves.\n\nThe spinning wheel made it faster in the Middle Ages. Then things went quickly. In 1733 the flying shuttle sped up weaving, and there was too little yarn. In 1764 James Hargreaves built a machine that spun eight threads at once. Five years later came Arkwright’s water frame. Soon a single mule had more than a thousand spindles.",
+  "why_it_matters": "Cloth keeps you warm, but it does more. It served as money, as tax and as a dowry. Sails, sacks, nets and bandages are all made of thread. And words such as text and textile have the same root.\n\nThe perforated pebble was also one of the first tools with an axle. Some researchers see in it a forerunner of the potter’s wheel and the cart.\n\nIn the 18th century the machines for spinning led straight into the age of factories. They needed cotton, and that was picked by enslaved people in America. In India hundreds of thousands of hand spinners lost their living. Today most of our clothes are sewn by poorly paid women, far away from the shops.\n\nWhat if nobody had thought of the spindle? Leather and felt keep warm too. But there would have been hardly any large sails, no fishing nets by the kilometre and no cotton mills. The Industrial Revolution would have had to begin somewhere else, perhaps with iron or paper.",
+  "who": [
+    {
+      "name": "The people of Nahal Ein Gev II",
+      "role": "probably used the first spindle whorls",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The weavers of Çatalhöyük",
+      "role": "made cloth from oak bast",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Lise Bender Jørgensen",
+      "role": "archaeologist who identified the fibre",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "James Hargreaves",
+      "role": "built the spinning jenny",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A woman in Çatalhöyük",
+      "account": "When the men fell an oak for the house, I take the bark. The best part is underneath.",
+      "sources": [
+        "src-phy"
+      ]
+    },
+    {
+      "holder": "A spinner in Lancashire, 1770",
+      "account": "That machine does the work of eight of us. And what are the other seven supposed to live on?",
+      "sources": [
+        "src-tex"
+      ]
+    },
+    {
+      "holder": "Lise Bender Jørgensen, in essence",
+      "account": "We argued about wool and linen for almost sixty years. Nobody had thought of trees.",
+      "sources": [
+        "src-phy"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "sto",
+      "label": "Perforated stones from Nahal Ein Gev II",
+      "low": 113,
+      "high": 113,
+      "unit": "stones",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-plos-whorls",
+      "note": "48 of them complete."
+    },
+    {
+      "field": "clo",
+      "label": "Age of the oldest preserved woven cloth",
+      "low": 8500,
+      "high": 8700,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-phy",
+      "note": "From Çatalhöyük."
+    },
+    {
+      "field": "jen",
+      "label": "Threads the first spinning jenny spun at once",
+      "low": 8,
+      "high": 8,
+      "unit": "threads",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-tex",
+      "note": "Later versions managed up to 120."
+    },
+    {
+      "field": "fac",
+      "label": "Spinning jennies in British factories",
+      "low": 20000,
+      "high": 20000,
+      "unit": "machines",
+      "estimate": true,
+      "as_of": "1788",
+      "source": "src-tex",
+      "note": "“Over 20,000”."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Origin of textiles",
+      "language": "en",
+      "period": "Common name"
+    }
+  ],
+  "layers": [
+    "technology",
+    "economy"
   ]
 }
