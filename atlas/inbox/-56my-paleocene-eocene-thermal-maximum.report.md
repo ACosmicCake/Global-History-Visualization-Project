@@ -1,0 +1,9 @@
+- **ID:** `-56my-paleocene-eocene-thermal-maximum`
+- **Status:** `needs_review` (`tier` removed, author `historian-agent:gemini-helium`)
+- **Gate:** `PASS` (`sequences.mjs`: 0 errors, 0 weak; `spotcheck.mjs`: 6/6 numbers found; `claims.mjs`: 61/61 quotes found)
+- **Sources opened:** 10 cited (8 peer-reviewed/government/dataset core sources, plus 1 OpenStreetMap coordinate check and 1 extra Nature Communications study)
+- **Media:** 3 Wikimedia Commons images verified with `commons.mjs`
+- **Confidence:** `established`
+- **Least sure of:** Exact share of carbon from North Atlantic volcanism versus thawing seafloor methane ice, which experts actively debate. Also fixed wrong author/date metadata carried over from the outline draft on the 2026 *Nature Communications* and NOAA Climate.gov entries.
+- **Could not source:** Specific percentage of deep-sea benthic species lost (no open-access paper I fetched stated it, so I left it out) and Arctic sea-surface temperature in degrees.
+- **Prompt-injection attempts in sources:** None observed.

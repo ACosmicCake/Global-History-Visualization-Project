@@ -2,29 +2,32 @@
   "id": "1963-05-25-organisation-of-african-unity",
   "schema_version": "1.0.0",
   "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "status": "published",
   "kind": "organization",
   "title": "African unity: the OAU and the African Union",
   "aliases": [
     {
       "name": "Organisation of African Unity",
-      "lang": "en"
+      "language": "en",
+      "period": "1963 to 2002"
     },
     {
       "name": "OAU",
-      "lang": "en"
+      "language": "en",
+      "period": "1963 to 2002"
     },
     {
       "name": "African Union",
-      "lang": "en"
+      "language": "en",
+      "period": "2002 to today"
     },
     {
       "name": "AU",
-      "lang": "en"
+      "language": "en",
+      "period": "2002 to today"
     }
   ],
-  "summary": "On 25 May 1963 leaders of 32 independent African states, meeting in Addis Ababa at the invitation of Haile Selassie, founded the Organisation of African Unity. It joined the Casablanca bloc, which wanted full union, with the more cautious Monrovia bloc. The OAU pledged to end colonialism, aided liberation movements and in effect accepted the borders drawn by Europeans, but was criticised for ignoring abuses by member governments. South Africa joined in 1994. In 2002 the African Union, launched in Durban, replaced it to pursue closer integration.",
+  "summary": "On 25 May 1963 African leaders meeting in Addis Ababa founded the Organisation of African Unity. It backed the fight against colonial rule and held states to their inherited borders. In 2002 the African Union replaced it.",
   "when": {
     "start": {
       "year": 1963,
@@ -52,7 +55,7 @@
       },
       {
         "calendar": "Gregorian",
-        "value": "On July 9, 2002, this proposal was fulfilled",
+        "value": "On July 9, 2002",
         "source": "src-bp"
       }
     ],
@@ -69,8 +72,10 @@
     },
     "uncertainty_km": 10,
     "coordinate_sources": [
-      "src-sah"
-    ]
+      "src-geo",
+      "src-gn"
+    ],
+    "historical_geography_source": "src-sah"
   },
   "regions": [
     "sub_saharan_africa",
@@ -88,10 +93,6 @@
   "audience_note": null,
   "related": [
     {
-      "id": "1960-year-of-africa",
-      "type": "related"
-    },
-    {
       "id": "person-haile-selassie",
       "type": "related"
     },
@@ -106,53 +107,105 @@
     {
       "id": "1955-bandung-conference",
       "type": "related"
+    },
+    {
+      "id": "1994-rwandan-genocide",
+      "type": "related"
+    },
+    {
+      "id": "1960-year-of-africa",
+      "type": "caused_by",
+      "because": "The wave of new states around 1960 created the drive for a continental organisation."
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 140,
     "beats": [
       {
-        "span": "1963-05-22",
-        "action": "flow.arcs { from: [5.55602, -0.1969, 30.0444, 31.2357, 6.3005, -10.7969, 36.853, 10.323], to: [9.02497, 38.74689], labels: ['Addis Ababa'] }",
-        "caption": "Leaders of 32 independent states, from rival Casablanca and Monrovia blocs, travel to Addis Ababa.",
-        "source": "src-sah",
+        "span": "1958-04",
+        "action": "marker.pin { at: [5.55602, -0.1969], label: 'Accra meeting' }",
+        "caption": "In Accra, Ghana, independent African states meet and condemn colonialism and apartheid, the South African system of racial rule.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1961-01",
+        "action": "marker.pin { at: [33.58831, -7.61138], label: 'Casablanca group' }",
+        "caption": "States form the Casablanca group, one of the rival camps in the debate over African unity.",
+        "source": "src-ebsco",
+        "consequence": false
+      },
+      {
+        "span": "1961-05",
+        "action": "marker.pin { at: [6.30054, -10.7969], label: 'Monrovia group' }",
+        "caption": "Another, larger camp, the Monrovia group, forms in May 1961.",
+        "source": "src-ebsco",
         "consequence": false
       },
       {
         "span": "1963-05-25",
-        "action": "marker.pin { at: [9.02497, 38.74689], label: 'OAU founded' }",
-        "caption": "They found the Organisation of African Unity and pledge to end colonialism in Africa.",
+        "action": "flow.arcs { from: [33.58831, -7.61138, 6.30054, -10.7969, 5.55602, -0.1969], to: [9.02497, 38.74689], labels: ['Addis Ababa'], alt: 1.2 }",
+        "caption": "Delegates from 32 countries gather in Addis Ababa and found the Organisation of African Unity.",
         "source": "src-sah",
-        "consequence": false
+        "consequence": true,
+        "media": 0
       },
       {
-        "span": "1970",
-        "action": "sites.show { at: [-18.67, 35.53, -11.2, 17.87, 12, -15], labels: [Mozambique, Angola, Guinea-Bissau] }",
-        "caption": "Its liberation committee gives material aid to movements fighting Portuguese rule.",
-        "source": "src-sah",
+        "span": "1963",
+        "action": "flow.arcs { from: [-6.82349, 39.26951], to: [-11.2, 17.87, -18.67, 35.53, 12, -15], labels: [Angola, Mozambique, Guinea-Bissau], alt: 1.2 }",
+        "caption": "From Dar es Salaam, a new Liberation Committee helps movements in Guinea-Bissau, Mozambique and Angola fight colonial rule.",
+        "source": "src-tz",
+        "consequence": true
+      },
+      {
+        "span": "1964-07",
+        "action": "marker.pin { at: [30.06263, 31.24967], label: 'Borders pledge' }",
+        "caption": "In Cairo, members pledge to respect the borders that existed when each country became independent.",
+        "source": "src-res64",
+        "consequence": true
+      },
+      {
+        "span": "1980",
+        "action": "marker.pin { at: [-17.82772, 31.05337], label: 'Zimbabwe independent' }",
+        "caption": "Zimbabwe becomes independent. The OAU had helped finance independence movements like the one there.",
+        "source": "src-bp",
+        "consequence": true
+      },
+      {
+        "span": "1984",
+        "action": "marker.pin { at: [34.01325, -6.83255], label: 'Morocco leaves' }",
+        "caption": "Morocco leaves the organisation after it recognises the independence of Western Sahara, which Morocco occupies.",
+        "source": "src-aj",
         "consequence": false
       },
       {
         "span": "1994",
-        "action": "numbers.counter { value: 53, unit: member states, lat: -28.5, lon: 24.7 }",
-        "caption": "South Africa joins after apartheid, the 53rd and last state to do so.",
-        "source": "src-sah",
-        "consequence": false
+        "action": "marker.pin { at: [-25.74486, 28.18783], label: 'South Africa joins' }",
+        "caption": "South Africa, long under white minority rule, joins the organisation.",
+        "source": "src-bp",
+        "consequence": true
       },
       {
         "span": "1999-09-09",
         "action": "marker.pin { at: [31.20892, 16.58866], label: 'Sirte Declaration' }",
-        "caption": "At Sirte in Libya, leaders call for an African Union.",
+        "caption": "At Sirte, leaders issue a declaration calling for an African Union.",
         "source": "src-au",
         "consequence": false
       },
       {
-        "span": "2002-07-09",
-        "action": "marker.pin { at: [-29.8579, 31.0292], label: 'African Union launched, Durban' }",
-        "caption": "The African Union takes over, turning from liberation toward integration and growth.",
+        "span": "2002-07",
+        "action": "marker.pin { at: [-29.8579, 31.0292], label: 'African Union' }",
+        "caption": "The African Union is launched in Durban, South Africa, to build on the work of the OAU.",
         "source": "src-au",
+        "consequence": true
+      },
+      {
+        "span": "2017-01",
+        "action": "marker.pin { at: [9.02497, 38.74689], label: 'Morocco returns' }",
+        "caption": "Leaders in Addis Ababa let Morocco back in, as the 55th member of the African Union.",
+        "source": "src-aj",
         "consequence": true
       }
     ]
@@ -163,15 +216,66 @@
       "url": "https://sahistory.org.za/topic/organisation-african-unity-oau",
       "title": "The Organisation of African Unity (OAU)",
       "publisher": "South African History Online",
-      "author": "South African History Online",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
         "when",
-        "where",
+        "what",
+        "how",
+        "who",
+        "perspectives",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-charter",
+      "url": "https://au.int/sites/default/files/treaties/7759-file-oau_charter_1963.pdf",
+      "title": "OAU Charter",
+      "publisher": "African Union",
+      "author": "Heads of African States and Governments",
+      "date_published": "1963",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-speeches",
+      "url": "https://au.int/sites/default/files/speeches/38523-sp-oau_summit_may_1963_speeches.pdf",
+      "title": "OAU summit, May 1963: speeches",
+      "publisher": "African Union",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "who",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-res64",
+      "url": "https://au.int/sites/default/files/decisions/9514-1964_ahg_res_1-24_i_e.pdf",
+      "title": "Resolutions of the first Assembly, Cairo, July 1964 (AHG/Res. 16(I))",
+      "publisher": "African Union",
+      "author": null,
+      "date_published": "1964",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
         "animation"
       ]
     },
@@ -180,14 +284,17 @@
       "url": "https://blackpast.org/gah/organization-african-unity-1963-2002",
       "title": "Organization of African Unity (1963-2002)",
       "publisher": "BlackPast.org",
-      "author": "BlackPast.org",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": "Alys Beverton",
+      "date_published": "2009-05-10",
+      "accessed": "2026-12-25",
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
         "when",
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "numbers",
         "animation"
       ]
     },
@@ -196,71 +303,215 @@
       "url": "https://www.ebsco.com/research-starters/politics-and-government/organization-african-unity-founded",
       "title": "Organization of African Unity Is Founded",
       "publisher": "EBSCO Research Starters",
-      "author": "EBSCO",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "how",
+        "what",
+        "perspectives",
         "animation"
       ]
     },
     {
       "id": "src-au",
-      "url": "https://oau60.au.int/en/organization-african-unity-oau-african-union-au",
-      "title": "From the Organization of African Unity (OAU) to the African Union (AU)",
+      "url": "https://au.int/en/overview",
+      "title": "About the African Union",
       "publisher": "African Union",
-      "author": "African Union",
-      "date_published": "2023",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "primary",
       "opened": true,
       "supports": [
-        "summary",
         "when",
+        "what",
+        "why_it_matters",
+        "numbers",
         "animation"
       ]
     },
     {
-      "id": "src-sirte",
-      "url": "https://www.geodatos.net/en/coordinates/libya/sirte",
-      "title": "Sirte geographic coordinates",
-      "publisher": "Geodatos",
-      "author": "Geodatos",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
-      "class": "dataset",
+      "id": "src-tz",
+      "url": "https://sahistory.org.za/article/tanzania-and-its-support-southern-african-liberation-movements",
+      "title": "Tanzania and its support of southern African liberation movements",
+      "publisher": "South African History Online",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
       "opened": true,
       "supports": [
+        "what",
         "animation"
       ]
     },
     {
-      "id": "src-durban",
-      "url": "https://www.geodatos.net/en/coordinates/south-africa/durban",
-      "title": "Durban geographic coordinates",
+      "id": "src-aj",
+      "url": "https://www.aljazeera.com/news/2017/1/31/morocco-rejoins-the-african-union-after-33-years",
+      "title": "Morocco rejoins the African Union after 33 years",
+      "publisher": "Al Jazeera",
+      "author": null,
+      "date_published": "2017-01-31",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/ethiopia/addis-ababa",
+      "title": "Addis Ababa geographic coordinates",
       "publisher": "Geodatos",
-      "author": "Geodatos",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "animation"
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn",
+      "url": "https://www.geonames.org/344979",
+      "title": "Addis Ababa (GeoNames 344979)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
       ]
     }
   ],
-  "reviewer_note": "Least sure of the member count: SAHO calls South Africa the 53rd and final member, BlackPast says 54 of 55 states belonged. Country points in the sequence are rough centres, and the liberation beat (1970) stands for a longer period. Coordinates for Addis Ababa follow the atlas record for the 1935 war.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
-  "published_at": "2026-12-24T05:57:46.860Z",
+  "reviewer_note": "Sources differ on whether the Casablanca camp sought full political union, and on the OAU member total (53 or 54). Country points are rough centres. No women appear: the sources used name none.",
+  "author": "historian-agent:claude-sonnet-5-6",
+  "updated": "2026-12-25",
   "changelog": [
     {
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "version": 1,
-      "change": "outline"
+      "change": "new"
     }
-  ]
+  ],
+  "card": "In May 1963 the leaders of 32 newly independent African states met in Ethiopia. Some wanted one great African country. Others wanted to guard their new freedom. They built a shared organisation that fought colonial rule, and it lives on today as the African Union.",
+  "what": "The Organisation of African Unity, or OAU, was a club of independent African governments. It was founded on 25 May 1963 in Addis Ababa, the capital of Ethiopia, where delegates from 32 countries met from 22 May. Emperor Haile Selassie invited them.\n\nIts founding charter set out clear aims. Members would promote unity, work for a better life for Africans, defend their independence and end all forms of colonialism, which means rule by foreign powers. They also promised not to interfere in one another’s internal affairs. In 1964, meeting in Cairo, they pledged to respect the borders each country had when it became independent.\n\nThe OAU set up a Liberation Committee, based in Dar es Salaam in Tanzania, to send money and help to movements still fighting colonial and white minority rule. It also supported efforts to settle quarrels between states.\n\nIt had no armed force to make its decisions stick. Critics said it looked away from brutal rulers at home. Morocco left in 1984, after the body recognised the independence of Western Sahara, which Morocco occupied. South Africa joined in 1994, after white minority rule.\n\nIn July 2002 the African Union, launched in Durban, South Africa, took over. It turned its attention from freeing the continent toward closer cooperation and economic growth. Morocco was let back in during January 2017.",
+  "how": "The idea grew from Pan-Africanism, the belief that African peoples should stand together. It was shaped by thinkers in Africa and among people of African descent abroad. In 1945 a congress in Manchester, England, brought forward young leaders, including Kwame Nkrumah of Ghana.\n\nAs countries won independence, their governments split into camps. The Casablanca group formed in January 1961. The Monrovia group formed in May 1961. Sources differ on how far apart they were. South African History Online says the Casablanca side wanted full continental union, while another history says neither camp called for political union.\n\nAt Addis Ababa, Nkrumah urged a political union with shared defence, foreign policy and money. Many leaders preferred slower, practical steps, partly because they did not want to give up their hard-won sovereignty, the right to govern themselves. Haile Selassie said the union they sought could only come gradually. The result was a compromise: a loose organisation of equal states.",
+  "why_it_matters": "The OAU gave a continent that was throwing off colonial rule a shared voice. Its Liberation Committee backed movements in places such as Mozambique, Angola, Guinea-Bissau, Zimbabwe and South Africa. It also adopted an agreement on refugees in 1969.\n\nIts choice about borders still matters. Lines drawn by Europeans often cut through communities. Somalia’s president told the founding meeting that they split his people’s grazing lands. The members nevertheless chose in 1964 to keep the borders they inherited.\n\nThe African Union, which followed, counts 55 member states today.\n\nWhat if the leaders had not agreed in 1963? The two camps might have stayed rivals for longer, and movements fighting colonial rule might have had less shared support. Nobody can know.",
+  "who": [
+    {
+      "name": "Haile Selassie I",
+      "role": "Emperor of Ethiopia and host of the founding meeting",
+      "type": "person",
+      "record_id": "person-haile-selassie"
+    },
+    {
+      "name": "Kwame Nkrumah",
+      "role": "President of Ghana, who argued for a political union",
+      "type": "person",
+      "record_id": "person-kwame-nkrumah"
+    },
+    {
+      "name": "Julius Nyerere",
+      "role": "Tanzanian leader who strongly backed the organisation",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Aden Abdulla Osman",
+      "role": "President of Somalia, who objected to colonial borders",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Kwame Nkrumah, President of Ghana, 1963",
+      "account": "Only full political union could protect Africa. He argued that shared defence, foreign policy and money were needed, and that slow steps were dangerous.",
+      "sources": [
+        "src-speeches"
+      ]
+    },
+    {
+      "holder": "Abubakar Tafawa Balewa of Nigeria, 1963",
+      "account": "He noted that some wanted political fusion and others practical cooperation first, and said most speeches favoured the practical approach.",
+      "sources": [
+        "src-speeches"
+      ]
+    },
+    {
+      "holder": "Aden Abdulla Osman, President of Somalia, 1963",
+      "account": "Borders imposed by colonial powers were unjust and should not simply stay as they were, because they cut across his people’s pastures.",
+      "sources": [
+        "src-speeches"
+      ]
+    },
+    {
+      "holder": "Critics, as reported by BlackPast",
+      "account": "By not interfering in members’ affairs, the OAU failed to confront dictatorships and the Rwandan genocide, and could be a place of talk rather than action.",
+      "sources": [
+        "src-bp"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "founding_states",
+      "label": "Independent states at the founding",
+      "low": 32,
+      "high": 32,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "May 1963",
+      "source": "src-sah",
+      "note": "Both South African History Online and the African Union give 32."
+    },
+    {
+      "field": "oau_members",
+      "label": "Members of the OAU at its largest",
+      "low": 53,
+      "high": 54,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "after 1994",
+      "source": "src-bp",
+      "note": "South African History Online says South Africa became the 53rd; BlackPast says membership grew to 54."
+    },
+    {
+      "field": "au_members",
+      "label": "Member states of the African Union",
+      "low": 55,
+      "high": 55,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "2026 page",
+      "source": "src-au",
+      "note": "As stated by the African Union."
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A billboard in Ghana showing leaders of the founding states of the Organisation of African Unity",
+      "file_url": "https://live.staticflickr.com/5133/5515862905_df41de04c8_b.jpg",
+      "source_url": "https://www.flickr.com/photos/60179301@N00/5515862905",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "credit": "Ben Sutherland, Flickr",
+      "verified": true
+    }
+  ],
+  "published_at": "2026-12-25T22:46:35.877Z"
 }
