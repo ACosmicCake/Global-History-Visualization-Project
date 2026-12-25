@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1900-automobile-age",
   "kind": "process",
   "title": "The automobile age",
-  "summary": "Ford's breakthrough came in 1908 with the Model T, built for efficiency, reliability and a reasonable price. At its Highland Park plant in Michigan, Ford introduced assembly-line mass production, with each worker staying in one place while vehicles passed by. In 1926 the United States launched its first federal highway system, including Route 66.",
+  "summary": "In 1908 the Ford Model T made the car something for ordinary people. Today over a billion vehicles are on the roads. They have given us freedom, suburbs and work. They also kill more than a million people every year and heat the climate.",
   "when": {
     "start": {
       "year": 1908
@@ -47,8 +46,10 @@
     },
     "uncertainty_km": 8000,
     "coordinate_sources": [
-      "src-geonames-detroit"
-    ]
+      "src-geonames-detroit",
+      "src-osm"
+    ],
+    "historical_geography_source": "src-dhs-ford"
   },
   "regions": [
     "northern_america",
@@ -65,26 +66,41 @@
     "justification": "The transition to automotive transportation fundamentally reshaped global manufacturing through the assembly line, reconfigured urban and rural landscapes through highways, and created modern oil-dependent economies."
   },
   "confidence": "probable",
-  "audience_note": null,
+  "audience_note": "Mentions road deaths.",
   "related": [
     {
       "id": "1886-benz-patent-motorwagen",
-      "type": "related"
+      "type": "caused_by",
+      "because": "Benz built the first practical car with a petrol engine."
     },
     {
       "id": "1908-ford-model-t",
+      "type": "caused_by",
+      "because": "The Model T was the first car that ordinary families could pay for."
+    },
+    {
+      "id": "1850-human-caused-climate-change",
+      "type": "caused",
+      "because": "Burning petrol and diesel in cars gives off a large share of the carbon dioxide."
+    },
+    {
+      "id": "person-henry-ford",
       "type": "related"
     },
     {
-      "id": "1825-railway-age",
+      "id": "1859-drake-well-and-the-oil-industry",
       "type": "related"
     },
     {
-      "id": "1760-industrial-revolution",
+      "id": "1973-oil-embargo",
       "type": "related"
     },
     {
       "id": "1850-second-industrial-revolution",
+      "type": "related"
+    },
+    {
+      "id": "1825-railway-age",
       "type": "related"
     }
   ],
@@ -132,11 +148,180 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-bor",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3566732",
+      "title": "Road Traffic Injuries: Social Change and Development",
+      "publisher": "Medical History",
+      "author": "Iris Borowy",
+      "date_published": "2013",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-jhu",
+      "url": "https://magazine.publichealth.jhu.edu/2024/brief-history-traffic-deaths-us",
+      "title": "A Brief History of Traffic Deaths in the U.S.",
+      "publisher": "Johns Hopkins Bloomberg School of Public Health",
+      "author": null,
+      "date_published": "2024-05-16",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-who",
+      "url": "https://www.who.int/news/item/13-12-2023-despite-notable-progress-road-safety-remains-urgent-global-issue",
+      "title": "Despite notable progress, road safety remains urgent global issue",
+      "publisher": "World Health Organization",
+      "author": null,
+      "date_published": "2023-12-13",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ebs",
+      "url": "https://www.ebsco.com/research-starters/history/ford-assembly-line-begins-operation",
+      "title": "Ford Assembly Line Begins Operation",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-int",
+      "url": "https://www.ebsco.com/research-starters/history/interstate-highway-system-begins",
+      "title": "Interstate Highway System Begins",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-une",
+      "url": "https://www.unep.org/news-and-stories/story/inside-20-year-campaign-rid-world-leaded-fuel",
+      "title": "Inside the 20-year campaign to rid the world of leaded fuel",
+      "publisher": "UN Environment Programme",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iea",
+      "url": "https://www.iea.org/reports/global-ev-outlook-2025/executive-summary",
+      "title": "Global EV Outlook 2025: Executive summary",
+      "publisher": "International Energy Agency",
+      "author": null,
+      "date_published": "2025",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ben",
+      "url": "https://www.dpma.de/english/our_office/publications/ingeniouswomen/berthabenz_1/index.html",
+      "title": "Bertha Benz: The first driver in history",
+      "publisher": "German Patent and Trade Mark Office (DPMA)",
+      "accessed": "2026-11-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://nominatim.openstreetmap.org/search?format=json&q=Piquette%20Avenue%20Plant%20Detroit",
+      "title": "OpenStreetMap Nominatim: Ford Piquette Avenue Plant",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-03",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-mot",
+      "url": "https://www.detroithistorical.org/learn/online-research/encyclopedia-of-detroit/model-t",
+      "title": "Model T (Encyclopedia of Detroit)",
+      "publisher": "Detroit Historical Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-11-03",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-oil",
+      "url": "https://history.state.gov/milestones/1969-1976/oil-embargo",
+      "title": "Oil Embargo, 1973–1974",
+      "publisher": "Office of the Historian, U.S. Department of State",
+      "author": "Office of the Historian",
+      "date_published": "n.d.",
+      "accessed": "2026-11-13",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "This outline covers the United States only. Benz has an earlier record, and wider effects on cities and oil are not sourced here. The pin at Detroit is a stand-in.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The end year stands for today. Bertha Benz’s journey, the early electric cars and oil wars are general knowledge. The Algerian date 2021 follows the UN Environment Programme. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-05T04:57:39.486Z",
   "changelog": [
     {
@@ -148,35 +333,214 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1908",
-        "action": "marker.pin { at: [42.33143, -83.04575], label: 'Model T, 1908' }",
-        "caption": "Henry Ford brings out a car that is simple, reliable and not too dear.",
-        "source": "src-dhs-ford",
-        "consequence": false
+        "span": "1886-07",
+        "action": "marker.pin { at: [49.488, 8.466], label: 'Carl Benz' }",
+        "caption": "In Mannheim Carl Benz drives a three-wheeled car with a petrol engine through the streets.",
+        "source": "src-ben",
+        "consequence": true
+      },
+      {
+        "span": "1908-10",
+        "action": "marker.pin { at: [42.369, -83.065], label: 'The Model T' }",
+        "caption": "In Detroit Henry Ford brings out the Model T. It is meant to be a car for everyone.",
+        "source": "src-mot",
+        "consequence": true
       },
       {
         "span": "1913",
-        "action": "marker.pin { at: [42.41, -83.1], label: 'Highland Park' }",
-        "caption": "At Highland Park the work moves and the worker stays put. The assembly line makes cars in great numbers.",
-        "source": "src-dhs-ford",
+        "action": "pulse { lat: 42.41, lon: -83.1, radius_km: 25, label: 'The assembly line' }",
+        "caption": "In Highland Park the cars now move past the workers. Production shoots up, and the price falls.",
+        "source": "src-ebs",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1914-08",
+        "action": "marker.pin { at: [41.504, -81.61], label: 'A traffic light' }",
+        "caption": "In Cleveland the first electric traffic light goes up. The street now belongs to the car.",
+        "source": "src-jhu",
         "consequence": false
       },
       {
+        "span": "1921-12",
+        "action": "marker.pin { at: [39.759, -84.192], label: 'Lead in petrol' }",
+        "caption": "In a laboratory in Dayton chemists mix lead into petrol. The engine runs more smoothly. But lead is poisonous.",
+        "source": "src-une",
+        "consequence": true
+      },
+      {
         "span": "1926",
-        "action": "route.draw { points: [41.88, -87.63, 38.63, -90.2, 35.47, -97.52, 35.08, -106.65, 34.05, -118.24], labels: [Chicago, 'St Louis', 'Oklahoma City', Albuquerque, 'Los Angeles'] }",
-        "caption": "The United States marks out its first federal highways. Route 66 runs from Chicago to the Pacific.",
+        "action": "route.draw { points: [41.88, -87.63, 38.63, -90.20, 35.47, -97.52, 35.08, -106.65, 35.19, -111.65, 34.05, -118.24], labels: ['Chicago', 'St. Louis', 'Oklahoma City', 'Albuquerque', 'Flagstaff', 'Los Angeles'] }",
+        "caption": "Route 66 leads across America. People now travel for pleasure, in their own cars.",
         "source": "src-nps-route66",
         "consequence": true
+      },
+      {
+        "span": "1930",
+        "action": "chart.bars { labels: ['1910', '1930', '1955', '1985', '2010'], values: [1, 50, 100, 500, 1000], unit: 'million vehicles', lat: 38, lon: -40 }",
+        "caption": "In twenty years one million vehicles have become fifty million. In 2010 there will be over a billion.",
+        "source": "src-bor",
+        "consequence": true
+      },
+      {
+        "span": "1956-06",
+        "action": "pulse { lat: 39.8, lon: -98.6, radius_km: 1700, label: '41,000 miles of motorway' }",
+        "caption": "The United States begins a huge network of motorways. Families move to the suburbs, and city centres empty.",
+        "source": "src-int",
+        "consequence": true
+      },
+      {
+        "span": "1973-10",
+        "action": "marker.pin { at: [29.37, 47.98], label: 'The oil runs short' }",
+        "caption": "Arab states stop selling oil to the United States and others. Long queues form at the petrol stations.",
+        "source": "src-oil",
+        "consequence": true
+      },
+      {
+        "span": "2021-07",
+        "action": "marker.pin { at: [36.75, 3.06], label: 'The end of leaded petrol' }",
+        "caption": "Algeria is the last country to stop selling leaded petrol. It is thought to save over a million lives a year.",
+        "source": "src-une",
+        "consequence": true
+      },
+      {
+        "span": "2023",
+        "action": "chart.bars { labels: ['On foot', 'Motorbikes', 'Bicycles and scooters', 'In cars', 'Others'], values: [23, 21, 9, 30, 17], unit: '% of road deaths', lat: 15, lon: 60 }",
+        "caption": "About 1.19 million people die on the roads each year. More than half were not sitting in a car.",
+        "source": "src-who",
+        "consequence": true
+      },
+      {
+        "span": "2024",
+        "action": "pulse { lat: 35.0, lon: 105.0, radius_km: 1500, label: 'The electric car' }",
+        "caption": "In China almost every second new car is electric. Worldwide it is more than one in five.",
+        "source": "src-iea",
+        "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Workers on the first moving assembly line at Ford, 1913",
+      "file_url": "https://docsteach.org/wp-content/uploads/documents/1633486/md_1633486_2827.jpg",
+      "source_url": "https://www.docsteach.org/documents/document/photograph-of-workers-on-the-first-moving-assembly-line",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "U.S. National Archives",
+      "verified": true
+    }
+  ],
+  "card": "Children used to play in the street. Then came the car, and the street belonged to it. No other machine has changed our cities so much. Whoever plans a town today plans first of all for something that mostly stands still.",
+  "what": "In 1886 Carl Benz in Mannheim patented a vehicle with three wheels and a petrol engine. For twenty years cars remained toys for the rich.\n\nThat changed in Detroit. In 1908 Henry Ford brought out the Model T. It was simple, strong and cheap. When he had it built on a moving assembly line from 1913, it became cheaper still. By 1927 more than 15 million had been made.\n\nIn 1910 there were about a million motor vehicles in the world. In 1930 there were 50 million, most of them in the United States. After the Second World War western Europe followed, then Japan, and later the whole world. In 2010 the number passed one billion.\n\nNow the car is changing again. In 2024 more than one in five new cars sold ran on electricity. In China it was almost one in two. Even so, nearly all the vehicles on the roads still burn petrol or diesel.",
+  "how": "Before the assembly line a team of workers walked from car to car. Now the car came to them. Each worker did only one small job, all day long. The work was so dull that many ran away. In 1914 Ford doubled the lowest daily wage to five dollars. That way his own workers could buy cars.\n\nA car alone is not much use. It needs roads, petrol stations, parking places and traffic lights. In 1914 the first electric traffic light went up in Cleveland. In 1925 Los Angeles forbade people to cross the street wherever they liked. The street had been taken from walkers.\n\nIn 1956 the United States decided to build 41,000 miles of motorway. People could now live twice as far from work. Whoever could afford it moved to a house in the suburbs. The inner cities grew poor, and many neighbourhoods had to make way for the new roads.\n\nFor decades petrol contained poisonous lead so that engines ran more smoothly. Algeria was the last country to give it up, in 2021.",
+  "why_it_matters": "The car has made people free. A farmer’s wife could drive to town, a family to the sea. Millions found work in factories, garages and on the roads. An ambulance arrives within minutes.\n\nThe price is high. About 1.19 million people die on the roads every year, more than two every minute. Nine out of ten die in poorer countries, and more than half were walking, cycling or riding a motorbike. Exhaust fumes make people ill, and the carbon dioxide warms the earth. Wars have been fought over oil.\n\nWhat if the electric car had won at that time? Around 1900 it was quite common in American cities. It was quiet and did not stink. But its battery did not last long, and petrol was cheap. With better batteries the air in the cities would have stayed cleaner, and oil would have been less important. But traffic jams, accidents and suburbs would very likely have come all the same.",
+  "who": [
+    {
+      "name": "Carl Benz",
+      "role": "patented his motor car in 1886",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Bertha Benz",
+      "role": "made the first long journey in a car",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Henry Ford",
+      "role": "made the car cheap",
+      "type": "person",
+      "record_id": "person-henry-ford"
+    },
+    {
+      "name": "Ralph Nader",
+      "role": "forced the makers to build safer cars",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Assembly line workers",
+      "role": "built millions of cars, one movement at a time",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Henry Ford, 1907",
+      "account": "He wanted to build a motor car for the great multitude, so cheap that anyone with a good wage could own one.",
+      "sources": [
+        "src-ebs"
+      ]
+    },
+    {
+      "holder": "World Health Organization",
+      "account": "Road deaths are not fate. Between 2010 and 2021 ten countries cut them by more than half.",
+      "sources": [
+        "src-who"
+      ]
+    },
+    {
+      "holder": "Iris Borowy, historian",
+      "account": "For a long time the dead were seen as the price of progress. In 1962 even experts called a certain number acceptable.",
+      "sources": [
+        "src-bor"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "veh",
+      "label": "Motor vehicles in the world in 2010",
+      "low": 1000000000,
+      "high": 1100000000,
+      "unit": "vehicles",
+      "estimate": true,
+      "as_of": "2010",
+      "source": "src-bor",
+      "note": "“Over 1 billion”; in 1910 it was about 1 million."
+    },
+    {
+      "field": "dead",
+      "label": "People killed on the roads each year",
+      "low": 1190000,
+      "high": 1190000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2021",
+      "source": "src-who",
+      "note": "Estimate for 2021."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Motorisation",
+      "language": "en",
+      "period": "Scientific term"
+    }
+  ],
+  "layers": [
+    "science",
+    "civilizations"
+  ]
 }
