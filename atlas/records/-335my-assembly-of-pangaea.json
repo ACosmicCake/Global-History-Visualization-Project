@@ -1,16 +1,13 @@
 {
-  "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
-  "confidence": "established",
-  "audience_note": null,
-  "author": "historian-agent:o-s17",
-  "updated": "2026-12-24",
   "id": "-335my-assembly-of-pangaea",
-  "kind": "event",
-  "title": "Assembly of Pangaea",
-  "summary": "Gondwana and Laurussia converged as the Rheic Ocean closed, raising the Variscan, Alleghanian and Ouachita mountain belts and joining the continents into the supercontinent Pangaea. The sources date the climactic late-stage collision to roughly 330 to 290 million years ago, with terminal collision near 290 million years ago.",
+  "schema_version": "1.0.0",
+  "record_version": 4,
+  "status": "published",
+  "kind": "process",
+  "title": "Pangaea: all lands become one",
+  "summary": "Between about 330 and 290 million years ago nearly all the land on Earth grew together. Africa ran into North America and Europe. The Appalachians were pushed up, and an ocean vanished. You could have walked from pole to pole.",
+  "card": "A mountain in Tennessee, a hill in Germany and a ridge in Mauritania belong together. They are pieces of one mountain chain. It stood in the middle of a continent that contained everything.",
+  "what": "At first there were two great lands. In the south lay Gondwana, with Africa, South America, India, Antarctica and Australia. In the north lay Laurussia, with North America and much of Europe. Between them was the Rheic Ocean.\n\nAbout 380 million years ago the first pieces met in Europe. From about 330 to 290 million years ago the main bodies collided. The ocean disappeared. Where the lands met, a chain of mountains rose from Alabama through Newfoundland and Morocco to Central Europe. The young Appalachians were perhaps as high as the Rocky Mountains are today.\n\nNow there was one great land and one great ocean. Researchers call the land Pangaea, \"all the land\". Whether it already had the shape we know from schoolbooks is disputed. Some say the south first lay about 3,000 kilometres farther east and slid into place later.\n\nAbout 200 million years ago Pangaea began to break apart. In the crack the Atlantic was born.",
   "when": {
     "start": {
       "year": -330000000
@@ -20,22 +17,32 @@
     },
     "precision": "million_years",
     "uncertainty": {
-      "start_minus_years": 10000000,
-      "start_plus_years": 10000000,
+      "start_minus_years": 50000000,
+      "start_plus_years": 20000000,
       "end_minus_years": 10000000,
-      "end_plus_years": 10000000,
-      "note": "Range taken from Murphy et al. (Elements, 2025): late-stage events 330-290 Ma, terminal collision about 290 Ma. The same authors date the wider orogenic series to about 380-290 Ma, and the closure was diachronous along the orogen; the atlas id uses -335 as a label only."
+      "end_plus_years": 45000000,
+      "note": "Murphy et al. (2025) place the main late-stage collision at 330–290 million years ago within a wider series from about 380 to 290 million years ago. The U.S. National Park Service gives a broader Appalachian collision window of about 310 to 245 million years ago. The record id uses -335my as a label only."
     },
     "as_recorded": [
       {
         "calendar": "Geological age",
-        "value": "late-stage events at 330-290 Ma; terminal collision at about 290 Ma",
+        "value": "late-stage events 330-290 Ma; terminal collision ca. 290 Ma; wider series ca. 380-290 Ma",
         "source": "src-elements"
       },
       {
-        "calendar": "Geological period",
-        "value": "Rheic Ocean closure began in the Devonian and was largely complete by the Mississippian; Carboniferous-Permian collisions formed the Alleghanian and Ouachita orogens",
-        "source": "src-nance"
+        "calendar": "Geological stage and age",
+        "value": "Iberian-Appalachian connection in the Late Pennsylvanian (307-299 Ma); main uplift 301-295 Ma",
+        "source": "src-correia-2020"
+      },
+      {
+        "calendar": "Geological age",
+        "value": "Between about 310 and 245 million years ago (North American and African plate collision)",
+        "source": "src-nps-grsm"
+      },
+      {
+        "calendar": "Historical estimate",
+        "value": "some 300 million years ago all the continents had been joined",
+        "source": "src-nasa-wegener"
       }
     ],
     "display": "c. 330–290 million years ago"
@@ -44,74 +51,438 @@
     "lat": 38,
     "lon": -79,
     "elevation_m": null,
-    "modern_name": "Appalachian Mountains, eastern United States (pin on the Alleghanian orogen, southern Appalachians)",
-    "historical_name": "Alleghanian orogen on the Laurentian margin of Laurussia, collided with Gondwana (no human geography)",
+    "modern_name": "Appalachian Mountains, eastern United States (pin on the southern-central Appalachians)",
+    "historical_name": "Alleghanian mountain belt where Laurussia collided with Gondwana (before humans)",
     "geometry": {
-      "type": "point"
+      "type": "regions",
+      "regions": [
+        {
+          "name": "Southern-central Appalachians (Alleghanian belt)",
+          "lat": 38,
+          "lon": -79,
+          "note": "Part of the mountain chain built where North America collided with Gondwana. Center coordinate from Wikidata Q93332; GeoNames 5178401 places the range center at 40.00 N, 78.00 W.",
+          "source": "src-elements"
+        },
+        {
+          "name": "Great Smoky Mountains (Great Smoky Fault)",
+          "lat": 35.65,
+          "lon": -83.5,
+          "note": "Older, deeply buried rocks were pushed northwestward over younger rocks along the Great Smoky Fault during the collision.",
+          "source": "src-nps-grsm"
+        },
+        {
+          "name": "Douro Basin, northern Portugal (Iberian Massif)",
+          "lat": 41.15,
+          "lon": -8.5,
+          "note": "Fossils of the dryland plant Lesleya found here match North American fossils, showing Portugal and West Virginia were close together.",
+          "source": "src-correia-2020"
+        },
+        {
+          "name": "European Variscan belt",
+          "lat": 48,
+          "lon": 7,
+          "note": "Central European segment of the collision belt, bent into strongly curved ridges between about 330 and 290 million years ago.",
+          "source": "src-elements"
+        },
+        {
+          "name": "Mauritanide belt, West Africa",
+          "lat": 18.5,
+          "lon": -13,
+          "note": "African segment of the Alleghanian-Mauritanide-Variscan collision zone.",
+          "source": "src-elements"
+        },
+        {
+          "name": "Vaal River valley, South Africa",
+          "lat": -27,
+          "lon": 26.5,
+          "note": "Ancient glacial rock deposits found here helped support Alfred Wegener's case that southern continents sat near the South Pole.",
+          "source": "src-usgs-historical"
+        }
+      ]
     },
     "uncertainty_km": 600,
     "coordinate_sources": [
-      "src-wd-appal"
+      "src-wd-appal",
+      "src-geonames-appal"
     ],
+    "body": null,
     "paleo": {
       "lat": -6.29,
       "lon": -15.49,
       "age_ma": 310,
       "plate_model": "MERDITH2021 (Merdith et al. 2021, Earth-Science Reviews 214:103477) via GPlates Web Service",
       "source": "src-gplates-gws",
-      "note": "Point 38.0, -79.0 reconstructed to 310 Ma (mid-range of the 330-290 Ma collision). PALEOMAP gives 10.50 S, 17.79 W."
-    }
+      "note": "Point 38.0 N, 79.0 W rotated back to 310 Ma (mid-range of the 330–290 Ma main collision). PALEOMAP gives 10.50 S, 17.79 W. At 290 Ma, MERDITH2021 gives 2.36 S, 13.35 W and PALEOMAP gives 5.13 S, 14.41 W. MULLER2019 does not cover ages older than 250 Ma."
+    },
+    "historical_geography_source": "src-elements"
   },
   "regions": [
     "global",
     "northern_america",
-    "europe"
+    "europe",
+    "northern_africa"
   ],
+  "who": [
+    {
+      "name": "Lesleya",
+      "role": "dry-climate seed plant whose fossils link eastern North America and Portugal during Pangaea assembly",
+      "type": "species",
+      "record_id": null
+    },
+    {
+      "name": "Glossopteris",
+      "role": "ancient fern whose fossils across southern continents helped prove Gondwana once existed",
+      "type": "species",
+      "record_id": null
+    },
+    {
+      "name": "Tropical wetland and dryland ecosystems of central Pangaea",
+      "role": "equatorial habitats that alternated as southern ice sheets grew and shrank",
+      "type": "ecosystem",
+      "record_id": null
+    },
+    {
+      "name": "Alfred Wegener",
+      "role": "German meteorologist who proposed continental drift in 1912 and named Pangaea",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Alexander Du Toit",
+      "role": "professor in South Africa who proposed Pangaea first split into Laurasia and Gondwanaland",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Abraham Ortelius",
+      "role": "Dutch mapmaker who in 1596 suggested the Americas had been torn from Europe and Africa",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "how": "The shell of the Earth consists of plates. They creep a few centimetres a year, about as fast as fingernails grow. That is enough: in a hundred million years an ocean can disappear.\n\nThe floor of an ocean is heavy. At its edge it sinks beneath the neighbouring land and pulls the rest of the plate along. In this way the Rheic Ocean closed, until the continents themselves collided. Their light rock does not sink. It was folded, broke, and slid in great slabs over other rock. In the Great Smoky Mountains old rock still lies on top of younger rock.\n\nSo much land in one place changed the weather. Rain from the sea did not reach the interior, and deserts spread there. In the wet mountains at the equator, however, the rain wore down the rock. That takes carbon dioxide out of the air. It helped to keep the Earth cold, while in the south there were thick ice sheets.",
+  "why_it_matters": "On one single land animals and plants could spread almost anywhere. Fossils of the same reptiles and ferns therefore lie today in South America, Africa, India and Antarctica. They made Alfred Wegener suspicious. In 1912 he said that the continents must once have been joined. Most geologists laughed at him, because he could not explain what moved them. Only in the 1960s, after measurements on the sea floor, was he widely believed. By then he had long been dead.\n\nPangaea also left us coal, salt and iron, and mountains on both sides of the Atlantic. Scots who emigrated to the Appalachians settled in a continuation of their own hills without knowing it.\n\nWhat if the lands had stayed apart? Then the interior deserts would have been missing, and with them perhaps the pressure to lay eggs with hard shells. Every continent would have had its own animals, like Australia. There might have been dinosaurs in one place only, or none at all.",
   "domains": [
-    "geology_climate"
+    "geology_climate",
+    "life_extinction"
   ],
   "scale": "deep_time",
-  "importance": {
-    "score": 5,
-    "justification": "Joined almost all continental crust into one supercontinent, setting the stage for the Mesozoic breakup and the opening of the Atlantic."
-  },
   "related": [
+    {
+      "id": "-550000000-assembly-of-gondwana",
+      "type": "caused_by",
+      "because": "Gondwana had to form first as the giant southern landmass before it could move north and collide with Laurussia to build Pangaea."
+    },
+    {
+      "id": "-310my-carboniferous-coal-forests",
+      "type": "contemporary",
+      "because": "Tropical coal forests grew along the equatorial belt of Laurussia while the continents converged and ice sheets swung across southern Gondwana."
+    },
+    {
+      "id": "-310my-joggins-fossil-cliffs",
+      "type": "contemporary",
+      "because": "The fossilized swamp forests of Joggins preserve life living along the colliding landmass during the Carboniferous."
+    },
+    {
+      "id": "-312my-origin-of-amniotes",
+      "type": "contemporary",
+      "because": "Early egg-laying land animals adapted to drier inland habitats as the assembling supercontinent reshaped equatorial climates."
+    },
+    {
+      "id": "-260my-glossopteris-flora-of-gondwana",
+      "type": "related",
+      "because": "Fossils of the southern fern Glossopteris across separated continents later helped prove they had once been joined."
+    },
+    {
+      "id": "-252my-permian-triassic-extinction",
+      "type": "related",
+      "because": "Earth's largest known mass extinction struck life on the fully assembled supercontinent tens of millions of years after the main collision."
+    },
     {
       "id": "-200my-breakup-of-pangaea",
       "type": "caused",
-      "because": "Breakup of Pangaea could only follow the collisions that welded Gondwana and Laurussia together."
+      "because": "Pangaea could only split apart and open the Atlantic Ocean after these collisions welded the continents together."
+    },
+    {
+      "id": "-1000my-assembly-of-rodinia",
+      "type": "related"
     }
   ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Fossil evidence linking Africa, South America, India, Antarctica, and Australia (after USGS and Wegener)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Snider-Pellegrini_Wegener_fossil_map.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Snider-Pellegrini_Wegener_fossil_map.svg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Osvaldocangaspadilla / Own work",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Breakup of Pangaea and drift of the continents to their present positions (USGS animation)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Pangaea_to_present.gif",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pangaea_to_present.gif",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Kious, Jacquelyne; Tilling, Robert I.; Kiger, Martha, Russel, Jane / This Dynamic Earth: The Story of Plate Tectonics. (Online ed.). Reston, Virgina, USA: United States Geological Survey. ISBN 0-16-048220-8. http://pubs.usgs.gov/gip/dynamic/historical.html.",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Laurasia and Gondwana joined in Pangaea, about 200 million years ago (reconstruction)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Laurasia-Gondwana.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Laurasia-Gondwana.svg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "credit": "Lennart Kudling / This image has been extracted from another file",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Alfred Wegener, c. 1910",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Alfred_Wegener_1910.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alfred_Wegener_1910.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown authorUnknown author / Bildindex der Kunst und Architektur: object 20550839 – image file fm426293a.jpg",
+      "verified": true
+    }
+  ],
+  "animation": {
+    "template": "directed",
+    "spec_version": 1,
+    "duration_s": 155,
+    "beats": [
+      {
+        "span": "380 million years ago",
+        "action": "sites.show { at: [12.0, -10.0, 48.0, 7.0, 40.0, -78.0], labels: ['Gondwana', 'Europe', 'North America'], alt: 1.9 }",
+        "caption": "Two great lands drift towards each other. In between, the Rheic Ocean grows narrower.",
+        "source": "src-elements",
+        "consequence": false
+      },
+      {
+        "span": "330 million years ago",
+        "action": "sites.show { at: [46, 5], labels: ['Variscan belt'], alt: 1.0 }",
+        "caption": "In Europe the first pieces collide. From Spain to Bohemia the ground is folded into mountains.",
+        "source": "src-elements",
+        "consequence": false
+      },
+      {
+        "span": "310 million years ago",
+        "action": "route.draw { points: [48.5, -56.0, 40.0, -78.0, 33.2, -86.2], labels: ['Newfoundland', 'Appalachians', 'Alabama'], alt: 0.75 }",
+        "caption": "Now Africa pushes against North America. The Appalachians rise, from Alabama to Newfoundland.",
+        "source": "src-nps-grsm",
+        "consequence": false
+      },
+      {
+        "span": "304 million years ago",
+        "action": "flow.arcs { from: [38.5, -80.5], to: [41.15, -8.5], labels: ['Douro Basin'], alt: 1.2 }",
+        "caption": "The same plants grow in West Virginia and in Portugal. There is no longer an ocean between them.",
+        "source": "src-correia-2020",
+        "consequence": true
+      },
+      {
+        "span": "301 million years ago",
+        "action": "sites.show { at: [38.5, -80.5, 41.15, -8.5, 49.5, 14.5], labels: ['West Virginia', 'Douro Basin', 'Bohemian Massif'], alt: 1.3 }",
+        "caption": "High mountains stand along the equator. For many plants they are a wall.",
+        "source": "src-correia-2020",
+        "consequence": false
+      },
+      {
+        "span": "290 million years ago",
+        "action": "sites.show { at: [35.65, -83.5, 18.5, -13.0, 48.0, 7.0], labels: ['Southern Appalachians', 'Mauritanides', 'Variscan belt'], alt: 1.3 }",
+        "caption": "The ocean is gone. North America, Africa and Europe are one land, held together by a seam of mountains.",
+        "source": "src-elements",
+        "consequence": true
+      },
+      {
+        "span": "285 million years ago",
+        "action": "sites.show { at: [46, 10], labels: ['Cooling mountains'], alt: 1.0 }",
+        "caption": "Rain wears the new mountains down. That takes carbon dioxide out of the air and keeps the Earth cold.",
+        "source": "src-merdith-2025",
+        "consequence": true
+      },
+      {
+        "span": "280 million years ago",
+        "action": "sites.show { at: [-27.0, 26.5], labels: ['Southern ice age'], alt: 1.0 }",
+        "caption": "In the south ice lies on Africa, India and Antarctica. They are all close to the pole.",
+        "source": "src-nasa-wegener",
+        "consequence": false
+      },
+      {
+        "span": "260 million years ago",
+        "action": "sites.show { at: [22.0, 5.0], labels: ['Dry inland deserts'], alt: 1.0 }",
+        "caption": "No rain from the sea reaches the heart of this land. A huge desert spreads there.",
+        "source": "src-fan-2026",
+        "consequence": true
+      },
+      {
+        "span": "200 million years ago",
+        "action": "sites.show { at: [35.0, -75.0, 32.0, -8.0], labels: ['North America', 'Morocco'], alt: 1.5 }",
+        "caption": "The land cracks. Sea water flows into the gap, and the Atlantic is born.",
+        "source": "src-usgs-historical",
+        "consequence": true,
+        "media": 1
+      },
+      {
+        "span": "1912",
+        "action": "marker.pin { at: [50.11, 8.68], label: 'Frankfurt talk', alt: 0.6 }",
+        "caption": "In Frankfurt a weather researcher claims that the continents move. Hardly anyone believes Alfred Wegener.",
+        "source": "src-nasa-wegener",
+        "consequence": false,
+        "media": 3
+      },
+      {
+        "span": "1922",
+        "action": "flow.arcs { from: [-15.0, -40.0], to: [-15.0, 13.0], labels: ['South Atlantic fossils'], alt: 1.4 }",
+        "caption": "He shows the same fossils on both sides of the Atlantic, and calls the lost continent Pangaea.",
+        "source": "src-nasa-wegener",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "2025",
+        "action": "marker.pin { at: [35.65, -83.5], label: 'Great Smoky Mountains', alt: 0.45 }",
+        "caption": "The Great Smoky Mountains are what remains of the collision. Rain takes away about five centimetres every thousand years.",
+        "source": "src-nps-grsm",
+        "consequence": true
+      }
+    ]
+  },
   "sources": [
     {
       "id": "src-elements",
       "url": "https://www.elementsmagazine.org/assembling-pangaea-the-complex-morphology-of-the-laurussia-gondwana-collision/",
-      "title": "Assembling Pangaea - The Complex Morphology of the Laurussia - Gondwana Collision",
+      "title": "Assembling Pangaea – The Complex Morphology of the Laurussia – Gondwana Collision",
       "publisher": "Elements Magazine (Mineralogical Society of America and partner societies)",
-      "author": "Elements Magazine (Mineralogical Society of America and partner societies)",
+      "author": "J. Brendan Murphy, R. Damian Nance, Karel Schulmann, Yvette D. Kuiper, and José R. Martínez Catalán",
       "date_published": "2025-12",
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "summary",
-        "regions"
+        "where",
+        "where.historical_geography_source",
+        "what",
+        "how",
+        "numbers.collision_late_stage",
+        "numbers.collision_series",
+        "animation"
       ]
     },
     {
-      "id": "src-nance",
-      "url": "https://researchportal.port.ac.uk/en/publications/evolution-of-the-rheic-ocean/",
-      "title": "Evolution of the Rheic Ocean (Nance et al., Gondwana Research 17:194-222)",
-      "publisher": "University of Portsmouth Research Portal",
-      "author": "University of Portsmouth Research Portal",
-      "date_published": "2010",
-      "accessed": "2026-10-22",
+      "id": "src-correia-2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7015919/",
+      "title": "Iberian-Appalachian connection is the missing link between Gondwana and Laurasia that confirms a Wegenerian Pangaea configuration",
+      "publisher": "Scientific Reports (Nature Portfolio, via PubMed Central)",
+      "author": "Pedro Correia and J. Brendan Murphy",
+      "date_published": "2020-02-12",
+      "accessed": "2026-12-25",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "when",
-        "summary"
+        "when.as_recorded",
+        "where.geometry",
+        "who",
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "numbers.pangaea_b_offset",
+        "numbers.iberian_link_age",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-merdith-2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827867/",
+      "title": "Phanerozoic icehouse climates as the result of multiple solid-Earth cooling mechanisms",
+      "publisher": "Science Advances (AAAS, via PubMed Central)",
+      "author": "Andrew S. Merdith, Thomas M. Gernon, Pierre Maffre, Yannick Donnadieu, Yves Goddéris, Jack Longman, R. Dietmar Müller, and Benjamin J. W. Mills",
+      "date_published": "2025-02-14",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-fan-2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850544/",
+      "title": "Continental assembly intensified desert nitrogen depletion during the Phanerozoic",
+      "publisher": "Science Advances (AAAS, via PubMed Central)",
+      "author": "Wei-Guo Fan and Xue-Yan Liu",
+      "date_published": "2026-12-09",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nps-grsm",
+      "url": "https://www.nps.gov/grsm/learn/nature/geology.htm",
+      "title": "Geology — Great Smoky Mountains National Park",
+      "publisher": "U.S. National Park Service",
+      "author": "National Park Service",
+      "date_published": "2025-02-21",
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "when.as_recorded",
+        "where.geometry",
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers.appalachian_collision_nps",
+        "numbers.erosion_rate",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-usgs-historical",
+      "url": "https://pubs.usgs.gov/gip/dynamic/historical.html",
+      "title": "This Dynamic Earth: Historical perspective",
+      "publisher": "U.S. Geological Survey",
+      "author": "W. Jacquelyne Kious and Robert I. Tilling",
+      "date_published": "1996 (page updated 2025-07-11)",
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where.geometry",
+        "who",
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nasa-wegener",
+      "url": "https://science.nasa.gov/earth/earth-observatory/alfred-wegener",
+      "title": "Alfred Wegener (1880–1930)",
+      "publisher": "NASA Earth Observatory",
+      "author": "Patrick Hughes",
+      "date_published": "2001-02-08 (updated 2026-02-09)",
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "when.as_recorded",
+        "who",
+        "what",
+        "why_it_matters",
+        "animation"
       ]
     },
     {
@@ -120,23 +491,40 @@
       "title": "Wikidata: Appalachian Mountains (Q93332)",
       "publisher": "Wikidata",
       "author": "Wikidata",
-      "date_published": "",
-      "accessed": "2026-10-22",
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where.lat",
-        "where.lon"
+        "where.lon",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-geonames-appal",
+      "url": "https://www.geonames.org/5178401/appalachian-mountains.html",
+      "title": "GeoNames: Appalachian Mountains (5178401)",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon",
+        "where.coordinate_sources"
       ]
     },
     {
       "id": "src-gplates-gws",
       "url": "https://gwsdoc.gplates.org/models",
-      "title": "GPlates Web Service: reconstruction models (MERDITH2021, PALEOMAP, MULLER2019); reconstruct_points queries run 2026-10-22",
-      "publisher": "EarthByte Group, University of Sydney (GPlates Web Service)",
+      "title": "GPlates Web Service: reconstruction models (MERDITH2021, PALEOMAP, MULLER2019)",
+      "publisher": "EarthByte Group, University of Sydney",
       "author": "EarthByte / GPlates",
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -144,7 +532,130 @@
       ]
     }
   ],
-  "reviewer_note": "Pangaea assembly was diachronous, so the dates are a representative window, not a single event. The pin is the Appalachian Mountains centre point on Wikidata (the southern Appalachians hosted the ~290 Ma terminal collision per Murphy et al.). The Nance et al. abstract gives only period names, not numeric ages. Paleo-position computed at 310 Ma.",
+  "confidence": "established",
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Researchers who see an early fit",
+      "account": "The same dry-land plants grew in West Virginia and Portugal. So the lands already lay side by side.",
+      "sources": [
+        "src-correia-2020"
+      ]
+    },
+    {
+      "holder": "Researchers who measure old magnetism",
+      "account": "The magnetism in the rock says something else. The south lay 3,000 kilometres farther east and slid into place later.",
+      "sources": [
+        "src-correia-2020"
+      ]
+    },
+    {
+      "holder": "Geologists around 1920",
+      "account": "Continents that plough through solid ocean floor? And what is supposed to push them?",
+      "sources": [
+        "src-usgs-historical"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "collision_late_stage",
+      "label": "Main late-stage collision window (Laurussia and Gondwana)",
+      "low": 290,
+      "high": 330,
+      "unit": "million years ago",
+      "estimate": true,
+      "as_of": "2025",
+      "source": "src-elements",
+      "note": "Murphy et al. (2025) date late-stage collisional events to 330–290 Ma, ending with terminal collision near 290 Ma."
+    },
+    {
+      "field": "collision_series",
+      "label": "Full Alleghanian–Mauritanide–Variscan collision series",
+      "low": 290,
+      "high": 380,
+      "unit": "million years ago",
+      "estimate": true,
+      "as_of": "2025",
+      "source": "src-elements",
+      "note": "Wider series of mountain-building events spanning about 380 to 290 Ma in Murphy et al. (2025)."
+    },
+    {
+      "field": "iberian_link_age",
+      "label": "Age of the Iberian–Appalachian dryland plant link",
+      "low": 299,
+      "high": 307,
+      "unit": "million years ago",
+      "estimate": true,
+      "as_of": "2020",
+      "source": "src-correia-2020",
+      "note": "Late Pennsylvanian age window documented in Correia and Murphy (2020)."
+    },
+    {
+      "field": "pangaea_b_offset",
+      "label": "Eastward offset of Gondwana in the Pangaea-B model",
+      "low": 3000,
+      "high": 3000,
+      "unit": "km",
+      "estimate": true,
+      "as_of": "2020",
+      "source": "src-correia-2020",
+      "note": "Approximate single offset reported in Correia and Murphy (2020) relative to the classic Pangaea-A fit."
+    },
+    {
+      "field": "appalachian_collision_nps",
+      "label": "North American and African plate collision window (Appalachians)",
+      "low": 245,
+      "high": 310,
+      "unit": "million years ago",
+      "estimate": true,
+      "as_of": "2025",
+      "source": "src-nps-grsm",
+      "note": "Broad window given by the U.S. National Park Service for the collision forming the Appalachian Mountains."
+    },
+    {
+      "field": "erosion_rate",
+      "label": "Modern erosion rate of the Great Smoky Mountains",
+      "low": 2,
+      "high": 2,
+      "unit": "inches per 1,000 years",
+      "estimate": true,
+      "as_of": "2025",
+      "source": "src-nps-grsm",
+      "note": "Single approximate figure (about 5 cm per 1,000 years); the source states 'about two inches every thousand years'."
+    }
+  ],
+  "importance": {
+    "score": 5,
+    "justification": "Joined almost all continental crust into one supercontinent, setting the stage for the Mesozoic breakup and the opening of the Atlantic."
+  },
+  "aliases": [
+    {
+      "name": "Pangea",
+      "language": "en",
+      "period": "Common alternative spelling, 1920s–present"
+    },
+    {
+      "name": "Pangäa",
+      "language": "de",
+      "period": "Alfred Wegener's German name, 1920s–present"
+    },
+    {
+      "name": "Alleghanian–Mauritanide–Variscan orogeny",
+      "language": "en",
+      "period": "Geological name for the collision"
+    },
+    {
+      "name": "Pangaea-A and Pangaea-B",
+      "language": "en",
+      "period": "Competing late Paleozoic configurations"
+    }
+  ],
+  "layers": [
+    "plates",
+    "climate"
+  ],
+  "reviewer_note": "Pangaea assembly happened in waves over tens of millions of years, so 330–290 Ma is a representative late-stage window rather than one moment. We summarize the Pangaea-B studies through Correia and Murphy (2020) rather than opening Irving or Muttoni directly. The pin on the Appalachians is a stand-in for a collision spanning three continents; the 2026 desert-nitrogen paper (Fan and Liu) models trends rather than direct fossil measurements.",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -160,35 +671,14 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "new"
     }
   ],
-  "published_at": "2026-10-22T06:07:24.636Z",
-  "animation": {
-    "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
-    "beats": [
-      {
-        "span": "c. 335 million years ago",
-        "action": "flow.arcs { from: [5, 20], to: [38, -79], labels: ['Gondwana moves in'] }",
-        "caption": "The Rheic Ocean closes as Gondwana and Laurussia draw together.",
-        "source": "src-elements",
-        "consequence": false
-      },
-      {
-        "span": "c. 320 million years ago",
-        "action": "sites.show { at: [38, -79, 34.5, -94, 48, 7], labels: ['Alleghanian', 'Ouachita', 'Variscan'] }",
-        "caption": "Where the continents meet, mountain belts rise in what are now North America and Europe.",
-        "source": "src-nance",
-        "consequence": false
-      },
-      {
-        "span": "c. 290 million years ago",
-        "action": "pulse { lat: 38, lon: -79, radius_km: 1800, label: 'Pangaea' }",
-        "caption": "By about 290 million years ago the collision is complete. The continents are joined in one, Pangaea.",
-        "source": "src-elements",
-        "consequence": true
-      }
-    ]
-  }
+  "author": "historian-agent:gemini-helium",
+  "updated": "2026-12-25",
+  "published_at": "2026-12-25T11:45:41.540Z"
 }
