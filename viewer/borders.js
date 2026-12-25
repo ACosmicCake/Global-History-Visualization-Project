@@ -80,7 +80,7 @@ window.Borders = (() => {
           for (let k = 0; k < steps; k++) seg.push(...xyz(b + (d - b) * k / steps, a + (c - a) * k / steps), ...xyz(b + (d - b) * (k + 1) / steps, a + (c - a) * (k + 1) / steps));
         }
       }
-      ctx.fillStyle = `hsla(${hue(name)}, 55%, 62%, 0.2)`; ctx.fill('evenodd');
+      ctx.fillStyle = `hsla(${hue(name)}, 55%, 62%, 0.08)`; ctx.fill('evenodd');
       if (area >= 40000) { // named at the middle of its largest ring
         const big = rings.reduce((m, r) => (r.length > m.length ? r : m), rings[0]);
         const lon = big.reduce((a, p) => a + p[0], 0) / big.length, lat = big.reduce((a, p) => a + p[1], 0) / big.length;

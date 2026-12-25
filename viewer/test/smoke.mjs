@@ -214,9 +214,9 @@ async function run(name, opts, budget) {
   check(await soon(() => document.querySelector('#d-body .d-title')?.textContent === 'Earth, 1600 CE'), 'Earth then follows the strip');
   await page.click('#d-back');
   check(await soon(() => document.querySelector('#panel').dataset.card === 'browse' && window.atlas.state.t === 1600), 'going back leaves the date where the strip was moved to');
-  // people: the glow and the cities follow the date, a city under the pointer opens its place, and both can be turned off
+  // people: their dots and the cities follow the date, a city under the pointer opens its place, and both can be turned off
   await at(1500);
-  check(await soon(async () => { const { citiesNow, glowOn } = await import('./app/people.js'); return citiesNow().length > 100 && glowOn(); }), 'at 1500 the globe shows where people lived, and more than 100 cities');
+  check(await soon(async () => { const { citiesNow, crowdSize } = await import('./app/people.js'); return citiesNow().length > 100 && crowdSize() > 1000; }), 'at 1500 the globe shows where people lived, and more than 100 cities');
   const beijing = () => page.evaluate(async () => { const { citiesNow } = await import('./app/people.js'); return citiesNow().find(c => c.name === 'Beijing')?.n || 0; });
   const then = await beijing();
   await at(1900);
@@ -236,8 +236,27 @@ async function run(name, opts, budget) {
   check(city && await soon(() => /^Near /.test(document.querySelector('.b-head h2')?.textContent) && /^About .* people, 1900 CE$/.test(document.querySelector('.b-hint')?.textContent)), `a city's dot opens what happened there, with how many lived in it (${city?.name})`);
   await page.waitForTimeout(400);
   if (city) await page.click('.b-all');
+  // a marker stands on its point, above its place, and its head is what opens it
+  const head = await page.evaluate(async () => {
+    const { pinSprites, pinBoxes } = await import('./app/pins.js'), g = window.atlas.globe, el = g.renderer().domElement, r = el.getBoundingClientRect();
+    for (const { p, sprite } of pinSprites.values()) {
+      if (p.cluster || p.importance < 4 || !sprite.visible) continue;
+      const at = g.getScreenCoords(p.lat, p.lon, 0), mine = pinBoxes.find(([a, , c, d]) => Math.hypot((a + c) / 2 - at.x, d - at.y) < 3);
+      if (!mine) continue;
+      const x = (mine[0] + mine[2]) / 2, y = mine[1] + (mine[2] - mine[0]) / 2;
+      if (pinBoxes.some(b => b !== mine && b[0] < x + 16 && b[2] > x - 16 && b[1] < y + 16 && b[3] > y - 16)) continue;
+      if ([[0, 0], [0, -26], [0, 26], [-26, 0], [26, 0]].every(([dx, dy]) => document.elementFromPoint(x + r.left + dx, y + r.top + dy) === el)) return { id: p.id, x: x + r.left, y: y + r.top };
+    }
+  });
+  if (head) {
+    if (!phone) { await page.mouse.move(head.x - 1, head.y); await page.waitForTimeout(300); }
+    await (phone ? page.touchscreen.tap(head.x, head.y) : page.mouse.click(head.x, head.y));
+  }
+  check(head && await soon(id => window.atlas.state.selected === id, head.id), `a map pin's head opens its entry (${head?.id})`);
+  await page.click('#d-back');
+  await soon(() => document.querySelector('#panel').dataset.card === 'browse');
   await at(-20000);
-  check(await page.evaluate(async () => { const { citiesNow, glowOn } = await import('./app/people.js'); return !citiesNow().length && !glowOn(); }), 'no people are drawn before the first estimate');
+  check(await page.evaluate(async () => { const { citiesNow, crowdSize } = await import('./app/people.js'); return !citiesNow().length && !crowdSize(); }), 'no people are drawn before the first estimate');
   await at(1600);
   await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 28, lng: 25, altitude: 1.9 }, 0));
   // an entry opened from the list stacks on it, and an entry already under way leaves the date alone

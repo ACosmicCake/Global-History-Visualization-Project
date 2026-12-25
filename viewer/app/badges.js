@@ -22,9 +22,9 @@ export const DOMAINS = {
 export const baseColor = p => (DOMAINS[p.domains?.[0]] || [0, '#ffffff'])[1];
 // outlines (amendment A1) draw as faint, translucent pins so full records stand out
 export const colorOf = p => (p.outline ? baseColor(p) + '66' : baseColor(p));
-// ---------- pin badges: a coloured disc with the domain's glyph, drawn once per domain on a canvas
+// ---------- pin badges: a coloured map pin with the domain's glyph in its head, drawn once per domain on a canvas
 export function drawGlyph(g, kind, s) {
-  // s = glyph box size; origin at the badge centre; dark ink on the coloured disc
+  // s = glyph box size; origin at the badge centre; dark ink on the coloured head
   const L = (pts, close) => {
     g.beginPath();
     pts.forEach(([x, y], i) => (i ? g.lineTo(x * s, y * s) : g.moveTo(x * s, y * s)));
@@ -217,6 +217,8 @@ export function drawGlyph(g, kind, s) {
 }
 export const BADGE_PX = 96,
   GOLD = '#e3bd6e',
+  HEAD_Y = 0.32, // how far down the badge the middle of the pin's head and its point are
+  TIP_Y = 0.96,
   badgeCache = new Map();
 export function badgeCanvas(domain, full) {
   const key = `${domain}|${full}`;
@@ -225,22 +227,23 @@ export function badgeCanvas(domain, full) {
   const c = document.createElement('canvas');
   c.width = c.height = BADGE_PX;
   const g = c.getContext('2d'),
-    m = BADGE_PX / 2,
-    r = BADGE_PX * 0.34;
-  g.translate(m, m);
-  g.shadowColor = 'rgba(0,0,0,0.55)';
-  g.shadowBlur = BADGE_PX * 0.09;
-  g.shadowOffsetY = BADGE_PX * 0.02;
+    r = BADGE_PX * 0.27;
+  g.translate(BADGE_PX / 2, BADGE_PX * HEAD_Y);
+  g.shadowColor = 'rgba(0,0,0,0.6)';
+  g.shadowBlur = BADGE_PX * 0.07;
   g.beginPath();
-  g.arc(0, 0, r, 0, 7);
+  g.arc(0, 0, r, Math.PI * 0.83, Math.PI * 0.17);
+  g.lineTo(0, BADGE_PX * (TIP_Y - HEAD_Y));
+  g.closePath();
+  g.lineJoin = 'round';
   g.fillStyle = col;
   g.fill();
   g.shadowColor = 'transparent';
-  g.lineWidth = full ? BADGE_PX * 0.07 : BADGE_PX * 0.025; // full records wear a gold ring, outlines a fine pale one
-  g.strokeStyle = full ? GOLD : 'rgba(255,255,255,0.5)';
+  g.lineWidth = full ? BADGE_PX * 0.06 : BADGE_PX * 0.035; // full records wear a gold ring, outlines a fine pale one
+  g.strokeStyle = full ? GOLD : 'rgba(255,255,255,0.9)';
   g.stroke();
-  g.fillStyle = g.strokeStyle = 'rgba(12,17,28,0.88)';
-  drawGlyph(g, glyph, r * 1.15);
+  g.fillStyle = g.strokeStyle = 'rgba(12,17,28,0.9)';
+  drawGlyph(g, glyph, r * 1.2);
   badgeCache.set(key, c);
   return c;
 }
@@ -312,8 +315,8 @@ export const crowdTexture = (domain, full, n) => {
   const label = n > 99 ? '99+' : String(n);
   return cachedTexture(`crowd|${domain}|${full}|${label}`, g => {
     g.drawImage(badgeCanvas(domain, full), -BADGE_PX / 2, -BADGE_PX / 2);
-    const x = BADGE_PX * 0.27,
-      y = -BADGE_PX * 0.27,
+    const x = BADGE_PX * 0.29,
+      y = BADGE_PX * (HEAD_Y - 0.68),
       r = BADGE_PX * 0.17;
     g.beginPath();
     g.arc(x, y, r, 0, 7);
@@ -333,6 +336,8 @@ export const crowdTexture = (domain, full, n) => {
 export const CLOSE_AT = { 3: 0.3, 2: 0.15, 1: 0.08 };
 export const isMajor = p => p.importance >= 4;
 export const standsOut = (p, alt) => isMajor(p) || alt < (CLOSE_AT[p.importance] ?? CLOSE_AT[1]);
+// markers are map pins that stand on their point; dots and stacks lie centred on their place
+export const isPin = (p, big) => (p.cluster ? isMajor(p) : big);
 export const pinTexture = (p, big) =>
   p.cluster
     ? isMajor(p)

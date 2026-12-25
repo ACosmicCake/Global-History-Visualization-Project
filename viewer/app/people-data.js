@@ -32,8 +32,49 @@ export function framesAt(years, y) {
   return { a: years[i], b: years[j], f: j === i ? 0 : (y - years[i]) / (years[j] - years[i]) };
 }
 
-// a city's dot in pixels across: ten times the people make it a little over twice as wide
-export const cityPx = n => Math.min(22, Math.max(2.5, 10 * (n / 1e6) ** 0.34));
+// ---------- people as dots. A population map is a grid of half degrees, from the north-west corner; each grey level is the
+// logarithm of people per km², from 0.1 (just above 0) to 10,000 (255), and 0 is nobody
+export const MAP_W = 720,
+  MAP_H = 360,
+  PER_DOT = 250000;
+const DENSITY = Float64Array.from({ length: 256 }, (_, v) => (v ? 10 ** ((v / 255) * 5 - 1) : 0));
+const cellArea = row => 111.195 ** 2 * 0.25 * Math.cos(((89.75 - row / 2) * Math.PI) / 180); // km²
+// a number from 0 to 1 that is always the same for the same n, so a dot keeps its place whenever it is drawn
+const chance = n => {
+  let h = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d);
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
+  return ((h ^ (h >>> 15)) >>> 0) / 2 ** 32;
+};
+// The dots of two maps, laid out together: where each stands, how many dots' worth of people its cell holds in each map
+// (held, in pairs), and how many the cell must hold for it to show (need). A cell with too few people for a dot of its
+// own shows one by chance, as likely as it is full, so the dots add up to the world's people.
+export function crowdOf(a, b) {
+  const lat = [],
+    lon = [],
+    need = [],
+    held = [];
+  for (let row = 0, k = 0; row < MAP_H; row++) {
+    const dots = cellArea(row) / PER_DOT;
+    for (let col = 0; col < MAP_W; col++, k++) {
+      if (!a[k] && !b[k]) continue;
+      const na = DENSITY[a[k]] * dots,
+        nb = DENSITY[b[k]] * dots,
+        most = Math.max(na, nb);
+      for (let i = 0, at = 1 - chance(k * 1024); at < most; i++, at++) {
+        lat.push(90 - (row + chance(k * 1024 + i * 2 + 1)) / 2);
+        lon.push(-180 + (col + chance(k * 1024 + i * 2 + 2)) / 2);
+        need.push(at);
+        held.push(na, nb);
+      }
+    }
+  }
+  return { lat, lon, need: Float32Array.from(need), held: Float32Array.from(held) };
+}
+// a dot's size in pixels: finer the more of them crowd a globe of this radius on the screen, so the busiest lands do not fill in solid
+export const crowdPx = (dots, radius) => 3 * Math.min(1.25, Math.max(0.4, ((2500 * (radius / 450) ** 2) / Math.max(1, dots)) ** 0.25));
+
+// a city's ring in pixels across: ten times the people make it about twice as wide
+export const cityPx = n => Math.min(13, Math.max(2.5, 7 * (n / 1e6) ** 0.3));
 // how many cities show from a height: the largest from afar, and more as the camera comes in
 export const cityLimit = (alt, small) => Math.round((small ? 60 : 140) / Math.min(1, alt / 1.5) ** 2);
 
