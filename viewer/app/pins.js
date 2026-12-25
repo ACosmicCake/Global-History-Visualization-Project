@@ -5,6 +5,7 @@ import { state } from './state.js';
 import { CLOSE_AT, isMajor, pinTexture, standsOut } from './badges.js';
 import { GLOBE_R, globe, hoverId, render } from './main.js';
 import { gamePins } from './game.js';
+import { placeCities } from './people.js';
 const { THREE } = window; // the vendored libraries (classic scripts)
 
 // in deep time a pin rides on its plate: today's find spot turned with the same rotation as the continents shown,
@@ -91,7 +92,8 @@ export function placePinSprites() {
     now = performance.now();
   const k = 2 / (H * p11),
     lm = labelMin(),
-    wanted = [];
+    wanted = [],
+    badges = []; // where the pins themselves are, as boxes
   const win = windowNow(),
     ahead = Math.max(1e-6, win.to - state.t),
     behind = Math.max(1e-6, state.t - win.from);
@@ -133,6 +135,11 @@ export function placePinSprites() {
     sprite.material.opacity = vis * (1 - 0.65 * far) * (big ? 1 : 0.88) * (telling && !special ? 0.3 : 1);
     const px = pinPx(p, state.alt, big) * (1 - 0.25 * far);
     sprite.scale.setScalar(px * k);
+    if (onScreen) {
+      const x = ((_v.x + 1) * W) / 2, // _v still holds this pin's place on the screen
+        y = ((1 - _v.y) * H) / 2;
+      badges.push([x - px / 2, y - px / 2, x + px / 2, y + px / 2]);
+    }
     if (halo) {
       const pulse = 1.9 + 0.35 * Math.sin(now / 380);
       halo.visible = sprite.visible;
@@ -172,10 +179,13 @@ export function placePinSprites() {
     label.scale.set(lw * k, lh * k, 1);
     label.center.set(-(w.px / 2 + 2) / lw, 0.5); // anchor the text just right of the badge
   }
+  placeCities(placed, badges, k, W, H, cam); // then the largest cities
   window.Borders?.placeLabels(placed, state.alt, k, W, H, cam); // polity names take what space is left
   pinsSeen = seen;
   labelBoxes = shown;
+  pinBoxes = badges;
 }
+export let pinBoxes = []; // where the pins themselves are on the screen this frame, as boxes
 export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (read by the smoke test)
 // how many of the shown pins face the camera, how many of those are on the screen, the importance-weighted centre of them all, and the regions of those
 // out of view; measured each frame by placePinSprites

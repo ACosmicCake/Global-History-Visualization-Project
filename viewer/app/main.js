@@ -20,6 +20,7 @@ import { startFilm } from './film.js';
 import { applyHash, flash, queueURL, resumeLast, setRestoring } from './url.js';
 import { checkCurve } from './vitals.js';
 import { initCue } from './cue.js';
+import { updatePeople } from './people.js';
 import { gameMarks, gameTick, startGame } from './game.js';
 import { back, drawerOpen, openArea, openCard, registerCard, restoreStack, setSheet, sheetStep, stamp, top } from './drawer.js';
 const { THREE, Globe } = window;
@@ -396,6 +397,7 @@ export function updateSky() {
   state.humid = humidAt(bp);
   window.Space.setClimate(Math.min(1, state.seaDrop / 125), state.humid);
   window.Borders?.update(state.t, state.borders && !state.film);
+  updatePeople();
   window.DeepTime?.update(state.paleoMa >= 10 ? -state.t / 1e6 : null); // past the plate model the names ride the cratons' best-guess path
   window.Fossils.update(state.fossils && state.paleoMa != null ? -state.t / 1e6 : null);
   window.Spacecraft?.update(state.film ? -1e9 : state.t, state.t > -4000 ? yearToDate(state.t) : new Date());
@@ -589,6 +591,8 @@ setInterval(() => {
 }, 60000); // the real Sun keeps moving while the page sits still
 for (const [id, key] of [
   ['#borders', 'borders'],
+  ['#people', 'people'],
+  ['#cities', 'cities'],
   ['#paths', 'paths'],
   ['#coastlines', 'coastlines'],
   ['#clouds', 'clouds'],

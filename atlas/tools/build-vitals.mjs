@@ -118,9 +118,9 @@ const out = {
     moon: { label: 'Moon distance', unit: ' km', digits: -3, points: TIDES.map(t => [t[0] * 1000, t[2]]), source: 'Average distance, from the same measurements in Farhat et al. 2022; straight lines between them. Back to 3.2 billion years ago.' },
   },
 };
-// build-fossils.mjs adds the "life" curve; keep it across a rebuild
-const vitalsFile = path.join(VIEWER, 'paleo', 'vitals.json'), earlier = fs.existsSync(vitalsFile) ? JSON.parse(fs.readFileSync(vitalsFile, 'utf8')).series.life : null;
-if (earlier) out.series.life = earlier;
+// build-fossils.mjs adds the "life" curve and build-people.mjs the "people" one; keep them across a rebuild
+const vitalsFile = path.join(VIEWER, 'paleo', 'vitals.json'), earlier = fs.existsSync(vitalsFile) ? JSON.parse(fs.readFileSync(vitalsFile, 'utf8')).series : {};
+for (const k of ['life', 'people']) if (earlier[k]) out.series[k] = earlier[k];
 fs.writeFileSync(vitalsFile, JSON.stringify(out));
 
 // ---------- what to look at before trusting the file

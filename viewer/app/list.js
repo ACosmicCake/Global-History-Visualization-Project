@@ -20,6 +20,7 @@ import { startGame } from './game.js';
 import { earthRow } from './earth.js';
 import { savedCount, savedView } from './mytour.js';
 import { kmBetween } from './panel.js';
+import { cityNote } from './people.js';
 const { THREE } = window;
 
 // ---------- rows
@@ -208,9 +209,11 @@ export function openPlace(lat, lon, km, name = '') {
 }
 function placeView(c, box) {
   const { lat, lon, km, name } = c.place,
+    note = cityNote(c.place),
     all = near(lat, lon, km).sort((a, b) => a.start - b.start || b.importance - a.importance);
   box.innerHTML =
     head(name ? `Near ${name}` : 'This place', `${all.length || 'No'} ${all.length === 1 ? 'entry' : 'entries'} within ${km} km, from any time`, '<button class="b-all">Show all places</button>') +
+    (note ? `<p class="b-hint">${esc(note)}</p>` : '') +
     AGES.map(a => group(a.name, all.filter(p => ageAt(p.start) === a))).join('');
   wire(box);
   box.querySelector('.b-all').onclick = () => openBase(fresh());
