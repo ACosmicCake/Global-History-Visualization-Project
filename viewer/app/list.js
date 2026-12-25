@@ -7,7 +7,7 @@ import { AGES, ageAt, windowAt } from './ages.js';
 import { domainOn, fmtYear, inWindow } from './time.js';
 import { state } from './state.js';
 import { DOMAINS, badgeURL } from './badges.js';
-import { find, fold, parseDate, readIndex } from './find.js';
+import { find, fold, parseWhen, readIndex } from './find.js';
 import { placed } from './pins.js';
 import { dataReady, deepTime, drawHere, globe, goTo, openKeys, render } from './main.js';
 import { closeDrawer, drawerOpen, openArea, openBase, openCard, phone, registerCard, setBase, setSheet, sheetStep, stack, top } from './drawer.js';
@@ -238,12 +238,20 @@ function loadIndex() {
 }
 function results(c, box) {
   const hits = find(state.pins, c.q, index),
-    year = parseDate(fold(c.q).trim().replace(/,/g, '').replace(/\s+/g, ' '));
+    year = parseWhen(c.q);
   box.innerHTML =
     head(hits.length ? `${hits.length} for “${c.q}”` : `Nothing for “${c.q}”`, 'From all of history') +
     (year != null ? `<button class="b-year">Go to ${esc(fmtYear(year))}</button>` : '') +
-    (hits.length ? rows(hits.slice(0, 40)) : '<p class="b-none">Try fewer or other words.</p>');
+    (hits.length ? rows(hits.slice(0, c.more)) + (hits.length > c.more ? `<button class="b-more">Show more (${hits.length - c.more} left)</button>` : '') : '<p class="b-none">Try fewer or other words.</p>');
   wire(box);
+  const more = box.querySelector('.b-more');
+  if (more)
+    more.onclick = () => {
+      const from = c.more;
+      c.more += 60;
+      results(c, box);
+      box.querySelectorAll('.rows button')[from]?.focus({ preventScroll: true }); // the first of the new ones
+    };
   const go = box.querySelector('.b-year');
   if (go)
     go.onclick = () => {
@@ -271,6 +279,7 @@ function typed() {
   }
   if (c?.q) {
     c.q = q;
+    c.more = 40;
     results(c, $('#d-body .b-main'));
     $('#d-body').scrollTop = 0;
     queueURL();
@@ -372,6 +381,17 @@ export function drawTopics() {
       .map(([k, [name]]) => `<button data-k="${k}" aria-pressed="${state.topics.has(k)}">${esc(name)}</button>`)
       .join('');
 }
+// where the topics stand in one row, a mouse's wheel moves it
+$('#topics').addEventListener(
+  'wheel',
+  e => {
+    const box = e.currentTarget;
+    if (box.scrollWidth <= box.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    box.scrollLeft += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+  },
+  { passive: false },
+);
 $('#topics').onclick = e => {
   const k = e.target.closest('button')?.dataset.k;
   if (k === undefined) return;

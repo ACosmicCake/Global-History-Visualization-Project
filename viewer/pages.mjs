@@ -106,15 +106,21 @@ export function browsePage(recs, recent = recentPayload(recs)) {
   const body = `<h1>All records</h1>
 <p>Every record in the atlas in time order, ${recs.length.toLocaleString('en')} in all. This page needs no 3D graphics, so it also works on older devices and with screen readers.</p>
 ${recent.length ? `<section class="recent"><h2>Recently added <small><a href="feed.xml">Feed</a></small></h2><ul class="list">${recent.slice(0, 10).map(r => `<li><a href="r/${esc(r.id)}.html">${esc(r.title)}</a> <small>${esc(r.display)} · added ${esc(r.added.slice(0, 10))}</small></li>`).join('')}</ul></section>` : ''}
+<nav class="eras" aria-label="Eras">${ERAS.map(([name, from, to], i) => (sorted.some(r => r.when.start.year >= from && r.when.start.year < to) ? `<a href="#era-${i}">${esc(name)}</a>` : '')).join(' ')}</nav>
 <label class="filter">Filter this page <input id="f" type="search" autocomplete="off"></label>
-${ERAS.map(([name, from, to]) => {
+<p id="n" class="found" role="status"></p>
+${ERAS.map(([name, from, to], i) => {
     const rows = sorted.filter(r => r.when.start.year >= from && r.when.start.year < to);
-    return rows.length ? `<section><h2>${esc(name)} <small>${rows.length}</small></h2><ul class="list">${rows.map(r => `<li><a href="r/${esc(r.id)}.html">${esc(r.title)}</a> <small>${esc(r.when.display)}</small></li>`).join('')}</ul></section>` : '';
+    return rows.length ? `<section id="era-${i}"><h2>${esc(name)} <small>${rows.length}</small></h2><ul class="list">${rows.map(r => `<li><a href="r/${esc(r.id)}.html">${esc(r.title)}</a> <small>${esc(r.when.display)}</small></li>`).join('')}</ul></section>` : '';
   }).join('\n')}
 <script>
+// accents don't matter ("Cordoba" finds Córdoba), and every word must be there, in any order
+const fold = t => t.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
 document.getElementById('f').addEventListener('input', e => {
-  const q = e.target.value.trim().toLowerCase();
-  document.querySelectorAll('.list li').forEach(li => { li.hidden = !!q && !li.textContent.toLowerCase().includes(q); });
+  const words = fold(e.target.value).split(/\\s+/).filter(Boolean);
+  document.querySelectorAll('.list li').forEach(li => { const t = (li.dataset.t ||= fold(li.textContent)); li.hidden = !words.every(w => t.includes(w)); });
+  const n = document.querySelectorAll('main section:not(.recent) .list li:not([hidden])').length;
+  document.getElementById('n').textContent = !words.length ? '' : n ? n.toLocaleString('en') + (n === 1 ? ' record' : ' records') : 'No record matches. Try fewer or other words.';
   document.querySelectorAll('main section').forEach(s => { s.hidden = !s.querySelector('li:not([hidden])'); });
 });
 </script>`;
@@ -191,7 +197,7 @@ export function coveragePage(recs) {
 <h2>The emptiest cells of human history</h2>
 <ul class="list thin">${thin.map(c => `<li>${esc(REGION_LABELS[c.reg])}, ${esc(ERAS[c.i][0].replace(/^./, m => m.toLowerCase()))} <small>${c.n ? `${c.n} record${c.n === 1 ? '' : 's'}` : 'no records'}</small></li>`).join('')}</ul>
 <h2>Regions and eras</h2>
-<div class="cov-wrap"><table class="cov">
+<div class="cov-wrap" tabindex="0" role="region" aria-label="Regions and eras"><table class="cov">
 <thead><tr><th scope="col">Region</th>${ERAS.map(([name]) => `<th scope="col">${esc(name)}</th>`).join('')}</tr></thead>
 <tbody>
 ${regions.map(reg => `<tr><th scope="row">${esc(REGION_LABELS[reg].replace(/^the /, '').replace(/^./, m => m.toUpperCase()))}</th>${ERAS.map((e, i) => {

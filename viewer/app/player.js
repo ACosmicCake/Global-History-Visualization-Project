@@ -63,10 +63,18 @@ function draw() {
   $('#p-close').setAttribute('aria-label', p.close || (p.word === 'Stop' ? 'Leave the tour' : 'Close the story'));
   $('#p-prev').setAttribute('aria-label', p.prev || 'Previous step');
   $('#p-next').setAttribute('aria-label', p.next || 'Next step');
+  fitCards();
   mark(p.i, true);
   buttons();
   p.extra?.();
 }
+// the cards are as tall as the longest of them needs, up to about a third of the screen, so none is cut off
+function fitCards() {
+  const css = document.documentElement.style;
+  css.setProperty('--step', '100px');
+  css.setProperty('--step', `${Math.max(100, Math.min(Math.round(innerHeight * 0.32), Math.max(...[...row.children].map(d => d.scrollHeight))))}px`);
+}
+addEventListener('resize', () => player() && fitCards());
 // other cards from here on (another branch of a chain of causes)
 export function recard(cards, i) {
   Object.assign(player(), { cards, i, ended: false });

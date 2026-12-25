@@ -9,7 +9,7 @@ import { DOMAINS } from './badges.js';
 import { closePanel, kmBetween } from './panel.js';
 import { stopPlay, timer } from './strip.js';
 import { globe, globeAt, render } from './main.js';
-import { closeDrawer, openCard, phone, registerCard, setSheet, top } from './drawer.js';
+import { closeDrawer, openCard, phone, registerCard, setPeek, setSheet, top } from './drawer.js';
 
 const ROUNDS = 5,
   BEST = 'atlas.game.best';
@@ -75,7 +75,7 @@ export function startGame(ids) {
   if (!asked.length) return;
   closePanel();
   if (timer) stopPlay();
-  state.game = { asked, i: 0, guess: null, revealed: false, results: [] };
+  state.game = { from: { t: state.t, any: state.any, pov: globe.pointOfView() }, asked, i: 0, guess: null, revealed: false, results: [] };
   document.body.classList.add('game');
   openCard({ type: 'game' }, { reset: true });
   newRound();
@@ -91,10 +91,15 @@ function newRound() {
 }
 export function endGame(close = true) {
   if (!state.game) return;
+  const { from } = state.game;
   state.game = null;
+  if (timer) stopPlay();
+  Object.assign(state, { t: from.t, any: from.any, moved: true }); // like a story, it returns to the date and view it was started from
+  globe.pointOfView(from.pov, 900);
   state.arcs = [];
   document.body.classList.remove('game');
   if (close && top()?.type === 'game') closeDrawer();
+  setPeek();
   if (phone()) setSheet(1);
   render();
 }
@@ -106,13 +111,13 @@ export const gameMarks = () => (state.game?.guess ? [state.game.guess] : []);
 export function gameTick() {
   if (!state.game || state.game.revealed) return;
   const y = box.querySelector('.g-year');
-  if (y) y.textContent = fmtYear(Math.round(state.t));
+  if (y) y.textContent = fmtYear(Math.floor(state.t));
 }
 function guess() {
   const g = state.game,
     p = g.asked[g.i];
   if (!g.guess) return;
-  const year = Math.round(state.t),
+  const year = Math.floor(state.t),
     km = kmBetween(g.guess.lat, g.guess.lon, p.lat, p.lon),
     years = year < p.start ? p.start - year : year > p.end ? year - p.end : 0; // inside the record's own span counts as exact
   const s = score(km, years, p.start);
@@ -165,11 +170,16 @@ function draw() {
   } else {
     box.innerHTML = `${head}<div class="p-kicker">${esc((DOMAINS[p.domains?.[0]] || [p.kind])[0])} · ${esc(p.kind)}</div><h2 tabindex="-1">${esc(p.title)}</h2>
       <p class="g-note">Tap the globe where it happened, then swipe the strip of time to when.</p>
-      <dl class="g-now"><dt>Place</dt><dd class="g-place">${g.guess ? ll(g.guess.lat, g.guess.lon) : 'not chosen yet'}</dd><dt>Date</dt><dd class="g-year">${esc(fmtYear(Math.round(state.t)))}</dd></dl>
+      <dl class="g-now"><dt>Place</dt><dd class="g-place">${g.guess ? ll(g.guess.lat, g.guess.lon) : 'not chosen yet'}</dd><dt>Date</dt><dd class="g-year">${esc(fmtYear(Math.floor(state.t)))}</dd></dl>
       <div class="g-actions"><button class="g-guess" ${g.guess ? '' : 'disabled'}>Guess</button></div>`;
   }
   if (top()?.type !== 'game') return; // drawn when its card is
-  if (phone()) setSheet(g.revealed || g.done ? 1 : 0);
+  if (phone()) {
+    // the sheet is as tall as what it says, so its button is always in sight
+    $('#d-body').scrollTop = 0;
+    setPeek(box.getBoundingClientRect().bottom - $('#panel').getBoundingClientRect().top + 4);
+    setSheet(0);
+  }
   box.querySelector('.g-guess')?.addEventListener('click', guess);
   box.querySelector('.g-next')?.addEventListener('click', next);
   box.querySelector('.g-again')?.addEventListener('click', () => startGame());
