@@ -36,6 +36,7 @@ Template `directed`, 10 to 14 beats, `duration_s` 120 to 170. It must tell the s
 Run `node atlas/tools/sequences.mjs <id>` as well as the gate, and fix what it reports.
 
 - Let the pictures carry facts. Don't show a counter for a figure that isn't the point of the step, and don't end on a pulse called "legacy": show a real place or thing that exists now.
+- A `numbers.counter` draws nothing on the map by itself. Put it where an earlier beat has already marked something, or use another verb.
 - When a caption names a place, the drawing shows that place, not a country around it.
 
 ## Not too crowded
