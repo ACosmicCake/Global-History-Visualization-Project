@@ -1,15 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 5,
-  "tier": "outline",
-  "status": "outline",
-  "audience_note": "Describes a war with heavy military and civilian death tolls, including bombing of Laos and Cambodia; casualty figures are estimates that vary widely by source and method.",
-  "author": "historian-agent:o-s52",
-  "updated": "2026-12-24",
+  "record_version": 6,
+  "status": "published",
+  "audience_note": "Describes mass killing of civilians, including children, and rape, at My Lai; heavy bombing; and poisonous spraying. Casualty figures are estimates that disagree widely.",
+  "author": "historian-agent:sonnet-drafter",
+  "updated": "2026-12-25",
   "id": "1955-vietnam-war",
   "kind": "event",
   "title": "Vietnam War",
-  "summary": "War between communist North Vietnam and anti-communist South Vietnam, which the United States and others supported, dated by one school-history source from 1 November 1955 to the fall of Saigon on 30 April 1975. Counts differ widely: the US National Archives lists 58,220 US military fatal casualty records, while a 2008 BMJ study estimated 3.8 million Vietnamese violent war deaths in 1955–2002.",
+  "summary": "A war between communist North Vietnam and anti-communist South Vietnam, which the United States backed. It spread into Laos and Cambodia, killed a vast number of people, and ended when Saigon fell in 1975.",
   "when": {
     "start": {
       "year": 1955
@@ -23,7 +22,7 @@
       "start_plus_years": 2,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Start dates for the war are conventional and debated; 1 November 1955 is the date given by the Henrico County school-history page."
+      "note": "Start dates are debated: 1 November 1955 is a common date, while a US government history says the uprising of 1959 opened the war."
     },
     "as_recorded": [
       {
@@ -50,14 +49,17 @@
     },
     "uncertainty_km": 600,
     "coordinate_sources": [
-      "src-osm"
-    ]
+      "src-osm",
+      "src-geonames-hanoi"
+    ],
+    "historical_geography_source": "src-geneva"
   },
   "regions": [
     "south_eastern_asia"
   ],
   "domains": [
-    "wars_conflict"
+    "wars_conflict",
+    "atrocity_injustice"
   ],
   "scale": "modern",
   "importance": {
@@ -68,31 +70,100 @@
   "related": [
     {
       "id": "1954-battle-of-dien-bien-phu",
+      "type": "caused_by",
+      "because": "The French defeat there led to the Geneva talks that split Vietnam in two."
+    },
+    {
+      "id": "1946-first-indochina-war",
+      "type": "related"
+    },
+    {
+      "id": "1947-cold-war",
+      "type": "part_of"
+    },
+    {
+      "id": "1968-tet-offensive",
+      "type": "has_part"
+    },
+    {
+      "id": "1972-ho-chi-minh-trail",
+      "type": "related"
+    },
+    {
+      "id": "1975-khmer-rouge-takeover-of-cambodia",
+      "type": "contemporary"
+    },
+    {
+      "id": "1977-vietnamese-boat-people",
       "type": "related"
     }
   ],
   "numbers": [
     {
       "field": "deaths",
-      "label": "US military fatal casualty records (National Archives Vietnam Conflict Extract Data File)",
+      "label": "US military fatal casualty records",
       "low": 58220,
       "high": 58220,
       "unit": "people",
       "estimate": false,
       "as_of": "records dated June 8, 1956 to May 28, 2006",
       "source": "src-nara-vietnam",
-      "note": "Records of US service members only."
+      "note": "US service members only; includes non-hostile deaths."
     },
     {
       "field": "deaths",
-      "label": "Vietnamese violent war deaths 1955–2002, World Health Survey sibling-history estimate (point estimate)",
+      "label": "Vietnamese violent war deaths, survey estimate",
       "low": 3800000,
       "high": 3800000,
       "unit": "people",
       "estimate": true,
-      "as_of": "1955–2002",
+      "as_of": "1955 to 2002",
       "source": "src-bmj-vietnam",
-      "note": "The paper reports 3.8 million for Vietnam; its per-country confidence interval was not confirmed on the opened page."
+      "note": "Covers 1955 to 2002, so includes conflicts beyond this war."
+    },
+    {
+      "field": "deaths",
+      "label": "War deaths in Vietnam, 1965 to 1975",
+      "low": 966000,
+      "high": 1700000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1965 to 1975",
+      "source": "src-bmj-vietnam",
+      "note": "Lower: a Vietnamese life history survey, which the authors call biased downwards. Higher: the world health survey."
+    },
+    {
+      "field": "laos",
+      "label": "US bombing runs over Laos",
+      "low": 580000,
+      "high": 580000,
+      "unit": "flights",
+      "estimate": true,
+      "as_of": "1964 to 1973",
+      "source": "src-legacies",
+      "note": "Figure from an organisation that works on the bombing's legacy."
+    },
+    {
+      "field": "herbicide",
+      "label": "Plant killers sprayed by US forces",
+      "low": 19000000,
+      "high": 19000000,
+      "unit": "US gallons",
+      "estimate": true,
+      "as_of": "1962 to 1971",
+      "source": "src-va",
+      "note": "The source says more than 19 million."
+    },
+    {
+      "field": "evacuated",
+      "label": "People flown out of Saigon at the end",
+      "low": 7000,
+      "high": 7000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "April 29 to 30, 1975",
+      "source": "src-diplomacy-saigon",
+      "note": "Over 7,000, including 5,500 Vietnamese."
     }
   ],
   "sources": [
@@ -108,7 +179,7 @@
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "what"
       ]
     },
     {
@@ -123,7 +194,10 @@
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "what",
+        "why_it_matters",
+        "numbers",
+        "animation"
       ]
     },
     {
@@ -137,6 +211,7 @@
       "class": "government",
       "opened": true,
       "supports": [
+        "what",
         "numbers"
       ]
     },
@@ -151,8 +226,8 @@
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "numbers",
-        "summary"
+        "what",
+        "numbers"
       ]
     },
     {
@@ -166,13 +241,198 @@
       "class": "reference",
       "opened": true,
       "supports": [
-        "where.lat",
-        "where.lon"
+        "where"
+      ]
+    },
+    {
+      "id": "src-geneva",
+      "url": "https://history.state.gov/milestones/1953-1960/dien-bien-phu",
+      "title": "Dien Bien Phu and the Fall of French Indochina, 1954",
+      "publisher": "US Department of State, Office of the Historian",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "how",
+        "where",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tonkin",
+      "url": "https://history.state.gov/milestones/1961-1968/gulf-of-tonkin",
+      "title": "The Gulf of Tonkin and Escalation, 1964",
+      "publisher": "US Department of State, Office of the Historian",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-tet",
+      "url": "https://history.state.gov/milestones/1961-1968/tet",
+      "title": "The Tet Offensive, 1968",
+      "publisher": "US Department of State, Office of the Historian",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ending",
+      "url": "https://history.state.gov/milestones/1969-1976/ending-vietnam",
+      "title": "Ending the Vietnam War, 1969-1973",
+      "publisher": "US Department of State, Office of the Historian",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-res",
+      "url": "https://www.archives.gov/milestone-documents/tonkin-gulf-resolution",
+      "title": "Tonkin Gulf Resolution (1964)",
+      "publisher": "US National Archives",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-va",
+      "url": "https://www.publichealth.va.gov/exposures/agentorange/basics.asp",
+      "title": "Agent Orange basics",
+      "publisher": "US Department of Veterans Affairs",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pbs",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/vietnam-my-lai-massacre",
+      "title": "The My Lai Massacre",
+      "publisher": "PBS American Experience",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dh",
+      "url": "https://www.digitalhistory.uh.edu/active_learning/explorations/vietnam/vietnam_mylai.cfm",
+      "title": "My Lai Massacre",
+      "publisher": "Digital History, University of Houston",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-hnn",
+      "url": "https://www.historynewsnetwork.org/article/the-women-who-won-the-vietnam-war",
+      "title": "The Women Who Won the Vietnam War",
+      "publisher": "History News Network",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-legacies",
+      "url": "https://legaciesofwar.org/legacies-library/",
+      "title": "Legacies Library: the American Secret War in Laos",
+      "publisher": "Legacies of War",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ho",
+      "url": "https://digitalarchive.umd.edu/document/90439/download",
+      "title": "Ho Chi Minh's Appeal to the Vietnamese Nation to Fight Against the Americans (1966)",
+      "publisher": "Wilson Center Digital Archive",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geonames-hanoi",
+      "url": "https://www.geonames.org/1581130/hanoi.html",
+      "title": "Hanoi (GeoNames 1581130)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
       ]
     }
   ],
-  "reviewer_note": "Least sure of the framing of 1955 as the start (the school-history source gives it; the National Archives page gives no official start). Vietnamese death estimates range from under 1 million to over 3 million across sources; only the BMJ-cited figures were read on an opened page.",
-  "published_at": "2026-10-22T10:55:43.909Z",
+  "reviewer_note": "Least sure of the death estimates and of the Laos figures, which come from an advocacy organisation; nothing opened gives Laos or Cambodian death tolls or communist atrocities.",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -198,48 +458,227 @@
       "date": "2026-12-24",
       "version": 5,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 6,
+      "change": "new"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "duration_s": 170,
     "beats": [
       {
-        "span": "1955-11",
-        "action": "sites.show { at: [21.03, 105.85, 10.78, 106.7], labels: ['North Vietnam', 'South Vietnam'], style: seat }",
-        "caption": "Communist North Vietnam and anti-communist South Vietnam are at war.",
-        "source": "src-hcps-vietnam",
+        "span": "1954-05-07",
+        "action": "marker.pin { at: [21.39, 103.02], label: 'Dien Bien Phu' }",
+        "caption": "Vietnamese fighters led by Ho Chi Minh defeat the French at Dien Bien Phu.",
+        "source": "src-geneva",
+        "consequence": false
+      },
+      {
+        "span": "1954",
+        "action": "route.draw { points: [17.0, 106.0, 17.0, 107.3], labels: ['17th parallel', 'Dividing line'] }",
+        "caption": "A peace conference divides Vietnam for a time along the 17th parallel, with elections planned for 1956.",
+        "source": "src-geneva",
+        "consequence": false
+      },
+      {
+        "span": "1959",
+        "action": "region.fill { lat: 12.5, lon: 107.5, radius_km: 280, label: 'Uprising in South' }",
+        "caption": "After the South refuses the elections, a large uprising by communist fighters spreads there.",
+        "source": "src-tonkin",
+        "consequence": true
+      },
+      {
+        "span": "1962",
+        "action": "sites.show { at: [16.9, 106.9, 14.7, 107.6, 10.5, 106.9, 8.8, 105.0], labels: ['Demarcation zone', 'Border forests', 'Near Saigon', 'Mangroves'] }",
+        "caption": "US forces begin spraying plant killers over forests near the demarcation zone, the borders, Saigon and the southern tip.",
+        "source": "src-va",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1964-08",
+        "action": "marker.pin { at: [19.5, 107.0], label: 'Gulf of Tonkin' }",
+        "caption": "Reports of attacks on US ships in the Gulf of Tonkin lead Congress to let Johnson use force.",
+        "source": "src-tonkin",
+        "consequence": false
+      },
+      {
+        "span": "1964-12",
+        "action": "region.fill { lat: 19.45, lon: 103.2, radius_km: 120, label: 'Laos' }",
+        "caption": "The United States starts a nine-year bombing campaign in Laos, where secret flights already hit the Plain of Jars.",
+        "source": "src-legacies",
+        "consequence": true
+      },
+      {
+        "span": "1965-02",
+        "action": "flow.arcs { from: [19.5, 107.0], to: [21.03, 105.85], labels: ['Hanoi'] }",
+        "caption": "Operation Rolling Thunder begins bombing North Vietnam, whose capital is Hanoi. Ground troops follow.",
+        "source": "src-tonkin",
         "consequence": false
       },
       {
         "span": "1965",
-        "action": "flow.arcs { from: [38, -97], to: [16.05, 108.2], labels: ['United States'] }",
-        "caption": "The United States and other countries fight for the South.",
-        "source": "src-hcps-vietnam",
+        "action": "marker.pin { at: [17.67, 105.75], label: 'Mu Gia Pass' }",
+        "caption": "On the Mu Gia Pass, a mostly female platoon rebuilds the bombed supply road every day.",
+        "source": "src-hnn",
+        "consequence": false
+      },
+      {
+        "span": "1968-01-30",
+        "action": "sites.show { at: [16.46, 107.59, 10.78, 106.7], labels: ['Hue', 'Saigon'] }",
+        "caption": "In the Tet Offensive, communist forces strike cities including Hue and Saigon.",
+        "source": "src-tet",
+        "consequence": false
+      },
+      {
+        "span": "1968-03-16",
+        "action": "pulse { lat: 15.18, lon: 108.87, radius_km: 60, label: 'My Lai' }",
+        "caption": "At My Lai, US soldiers kill hundreds of unarmed villagers, including women, children and the elderly.",
+        "source": "src-pbs",
+        "consequence": true
+      },
+      {
+        "span": "1969",
+        "action": "region.fill { lat: 11.8, lon: 105.9, radius_km: 130, label: 'Cambodia' }",
+        "caption": "Nixon orders secret B-52 bombing of North Vietnamese camps in Cambodia.",
+        "source": "src-ending",
+        "consequence": true
+      },
+      {
+        "span": "1973-01-27",
+        "action": "marker.pin { at: [48.857, 2.35], label: 'Paris' }",
+        "caption": "A peace agreement, negotiated in Paris, lets the United States withdraw. The war goes on.",
+        "source": "src-ending",
         "consequence": false
       },
       {
         "span": "1975-04-30",
-        "action": "flow.arcs { from: [21.03, 105.85], to: [10.78, 106.7], labels: ['Fall of Saigon'] }",
-        "caption": "On 30 April 1975 Saigon falls to the North.",
+        "action": "route.draw { points: [16.05, 108.22, 10.78, 106.7], labels: ['Da Nang', 'Saigon'] }",
+        "caption": "Da Nang falls, and then the North Vietnamese Army takes Saigon.",
         "source": "src-diplomacy-saigon",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "1975",
-        "action": "numbers.counter { value: 58220, unit: US military deaths recorded, lat: 16, lon: 107.5 }",
-        "caption": "The National Archives of the United States lists 58,220.",
-        "source": "src-nara-vietnam",
-        "consequence": false
-      },
-      {
-        "span": "1975",
-        "action": "numbers.counter { value: 3.8, unit: million Vietnamese deaths, 1955 to 2002, lat: 16, lon: 107.5 }",
-        "caption": "A study of 2008 estimates 3.8 million violent war deaths among Vietnamese.",
-        "source": "src-bmj-vietnam",
+        "span": "2026",
+        "action": "pulse { lat: 19.45, lon: 103.2, radius_km: 200, label: 'Bombs still there' }",
+        "caption": "Today millions of unexploded bombs remain in the soil of Laos.",
+        "source": "src-legacies",
         "consequence": true
       }
     ]
-  }
+  },
+  "provisional": false,
+  "card": "Vietnam was split in two in 1954, with a promise of elections. The elections never came. War followed, and the United States joined it with bombers and soldiers. In 1975 the North's army entered Saigon, the southern capital.",
+  "what": "The Vietnam War was fought in Vietnam, Laos and Cambodia. Communist North Vietnam and its supporters faced South Vietnam, backed by the United States and other anti-communist countries. Communist fighters inside the South, called the Viet Cong, fought alongside the North.\n\nPeople date the start differently. One common date is 1 November 1955. A US government history says a large uprising in the South by 1959 opened the war.\n\nFrom 1964 the United States fought in full force. It bombed North Vietnam and sent ground troops. It sprayed plant killers over forests. It bombed Laos for years, and it bombed Cambodia in secret.\n\nCivilians suffered terribly. In March 1968, US soldiers entered the village of My Lai and met no resistance. They killed as many as 504 civilians, including small children and old people. Women were raped. Only one soldier was convicted.\n\nWomen were fighters too. In the North, young volunteers kept the supply route to the South open under bombing. In the South, many women fought with the Viet Cong.\n\nThe United States signed a peace agreement in January 1973 and withdrew its forces. The fighting between the Vietnamese sides went on. On 30 April 1975 the North Vietnamese army took Saigon.\n\nHow many died is still argued over. US records list 58,220 American military deaths. A study of family surveys estimated 3.8 million violent war deaths in Vietnam from 1955 to 2002. For 1965 to 1975 alone, its authors put the figure at 1.7 million, while an earlier survey gave 966,000. These are estimates, and they disagree widely.",
+  "how": "France had ruled Vietnam as part of its colony, Indochina. Ho Chi Minh led the fight for independence. In 1954 the French lost a long siege at Dien Bien Phu. A conference in Geneva then divided the country for a time along the 17th parallel, a line of latitude. Elections to reunite it were planned for 1956.\n\nThe United States feared that if one country became communist, its neighbours would fall one after another, like dominoes. It backed the South's leader, Ngo Dinh Diem, when he refused to hold the elections. Diem's rule lost support in the countryside, and the uprising grew.\n\nIn August 1964 President Lyndon Johnson reported two attacks on US warships in the Gulf of Tonkin. Congress let him use force. A later US security study found that the second attack never happened.\n\nIn 1968, during the Tet new year holiday, the communists attacked cities across the South. They were driven back, but Americans now doubted that victory was near. President Richard Nixon began bringing troops home while widening the bombing. After the Americans left, the North advanced, and city after city fell.",
+  "why_it_matters": "The war left deep damage. In Vietnam, Laos and Cambodia, the bombs and the killing fell on ordinary people as well as soldiers. More than 19 million US gallons (about 72 million litres) of plant killers were sprayed. The main one, Agent Orange, contained a dioxin, a poison that US officials class as a cause of cancer. In Laos, millions of small bombs that did not explode are still in the soil and still kill people.\n\nThe end of the war sent people fleeing. In less than a day, helicopters carried more than 7,000 people out of Saigon, most of them Vietnamese.\n\nIn the United States the war set off large protests and left many believing that Congress had been misled about the Gulf of Tonkin. Johnson chose not to run again.\n\nWhat if the elections of 1956 had been held? A US government history says the communists seemed likely to win them. Vietnam might then have been joined without this war. But nobody can know whether the South, the United States or others would have accepted the result.",
+  "who": [
+    {
+      "name": "Ho Chi Minh",
+      "role": "leader of communist North Vietnam",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ngo Dinh Diem",
+      "role": "leader of South Vietnam, backed by the United States",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Lyndon B. Johnson",
+      "role": "US president who sharply increased American forces",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Richard Nixon",
+      "role": "US president who withdrew troops and widened bombing",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "North Vietnamese Youth Volunteers",
+      "role": "young women and men who kept the supply route open",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Villagers of My Lai",
+      "role": "civilians massacred by US soldiers in 1968",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A US Army helicopter sprays plant killer over farmland in Vietnam",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/US-Huey-helicopter-spraying-Agent-Orange-in-Vietnam.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:US-Huey-helicopter-spraying-Agent-Orange-in-Vietnam.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "US Army, via Vietnam Center and Archive and Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "US Air Force planes on a spraying run in Operation Ranch Hand",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/%27Ranch_Hand%27_run.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%27Ranch_Hand%27_run.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "US Air Force, National Museum of the US Air Force",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The United States government of the 1950s and 1960s",
+      "account": "Communism spreading to one country would topple others, so the South had to be defended against communist aggression.",
+      "sources": [
+        "src-geneva",
+        "src-res"
+      ]
+    },
+    {
+      "holder": "Ho Chi Minh, 1966",
+      "account": "Peace could come only if the United States pulled out; the Vietnamese should keep fighting until victory.",
+      "sources": [
+        "src-ho"
+      ]
+    },
+    {
+      "holder": "Historian writing on women veterans",
+      "account": "Americans remember a war of men, but women fighters played a key part and remain largely unrecognised in US histories.",
+      "sources": [
+        "src-hnn"
+      ]
+    },
+    {
+      "holder": "South Vietnam's President Thieu, 1972",
+      "account": "He rejected a settlement that left North Vietnamese forces inside South Vietnam.",
+      "sources": [
+        "src-ending"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Second Indochina War",
+      "language": "en",
+      "transliteration": null,
+      "period": "present"
+    }
+  ],
+  "layers": [
+    "wars"
+  ],
+  "model": null,
+  "parent_reconciliation": "Death figures cover different periods and groups and must not be added together.",
+  "published_at": "2026-12-25T22:51:20.508Z"
 }
