@@ -37,6 +37,7 @@ Run `node atlas/tools/sequences.mjs <id>` as well as the gate, and fix what it r
 
 - Let the pictures carry facts. Don't show a counter for a figure that isn't the point of the step, and don't end on a pulse called "legacy": show a real place or thing that exists now.
 - A `numbers.counter` draws nothing on the map by itself. Put it where an earlier beat has already marked something, or use another verb.
+- When two places lie far apart, the camera may stand between them and show neither. Add `alt` inside the braces to raise it: about 0.4 for 1,000 km, 0.55 for 1,500 km, 1.2 across an ocean. Look at the picture.
 - When a caption names a place, the drawing shows that place, not a country around it.
 
 ## Not too crowded
