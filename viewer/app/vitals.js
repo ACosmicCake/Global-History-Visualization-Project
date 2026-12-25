@@ -5,11 +5,12 @@ import { state } from './state.js';
 import { drawStrip } from './strip.js';
 import { ageAt } from './ages.js';
 import { render } from './main.js';
+import { fmtPeople } from './people-data.js';
 
 // Earth's vital signs (paleo/vitals.json, built by atlas/tools/build-vitals.mjs): each curve runs from today back as far as there are estimates.
 // Reconstructed values carry a ≈ and are rounded to what they can bear; older than a curve's oldest estimate shows a dash, not a guess.
 export let vitals = null;
-export const VITAL_MIN_SPAN = { temp: 1, co2: 30, sea: 5, day: 0.2, moon: 2000, life: 100 }; // the curve on the strip won't stretch less than this to fill its height, so a flat stretch stays flat
+export const VITAL_MIN_SPAN = { temp: 1, co2: 30, sea: 5, day: 0.2, moon: 2000, life: 100, people: 1e6 }; // the curve on the strip won't stretch less than this to fill its height, so a flat stretch stays flat
 fetch('paleo/vitals.json')
   .then(r => r.json())
   .then(d => {
@@ -36,8 +37,8 @@ state.vitals = (store('atlas.vitals') ?? '1') === '1';
 $('#vitals-toggle').setAttribute('aria-pressed', state.vitals);
 $('#vitals-toggle').addEventListener('click', () => store('atlas.vitals', state.vitals ? '1' : '0'));
 // rows that say nothing at the date step out: known genera after 10,000 BCE, and day length and the Moon's distance
-// after a million years ago, where neither changes enough to show
-export const rowShown = k => (k === 'life' ? state.t < -10000 : k === 'day' || k === 'moon' ? state.t < -1e6 : true);
+// after a million years ago, where neither changes enough to show, and people before the first estimate
+export const rowShown = k => (k === 'people' ? state.t >= -10000 : k === 'life' ? state.t < -10000 : k === 'day' || k === 'moon' ? state.t < -1e6 : true);
 export function setCurve(k) {
   state.vitalCurve = k;
   if (!state.vitals) $('#vitals-toggle').click(); // choosing a curve shows it
@@ -66,6 +67,7 @@ export function vitalNumber(k, v, ma) {
     return `${m > 0 ? '+' : m < 0 ? '−' : ''}${Math.abs(m)} m`;
   }
   if (k === 'day') return `${v.toFixed(1)} h`;
+  if (k === 'people') return fmtPeople(v);
   if (k === 'life') return (Math.round(v / 10) * 10).toLocaleString();
   return `${(Math.round(v / 1000) * 1000).toLocaleString()} km`;
 }

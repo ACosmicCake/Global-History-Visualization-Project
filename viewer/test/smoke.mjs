@@ -214,6 +214,32 @@ async function run(name, opts, budget) {
   check(await soon(() => document.querySelector('#d-body .d-title')?.textContent === 'Earth, 1600 CE'), 'Earth then follows the strip');
   await page.click('#d-back');
   check(await soon(() => document.querySelector('#panel').dataset.card === 'browse' && window.atlas.state.t === 1600), 'going back leaves the date where the strip was moved to');
+  // people: the glow and the cities follow the date, a city under the pointer opens its place, and both can be turned off
+  await at(1500);
+  check(await soon(async () => { const { citiesNow, glowOn } = await import('./app/people.js'); return citiesNow().length > 100 && glowOn(); }), 'at 1500 the globe shows where people lived, and more than 100 cities');
+  const beijing = () => page.evaluate(async () => { const { citiesNow } = await import('./app/people.js'); return citiesNow().find(c => c.name === 'Beijing')?.n || 0; });
+  const then = await beijing();
+  await at(1900);
+  check((await beijing()) > then && then > 0, `Beijing grows between 1500 and 1900 (${Math.round(then)} to ${Math.round(await beijing())})`);
+  check(/million|billion/.test(await page.evaluate(() => document.querySelector('.earth-row')?.textContent)) || (await soon(() => /[mb]illion people/.test(document.querySelector('.earth-row')?.textContent))), 'the list says how many people were alive');
+  await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 45, lng: 12, altitude: 0.9 }, 0));
+  await soon(async () => {   // until the dots have stood still for half a second: a phone's view eases as its sheet moves
+    const { onScreen } = await import('./app/people.js'), at = onScreen.slice(0, 9).map(([c, x, y]) => `${c.name} ${Math.round(x)} ${Math.round(y)}`).join(), w = (window.__dots ||= {});
+    if (at !== w.at || !at) Object.assign(w, { at, since: performance.now() });
+    return performance.now() - w.since > 500;
+  });
+  const city = await page.evaluate(async () => {   // a dot in the open, with no pin close by, nor a button that a finger's tap would be drawn to
+    const { onScreen } = await import('./app/people.js'), g = window.atlas.globe, el = g.renderer().domElement, r = el.getBoundingClientRect(), pins = g.customLayerData().map(p => g.getScreenCoords(p.lat, p.lon, 0));
+    for (const [c, x, y] of onScreen) if (c.a === 1 && [[0, 0], [0, -26], [0, 26], [-26, 0], [26, 0]].every(([dx, dy]) => document.elementFromPoint(x + r.left + dx, y + r.top + dy) === el) && !pins.some(p => Math.hypot(p.x - x, p.y - y) < 32)) return { name: c.name, x: x + r.left, y: y + r.top };
+  });
+  if (city) await (phone ? page.touchscreen.tap(city.x, city.y) : page.mouse.click(city.x, city.y));
+  check(city && await soon(() => /^Near /.test(document.querySelector('.b-head h2')?.textContent) && /^About .* people, 1900 CE$/.test(document.querySelector('.b-hint')?.textContent)), `a city's dot opens what happened there, with how many lived in it (${city?.name})`);
+  await page.waitForTimeout(400);
+  if (city) await page.click('.b-all');
+  await at(-20000);
+  check(await page.evaluate(async () => { const { citiesNow, glowOn } = await import('./app/people.js'); return !citiesNow().length && !glowOn(); }), 'no people are drawn before the first estimate');
+  await at(1600);
+  await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 28, lng: 25, altitude: 1.9 }, 0));
   // an entry opened from the list stacks on it, and an entry already under way leaves the date alone
   await soon(() => document.querySelector('#panel').dataset.card === 'browse' && document.querySelector('#d-body .rows button'));
   await page.click('#d-body .rows button');

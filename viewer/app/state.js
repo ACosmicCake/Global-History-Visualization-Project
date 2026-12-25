@@ -10,6 +10,8 @@ export const state = {
   vitals: true, // set from the visitor's last choice in vitals.js
   vitalCurve: 'temp',
   borders: true,
+  people: true, // where people lived, and the cities, at the date (people.js)
+  cities: true,
   paths: false,
   coastlines: false,
   clouds: false,
