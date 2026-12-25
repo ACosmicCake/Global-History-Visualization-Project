@@ -15,7 +15,7 @@ import { ROOT, readJSON, writeJSON, acquireLock, today } from './lib.mjs';
 
 const LS = path.join(process.env.LOCALAPPDATA, 'Programs', 'Antigravity', 'resources', 'bin', 'language_server.exe');
 const cfg = readJSON('gemini.json', {});
-const MODEL_IDS = { hydrogen: 'gemini-4-hydrogen-medium', helium: 'gemini-helium' };
+const MODEL_IDS = { hydrogen: 'gemini-4-hydrogen-medium', helium: 'gemini-helium-high' }; // the plain name without a level silently runs Hydrogen
 const REPO = path.resolve(ROOT, '..');
 
 function connection() {
