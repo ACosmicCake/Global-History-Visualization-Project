@@ -1,11 +1,11 @@
-// People on the globe at the date: a glow where they lived (HYDE 3.3) and a dot for each city with an estimate
+// People on the globe at the date: a dot for every 250,000 where they lived (HYDE 3.3) and a ring for each city with an estimate
 // (Chandler and Modelski, digitised by Reba and others). Both follow the strip as it moves or plays, so the world fills
-// and empties between entries. Pins come first: the dots lie under them, and city names take only the space left over.
+// and empties between entries. Pins come first: both lie under them, and city names take only the space left over.
 import { $, esc } from './dom.js';
 import { state } from './state.js';
 import { fmtYear } from './time.js';
 import { GLOBE_R, globe } from './main.js';
-import { cityAt, cityLimit, cityPx, fmtPeople, framesAt } from './people-data.js';
+import { MAP_H, MAP_W, cityAt, cityLimit, cityPx, crowdOf, crowdPx, fmtPeople, framesAt } from './people-data.js';
 import { labelTexture, pinBoxes } from './pins.js';
 import { openPlace } from './list.js';
 const { THREE } = window;
@@ -28,51 +28,82 @@ function load() {
     });
 }
 
-// ---------- the glow: two maps, one either side of the date, blended. Each is fetched when the date comes near it
-const maps = new Map(); // year → texture once loaded, or null while it loads
+// ---------- the people, a dot for each quarter of a million. The dots of the two maps either side of the date are laid out
+// together, and between those dates only a blend moves: a dot keeps its place, and shows once its cell holds enough people
+const maps = new Map(); // year → the map's 720×360 grey levels once loaded, or null while it loads
 function mapOf(year) {
   if (!maps.has(year)) {
     maps.set(year, null);
-    new THREE.TextureLoader().load(
-      `assets/population/${year}.png`,
-      t => {
-        t.wrapS = THREE.RepeatWrapping;
-        t.minFilter = t.magFilter = THREE.LinearFilter;
-        t.generateMipmaps = false;
-        maps.set(year, t);
-        updatePeople();
-      },
-      undefined,
-      () => maps.delete(year),
-    );
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = MAP_W;
+      c.height = MAP_H;
+      const g = c.getContext('2d', { willReadFrequently: true });
+      g.drawImage(img, 0, 0);
+      const px = g.getImageData(0, 0, MAP_W, MAP_H).data;
+      maps.set(
+        year,
+        Uint8Array.from({ length: MAP_W * MAP_H }, (_, k) => px[k * 4]),
+      );
+      updatePeople();
+    };
+    img.onerror = () => maps.delete(year);
+    img.src = `assets/population/${year}.png`;
   }
   return maps.get(year);
 }
-let glow = null;
-function buildGlow() {
-  glow = new THREE.Mesh(
-    new THREE.SphereGeometry(GLOBE_R * 1.001, 96, 64),
+let crowd = null, // the dots
+  laid = '', // the two years they are laid out for
+  totals = [0, 0]; // how many show in each of those years
+function buildCrowd() {
+  crowd = new THREE.Points(
+    new THREE.BufferGeometry(),
     new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
-      uniforms: { a: { value: null }, b: { value: null }, f: { value: 0 }, dim: { value: 1 } },
-      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-      // the maps hold the logarithm of people per km², from 0.1 (just above 0) to 10,000 (1)
-      fragmentShader: `uniform sampler2D a, b; uniform float f, dim; varying vec2 vUv;
-        void main(){ float v = mix(texture2D(a, vUv).r, texture2D(b, vUv).r, f);
-          vec3 c = mix(vec3(0.80, 0.22, 0.10), vec3(1.0, 0.58, 0.18), smoothstep(0.25, 0.55, v));
-          c = mix(c, vec3(1.0, 0.93, 0.68), smoothstep(0.55, 0.9, v));
-          gl_FragColor = vec4(c, smoothstep(0.12, 0.88, v) * 0.7 * dim); }`,
+      uniforms: { f: { value: 0 }, size: { value: 3 }, dim: { value: 1 } },
+      // need: how many dots' worth of people the cell must hold; held: how many it holds in each of the two years
+      vertexShader: `uniform float f, size; attribute float need; attribute vec2 held; varying float vA;
+        void main(){ float cam = length(cameraPosition), rim = dot(normalize(position), cameraPosition / cam) - ${GLOBE_R.toFixed(1)} / cam;
+          vA = clamp((mix(held.x, held.y, f) - need) * 12.0, 0.0, 1.0) * smoothstep(0.0, 0.16, rim); // thinned toward the rim, where they would pile into a line
+          gl_PointSize = size;
+          gl_Position = vA > 0.0 ? projectionMatrix * modelViewMatrix * vec4(position, 1.0) : vec4(2.0, 2.0, 2.0, 1.0); }`,
+      fragmentShader: `uniform float dim; varying float vA;
+        void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
+          gl_FragColor = vec4(1.0, 0.96, 0.86, (1.0 - smoothstep(0.55, 1.0, d)) * 0.9 * vA * dim); }`,
     }),
   );
-  glow.rotation.y = -Math.PI / 2; // the same turn globe.gl gives its own sphere
-  glow.renderOrder = 0.4; // under the borders
-  glow.visible = false;
-  glow.raycast = () => {};
-  globe.scene().add(glow);
+  crowd.renderOrder = 2.5; // over the borders, under the cities
+  crowd.frustumCulled = false;
+  crowd.visible = false;
+  crowd.raycast = () => {};
+  globe.scene().add(crowd);
 }
-
-export const glowOn = () => !!glow?.visible;
+function layCrowd(key, a, b) {
+  if (key === laid) return;
+  laid = key;
+  const { lat, lon, need, held } = crowdOf(a, b),
+    n = need.length,
+    pos = new Float32Array(n * 3);
+  totals = [0, 0];
+  for (let i = 0; i < n; i++) {
+    const c = globe.getCoords(lat[i], lon[i], 0.004);
+    pos[i * 3] = c.x;
+    pos[i * 3 + 1] = c.y;
+    pos[i * 3 + 2] = c.z;
+    if (held[i * 2] > need[i]) totals[0]++;
+    if (held[i * 2 + 1] > need[i]) totals[1]++;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('need', new THREE.BufferAttribute(need, 1));
+  g.setAttribute('held', new THREE.BufferAttribute(held, 2));
+  crowd.geometry.dispose();
+  crowd.geometry = g;
+}
+// how many dots the whole world has at the date; 0 while none are drawn
+export const crowdSize = () => (crowd?.visible ? Math.round(totals[0] + (totals[1] - totals[0]) * crowd.material.uniforms.f.value) : 0);
 
 // ---------- the cities
 let dots = null,
@@ -97,11 +128,12 @@ function buildDots() {
       vertexShader: `uniform float px; attribute vec2 look; varying float vA;
         void main(){ vA = look.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_PointSize = (look.x + 3.0) * px;
           if (vA <= 0.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; } }`,
-      // a pale disc with a dark rim, so it reads on snow, sand and sea alike, and is not taken for a pin
+      // a white ring around a dark centre, so it reads on snow, sand and sea alike and is not taken for people or a pin
       fragmentShader: `uniform float dim; varying float vA;
         void main(){ float d = length(gl_PointCoord - 0.5) * 2.0; if (d > 1.0) discard;
-          float core = 1.0 - smoothstep(0.62, 0.76, d);
-          gl_FragColor = vec4(mix(vec3(0.10, 0.05, 0.03), vec3(1.0, 0.95, 0.84), core), mix(0.55 * (1.0 - smoothstep(0.8, 1.0, d)), 0.86, core) * vA * dim); }`,
+          float inner = smoothstep(0.40, 0.52, d), ring = inner * (1.0 - smoothstep(0.70, 0.82, d));
+          float a = max(max((1.0 - inner) * 0.9, ring), 0.45 * (1.0 - smoothstep(0.8, 1.0, d)));
+          gl_FragColor = vec4(mix(vec3(0.04, 0.06, 0.10), vec3(1.0), ring), a * vA * dim); }`,
     }),
   );
   dots.renderOrder = 3;
@@ -125,7 +157,7 @@ function sizeDots(y) {
   now.sort((a, b) => b.n - a.n);
   shown = 0;
 }
-// the largest as dots, the last of them faint, so a city comes and goes softly as others outgrow it
+// the largest as rings, the last of them faint, so a city comes and goes softly as others outgrow it
 function drawDots() {
   const limit = cityLimit(state.alt, innerWidth <= 760),
     old = shown;
@@ -145,15 +177,13 @@ export function updatePeople() {
   const f = on && state.people && data ? framesAt(data.maps, y) : null,
     a = f && mapOf(f.a),
     b = f && mapOf(f.b);
-  if (!glow) buildGlow();
-  if (!f) glow.visible = false;
+  if (!crowd) buildCrowd();
+  if (!f) crowd.visible = false;
   else if (a && b) {
-    // until both have loaded, the maps already shown stay
-    const u = glow.material.uniforms;
-    u.a.value = a;
-    u.b.value = b;
-    u.f.value = f.f;
-    glow.visible = true;
+    // until both have loaded, the dots already shown stay
+    layCrowd(`${f.a} ${f.b}`, a, b);
+    crowd.material.uniforms.f.value = f.f;
+    crowd.visible = true;
   }
   if (!dots) return;
   dots.visible = !!on && state.cities;
@@ -189,7 +219,11 @@ export function placeCities(taken, badges, k, W, H, cam) {
   onScreen = [];
   const telling = !!window.Sequence?.playing, // a story's own marks come first
     dim = telling ? 0.35 : 1;
-  if (glow) glow.material.uniforms.dim.value = dim;
+  if (crowd?.visible) {
+    const u = crowd.material.uniforms;
+    u.dim.value = dim;
+    u.size.value = crowdPx(crowdSize(), GLOBE_R / cam.position.length() / k) * globe.renderer().getPixelRatio();
+  }
   if (!dots?.visible) return;
   drawDots();
   dots.material.uniforms.px.value = globe.renderer().getPixelRatio();

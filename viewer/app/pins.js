@@ -2,7 +2,7 @@
 // each frame, and clustering of dense spots into one badge.
 import { domainOn, inWindow, minImportance, paleoOn, rankOf, windowNow } from './time.js';
 import { state } from './state.js';
-import { CLOSE_AT, isMajor, pinTexture, standsOut } from './badges.js';
+import { CLOSE_AT, HEAD_Y, TIP_Y, isMajor, isPin, pinTexture, standsOut } from './badges.js';
 import { GLOBE_R, globe, hoverId, render } from './main.js';
 import { gamePins } from './game.js';
 import { placeCities } from './people.js';
@@ -126,7 +126,9 @@ export function placePinSprites() {
     // a record fades and shrinks with its distance from the date shown, so what happened then reads first
     const special = p.id === state.selected || p.id === hoverId;
     const far = special || state.any ? 0 : Math.min(1, Math.max(0, (p.start - state.t) / ahead, (state.t - p.until) / behind));
-    const big = special || standsOut(p, state.alt),
+    // a dot under the pointer grows but stays a dot: as a map pin it would stand clear of the pointer, and flicker
+    const big = p.id === state.selected || standsOut(p, state.alt),
+      stands = isPin(p, big),
       tex = pinTexture(p, big);
     if (sprite.material.map !== tex) {
       sprite.material.map = tex;
@@ -135,29 +137,34 @@ export function placePinSprites() {
     sprite.material.opacity = vis * (1 - 0.65 * far) * (big ? 1 : 0.88) * (telling && !special ? 0.3 : 1);
     const px = pinPx(p, state.alt, big) * (1 - 0.25 * far);
     sprite.scale.setScalar(px * k);
+    sprite.center.set(0.5, stands ? 1 - TIP_Y : 0.5);
+    const lift = stands ? px * (TIP_Y - HEAD_Y) : 0, // from the place up to the middle of the marker
+      half = stands ? px * 0.33 : px / 2;
     if (onScreen) {
       const x = ((_v.x + 1) * W) / 2, // _v still holds this pin's place on the screen
         y = ((1 - _v.y) * H) / 2;
-      badges.push([x - px / 2, y - px / 2, x + px / 2, y + px / 2]);
+      badges.push([x - half, y - lift - half, x + half, stands ? y : y + half]);
     }
     if (halo) {
       const pulse = 1.9 + 0.35 * Math.sin(now / 380);
       halo.visible = sprite.visible;
       halo.material.opacity = 0.55 * vis;
       halo.scale.setScalar(px * pulse * k);
+      halo.center.set(0.5, 0.5 - lift / (px * pulse));
     }
     if (label) {
       label.visible = false;
       if (vis > 0.3 && (special || (!telling && p.importance >= lm && far < 0.6))) {
         _v.copy(pos).project(cam);
-        const x = ((_v.x + 1) * W) / 2 + px / 2 + 2,
-          y = ((1 - _v.y) * H) / 2;
+        const x = ((_v.x + 1) * W) / 2 + half + 2,
+          y = ((1 - _v.y) * H) / 2 - lift;
         wanted.push({
           entry,
           vis,
           rank: (special ? 100 : 0) + p.importance + (p.outline ? 0 : 0.5) - 2 * far,
           box: [x, y - label.userData.h / 2, x + label.userData.w, y + label.userData.h / 2],
-          px,
+          half,
+          lift,
         });
       }
     }
@@ -177,7 +184,7 @@ export function placePinSprites() {
     label.visible = true;
     label.material.opacity = w.vis;
     label.scale.set(lw * k, lh * k, 1);
-    label.center.set(-(w.px / 2 + 2) / lw, 0.5); // anchor the text just right of the badge
+    label.center.set(-(w.half + 2) / lw, 0.5 - w.lift / lh); // anchor the text just right of the badge
   }
   placeCities(placed, badges, k, W, H, cam); // then the largest cities
   window.Borders?.placeLabels(placed, state.alt, k, W, H, cam); // polity names take what space is left
