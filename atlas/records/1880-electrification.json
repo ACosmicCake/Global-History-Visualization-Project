@@ -1,13 +1,12 @@
 {
   "id": "1880-electrification",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
   "kind": "process",
   "title": "Electrification",
-  "summary": "Thomas Edison built small power stations and lighting systems at Menlo Park in 1879, and the modern lightbulb came from Joseph Swan in England and Edison in the United States. Alternating current then won out, because direct current could not be sent long distances economically. By 1940, a United States census found that 78.7 percent of occupied homes there had electric lights.",
+  "summary": "In 1882 Thomas Edison’s power station lit up a few streets in New York. Within two generations electric current changed homes, factories and cities in the rich countries. More than 660 million people are still waiting for it.",
   "when": {
     "start": {
       "year": 1879
@@ -48,8 +47,10 @@
     },
     "uncertainty_km": 20000,
     "coordinate_sources": [
-      "src-geonames-nyc"
-    ]
+      "src-geonames-nyc",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-census-electricity"
   },
   "regions": [
     "northern_america",
@@ -69,18 +70,21 @@
   "audience_note": null,
   "related": [
     {
-      "id": "1882-pearl-street-station-electrification",
-      "type": "part_of"
+      "id": "1831-faraday-electromagnetic-induction",
+      "type": "caused_by",
+      "because": "Generators turn motion into current by the effect that Faraday had discovered."
     },
     {
       "id": "1850-second-industrial-revolution",
-      "type": "part_of",
-      "because": "Electrification formed one of the primary technological systems of the Second Industrial Revolution alongside mass steel and chemicals."
+      "type": "part_of"
+    },
+    {
+      "id": "1882-pearl-street-station-electrification",
+      "type": "related"
     },
     {
       "id": "1800-fossil-fuel-age",
-      "type": "related",
-      "because": "Central generating stations burning coal established electrical grids as a major driver of fossil fuel combustion."
+      "type": "related"
     },
     {
       "id": "person-thomas-edison",
@@ -139,10 +143,136 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-smi",
+      "url": "https://spectrum.ieee.org/fundamental-energy-transitions-can-take-a-century",
+      "title": "Electricity’s Slow Rollout",
+      "publisher": "IEEE Spectrum",
+      "author": "Vaclav Smil",
+      "date_published": "2022-05-26",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-rea",
+      "url": "https://www.smithsonianmag.com/blogs/national-museum-american-history/2022/03/31/refrigerator-revolution/",
+      "title": "Refrigerators and women’s empowerment",
+      "publisher": "National Museum of American History, Smithsonian",
+      "author": null,
+      "date_published": "2021-10-20",
+      "accessed": "2026-12-25",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-goe",
+      "url": "https://soviethistory.msu.edu/1921/electrification-campaign/",
+      "title": "Electrification Campaign",
+      "publisher": "Seventeen Moments in Soviet History, Michigan State University",
+      "author": "James von Geldern",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wb",
+      "url": "https://www.worldbank.org/en/news/press-release/2025/06/25/energy-access-has-improved-yet-international-financial-support-still-needed-to-boost-progress-and-address-disparities",
+      "title": "Energy access has improved, yet international financial support still needed",
+      "publisher": "World Bank",
+      "author": null,
+      "date_published": "2025-06-25",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pbs",
+      "url": "https://www.pbs.org/tesla/ll/ll_niagara.html",
+      "title": "Harnessing Niagara",
+      "publisher": "PBS",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-alk",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4360079",
+      "title": "The birth of the electric machines: a commentary on Faraday (1832) “Experimental researches in electricity”",
+      "publisher": "Philosophical Transactions of the Royal Society A",
+      "author": "Jim Al-Khalili",
+      "date_published": "2015",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-rut",
+      "url": "https://edison.rutgers.edu/life-of-edison/biographical-essays/the-invention-factory",
+      "title": "The Invention Factory",
+      "publisher": "Thomas A. Edison Papers, Rutgers University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-23",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/united-states/new-york-city",
+      "title": "New York City coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "These sources are mostly about Britain and the United States, and electrification came much later in many countries. The end date is that census. The pin at New York is a stand-in.",
-  "updated": "2026-12-24",
+  "reviewer_note": "The percentages before 1956 are for the United States, because they are the best documented. The description of the war of the currents is simplified. Counterfactual is a judgement.",
+  "updated": "2026-12-25",
   "published_at": "2026-11-05T04:35:08.791Z",
   "changelog": [
     {
@@ -154,41 +284,230 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
+        "span": "1831",
+        "action": "marker.pin { at: [51.5099, -0.1426], label: 'Faraday' }",
+        "caption": "In London Michael Faraday finds out how motion can be turned into electric current.",
+        "source": "src-alk",
+        "consequence": false,
+        "media": 0
+      },
+      {
         "span": "1879",
-        "action": "marker.pin { at: [40.5633, -74.3397], label: 'Menlo Park' }",
-        "caption": "Thomas Edison builds small power stations and lighting systems at Menlo Park.",
-        "source": "src-nwu-mokyr-electrification",
+        "action": "marker.pin { at: [40.5651, -74.3374], label: 'Menlo Park' }",
+        "caption": "In his laboratory Thomas Edison works on a light bulb that lasts, and on everything that goes with it.",
+        "source": "src-rut",
         "consequence": false
       },
       {
-        "span": "1880",
-        "action": "sites.show { at: [54.97, -1.61, 40.5633, -74.3397], labels: ['Swan', 'Edison'] }",
-        "caption": "The modern light bulb comes from Joseph Swan in England and Edison in the United States.",
-        "source": "src-nwu-mokyr-electrification",
-        "consequence": false
+        "span": "1882-01",
+        "action": "marker.pin { at: [51.517, -0.105], label: 'Holborn Viaduct' }",
+        "caption": "In London one of the first public power stations in the world begins work. It burns coal.",
+        "source": "src-smi",
+        "consequence": true
       },
       {
-        "span": "1895",
-        "action": "pulse { lat: 40.7, lon: -74, radius_km: 900, label: 'Alternating current' }",
-        "caption": "Alternating current wins, because direct current cannot be sent far at a reasonable cost.",
-        "source": "src-nwu-mokyr-electrification",
-        "consequence": false
-      },
-      {
-        "span": "1940",
-        "action": "numbers.counter { value: 78.7, unit: per cent of homes with electric light, lat: 39.5, lon: -98 }",
-        "caption": "By 1940 the census of the United States finds electric light in 78.7 per cent of occupied homes.",
+        "span": "1882-09",
+        "action": "marker.pin { at: [40.7078, -74.0047], label: 'Pearl Street' }",
+        "caption": "In New York 59 customers get electric light. Two years later there are more than 500.",
         "source": "src-census-electricity",
+        "consequence": true
+      },
+      {
+        "span": "1896-11-16",
+        "action": "flow.arcs { from: [43.08, -79.07], to: [42.89, -78.88], labels: ['Buffalo'] }",
+        "caption": "At midnight the power of Niagara Falls reaches the city of Buffalo. Alternating current has won.",
+        "source": "src-pbs",
+        "consequence": true
+      },
+      {
+        "span": "1900",
+        "action": "chart.bars { labels: ['1900', '1920', '1929', '1956'], values: [5, 35, 68, 98.8], unit: '% of US homes', lat: 40, lon: -95 }",
+        "caption": "In the cities the light comes on. Even so, it takes over half a century until almost every American home has it.",
+        "source": "src-smi",
+        "consequence": true
+      },
+      {
+        "span": "1920-12",
+        "action": "marker.pin { at: [55.752, 37.6175], label: 'Lenin’s plan' }",
+        "caption": "In Moscow a plan of more than 500 pages is presented. Electricity is to change all of Russia.",
+        "source": "src-goe",
+        "consequence": true
+      },
+      {
+        "span": "1935",
+        "action": "pulse { lat: 38.5, lon: -92.0, radius_km: 1300, label: 'Light for the farms' }",
+        "caption": "American farms are still dark. The state lends money for cables. By 1950 nine out of ten have electricity.",
+        "source": "src-rea",
+        "consequence": true
+      },
+      {
+        "span": "1942",
+        "action": "marker.pin { at: [47.956, -118.981], label: 'Grand Coulee' }",
+        "caption": "In the west of the United States one of the largest dams in the world is finished. It makes current for a whole region.",
+        "source": "src-census-electricity",
+        "consequence": true
+      },
+      {
+        "span": "1970",
+        "action": "pulse { lat: 40.0, lon: -90.0, radius_km: 1600, label: 'Ever more' }",
+        "caption": "Cooling, washing, watching television: Americans make almost nine times as much electricity as in 1940.",
+        "source": "src-smi",
+        "consequence": true
+      },
+      {
+        "span": "2010",
+        "action": "pulse { lat: 23.0, lon: 80.0, radius_km: 1300, label: 'South Asia catches up' }",
+        "caption": "In Central and South Asia 414 million people have no electricity. By 2023 it is only 27 million.",
+        "source": "src-wb",
+        "consequence": true
+      },
+      {
+        "span": "2023",
+        "action": "pulse { lat: 4.0, lon: 20.0, radius_km: 1900, label: 'Still dark' }",
+        "caption": "More than 660 million people are without electricity. Most of them live in Africa south of the Sahara.",
+        "source": "src-wb",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Michael Faraday, photograph by John Watkins",
+      "file_url": "https://iiif.wellcomecollection.org/image/V0026350ER/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/gs6ewfpb",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "John Watkins. Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "Night used to be dark. Candles and lamps smoked and were dear, and they started fires. Then people pressed a switch. How long it took for that to reach everyone is often forgotten.",
+  "what": "At the end of the 1870s Thomas Edison in the United States and Joseph Swan in England made light bulbs that burned for a long time. But a bulb is useless without current. So Edison planned everything together: generators, cables, meters and lamps.\n\nIn 1882 he opened two power stations, at Holborn Viaduct in London and in Pearl Street in New York. The one in New York began with 59 customers.\n\nSoon there was a fight over the right kind of current. Edison backed direct current, which could not be sent far. George Westinghouse and Nikola Tesla backed alternating current. In November 1896 the waterfalls of Niagara sent power to the city of Buffalo, and alternating current had won.\n\nEven so, it went slowly. In 1900 fewer than 5 percent of homes in the United States had electricity. By 1929 it was about two thirds. Farms had to wait longest.",
+  "how": "In a power station steam or falling water turns a generator. Transformers raise the voltage, for at high voltage little is lost on the way. Shortly before it reaches the houses, the voltage is lowered again.\n\nFirst came light, then motors. In a factory with a steam engine one great shaft had driven all the machines through belts. Now each machine could have its own motor. Workshops became brighter and could be laid out in a new way.\n\nCables pay when many people live close together. So private firms went to the cities and left the villages out. There the state often had to step in. In 1920 Lenin said that communism was “Soviet power plus the electrification of the whole country”. In the United States a public agency lent farmers money from 1935. In 1925 about 3 percent of American farms had electricity, and in 1950 about 90 percent.\n\nElectric irons, washing machines and refrigerators came into the home. Many women hoped for less work. The historian Ruth Schwartz Cowan has shown that it often did not turn out that way: people now expected everything to be cleaner.",
+  "why_it_matters": "Electricity can do nearly everything: give light, drive, heat, cool, calculate, and carry voices and pictures. No other form of energy is so easy to use. Hospitals, water supply, schools and phones all depend on it. When it fails, a modern city stands still.\n\nBut most of it was made by burning coal, and later gas as well. This is one of the main causes of climate change. That is why wind and solar power are being built today.\n\nAnd it is still not everywhere. In 2023 over 666 million people had no electricity. About 85 percent of them live in Africa south of the Sahara.\n\nWhat if direct current had won? There would have been a small power station every few streets, each with its own chimney. Large waterfalls far from the cities would have been of little use at first. Electric light would probably have stayed for longer what it was at the beginning: something for the rich in the city centre.",
+  "who": [
+    {
+      "name": "Thomas Edison",
+      "role": "built the first complete systems for electric light",
+      "type": "person",
+      "record_id": "person-thomas-edison"
+    },
+    {
+      "name": "Joseph Swan",
+      "role": "made light bulbs in England",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Nikola Tesla",
+      "role": "worked on motors for alternating current",
+      "type": "person",
+      "record_id": "person-nikola-tesla"
+    },
+    {
+      "name": "George Westinghouse",
+      "role": "brought alternating current to victory",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Vladimir Lenin",
+      "role": "wanted to bring electricity to all of Russia",
+      "type": "person",
+      "record_id": "person-vladimir-lenin"
+    },
+    {
+      "name": "Louisan Mamer",
+      "role": "showed farm families in the United States how to use electricity",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Vladimir Lenin, 1920",
+      "account": "Electricity was to pull the poor farming country into the modern age. He called the plan “the second program of our Party”.",
+      "sources": [
+        "src-goe"
+      ]
+    },
+    {
+      "holder": "Clara O. Nale, American farm adviser",
+      "account": "She called electricity on the farm a “peaceful revolution”, above all in the kitchen.",
+      "sources": [
+        "src-rea"
+      ]
+    },
+    {
+      "holder": "Vaclav Smil, energy researcher",
+      "account": "New kinds of energy win slowly. In the United States it took more than seventy years before almost every home was connected.",
+      "sources": [
+        "src-smi"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "us00",
+      "label": "US homes with electricity in 1900",
+      "low": 0,
+      "high": 5,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "1900",
+      "source": "src-smi",
+      "note": "Fewer than 5 percent."
+    },
+    {
+      "field": "us56",
+      "label": "US homes with electricity in 1956",
+      "low": 98.8,
+      "high": 98.8,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "1956",
+      "source": "src-smi",
+      "note": "Share of all households."
+    },
+    {
+      "field": "none",
+      "label": "People without electricity",
+      "low": 666000000,
+      "high": 666000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2023",
+      "source": "src-wb",
+      "note": "“Over 666 million”."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Electrical revolution",
+      "language": "en",
+      "period": "Later term"
+    }
+  ],
+  "layers": [
+    "technology"
+  ]
 }

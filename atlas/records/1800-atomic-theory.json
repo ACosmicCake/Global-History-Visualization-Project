@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1800-atomic-theory",
   "kind": "process",
-  "title": "Atomic theory of matter",
-  "summary": "John Dalton, working in Manchester, is best known for his pioneering theory of atomism. He presented a series of papers on weather to the city's Literary and Philosophical Society between 1799 and 1801, and developed methods to calculate atomic weights. He published the basic features of his chemistry in 1808, which became the starting point for chemical formulae.",
+  "title": "Atomic theory",
+  "summary": "Everything is made of tiny particles. Thinkers in Greece and India had guessed it in ancient times. John Dalton, a teacher in Manchester, turned it into a theory that could be tested by weighing. A hundred years later the last doubters gave in.",
   "when": {
     "start": {
       "year": 1799
@@ -52,8 +51,10 @@
     },
     "uncertainty_km": 100,
     "coordinate_sources": [
-      "src-wikidata-manchester"
-    ]
+      "src-wikidata-manchester",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-shi-dalton"
   },
   "regions": [
     "europe"
@@ -71,23 +72,27 @@
   "related": [
     {
       "id": "1869-mendeleev-periodic-table",
-      "type": "related",
-      "because": "Dalton's concept of characteristic atomic weights provided the ordered physical quantity upon which Mendeleev organized the periodic law of chemical elements."
+      "type": "caused",
+      "because": "Only when the weights of atoms were known could the elements be put in order."
     },
     {
-      "id": "1760-industrial-revolution",
-      "type": "contemporary"
-    },
-    {
-      "id": "1831-faraday-electromagnetic-induction",
+      "id": "person-ernest-rutherford",
       "type": "related"
     },
     {
-      "id": "1865-maxwell-electromagnetic-theory",
+      "id": "1938-discovery-of-nuclear-fission",
       "type": "related"
     },
     {
-      "id": "1665-calculus",
+      "id": "1900-quantum-mechanics",
+      "type": "related"
+    },
+    {
+      "id": "-0600-greek-philosophy",
+      "type": "related"
+    },
+    {
+      "id": "1600-the-microscope",
       "type": "related"
     }
   ],
@@ -140,11 +145,102 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-anc",
+      "url": "https://plato.stanford.edu/entries/atomism-ancient/",
+      "title": "Ancient Atomism",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": "Sylvia Berryman",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dis",
+      "url": "https://sciencehistory.org/distillations/magazine/setting-the-table",
+      "title": "Setting the Table",
+      "publisher": "Science History Institute",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-lbl",
+      "url": "https://www2.lbl.gov/abc/wallchart/chapters/02/1.html",
+      "title": "The Discovery of the Nucleus",
+      "publisher": "Lawrence Berkeley National Laboratory",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ibm",
+      "url": "https://www.ibm.com/history/scanning-tunneling-microscope",
+      "title": "The scanning tunneling microscope",
+      "publisher": "IBM",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-rut",
+      "url": "https://ahf.nuclearmuseum.org/ahf/profile/ernest-rutherford/",
+      "title": "Ernest Rutherford",
+      "publisher": "Atomic Heritage Foundation / National Museum of Nuclear Science & History",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/united-kingdom/manchester",
+      "title": "Manchester coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Ideas about atoms are ancient; this outline covers the chemical theory. The pin marks Manchester.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The dates cover Dalton’s work up to his first volume; the story goes further in both directions. The Distillations article does not state the year of the Karlsruhe congress, which was 1860. Not all atoms of an element weigh the same (isotopes); the text reports Dalton’s own view. Counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-05T04:35:21.684Z",
   "changelog": [
     {
@@ -156,35 +252,222 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1799",
-        "action": "marker.pin { at: [53.479444, -2.245278], label: 'Dalton in Manchester' }",
-        "caption": "John Dalton reads papers on the weather to the Literary and Philosophical Society of Manchester.",
+        "span": "0420 BCE",
+        "action": "marker.pin { at: [40.93, 24.98], label: 'Democritus' }",
+        "caption": "In Abdera Democritus teaches that there are only atoms and empty space.",
+        "source": "src-anc",
+        "consequence": false
+      },
+      {
+        "span": "0200 BCE",
+        "action": "pulse { lat: 25.0, lon: 83.0, radius_km: 700, label: 'Atoms in India' }",
+        "caption": "Schools of thought in India speak of atoms too, perhaps for even longer than the Greeks.",
+        "source": "src-anc",
+        "consequence": false
+      },
+      {
+        "span": "1787",
+        "action": "marker.pin { at: [54.33, -2.74], label: 'Kendal' }",
+        "caption": "The young teacher John Dalton begins to write down the weather every day. He keeps it up until he dies.",
         "source": "src-shi-dalton",
         "consequence": false
       },
       {
-        "span": "1803",
-        "action": "pulse { lat: 53.479444, lon: -2.245278, radius_km: 40, label: 'Weighing atoms' }",
-        "caption": "He develops ways to calculate the weights of atoms.",
+        "span": "1801",
+        "action": "marker.pin { at: [53.4794, -2.2453], label: 'Manchester' }",
+        "caption": "He thinks about the air. Why do its gases mix so evenly? He imagines them as small particles.",
         "source": "src-shi-dalton",
         "consequence": false
       },
       {
         "span": "1808",
-        "action": "pulse { lat: 53.479444, lon: -2.245278, radius_km: 900, label: 'A new chemistry, 1808' }",
-        "caption": "He publishes his system. Chemical formulas start from here.",
+        "action": "marker.pin { at: [53.4794, -2.2453], label: 'Each element has its atom' }",
+        "caption": "His book comes out. Every element has its own atoms with their own weight.",
+        "source": "src-shi-dalton",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1811",
+        "action": "marker.pin { at: [45.07, 7.69], label: 'Avogadro' }",
+        "caption": "In the north of Italy Amedeo Avogadro finds a way to count the particles of a gas. Hardly anyone notices.",
+        "source": "src-sep-atomism",
+        "consequence": false
+      },
+      {
+        "span": "1813",
+        "action": "marker.pin { at: [59.33, 18.07], label: 'Letters for elements' }",
+        "caption": "In Stockholm Jöns Jacob Berzelius writes elements as letters, much as we do in H₂O.",
         "source": "src-sep-atomism",
         "consequence": true
+      },
+      {
+        "span": "1860-09",
+        "action": "flow.arcs { from: [38.12, 13.36, 59.94, 30.32, 48.85, 2.35], to: [49.01, 8.40, 49.01, 8.40, 49.01, 8.40], labels: ['Karlsruhe', '', ''] }",
+        "caption": "Chemists from all over Europe meet. Stanislao Cannizzaro shows how the atomic weights fit together.",
+        "source": "src-dis",
+        "consequence": true
+      },
+      {
+        "span": "1869",
+        "action": "marker.pin { at: [59.9387, 30.3162], label: 'Mendeleev' }",
+        "caption": "In Saint Petersburg Dmitri Mendeleev orders the elements by the weight of their atoms.",
+        "source": "src-dis",
+        "consequence": true
+      },
+      {
+        "span": "1897",
+        "action": "marker.pin { at: [52.2033, 0.118], label: 'The electron' }",
+        "caption": "In Cambridge J. J. Thomson finds that atoms have parts. He discovers the electron.",
+        "source": "src-lbl",
+        "consequence": true
+      },
+      {
+        "span": "1908",
+        "action": "marker.pin { at: [48.85, 2.35], label: 'Trembling grains' }",
+        "caption": "In Paris Jean Perrin measures how tiny grains are pushed about in water. Now almost everyone believes in atoms.",
+        "source": "src-sep-atomism",
+        "consequence": true
+      },
+      {
+        "span": "1911",
+        "action": "marker.pin { at: [53.4668, -2.2339], label: 'The nucleus' }",
+        "caption": "In Dalton’s city Ernest Rutherford shows that an atom is almost empty. Nearly all its mass is in a tiny nucleus.",
+        "source": "src-rut",
+        "consequence": true
+      },
+      {
+        "span": "1981-03",
+        "action": "marker.pin { at: [47.31, 8.55], label: 'Atoms made visible' }",
+        "caption": "Near Zurich Gerd Binnig sees the surface of a gold crystal with a new microscope, atom by atom.",
+        "source": "src-ibm",
+        "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "John Dalton, print after a painting by James Lonsdale, 1834",
+      "file_url": "https://d3dkjx001zrum8.cloudfront.net/59ca93c0-2d72-4a12-b6b7-e84263288862/download_medium/465ad2f61de66ee23eea50fab8a212bd.jpg",
+      "source_url": "https://digital.sciencehistory.org/works/f1881m63m",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Charles Turner after James Lonsdale. Science History Institute",
+      "verified": true
+    }
+  ],
+  "card": "John Dalton could not see an atom, and neither could anybody else. But he could weigh. He noticed that substances always join in fixed amounts. That is just what should happen if they are made of little pieces.",
+  "what": "Can you go on cutting a thing in half for ever? In the 5th century BCE Leucippus and Democritus in Greece said no. In the end there are particles that cannot be cut, atoms, and between them empty space. In India several schools of thought also taught that there were atoms, perhaps even earlier. But it was all thinking. Nobody could test it.\n\nJohn Dalton came from a modest Quaker family in the north of England and taught in Manchester. He kept a daily record of the weather and wondered why the gases in the air mix so evenly. This brought him to atoms.\n\nIn 1808 his book A New System of Chemical Philosophy began to appear. In it he said: every element has its own kind of atom, and all atoms of one element weigh the same. When substances join, atoms join with atoms. He even worked out how heavy they were compared with one another.",
+  "how": "Imagine a box of white and black balls. You may join them, but you may not cut any. Then there are pairs, or one white ball with two black ones, but never one with one and a half.\n\nDalton found this in chemistry. The same amount of carbon can join with a certain amount of oxygen or with exactly twice as much. There is nothing in between. That is hard to explain if matter is like dough. With little pieces it is easy.\n\nHe made mistakes too. He thought that water was made of one hydrogen and one oxygen atom. In 1811 Amedeo Avogadro had an idea that would have helped: equal volumes of gas contain equal numbers of particles. For decades hardly anyone listened. Only in 1860, at a congress in Karlsruhe, did Stanislao Cannizzaro win many chemists over to it.\n\nSome great scientists went on doubting. Ernst Mach and Wilhelm Ostwald did not want to believe in things that nobody could see. From 1908 Jean Perrin watched tiny grains that tremble in water because invisible particles keep pushing them. He could count and measure. After that hardly anyone doubted.",
+  "why_it_matters": "The idea that everything is made of atoms explains an enormous amount: why ice melts, why sugar dissolves, why iron rusts. Dmitri Mendeleev put the elements in order by the weight of their atoms in 1869. Medicines, plastics and computer chips are designed atom by atom today.\n\nAnd atoms can be cut after all. In 1897 J. J. Thomson found the electron, a tiny part of the atom. In 1911 Ernest Rutherford, in Dalton’s own city, showed that nearly all its mass sits in a tiny nucleus. That led to nuclear energy and to the atomic bomb.\n\nWhat if Dalton had stayed with the weather? Chemists were already weighing very exactly. Somebody would probably have noticed the fixed amounts and drawn the same conclusion within a few years. But they might have been content with the rule and not have asked about atoms, as many did for a long time. Then the periodic table and much of modern chemistry could have come later.",
+  "who": [
+    {
+      "name": "John Dalton",
+      "role": "teacher in Manchester who gave atoms weights",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Democritus",
+      "role": "Greek thinker who spoke of atoms and empty space",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Amedeo Avogadro",
+      "role": "saw how gases can be used to count particles",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Stanislao Cannizzaro",
+      "role": "brought order into the atomic weights",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ernst Mach",
+      "role": "physicist who would not believe in atoms",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jean Perrin",
+      "role": "measured the pushes of invisible particles",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ernest Rutherford",
+      "role": "discovered the nucleus of the atom",
+      "type": "person",
+      "record_id": "person-ernest-rutherford"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Democritus, 5th to 4th century BCE",
+      "account": "Colours and tastes exist only by convention. In truth there are atoms and empty space.",
+      "sources": [
+        "src-anc"
+      ]
+    },
+    {
+      "holder": "Indian schools of thought",
+      "account": "Some taught that there were different atoms for earth, water, air and fire. Buddhist thinkers saw them as brief events, not as things.",
+      "sources": [
+        "src-anc"
+      ]
+    },
+    {
+      "holder": "Ernst Mach and Wilhelm Ostwald, around 1900",
+      "account": "Science should not build on things that nobody can observe.",
+      "sources": [
+        "src-sep-atomism"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "people",
+      "label": "People in Dalton’s funeral procession",
+      "low": 40000,
+      "high": 40000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1844",
+      "source": "src-shi-dalton",
+      "note": "“More than 40,000” in Manchester."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Atomism",
+      "language": "en",
+      "period": "Name for the older philosophical idea"
+    }
+  ],
+  "layers": [
+    "technology",
+    "people"
+  ]
 }

@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1831-faraday-electromagnetic-induction",
   "kind": "event",
   "title": "Faraday discovers electromagnetic induction",
-  "summary": "In 1831 Michael Faraday showed that magnets and changing currents could produce electric current. On 29 August 1831, in the basement laboratory of the Royal Institution in London, an iron ring wound with two coils produced a brief current in one coil when current passed through the other. Joseph Henry independently made the same discovery in 1832.",
+  "summary": "In 1831 Michael Faraday found out how to make electricity from magnetism. It takes movement: a magnet that moves near a wire sets a current flowing. Nearly every power station in the world works like this today.",
   "when": {
     "start": {
       "year": 1831,
@@ -53,8 +52,10 @@
     },
     "uncertainty_km": 0.2,
     "coordinate_sources": [
-      "src-radiomuseum"
-    ]
+      "src-radiomuseum",
+      "src-gdl"
+    ],
+    "historical_geography_source": "src-ri"
   },
   "regions": [
     "europe"
@@ -69,7 +70,30 @@
   },
   "confidence": "established",
   "audience_note": null,
-  "related": [],
+  "related": [
+    {
+      "id": "1865-maxwell-electromagnetic-theory",
+      "type": "caused",
+      "because": "Maxwell put Faraday’s lines of force into equations and found that light is a wave."
+    },
+    {
+      "id": "1880-electrification",
+      "type": "caused",
+      "because": "Generators that work by induction made cheap current for whole cities possible."
+    },
+    {
+      "id": "1837-electric-telegraph",
+      "type": "related"
+    },
+    {
+      "id": "person-nikola-tesla",
+      "type": "related"
+    },
+    {
+      "id": "1850-second-industrial-revolution",
+      "type": "related"
+    }
+  ],
   "sources": [
     {
       "id": "src-ri",
@@ -116,11 +140,89 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-alk",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4360079",
+      "title": "The birth of the electric machines: a commentary on Faraday (1832) “Experimental researches in electricity”",
+      "publisher": "Philosophical Transactions of the Royal Society A",
+      "author": "Jim Al-Khalili",
+      "date_published": "2015",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-aps",
+      "url": "https://www.aps.org/apsnews/2001/08/faraday-electromagnetism",
+      "title": "Faraday and Electromagnetism",
+      "publisher": "American Physical Society",
+      "author": null,
+      "date_published": "2001-08",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-edi",
+      "url": "https://edisontechcenter.org/generators/",
+      "title": "Generators & Dynamos",
+      "publisher": "Edison Tech Center",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pbs",
+      "url": "https://www.pbs.org/tesla/ll/ll_niagara.html",
+      "title": "Harnessing Niagara",
+      "publisher": "PBS",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gdl",
+      "url": "https://www.geodatos.net/en/coordinates/united-kingdom/london",
+      "title": "London coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Pin is the Royal Institution building (coordinates from radiomuseum.org museum listing, a weak source). The RI says 29 August 1831 for the ring success; CHM gives only 1831. Generator/electrification impact not sourced, so omitted.",
-  "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-12-24",
+  "reviewer_note": "Most, not all, electricity is made by induction: solar cells work differently, hence “nearly every power station”. The lines of force were worked out by Faraday over the following years. The outline gives 1832 for Henry; that is the year of his publication. The lighthouse is named as South Foreland by Al-Khalili and North Foreland by the APS. Counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-10-23T05:53:43.296Z",
   "changelog": [
     {
@@ -132,42 +234,216 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1831-08-29",
-        "action": "marker.pin { at: [51.509915, -0.142561], label: 'Royal Institution' }",
-        "caption": "In a cellar in London Michael Faraday winds two coils of wire around one iron ring.",
-        "source": "src-ri",
+        "span": "1805",
+        "action": "marker.pin { at: [51.518, -0.156], label: 'The bookbinder’s boy' }",
+        "caption": "At 14 Michael Faraday is apprenticed to a bookbinder in London. He reads the books that he binds.",
+        "source": "src-alk",
         "consequence": false
       },
       {
+        "span": "1813",
+        "action": "marker.pin { at: [51.5099, -0.1426], label: 'The Royal Institution' }",
+        "caption": "He has written up Humphry Davy’s lectures. Now he becomes his assistant.",
+        "source": "src-aps",
+        "consequence": false
+      },
+      {
+        "span": "1820-04",
+        "action": "marker.pin { at: [55.68, 12.57], label: 'Copenhagen' }",
+        "caption": "Hans Christian Ørsted sees a current move a compass needle. The news runs through Europe.",
+        "source": "src-alk",
+        "consequence": true
+      },
+      {
+        "span": "1821-09",
+        "action": "marker.pin { at: [51.5099, -0.1426], label: 'It turns!' }",
+        "caption": "Faraday makes a wire circle round a magnet. It is the first electric motor.",
+        "source": "src-alk",
+        "consequence": true
+      },
+      {
         "span": "1831-08-29",
-        "action": "pulse { lat: 51.509915, lon: -0.142561, radius_km: 20, label: 'A flicker of current' }",
-        "caption": "He sends current through one coil, and a brief current runs in the other, though they do not touch.",
+        "action": "pulse { lat: 51.5099, lon: -0.1426, radius_km: 40, label: 'The needle twitches' }",
+        "caption": "Two wires on an iron ring. When he switches on the current in one, a current jumps up in the other.",
         "source": "src-ri",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1831-10",
+        "action": "marker.pin { at: [51.5099, -0.1426], label: 'Magnet and coil' }",
+        "caption": "He pushes a magnet into a coil of wire: a current flows. He holds it still: nothing.",
+        "source": "src-alk",
+        "consequence": true
+      },
+      {
+        "span": "1831-11",
+        "action": "flow.arcs { from: [51.51, -0.14], to: [42.65, -73.75, 48.85, 2.35], labels: ['Joseph Henry', 'Rivals in Paris'] }",
+        "caption": "He reports to the Royal Society. In America Joseph Henry has seen the same effect, but he is slower to publish.",
+        "source": "src-alk",
         "consequence": false
       },
       {
         "span": "1832",
-        "action": "marker.pin { at: [42.65, -73.75], label: 'Joseph Henry' }",
-        "caption": "In America Joseph Henry finds the same on his own in 1832.",
-        "source": "src-radiomuseum",
-        "consequence": false
+        "action": "marker.pin { at: [48.85, 2.35], label: 'Pixii’s machine' }",
+        "caption": "In Paris Hippolyte Pixii builds a generator with a crank. Whoever turns it makes electricity.",
+        "source": "src-edi",
+        "consequence": true
       },
       {
-        "span": "1900",
-        "action": "pulse { lat: 45, lon: -30, radius_km: 4000, label: 'Motors and disk drives' }",
-        "caption": "Changing magnetism can make electricity. Electric motors and magnetic recording, down to modern disk drives, build on it.",
-        "source": "src-chm",
+        "span": "1858",
+        "action": "marker.pin { at: [51.14, 1.37], label: 'The lighthouse' }",
+        "caption": "A machine that works on Faraday’s principle gives light to a lighthouse on the Channel coast.",
+        "source": "src-alk",
+        "consequence": true
+      },
+      {
+        "span": "1865",
+        "action": "flow.arcs { from: [51.51, -0.14], to: [51.5116, -0.1160], labels: ['Maxwell'] }",
+        "caption": "James Clerk Maxwell turns Faraday’s ideas into equations. Light, he concludes, is an electromagnetic wave.",
+        "source": "src-alk",
+        "consequence": true
+      },
+      {
+        "span": "1882-09",
+        "action": "marker.pin { at: [40.7078, -74.0047], label: 'New York' }",
+        "caption": "Large generators light a whole district of New York. Other cities follow.",
+        "source": "src-alk",
+        "consequence": true
+      },
+      {
+        "span": "1896-11",
+        "action": "flow.arcs { from: [43.08, -79.07], to: [42.89, -78.88], labels: ['Buffalo'] }",
+        "caption": "The falling water of Niagara turns generators. Their current lights a city more than 30 kilometres away.",
+        "source": "src-pbs",
+        "consequence": true
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 30.0, lon: 20.0, radius_km: 4200, label: 'Wheels that turn' }",
+        "caption": "Water, wind and steam still turn magnets and coils. The world’s power stations live on Faraday’s discovery.",
+        "source": "src-alk",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Michael Faraday, photograph by John Watkins",
+      "file_url": "https://iiif.wellcomecollection.org/image/V0026350ER/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/gs6ewfpb",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "John Watkins. Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "The needle twitched and then stood still again. Many would have thought nothing of it. Faraday, a blacksmith’s son who had taught himself science, understood that this twitch was what mattered.",
+  "what": "Michael Faraday was born near London in 1791. At 14 he was apprenticed to a bookbinder, and he read the books that he bound. He heard lectures by the famous chemist Humphry Davy and became his assistant at the Royal Institution.\n\nIn 1820 the Dane Hans Christian Ørsted found that an electric current moves a compass needle. So electricity makes magnetism. Faraday asked himself: does it work the other way round too?\n\nFor years he got no answer. On 29 August 1831 he tried a ring of iron. Two wires were wound round it, one on each side. When he sent a current through the first wire, a needle by the second gave a twitch. When he switched the current off, it twitched again.\n\nIn the autumn he found out more. A bar magnet that is pushed into a coil of wire makes a current as well. And a copper disc that turns between the poles of a magnet gives a steady one. That was the first generator.",
+  "how": "A magnet that lies still does nothing. That was the reason why so many had failed. They had waited for a lasting current, but it appears only while something is changing.\n\nFaraday pictured the space around a magnet as filled with invisible lines. When a wire cuts through these lines, a current flows in it. The faster it moves, the stronger the current. If the movement is reversed, the current flows the other way.\n\nIt makes no difference whether the magnet moves or the wire. In a power station falling water, wind or steam turns a wheel, and the wheel turns magnets past coils of wire. Movement becomes electricity. The ring with its two wires is also the first transformer. With such devices the voltage can be raised or lowered, and electricity can be sent over long distances.\n\nIn America Joseph Henry had seen the effect even earlier. But he published it later than Faraday. Faraday himself was in a hurry, because he was afraid that the French would be faster.",
+  "why_it_matters": "Until then electric current came from batteries. They were expensive and soon empty. Now it could be made for as long as something turned.\n\nIt took about fifty years for this to become an industry. At first there were hand-cranked machines for doctors and showmen. In 1858 a machine made light in an English lighthouse. In the 1880s came the first public power stations. Today electric light, fridges, trains and computers depend on what Faraday saw.\n\nHe could not do much mathematics. Others turned his invisible lines into equations. In 1865 James Clerk Maxwell concluded from them that light itself is an electromagnetic wave. Radio later grew out of that.\n\nWhat if Faraday had overlooked the twitch? Joseph Henry had seen the same thing, so the knowledge would hardly have been delayed by more than a few years. But Faraday’s picture of the lines of force might have been missing. And with it perhaps the idea that led Maxwell to the nature of light.",
+  "who": [
+    {
+      "name": "Michael Faraday",
+      "role": "discovered induction at the Royal Institution",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hans Christian Ørsted",
+      "role": "showed that a current moves a compass needle",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Humphry Davy",
+      "role": "chemist who took Faraday on as his assistant",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Joseph Henry",
+      "role": "found the effect in America but published later",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hippolyte Pixii",
+      "role": "built one of the first generators in Paris",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "James Clerk Maxwell",
+      "role": "turned Faraday’s ideas into equations",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Michael Faraday, January 1832",
+      "account": "He urged the printers to hurry, for he feared that the French would publish first.",
+      "sources": [
+        "src-alk"
+      ]
+    },
+    {
+      "holder": "Jim Al-Khalili, physicist",
+      "account": "Henry was a few months earlier. But Faraday published first, and he saw how far the discovery reached.",
+      "sources": [
+        "src-alk"
+      ]
+    },
+    {
+      "holder": "Royal Institution",
+      "account": "The small ring of iron, copper wire and cotton was the first electric transformer in the world.",
+      "sources": [
+        "src-ri"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "ring",
+      "label": "Width of Faraday’s ring",
+      "low": 170,
+      "high": 170,
+      "unit": "millimetres",
+      "estimate": false,
+      "as_of": "1831",
+      "source": "src-ri",
+      "note": "Measured by the Royal Institution."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Magneto-electric induction",
+      "language": "en",
+      "period": "Faraday’s own term"
+    }
+  ],
+  "layers": [
+    "technology",
+    "people"
+  ]
 }
