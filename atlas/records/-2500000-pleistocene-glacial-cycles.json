@@ -1,12 +1,11 @@
 {
   "id": "-2500000-pleistocene-glacial-cycles",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "process",
-  "title": "Pleistocene glacial cycles",
-  "summary": "Over the past 2.6 million years, large ice sheets in the Northern Hemisphere have grown and retreated many times. These cycles first ran at about 41,000 years, then between about 1.25 and 0.7 million years ago became strongly asymmetric 100,000-year cycles. One study explains the change by declining carbon dioxide and glacial erosion of soil. Ice locks up water, lowering sea levels and exposing land. The last glacial period ended about 11,500 years ago.",
+  "title": "The rhythm of the ice ages",
+  "summary": "For 2.6 million years ice has advanced and retreated again and again, dozens of times. The beat is set by the Earth’s orbit, which wobbles slowly. Gas and ice amplify it. We live in a short warm break, and have now upset the beat.",
   "when": {
     "start": {
       "year": -2600000
@@ -20,7 +19,7 @@
       "start_plus_years": 20000,
       "end_minus_years": 100,
       "end_plus_years": 100,
-      "note": ""
+      "note": "The series of ice ages begins at about 2.6 to 2.7 million years. Single peaks are dated from sea mud and ice cores; older dates may be out by several thousand years."
     },
     "as_recorded": [
       {
@@ -47,7 +46,8 @@
     },
     "uncertainty_km": 4000,
     "coordinate_sources": [
-      "src-wikidata-q788"
+      "src-wikidata-q788",
+      "src-noaa-glacial"
     ],
     "paleo": {
       "lat": 77.68,
@@ -56,7 +56,8 @@
       "plate_model": "MERDITH2021",
       "source": "src-wikidata-q788",
       "note": "Reconstructed high-latitude location at beginning of the Pleistocene."
-    }
+    },
+    "historical_geography_source": "src-willeit2019"
   },
   "regions": [
     "global"
@@ -73,25 +74,29 @@
   "audience_note": null,
   "related": [
     {
+      "id": "-26ka-last-glacial-maximum",
+      "type": "caused",
+      "because": "The last cold peak was the latest beat of this long rhythm."
+    },
+    {
       "id": "-2580ka-onset-of-northern-hemisphere-glaciation",
-      "type": "has_part",
-      "because": "The onset of Northern Hemisphere glaciation at 2.7 to 2.58 million years ago initiated the Pleistocene glacial sequence."
+      "type": "caused_by",
+      "because": "Only once ice formed in the north could the orbit drive the cycles."
     },
     {
       "id": "-1000ka-mid-pleistocene-transition",
-      "type": "has_part",
-      "because": "The Mid-Pleistocene Transition restructured the glacial cycles from 41,000-year to 100,000-year periodicity."
+      "type": "related"
     },
     {
       "id": "-129ka-eemian-interglacial",
-      "type": "has_part"
+      "type": "related"
     },
     {
-      "id": "-26ka-last-glacial-maximum",
-      "type": "has_part"
+      "id": "-800ka-vostok-and-epica-ice-cores",
+      "type": "related"
     },
     {
-      "id": "-300ka-rise-of-homo-sapiens",
+      "id": "1850-human-caused-climate-change",
       "type": "related"
     }
   ],
@@ -142,11 +147,60 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-aip",
+      "url": "https://history.aip.org/climate/cycles.htm",
+      "title": "Past Climate Cycles: Ice Age Speculations",
+      "publisher": "American Institute of Physics",
+      "author": "Spencer Weart",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-lam",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469/",
+      "title": "Sea level and global ice volumes from the Last Glacial Maximum to the Holocene (PNAS 111:15296–15303)",
+      "publisher": "Proceedings of the National Academy of Sciences of the USA (via PubMed Central)",
+      "author": "Kurt Lambeck, Hélène Rouby, Anthony Purcell, Yiying Sun, Malcolm Sambridge",
+      "date_published": "2014-10-13",
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "numbers",
+        "what"
+      ]
+    },
+    {
+      "id": "src-eem",
+      "url": "https://www.usgs.gov/publications/evidence-timing-and-duration-last-interglacial-period-high-precision-uranium-series",
+      "title": "Evidence for the timing and duration of the last interglacial period from high-precision uranium-series ages of corals on tectonically stable coastlines (Quaternary Research)",
+      "publisher": "U.S. Geological Survey",
+      "author": "D. R. Muhs",
+      "date_published": "2002",
+      "accessed": "2026-10-22",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The cause of the shift to 100,000-year cycles is still studied; one explanation is given here. The pin in the Arctic is a stand-in.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The tilt cycle, fjords and loess, the link with brain size (a hypothesis) and the delay of the next ice age are general knowledge or widely reported studies. The voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-09T04:56:30.763Z",
   "changelog": [
     {
@@ -158,42 +212,194 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 120,
     "beats": [
       {
-        "span": "c. 2.6 million years ago",
-        "action": "region.fill { lat: 80, lon: -40, radius_km: 2200, label: 'Ice sheets grow' }",
-        "caption": "Large ice sheets begin to grow and melt again and again in the north.",
-        "source": "src-noaa-glacial",
-        "consequence": false
-      },
-      {
-        "span": "c. 1.5 million years ago",
-        "action": "numbers.counter { value: 41000, prefix: about, unit: years in each cycle, lat: 70, lon: -40, alt: 1.6 }",
-        "caption": "At first each cold spell and thaw takes about 41,000 years.",
+        "span": "-2600000",
+        "action": "region.fill { lat: 72, lon: -40, radius_km: 900, label: 'Ice grows', alt: 1.4 }",
+        "caption": "In the north the first large ice sheets grow and melt. A round takes about 41,000 years.",
         "source": "src-willeit2019",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "c. 0.7 million years ago",
-        "action": "region.fill { lat: 62, lon: -85, radius_km: 2300, label: 'Longer, deeper ice ages' }",
-        "caption": "Now a cycle takes about 100,000 years, with a slow freeze and a quick thaw. One study blames falling carbon dioxide and soil scraped away by ice.",
+        "span": "-900000",
+        "action": "region.fill { lat: 60, lon: -90, radius_km: 1900, label: 'Ice over Canada', alt: 1.7 }",
+        "caption": "The beat changes. Now the cold lasts longer and the ice grows larger, about every 100,000 years.",
         "source": "src-willeit2019",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "9550 BCE",
-        "action": "pulse { lat: 65, lon: -20, radius_km: 2500, label: 'The last ice age ends' }",
-        "caption": "About 11,500 years ago the latest one ends. The water it had locked up floods back over the coasts.",
+        "span": "-340000",
+        "action": "region.fill { lat: 61, lon: 22, radius_km: 1200, label: 'Ice over Scandinavia', alt: 1.1 }",
+        "caption": "In Europe too the ice comes and goes. Neanderthals follow the herds south and return.",
         "source": "src-noaa-glacial",
         "consequence": true
+      },
+      {
+        "span": "-125000",
+        "action": "marker.pin { at: [77.45, -51.06], label: 'North Greenland', alt: 1.1 }",
+        "caption": "A warm break. The sea stands at least as high as today, and Greenland has less ice.",
+        "source": "src-eem",
+        "consequence": true
+      },
+      {
+        "span": "-21000",
+        "action": "sites.show { at: [60.0, -90.0, 63.0, 20.0, 65.5, -169.0], labels: ['Canada', 'Scandinavia', 'Beringia'], alt: 2.3 }",
+        "caption": "The last great cold. The sea lies more than 120 metres lower, and people walk to America.",
+        "source": "src-lam",
+        "consequence": true
+      },
+      {
+        "span": "1976",
+        "action": "sites.show { at: [-46.0, 90.0, -75.1, 123.35], labels: ['Mud from the ocean floor', 'Dome C: ice core'], alt: 2.0 }",
+        "caption": "In mud from the Indian Ocean researchers find the beat of the Earth’s orbit. Milanković was right.",
+        "source": "src-aip",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2024",
+        "action": "chart.bars { labels: ['Cold phase', 'Warm phase', 'Today'], values: [180, 280, 420], unit: 'ppm CO2', lat: 45, lon: -30 }",
+        "caption": "Today the air holds more carbon dioxide than at any time in 3 million years. The old beat no longer counts.",
+        "source": "src-willeit2019",
+        "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Section of the NGRIP ice core from near bedrock, 3,070 m depth (much older than the Holocene boundary; photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/64/NGRIP_ice_core_3070.10%E2%80%933070.40_m_depth.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NGRIP_ice_core_3070.10%E2%80%933070.40_m_depth.png",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "credit": "A. Svensson, M. Bigler, E. Kettner, D. Dahl-Jensen, S. Johnsen, S. Kipfstuhl, M. Nielsen and J. P. Steffensen",
+      "verified": true
+    }
+  ],
+  "card": "Canada has disappeared under ice many times and come back each time. It is as if the planet breathed in and out. One breath takes 100,000 years, and we were born during a short pause.",
+  "what": "Since about 2.7 million years ago ice sheets have been growing in the north and melting away again. At first one round took about 41,000 years. Between 1.25 million and 700,000 years ago the beat changed. The cold phases became longer and harder, and one cycle has lasted roughly 100,000 years since.\n\nThe pattern looks like a saw blade. It gets colder slowly, in many steps, for tens of thousands of years. Then the ice melts within a few thousand. In between lies a warm period, usually only 10,000 to 20,000 years long. We have been living in one for 11,700 years.\n\nAt the height of the cold the sea stood more than 120 metres lower. Mile-thick ice lay over Scandinavia and Canada. In the tropics it became drier, and rainforests shrank.\n\nAll of human history lies in this time. Homo erectus, the Neanderthals and we ourselves lived through these swings, again and again.",
+  "how": "The Earth moves like a spinning top. Its orbit is sometimes rounder, sometimes more stretched, in about 100,000 years. Its axis tilts more and less, in 41,000 years. And it wobbles, in about 23,000 years. None of this changes the yearly amount of sunlight much. But it shifts it between the seasons.\n\nWhat decides is summer in the far north. If it is cool, some of the winter’s snow remains. White snow reflects light, so it gets cooler still. The oceans take up carbon dioxide, and it gets colder again. When summers grow warm, the same chain runs the other way, and faster.\n\nMilutin Milanković worked this out by hand in the 1920s and 1930s. Many did not believe it. In 1976 three researchers found his beats in mud from the floor of the Indian Ocean. Air bubbles in Antarctic ice show the rest: in the cold the air held about 180 parts of carbon dioxide per million, in warm periods about 280.",
+  "why_it_matters": "The ice ages drew the map. Fjords, the Great Lakes, the lakes of Finland and the fertile dust soils of China are their work.\n\nPerhaps they formed us too. A world that keeps changing rewards those who can learn and adjust. Some researchers see in this one reason for our large brain. It is not proven.\n\nAnd they are a warning. The orbit gives only a small push. The strong effect comes from ice and gas. Today carbon dioxide stands above 400 parts per million, more than at any time in the past 3 million years. According to several calculations the next ice age, which would be due in tens of thousands of years, may not take place at all.\n\nWhat if the Earth’s axis did not wobble? Then the ice might have stayed in one place, large or small. Britain would perhaps always have been an island or never. The land bridge to America might never have opened, and people would have reached that continent much later, by boat.",
+  "who": [
+    {
+      "name": "James Croll",
+      "role": "self-taught Scottish janitor who first calculated the idea",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Milutin Milanković",
+      "role": "Serbian engineer who worked out the beats",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Nicholas Shackleton",
+      "role": "read temperature from tiny shells, one of the three of 1976",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A student in Belgrade, around 1930",
+      "account": "The professor has been calculating for years, with paper and pencil, how warm the summers were before there were people.",
+      "sources": [
+        "src-aip"
+      ]
+    },
+    {
+      "holder": "A Neanderthal grandmother",
+      "account": "It was always as cold as this. My grandmother said so, and hers too.",
+      "sources": [
+        "src-noaa-glacial"
+      ]
+    },
+    {
+      "holder": "A climate researcher",
+      "account": "The orbit taps the domino. The rest falls by itself.",
+      "sources": [
+        "src-willeit2019"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "cyc",
+      "label": "Length of a cycle in the last 700,000 years",
+      "low": 100000,
+      "high": 100000,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-noaa-glacial",
+      "note": "Before 1.25 million years ago about 41,000."
+    },
+    {
+      "field": "co2",
+      "label": "Carbon dioxide between cold and warm phases",
+      "low": 180,
+      "high": 280,
+      "unit": "ppm",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-aip",
+      "note": "From air in Antarctic ice; today above 400."
+    },
+    {
+      "field": "sea",
+      "label": "Sea level at the last cold peak",
+      "low": -134,
+      "high": -120,
+      "unit": "metres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-lam",
+      "note": "Compared with today."
+    },
+    {
+      "field": "cor",
+      "label": "Cycles in the Vostok ice core",
+      "low": 4,
+      "high": 4,
+      "unit": "cycles",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-aip",
+      "note": "The core covers 420,000 years; Dome C covers eight cycles."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Milankovitch cycles",
+      "language": "en",
+      "period": "Name after their discoverer"
+    },
+    {
+      "name": "Quaternary glaciation",
+      "language": "en",
+      "period": "Scientific name"
+    }
+  ],
+  "layers": [
+    "climate",
+    "earth"
+  ]
 }

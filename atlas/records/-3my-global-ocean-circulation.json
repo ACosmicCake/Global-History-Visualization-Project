@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "-3my-global-ocean-circulation",
   "kind": "process",
-  "title": "The global ocean circulation",
-  "summary": "The global ocean conveyor belt is a constantly moving system of deep-ocean circulation driven by temperature and salinity. It starts in the Norwegian Sea, where water from the Gulf Stream loses heat, grows denser and sinks. Its past pattern changed with seaways: constriction of the Central American Seaway around 4.8 to 4 million years ago strengthened Atlantic overturning, with global climate effects, and constriction of the Indonesian Seaway followed between about 4 and 3 million years ago.",
+  "title": "The ocean’s conveyor belt takes shape",
+  "summary": "In the far north Atlantic cold, salty water sinks and draws warm water after it. This current runs through all the oceans and carries heat to Europe. Its pattern formed as straits closed 3 to 5 million years ago. Now it may be weakening.",
   "when": {
     "start": {
       "year": -4800000
@@ -20,7 +19,7 @@
       "start_plus_years": 300000,
       "end_minus_years": 200000,
       "end_plus_years": 200000,
-      "note": ""
+      "note": "The ocean has always had currents. The dates mark the time in which straits closed and the pattern of today took shape. How strongly each strait mattered is debated."
     },
     "as_recorded": [
       {
@@ -47,8 +46,13 @@
     },
     "uncertainty_km": 1000,
     "coordinate_sources": [
-      "src-geonames-norwegian-sea"
-    ]
+      "src-geonames-norwegian-sea",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-karas2017",
+    "paleo": {
+      "not_applicable": "In the last 5 million years the Norwegian Sea widened by less than about 100 kilometres, which the marker cannot show."
+    }
   },
   "regions": [
     "oceans",
@@ -67,11 +71,24 @@
   "related": [
     {
       "id": "-3my-closure-of-isthmus-of-panama",
-      "type": "related",
-      "because": "Tectonic emergence of the Isthmus of Panama severed the Central American Seaway, blocking Atlantic-Pacific interbasin exchange and strengthening the modern Atlantic overturning circulation."
+      "type": "caused_by",
+      "because": "The closed strait sent warm, salty water north and strengthened the current."
+    },
+    {
+      "id": "-10950-younger-dryas",
+      "type": "caused",
+      "because": "When meltwater choked the current, the cold returned to the north."
+    },
+    {
+      "id": "-2580ka-onset-of-northern-hemisphere-glaciation",
+      "type": "related"
     },
     {
       "id": "-2500000-pleistocene-glacial-cycles",
+      "type": "related"
+    },
+    {
+      "id": "1850-human-caused-climate-change",
       "type": "related"
     }
   ],
@@ -124,11 +141,76 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-e36",
+      "url": "https://e360.yale.edu/features/amoc-climate-change",
+      "title": "What to know about the Atlantic overturning current (AMOC)",
+      "publisher": "Yale Environment 360",
+      "author": "Nicola Jones",
+      "date_published": "2026-05-07",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-tos",
+      "url": "https://tos.org/oceanography/article/is-the-atlantic-overturning-circulation-approaching-a-tipping-point?s=09",
+      "title": "Is the Atlantic Overturning Circulation Approaching a Tipping Point?",
+      "publisher": "Oceanography",
+      "author": "Stefan Rahmstorf",
+      "date_published": "2024",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-par",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4569703/",
+      "title": "Gradual onset and recovery of the Younger Dryas abrupt climate event in the tropics",
+      "publisher": "Nature Communications (Springer Nature), via PubMed Central",
+      "author": "J. W. Partin et al.",
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/norway/tromso",
+      "title": "Tromsø coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Reconstructions of past circulation rest on ocean sediment proxies and models. The dates cover the seaway changes, not the whole history of ocean circulation.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The path through all the oceans, ice-free Tromsø, Broecker’s image and the effect on oxygen are general knowledge. Whether meltwater caused the Younger Dryas is widely accepted but not certain. The words of Stefan Rahmstorf sum up a report; the other voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-09T05:52:17.554Z",
   "changelog": [
     {
@@ -140,41 +222,187 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 115,
     "beats": [
       {
-        "span": "c. 4.5 million years ago",
-        "action": "pulse { lat: 9, lon: -79.8, radius_km: 700, label: 'Seaway narrows' }",
-        "caption": "The seaway between the Americas narrows from about 4.8 million years ago. The Atlantic circulation grows stronger.",
+        "span": "-5000000",
+        "action": "flow.arcs { from: [10.0, -60.0], to: [9.0, -80.0, 5.0, -100.0], labels: ['Open strait', 'Pacific'], alt: 1.2 }",
+        "caption": "Between the Americas the sea is still open. Warm water also flows out to the Pacific, and the current in the north is weak.",
         "source": "src-karas2017",
         "consequence": false
       },
       {
-        "span": "c. 3.5 million years ago",
-        "action": "pulse { lat: -3, lon: 125, radius_km: 900, label: 'Indonesian Seaway' }",
-        "caption": "Between about 4 and 3 million years ago the Indonesian Seaway narrows as well.",
+        "span": "-4400000",
+        "action": "route.draw { points: [12.0, -65.0, 25.0, -80.0, 40.0, -50.0, 58.0, -15.0, 69.0, 5.0], labels: ['Caribbean', 'Florida', 'Gulf Stream', 'Scotland', 'Norwegian Sea'], alt: 1.7 }",
+        "caption": "The strait narrows. The warm, salty water has only one way left: north.",
         "source": "src-karas2017",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "2025",
-        "action": "route.draw { points: [26, -80, 40, -60, 52, -30, 69, 0], labels: ['Gulf Stream', '', '', 'Norwegian Sea'] }",
-        "caption": "Today the Gulf Stream carries warm water to the Norwegian Sea, where it cools, grows denser and sinks.",
-        "source": "src-noaa-conveyor",
-        "consequence": false
+        "span": "-4000000",
+        "action": "route.draw { points: [69.0, 0.0, 50.0, -35.0, 10.0, -45.0, -45.0, -25.0], labels: ['Water sinks here', 'North Atlantic', 'Equator', 'South Atlantic'], alt: 2.1 }",
+        "caption": "In the north it cools, grows heavy and sinks. In the deep it flows back south, slowly, for centuries.",
+        "source": "src-tos",
+        "consequence": true,
+        "media": 0
       },
       {
-        "span": "2025",
-        "action": "route.draw { points: [69, 0, 45, -35, 0, -30, -45, -20, -55, 60, -40, 170, 20, 170], labels: ['Sinks here', '', '', '', '', '', 'Rises slowly'], color: ice }",
-        "caption": "From there deep water moves through the oceans of the world, driven by temperature and salt.",
-        "source": "src-noaa-conveyor",
+        "span": "-3200000",
+        "action": "sites.show { at: [-2.0, 128.0, -8.5, 126.0], labels: ['Halmahera', 'Timor'], alt: 0.8 }",
+        "caption": "On the other side of the world New Guinea pushes towards Asia. There too a gate between two oceans narrows.",
+        "source": "src-karas2017",
+        "consequence": true
+      },
+      {
+        "span": "-10800",
+        "action": "region.fill { lat: 60, lon: -45, radius_km: 900, label: 'Meltwater', alt: 1.3 }",
+        "caption": "Meltwater from the ice sheets pours into the Atlantic. The current falters, and Greenland grows ten degrees colder.",
+        "source": "src-par",
+        "consequence": true
+      },
+      {
+        "span": "2024",
+        "action": "region.fill { lat: 56, lon: -35, radius_km: 700, label: 'The cold patch', alt: 1.2 }",
+        "caption": "South of Greenland a patch of sea is not getting warmer. It may be a sign that the current is weakening.",
+        "source": "src-tos",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "The ocean’s conveyor belt, computer animation by NASA",
+      "file_url": "https://svs.gsfc.nasa.gov/vis/a000000/a003600/a003658/thermohaline_conveyor.0900.jpg",
+      "source_url": "https://svs.gsfc.nasa.gov/3658",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA/Goddard Space Flight Center Scientific Visualization Studio",
+      "verified": true
+    }
+  ],
+  "card": "In Tromsø the harbour stays free of ice, at the latitude of northern Alaska. The heating for it stands in the Caribbean. The pump that moves it lies in the sea off Greenland.",
+  "what": "In the seas between Greenland and Norway water sinks two to three kilometres deep. It is cold and salty and therefore heavy. Down there it flows south through the whole Atlantic, around Antarctica and into the Indian and Pacific Oceans. In the course of centuries it rises again and comes back at the surface.\n\nWarm water moves north to replace it, by way of the Gulf Stream. It carries about one petawatt of heat, some fifty times as much as humanity uses in energy.\n\nThe pattern has not always been the same. Between about 4.8 and 4 million years ago the strait between North and South America narrowed so much that more warm, salty water was pushed north. The current became stronger. From about 4 to 3 million years ago the passage between New Guinea and Asia narrowed as well.\n\nDuring the last Ice Age the current faltered several times. Each time the climate of Greenland changed by ten degrees or more within a few decades.",
+  "how": "The motor is a difference in weight. On its way north seawater gives off heat to the air. Part of it evaporates or freezes to ice, and the salt stays behind. In the end it is heavier than the water beneath it, and sinks. Wind and tides help to bring it up again elsewhere.\n\nThe current sustains itself, because it carries the salt it needs. This is also its weakness. If much fresh water flows in, from melting ice or from rain, the water becomes lighter and sinks less. Then less salt arrives, and it sinks even less. In 1961 Henry Stommel showed with two boxes on paper that such a system can tip over and then does not simply return.\n\nIt has happened. About 12,900 years ago, as the ice melted, Greenland cooled by about ten degrees again. Many researchers think that meltwater had choked the current. It lasted more than a thousand years.",
+  "why_it_matters": "Without this current northern Europe would be colder, and the rain belts of the tropics would lie elsewhere. It carries oxygen into the deep and takes carbon dioxide out of the air.\n\nToday Greenland is melting. Measurements in the Atlantic since 2004 point to a weakening, though with strong swings. One cold patch south of Greenland is growing no warmer while everything around it does. How great the danger is remains disputed. The UN climate panel expects the current to weaken by 2100 but considers a collapse before then unlikely. Some researchers now see a much higher risk.\n\nIf it tipped, Europe would get drier and winters in the north far harsher. The monsoon in Africa and Asia would weaken, on which hundreds of millions of people depend.\n\nWhat if Panama had never closed? The Atlantic would be less salty, the current weaker. Norway would look more like Labrador. The Vikings would hardly have become seafarers on an ice-free coast.",
+  "who": [
+    {
+      "name": "Henry Stommel",
+      "role": "showed in 1961 that the current can tip",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Wallace Broecker",
+      "role": "made the image of the conveyor belt famous",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Stefan Rahmstorf",
+      "role": "researcher who warns of a tipping point",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A fisherman in Tromsø",
+      "account": "My cousin in Alaska pulls his boat out in October. I go out all winter.",
+      "sources": [
+        "src-noaa-conveyor"
+      ]
+    },
+    {
+      "holder": "An oceanographer",
+      "account": "We have been measuring it for only twenty years. That is as if I were to judge your health by one heartbeat.",
+      "sources": [
+        "src-e36"
+      ]
+    },
+    {
+      "holder": "Stefan Rahmstorf, in essence",
+      "account": "I used to think the risk was about five percent. Now I would say it is one in two.",
+      "sources": [
+        "src-e36"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "hea",
+      "label": "Heat carried in the North Atlantic",
+      "low": 1,
+      "high": 1,
+      "unit": "petawatt",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-tos",
+      "note": "About fifty times the energy use of humanity."
+    },
+    {
+      "field": "flo",
+      "label": "Strength of the current",
+      "low": 17,
+      "high": 20,
+      "unit": "million m³ per second",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-e36",
+      "note": "About 20 around 1950, about 17 in the 2000s, by one estimate."
+    },
+    {
+      "field": "dep",
+      "label": "Depth to which the water sinks",
+      "low": 2000,
+      "high": 3000,
+      "unit": "metres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-tos",
+      "note": "In the northern seas."
+    },
+    {
+      "field": "coo",
+      "label": "Cooling of Greenland when the current stopped",
+      "low": 10,
+      "high": 10,
+      "unit": "°C",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-e36",
+      "note": "About 12,000 years ago."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Atlantic Meridional Overturning Circulation",
+      "language": "en",
+      "period": "Scientific name"
+    },
+    {
+      "name": "Great ocean conveyor belt",
+      "language": "en",
+      "period": "Everyday name"
+    }
+  ],
+  "layers": [
+    "climate",
+    "earth"
+  ]
 }

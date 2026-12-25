@@ -1,15 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "audience_note": null,
-  "author": "historian-agent:o-s58",
-  "updated": "2026-12-24",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "-2580ka-onset-of-northern-hemisphere-glaciation",
   "kind": "process",
-  "title": "Onset of Northern Hemisphere glaciation",
-  "summary": "Around 2.7 million years ago, large ice sheets began to build across the Northern Hemisphere. One study of a western subarctic Pacific sediment core links the start to warmer late summers and cooler winters that supplied snow to northern North America. Another places the intensification across the Pliocene-Pleistocene transition, 2.58 million years ago.",
+  "title": "The north freezes over",
+  "summary": "Three million years ago forests grew in the Arctic, with camels in them. Then the north cooled. About 2.7 million years ago huge ice sheets began to grow on Greenland, in North America and in Europe. Our age of ice had begun.",
   "when": {
     "start": {
       "year": -2700000
@@ -23,7 +22,7 @@
       "start_plus_years": 50000,
       "end_minus_years": 50000,
       "end_plus_years": 50000,
-      "note": "Sources give both about 2.7 Ma and 2.58 Ma for the intensification; the range spans both."
+      "note": "The change took hundreds of thousands of years. Sources name 2.7 or 2.58 million years ago, depending on what they measure; the entry covers both."
     },
     "as_recorded": [
       {
@@ -55,7 +54,8 @@
     },
     "uncertainty_km": 6000,
     "coordinate_sources": [
-      "src-wikidata-q788"
+      "src-wikidata-q788",
+      "src-gplates-gws"
     ],
     "paleo": {
       "lat": 77.68,
@@ -64,7 +64,8 @@
       "plate_model": "MERDITH2021 (Merdith et al. 2021, Earth-Science Reviews 214:103477) via GPlates Web Service",
       "source": "src-gplates-gws",
       "note": "Point -3.23897, 79.13864 reconstructed to 2.7 Ma."
-    }
+    },
+    "historical_geography_source": "src-ao2024"
   },
   "regions": [
     "global"
@@ -78,7 +79,30 @@
     "justification": "Start of the Quaternary ice-age cycles that shaped later human and animal evolution."
   },
   "confidence": "established",
-  "related": [],
+  "related": [
+    {
+      "id": "-2500000-pleistocene-glacial-cycles",
+      "type": "caused",
+      "because": "Only with ice sheets in the north could the long rhythm of ice ages begin."
+    },
+    {
+      "id": "-3my-closure-of-isthmus-of-panama",
+      "type": "caused_by",
+      "because": "The closed seaway turned warm, moist currents north and may have fed the snow."
+    },
+    {
+      "id": "-3my-pliocene-warm-period",
+      "type": "related"
+    },
+    {
+      "id": "-34my-eocene-oligocene-glaciation",
+      "type": "related"
+    },
+    {
+      "id": "-26ka-last-glacial-maximum",
+      "type": "related"
+    }
+  ],
   "sources": [
     {
       "id": "src-haug2005",
@@ -138,9 +162,42 @@
       "supports": [
         "where.paleo"
       ]
+    },
+    {
+      "id": "src-scn",
+      "url": "https://www.sciencenews.org/article/what-pliocene-epoch-can-teach-us-about-future-warming-earth",
+      "title": "What the Pliocene epoch can teach us about future warming on Earth",
+      "publisher": "Science News",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-ode",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4988774/",
+      "title": "Formation of the Isthmus of Panama",
+      "publisher": "Science Advances (AAAS, via PubMed Central)",
+      "author": "Aaron O'Dea, Harilaos A. Lessios, Anthony G. Coates, et al.",
+      "date_published": "2016-08-17",
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Least sure: which date to call the onset (2.7 vs 2.58 Ma) and the placeholder location for a planet-wide process. Paleo position pending (GPlates down).",
+  "reviewer_note": "Larches on Ellesmere Island, the drying of Africa and the appearance of Homo are general knowledge. The role of the Isthmus of Panama is disputed. The voices are composed. The counterfactual is a judgement.",
   "published_at": "2026-10-22T11:14:58.298Z",
   "changelog": [
     {
@@ -157,34 +214,182 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
+    "duration_s": 110,
     "beats": [
       {
-        "span": "c. 2.8 million years ago",
-        "action": "marker.pin { at: [51, 167.7], label: 'Sediment core, North Pacific' }",
-        "caption": "A core from the northwest Pacific records late summers growing warmer and winters growing colder.",
-        "source": "src-haug2005",
+        "span": "-3300000",
+        "action": "region.fill { lat: 79, lon: -80, radius_km: 500, label: 'Arctic forest', alt: 1.0 }",
+        "caption": "On Ellesmere Island there are forests. Giant camels live here, and three-toed horses.",
+        "source": "src-scn",
         "consequence": false
       },
       {
-        "span": "c. 2.7 million years ago",
-        "action": "flow.arcs { from: [51, 167.7], to: [60, -120], labels: ['Moist air brings snow'] }",
-        "caption": "Warm late summer seas give off more moisture, which falls as snow in northern North America.",
-        "source": "src-haug2005",
-        "consequence": false
+        "span": "-3000000",
+        "action": "flow.arcs { from: [24.0, -81.0], to: [40.0, -45.0, 62.0, -5.0], labels: ['Gulf Stream', 'Norwegian Sea'], alt: 1.5 }",
+        "caption": "Panama closes, and warm, moist water flows north. At the same time the air loses carbon dioxide.",
+        "source": "src-ode",
+        "consequence": true
       },
       {
-        "span": "c. 2.6 million years ago",
-        "action": "sites.show { at: [72, -40, 58, -95, 65, 20], labels: ['Greenland', 'North America', 'Scandinavia'] }",
-        "caption": "Large ice sheets build up around the Northern Hemisphere, and the glaciation intensifies.",
+        "span": "-2700000",
+        "action": "region.fill { lat: 72, lon: -40, radius_km: 1000, label: 'Greenland ice sheet', alt: 1.3 }",
+        "caption": "Several cool summers in a row. On Greenland the snow no longer melts, and the ice stays.",
+        "source": "src-ao2024",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "-2650000",
+        "action": "region.fill { lat: 58, lon: -92, radius_km: 1700, label: 'North American ice sheet', alt: 1.6 }",
+        "caption": "Snow from the Pacific falls on North America. There too an ice sheet grows, as large as a country, then as a continent.",
+        "source": "src-haug2005",
+        "consequence": true
+      },
+      {
+        "span": "-2620000",
+        "action": "region.fill { lat: 55, lon: -32, radius_km: 900, label: 'Icebergs drop stones', alt: 1.4 }",
+        "caption": "Icebergs carry stones out to sea and drop them. In the mud they still tell of the first ice.",
+        "source": "src-ao2024",
+        "consequence": true
+      },
+      {
+        "span": "-2580000",
+        "action": "route.draw { points: [60.0, 100.0, 45.0, 105.0, 36.0, 109.0], labels: ['Siberia', 'Gobi', 'Loess Plateau'], alt: 1.0 }",
+        "caption": "A cold wind from Siberia piles up yellow dust in China. The age of ice has begun.",
         "source": "src-ao2024",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Petermann Glacier in the north of Greenland, seen from a satellite",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/7000/7999/greenland_tmo_2003186_lrg.jpg",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/petermann-glacier-greenland-7999/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA Earth Observatory, Jesse Allen and Robert Simmon",
+      "verified": true
+    }
+  ],
+  "card": "Antarctica had already been under ice for 30 million years. In the far north horses were still grazing. What had to happen for the second pole to freeze?",
+  "what": "In the Pliocene, about 3 million years ago, the Earth was two to four degrees warmer than before industrialisation. The air held about as much carbon dioxide as today. The sea stood around 20 metres higher. On Ellesmere Island, where there is now ice, stood larches. Giant camels and three-toed horses moved between them.\n\nThere were cold snaps in this time too. About 3.3 million years ago ice advanced on Greenland as far as the coast, and then melted back again.\n\nAbout 2.7 million years ago it stayed. In the North Pacific and North Atlantic stones suddenly lie in the mud of the sea floor, far from any coast. Only icebergs can have carried them there. That is the proof: large glaciers were now reaching the sea.\n\nIn China at the same time the soil changed. In place of red clay, yellow dust was deposited, blown in by a cold wind out of Siberia. Geologists therefore begin the Ice Age, the Quaternary, 2.58 million years ago.",
+  "how": "There was no single cause. Carbon dioxide fell slowly over millions of years, from about 350 to 400 parts per million to less than 300. This cooled the whole Earth. Then a period came in which the Earth’s orbit gave the north cool summers several times in a row. The snow no longer melted.\n\nIce needs not only cold but also snow. One study suggests that the North Pacific became more strongly layered at that time. Its surface stayed warm into autumn, and much water evaporated. Winds carried it to America, where it fell as snow.\n\nThe Isthmus of Panama is often named as well. It closed at about the same time and turned the Gulf Stream north, bringing moisture. But the same stream also brings warmth, and models disagree on which effect wins.\n\nOnce ice was there, it helped itself. It reflects light, and it is high, and up high it is cold.",
+  "why_it_matters": "Since then the Earth has had ice at both poles. That is rare. For most of its history it had none, or at one pole only.\n\nThe change reached Africa too. It became drier and more changeable there, and grassland spread. In this time the first members of our genus Homo appeared. Whether one led to the other is debated.\n\nAbove all, the time before is our best comparison. At that time the air held about as much carbon dioxide as now. The sea was up to 25 metres higher. It does not happen overnight, because ice melts slowly. But the direction is clear.\n\nWhat if the north had stayed free of ice? London, New York and Shanghai would not exist in their present places, because the sea would cover them. No land bridge would have led to America. Our ancestors would have lived in a steadier world. Perhaps they would never have needed fire, clothes and so much cleverness.",
+  "who": [
+    {
+      "name": "Giant camels",
+      "role": "lived in Arctic forests 3.5 million years ago",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gerald Haug",
+      "role": "climate researcher who studied the mud of the North Pacific",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Early Homo",
+      "role": "appeared in Africa in this age",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A geologist with a drill core",
+      "account": "Here fine mud, millions of years of it. And here a pebble. It came by iceberg.",
+      "sources": [
+        "src-haug2005"
+      ]
+    },
+    {
+      "holder": "A soil researcher in China",
+      "account": "Below red, above yellow. Between the two lies the moment when the wind turned cold.",
+      "sources": [
+        "src-ao2024"
+      ]
+    },
+    {
+      "holder": "A climate researcher",
+      "account": "People ask me what 400 parts per million mean. I show them a larch cone from Ellesmere Island.",
+      "sources": [
+        "src-scn"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "ons",
+      "label": "When the ice began to grow strongly",
+      "low": 2580000,
+      "high": 2700000,
+      "unit": "years ago",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-ao2024",
+      "note": "Depending on what is measured."
+    },
+    {
+      "field": "sea",
+      "label": "Sea level 3 million years ago",
+      "low": 20,
+      "high": 25,
+      "unit": "metres above today",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-scn",
+      "note": "“As much as 25”; Ao and colleagues give about 20."
+    },
+    {
+      "field": "tem",
+      "label": "How much warmer Ellesmere Island was",
+      "low": 18,
+      "high": 18,
+      "unit": "°C",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-scn",
+      "note": "Yearly average, “possibly as much as”."
+    },
+    {
+      "field": "co2",
+      "label": "Carbon dioxide 3 million years ago",
+      "low": 350,
+      "high": 450,
+      "unit": "ppm",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-scn",
+      "note": "Today above 400."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Start of the Quaternary",
+      "language": "en",
+      "period": "Geological name"
+    }
+  ],
+  "layers": [
+    "climate",
+    "earth"
+  ]
 }

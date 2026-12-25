@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "id": "-8000-malaria-and-human-history",
   "kind": "process",
-  "title": "Malaria and human history",
-  "summary": "Malaria is caused by Plasmodium parasites passed between people by female Anopheles mosquitoes. One species, Plasmodium falciparum, is thought to have become a major human pathogen within the past 5,000 to 10,000 years, as farming took root in western and central Africa and changed the human environment. Human genetic traits that protect against malaria, such as sickle cell trait, were selected in response. In 2024 malaria caused an estimated 610,000 deaths, 95% of them in the WHO African Region.",
+  "title": "Malaria and humanity",
+  "summary": "A parasite in the spit of a mosquito has killed people since the first farmers. It changed our genes, emptied fertile land and stopped armies. There are now drugs and vaccines. Even so, malaria kills more than 600,000 people a year, mostly small children.",
   "when": {
     "start": {
       "year": -8000
@@ -20,7 +19,7 @@
       "start_plus_years": 3000,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": ""
+      "note": "The parasites are millions of years old. When malaria became a mass killer is uncertain. Researchers name dates between about 10,000 and 4,000 years ago."
     },
     "as_recorded": [
       {
@@ -52,8 +51,10 @@
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-geonames-ibadan"
-    ]
+      "src-geonames-ibadan",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-carter-mendis-2002"
   },
   "regions": [
     "sub_saharan_africa",
@@ -70,18 +71,31 @@
     "justification": "Malaria has shaped human genetics and health for thousands of years and still kills hundreds of thousands each year."
   },
   "confidence": "probable",
-  "audience_note": null,
+  "audience_note": "Describes a deadly disease and child deaths.",
   "related": [
     {
       "id": "-10000-neolithic-revolution",
-      "type": "related"
+      "type": "caused_by",
+      "because": "Clearings, villages and still water gave the mosquitoes places to breed and people to bite."
     },
     {
       "id": "1897-ross-malaria-transmission",
-      "type": "has_part"
+      "type": "related"
     },
     {
       "id": "1850-modern-public-health",
+      "type": "related"
+    },
+    {
+      "id": "-3000-bantu-expansion",
+      "type": "related"
+    },
+    {
+      "id": "1501-transatlantic-slave-trade",
+      "type": "related"
+    },
+    {
+      "id": "1493-columbian-exchange",
       "type": "related"
     }
   ],
@@ -148,11 +162,76 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-qz",
+      "url": "https://qz.com/africa/1226427/everyone-with-the-sickle-cell-gene-mutation-descended-from-the-same-ancestor-7300-years-ago",
+      "title": "Everyone with the sickle cell mutation descended from the same ancestor 7,300 years ago",
+      "publisher": "Quartz Africa",
+      "author": null,
+      "date_published": "2018-03",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-tu",
+      "url": "https://www.nobelprize.org/prizes/medicine/2015/tu/facts/?mod=article_inline",
+      "title": "Tu Youyou: Facts",
+      "publisher": "NobelPrize.org",
+      "author": null,
+      "date_published": "2015",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "who"
+      ]
+    },
+    {
+      "id": "src-qui",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9833075",
+      "title": "What Historical Records Teach Us about the Discovery of Quinine",
+      "publisher": "American Journal of Tropical Medicine and Hygiene",
+      "author": "Louis H. Miller and others",
+      "date_published": "2022-11",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/nigeria/ibadan",
+      "title": "Ibadan coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "The start is uncertain: the source gives a range of 5,000 to 10,000 years for falciparum, and farming reached West and Central Africa 4,000 to 5,000 years ago. The pin at Ibadan is a stand-in for West Africa.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "That malaria kept Europeans from the interior of Africa, its role in arguments for slavery, the changing coat of the parasite and resistance to artemisinin are general knowledge. The voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-11T16:29:50.028Z",
   "changelog": [
     {
@@ -164,35 +243,212 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 130,
     "beats": [
       {
-        "span": "6000 BCE",
-        "action": "region.fill { lat: 8, lon: 5, radius_km: 1300, label: 'Farming and mosquitoes' }",
-        "caption": "As people in western and central Africa clear land and settle, a mosquito-borne parasite becomes a major human killer.",
+        "span": "-8000",
+        "action": "region.fill { lat: 7.0, lon: 8.0, radius_km: 1500, label: 'Cleared forest, villages, puddles', alt: 1.1 }",
+        "caption": "In Africa’s forests people make clearings and settle down. Mosquitoes breed in the sunny puddles.",
         "source": "src-carter-mendis-2002",
+        "consequence": true
+      },
+      {
+        "span": "-5300",
+        "action": "pulse { lat: 10.0, lon: 10.0, radius_km: 900, label: 'Sickle cell gene', alt: 1.0 }",
+        "caption": "A child is born with a changed gene. It protects against malaria, and over the generations millions inherit it.",
+        "source": "src-qz",
+        "consequence": true
+      },
+      {
+        "span": "-0400",
+        "action": "marker.pin { at: [36.89, 27.29], label: 'Kos', alt: 0.5 }",
+        "caption": "Greek doctors such as Hippocrates notice that fevers and swollen spleens belong to marshes.",
+        "source": "src-cox-2010",
         "consequence": false
       },
       {
-        "span": "2000 BCE",
-        "action": "pulse { lat: 8, lon: 12, radius_km: 1600, label: 'Sickle cell trait' }",
-        "caption": "It kills so often that inherited traits which protect against it, such as sickle cell trait, become more common.",
+        "span": "1600",
+        "action": "flow.arcs { from: [6.0, 2.0], to: [10.4, -75.5, 18.5, -69.9, -13.0, -38.5], labels: ['Cartagena', 'Hispaniola', 'Bahia'], alt: 1.5 }",
+        "caption": "On slave ships the parasite reaches America. There the right mosquitoes are already waiting.",
         "source": "src-carter-mendis-2002",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "2024",
-        "action": "numbers.counter { value: 610000, prefix: about, unit: deaths in 2024, lat: 4, lon: 20, alt: 1.4 }",
-        "caption": "It has never gone away. In 2024 malaria kills about 610,000 people, 95 per cent of them in the African region.",
+        "span": "1632",
+        "action": "flow.arcs { from: [-4.0, -79.2], to: [41.9, 12.5], labels: ['Rome'], alt: 1.7 }",
+        "caption": "Jesuits bring the bark of a tree from the Andes to Rome, a city full of fever. It helps.",
+        "source": "src-qui",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1897-08",
+        "action": "flow.arcs { from: [17.5, 78.5], to: [36.75, 3.06, 41.9, 12.5], labels: ['Algeria: parasite seen, 1880', 'Rome: proof in humans, 1898'], alt: 1.1 }",
+        "caption": "In India Ronald Ross finds the parasite in a mosquito. At last the culprit is known.",
+        "source": "src-cox-2010",
+        "consequence": true
+      },
+      {
+        "span": "1972",
+        "action": "marker.pin { at: [39.9, 116.4], label: 'Beijing', alt: 0.6 }",
+        "caption": "Tu Youyou searches old medical books and finds a cure in sweet wormwood. It saves millions of lives.",
+        "source": "src-tu",
+        "consequence": true
+      },
+      {
+        "span": "2025",
+        "action": "sites.show { at: [6.5, 5.0, -4.0, 22.0, -1.0, 35.0], labels: ['Nigeria', 'Congo', 'East Africa'], alt: 1.1 }",
+        "caption": "More than 600,000 people still die each year, most of them small children in Africa. Vaccines are now arriving.",
         "source": "src-who-malaria-factsheet",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Cinchona, the tree whose bark contains quinine, coloured lithograph, about 1842",
+      "file_url": "https://iiif.wellcomecollection.org/image/V0043951/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/wf7dgrzb",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "For more than two thousand years people blamed the bad air of the swamps. In truth it was the mosquitoes. By the time that was clear, the disease had long since written itself into the blood of millions of people.",
+  "what": "Malaria is caused by single-celled parasites. A mosquito of the genus Anopheles sucks them up from a sick person and injects them into the next. They multiply in the liver and then in the blood cells. Chills follow, then fever, every two or three days.\n\nThe parasites have been with us since our time as apes. But only when people in Africa cleared forest and lived in villages did it become a plague. Mosquitoes breed in sunny puddles, and there were now many sleepers close together.\n\nA Chinese text of around 2700 BCE is said to describe such fevers. Hippocrates connected them with marshes around 400 BCE. From the 16th century the parasite travelled to America in the blood of Europeans and enslaved Africans.\n\nIn the 17th century Europe learned of the bark of a tree from the Andes that helps: cinchona. In 1880 Alphonse Laveran saw the parasite in a drop of blood. In 1897 Ronald Ross found it in a mosquito, and in 1898 Italian researchers proved the way it reaches humans.",
+  "how": "Natural selection at work can be seen here more clearly than almost anywhere. A change in a single gene bends red blood cells into sickles. Whoever inherits it from both parents becomes severely ill. Whoever has it from only one is healthy, and as a child has a risk of dying of malaria that is only a tenth as high. So the gene became common where malaria was common. One study traces it back to a single child about 7,300 years ago.\n\nThe parasite is hard to beat because it keeps changing its coat. The immune system learns to recognise it and must soon start again. This is why it took so long to develop a vaccine.\n\nMeans against it exist all the same: draining marshes, nets, spraying, drugs. In the 1970s the Chinese researcher Tu Youyou, searching old medical books, came upon sweet wormwood. Its active substance, artemisinin, is now the backbone of treatment. But in some places the parasite is already becoming resistant to it.",
+  "why_it_matters": "Hardly any disease has shaped history so much. In West Africa it killed so many European traders and soldiers that for centuries they did not dare to leave the coast. Only with quinine did they push into the interior and divide up the continent.\n\nIt also shaped slavery. In the American South and in the Caribbean many Africans survived fevers that killed European servants. Planters used this as an argument for buying still more people.\n\nToday malaria is a disease of the poor. In 2025 there were 287 million cases and 634,000 deaths, 95 percent of them in Africa. Most of the dead there are under five years old. Since 2021 there have been vaccines.\n\nWhat if there were no Anopheles in Africa? The population there would probably be larger and wealthier. Horses and settlers from Europe would have found it easier to enter too, though, and conquest might have come centuries earlier, as in America. Whether Africa would have been better off is by no means certain.",
+  "who": [
+    {
+      "name": "Alphonse Laveran",
+      "role": "French doctor who saw the parasite in 1880",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ronald Ross",
+      "role": "found it in a mosquito in 1897",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Giovanni Battista Grassi",
+      "role": "showed that Anopheles infects humans",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Tu Youyou",
+      "role": "discovered artemisinin, Nobel Prize 2015",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A mother near Ibadan",
+      "account": "In the evening she was playing. At night she was burning. In the morning I ran.",
+      "sources": [
+        "src-who-malaria-factsheet"
+      ]
+    },
+    {
+      "holder": "A ship’s doctor on the Guinea coast, around 1820",
+      "account": "Of the forty we put ashore, nine came back. We blame the air.",
+      "sources": [
+        "src-carter-mendis-2002"
+      ]
+    },
+    {
+      "holder": "A researcher in Beijing, 1971",
+      "account": "The old books had the right plant. What we needed was the right way to extract it.",
+      "sources": [
+        "src-tu"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "cas",
+      "label": "Cases of malaria in 2025",
+      "low": 287000000,
+      "high": 287000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-who-malaria-factsheet",
+      "note": "WHO estimate."
+    },
+    {
+      "field": "dea",
+      "label": "Deaths in 2025",
+      "low": 634000,
+      "high": 634000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-who-malaria-factsheet",
+      "note": "WHO estimate; 95 percent in Africa."
+    },
+    {
+      "field": "sic",
+      "label": "Risk of death from malaria for children with one sickle cell gene",
+      "low": 10,
+      "high": 10,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-carter-mendis-2002",
+      "note": "Compared with children without it."
+    },
+    {
+      "field": "chi",
+      "label": "Age of the sickle cell mutation",
+      "low": 7300,
+      "high": 7300,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-qz",
+      "note": "Estimate from 156 genomes; other studies differ."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Ague",
+      "language": "en",
+      "period": "Old English name"
+    },
+    {
+      "name": "Mal’aria",
+      "language": "it",
+      "period": "“Bad air”, name since the Middle Ages"
+    }
+  ],
+  "layers": [
+    "people",
+    "ideas"
+  ]
 }
