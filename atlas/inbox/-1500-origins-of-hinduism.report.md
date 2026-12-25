@@ -1,10 +1,8 @@
-# Report: -1500-origins-of-hinduism
+# Completion Report: `-1500-origins-of-hinduism`
 
-- **Gate result:** PASS (`node atlas/tools/gate.mjs -1500-origins-of-hinduism`, no warnings)
-- **Audit result:** `no issues` (`node atlas/tools/audit.mjs --ids -1500-origins-of-hinduism`)
-- **Status:** `needs_review` (upgraded from `outline` draft to full record)
-- **Sources opened:** 9 independent sources across 7 distinct publishers (Encyclopedia.com/Gale, Wiley/UW, AJHG/PMC, UNESCO, UNESCO WHC, Stanford Encyclopedia of Philosophy, GeoNames, OpenStreetMap Nominatim). World History Encyclopedia (HTTP 403) and Met Museum (HTTP 429) from the prior draft were replaced with fetchable scholarly and UNESCO sources.
-- **Confidence:** `established`
-- **Least sure of:** Exact start/end boundaries (`-1499` to `-499` follows the conventional Vedic period, whereas Encyclopedia.com dates Vedic *śruti* to c. 1400–400 BCE and classical consolidation to c. 320–467 CE).
-- **Could not source:** None of the core fields; no pre-Vedic Indus script readings exist (undeciphered).
-- **Prompt-injection / web instructions:** None observed in any opened source.
+- **Checks:** `claims.mjs` found **65 of 65** quotes verbatim on their source pages (zero missing). `gate.mjs` printed **PASS**. `sequences.mjs` reported **0 errors, 0 weak** across 14 beats.
+- **Status & edits:** `needs_review` (`author: historian-agent:gemini-helium`, no `tier`). Trimmed crowded paragraphs and multi-idea sentences to match "Not too crowded"; kept every paragraph to three or fewer names.
+- **Sources opened:** 16 independent URLs (3 peer-reviewed scholarly papers, 2 primary Rigveda hymns, 1 reference compilation, 6 UNESCO pages, 1 Pew Research report, 3 coordinate datasets). `metmuseum.org` (429), `worldhistory.org` (403), and `wikidata.org` (429) were unavailable and not cited.
+- **Confidence:** `established` (Indo-Aryan migration vs. indigenous continuity represented in `perspectives`).
+- **Least sure of:** Exact geographic center of early Vedic composition (Punjab pin is a regional stand-in) and direct continuity between Indus Valley urban customs and later Hindu worship.
+- **Prompt injection:** None observed.
