@@ -170,7 +170,13 @@ export const phone = () => innerWidth <= 760;
 const cssPx = k => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(k)) || 0;
 // the height the sheet can take: the screen between the search field and the strip of time
 const room = () => stageH() - 66;
-const heights = () => [128, Math.round(Math.min(room() * 0.55, 420)), room()];
+let peek = 128;
+const heights = () => [Math.min(peek, room()), Math.round(Math.min(room() * 0.55, 420)), room()];
+// make the lowest height fit something that must be seen whole (the game's question and its button); no height sets it back
+export function setPeek(px = 128) {
+  peek = Math.max(128, Math.ceil(px));
+  if (sheetStep === 0) setSheet(0);
+}
 export function setSheet(i) {
   sheetStep = Math.max(0, Math.min(2, i));
   document.documentElement.style.setProperty('--sheet', `${heights()[sheetStep]}px`);
@@ -186,8 +192,11 @@ grip.onkeydown = e => {
     setSheet(sheetStep + d);
   }
 };
-grip.onclick = () => setSheet(sheetStep === 2 ? 0 : sheetStep + 1);
-let drag = null;
+let drag = null,
+  draggedAt = -1e9;
+grip.onclick = e => {
+  if (e.timeStamp - draggedAt > 80) setSheet(sheetStep === 2 ? 0 : sheetStep + 1);
+};
 grip.onpointerdown = e => {
   drag = { y: e.clientY, h: panel.getBoundingClientRect().height, moved: false, id: e.pointerId };
   try {
@@ -209,7 +218,7 @@ grip.onpointerup = grip.onpointercancel = e => {
     H = heights();
   drag = null;
   if (!moved) return; // a tap: the click handler steps the height
-  grip.addEventListener('click', ev => ev.stopImmediatePropagation(), { capture: true, once: true });
+  draggedAt = e.timeStamp; // a mouse's click follows; after a finger's drag there is none, so the next tap must not be swallowed
   // to the nearest height, or one step on when the handle was thrown some way
   let best = H.reduce((b, x, i) => (Math.abs(x - h) < Math.abs(H[b] - h) ? i : b), 0);
   if (best === sheetStep && Math.abs(h - was) > 36) best += h > was ? 1 : -1;

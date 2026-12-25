@@ -193,8 +193,11 @@ async function run(name, opts, budget) {
   check(await page.evaluate(() => /Triassic/.test(document.querySelector('#roll').textContent) && /Jurassic/.test(document.querySelector('#roll').textContent)), 'the strip names the geological periods in deep time');
   await page.evaluate(() => { document.querySelector('#tape').scrollLeft = 1e6; });
   check(await soon(() => /^20\d\d CE/.test(document.querySelector('#now').textContent)), 'the strip ends today');
-  // the date opens "go to a year"
+  // the date opens "go to a year", which says why it can't go somewhere
   await page.click('#now');
+  await page.fill('#jump-year', 'xyz');
+  await page.keyboard.press('Enter');
+  check(await page.evaluate(() => !document.querySelector('#jump').hidden && /^Try /.test(document.querySelector('#jump-note').textContent)), 'a date that can’t be read is answered with examples');
   await page.fill('#jump-year', '1066');
   await page.keyboard.press('Enter');
   check(await page.evaluate(() => window.atlas.state.t === 1066 && document.querySelector('#jump').hidden), 'typing 1066 in "go to" goes to 1066');
@@ -204,6 +207,28 @@ async function run(name, opts, budget) {
   check(await page.evaluate(() => window.atlas.state.t > 1066 && !document.querySelector('#speed').hidden), 'Play moves time forward');
   await page.click('#play');
   check(await page.evaluate(() => document.querySelector('#speed').hidden && document.querySelector('#play').getAttribute('aria-label') === 'Play through time'), 'Play again pauses it');
+  if (!phone) {   // after a drag the strip has the focus: Space still plays and pauses
+    await page.focus('#tape');
+    await page.keyboard.press('Space');
+    const on = await page.evaluate(() => !document.querySelector('#speed').hidden);
+    await page.keyboard.press('Space');
+    check(on && await page.evaluate(() => document.querySelector('#speed').hidden), 'Space plays and pauses with the focus on the strip');
+    // zooming in never moves the globe away, however close it already is
+    const alts = await page.evaluate(async () => { const g = window.atlas.globe, wait = () => new Promise(r => setTimeout(r, 1500)); g.pointOfView({ lat: 41.9, lng: 12.5, altitude: 0.08 }, 0); await wait(); const a = g.pointOfView().altitude; document.querySelector('#zoom-in').click(); await wait(); return [a, g.pointOfView().altitude]; });
+    check(alts[1] < alts[0], `zooming in close comes closer still (${alts.map(a => a.toFixed(3)).join(' to ')})`);
+    // a pin's name goes when the pointer leaves the globe
+    await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 28, lng: 25, altitude: 1.9 }, 0));
+    const over = await page.waitForFunction(async () => {   // a pin in the open, once the globe has settled on a slow machine too
+      const { pinBoxes } = await import('./app/pins.js'), g = window.atlas.globe, el = g.renderer().domElement;
+      if (Math.abs(g.pointOfView().altitude - 1.9) > 0.01) return null;
+      return pinBoxes.filter(b => b[2] - b[0] > 18).map(b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]).find(([x, y]) => document.elementFromPoint(x, y) === el) || null;
+    }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => [0, 0]);
+    await page.mouse.move(over[0] - 1, over[1]);
+    await page.mouse.move(over[0], over[1]);
+    const named = await soon(() => !!document.querySelector('.scene-tooltip').textContent);
+    await page.mouse.move(150, 400);
+    check(named && await soon(() => !document.querySelector('.scene-tooltip').textContent), 'a pin’s name goes when the pointer leaves the globe');
+  }
   // Earth then: the list's first line opens the vital signs (no known genera in 1500), which follow the strip
   await at(1500);
   await soon(() => /1500 CE/.test(document.querySelector('.b-head p').textContent));
@@ -283,6 +308,7 @@ async function run(name, opts, budget) {
   await page.waitForSelector('#p-here', { timeout: 30000 });
   await page.click('#p-more');
   check(await page.evaluate(() => !document.querySelector('#p-menu').hidden && !!document.querySelector('#p-menu #p-share')), 'the ⋯ menu on a record holds Copy link');
+  check(await page.evaluate(() => { const m = document.querySelector('#p-menu').getBoundingClientRect(), p = document.querySelector('#panel').getBoundingClientRect(); return m.left >= p.left && m.right <= p.right && !!document.querySelector('#p-cite'); }), 'the ⋯ menu is whole, with Copy citation in it');
   await page.keyboard.press('Escape');
   check(await page.evaluate(() => document.querySelector('#p-menu').hidden && document.querySelector('#panel').dataset.card === 'record'), 'Escape closes the ⋯ menu and leaves the record open');
   check(await page.evaluate(() => /Play the story\s*\d+ steps/.test(document.querySelector('#play-seq').innerText) && [...document.querySelectorAll('#panel h3')].some(h => h.textContent === 'Around the same time')), 'an entry says how long its story is and what else was happening');
@@ -328,12 +354,26 @@ async function run(name, opts, budget) {
     await soon(() => document.body.dataset.player === '0');
     await page.evaluate(() => { localStorage.removeItem('atlas.mytour'); });
   }
+  if (phone) {   // in the game the button that goes on is always in sight, and leaving it returns to the date it was started from
+    await at(1500);
+    await page.evaluate(() => window.atlas.startGame());
+    await page.waitForTimeout(800);
+    const seen = sel => soon(sel => { const b = document.querySelector(sel); return b && b.getBoundingClientRect().bottom <= document.querySelector('#time').getBoundingClientRect().top; }, sel);
+    const asked = await seen('.g-guess');
+    await page.touchscreen.tap(195, 220);
+    await soon(() => !document.querySelector('.g-guess').disabled);
+    await page.click('.g-guess');
+    check(asked && await seen('.g-next'), 'the game’s Guess and Next buttons are in sight on a phone');
+    await page.click('#d-back');
+    check(await soon(() => !window.atlas.state.game && window.atlas.state.t === 1500), 'leaving the game returns to the date it was started from');
+  }
   // a tour plays itself in the player: a card a stop, each with its tour note, moving on with no click (here faster)
   const player = () => page.evaluate(() => ({ on: document.body.dataset.player, step: document.querySelector('#step-n').textContent, cards: document.querySelectorAll('.step').length, button: document.querySelector('#play').getAttribute('aria-label') }));
   await page.click('[data-tab="tours"]');
   await at(1500);
   await page.evaluate(() => { window.atlas.state.tourPace = 0.2; window.atlas.startTour('space', 0, true); });
   check(await soon(() => /Tour note/.test(document.querySelector('.step[aria-current="true"]')?.textContent || '') && document.querySelector('#panel').dataset.card === 'record'), 'a tour shows a card for its stop, marked as a tour note, and opens the entry');
+  check(await page.evaluate(() => [...document.querySelectorAll('.step')].every(d => d.scrollHeight <= d.clientHeight + 1)), 'no card of the tour is cut off');
   check(await page.waitForFunction(() => { const [, a, b] = document.querySelector('#step-n').textContent.match(/^Stop (\d+) of (\d+)$/) || []; return a && a === b && document.querySelector('#play').getAttribute('aria-label') === 'Play' && window.atlas.state.openRec?.id === window.atlas.state.tour.stops.at(-1); }, null, { timeout: 90000 }).then(() => true, () => false), `a played tour reaches its last stop on its own (${(await player()).step})`);
   await page.evaluate(() => { delete window.atlas.state.tourPace; });
   // an entry's own story plays over the tour, and closing it returns to the stop; closing the tour returns to the list,

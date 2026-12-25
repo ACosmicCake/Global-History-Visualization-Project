@@ -8,7 +8,7 @@ import { EONS, PERIODS, domainOn, fmtYear } from './time.js';
 import { state } from './state.js';
 import { deepTime, goTo, goToAge, render } from './main.js';
 import { drawVitalCurve, vitals } from './vitals.js';
-import { parseDate } from './find.js';
+import { parseWhen } from './find.js';
 import { setFollow } from './cue.js';
 import { loadPaleo } from './film.js';
 import { noteMoved, setAny } from './list.js';
@@ -291,16 +291,25 @@ const jump = $('#jump'),
   nowBtn = $('#now');
 $('#jump-form').onsubmit = e => {
   e.preventDefault();
-  const y = parseDate($('#jump-year').value.trim().toLowerCase().replace(/,/g, ''));
-  $('#jump-form').classList.toggle('bad', y == null);
+  const typed = $('#jump-year').value.trim(),
+    y = parseWhen(typed);
+  badDate(y == null && (/^\d{4,}$/.test(typed) ? `The strip of time ends in ${NOW}.` : 'Try 1066, 500 BCE, 18th century or 66 million years ago.'));
   if (y == null) return;
   closeJump(false);
   moveTo(y);
 };
+// say what is wrong with a date that could not be read, or clear that
+function badDate(why) {
+  $('#jump-form').classList.toggle('bad', !!why);
+  $('#jump-year').setAttribute('aria-invalid', !!why);
+  $('#jump-note').textContent = why || '';
+  show($('#jump-note'), !!why);
+}
+$('#jump-year').oninput = () => badDate('');
 function openJump() {
   show(jump, true);
   nowBtn.setAttribute('aria-expanded', 'true');
-  $('#jump-form').classList.remove('bad');
+  badDate('');
   $('#jump-year').value = '';
   $('#jump-year').focus({ preventScroll: true });
 }

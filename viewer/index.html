@@ -51,6 +51,13 @@
   #search-clear { flex: none; width: 34px; height: 34px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; }
   #layers-btn { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); z-index: 6; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--glass-strong); color: var(--soft); }
   #layers-btn:hover, #layers-btn[aria-expanded="true"] { border-color: var(--brass); color: var(--brass); }
+  /* for a mouse without a wheel; fingers pinch */
+  #zoom { position: absolute; top: calc(max(14px, env(safe-area-inset-top, 0px)) + 54px); right: max(16px, env(safe-area-inset-right, 0px)); z-index: 3; width: 44px; border-radius: 22px; overflow: hidden; background: var(--glass-strong); }
+  #zoom button { display: block; width: 100%; height: 40px; padding: 0; border: 0; background: transparent; color: var(--soft); font-size: 20px; line-height: 1; }
+  #zoom button + button { border-top: 1px solid var(--rule); }
+  #zoom button:hover { color: var(--brass); }
+  #zoom button:focus-visible { outline-offset: -3px; border-radius: 20px; }
+  @media (max-width: 760px), (pointer: coarse) { #zoom { display: none; } }
   #above { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); left: calc(var(--gut) + min(380px, 100vw - 32px) + 12px); right: 72px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none; }
   #above > * { pointer-events: auto; }
   #topics { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -261,6 +268,7 @@
   #jump-form input { flex: 1; min-width: 0; height: 36px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--rule-strong); background: rgba(255,255,255,.04); font-size: 16px; }
   #jump-form button { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--brass); background: var(--brass-dim); color: var(--text); }
   #jump-form.bad input { border-color: var(--alert); }
+  #jump-note { margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: #f0a99d; }
   #jump-today { margin-top: 8px; min-height: 36px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 8px; background: transparent; color: var(--soft); font-size: 13px; }
 
   /* ---------- the drawer (app/drawer.js): the list, and everything opened from it. A column on the left on a computer,
@@ -339,6 +347,7 @@
   .p-more-wrap { position: relative; display: flex; }
   .p-more { padding: 0 12px; }
   .p-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 4; min-width: 210px; display: flex; flex-direction: column; padding: 6px; background: var(--glass-strong); box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+  .p-menu.left { left: auto; right: 0; }
   .p-menu[hidden] { display: none; }
   .p-menu button, .p-menu a { display: block; padding: 9px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--text); font-size: 13px; text-align: left; text-decoration: none; }
   .p-menu button:hover, .p-menu a:hover, .p-menu button:focus-visible, .p-menu a:focus-visible { background: var(--brass-dim); }
@@ -381,20 +390,21 @@
   #film-fade.on { opacity: 1; }
   @media (max-width: 760px) { .film-bars { display: none; } .film-foot { padding: 70px 16px 12px; } #film-text { min-height: 128px; } #film button { width: 40px; height: 40px; } }
   /* ---------- the player (app/player.js): a story's steps or a tour's stops, as cards in the strip's place */
-  #steps { position: absolute; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); height: 108px; z-index: 2; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; padding: 0 max(16px, calc(50% - 230px)) 8px; background: #080e19; }
+  #steps { position: absolute; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); height: calc(var(--step, 100px) + 8px); z-index: 2; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; padding: 0 max(16px, calc(50% - 230px)) 8px; background: #080e19; }
   #steps::-webkit-scrollbar { display: none; }
-  .step { flex: none; width: min(100%, 460px); height: 100px; scroll-snap-align: center; padding: 8px 14px; border-radius: 12px; background: #0f1828; color: var(--soft); font-size: 15px; line-height: 1.38; overflow-y: auto; cursor: pointer; transition: background .3s; }
+  .step { flex: none; width: min(100%, 460px); height: var(--step, 100px); scroll-snap-align: center; padding: 8px 14px; border-radius: 12px; background: #0f1828; color: var(--soft); font-size: 15px; line-height: 1.38; overflow-y: auto; cursor: pointer; transition: background .3s; }
   .step[aria-current="true"] { background: #1a2740; color: var(--text); cursor: default; }
   .step b { display: flex; justify-content: space-between; gap: 10px; color: var(--brass); font-size: 14px; font-weight: 600; }
   .step b { align-items: center; min-height: 20px; }
   .step b em:empty { display: none; }
   .step b em { font-style: normal; font-size: 16px; font-variant-numeric: tabular-nums; }
   .step strong { font-weight: 600; }
-  .s-tag { margin-right: 4px; font-style: normal; font-size: 12px; color: var(--muted); }
+  .s-tag { margin-right: 4px; font-style: normal; font-size: 12px; color: #98a3b8; }
   .s-tag[title] { white-space: nowrap; cursor: help; }
   .s-more { margin: -10px -6px; padding: 0 6px; border: 0; background: transparent; color: var(--brass); font-size: 14px; font-weight: 500; white-space: nowrap; }
   .s-more:hover { text-decoration: underline; }
   body.playing .lane, body.playing #ages { visibility: hidden; }
+  body.playing .lane { height: calc(var(--step, 100px) + 8px - 40px); } /* with the ages' row, the room the cards take */
   .when { flex: 1; min-width: 0; display: flex; flex-direction: column; }
   #step-n { font-size: 13px; line-height: 1.2; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   body.playing #now { min-height: 0; margin: 0; padding: 0; font-size: 20px; }
@@ -423,10 +433,9 @@
   @keyframes grow { from { transform: scaleX(0); } }
   @media (min-width: 761px) { #p-extra { left: calc(50% + 200px); } }
   @media (max-width: 760px) {
-    /* four lines of text, and a fifth under a long title; the strip's place grows to hold them */
-    body.playing .lane { height: 104px; }
-    #steps { height: 148px; padding: 0 12px 8px; }
-    .step { height: 140px; width: calc(100% - 24px); }
+    body.playing .lane { height: calc(var(--step, 100px) + 8px - 44px); }
+    #steps { padding: 0 12px 8px; }
+    .step { width: calc(100% - 24px); }
     /* the date keeps its room: with the narration button there, a swipe or a tap on the card before goes back */
     body:not(.chain) #p-voice:not([hidden]) + #p-prev { display: none; }
     body.chain .time-top { gap: 6px; }
@@ -442,6 +451,23 @@
   .float-tooltip-kap, .scene-tooltip { background: var(--glass-strong) !important; border: 1px solid var(--rule-strong) !important; border-radius: 8px !important; padding: 9px 11px !important; color: var(--text) !important; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
   /* globe.gl leaves the tooltip in place, empty, when nothing is hovered: hide it rather than show an empty box */
   .float-tooltip-kap:empty, .scene-tooltip:empty { display: none !important; }
+  @media (hover: none) { .float-tooltip-kap, .scene-tooltip { display: none !important; } } /* a tap opens what it would name */
+  /* a tablet, or a phone on its side: the topics stay in one row, moved by a swipe or the wheel, and off the globe */
+  @media (min-width: 761px) and (max-width: 1100px), (min-width: 761px) and (max-height: 520px) {
+    #topics { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    #topics::-webkit-scrollbar { display: none; }
+  }
+  /* a phone on its side: the ages step out of the way, and the search and the list close up */
+  @media (min-width: 761px) and (max-height: 520px) {
+    :root { --gut: max(10px, env(safe-area-inset-left, 0px)); }
+    #ages { display: none; }
+    body.playing .lane { height: calc(var(--step, 100px) + 8px); }
+    .time-top { height: 44px; }
+    #find, #layers-btn, #above { top: 8px; }
+    #find { height: 40px; }
+    #panel { top: 54px; bottom: calc(var(--time-top, 176px) + 6px); }
+    .b-head { padding-top: 8px; }
+  }
 
   @media (max-width: 760px) {
     #find { left: 12px; width: calc(100vw - 80px); }
@@ -491,7 +517,7 @@
 </style>
 </head>
 <body>
-<div id="globe" aria-label="Interactive globe"></div>
+<div id="globe" role="region" aria-label="Interactive globe"></div>
 <div id="loading">Loading the atlas…</div>
 
 <form id="find" class="glass" role="search">
@@ -506,6 +532,7 @@
   <div id="notice" class="glass" hidden role="status"></div>
 </div>
 <button id="layers-btn" class="glass" aria-label="Map layers and filters" title="Map layers and filters" aria-controls="panel" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5z"/><path d="m3 14 9 5 9-5"/></svg></button>
+<div id="zoom" class="glass" role="group" aria-label="Zoom"><button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button><button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button></div>
 <div id="legend" hidden>
     <div id="legend-body">
     <div class="tg"><h3>Show on the globe</h3><div class="toggles">
@@ -574,6 +601,7 @@
   <div id="p-bar" hidden aria-hidden="true"><i></i></div>
   <div id="jump" class="glass" hidden role="dialog" aria-label="Go to a year">
     <form id="jump-form"><input id="jump-year" type="text" inputmode="text" autocomplete="off" placeholder="1066, 500 BCE, 66 million" aria-label="Go to a year"><button>Go</button></form>
+    <p id="jump-note" role="alert" hidden></p>
     <button id="jump-today">Go to today</button>
   </div>
   <div class="lane">

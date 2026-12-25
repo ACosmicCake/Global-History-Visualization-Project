@@ -5,7 +5,7 @@ import { $, esc } from './dom.js';
 import { state } from './state.js';
 import { fmtYear } from './time.js';
 import { GLOBE_R, globe } from './main.js';
-import { MAP_H, MAP_W, cityAt, cityLimit, cityPx, crowdOf, crowdPx, fmtPeople, framesAt } from './people-data.js';
+import { MAP_H, MAP_W, cityAt, cityLimit, cityPx, crowdDim, crowdOf, crowdPx, fmtPeople, framesAt } from './people-data.js';
 import { labelTexture, pinBoxes } from './pins.js';
 import { openPlace } from './list.js';
 const { THREE } = window;
@@ -221,8 +221,10 @@ export function placeCities(taken, badges, k, W, H, cam) {
     dim = telling ? 0.35 : 1;
   if (crowd?.visible) {
     const u = crowd.material.uniforms;
-    u.dim.value = dim;
-    u.size.value = crowdPx(crowdSize(), GLOBE_R / cam.position.length() / k) * globe.renderer().getPixelRatio();
+    const n = crowdSize(),
+      radius = GLOBE_R / cam.position.length() / k;
+    u.dim.value = dim * crowdDim(n, radius);
+    u.size.value = crowdPx(n, radius) * globe.renderer().getPixelRatio();
   }
   if (!dots?.visible) return;
   drawDots();

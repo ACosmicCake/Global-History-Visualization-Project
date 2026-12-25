@@ -51,6 +51,8 @@ export function labelTexture(text) {
   if (!labelCache.has(text)) labelCache.set(text, drawLabel(text));
   return labelCache.get(text);
 }
+// a pin's name on the globe: its title without the dates or other names in brackets, which its entry gives
+export const pinName = p => (p.title || '').replace(/\s*\([^)]*\)(?=$| \+\d+$)/, '');
 export function drawLabel(text) {
   const c = document.createElement('canvas'),
     g = c.getContext('2d'),
@@ -156,7 +158,10 @@ export function placePinSprites() {
       label.visible = false;
       if (vis > 0.3 && (special || (!telling && p.importance >= lm && far < 0.6))) {
         _v.copy(pos).project(cam);
-        const x = ((_v.x + 1) * W) / 2 + half + 2,
+        const mid = ((_v.x + 1) * W) / 2,
+          right = mid + half + 2,
+          left = right + label.userData.w > W - 4 && mid - half - 2 - label.userData.w > 4, // no room before the screen's edge: the name goes on the other side
+          x = left ? mid - half - 2 - label.userData.w : right,
           y = ((1 - _v.y) * H) / 2 - lift;
         wanted.push({
           entry,
@@ -164,6 +169,7 @@ export function placePinSprites() {
           rank: (special ? 100 : 0) + p.importance + (p.outline ? 0 : 0.5) - 2 * far,
           box: [x, y - label.userData.h / 2, x + label.userData.w, y + label.userData.h / 2],
           half,
+          left,
           lift,
         });
       }
@@ -184,7 +190,7 @@ export function placePinSprites() {
     label.visible = true;
     label.material.opacity = w.vis;
     label.scale.set(lw * k, lh * k, 1);
-    label.center.set(-(w.half + 2) / lw, 0.5 - w.lift / lh); // anchor the text just right of the badge
+    label.center.set(w.left ? 1 + (w.half + 2) / lw : -(w.half + 2) / lw, 0.5 - w.lift / lh); // anchor the text just beside the badge
   }
   placeCities(placed, badges, k, W, H, cam); // then the largest cities
   window.Borders?.placeLabels(placed, state.alt, k, W, H, cam); // polity names take what space is left
@@ -199,7 +205,7 @@ export let labelBoxes = []; // the pin names drawn this frame, as screen boxes (
 export let pinsSeen = { shown: 0, facing: 0, inView: 0, x: 0, y: 0, z: 0, behind: new Map() };
 // The screen's controls, as boxes the label placer treats as taken, so no name draws under the header, a panel or
 // the time console. Measured at most five times a second, not every frame.
-const CHROME = ['#find', '#topics', '#filters', '#notice', '#layers-btn', '#panel', '#time', '#cue', '#p-extra'];
+const CHROME = ['#find', '#topics', '#filters', '#notice', '#layers-btn', '#zoom', '#panel', '#time', '#cue', '#p-extra'];
 let chrome = [],
   chromeAt = -1e9;
 function chromeRects(now) {
