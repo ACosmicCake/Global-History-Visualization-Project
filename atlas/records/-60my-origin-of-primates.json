@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "id": "-60my-origin-of-primates",
   "kind": "process",
-  "title": "Origin of primates",
-  "summary": "Plesiadapiforms, an extinct group of stem primates, first appear in the fossil record shortly after the extinction of non-avian dinosaurs. Purgatorius, the oldest of them, lived in what is now northeastern Montana about 65.9 million years ago. It was a small mammal eating fruit and insects, and its ankle bones show that it lived in trees.",
+  "title": "The first primates",
+  "summary": "Soon after the dinosaurs died, a small animal climbed through the trees of Montana and ate fruit and insects. It is the oldest known relative of the primates. From animals like it came lemurs, monkeys, apes and us.",
   "when": {
     "start": {
       "year": -65946000
@@ -20,7 +19,7 @@
       "start_plus_years": 100000,
       "end_minus_years": 500000,
       "end_plus_years": 500000,
-      "note": "Start is the early Puercan occurrence of Purgatorius at Harley's Point in Montana (65.946–65.912 Ma); end is the Paleocene-Eocene thermal maximum transition when crown euprimates dispersed globally."
+      "note": "The oldest known relatives of the primates are about 65.9 million years old. The first primates of modern type appear about 55 million years ago. Comparisons of genes suggest that the line itself is older than any fossil."
     },
     "as_recorded": [
       {
@@ -47,7 +46,8 @@
     },
     "uncertainty_km": 500,
     "coordinate_sources": [
-      "src-wd-garfield"
+      "src-wd-garfield",
+      "src-gplates"
     ],
     "paleo": {
       "lat": 53.96,
@@ -55,7 +55,8 @@
       "age_ma": 65,
       "plate_model": "MERDITH2021",
       "source": "src-gplates"
-    }
+    },
+    "historical_geography_source": "src-gplates"
   },
   "regions": [
     "northern_america",
@@ -75,27 +76,28 @@
   "related": [
     {
       "id": "-66my-chicxulub-impact",
-      "type": "related",
-      "because": "The mass extinction of non-avian dinosaurs cleared arboreal canopy niches that facilitated the rapid diversification of plesiadapiform stem primates."
+      "type": "caused_by",
+      "because": "The impact removed the dinosaurs and left the new forests to small mammals."
     },
     {
       "id": "-66my-paleogene-mammal-radiation",
-      "type": "part_of"
+      "type": "related"
     },
     {
       "id": "-225my-origin-of-mammals",
-      "type": "related",
-      "because": "The Triassic emergence of mammals established the mammalian body plan and placental lineage from which primates arose."
+      "type": "related"
     },
     {
       "id": "-30my-fayum-jebel-qatrani-primates",
-      "type": "related",
-      "because": "The Paleocene primate radiation gave rise to the anthropoid lineages that later diversified in Afro-Arabia at Fayum."
+      "type": "related"
+    },
+    {
+      "id": "-47my-messel-pit",
+      "type": "related"
     },
     {
       "id": "-2800000-emergence-of-genus-homo",
-      "type": "related",
-      "because": "The primate lineage founded in the early Paleocene ultimately led through hominoids and hominins to the genus Homo."
+      "type": "related"
     }
   ],
   "sources": [
@@ -161,11 +163,44 @@
       "supports": [
         "where.paleo"
       ]
+    },
+    {
+      "id": "src-cal",
+      "url": "https://pressbooks.calstate.edu/explorationsbioanth2/chapter/8/",
+      "title": "Primate Evolution, in Explorations: An Open Invitation to Biological Anthropology",
+      "publisher": "California State University Pressbooks",
+      "author": "Jonathan M. G. Perry and Stephanie L. Canington",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives",
+        "who"
+      ]
+    },
+    {
+      "id": "src-fay",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1458784",
+      "title": "Seiffert (2006), PNAS abstract on revised ages of the Fayum fossil mammal faunas",
+      "publisher": "Proceedings of the National Academy of Sciences, via PubMed Central",
+      "author": null,
+      "date_published": "2006",
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Whether plesiadapiforms were true primates or close relatives is debated. The pin is in the Montana fossil region, and primates' place of origin is unknown.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The number of living species, the share under threat and the long childhood of primates are general knowledge. The skeleton in the picture belongs to a related group, not to Purgatorius. Whether Purgatorius was a primate is debated. The voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-05T00:04:25.835Z",
   "changelog": [
     {
@@ -177,34 +212,187 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
+    "duration_s": 120,
     "beats": [
       {
-        "span": "c. 66 million years ago",
-        "action": "pulse { lat: 21.3, lon: -89.5, radius_km: 1500, label: 'Dinosaurs die out' }",
-        "caption": "The dinosaurs other than birds die out.",
+        "span": "-66000000",
+        "action": "pulse { lat: 21.3, lon: -89.5, radius_km: 1500, label: 'Impact', alt: 1.6 }",
+        "caption": "An asteroid hits the Earth. The great dinosaurs die, and most forests with them.",
         "source": "src-pmc8074693",
         "consequence": false
       },
       {
-        "span": "c. 65.9 million years ago",
-        "action": "marker.pin { at: [47.28, -106.99], label: 'Purgatorius, Montana' }",
-        "caption": "Soon after, Purgatorius lives in what is now northeastern Montana. It is a small mammal that eats fruit and insects.",
+        "span": "-65900000",
+        "action": "sites.show { at: [47.28, -106.99], labels: ['Purgatorius in Montana'], alt: 1.0 }",
+        "caption": "Within about 200,000 years a small animal is climbing here through young forests. It eats fruit and insects.",
         "source": "src-pmc8074693",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "c. 65 million years ago",
-        "action": "pulse { lat: 47.28, lon: -106.99, radius_km: 500, label: 'Life in the trees' }",
-        "caption": "Its ankle bones show that it lived in trees. It is the oldest known member of the primate stem.",
-        "source": "src-yale2015",
+        "span": "-65000000",
+        "action": "chart.bars { labels: ['Its relatives', 'Other mammals'], values: [59, 41], unit: '% of finds', lat: 47.28, lon: -106.99 }",
+        "caption": "A million years later its relatives make up more than half of the mammals at some places.",
+        "source": "src-pmc8074693",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "-55000000",
+        "action": "sites.show { at: [44.0, -108.0, 49.0, 3.0], labels: ['Wyoming', 'Paris Basin'], alt: 1.5 }",
+        "caption": "The Earth is warm. Animals with nails, grasping hands and forward-looking eyes appear in several continents almost at once.",
+        "source": "src-cal",
+        "consequence": true
+      },
+      {
+        "span": "-54500000",
+        "action": "sites.show { at: [21.5, 73.0], labels: ['India'], alt: 1.4 }",
+        "caption": "They live in India too. Some look like lemurs, others like tarsiers.",
+        "source": "src-cal",
+        "consequence": true
+      },
+      {
+        "span": "-35000000",
+        "action": "flow.arcs { from: [5.0, 0.0], to: [-9.0, -71.0], labels: ['Peru'], alt: 1.6 }",
+        "caption": "Storms tear trees into the sea. On one such raft monkeys probably cross the Atlantic to South America.",
+        "source": "src-cal",
+        "consequence": true
+      },
+      {
+        "span": "-30000000",
+        "action": "sites.show { at: [29.6, 30.5], labels: ['Fayum, Egypt'], alt: 1.1 }",
+        "caption": "In the forests of Egypt live early relatives of monkeys and apes. One of these lines will lead to us.",
+        "source": "src-fay",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Composite skeleton of the Paleocene primatomorphan mammal Mixodectes pungens (NMMNH P-54501)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Mixodectes_skeleton.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mixodectes_skeleton.png",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "credit": "Chester, Stephen G. B.; Williamson, Thomas E.; Crowell, Jordan W.; Silcox, Mary T.; Bloch, Jonathan I.; Sargis, Eric J. / Chester, Stephen G. B.; Williamson, Thomas E.; Crowell, Jordan W.; Silcox, Mary T.; Bloch, Jonathan I.; Sargis, Eric J. (2025-03-11). \"New remarkably complete skeleton of Mixodectes reveals arboreality in a large Paleocene primatomorphan mammal following the Cretaceous-Paleogene mass extinction\". Scientific Reports. 15 (1): 8041. doi:10.1038/s41598-025-90203-z",
+      "verified": true
+    }
+  ],
+  "card": "Look at your hand. The fingers can close around a branch. That skill is far older than you are. The first animal known to have climbed the way primates do lived in the forests that grew back after the dinosaurs.",
+  "what": "Sixty-six million years ago an asteroid ended the age of the dinosaurs. In what is now Montana researchers have found tiny teeth from the time shortly afterwards. They belong to Purgatorius. It lived at most about 200,000 years after the impact, perhaps only 105,000. There were already two species.\n\nFor a long time only teeth and jaws were known. Then ankle bones were found among the finds from the same place. They turn like those of an animal that lives in trees.\n\nThe relatives of Purgatorius did well. Within about a million years they made up more than half of the mammals found at some places in Montana.\n\nAbout 55 million years ago animals appeared that looked more like today's primates. Some resembled lemurs, others tarsiers. They lived in North America, Europe and India. Later monkeys reached South America, probably on floating trees across the Atlantic.\n\nWhether Purgatorius itself was a primate or only a close relative is still argued about.",
+  "how": "Why did our line become the way it is? There are three answers, and all have something to them.\n\nThe first is the trees. Whoever climbs needs hands that grip and eyes that judge distance. The second is hunting. Cats and owls also have eyes that look forward, and they do not live on fruit. Perhaps early primates caught insects on thin twigs. The third is flowers. At that time plants with fruit were spreading. The best fruit hangs at the end of the branch, where only a light animal with a good grip can reach it.\n\nThe ankle of Purgatorius fits the trees and the fruit. Most animals on the ground can move the foot only forwards and back. This one could turn it to the side and hold on.\n\nChance helped too. The impact had wiped out most competitors. In the new forests there was food in the treetops, and hardly anyone was eating it.",
+  "why_it_matters": "Today there are more than 500 species of primates, from the mouse lemur to the gorilla. We are one of them. Our grasping hands, our eyes that look forward and see depth, and our long childhood are gifts from life in the trees. Without them there would be no tools, no writing and no piano.\n\nThe story also shows how much hung on a disaster. As long as the dinosaurs lived, most mammals stayed small. Only the empty world after the impact gave them room.\n\nNow many of our relatives are in danger. More than half of all primate species are threatened, mostly because their forests are being cut down. The line that began in the trees is losing them.\n\nWhat if the asteroid had missed? Then dinosaurs would probably still rule the land. A small animal with clever hands might have gone on climbing through the night, and nobody would have asked where it came from.",
+  "who": [
+    {
+      "name": "Stephen Chester",
+      "role": "described the ankle bones of Purgatorius",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Matt Cartmill",
+      "role": "suggested that hunting insects shaped the eyes and hands of primates",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Robert Sussman",
+      "role": "suggested that fruit at the ends of branches did it",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Supporters of the insect hunt",
+      "account": "Eyes that look forward are the eyes of a hunter. Squirrels climb very well without them.",
+      "sources": [
+        "src-cal"
+      ]
+    },
+    {
+      "holder": "Supporters of the fruit",
+      "account": "Flowers and primates grew up together. The one offered fruit, the other carried the seeds away.",
+      "sources": [
+        "src-cal"
+      ]
+    },
+    {
+      "holder": "A doubting fossil researcher",
+      "account": "A few teeth and an ankle are not much. I would call it a cousin, not a grandmother.",
+      "sources": [
+        "src-cal"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "age",
+      "label": "Age of the oldest Purgatorius",
+      "low": 65912000,
+      "high": 65946000,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-pmc8074693",
+      "note": "From Harley’s Point in Montana."
+    },
+    {
+      "field": "gap",
+      "label": "Time after the impact",
+      "low": 105000,
+      "high": 208000,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-pmc8074693",
+      "note": "Most likely 105,000 to 139,000, at most 208,000."
+    },
+    {
+      "field": "sha",
+      "label": "Share of its relatives among the mammals at some sites",
+      "low": 59,
+      "high": 59,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-pmc8074693",
+      "note": "Within about a million years after the impact."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Purgatorius",
+      "language": "la",
+      "period": "Scientific name"
+    },
+    {
+      "name": "Plesiadapiforms",
+      "language": "en",
+      "period": "Scientific name"
+    }
+  ],
+  "layers": [
+    "life"
+  ]
 }
