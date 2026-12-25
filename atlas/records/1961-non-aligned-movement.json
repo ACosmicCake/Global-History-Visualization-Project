@@ -1,22 +1,19 @@
 {
   "id": "1961-non-aligned-movement",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "kind": "event",
   "title": "The Non-Aligned Movement",
-  "summary": "In September 1961 leaders of 25 states met in Belgrade, invited by Tito of Yugoslavia. With him Nehru of India, Nasser of Egypt, Nkrumah of Ghana and Sukarno of Indonesia led the group. They wanted to join neither the American nor the Soviet bloc, and they supported peoples still fighting for independence. The movement grew with decolonization. Today it has 120 members, more than any international body except the United Nations.",
+  "summary": "In 1961 leaders of 25 countries met in Belgrade and launched the Non-Aligned Movement, for states that would join neither the American nor the Soviet military bloc. It later grew to 120 members.",
   "when": {
     "start": {
       "year": 1961,
-      "month": 9,
-      "day": 1
+      "iso": "1961-09-01"
     },
     "end": {
       "year": 1961,
-      "month": 9,
-      "day": 5
+      "iso": "1961-09-05"
     },
     "precision": "day",
     "uncertainty": {
@@ -24,7 +21,7 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "EBSCO’s header gives 1–5 September 1961; its text and GlobalSecurity say June 1961, when a preparatory meeting took place in Cairo."
+      "note": "EBSCO gives 1–5 September 1961; GlobalSecurity says June 1961, which fits the Cairo preparations rather than the summit."
     },
     "as_recorded": [
       {
@@ -46,8 +43,10 @@
     },
     "uncertainty_km": 2,
     "coordinate_sources": [
-      "src-around"
-    ]
+      "src-around",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-eb"
   },
   "regions": [
     "europe",
@@ -60,69 +59,123 @@
   "scale": "modern",
   "importance": {
     "score": 4,
-    "justification": "Gave newly independent states a common voice in the Cold War; still the largest grouping of states after the UN."
+    "justification": "Gave newly independent states a common voice in the Cold War and grew to 120 members."
   },
   "confidence": "established",
   "audience_note": null,
   "related": [
     {
       "id": "1955-bandung-conference",
-      "type": "related"
+      "type": "caused_by",
+      "because": "The principles proclaimed at Bandung became the basis for non-alignment."
     },
     {
       "id": "1947-cold-war",
-      "type": "related"
+      "type": "caused_by",
+      "because": "States wanted to avoid being drawn into either of the two Cold War alliances."
     },
     {
       "id": "1945-decolonization",
+      "type": "caused_by",
+      "because": "Newly independent states from the old empires sought their own foreign policy."
+    },
+    {
+      "id": "1963-05-25-organisation-of-african-unity",
+      "type": "contemporary"
+    },
+    {
+      "id": "1963-partial-nuclear-test-ban-treaty",
       "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 150,
     "beats": [
       {
-        "span": "April 1955",
-        "action": "marker.pin { at: [-6.9215, 107.6098], label: 'Bandung' }",
-        "caption": "In Indonesia states of Asia and Africa meet. They do not want to be ruled by the great powers.",
-        "source": "src-gs",
-        "consequence": false
-      },
-      {
-        "span": "June 1961",
-        "action": "marker.pin { at: [30.0444, 31.2357], label: 'Cairo' }",
-        "caption": "Egypt’s president Nasser hosts a meeting to prepare the next step.",
+        "span": "1954",
+        "action": "marker.pin { at: [28.61, 77.21], label: 'New Delhi' }",
+        "caption": "India’s prime minister Jawaharlal Nehru announces five principles, among them peaceful coexistence.",
         "source": "src-eb",
         "consequence": false
       },
       {
-        "span": "Sept 1961",
-        "action": "flow.arcs { from: [44.8117, 20.4659], to: [28.61, 77.21, 30.04, 31.24, 5.56, -0.2, -6.2, 106.8], labels: ['India', 'Egypt', 'Ghana', 'Indonesia'] }",
-        "caption": "Tito invites the leaders to Belgrade. They will join neither Washington nor Moscow.",
-        "source": "src-gs",
+        "span": "1955-04",
+        "action": "marker.pin { at: [-6.92, 107.61], label: 'Bandung', alt: 0.8 }",
+        "caption": "At Bandung in Indonesia, governments of Asia and Africa meet and discuss peace, the Cold War and the end of empires.",
+        "source": "src-band",
         "consequence": false
       },
       {
-        "span": "Sept 1961",
-        "action": "numbers.counter { value: 25, unit: 'states at the first meeting', lat: 44.81, lon: 20.47 }",
-        "caption": "They demand freedom for the colonies and an end to nuclear tests.",
+        "span": "1956-07",
+        "action": "marker.pin { at: [44.9, 13.76], label: 'Brioni' }",
+        "caption": "On the island of Brioni, Tito, Gamal Abdel Nasser and Nehru meet.",
+        "source": "src-hj",
+        "consequence": false
+      },
+      {
+        "span": "1961",
+        "action": "marker.pin { at: [30.04, 31.24], label: 'Cairo', alt: 0.6 }",
+        "caption": "In Cairo, Nasser hosts a preliminary meeting that sets tests for who may join.",
         "source": "src-eb",
         "consequence": false
       },
       {
-        "span": "Sept 1979",
-        "action": "marker.pin { at: [23.1136, -82.3666], label: 'Havana' }",
-        "caption": "In Cuba they quarrel: Castro wants to move closer to Moscow, Tito does not.",
+        "span": "1961-08-30",
+        "action": "marker.pin { at: [55.75, 37.62], label: 'Moscow', alt: 0.6 }",
+        "caption": "Moscow announces more nuclear testing just two days before the Belgrade conference opens.",
+        "source": "src-d50",
+        "consequence": false
+      },
+      {
+        "span": "1961-09-01",
+        "action": "flow.arcs { from: [28.61, 77.21, 30.04, 31.24, 5.56, -0.2, -6.2, 106.85, 23.11, -82.37], to: [44.81, 20.47], labels: [Belgrade], alt: 1.8 }",
+        "caption": "Leaders from India, Ghana, Indonesia, Cuba and Egypt are among 25 delegations gathering in Belgrade.",
+        "source": "src-eb",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1961-09",
+        "action": "marker.pin { at: [38.9, -77.04], label: 'Washington', alt: 0.6 }",
+        "caption": "President John Kennedy answers the conference, saying the United States respects the wish to remain non-aligned.",
+        "source": "src-jfk",
+        "consequence": true
+      },
+      {
+        "span": "1964",
+        "action": "sites.show { at: [30.04, 31.24, -15.42, 28.28, 36.75, 3.06], labels: [Cairo, Lusaka, Algiers], alt: 1.2 }",
+        "caption": "Later conferences follow in Cairo in 1964, Lusaka in 1970 and Algeria in 1973.",
         "source": "src-eb",
         "consequence": false
       },
       {
-        "span": "2020",
-        "action": "numbers.counter { value: 120, unit: 'members', lat: 10, lon: 20 }",
-        "caption": "Most of the states of Africa, Asia and Latin America now belong to it.",
+        "span": "1979",
+        "action": "marker.pin { at: [23.11, -82.37], label: 'Havana', alt: 0.8 }",
+        "caption": "At Havana, Tito and Castro quarrel over Castro’s wish for the movement to favour Moscow.",
+        "source": "src-eb",
+        "consequence": true
+      },
+      {
+        "span": "1986",
+        "action": "numbers.counter { value: 101, unit: members, lat: -17.83, lon: 31.05, alt: 1.2 }",
+        "caption": "By the time of the Harare conference, the movement has 101 members.",
+        "source": "src-eb",
+        "consequence": false
+      },
+      {
+        "span": "1992-09",
+        "action": "marker.pin { at: [-6.2, 106.85], label: 'Jakarta', alt: 0.8 }",
+        "caption": "With the Cold War over, leaders in Jakarta call for more cooperation on development.",
         "source": "src-gs",
+        "consequence": false
+      },
+      {
+        "span": "2024-01",
+        "action": "marker.pin { at: [0.35, 32.58], label: 'Kampala', alt: 0.8 }",
+        "caption": "In Kampala, the movement again stands by the founding principles set out at Bandung and Belgrade.",
+        "source": "src-kla",
         "consequence": true
       }
     ]
@@ -139,9 +192,10 @@
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
-        "animation"
+        "what",
+        "how",
+        "animation",
+        "numbers"
       ]
     },
     {
@@ -155,9 +209,10 @@
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
-        "animation"
+        "what",
+        "how",
+        "animation",
+        "numbers"
       ]
     },
     {
@@ -174,16 +229,256 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-hj",
+      "url": "https://humanityjournal.org/issue7-2/non-alignment-1946-1965-its-establishment-and-struggle-against-afro-asianism/",
+      "title": "Non-Alignment, 1946–1965: Its Establishment and Struggle against Afro-Asianism",
+      "publisher": "Humanity Journal",
+      "author": "Lorenz M. Lüthi",
+      "date_published": "2016-08-03",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-band",
+      "url": "https://history.state.gov/milestones/1953-1960/bandung-conf",
+      "title": "Bandung Conference (Asian-African Conference), 1955",
+      "publisher": "US Department of State, Office of the Historian",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-d50",
+      "url": "https://history.state.gov/historicaldocuments/frus1961-63v07-09mSupp/d50",
+      "title": "Special National Intelligence Estimate 11–11–61",
+      "publisher": "US Department of State, Office of the Historian",
+      "author": null,
+      "date_published": "1961-09",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-d96",
+      "url": "https://history.state.gov/historicaldocuments/frus1961-63v16/d96",
+      "title": "Telegram 96, Embassy in Yugoslavia to the Department of State",
+      "publisher": "US Department of State, Office of the Historian",
+      "author": null,
+      "date_published": "1961-09-03",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-jfk",
+      "url": "https://www.presidency.ucsb.edu/node/235620",
+      "title": "Letter to the Presidents of Indonesia and Mali Concerning the Belgrade Conference",
+      "publisher": "The American Presidency Project",
+      "author": "John F. Kennedy",
+      "date_published": "1961-09",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-kla",
+      "url": "https://www.presidency.gov.za/sites/default/files/2024-01/KLA%20Declaration.pdf",
+      "title": "Kampala Declaration, 19th Summit of the Non-Aligned Movement",
+      "publisher": "The Presidency, Republic of South Africa",
+      "author": null,
+      "date_published": "2024-01",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geonames.org/792680/belgrade.html",
+      "title": "Belgrade (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.coordinate_sources"
+      ]
     }
   ],
-  "reviewer_note": "Least sure: the building used in Belgrade; the pin is a city-centre proxy at the National Assembly.",
+  "reviewer_note": "Least sure: exact summit dates and the date of the Cairo preparatory meeting.",
   "author": "claude-session",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 2,
+      "change": "new"
     }
-  ]
+  ],
+  "card": "During the Cold War, the United States and the Soviet Union each led a military alliance. In September 1961, Yugoslavia’s leader Tito brought together 25 countries in Belgrade that belonged to neither. Many had only recently won independence from European empires. They founded the Non-Aligned Movement, which later grew to 120 members.",
+  "what": "The Non-Aligned Movement is a group of countries that chose not to join either side in the Cold War. The Cold War was the long rivalry between the United States and the Soviet Union, each at the head of a military alliance: NATO in the West and the Warsaw Pact in the East.\n\nMany states in Asia and Africa had just won independence from European empires. They did not want to become pieces in someone else’s contest. In 1955 governments from the two continents met at Bandung in Indonesia and set out principles such as respect for each other’s independence and not interfering in each other’s affairs.\n\nIn 1961 Josip Broz Tito, the Communist leader of Yugoslavia, who had broken with the Soviet Union in 1948, invited neutral countries and former colonies to Belgrade. Twenty-five delegations attended, and three Latin American countries sent observers. Among the leading figures were Jawaharlal Nehru of India, Gamal Abdel Nasser of Egypt, Kwame Nkrumah of Ghana and Sukarno of Indonesia. The meeting asked for an end to nuclear tests and backed peoples still fighting colonial rule.\n\nThe movement grew as more countries became independent. It had 101 members by 1986 and later 120. It was never fully united. Some members leaned toward the West and others toward Moscow. At Havana in 1979, Tito and Cuba’s Fidel Castro clashed over whether the movement should favour the Soviet side. Its purpose became less clear after the Cold War ended, but it still meets.",
+  "how": "The idea grew step by step. In 1954 India’s prime minister Nehru announced five principles, including peaceful coexistence: living side by side without war. Bandung in 1955 widened the circle. In 1956 Tito, Nasser and Nehru met on the Adriatic island of Brioni. Many later saw this as the start, but Nehru did not think it had created a movement. For years he opposed calls for a bigger conference.\n\nBy 1961 Tito and Nasser got their way. A preparatory meeting in Cairo argued over whom to invite and set tests for joining. These included an independent foreign policy, support for national liberation movements and no military ties with the superpowers. In practice they were applied loosely.\n\nTwo days before the Belgrade conference opened, the Soviet Union announced that it would resume nuclear testing. The delegates still sent appeals for talks to both superpowers. American officials were dismayed that Tito accepted the Soviet explanation for the tests.",
+  "why_it_matters": "The movement gave countries caught between the superpowers a shared political voice. It supported independence struggles and pushed for nuclear disarmament. After Belgrade, neutral and non-aligned countries were included in disarmament talks, such as those that began in Geneva in 1962. The great powers had to reply: President Kennedy wrote back that the United States respected the wish of other nations to stay non-aligned.\n\nIts record was mixed. Many members had close links with one side, several leaders ruled as dictators, and members did not always keep peace among themselves. India itself used force to take Goa from Portugal in 1961.\n\nWhat if Tito and Nasser had not pushed for a conference? Newly independent states might have stayed in looser regional groups, or been drawn more firmly into one bloc or the other. Nobody can know. The wish to stay independent was already strong at Bandung.",
+  "who": [
+    {
+      "name": "Josip Broz Tito",
+      "role": "president of Yugoslavia who called the Belgrade conference",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jawaharlal Nehru",
+      "role": "prime minister of India, whose principles shaped non-alignment",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gamal Abdel Nasser",
+      "role": "Egyptian president who hosted the preparatory meeting",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Kwame Nkrumah",
+      "role": "leader of Ghana at the founding conference",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Sukarno",
+      "role": "president of Indonesia and a founding leader",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Fidel Castro",
+      "role": "Cuban leader who wanted the movement closer to Moscow",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Ghana’s president Kwame Nkrumah arrives for the conference, Belgrade, 1961",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Dolazak_predsednika_Gane_Kvame_Nkrumaha_na_konferenciju_nesvrstanih%2C_1961._god.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dolazak_predsednika_Gane_Kvame_Nkrumaha_na_konferenciju_nesvrstanih,_1961._god.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Historical Archives of Belgrade",
+      "verified": true
+    }
+  ],
+  "numbers": [
+    {
+      "field": "founding_states",
+      "label": "Delegations at Belgrade",
+      "low": 25,
+      "high": 25,
+      "unit": "countries",
+      "estimate": false,
+      "as_of": "September 1961",
+      "source": "src-eb",
+      "note": "Three more countries sent observers."
+    },
+    {
+      "field": "members_1986",
+      "label": "Members by the Harare conference",
+      "low": 101,
+      "high": 101,
+      "unit": "countries",
+      "estimate": false,
+      "as_of": "1986",
+      "source": "src-eb",
+      "note": "One figure, as the source states it."
+    },
+    {
+      "field": "members",
+      "label": "Member states",
+      "low": 120,
+      "high": 120,
+      "unit": "countries",
+      "estimate": false,
+      "as_of": "undated page, read 2026",
+      "source": "src-gs",
+      "note": "One figure, as given by an undated page."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Tito and Nehru, joint statement, 1954",
+      "account": "Non-alignment was not passive neutrality but an active policy aiming at a shared peace.",
+      "sources": [
+        "src-hj"
+      ]
+    },
+    {
+      "holder": "John Foster Dulles, US secretary of state in the 1950s",
+      "account": "He publicly called neutralism immoral.",
+      "sources": [
+        "src-eb"
+      ]
+    },
+    {
+      "holder": "United States ambassador in Belgrade, 1961",
+      "account": "He reported that Tito’s line on Berlin and Soviet nuclear tests was one-sided and deeply disappointing.",
+      "sources": [
+        "src-d96"
+      ]
+    },
+    {
+      "holder": "Historian Lorenz Lüthi",
+      "account": "Much of the story of the movement’s start is myth; Nehru left Brioni without expecting that a movement had been born.",
+      "sources": [
+        "src-hj"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Pokret nesvrstanih",
+      "language": "sr",
+      "period": "Name in Serbian and Croatian"
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ],
+  "published_at": "2026-12-25T22:46:35.146Z"
 }
