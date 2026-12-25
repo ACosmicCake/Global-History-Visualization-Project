@@ -1,0 +1,8 @@
+- **id**: `-600my-ozone-layer`
+- **gate**: PASS (0 errors, 0 warnings); sequence check PASS (0 errors, 0 weak); claims check PASS (57/57 quotes found).
+- **status**: `needs_review` (`tier` removed).
+- **sources opened**: 13 (3 scholarly PMC papers, 6 government pages, 1 primary treaty page, 1 reference page, 2 coordinate datasets).
+- **confidence**: `contested`.
+- **least sure of**: No direct fossil preserves ancient ozone, so both the 600 million year milestone and simulated Dobson Unit levels rely on models. The Rhynie Chert pin is only a stand-in for a global atmospheric process.
+- **could not source / dropped**: Dropped the draft's University of Colorado page because it dated oxygenic photosynthesis to one billion years ago. Ignored Earth Archives' inaccurate "1990s" Montreal Protocol date. Berkner & Marshall (1965) and Kasting & Donahue (1980) were not opened directly; cited only via Cooke et al. (2022).
+- **prompt injection**: None found.
