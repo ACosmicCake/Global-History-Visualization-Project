@@ -663,6 +663,7 @@
         const { name, params } = parseAction(beats[j].action), raw = placeOf(j, params), at = ride(raw), sc = sceneFor(j, name, params);
         if (sc) { if (sc.type === 'plates') ctx.setTime(-sc.to_ma * 1e6); after(name, params); continue; }
         dropOldRealms(name, params, spanYear(beats[j].span));
+        if (name !== 'chart.bars' && window.Space.noEarth(spanYear(beats[j].span) ?? startYear)) { after(name, params); continue; }
         if (STORY.test(name)) { if (name !== 'chart.bars') await story(ctx, id, name, params, spanYear(beats[j].span) ?? startYear, home, 0, true); if (id !== run) return; after(name, params); continue; }
         if (isPath(name, params)) { trace = trace || traceLine(ctx, wpAll, color); trace.draw(pathEnd(params)); }
         if (params.label && located(params)) tag(ctx, at.lat, at.lng, params.label, undefined, raw);
@@ -717,6 +718,8 @@
       // skipping ahead can get here before the plate model has arrived: without it the points would sit at today's places
       if (y != null && y < -2e6 && ctx.ready) { await ctx.ready(); await new Promise(requestAnimationFrame); if (id !== run) return; }
       dropOldRealms(name, params, y);
+      // before the Earth there is no ground to draw on: the gas and stars behind stand alone while the caption is read
+      if (!/numbers|counter|chart\.bars/.test(name) && window.Space.noEarth(y ?? startYear)) { await wait(hold); after(name, params); return; }
       if (STORY.test(name)) { await story(ctx, id, name, params, y ?? startYear, home, hold, false); after(name, params); return; }
       const sc = held;
       if (sc) {
