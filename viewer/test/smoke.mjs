@@ -481,6 +481,23 @@ async function run(name, opts, budget) {
   await page.evaluate(() => window.atlas.goTo('place-rome'));
   check(await soon(() => !window.Sequence.playing && document.body.dataset.player === '0' && window.atlas.state.selected === 'place-rome'), 'opening another entry ends the story');
   await page.click('#d-back');
+  // close up the sharper imagery arrives a strip at a time; the resting globe is drawn, at full sharpness, however slow the machine
+  await at(1500);
+  const sharper = await soon(() => {
+    const g = window.atlas.globe, v = g.pointOfView(); let on = false;
+    if (Math.abs(v.altitude - 0.6) + Math.abs(v.lat - 28) + Math.abs(v.lng - 25) > 0.1) { g.pointOfView({ lat: 28, lng: 25, altitude: 0.6 }, 0); return false; }   // going back may still be flying to the view before
+    window.atlas.globe.scene().traverse(o => { const u = o.material?.uniforms; if (u?.detailBounds?.value.z > 0 && u.detailMix.value > 0.5) on = true; });
+    return on;
+  });
+  const rested = await soon(() => !window.Space.pace.moving);
+  await page.waitForTimeout(600);
+  const light = await page.evaluate(async shot => {   // how bright the middle of the picture is: the Sahara
+    const im = await createImageBitmap(await (await fetch(`data:image/png;base64,${shot}`)).blob()), c = new OffscreenCanvas(im.width, im.height), g = c.getContext('2d');
+    g.drawImage(im, 0, 0);
+    const p = window.atlas.globe.getScreenCoords(28, 25, 0), k = im.width / innerWidth, d = g.getImageData(p.x * k - 10, p.y * k - 10, 20, 20).data;
+    return d.reduce((sum, v, i) => sum + (i % 4 < 3 ? v : 0), 0) / 1200;
+  }, (await page.screenshot()).toString('base64'));
+  check(sharper && rested && light > 60, `close up the globe is drawn with its sharper imagery (brightness ${Math.round(light)})`);
   // in deep time a story's names ride the plates with their places, instead of staying at today's position behind the globe
   await page.evaluate(() => window.atlas.goTo('species-lystrosaurus'));
   await page.waitForSelector('#play-seq', { state: 'attached', timeout: 30000 });

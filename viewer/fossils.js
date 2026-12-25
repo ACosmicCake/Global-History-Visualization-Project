@@ -40,6 +40,11 @@
           gl_FragColor = vec4(mix(vC * 0.28, vC, core), max(core, max(edge * 0.55, halo)) * vA * fade); }`,
     });
     points = new THREE.Points(g, mat); points.renderOrder = 2; points.frustumCulled = false; points.visible = false;
+    // set as each frame is drawn: the sharpness it is drawn at can change from one to the next (space.js, keepPace)
+    points.onBeforeRender = () => {
+      const alt = globe.camera().position.length() / 100 - 1;   // dots stay readable from afar and grow a little when you come close
+      mat.uniforms.px.value = globe.renderer().getPixelRatio() * Math.min(1.5, Math.max(0.72, 1.3 - alt * 0.22));
+    };
     globe.scene().add(points);
   }
   function load() {
@@ -53,8 +58,6 @@
     if (ma == null || ma > 600) { if (points) points.visible = false; return; }
     if (!points) { load(); return; }
     points.visible = true; mat.uniforms.ma.value = ma;
-    const alt = globe.camera().position.length() / 100 - 1;   // dots stay readable from afar and grow a little when you come close
-    mat.uniforms.px.value = (window.devicePixelRatio || 1) * Math.min(1.5, Math.max(0.72, 1.3 - alt * 0.22));
     mat.uniforms.fade.value = Math.min(1, Math.max(0, (ma - 2) / 3)) * Math.min(1, (600 - ma) / 40);
   }
   // how many finds of each group at this date
