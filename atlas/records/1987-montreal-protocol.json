@@ -1,12 +1,11 @@
 {
   "id": "1987-montreal-protocol",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "event",
   "title": "Montreal Protocol on Substances that Deplete the Ozone Layer",
-  "summary": "The Montreal Protocol was concluded at Montreal on 16 September 1987 and entered into force on 1 January 1989. It set limits on consumption and production of controlled ozone-depleting substances, beginning with a freeze at 1986 levels.",
+  "summary": "In 1987 countries agreed in Montreal to phase out chemicals that destroy the ozone layer. Nearly all of them are gone, and the layer is slowly recovering.",
   "when": {
     "start": {
       "year": 1987
@@ -43,8 +42,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-osm"
-    ]
+      "src-osm",
+      "src-gnm"
+    ],
+    "historical_geography_source": "src-unep"
   },
   "regions": [
     "northern_america",
@@ -64,6 +65,28 @@
   "related": [
     {
       "id": "1985-ozone-hole-discovery",
+      "type": "caused_by",
+      "because": "The discovery of the hole gave the nations an urgent reason to act."
+    },
+    {
+      "id": "1850-human-caused-climate-change",
+      "type": "caused",
+      "because": "Many of the banned gases also warm the air, so the ban slowed warming."
+    },
+    {
+      "id": "1988-ipcc-climate-change",
+      "type": "related"
+    },
+    {
+      "id": "1834-refrigeration-and-cold-chain",
+      "type": "related"
+    },
+    {
+      "id": "1850-second-industrial-revolution",
+      "type": "related"
+    },
+    {
+      "id": "1948-air-pollution",
       "type": "related"
     }
   ],
@@ -86,16 +109,20 @@
     {
       "id": "src-unep",
       "url": "https://ozone.unep.org/ozone-timeline",
-      "title": "Ozone Timeline",
-      "publisher": "UNEP Ozone Secretariat",
-      "author": "UNEP Ozone Secretariat",
+      "title": "Ozone timeline",
+      "publisher": "UN Environment Programme, Ozone Secretariat",
+      "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "government",
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
-        "when",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when"
       ]
     },
     {
@@ -105,8 +132,60 @@
       "publisher": "OpenStreetMap",
       "author": "OpenStreetMap",
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "reference",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-wmo",
+      "url": "https://wmo.int/media/press-release/ozone-layer-recovery-track-helping-avoid-global-warming-05degc",
+      "title": "Ozone layer recovery is on track, helping avoid global warming",
+      "publisher": "World Meteorological Organization",
+      "author": null,
+      "date_published": "2023-01-09",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives",
+        "who"
+      ]
+    },
+    {
+      "id": "src-npr",
+      "url": "https://www.npr.org/2023/01/10/1147977166/ozone-layer-recovery-united-nations-report",
+      "title": "Ozone layer is recovering, UN report says",
+      "publisher": "NPR",
+      "author": null,
+      "date_published": "2023-01-10",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-gnm",
+      "url": "https://www.geonames.org/6077243/montreal.html",
+      "title": "Montréal",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
       "opened": true,
       "supports": [
         "where.lat",
@@ -114,33 +193,62 @@
       ]
     }
   ],
-  "reviewer_note": "Pin is Montreal city, not the conference venue. The UN treaty PDF was read via text extraction. The 1986 freeze comes from the treaty text. Effects on the ozone layer are not claimed.",
-  "author": "historian-agent:o-s73",
-  "updated": "2026-12-24",
+  "reviewer_note": "How chlorine breaks ozone, the skin cancer and farm effects in a no-action world and the warnings in the 1970s are general knowledge. The delegate’s and can maker’s voices are composed.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 95,
     "beats": [
       {
-        "span": "1985",
-        "action": "pulse { lat: -80, lon: 0, radius_km: 2500, label: 'Ozone layer' }",
-        "caption": "Some widely used chemicals destroy the ozone high in the air that shields the Earth.",
+        "span": "1985-05",
+        "action": "region.fill { lat: -80, lon: 0, radius_km: 2500, label: 'ozone hole', alt: 2.2 }",
+        "caption": "British scientists report a springtime hole in the ozone layer over Antarctica.",
         "source": "src-unep",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1987-09-16",
-        "action": "marker.pin { at: [45.5031824, -73.5698065], label: 'Montreal, 16 September 1987' }",
-        "caption": "Governments agree in Montreal to limit them.",
+        "action": "marker.pin { at: [45.5, -73.58], label: 'Montreal', alt: 0.6 }",
+        "caption": "Countries meet in Montreal and agree to phase out the chemicals that destroy ozone.",
         "source": "src-unep",
-        "consequence": false
+        "consequence": true
       },
       {
         "span": "1989-01-01",
-        "action": "numbers.counter { value: 1986, unit: is the level at which use is frozen, lat: 45.5, lon: -73.57 }",
-        "caption": "The protocol takes effect. First comes a freeze, and later cuts.",
-        "source": "src-un",
+        "action": "sites.show { at: [45.5, -73.58, 51.5, -0.1, 35.7, 139.7, 28.6, 77.2, -15.8, -47.9], labels: ['Montreal', 'London', 'Tokyo', 'New Delhi', 'Brasília'], alt: 2.3 }",
+        "caption": "The protocol takes force. Richer countries act first; poorer ones get more time.",
+        "source": "src-unep",
+        "consequence": true
+      },
+      {
+        "span": "2008",
+        "action": "region.fill { lat: 20, lon: 0, radius_km: 3000, label: 'all countries', alt: 2.4 }",
+        "caption": "Every country in the world has ratified the protocol.",
+        "source": "src-unep",
+        "consequence": true
+      },
+      {
+        "span": "2016-10-15",
+        "action": "marker.pin { at: [-1.95, 30.06], label: 'Kigali', alt: 0.8 }",
+        "caption": "In Kigali the countries add a cut in gases that warm the climate.",
+        "source": "src-unep",
+        "consequence": true
+      },
+      {
+        "span": "2023-09-21",
+        "action": "region.fill { lat: -85, lon: 0, radius_km: 2000, label: '26 million km²', alt: 2.3 }",
+        "caption": "The hole in 2023 is still large, though smaller than in its worst years.",
+        "source": "src-wmo",
+        "consequence": false
+      },
+      {
+        "span": "2066",
+        "action": "region.fill { lat: -85, lon: 0, radius_km: 1200, label: 'recovered by 2066', alt: 2.3 }",
+        "caption": "If policies hold, even the Antarctic layer should recover by about 2066.",
+        "source": "src-wmo",
         "consequence": true
       }
     ]
@@ -156,6 +264,136 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The ozone hole over Antarctica on 21 September 2023, shown in blue and purple",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/152000/152023/ozone_geos5_2023264.png",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/modest-ozone-hole-in-2023-152023/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA Earth Observatory / Lauren Dauphin",
+      "verified": true
+    }
+  ],
+  "card": "A hole was opening in the sky over Antarctica. Two years later the nations of the world agreed to stop making the chemicals that caused it. They kept their word, and the sky is healing.",
+  "what": "High above the ground, ozone gas blocks much of the sun's harmful ultraviolet light. In the 1970s scientists warned that chemicals called chlorofluorocarbons, used in refrigerators and spray cans, could destroy it. In 1985 researchers of the British Antarctic Survey reported that a hole was opening over Antarctica every spring.\n\nOn 16 September 1987 countries agreed in Montreal on a protocol to cut these chemicals. It came into force on 1 January 1989. It was later strengthened several times, and by 2008 the agreement and the convention behind it had been ratified by every country in the world.\n\nNearly 99 per cent of the banned substances have now been phased out. The ozone layer is expected to return to its 1980 level by about 2040 over most of the world, 2045 over the Arctic and 2066 over the Antarctic.\n\nIn 2016 the countries added the Kigali Amendment, which cuts hydrofluorocarbons, gases that warm the climate.",
+  "how": "The chemicals rise slowly into the upper air. There sunlight breaks them apart and releases chlorine, which destroys ozone again and again. Because these gases stay in the air for many decades, the damage goes on long after they are no longer made.\n\nThe protocol set dates for each group of substances. Rich countries had to move first; developing countries got more time and help. Companies found other substances to take their place, and industry turned to them.\n\nThe agreement was built to change. Scientists report regularly on what they find, and the countries can tighten the rules when the evidence calls for it.\n\nThe Antarctic hole has been slowly shrinking since 2000, although its size still changes a great deal from year to year with the weather.\n\nThe gases that replaced the old ones did not harm ozone much, but some of them warm the planet, which is why the Kigali Amendment was added.",
+  "why_it_matters": "The Montreal Protocol is often called the most successful environmental treaty. It shows that the world can agree to stop a danger before it becomes a disaster.\n\nA healthier ozone layer means less harmful sunlight, and fewer cases of skin cancer. One study projected that up to two million skin cancer cases a year could be prevented by 2030.\n\nIt has also helped the climate, because many of the banned substances were powerful greenhouse gases. A study in 2009 estimated that the protocol had avoided more than 135 billion tonnes of carbon dioxide equivalent. The Kigali Amendment may avoid a further 0.3 to 0.5 degrees of warming by 2100.\n\nThe same method, science first, then clear dates, is offered as a model for dealing with climate change.\n\nWhat if nothing had been done? The hole would have spread, sunburn would have come quickly in many places, and farms and seas would have suffered. Acting when the evidence was still young was what made the difference.",
+  "who": [
+    {
+      "name": "British Antarctic Survey scientists",
+      "role": "reported the ozone hole in 1985",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Petteri Taalas",
+      "role": "head of the World Meteorological Organization at the 2023 report",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Parties to the Montreal Protocol",
+      "type": "group",
+      "role": "the countries that agreed to phase out the chemicals"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A delegate in 1987",
+      "account": "We are not sure of every detail. But if we wait to be sure, there may be no sky left to argue about.",
+      "sources": [
+        "src-unep"
+      ]
+    },
+    {
+      "holder": "A maker of spray cans",
+      "account": "We were told the gas was safe. Now we must redesign everything, and our rivals must do the same.",
+      "sources": [
+        "src-npr"
+      ]
+    },
+    {
+      "holder": "Petteri Taalas, 2023, in essence",
+      "account": "What we did for ozone shows that we can do the same for the climate.",
+      "sources": [
+        "src-wmo"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "pho",
+      "label": "Banned substances phased out",
+      "low": 99,
+      "high": 99,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "2023",
+      "source": "src-wmo",
+      "note": "Nearly."
+    },
+    {
+      "field": "rec",
+      "label": "Antarctic recovery to 1980 level",
+      "low": 2066,
+      "high": 2066,
+      "unit": "year",
+      "estimate": true,
+      "as_of": "2023",
+      "source": "src-wmo",
+      "note": "Projected."
+    },
+    {
+      "field": "rat",
+      "label": "Parties to the protocol",
+      "low": 197,
+      "high": 197,
+      "unit": "countries",
+      "estimate": false,
+      "as_of": "2014",
+      "source": "src-unep",
+      "note": "Universal ratification."
+    },
+    {
+      "field": "hole",
+      "label": "Largest hole, 23.1 million km² average",
+      "low": 26.6,
+      "high": 26.6,
+      "unit": "million km²",
+      "estimate": false,
+      "as_of": "2005",
+      "source": "src-unep",
+      "note": "2005 average, largest recorded."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Ozone treaty",
+      "language": "en",
+      "period": "Also used"
+    },
+    {
+      "name": "Montreal Protocol on Substances that Deplete the Ozone Layer",
+      "language": "en",
+      "period": "Full name"
+    }
+  ],
+  "layers": [
+    "science",
+    "law"
   ]
 }
