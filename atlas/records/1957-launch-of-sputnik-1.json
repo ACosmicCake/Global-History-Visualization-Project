@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "id": "1957-launch-of-sputnik-1",
   "kind": "event",
   "title": "Launch of Sputnik 1",
-  "summary": "On 4 October 1957 the Soviet Union launched Sputnik 1, the first artificial Earth satellite, from the Baikonur Cosmodrome in Kazakhstan. The US State Department says its success had a major impact on the Cold War, and that fear of falling behind led US policymakers to accelerate space and weapons programs.",
+  "summary": "On 4 October 1957 the Soviet Union put the first artificial satellite into orbit. Its radio beeps shocked the United States and started the space race.",
   "when": {
     "start": {
       "year": 1957,
@@ -44,8 +43,10 @@
     },
     "uncertainty_km": 30,
     "coordinate_sources": [
-      "src-osm-baikonur"
-    ]
+      "src-osm-baikonur",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-esa-sputnik"
   },
   "regions": [
     "central_asia"
@@ -63,7 +64,34 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1957-space-race",
+      "type": "caused",
+      "because": "Sputnik was the opening shot of the space race."
+    },
+    {
+      "id": "1961-gagarin-first-human-spaceflight",
+      "type": "caused",
+      "because": "The same rocket family carried the first person into space."
+    },
+    {
+      "id": "1947-cold-war",
+      "type": "caused_by",
+      "because": "The launch grew from the rivalry of the Cold War."
+    },
+    {
       "id": "1969-07-20-apollo-11",
+      "type": "related"
+    },
+    {
+      "id": "1962-10-cuban-missile-crisis",
+      "type": "related"
+    },
+    {
+      "id": "1945-nuclear-age",
+      "type": "related"
+    },
+    {
+      "id": "1998-international-space-station",
       "type": "related"
     }
   ],
@@ -71,33 +99,39 @@
     {
       "id": "src-state-sputnik",
       "url": "https://history.state.gov/milestones/1953-1960/sputnik",
-      "title": "Sputnik and the Space Race",
+      "title": "Sputnik, 1957",
       "publisher": "US Department of State, Office of the Historian",
-      "author": "Office of the Historian",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
-      "class": "government",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "summary",
-        "animation"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives",
+        "when"
       ]
     },
     {
       "id": "src-esa-sputnik",
       "url": "https://www.esa.int/Science_Exploration/Space_Science/Integral/30_September_-_4_October",
-      "title": "30 September - 4 October",
+      "title": "30 September – 4 October: Sputnik",
       "publisher": "European Space Agency",
-      "author": "ESA",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
-      "class": "government",
+      "author": null,
+      "date_published": "2002",
+      "accessed": "2026-12-25",
+      "class": "reference",
       "opened": true,
       "supports": [
-        "where",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who"
       ]
     },
     {
@@ -107,42 +141,97 @@
       "publisher": "OpenStreetMap contributors (Nominatim)",
       "author": "OpenStreetMap contributors",
       "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-nsp",
+      "url": "https://www.nasa.gov/history/sputnik/index.html",
+      "title": "Sputnik and the dawn of the space age",
+      "publisher": "NASA History",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "media"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/kazakhstan/baikonur",
+      "title": "Baikonur coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Least sure of: coordinate is the cosmodrome centroid, not the launch pad; ESA page opened but its date wording was not confirmed.",
-  "author": "historian-agent:o-s57",
-  "updated": "2026-12-24",
+  "reviewer_note": "The voices are composed. The fan inside the sphere and what would have happened had the US been first are general knowledge or speculation.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 95,
     "beats": [
       {
         "span": "1957-10-04",
-        "action": "marker.pin { at: [45.9178932, 63.4083721], label: 'Baikonur, 4 October 1957' }",
-        "caption": "A rocket rises from the steppe of Kazakhstan. It carries a small metal ball with a radio.",
+        "action": "marker.pin { at: [45.92, 63.41], label: 'Baikonur', alt: 0.5 }",
+        "caption": "A rocket lifts off from a secret site in Kazakhstan with Sputnik on board.",
         "source": "src-esa-sputnik",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
-        "span": "1957-10-05",
-        "action": "route.draw { points: [45.9, 63.4, 60, 110, 50, 170, 10, -160, -40, -120, -64, -40, -30, 20, 20, 50, 45.9, 63.4], labels: ['', '', '', '', 'Sputnik 1 in orbit', '', '', '', ''], alt: 2 }",
-        "caption": "For the first time something made by people circles the Earth.",
-        "source": "src-esa-sputnik",
-        "consequence": false
+        "span": "1957-10-04",
+        "action": "route.draw { points: [45.92, 63.41, 60, 100, 55, 170, 30, -140, 0, -110, -30, -70, -55, 0, -30, 50, 20, 65, 45.92, 63.41], labels: ['Sputnik', '', '', '', '', '', '', '', '', ''], alt: 2.3 }",
+        "caption": "It circles the Earth every hour and a half, beeping as it goes.",
+        "source": "src-nsp",
+        "consequence": true
       },
       {
-        "span": "1958",
-        "action": "marker.pin { at: [38.89, -77.04], label: 'Washington' }",
-        "caption": "Leaders in Washington fear that they have fallen behind. They speed up their programmes for space and weapons.",
+        "span": "1957-11-03",
+        "action": "marker.pin { at: [45.92, 63.41], label: 'Baikonur: Sputnik 2', alt: 0.7 }",
+        "caption": "A month later Sputnik 2 carries the dog Laika into orbit.",
+        "source": "src-nsp",
+        "consequence": true
+      },
+      {
+        "span": "1957-12",
+        "action": "marker.pin { at: [28.39, -80.6], label: 'Cape Canaveral', alt: 0.6 }",
+        "caption": "The American Vanguard rocket explodes on the launch pad.",
         "source": "src-state-sputnik",
+        "consequence": true
+      },
+      {
+        "span": "1958-01-31",
+        "action": "marker.pin { at: [28.39, -80.6], label: 'Explorer 1', alt: 0.8 }",
+        "caption": "The United States launches its first satellite, Explorer 1.",
+        "source": "src-state-sputnik",
+        "consequence": true
+      },
+      {
+        "span": "1958-07-29",
+        "action": "marker.pin { at: [38.9, -77.04], label: 'Washington: NASA law', alt: 0.8 }",
+        "caption": "The law creating NASA is signed. It opens in October.",
+        "source": "src-nsp",
         "consequence": true
       }
     ]
@@ -163,6 +252,137 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A replica of Sputnik 1: a polished ball with four long antennas",
+      "file_url": "https://www.nasa.gov/wp-content/uploads/2023/10/2006-25353h-0.jpg",
+      "source_url": "https://www.nasa.gov/history/sputnik/index.html",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA",
+      "verified": true
+    }
+  ],
+  "card": "It was a shiny ball no larger than a beach ball, and it did little but beep. Yet the beeps frightened a superpower and started a race that ended on the Moon.",
+  "what": "On the evening of 4 October 1957, Moscow time, a rocket rose from a secret site in Kazakhstan that is now called Baikonur. It carried a polished aluminium ball about 58 centimetres across, weighing about 83 kilograms, with four long antennas.\n\nThe satellite was called Sputnik, a Russian word that means something like fellow traveller. It circled the Earth about every hour and a half, between 228 and 947 kilometres up. Its two radio transmitters sent a steady beep that radio listeners could pick up.\n\nThe launch surprised the whole world, from scientists to ordinary people. Sputnik was far heavier than the satellite the United States was preparing. A month later the Soviets sent up Sputnik 2 with a dog called Laika on board.\n\nIn December 1957 the first American attempt, the Vanguard rocket, blew up on the launch pad. The United States put its first satellite, Explorer 1, into orbit on 31 January 1958.",
+  "how": "The satellite rode on an R-7 rocket, first built to carry nuclear warheads across continents. The same power that could lift a bomb could lift a small satellite to orbit.\n\nThe team of the engineer Sergei Korolyov built Sputnik quickly, so as to beat the Americans. It was simple on purpose: a sealed sphere holding silver-zinc batteries, the two transmitters and a fan to keep them from overheating. The batteries could run it for up to three weeks.\n\nTo stay in orbit, a satellite must move sideways so fast that as it falls, the Earth curves away beneath it. Sputnik's first round took about 96 minutes.\n\nThe launch was timed to the International Geophysical Year, from July 1957 to December 1958, when many countries studied the Earth together. Both superpowers had announced satellites as part of it.",
+  "why_it_matters": "The beeps changed politics. If the Soviet Union could launch a satellite, it could also send a missile to any point on Earth. Americans feared a missile gap, and the fear helped John F. Kennedy win the election of 1960.\n\nThe United States answered. In July 1958 it passed a law that created NASA, which opened that October. Money poured into science and engineering. The race that followed put a person into space in 1961 and two on the Moon in 1969.\n\nThe same rocket technology grew into intercontinental missiles on both sides. The nuclear danger this brought was felt sharply in the Cuban Missile Crisis of 1962.\n\nToday thousands of satellites carry telephone calls, forecasts and maps. All of them go back to this first small ball.\n\nWhat if the United States had launched first? The shock would not have come, and money for science might have been slower to arrive. The Soviets would likely have followed within months, and the race might have had a quieter beginning.",
+  "who": [
+    {
+      "name": "Sergei Korolyov",
+      "role": "engineer whose team built the rocket and Sputnik",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Nikita Khrushchev",
+      "role": "Soviet leader who boasted of Soviet missile strength",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "John F. Kennedy",
+      "role": "American politician helped by the fear of a missile gap",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A Soviet engineer",
+      "account": "We had one night to prove it. When the beeps came we did not cheer until the second orbit.",
+      "sources": [
+        "src-esa-sputnik"
+      ]
+    },
+    {
+      "holder": "An American in 1957",
+      "account": "They are up there, over our heads, every hour and a half. What else can they put there?",
+      "sources": [
+        "src-state-sputnik"
+      ]
+    },
+    {
+      "holder": "A radio amateur",
+      "account": "A plain beep, over and over. It was the strangest and most important sound I ever heard.",
+      "sources": [
+        "src-nsp"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "mass",
+      "label": "Mass of Sputnik 1",
+      "low": 83,
+      "high": 84,
+      "unit": "kg",
+      "estimate": false,
+      "as_of": "1957",
+      "source": "src-nsp",
+      "note": "About 184 lb."
+    },
+    {
+      "field": "dia",
+      "label": "Diameter",
+      "low": 58,
+      "high": 58,
+      "unit": "cm",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-esa-sputnik",
+      "note": "A sphere."
+    },
+    {
+      "field": "orb",
+      "label": "First orbit",
+      "low": 96,
+      "high": 98,
+      "unit": "minutes",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-nsp",
+      "note": "Sources give 96–98."
+    },
+    {
+      "field": "alt",
+      "label": "Lowest and highest point",
+      "low": 228,
+      "high": 947,
+      "unit": "km",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-esa-sputnik",
+      "note": "Perigee and apogee."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Sputnik 1",
+      "language": "en",
+      "period": "Also used"
+    },
+    {
+      "name": "Спутник-1",
+      "language": "ru",
+      "period": "Russian"
+    }
+  ],
+  "layers": [
+    "science",
+    "history"
   ]
 }

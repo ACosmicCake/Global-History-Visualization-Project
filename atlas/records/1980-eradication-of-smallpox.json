@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s54",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "draft",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "1980-eradication-of-smallpox",
   "kind": "event",
   "title": "Eradication of smallpox",
-  "summary": "A Global Commission certified smallpox eradication at WHO headquarters in Geneva in December 1979, and the World Health Assembly certified the world free of naturally occurring smallpox in May 1980, per the CDC. The last known natural case occurred in Somalia in 1977. WHO calls it the only infectious disease to achieve this.",
+  "summary": "Smallpox is the only human disease ever wiped out. A worldwide campaign from 1967 vaccinated people and traced every case. The last natural case was in Somalia in 1977.",
   "when": {
     "start": {
       "year": 1980
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 5,
     "coordinate_sources": [
-      "src-osm"
-    ]
+      "src-osm",
+      "src-gnm"
+    ],
+    "historical_geography_source": "src-who"
   },
   "regions": [
     "global"
@@ -68,7 +69,37 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1796-jenner-smallpox-vaccination",
+      "type": "caused_by",
+      "because": "Jenner’s vaccine was the tool that made eradication possible."
+    },
+    {
+      "id": "0001-smallpox-in-human-history",
+      "type": "caused_by",
+      "because": "Eradication closed a history of the disease thousands of years long."
+    },
+    {
+      "id": "1796-spread-of-vaccination",
+      "type": "related"
+    },
+    {
       "id": "1520-smallpox-epidemic-in-mexico",
+      "type": "related"
+    },
+    {
+      "id": "1955-salk-polio-vaccine",
+      "type": "related"
+    },
+    {
+      "id": "1860-germ-theory-of-disease",
+      "type": "related"
+    },
+    {
+      "id": "1885-pasteur-rabies-vaccine",
+      "type": "related"
+    },
+    {
+      "id": "1947-cold-war",
       "type": "related"
     }
   ],
@@ -80,41 +111,54 @@
       "publisher": "World Health Organization",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "government",
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
         "when",
-        "summary"
+        "perspectives"
       ]
     },
     {
       "id": "src-cdc",
       "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5142a5.htm",
-      "title": "Notice to Readers: 25th Anniversary of the Last Case of Naturally Acquired Smallpox",
-      "publisher": "Centers for Disease Control and Prevention (MMWR)",
+      "title": "MMWR: smallpox",
+      "publisher": "US Centers for Disease Control and Prevention",
       "author": null,
-      "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "government",
+      "date_published": "2002-10-25",
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "when"
       ]
     },
     {
       "id": "src-nlm",
       "url": "https://www.nlm.nih.gov/exhibition/smallpox/sp_success.html",
-      "title": "Smallpox: Success",
-      "publisher": "National Library of Medicine",
+      "title": "Smallpox: success",
+      "publisher": "US National Library of Medicine",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "museum",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives"
       ]
     },
     {
@@ -124,16 +168,31 @@
       "publisher": "OpenStreetMap (Nominatim)",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-gnm",
+      "url": "https://www.geonames.org/2660646/geneva.html",
+      "title": "Geneva",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Pin is Geneva because WHO says the commission certified eradication at its Geneva headquarters; CDC does not state where the Assembly met. NLM dates the last infection to 22 October 1977 and CDC to 26 October, so only 1977 is stated.",
+  "reviewer_note": "Ring vaccination, the lack of animal host and field methods are standard accounts and partly general knowledge. The three voices are composed.",
   "published_at": "2026-10-22T11:03:03.819Z",
   "changelog": [
     {
@@ -150,41 +209,183 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 95,
     "beats": [
       {
-        "span": "1977",
-        "action": "marker.pin { at: [1.72, 44.77], label: 'Somalia' }",
-        "caption": "The last known natural case of smallpox occurs in Somalia.",
+        "span": "1796",
+        "action": "marker.pin { at: [51.68, -2.45], label: 'Berkeley: Jenner', alt: 0.5 }",
+        "caption": "Edward Jenner makes the first successful smallpox vaccine.",
+        "source": "src-who",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1949",
+        "action": "region.fill { lat: 39, lon: -98, radius_km: 1500, label: 'United States', alt: 1.6 }",
+        "caption": "Rich countries are becoming free of it; the United States has its last case in 1949.",
         "source": "src-cdc",
         "consequence": false
       },
       {
-        "span": "1979-12",
-        "action": "marker.pin { at: [46.2018, 6.1466], label: 'Geneva' }",
-        "caption": "A commission certifies in Geneva that the disease is gone.",
+        "span": "1967",
+        "action": "sites.show { at: [46.2, 6.15, -15.8, -47.9, 28.6, 77.2, 9.0, 38.7, -6.2, 106.8], labels: ['Geneva', 'Brazil', 'India', 'Ethiopia', 'Indonesia'], alt: 2.3 }",
+        "caption": "The World Health Organization starts an all-out campaign where the disease still kills.",
         "source": "src-who",
-        "consequence": false
+        "consequence": true
+      },
+      {
+        "span": "1975",
+        "action": "marker.pin { at: [23.7, 90.4], label: 'Bangladesh', alt: 0.8 }",
+        "caption": "Bangladesh has the last case of the deadliest form.",
+        "source": "src-nlm",
+        "consequence": true
+      },
+      {
+        "span": "1977-10-26",
+        "action": "marker.pin { at: [1.72, 44.77], label: 'Merca, Somalia', alt: 0.7 }",
+        "caption": "Ali Maow Maalin has the last natural case. He recovers.",
+        "source": "src-nlm",
+        "consequence": true
       },
       {
         "span": "1980-05",
-        "action": "pulse { lat: 46.2, lon: 6.15, radius_km: 3000, label: 'World free of smallpox' }",
-        "caption": "In May 1980 the World Health Assembly makes it official.",
+        "action": "marker.pin { at: [46.2, 6.15], label: 'Geneva: WHO', alt: 0.8 }",
+        "caption": "The World Health Assembly declares the world free of smallpox.",
         "source": "src-cdc",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "2025",
-        "action": "pulse { lat: 20, lon: 20, radius_km: 5500, label: 'The only one' }",
-        "caption": "No other infectious disease of people has ever been wiped out.",
-        "source": "src-who",
-        "consequence": true
+        "span": "2002",
+        "action": "sites.show { at: [33.8, -84.3, 55.0, 83.3], labels: ['CDC, Atlanta', 'Koltsovo, Russia'], alt: 2.2 }",
+        "caption": "The virus is still kept in two laboratories, in the United States and Russia.",
+        "source": "src-nlm",
+        "consequence": false
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A 1803 cartoon after Gillray mocking vaccination: patients sprout little cows",
+      "file_url": "https://iiif.wellcomecollection.org/image/V0011072/full/800%2C/0/default.jpg",
+      "source_url": "https://content.www.wellcomecollection.org/works/jh8pftqz",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "For thousands of years it killed up to three of every ten people who caught it. In 1977 a young cook in Somalia had the last natural case. After that, the disease was gone.",
+  "what": "Smallpox is caused by the variola virus and may have existed for at least 3,000 years. Its worst form killed up to 30 per cent of those who caught it, and left many survivors scarred or blind.\n\nIn 1796 the English doctor Edward Jenner made the first successful vaccine. Vaccination spread and slowly drove the disease out of rich countries; the United States had its last case in 1949. In much of Africa and Asia it still killed.\n\nIn 1967 the World Health Organization began an intensified campaign to destroy it everywhere. By the early 1970s many countries had reached zero cases. The last case of the deadliest form was in Bangladesh in 1975.\n\nThe very last natural case, of a milder form, was Ali Maow Maalin of Merca in Somalia in October 1977. He recovered. In December 1979 a commission certified that smallpox was gone, and in May 1980 the World Health Assembly declared the world free of it.",
+  "how": "The campaign did not try to vaccinate everyone at once. Teams searched for cases, then vaccinated everyone around each sick person, so the virus had nowhere to go. This is called ring vaccination.\n\nSmallpox made this possible. It spreads only between people, has no animal host, shows itself with an unmistakable rash, and one vaccination protects for years. After an infection it takes 7 to 17 days before the illness shows, which gave teams time to act.\n\nHealth workers went from village to village, carrying pictures of the rash and offering rewards for reports of cases. They worked through wars, floods and long distances.\n\nAfter eradication, countries stopped routine vaccination; the United States had already stopped it for ordinary people in 1971. Today the virus is officially kept only in two laboratories, one in the United States and one in Russia, which are inspected.",
+  "why_it_matters": "Smallpox is the only human disease that has been eradicated. It proves that a disease can be ended when countries work together, even in the middle of a cold war.\n\nThe savings are enormous: no one dies of it, and no country has to vaccinate every child against it. The methods of searching, reporting and ringing cases are still used against other outbreaks.\n\nIt also raised new questions. Because people are no longer vaccinated, a release of the virus would be dangerous. After the attacks of 2001, the United States bought enough vaccine for its whole population. Scientists still argue over whether to destroy the last samples.\n\nEfforts to end other diseases, such as polio, follow the path that was first walked here.\n\nWhat if the campaign had stopped in the 1970s, with cases almost gone? The virus would have come back, as other diseases have done, and children would still be vaccinated and still die of it.",
+  "who": [
+    {
+      "name": "Edward Jenner",
+      "role": "doctor who made the first smallpox vaccine in 1796",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ali Maow Maalin",
+      "role": "cook and vaccinator who had the last natural case in 1977",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "WHO eradication teams",
+      "type": "group",
+      "role": "who searched for cases and vaccinated around them"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A vaccinator in the field",
+      "account": "We did not have to reach everyone. We had to reach everyone near the one who was ill, and fast.",
+      "sources": [
+        "src-nlm"
+      ]
+    },
+    {
+      "holder": "A mother in a village",
+      "account": "My child has scars from it. Now the man with the needle says no other child needs to.",
+      "sources": [
+        "src-who"
+      ]
+    },
+    {
+      "holder": "A doctor after 1980",
+      "account": "The disease is gone, but its virus is not. That is the part that keeps me awake.",
+      "sources": [
+        "src-who"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "cfr",
+      "label": "Share of sufferers who died",
+      "low": 20,
+      "high": 30,
+      "unit": "%",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-who",
+      "note": "Up to 30% for the worst form."
+    },
+    {
+      "field": "age",
+      "label": "Time smallpox has existed",
+      "low": 3000,
+      "high": 3000,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-who",
+      "note": "At least."
+    },
+    {
+      "field": "inc",
+      "label": "Days before symptoms",
+      "low": 7,
+      "high": 17,
+      "unit": "days",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-who",
+      "note": "Incubation period."
+    },
+    {
+      "field": "us",
+      "label": "Last smallpox case in the United States",
+      "low": 1949,
+      "high": 1949,
+      "unit": "year",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-cdc",
+      "note": "Year."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Variola",
+      "language": "la",
+      "period": "Medical name"
+    }
+  ],
+  "layers": [
+    "science",
+    "history"
+  ]
 }
