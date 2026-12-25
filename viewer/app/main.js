@@ -185,6 +185,12 @@ const ALT_MIN = 0.04,
   ALT_MAX = 6;
 const camAlt = () => globe.camera().position.length() / GLOBE_R - 1;
 let zoomTarget = null;
+// turning the globe to a place sets its height too, so it takes over from a zoom still easing, which would pull it back
+const pointOfView = globe.pointOfView;
+globe.pointOfView = (...to) => {
+  if (to[0]) zoomTarget = null;
+  return pointOfView(...to);
+};
 $('#globe').addEventListener(
   'wheel',
   e => {

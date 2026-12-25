@@ -218,8 +218,11 @@ async function run(name, opts, budget) {
     check(alts[1] < alts[0], `zooming in close comes closer still (${alts.map(a => a.toFixed(3)).join(' to ')})`);
     // a pin's name goes when the pointer leaves the globe
     await page.evaluate(() => window.atlas.globe.pointOfView({ lat: 28, lng: 25, altitude: 1.9 }, 0));
-    await page.waitForTimeout(1500);
-    const over = await page.evaluate(async () => { const { pinBoxes } = await import('./app/pins.js'), el = window.atlas.globe.renderer().domElement; return pinBoxes.filter(b => b[2] - b[0] > 18).map(b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]).find(([x, y]) => document.elementFromPoint(x, y) === el); });
+    const over = await page.waitForFunction(async () => {   // a pin in the open, once the globe has settled on a slow machine too
+      const { pinBoxes } = await import('./app/pins.js'), g = window.atlas.globe, el = g.renderer().domElement;
+      if (Math.abs(g.pointOfView().altitude - 1.9) > 0.01) return null;
+      return pinBoxes.filter(b => b[2] - b[0] > 18).map(b => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]).find(([x, y]) => document.elementFromPoint(x, y) === el) || null;
+    }, null, { timeout: 30000 }).then(h => h.jsonValue(), () => [0, 0]);
     await page.mouse.move(over[0] - 1, over[1]);
     await page.mouse.move(over[0], over[1]);
     const named = await soon(() => !!document.querySelector('.scene-tooltip').textContent);
