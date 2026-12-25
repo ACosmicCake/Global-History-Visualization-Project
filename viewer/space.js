@@ -40,10 +40,17 @@
     return new THREE.CanvasTexture(c);
   }
 
+  // value noise for the shaders, and four octaves of it
+  const NOISE = `float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+        float noise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+                     mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+        float fbm(vec3 p){ return noise(p) * 0.5 + noise(p * 2.03 + 1.7) * 0.25 + noise(p * 4.11 + 5.3) * 0.15 + noise(p * 8.3 + 9.1) * 0.1; }`;
+
   let atmoMat;
   const CLOUD_OPACITY = 0.3;
   let loadClouds = () => {};
-  let globe, earthMat, clouds, cloudMat, sun, sunCore, moon, moonMat, stars, sunDir = new THREE.Vector3(1, 0.3, 0.5).normalize();
+  let globe, earthMat, clouds, cloudMat, sun, sunCore, moon, moonMat, stars, gas, earthMesh, sunDir = new THREE.Vector3(1, 0.3, 0.5).normalize();
   const loader = new THREE.TextureLoader();
   const dirOf = (lat, lng) => { const c = globe.getCoords(lat, lng, 0); return new THREE.Vector3(c.x, c.y, c.z).normalize(); };
 
@@ -62,7 +69,7 @@
         dayMap: { value: loader.load('assets/earth-day.webp') }, nightMap: { value: loader.load('assets/earth-night.webp') },
         waterMap: { value: loader.load('assets/earth-water.png') }, topoMap: { value: topo }, sunDir: { value: sunDir.clone() },
         nightFloor: { value: 0.24 }, nightLights: { value: 0 }, relief: { value: 0.0 },   // 0: NASA imagery as photographed, no added relief
-        paleoOn: { value: 0 }, early: { value: 0 }, ageGa: { value: 0 }, iceLat: { value: 90 }, iceSouth: { value: 0 }, studio: { value: 1 },
+        there: { value: 1 }, paleoOn: { value: 0 }, early: { value: 0 }, ageGa: { value: 0 }, iceLat: { value: 90 }, iceSouth: { value: 0 }, studio: { value: 1 },
         shelfMap: { value: null }, seaDrop: { value: 0 },
         iceA: { value: null }, iceB: { value: null }, iceMix: { value: 0 }, iceOn: { value: 0 }, iceAge: { value: 0 }, humid: { value: 0 },
         detailMap: { value: null }, detailBounds: { value: new THREE.Vector4(0, 0, 0.25, 0.5) }, detailMix: { value: 0 },
@@ -75,17 +82,13 @@
         uniform sampler2D detailMap; uniform vec4 detailBounds; uniform float detailMix;
         uniform sampler2D shelfMap; uniform float seaDrop;
         uniform sampler2D iceA; uniform sampler2D iceB; uniform float iceMix; uniform float iceOn; uniform float iceAge; uniform float humid;
-        uniform float paleoOn; uniform float early; uniform float ageGa; uniform float iceLat; uniform float iceSouth; uniform float studio;
+        uniform float there; uniform float paleoOn; uniform float early; uniform float ageGa; uniform float iceLat; uniform float iceSouth; uniform float studio;
         #ifdef DEEP3D
         uniform highp sampler3D worldMap; uniform highp sampler3D flowMap; uniform highp sampler3D rockIds; uniform highp sampler2D rotMap; uniform highp sampler3D crustMap;
         #endif
         uniform float crustOn; uniform vec4 cratonQ[24]; uniform int cratonCount; uniform float rockOn; uniform float worldA; uniform float worldB; uniform float worldMix; uniform float flowZ; uniform float worldOn; uniform float detail; uniform float veg; uniform vec3 flora; uniform float warm; uniform float aridity;
         varying vec2 vUv; varying vec3 vN; varying vec3 vW;
-        float hash(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
-        float noise(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-          return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
-                     mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
-        float fbm(vec3 p){ return noise(p) * 0.5 + noise(p * 2.03 + 1.7) * 0.25 + noise(p * 4.11 + 5.3) * 0.15 + noise(p * 8.3 + 9.1) * 0.1; }
+        ${NOISE}
         ${LAND_GLSL}
         #ifdef DEEP3D
         // The plates around a spot on one map, from the four cells around it. Plates turned within a degree of each other count as one, their rotations averaged, so most of the globe has just one.
@@ -270,7 +273,7 @@
           col = mix(col, sky, fres * 0.4 * max(studio, smoothstep(-0.25, 0.2, ndl0)));
           col += vec3(1.0, 0.36, 0.08) * glow * 0.9;                               // magma glows on the night side too
           col = mix(col, haze, fres * 0.55 * length(haze) * 0.8);
-          gl_FragColor = vec4(col, 1.0);
+          gl_FragColor = vec4(col, there);
         }`,
     });
     globe.globeMaterial(earthMat);
@@ -316,15 +319,15 @@
     globe.showAtmosphere(false);
     atmoMat = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
-      uniforms: { sunDir: { value: sunDir.clone() }, studio: { value: 1 } },
+      uniforms: { sunDir: { value: sunDir.clone() }, studio: { value: 1 }, there: earthMat.uniforms.there },
       vertexShader: `varying vec3 vN; varying vec3 vW; void main(){ vN = normalize(mat3(modelMatrix) * normal);
         vW = (modelMatrix * vec4(position,1.0)).xyz; gl_Position = projectionMatrix * viewMatrix * vec4(vW,1.0); }`,
-      fragmentShader: `uniform vec3 sunDir; uniform float studio; varying vec3 vN; varying vec3 vW;
+      fragmentShader: `uniform vec3 sunDir; uniform float studio; uniform float there; varying vec3 vN; varying vec3 vW;
         void main(){ vec3 n = normalize(vN); float d = -dot(n, normalize(cameraPosition - vW));
           float glow = pow(clamp(d / 0.32, 0.0, 1.0), 2.6) * 0.8;
           float s = mix(dot(n, normalize(sunDir)), 1.0, studio); float day = smoothstep(-0.35, 0.25, s);
           vec3 c = mix(vec3(0.9, 0.42, 0.22), vec3(0.32, 0.58, 1.0), smoothstep(-0.15, 0.3, s));
-          gl_FragColor = vec4(c * glow * (0.04 + 1.0 * day), 1.0); }`,
+          gl_FragColor = vec4(c * glow * (0.04 + 1.0 * day) * there, 1.0); }`,
     });
     const atmo = new THREE.Mesh(new THREE.SphereGeometry(R * 1.055, 96, 64), atmoMat);
     atmo.renderOrder = 2; scene.add(atmo);
@@ -347,13 +350,26 @@
     sg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); sg.setAttribute('color', new THREE.BufferAttribute(col, 3)); sg.setAttribute('size', new THREE.BufferAttribute(size, 1));
     stars = new THREE.Points(sg, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, vertexColors: true,
-      uniforms: { pr: { value: Math.min(2, devicePixelRatio || 1) } },
+      uniforms: { pr: { value: Math.min(2, devicePixelRatio || 1) }, lit: { value: 1 } },
       vertexShader: `attribute float size; uniform float pr; varying vec3 vC; void main(){ float s = size * pr; vC = color * min(1.0, s * 0.5);   // anything under two pixels is dimmed rather than shrunk: a smaller point snaps from pixel to pixel and twinkles
         gl_PointSize = max(2.0, s); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-      fragmentShader: `varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
-        gl_FragColor = vec4(vC, smoothstep(0.5, 0.0, d)); }`,
+      fragmentShader: `uniform float lit; varying vec3 vC; void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard;
+        gl_FragColor = vec4(vC, smoothstep(0.5, 0.0, d) * lit); }`,
     }));
     stars.renderOrder = -10; scene.add(stars);
+
+    // Glowing gas behind the stars, for the dates before there was an Earth (setCosmos): an artist's impression.
+    gas = new THREE.Mesh(new THREE.SphereGeometry(35000, 48, 32), new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending,
+      uniforms: { shown: { value: 0 }, heat: { value: 0 } },
+      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform float shown; uniform float heat; varying vec3 vD; ${NOISE}
+        void main(){ vec3 p = normalize(vD) * 3.0; float swirl = fbm(p + 4.0), a = fbm(p * 1.6 + swirl * 2.4), b = fbm(p * 3.4 - swirl * 1.8 + 11.0);
+          float cloud = smoothstep(0.38, 0.78, a), wisp = smoothstep(0.45, 0.8, b) * cloud;
+          vec3 cool = vec3(0.16, 0.12, 0.34) * cloud + vec3(0.42, 0.20, 0.30) * wisp, hot = vec3(0.62, 0.24, 0.07) * (0.35 + cloud) + vec3(0.95, 0.62, 0.30) * wisp;
+          gl_FragColor = vec4(mix(cool, hot * 0.75, heat) * shown, 1.0); }`,
+    }));
+    gas.renderOrder = -11; gas.visible = false; scene.add(gas);
 
     // Sun: a bright core and a wide soft glow, far away along the sun direction
     sun = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture([[0, 'rgba(255,248,230,0.95)'], [0.12, 'rgba(255,220,160,0.55)'], [0.4, 'rgba(255,170,90,0.12)'], [1, 'rgba(255,140,60,0)']]), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
@@ -384,7 +400,7 @@
       if (Math.abs(near - shownNear) > shownNear * 0.02) { shownNear = near; c.near = near; c.updateProjectionMatrix(); }
     };
     let last = performance.now();
-    (function spin(now) { const dt = (now - last) / 1000; last = now; clouds.rotation.y += dt * 0.004; liftNight(); plateTick(dt); watchSpeed(dt); checkDetail(now); requestAnimationFrame(spin); })(last);
+    (function spin(now) { const dt = (now - last) / 1000; last = now; clouds.rotation.y += dt * 0.004; fadeCosmos(dt); liftNight(); plateTick(dt); watchSpeed(dt); checkDetail(now); requestAnimationFrame(spin); })(last);
   }
 
   // Normal lighting: a light just above and to the left of the camera, so all that's in view is lit, with enough angle to model the relief
@@ -776,9 +792,29 @@
     }
     return lat;
   }
+  // Before the Earth: older than its first building blocks (4,567 Ma) the globe gives way to gas and stars, and older than
+  // the first stars (some 150-200 million years after the Big Bang) to gas alone. The Moon appears after the giant impact.
+  const FIRST_SOLIDS = 4567, SUN_LIT = 4600, MOON_FORMED = 4500, FIRST_STARS = 13650;
+  const cosmos = { earth: 1, stars: 1, heat: 0 };   // where each is heading; fadeCosmos eases there over about half a second
+  function setCosmos(ma) {
+    cosmos.earth = ma > FIRST_SOLIDS ? 0 : 1; cosmos.stars = ma > FIRST_STARS ? 0 : 1; cosmos.heat = Math.min(1, Math.max(0, (ma - 13500) / 300));
+    sun.visible = sunCore.visible = ma <= SUN_LIT; moon.visible = ma <= MOON_FORMED;
+  }
+  function fadeCosmos(dt) {
+    const step = Math.min(dt, 0.1) / 0.5, to = (x, y) => x + Math.min(step, Math.max(-step, y - x));
+    const e = earthMat.uniforms.there, l = stars.material.uniforms.lit, g = gas.material.uniforms;
+    if (e.value !== cosmos.earth) {
+      e.value = to(e.value, cosmos.earth);
+      if (!earthMesh) globe.scene().traverse(o => { if (o.material === earthMat) earthMesh = o; });
+      earthMat.transparent = e.value < 1;
+      earthMesh.visible = e.value > 0; gas.visible = e.value < 1; g.shown.value = 1 - e.value;
+    }
+    l.value = to(l.value, cosmos.stars); g.heat.value = to(g.heat.value, cosmos.heat);
+  }
   // ma: millions of years before present, or null for today's Earth. Returns the age shown.
   function setPaleo(ma) {
     const u = earthMat.uniforms;
+    setCosmos(ma ?? 0);
     if (ma == null || ma < 2) { paleoMa = null; u.paleoOn.value = 0; u.early.value = 0; u.worldOn.value = 0; if (land) land.visible = false; setPlateLines(null); return null; }
     paleoMa = Math.min(ma, PALEO_MAX); shownMa = ma;
     // Past the model's reach the continents hold where they stood at its oldest age and the crust that hadn't formed yet wears away (the shader, paleo-crust.png); the eon's schematic effects fade in.
@@ -899,5 +935,5 @@
     cloudMat.uniforms.opacity.value = CLOUD_OPACITY * Math.min(1, Math.max(0, ((zoomAlt ?? 2) - 0.6) / 1.2)); // clear the view well before zooming in
   }
 
-  window.Space = { get morph() { return morph; }, get plateRotations() { return rotTex ? { texture: rotTex, count: morph.plates.length } : null; }, init, update, setPaleo, loadPaleo: () => loadMorph(), loadIceAge() { if (!navigator.connection?.saveData) { loadShelf(); loadIce(); } }, showPlateEdges(on) { if (on === plateShow) return; plateShow = on; if (paleoMa != null && landMat) setPlateLines(paleoMa); }, setSeaDrop, setIce, setClimate, platePos, PALEO_MAX, subSolar, subLunar, get debug() { return { sun, sunCore, moon, sunDir, stars, land }; } };
+  window.Space = { get morph() { return morph; }, get plateRotations() { return rotTex ? { texture: rotTex, count: morph.plates.length } : null; }, init, update, setPaleo, noEarth: year => -year / 1e6 > FIRST_SOLIDS, loadPaleo: () => loadMorph(), loadIceAge() { if (!navigator.connection?.saveData) { loadShelf(); loadIce(); } }, showPlateEdges(on) { if (on === plateShow) return; plateShow = on; if (paleoMa != null && landMat) setPlateLines(paleoMa); }, setSeaDrop, setIce, setClimate, platePos, PALEO_MAX, subSolar, subLunar, get debug() { return { sun, sunCore, moon, sunDir, stars, land }; } };
 })();
