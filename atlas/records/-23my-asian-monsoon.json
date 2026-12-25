@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "-23my-asian-monsoon",
   "kind": "process",
-  "title": "The Asian monsoon system",
-  "summary": "A high-resolution climate record from 27.32 to 23.24 million years ago shows that the South Asian monsoon had already reached central Tibet in the late Oligocene. Work on the Lunpola Basin during 26 to 16 million years ago highlights how the shape of the land and long-period changes in Earth's orbit drove the monsoon's evolution over tectonic time.",
+  "title": "The Asian monsoon begins",
+  "summary": "Every summer the wind over Asia turns round and brings rain from the sea. This grew stronger as Tibet rose. By about 27 million years ago the rain reached far inland. Nearly half of humanity lives by it.",
   "when": {
     "start": {
       "year": -27320000
@@ -20,7 +19,7 @@
       "start_plus_years": 1000000,
       "end_minus_years": 1000000,
       "end_plus_years": 1000000,
-      "note": "Paleoclimatic pollen and cyclostratigraphic records from central Tibet bracket the intensification of the modern Asian monsoon system between 27.32 and 16 Ma."
+      "note": "The monsoon grew in stages. Some researchers see a strong monsoon as early as 36 million years ago, others only after 13 million. The dates here mark the time in which rain is shown to have reached central Tibet."
     },
     "as_recorded": [
       {
@@ -47,11 +46,13 @@
     },
     "uncertainty_km": 5000,
     "coordinate_sources": [
-      "src-wd-nyima"
+      "src-wd-nyima",
+      "src-geod"
     ],
     "paleo": {
       "not_applicable": "Cenozoic atmospheric monsoon circulation system spanning South Asia, the Tibetan Plateau, and East Asia."
-    }
+    },
+    "historical_geography_source": "src-pnas-monsoon"
   },
   "regions": [
     "southern_asia",
@@ -71,11 +72,19 @@
   "related": [
     {
       "id": "-50my-india-asia-collision",
-      "type": "related",
-      "because": "The collision of the Indian Plate with Eurasia drove the tectonic uplift of the Tibetan Plateau, generating the thermal and mechanical forcing for the modern monsoon."
+      "type": "caused_by",
+      "because": "The collision raised Tibet and the Himalaya, which strengthened the summer rain."
     },
     {
       "id": "-2580ka-onset-of-northern-hemisphere-glaciation",
+      "type": "related"
+    },
+    {
+      "id": "-34my-eocene-oligocene-glaciation",
+      "type": "related"
+    },
+    {
+      "id": "0100-indian-ocean-trade-network",
       "type": "related"
     },
     {
@@ -130,11 +139,77 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-eos",
+      "url": "https://eos.org/science-updates/evolution-of-the-asian-monsoon",
+      "title": "Evolution of the Asian Monsoon",
+      "publisher": "Eos (American Geophysical Union)",
+      "author": "P. D. Clift et al.",
+      "date_published": "2020-06-25",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-mon",
+      "url": "https://www.monash.edu/news/articles/new-research-reveals-how-tibetan-plateau-himalayan-uplift-shaped-asian-summer-monsoons",
+      "title": "New research reveals how Tibetan Plateau-Himalayan uplift shaped Asian summer monsoons",
+      "publisher": "Monash University",
+      "author": null,
+      "date_published": "2026-01-13",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-amnh",
+      "url": "https://amnh.org/exhibitions/climate-change/changing-land/monsoons-and-flood",
+      "title": "Monsoons and Flood",
+      "publisher": "American Museum of Natural History",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/india/mumbai",
+      "title": "Mumbai coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "When the modern monsoon began is debated; this outline covers two studies from Tibet. The pin in Tibet marks that region, while the monsoon spans South and East Asia.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "How land and sea drive the wind, sailing with the monsoon and warm air holding more water are general knowledge. Researchers disagree on when the monsoon became strong and on how much Tibet mattered. The voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-05T04:35:13.902Z",
   "changelog": [
     {
@@ -146,34 +221,182 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
+    "duration_s": 120,
     "beats": [
       {
-        "span": "c. 27 million years ago",
-        "action": "flow.arcs { from: [12, 78], to: [31.78, 87.24], labels: ['Monsoon rain'] }",
-        "caption": "The South Asian monsoon has already reached central Tibet, a climate record from the Nima region shows.",
-        "source": "src-pnas-monsoon",
+        "span": "-45000000",
+        "action": "sites.show { at: [30.0, 112.0], labels: ['Weak summer rain'], alt: 1.3 }",
+        "caption": "At first the summer rain is weak and falls mostly in the east of Asia.",
+        "source": "src-mon",
         "consequence": false
       },
       {
-        "span": "c. 25 million years ago",
-        "action": "marker.pin { at: [31.7847, 87.2368], label: 'Nyima, central Tibet' }",
-        "caption": "The record runs in fine detail from 27.32 to 23.24 million years ago.",
-        "source": "src-pnas-monsoon",
-        "consequence": false
-      },
-      {
-        "span": "c. 20 million years ago",
-        "action": "pulse { lat: 32, lon: 89.7, radius_km: 500, label: 'Lunpola Basin' }",
-        "caption": "In the Lunpola Basin, the shape of the land and slow changes in the orbit of Earth drive the monsoon.",
-        "source": "src-sciadv-monsoon",
+        "span": "-35000000",
+        "action": "sites.show { at: [31.8, 87.2, 28.0, 85.0], labels: ['Tibet rises', 'Himalaya grows'], alt: 0.9 }",
+        "caption": "Behind the young mountains Tibet rises, until it stands about 3.5 kilometres high.",
+        "source": "src-mon",
         "consequence": true
+      },
+      {
+        "span": "-27300000",
+        "action": "flow.arcs { from: [12.0, 80.0], to: [25.0, 85.0, 31.78, 87.24], labels: ['Foot of the mountains', 'Lake in central Tibet'], alt: 1.2 }",
+        "caption": "The belt of rain moves north. About 27 million years ago it reaches the middle of Tibet.",
+        "source": "src-pnas-monsoon",
+        "consequence": true
+      },
+      {
+        "span": "-25800000",
+        "action": "chart.bars { labels: ['Before, at most', 'After, at most'], values: [850, 1000], unit: 'mm of rain a year', lat: 31.78, lon: 87.24 }",
+        "caption": "The rain there grows stronger. Pollen in the mud of an old lake gives it away.",
+        "source": "src-pnas-monsoon",
+        "consequence": true
+      },
+      {
+        "span": "-14000000",
+        "action": "sites.show { at: [34.0, 44.0], labels: ['The last strait closes'], alt: 1.2 }",
+        "caption": "In the west the last strait between the Mediterranean and the Indian Ocean closes.",
+        "source": "src-eos",
+        "consequence": true
+      },
+      {
+        "span": "-13000000",
+        "action": "route.draw { points: [0.0, 48.0, 10.0, 54.0, 16.0, 66.0, 19.0, 73.0], labels: ['Equator', 'Somalia', 'Arabian Sea', 'India'], alt: 1.1 }",
+        "caption": "Now a strong summer wind blows past Somalia and carries wet air to India.",
+        "source": "src-eos",
+        "consequence": true
+      },
+      {
+        "span": "2008",
+        "action": "sites.show { at: [19.08, 72.88, 22.57, 88.36, 13.76, 100.5, 31.23, 121.47], labels: ['Mumbai', 'Kolkata', 'Bangkok', 'Shanghai'], alt: 1.2 }",
+        "caption": "After good rain India brings in a record harvest. Nearly half of humanity lives with this wind.",
+        "source": "src-amnh",
+        "consequence": true,
+        "media": 0
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "India after a good monsoon: dark green marks plants growing more densely than usual, April 2008",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/8000/8717/indiandvia_spt_2008101_lrg.jpg",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/monsoon-spurs-indian-green-up-8717/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA Earth Observatory, Jesse Allen, with data from the USDA Foreign Agricultural Service and NASA GIMMS",
+      "verified": true
+    }
+  ],
+  "card": "In June hundreds of millions of people look at the sky. If the clouds come, there is rice. If they come late, there is hunger. The machine that brings the rain was built when a continent pushed up a mountain.",
+  "what": "In winter dry wind blows from the land to the sea. In summer it turns and carries wet air inland. In the regions of the monsoon 80 to 85 percent of the year's rain falls in those few months.\n\nIt was not always like this. At first there was only a weak pattern, mostly in the east of Asia. Then the Tibetan Plateau rose. By one new calculation it passed a height of about 3.5 kilometres between 38 and 27 million years ago, and the belt of rain moved north.\n\nIn the middle of Tibet, mud and pollen from an old lake show what happened. About 27 million years ago the summer rain from the south had arrived. From 25.8 million years ago it grew stronger. The yearly rainfall rose from about 400 to 850 millimetres to 800 to 1,000.\n\nAfter that the monsoon went up and down. It weakened until about 20.6 million years ago and then gained strength. In the Indian Ocean the strong winds of today came later, from about 13 million years ago.",
+  "how": "Land heats up faster than water. In summer the air over Asia grows warm and rises. Wet air flows in from the sea to take its place. As it rises it cools, and the water falls as rain.\n\nThe mountains make all this stronger. The Himalaya keeps cold, dry air from the north away. The high plateau behind it heats the air far above the plains. Wet wind hits the slopes, has to climb and rains out.\n\nBut mountains are not the only cause. The shape of the seas counts as well. About 14 million years ago the last gap between the Mediterranean and the Indian Ocean closed. This helped to form a strong wind along the coast of Somalia, which carries wet air to India. The growing ice of Antarctica may have sharpened the winds too.\n\nThe orbit of the Earth also has a say. When it brings more summer sun to the north, the monsoon grows stronger. The lake mud in Tibet shows this beat clearly.",
+  "why_it_matters": "Rice fields, forests and great rivers from India to Japan live on this rain. According to one university study, the monsoon supports nearly half of the people in the world. Farming, festivals and trade followed it. For centuries sailors crossed the Indian Ocean with one wind and came home with the other.\n\nThe rain can also fail. In India a weak summer dries out the fields, as in 2002. A strong one brings rich harvests, as in 2008, but also floods.\n\nThe old layers of mud help us to look ahead. The air is growing warmer, and warm air carries more water. Researchers therefore want to know how the monsoon behaved in earlier warm times.\n\nWhat if Tibet had stayed flat? The summer rain would probably be weaker and would stay nearer to the coast. Northern India would perhaps look like Arabia. Great empires on the Ganges and the Yangtze would hardly have been possible, and the most densely settled part of the Earth would lie somewhere else.",
+  "who": [
+    {
+      "name": "Peter Clift",
+      "role": "geologist who reads the history of the monsoon from the mud of the Indian Ocean",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A farmer in Maharashtra",
+      "account": "My grandfather watched the ants, I watch the weather app. In June we both only wait.",
+      "sources": [
+        "src-amnh"
+      ]
+    },
+    {
+      "holder": "A climate modeller",
+      "account": "In the computer I can take Tibet away. Then the rain stays by the sea.",
+      "sources": [
+        "src-mon"
+      ]
+    },
+    {
+      "holder": "A geologist with a drill core",
+      "account": "The mud tells a longer story. The rain grew, faded and came back, more than once.",
+      "sources": [
+        "src-sciadv-monsoon"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "shr",
+      "label": "Share of the year’s rain that falls in summer",
+      "low": 80,
+      "high": 85,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-eos",
+      "note": "In the regions of the monsoon."
+    },
+    {
+      "field": "bef",
+      "label": "Yearly rain in central Tibet before the change",
+      "low": 400,
+      "high": 850,
+      "unit": "millimetres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-pnas-monsoon",
+      "note": "Worked out from pollen."
+    },
+    {
+      "field": "aft",
+      "label": "Yearly rain in central Tibet after the change",
+      "low": 800,
+      "high": 1000,
+      "unit": "millimetres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-pnas-monsoon",
+      "note": "From about 25.8 million years ago."
+    },
+    {
+      "field": "hei",
+      "label": "Height of the Tibetan Plateau when the rain moved north",
+      "low": 3500,
+      "high": 3500,
+      "unit": "metres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-mon",
+      "note": "Between 38 and 27 million years ago, by one model study."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "South Asian monsoon",
+      "language": "en",
+      "period": "Scientific name"
+    },
+    {
+      "name": "East Asian summer monsoon",
+      "language": "en",
+      "period": "Scientific name"
+    }
+  ],
+  "layers": [
+    "climate",
+    "earth"
+  ]
 }

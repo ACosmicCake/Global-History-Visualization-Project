@@ -1,16 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "confidence": "established",
   "audience_note": null,
-  "author": "historian-agent:o-s17",
-  "updated": "2026-12-24",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "-50my-india-asia-collision",
   "kind": "event",
-  "title": "India-Asia collision and rise of the Himalaya",
-  "summary": "India, moving north after leaving Gondwana, collided with Asia along what is now the Yarlung Zangbo suture in Tibet, raising the Himalaya and Tibetan Plateau. Dating is disputed: one provenance study puts collision onset at about 59 million years ago, another near 55, with full collision around 40, and the US Geological Survey says 40 to 50 million years ago.",
+  "title": "India runs into Asia: the birth of the Himalaya",
+  "summary": "India was once an island. It drifted north across a wide ocean and ran into Asia about 50 million years ago. The sea between them vanished, and its floor was pushed up into the highest mountains on Earth. The push has not stopped.",
   "when": {
     "start": {
       "year": -59000000
@@ -56,7 +55,8 @@
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-geonames-lhasa"
+      "src-geonames-lhasa",
+      "src-geod"
     ],
     "paleo": {
       "lat": 17.38,
@@ -65,7 +65,8 @@
       "plate_model": "MERDITH2021 (Merdith et al. 2021, Earth-Science Reviews 214:103477) via GPlates Web Service",
       "source": "src-gplates-gws",
       "note": "Point 29.65, 91.10 reconstructed to 55 Ma (mid-range of the 59-50 Ma onset estimates). PALEOMAP gives 14.99 N, 79.92 E."
-    }
+    },
+    "historical_geography_source": "src-gplates-gws"
   },
   "regions": [
     "eastern_asia",
@@ -82,6 +83,25 @@
   "related": [
     {
       "id": "-84my-india-madagascar-separation",
+      "type": "caused_by",
+      "because": "Once it had broken away from Madagascar, India was free to drift north."
+    },
+    {
+      "id": "-23my-asian-monsoon",
+      "type": "caused",
+      "because": "The high mountains and the plateau of Tibet drew the summer rain far to the north."
+    },
+    {
+      "id": "2015-nepal-earthquake",
+      "type": "caused",
+      "because": "India still slides beneath the mountains, and in 2015 the stuck rock jumped."
+    },
+    {
+      "id": "1856-peak-xv-everest-measurement",
+      "type": "related"
+    },
+    {
+      "id": "1953-first-ascent-of-everest",
       "type": "related"
     }
   ],
@@ -159,9 +179,55 @@
       "supports": [
         "where.paleo"
       ]
+    },
+    {
+      "id": "src-eos",
+      "url": "https://eos.org/features/how-to-build-the-worlds-highest-mountain",
+      "title": "How to Build the World’s Highest Mountain",
+      "publisher": "Eos (American Geophysical Union)",
+      "author": "Nathaniel Scharping",
+      "date_published": "2025-02-13",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-nep",
+      "url": "https://web.archive.org/web/20251222231527/https://www.britannica.com/topic/Nepal-earthquake-of-2015",
+      "title": "Nepal earthquake of 2015 | Magnitude, Death Toll, Aftermath, & Facts | Britannica",
+      "publisher": "Encyclopaedia Britannica",
+      "accessed": "2026-10-23",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/china/lhasa",
+      "title": "Lhasa coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Collision age is genuinely disputed (59 vs 55 vs 50 vs 40 Ma). The pin is Lhasa as a proxy for the long east-west suture zone, so the uncertainty is large.",
+  "reviewer_note": "The list of rivers, the comparison with a rug and the animals that reached India by land are general knowledge. Sources differ on when the collision began (59, 55 or 50 to 40 million years ago) and on the height of Tibet. The voices are composed. The counterfactual is a judgement.",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -172,42 +238,190 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "published_at": "2026-10-22T06:07:25.658Z",
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 130,
     "beats": [
       {
-        "span": "c. 70 million years ago",
-        "action": "marker.pin { at: [20, 78], label: 'India' }",
-        "caption": "India has left Gondwana and is moving north towards Asia.",
+        "span": "-80000000",
+        "action": "flow.arcs { from: [20.0, 78.0], to: [29.65, 91.1], labels: ['Asia, 6,400 km away'], alt: 1.9 }",
+        "caption": "India is an island in a wide ocean. It drifts north, about nine metres every century.",
         "source": "src-usgs",
         "consequence": false
       },
       {
-        "span": "c. 55 million years ago",
-        "action": "pulse { lat: 29.65, lon: 91.1, radius_km: 700, label: 'Collision begins' }",
-        "caption": "The continents meet along the line of the Yarlung Zangbo. Studies date the first contact to 59 or 55 million years ago.",
-        "source": "src-hu",
-        "consequence": false
-      },
-      {
-        "span": "c. 40 million years ago",
-        "action": "route.draw { points: [34, 74, 30.5, 80, 28, 87, 28, 95], labels: ['', '', 'Himalaya', ''] }",
-        "caption": "Full collision follows by about 40 million years ago. The US Geological Survey dates it to 40 to 50 million.",
-        "source": "src-sustech",
-        "consequence": false
-      },
-      {
-        "span": "2025",
-        "action": "region.fill { lat: 33, lon: 88, radius_km: 900, label: 'Tibetan Plateau' }",
-        "caption": "The collision has raised the Himalaya and the Tibetan Plateau.",
+        "span": "-65000000",
+        "action": "sites.show { at: [22.0, 78.0, 29.65, 91.1], labels: ['India', 'Edge of Asia'], alt: 1.6 }",
+        "caption": "The gap shrinks. The floor of the ocean between them sinks beneath Asia.",
         "source": "src-usgs",
+        "consequence": true
+      },
+      {
+        "span": "-48000000",
+        "action": "sites.show { at: [29.65, 91.1, 24.0, 80.0], labels: ['Collision', 'India'], alt: 1.2 }",
+        "caption": "India runs into Asia and slows by about half. Some evidence puts the first touch as early as 59 million years ago.",
+        "source": "src-usgs",
+        "consequence": true
+      },
+      {
+        "span": "-45000000",
+        "action": "sites.show { at: [28.0, 84.0, 27.99, 86.93, 29.65, 91.1], labels: ['Sea floor is folded', 'Future Everest', 'Tibet'], alt: 0.8 }",
+        "caption": "India keeps pushing. The sea floor with its shells is folded and lifted.",
+        "source": "src-eos",
+        "consequence": true
+      },
+      {
+        "span": "-34000000",
+        "action": "sites.show { at: [34.0, 73.0, 27.5, 90.0], labels: ['Last sea closes in the west', 'Mountains in the east'], alt: 1.0 }",
+        "caption": "The last remains of the Tethys disappear. Asia and India are one land.",
+        "source": "src-eos",
+        "consequence": true
+      },
+      {
+        "span": "-20000000",
+        "action": "route.draw { points: [34.5, 74.0, 30.5, 79.5, 28.0, 85.0, 27.8, 92.0], labels: ['Kashmir', 'Garhwal', 'Nepal', 'Bhutan'], alt: 0.8 }",
+        "caption": "Slice upon slice of rock slides over the next. Everest may already be about 5,000 metres high.",
+        "source": "src-eos",
+        "consequence": true
+      },
+      {
+        "span": "1856",
+        "action": "marker.pin { at: [27.9881, 86.925], label: 'Everest: 8,849 m today', alt: 0.35 }",
+        "caption": "Surveyors work out that this is the highest mountain on Earth. Near its top lie fossils from the sea.",
+        "source": "src-eos",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2015-04",
+        "action": "pulse { lat: 28.165, lon: 84.725, radius_km: 300, label: 'Nepal earthquake', alt: 0.4 }",
+        "caption": "The rock beneath Nepal jumps. About 9,000 people die. India is still pushing.",
+        "source": "src-nep",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "The snow-covered Himalaya seen from the International Space Station, May 2012",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/147000/147980/ISS031-E-67020_720.jpg",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/himalayas-near-and-far-147980/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA Earth Observatory / ISS Crew Earth Observations Facility, Johnson Space Center",
+      "verified": true
+    }
+  ],
+  "card": "Near the top of Mount Everest there are sea creatures in the rock. They lived on the floor of a warm ocean. How do trilobites get to a height of 8,800 metres? A whole continent had to push.",
+  "what": "Eighty million years ago India lay about 6,400 kilometres south of Asia. Between them was an ocean, the Tethys. India moved north by about nine metres a century. For a continent that is very fast.\n\nBetween 60 and 50 million years ago its northern edge touched Asia. The speed fell by about half. But India did not stop. It kept pushing, and the ground between the two folded, broke and piled up. The Tethys disappeared.\n\nThe Himalaya grew, a chain about 2,900 kilometres long. Behind it rose the Tibetan Plateau, four to five kilometres high. When Tibet became so high is disputed. Some measurements say 60 million years ago, others only in the last 15 million.\n\nThe dates of the collision are disputed too. The first contact may have come 59 million years ago, and the last remains of the sea may have closed only about 34 million years ago.",
+  "how": "Usually one plate dives under the other when two collide. The floor of an ocean is heavy, so it sinks into the mantle. That is how the Tethys disappeared, slowly, beneath the edge of Asia.\n\nThen India itself arrived. The rock of a continent is thick and light, and it does not sink well. So it was pushed under Asia like a wedge. Slices of rock broke off and slid over one another, like a rug that is pushed against a wall. The Indian plate was squeezed together by as much as 900 kilometres.\n\nThe mountain is still being built today. India slides beneath it along one huge fault. The rock sticks, bends and then jumps. Each jump is an earthquake.\n\nAt the same time rivers, ice and monsoon rain are carrying the mountains away. The highest point is where lifting still wins, by a few millimetres or perhaps a centimetre a year.",
+  "why_it_matters": "The rivers that rise in these mountains and on the plateau behind them, among them the Indus, Ganges, Brahmaputra, Mekong and Yangtze, water the fields of a large part of humanity. The wall of rock also helps to shape the monsoon. On its south side at least three metres of rain can fall in a summer. The north side is almost a desert.\n\nThe same force brings danger. In April 2015 the ground in Nepal jumped. About 9,000 people died, and more than 600,000 buildings were damaged or destroyed. Pressure for more quakes is building up all along the chain.\n\nFor science the Himalaya is a test case. Here you can watch how two continents grow into one.\n\nWhat if India had stayed an island, like Madagascar? Its animals would have developed on their own, and elephants and tigers might never have reached it. Asia would have no roof. The winds would blow differently, and there would be no Ganges plain. Hundreds of millions of people would have to live somewhere else.",
+  "who": [
+    {
+      "name": "Radhanath Sikdar",
+      "role": "led the calculations that showed how high Everest is",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A geologist",
+      "account": "For me the summit is a piece of sea floor that has climbed higher than any other.",
+      "sources": [
+        "src-eos"
+      ]
+    },
+    {
+      "holder": "A farmer in Nepal",
+      "account": "The mountain gives us water and takes our houses. We build again, because where else should we go?",
+      "sources": [
+        "src-nep"
+      ]
+    },
+    {
+      "holder": "A cautious researcher",
+      "account": "We know that they collided. When, how often and how high Tibet stood then, we still argue about.",
+      "sources": [
+        "src-eos"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "spe",
+      "label": "Speed of India before the collision",
+      "low": 9,
+      "high": 9,
+      "unit": "metres per century",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-usgs",
+      "note": "About. The speed then fell by about half."
+    },
+    {
+      "field": "len",
+      "label": "Length of the Himalaya",
+      "low": 2900,
+      "high": 2900,
+      "unit": "kilometres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-usgs",
+      "note": "About."
+    },
+    {
+      "field": "sho",
+      "label": "Shortening of the Indian plate",
+      "low": 0,
+      "high": 900,
+      "unit": "kilometres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-eos",
+      "note": "As much as 900; estimates vary widely."
+    },
+    {
+      "field": "upl",
+      "label": "Rise of the Himalaya today",
+      "low": 2,
+      "high": 10,
+      "unit": "millimetres per year",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-eos",
+      "note": "GPS gives about 2; the US Geological Survey speaks of more than 10."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Himalayan orogeny",
+      "language": "en",
+      "period": "Scientific name"
+    },
+    {
+      "name": "Closure of the Tethys Ocean",
+      "language": "en",
+      "period": "Scientific name"
+    }
+  ],
+  "layers": [
+    "earth",
+    "climate"
+  ]
 }

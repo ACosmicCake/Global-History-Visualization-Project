@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 4,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s28",
-  "updated": "2026-12-24",
+  "record_version": 6,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "-34my-eocene-oligocene-glaciation",
   "kind": "event",
-  "title": "Eocene–Oligocene glaciation",
-  "summary": "Around 34 million years ago global cooling lasting about 790,000 years shifted Earth from a largely ice-free greenhouse climate to an icehouse, with the first major glaciation of Antarctica. Sediments in Prydz Bay record glaciers advancing into the bay from 34.4 million years ago. A decline in atmospheric carbon dioxide is one of the two leading explanations.",
+  "title": "Antarctica freezes over",
+  "summary": "Antarctica was once covered with forests. About 34 million years ago ice grew on its mountains, and within less than a million years it covered the east of the continent. The sea fell by about 70 metres, and a warm world turned cold.",
   "when": {
     "start": {
       "year": -34000000
@@ -49,7 +48,8 @@
     },
     "uncertainty_km": 400,
     "coordinate_sources": [
-      "src-wd-prydz"
+      "src-wd-prydz",
+      "src-gplates-gws"
     ],
     "paleo": {
       "lat": -69.47,
@@ -58,7 +58,8 @@
       "plate_model": "MERDITH2021 (Merdith et al. 2021, Earth-Science Reviews 214:103477) via GPlates Web Service",
       "source": "src-gplates-gws",
       "note": "Prydz Bay reference site (lat -69, lon 75) reconstructed to 34 Ma."
-    }
+    },
+    "historical_geography_source": "src-gplates-gws"
   },
   "regions": [
     "antarctica"
@@ -130,9 +131,75 @@
       "supports": [
         "where.paleo"
       ]
+    },
+    {
+      "id": "src-hei",
+      "url": "https://uni-heidelberg.de/en/newsroom/new-insights-into-the-formation-of-the-antarctic-ice-sheet",
+      "title": "New Insights Into the Formation of the Antarctic Ice Sheet",
+      "publisher": "Heidelberg University",
+      "author": null,
+      "date_published": "2024-08-05",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-kid",
+      "url": "https://kids.frontiersin.org/articles/10.3389/frym.2023.1031609",
+      "title": "Ancient Antarctica: A Journey From Forests to Ice",
+      "publisher": "Frontiers for Young Minds",
+      "author": "Bella Duncan, Simone Giovanardi and Nicholas R. Golledge",
+      "date_published": "2023-10-19",
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-mis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10409788/",
+      "title": "Multi-proxy evidence for sea level fall at the onset of the Eocene-Oligocene transition",
+      "publisher": "Nature Communications (via PubMed Central)",
+      "author": "Marcelo A. De Lira Mota et al.",
+      "date_published": "2023-08-08",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-nasa",
+      "url": "https://science.nasa.gov/earth/earth-observatory/amery-ice-shelf-77132",
+      "title": "Amery Ice Shelf",
+      "publisher": "NASA",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Start/end follow the Hutchinson abstract (34 Ma plus 790 kyr); other records give 33.9 or 33.7 Ma for the main step. Prydz Bay is the Passchier study region and a reference site for the paleo position, not a single drill hole. where.paleo is not filled: GPlates was down (503).",
+  "reviewer_note": "The share of fresh water held in the ice, the almost 60 metres of sea level, how ice reflects light and the spread of grasslands are general knowledge. How much the opening straits mattered is debated. The voices are composed. The counterfactual is a judgement.",
   "published_at": "2026-10-22T08:21:20.470Z",
   "changelog": [
     {
@@ -154,41 +221,219 @@
       "date": "2026-12-24",
       "version": 4,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 6,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 130,
     "beats": [
       {
-        "span": "c. 35 million years ago",
-        "action": "pulse { lat: -80, lon: 60, radius_km: 1500, label: 'Largely free of ice' }",
-        "caption": "Earth is a greenhouse world, and Antarctica is largely free of ice.",
-        "source": "src-hutchinson",
+        "span": "-50000000",
+        "action": "sites.show { at: [-75.0, 0.0, -70.0, 120.0, -75.0, -110.0], labels: ['Forests', 'Rivers', 'Forests'], alt: 1.7 }",
+        "caption": "Hardly any ice lies at the South Pole. Forests grow on Antarctica.",
+        "source": "src-kid",
         "consequence": false
       },
       {
-        "span": "c. 34.4 million years ago",
-        "action": "marker.pin { at: [-69, 75], label: 'Prydz Bay' }",
-        "caption": "Sediments in Prydz Bay record glaciers advancing into the bay from 34.4 million years ago.",
-        "source": "src-passchier",
-        "consequence": false
+        "span": "-34400000",
+        "action": "route.draw { points: [-80.5, 76.0, -74.0, 69.0, -69.0, 75.0], labels: ['Gamburtsev Mountains', 'Lambert valley', 'Prydz Bay'], alt: 0.9 }",
+        "caption": "On high mountains in the east the snow no longer melts. Glaciers creep down a valley to the sea.",
+        "source": "src-mis",
+        "consequence": true
       },
       {
-        "span": "c. 34 million years ago",
-        "action": "region.fill { lat: -82, lon: 70, radius_km: 1500, label: 'Antarctic ice sheet' }",
-        "caption": "Over about 790,000 years the planet cools and Antarctica has its first great glaciation.",
-        "source": "src-hutchinson",
-        "consequence": false
+        "span": "-34000000",
+        "action": "sites.show { at: [-72.0, 165.0], labels: ['Transantarctic Mountains'], alt: 1.1 }",
+        "caption": "Wet sea air meets rising mountains near the coast, and there too ice caps grow.",
+        "source": "src-hei",
+        "consequence": true
       },
       {
-        "span": "c. 33 million years ago",
-        "action": "pulse { lat: -82, lon: 70, radius_km: 2600, label: 'Icehouse Earth' }",
-        "caption": "Earth has become an icehouse. Falling carbon dioxide is one of the two leading explanations.",
+        "span": "-33700000",
+        "action": "flow.arcs { from: [-80.5, 76.0], to: [-70.0, 110.0, -72.0, 30.0, -72.0, 160.0], labels: ['East coast', 'Queen Maud Land', 'Victoria Land'], alt: 1.5 }",
+        "caption": "The ice spreads quickly over the whole east. It now covers almost as much as it does today.",
+        "source": "src-mis",
+        "consequence": true
+      },
+      {
+        "span": "-33600000",
+        "action": "sites.show { at: [32.3, -88.9, 30.0, 32.0, 23.0, 90.0], labels: ['Mississippi: sea retreats', 'Nile coast', 'Bengal coast'], alt: 2.1 }",
+        "caption": "So much water is frozen that the sea falls by about 70 metres. All over the world coasts move outward.",
+        "source": "src-mis",
+        "consequence": true
+      },
+      {
+        "span": "-33500000",
+        "action": "sites.show { at: [-48.0, 148.0], labels: ['Strait south of Australia deepens'], alt: 1.4 }",
+        "caption": "South of Australia the strait grows deep. A cold current will later circle the continent.",
         "source": "src-hutchinson",
         "consequence": true
+      },
+      {
+        "span": "-26500000",
+        "action": "sites.show { at: [-76.0, -105.0], labels: ['West Antarctica'], alt: 1.4 }",
+        "caption": "In the west there were still dense forests. Only now does ice take hold there too.",
+        "source": "src-hei",
+        "consequence": true
+      },
+      {
+        "span": "2012-01",
+        "action": "marker.pin { at: [-69.0, 75.0], label: 'Prydz Bay', alt: 0.7 }",
+        "caption": "Where the first glaciers met the sea, ice still flows out. It drains about a sixth of the East Antarctic ice.",
+        "source": "src-nasa",
+        "consequence": true,
+        "media": 0
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "The edge of the Amery Ice Shelf in Prydz Bay, where glaciers first reached the sea, seen in January 2012",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/77000/77132/amery_ali_2012027.jpg",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/amery-ice-shelf-77132",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA Earth Observatory, Jesse Allen and Robert Simmon, using EO-1 ALI data",
+      "verified": true
+    }
+  ],
+  "card": "Under four kilometres of ice lies a landscape with valleys and rivers. Trees once grew there. Then the snow of one summer did not melt. It was the beginning of a winter that has lasted 34 million years.",
+  "what": "Fifty million years ago there was hardly any ice at the South Pole. Antarctica lay where it lies today, but forests grew on it. The air held much more carbon dioxide, and the whole Earth was warmer.\n\nThen it cooled, slowly, for millions of years. On the high Gamburtsev Mountains in the east the first glaciers formed. By about 34.4 million years ago they had reached the sea at Prydz Bay. In mud from the seabed they left ground-up stone.\n\nThe great step came about 33.7 million years ago. Ice spread over the east of the continent, almost as far as today. So much water lay frozen on land that the sea fell by about 70 metres.\n\nThe west held out longer. Pollen from the seabed shows dense forests there. Ice did not form in West Antarctica until at least seven million years later.\n\nThe whole Earth grew cooler by one to five degrees. The forests of Antarctica gave way to a bare tundra.",
+  "how": "The main cause was probably the air. Carbon dioxide had been falling for a long time. During the change it fell by about 40 percent, by one estimate. Less of this gas means that less heat is held back.\n\nAt some point the summers became too cold to melt the snow of winter. Then the ice helped itself. It is white and throws sunlight back into space, so the ground grows even colder. A growing ice sheet also rises into colder air. In this way a slow cooling became a fast step.\n\nFor a long time researchers had another main suspect: the sea. Australia and South America broke away from Antarctica. A cold current could then circle the continent and shut out the warmth. But the straits opened at different times. Deep water flowed south of Australia about 33.5 million years ago, and past South America perhaps only 22 million years ago. That does not fit well.\n\nToday many think the current helped, but the falling gas decided the matter.",
+  "why_it_matters": "Since then the Earth has had an ice cap at the South Pole. It cools the whole planet, drives cold water into the deep sea and holds back most of the fresh water in the world. Without it the sea would stand almost 60 metres higher, and London, Shanghai and New York would be flooded.\n\nThe change also shows how climate can tip. For a long time little happens, and then a great deal happens in a short time. The way back is harder: an ice sheet that is already there protects itself with its own cold. But that protection has a limit. Humans are now raising the carbon dioxide in the air again, and parts of West Antarctica are already losing ice.\n\nWhat if the gas had not fallen? Then Antarctica might still be a green land with rivers and forests. The coasts of all the continents would run farther inland. The cool, dry grasslands in which our ancestors later learned to walk might never have spread.",
+  "who": [
+    {
+      "name": "Marcelo De Lira Mota",
+      "role": "showed from mud in Mississippi that the sea fell as the ice began to grow",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Bella Duncan",
+      "role": "studies the lost forests of Antarctica",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "related": [
+    {
+      "id": "-2580ka-onset-of-northern-hemisphere-glaciation",
+      "type": "caused",
+      "because": "The Earth had begun to cool, and much later ice grew in the north as well."
+    },
+    {
+      "id": "-23my-asian-monsoon",
+      "type": "related"
+    },
+    {
+      "id": "-56my-paleocene-eocene-thermal-maximum",
+      "type": "related"
+    },
+    {
+      "id": "1850-human-caused-climate-change",
+      "type": "related"
+    },
+    {
+      "id": "-2500000-pleistocene-glacial-cycles",
+      "type": "related"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A researcher with a drill core",
+      "account": "In my hand I hold pollen of a forest. It comes from the seabed off the coldest continent on Earth.",
+      "sources": [
+        "src-hei"
+      ]
+    },
+    {
+      "holder": "Supporters of the ocean currents",
+      "account": "A ring of cold water around the continent must have mattered. Look at the map.",
+      "sources": [
+        "src-kid"
+      ]
+    },
+    {
+      "holder": "Supporters of the air",
+      "account": "The straits opened too early or too late. The carbon dioxide fell at the right moment.",
+      "sources": [
+        "src-hutchinson"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "sea",
+      "label": "Fall of the sea level",
+      "low": 70,
+      "high": 70,
+      "unit": "metres",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-mis",
+      "note": "About, across the whole change."
+    },
+    {
+      "field": "coo",
+      "label": "Cooling",
+      "low": 1,
+      "high": 5,
+      "unit": "°C",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-hutchinson",
+      "note": "Differs by region."
+    },
+    {
+      "field": "co2",
+      "label": "Fall in carbon dioxide",
+      "low": 40,
+      "high": 40,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-hutchinson",
+      "note": "By one estimate."
+    },
+    {
+      "field": "wes",
+      "label": "Delay until ice formed in West Antarctica",
+      "low": 7000000,
+      "high": 7000000,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-hei",
+      "note": "At least."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Eocene–Oligocene transition",
+      "language": "en",
+      "period": "Scientific name"
+    },
+    {
+      "name": "Oi-1 glaciation",
+      "language": "en",
+      "period": "Scientific name"
+    }
+  ],
+  "layers": [
+    "climate",
+    "earth",
+    "life"
+  ]
 }
