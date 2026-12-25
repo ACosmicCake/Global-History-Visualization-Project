@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "needs_review",
   "id": "1945-07-16-trinity-test",
   "kind": "event",
   "title": "Trinity nuclear test",
-  "summary": "In the early morning of 16 July 1945 a plutonium implosion device nicknamed the Gadget, raised on a 100-foot tower, was detonated on the Alamogordo Bombing Range in New Mexico's Jornada del Muerto, in the world's first nuclear explosion; yield is given as 15 to 20 kilotons. The Tularosa Basin Downwinders say fallout harmed nearby residents, and little was done to assess their health.",
+  "summary": "On 16 July 1945 the United States exploded the first atomic bomb, on a steel tower in the New Mexico desert. It proved the plutonium design used on Nagasaki weeks later, and it dropped radioactive fallout on people living nearby.",
   "when": {
     "start": {
       "year": 1945,
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 1,
     "coordinate_sources": [
-      "src-wd-trin"
-    ]
+      "src-wd-trin",
+      "src-dose"
+    ],
+    "historical_geography_source": "src-dose"
   },
   "regions": [
     "northern_america"
@@ -65,7 +66,7 @@
     "justification": "First detonation of a nuclear weapon."
   },
   "confidence": "established",
-  "audience_note": "Includes the claim that nearby residents were exposed to fallout without health assessment; sources describe cancers and deaths reported by downwinders.",
+  "audience_note": "Discusses harm from radioactive fallout, including cancers and deaths reported by residents, and the atomic bombings of two cities.",
   "related": [
     {
       "id": "1942-manhattan-project",
@@ -82,6 +83,15 @@
     {
       "id": "1945-08-09-nagasaki-bombing",
       "type": "related"
+    },
+    {
+      "id": "1938-discovery-of-nuclear-fission",
+      "type": "caused_by",
+      "because": "The bomb drew its energy from splitting heavy atoms, the process called fission."
+    },
+    {
+      "id": "1963-partial-nuclear-test-ban-treaty",
+      "type": "related"
     }
   ],
   "sources": [
@@ -92,14 +102,15 @@
       "publisher": "U.S. Department of Energy",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "government",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
         "where",
-        "summary"
+        "what",
+        "numbers",
+        "animation"
       ]
     },
     {
@@ -109,13 +120,16 @@
       "publisher": "Atomic Heritage Foundation (National Museum of Nuclear Science & History)",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "museum",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "numbers",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -132,11 +146,154 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osti",
+      "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity.htm",
+      "title": "Manhattan Project: The Trinity Test, July 16, 1945",
+      "publisher": "U.S. Department of Energy, Office of History (OSTI)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-safety",
+      "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity_safety.htm",
+      "title": "Manhattan Project: Safety and the Trinity Test, July 1945",
+      "publisher": "U.S. Department of Energy, Office of History (OSTI)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-potsdam",
+      "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/potsdam_decision.htm",
+      "title": "Manhattan Project: Potsdam and the Final Decision to Bomb, July 1945",
+      "publisher": "U.S. Department of Energy, Office of History (OSTI)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-evals",
+      "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/trinity_evaluations.htm",
+      "title": "Manhattan Project: Evaluations of Trinity, July 1945",
+      "publisher": "U.S. Department of Energy, Office of History (OSTI)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hiro",
+      "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/hiroshima.htm",
+      "title": "Manhattan Project: The Atomic Bombing of Hiroshima",
+      "publisher": "U.S. Department of Energy, Office of History (OSTI)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-naga",
+      "url": "https://www.osti.gov/opennet/manhattan-project-history/Events/1945/nagasaki.htm",
+      "title": "Manhattan Project: The Atomic Bombing of Nagasaki",
+      "publisher": "U.S. Department of Energy, Office of History (OSTI)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dose",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7497485/",
+      "title": "Estimated Radiation Doses Received by New Mexico Residents from the 1945 Trinity Nuclear Test",
+      "publisher": "Health Physics (via PubMed Central)",
+      "author": "Steven L. Simon and colleagues",
+      "date_published": "2020",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "where",
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-risk",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7497483/",
+      "title": "Projected Cancer Risks to Residents of New Mexico from Exposure to Trinity Radioactive Fallout",
+      "publisher": "Health Physics (via PubMed Central)",
+      "author": "Elizabeth K. Cahoon and colleagues",
+      "date_published": "2020",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-reca",
+      "url": "https://www.justice.gov/civil/reca",
+      "title": "Radiation Exposure Compensation Act",
+      "publisher": "U.S. Department of Justice",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Sources differ on the time (5:29:45 versus 5:30) and give 18.6 kt (DOE) versus 15-20 kt (AHF); the summary gives only the range. The downwinder harm is the group's claim, reported as such.",
+  "reviewer_note": "Yield figures differ (15 to 21 kilotons). The cancer estimate is a model with wide uncertainty; downwinder harm is reported as the group's claim.",
   "author": "historian-agent:o-s38",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "published_at": "2026-10-22T09:44:08.413Z",
   "changelog": [
     {
@@ -153,41 +310,245 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Expanded to a full entry"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 165,
     "beats": [
       {
+        "span": "1945-05-07",
+        "action": "marker.pin { at: [33.6767, -106.4756], label: 'Trinity site' }",
+        "caption": "In a remote part of the Alamogordo range, crews explode a large amount of ordinary explosive to test their instruments.",
+        "source": "src-osti",
+        "consequence": false
+      },
+      {
+        "span": "1945-07-12",
+        "action": "route.draw { points: [35.881, -106.298, 33.6767, -106.4756], labels: [Los Alamos, Trinity], alt: 0.3 }",
+        "caption": "An army sedan carries the plutonium core from Los Alamos, 210 miles away, to the test area.",
+        "source": "src-osti",
+        "consequence": false
+      },
+      {
+        "span": "1945-07-13",
+        "action": "marker.pin { at: [33.648, -106.475], label: 'McDonald ranch house' }",
+        "caption": "In the McDonald ranch house, the team carries out the final assembly of the bomb they call the Gadget.",
+        "source": "src-osti",
+        "consequence": false
+      },
+      {
         "span": "1945-07-15",
-        "action": "marker.pin { at: [33.676669, -106.475561], label: 'Trinity site' }",
-        "caption": "A plutonium bomb nicknamed the Gadget hangs on a tower 100 feet high in the New Mexico desert.",
-        "source": "src-doe-trin",
-        "consequence": false
+        "action": "marker.pin { at: [33.6767, -106.4756], label: 'Firing tower' }",
+        "caption": "By late afternoon the Gadget sits on top of a 100-foot tower, as rain pours down.",
+        "source": "src-osti",
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1945-07-16",
-        "action": "pulse { lat: 33.677, lon: -106.476, radius_km: 20, label: '5:30 in the morning' }",
-        "caption": "It explodes. No nuclear explosion has ever happened before.",
+        "action": "pulse { lat: 33.6767, lon: -106.4756, radius_km: 20, label: '5.30 in morning' }",
+        "caption": "At 5:30 the bomb explodes. The tower turns to vapour and the ground below to green glass.",
         "source": "src-doe-trin",
-        "consequence": false
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "1945-07-16",
-        "action": "numbers.counter { range: [15, 20], unit: kilotons, lat: 33.68, lon: -106.48 }",
-        "caption": "It has the force of 15,000 to 20,000 tons of explosive.",
-        "source": "src-ahf-trin",
-        "consequence": false
-      },
-      {
-        "span": "1945-07-17",
-        "action": "pulse { lat: 33.8, lon: -106.2, radius_km: 150, label: 'Fallout' }",
-        "caption": "People who lived nearby say that fallout harmed them. Little was done to examine their health.",
-        "source": "src-ahf-trin",
+        "action": "route.draw { points: [33.6767, -106.4756, 34.65, -105.40], labels: [Blast, Fallout cloud], alt: 0.3 }",
+        "caption": "Within an hour the cloud drifts north-northeast, dropping fallout. Several ranch families missed by an army survey are exposed.",
+        "source": "src-safety",
         "consequence": true
+      },
+      {
+        "span": "1945-07-16",
+        "action": "flow.arcs { from: [38.90, -77.04], to: [52.39, 13.06], labels: [Potsdam], alt: 1.4 }",
+        "caption": "A coded message from Washington reaches War Secretary Henry Stimson at Potsdam. He tells President Truman the test has succeeded.",
+        "source": "src-evals",
+        "consequence": false
+      },
+      {
+        "span": "1945-07-25",
+        "action": "sites.show { at: [34.385, 132.455, 33.883, 130.875, 37.916, 139.036, 32.750, 129.878], labels: [Hiroshima, Kokura, Niigata, Nagasaki], alt: 0.6 }",
+        "caption": "An order names Hiroshima, Kokura, Niigata and Nagasaki as targets for atomic attack after 3 August.",
+        "source": "src-potsdam",
+        "consequence": false
+      },
+      {
+        "span": "1945-08-06",
+        "action": "route.draw { points: [15.0, 145.63, 34.385, 132.455], labels: [Tinian, Hiroshima], alt: 1.0 }",
+        "caption": "A plane from Tinian drops a uranium bomb on Hiroshima.",
+        "source": "src-hiro",
+        "consequence": true
+      },
+      {
+        "span": "1945-08-09",
+        "action": "marker.pin { at: [32.750, 129.878], label: 'Nagasaki' }",
+        "caption": "A plutonium bomb, the same kind of design as the Gadget, explodes over Nagasaki.",
+        "source": "src-naga",
+        "consequence": true
+      },
+      {
+        "span": "2020",
+        "action": "sites.show { at: [34.64, -105.85, 34.87, -104.79, 33.75, -105.45, 35.48, -104.82, 33.99, -106.93], labels: [Torrance, Guadalupe, Lincoln, San Miguel, Socorro], alt: 0.4 }",
+        "caption": "A study estimates 290 to 1,000 extra cancers from the fallout, mostly among 1945 residents of five New Mexico counties.",
+        "source": "src-risk",
+        "consequence": true
+      },
+      {
+        "span": "2025-07-04",
+        "action": "region.fill { lat: 34.4, lon: -106.1, radius_km: 280, label: 'New Mexico' }",
+        "caption": "A United States law now offers payments to people who lived in New Mexico then and later developed certain cancers.",
+        "source": "src-reca",
+        "consequence": true
+      },
+      {
+        "span": "2026",
+        "action": "marker.pin { at: [33.6767, -106.4756], label: 'Black stone obelisk' }",
+        "caption": "Today an obelisk of black lava rock marks ground zero, on land that is part of White Sands Missile Range.",
+        "source": "src-doe-trin",
+        "consequence": false
       }
     ]
-  }
+  },
+  "card": "Before dawn one summer day in 1945, American scientists and soldiers set off the world's first atomic bomb in a New Mexico desert. It worked, and within weeks two Japanese cities had been bombed. Families living downwind got no warning, though radioactive dust fell on their land.",
+  "what": "At about 5:30 in the morning on 16 July 1945, the first nuclear explosion in history took place in the desert of New Mexico. The test was code-named Trinity. The bomb, nicknamed the Gadget, sat on top of a tower 100 feet (30.5 metres) high. Inside was a core of plutonium, a metal that can release huge energy when its atoms split. Ordinary explosives squeezed the core to set it off. This design is called implosion.\n\nThe blast turned the tower to vapour and the sand around it to green glass. Sources disagree on its strength: published figures run from 15 to 21 kilotons, where one kiloton equals the force of 1,000 tons of TNT, a common explosive.\n\nThe bomb was built by the Manhattan Project, the secret United States effort to make atomic weapons. The public was not told before the test, and nearby communities were not moved away. Radioactive fallout, meaning dust that gives off harmful radiation, drifted over farms and ranches. Officials first said that a store of explosives had blown up.\n\nPeople from the region, known as the Tularosa Basin Downwinders, say the fallout brought cancers, other illnesses and deaths. A study published in 2020 estimated that the fallout would cause some extra cancers, though the number is very uncertain.",
+  "how": "By July 1945 there was only enough weapons-grade uranium for one bomb. Its simpler design was trusted without a test, and most of that bomb had already been shipped towards the Pacific. The plutonium implosion design was new and doubtful, so scientists wanted to try it.\n\nThey chose a flat, remote part of the Alamogordo Bombing Range, 210 miles (about 340 kilometres) south of the Los Alamos laboratory. In May they rehearsed by exploding a large pile of ordinary explosive. The plutonium core travelled to the site by army car, and the Gadget was put together in a ranch house nearby. By the evening of 15 July it stood on the tower. Rain delayed the test until the sky cleared.\n\nThe planners knew fallout could be dangerous. The Army mapped people living within 40 miles (64 kilometres) and prepared to evacuate them. But the survey missed several ranch families. The bomb exploded low, which made more local fallout. Within an hour the cloud had moved towards the north-northeast, dropping radioactive material as it went.",
+  "why_it_matters": "Trinity showed that an atomic bomb using plutonium worked. News reached President Harry Truman at Potsdam, in Germany, where he was meeting other Allied leaders. After the test, he felt much less need for Soviet help against Japan. On 6 August a uranium bomb destroyed much of Hiroshima. On 9 August a plutonium bomb like the Gadget exploded over Nagasaki.\n\nThe test also left a long argument at home. For decades the people downwind were not covered by the United States law that pays some victims of nuclear weapons work and testing. A 2025 law extended that payment to people who lived in New Mexico and later developed certain cancers.\n\nWhat if the test had failed? The uranium bomb was already on its way and did not depend on it. The plutonium bombs might have been delayed or changed, and the talks at Potsdam might have gone differently. Nobody can know how the war would then have ended.",
+  "who": [
+    {
+      "name": "J. Robert Oppenheimer",
+      "role": "Director of the Los Alamos laboratory, who named the test",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Leslie Groves",
+      "role": "Army general leading the Manhattan Project",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Kenneth Bainbridge",
+      "role": "Director of the test",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Harry S. Truman",
+      "role": "United States president who received the news at Potsdam",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Tularosa Basin Downwinders",
+      "role": "Residents who say the fallout harmed them",
+      "type": "group",
+      "record_id": "org-tularosa-basin-downwinders"
+    },
+    {
+      "name": "New Mexico residents of 1945",
+      "role": "Hispanic, Native American, white and Black people whose radiation doses were later estimated",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The Army's chief medical officer for the project, 1945",
+      "account": "No house area checked had received a dangerous amount, but the dust was potentially very dangerous along a long, wide band northeast of the site, and the site was too small for a repeat.",
+      "sources": [
+        "src-safety"
+      ]
+    },
+    {
+      "holder": "Tularosa Basin Downwinders",
+      "account": "The fallout raised rates of cancer and other diseases, caused deaths, and little was done at the time to check people's health.",
+      "sources": [
+        "src-ahf-trin"
+      ]
+    },
+    {
+      "holder": "National Cancer Institute researchers, 2020",
+      "account": "The fallout has caused or will cause some hundreds of extra cancers, possibly up to about 1,000, mostly in five counties, with large uncertainty.",
+      "sources": [
+        "src-risk"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "yield",
+      "label": "Explosive force",
+      "low": 15,
+      "high": 21,
+      "unit": "kilotons of TNT",
+      "estimate": true,
+      "as_of": "16 July 1945",
+      "source": "src-osti",
+      "note": "OSTI gives 21; the Department of Energy page 18.6; the Atomic Heritage Foundation 15 to 20."
+    },
+    {
+      "field": "tower_height",
+      "label": "Height of the tower",
+      "low": 30.5,
+      "high": 30.5,
+      "unit": "metres",
+      "estimate": false,
+      "as_of": "16 July 1945",
+      "source": "src-dose",
+      "note": "100 feet."
+    },
+    {
+      "field": "excess_cancers",
+      "label": "Extra cancers from Trinity fallout in New Mexico",
+      "low": 290,
+      "high": 1000,
+      "unit": "cases",
+      "estimate": true,
+      "as_of": "published 2020",
+      "source": "src-risk",
+      "note": "90% uncertainty range; cases already occurred or projected."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Trinity fireball 0.016 seconds after the explosion",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Trinity_Test_Fireball_16ms.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Trinity_Test_Fireball_16ms.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Berlyn Brixner / Los Alamos National Laboratory",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Norris Bradbury beside the partly assembled Gadget on the tower, 15 July 1945",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/HD.4G.053_%2810540204545%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:HD.4G.053_(10540204545).jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "United States Department of Energy",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Trinity test",
+      "language": "en",
+      "transliteration": null,
+      "period": "1945–present"
+    }
+  ],
+  "layers": [
+    "wars",
+    "science"
+  ]
 }
