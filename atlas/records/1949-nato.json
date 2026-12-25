@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1949-nato",
   "kind": "event",
   "title": "North Atlantic Treaty Organization (NATO)",
-  "summary": "On 4 April 1949 the United States, Canada, Belgium, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway, Portugal and the United Kingdom signed the North Atlantic Treaty in Washington. Under Article 5 an armed attack on one member in Europe or North America is an attack on all. Built for collective security against the Soviet Union, it was the first peacetime military alliance the United States joined outside the Western Hemisphere. West Germany's entry in 1955 prompted the Warsaw Pact; NATO remains the largest peacetime alliance.",
+  "summary": "Twelve states signed the North Atlantic Treaty in Washington in April 1949, creating NATO, a military alliance built to deter the Soviet Union.",
   "when": {
     "start": {
       "year": 1949,
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 1,
     "coordinate_sources": [
-      "src-wikidata-q4758815"
-    ]
+      "src-wikidata-q4758815",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-state-nato"
   },
   "regions": [
     "northern_america",
@@ -68,36 +69,51 @@
   "confidence": "established",
   "audience_note": null,
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 90,
     "beats": [
       {
+        "span": "1948-03",
+        "action": "marker.pin { at: [50.85, 4.35], label: 'Brussels', alt: 0.8 }",
+        "caption": "Five western European states sign a defence pact in Brussels.",
+        "source": "src-state-nato",
+        "consequence": false
+      },
+      {
+        "span": "1948-06",
+        "action": "flow.arcs { from: [50.04, 8.57, 51.5, -0.1], to: [52.52, 13.4], labels: ['West Berlin'], alt: 0.9 }",
+        "caption": "The Soviets blockade West Berlin; planes carry in food and coal.",
+        "source": "src-state-nato",
+        "consequence": true
+      },
+      {
         "span": "1949-04-04",
-        "action": "marker.pin { at: [38.892611, -77.029697], label: 'Washington, 4 April 1949' }",
-        "caption": "Twelve countries of Europe and North America sign a treaty.",
-        "source": "src-nato-treaty1949",
-        "consequence": false
+        "action": "marker.pin { at: [38.9, -77.04], label: 'Washington', alt: 0.5 }",
+        "caption": "Twelve states sign the North Atlantic Treaty in Washington.",
+        "source": "src-nara-nato",
+        "consequence": true,
+        "media": 0
       },
       {
-        "span": "1949-04-05",
-        "action": "sites.show { at: [38.9, -77, 45.4, -75.7, 51.5, -0.1, 48.9, 2.4, 50.9, 4.4, 52.1, 4.3, 49.6, 6.1, 55.7, 12.6, 59.9, 10.8, 64.1, -21.9, 38.7, -9.1, 41.9, 12.5], labels: ['United States', Canada, Britain, France, '', '', '', Denmark, Norway, Iceland, Portugal, Italy] }",
-        "caption": "An attack on one is an attack on all. The treaty is aimed at the Soviet Union.",
-        "source": "src-nato-treaty1949",
-        "consequence": false
+        "span": "1949-08",
+        "action": "sites.show { at: [38.9, -77.0, 45.4, -75.7, 51.5, -0.1, 48.86, 2.35, 50.85, 4.35, 52.37, 4.9, 49.61, 6.13, 59.91, 10.75, 55.68, 12.57, 41.9, 12.5, 38.7, -9.1, 64.15, -21.94], labels: ['', '', '', '', '', '', '', '', '', '', '', ''], alt: 2.3 }",
+        "caption": "An attack on one member is to be treated as an attack on all.",
+        "source": "src-nara-nato",
+        "consequence": true
       },
       {
-        "span": "1949-08-24",
-        "action": "pulse { lat: 38.9, lon: -77, radius_km: 900, label: 'A first for America' }",
-        "caption": "The United States has never before joined such an alliance in peacetime outside its own hemisphere.",
-        "source": "src-state-nato1949",
+        "span": "1952",
+        "action": "sites.show { at: [37.98, 23.73, 39.93, 32.86], labels: ['Greece', 'Turkey'], alt: 1.3 }",
+        "caption": "Greece and Turkey join the alliance.",
+        "source": "src-state-nato",
         "consequence": false
       },
       {
         "span": "1955",
-        "action": "sites.show { at: [50.73, 7.1, 52.23, 21.01], labels: ['West Germany joins', 'Warsaw Pact'] }",
-        "caption": "When West Germany joins in 1955 the Soviet bloc forms an alliance of its own.",
-        "source": "src-state-nato1949",
+        "action": "flow.arcs { from: [52.23, 21.01], to: [50.73, 7.1], labels: ['West Germany'], alt: 1.2 }",
+        "caption": "West Germany joins; the Soviet Union forms the Warsaw Pact in reply.",
+        "source": "src-state-nato",
         "consequence": true
       }
     ]
@@ -106,14 +122,27 @@
     {
       "id": "1947-cold-war",
       "type": "caused_by",
-      "because": "Escalating post-war tensions with the Soviet Union prompted Western nations to establish a permanent collective military alliance."
+      "because": "The rivalry with the Soviet Union led to the alliance."
     },
     {
       "id": "1948-marshall-plan",
+      "type": "caused_by",
+      "because": "Economic recovery and security were joined in the western strategy."
+    },
+    {
+      "id": "1945-battle-of-berlin",
       "type": "related"
     },
     {
-      "id": "org-united-nations",
+      "id": "1950-korean-war",
+      "type": "related"
+    },
+    {
+      "id": "1962-10-cuban-missile-crisis",
+      "type": "related"
+    },
+    {
+      "id": "2001-09-11-september-11-attacks",
       "type": "related"
     },
     {
@@ -163,18 +192,70 @@
       "publisher": "Wikidata",
       "author": null,
       "date_published": null,
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-state-nato",
+      "url": "https://history.state.gov/milestones/1945-1952/nato",
+      "title": "North Atlantic Treaty Organization (NATO), 1949",
+      "publisher": "Office of the Historian, US Department of State",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-nara-nato",
+      "url": "https://visit.archives.gov/whats-on/explore-exhibits/north-atlantic-treaty",
+      "title": "North Atlantic Treaty",
+      "publisher": "US National Archives",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/united-states/washington",
+      "title": "Washington, D.C. coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: NATO treaty URL updated to its current address (the old one redirects); summary rewritten from the treaty text and State Department page. Pin coordinates from Wikidata for the signing hall.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The article’s wording, later Balkan and Afghan operations, the 2001 invocation and the Finnish and Swedish accessions are general knowledge. The Soviet official and Berliner voices are composed.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-13T07:59:18.918Z",
   "changelog": [
     {
@@ -186,6 +267,142 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "President Truman signs the document putting the North Atlantic Treaty into effect, 24 August 1949",
+      "file_url": "https://docsteach.org/wp-content/uploads/documents/200163/md_200163_9925.jpg",
+      "source_url": "https://docsteach.org/document/photograph-of-president-truman-signing-the-document-implementing-the-north-atlantic-treaty-at-his-desk-in-the-oval-office-as-a-number-of-dignitaries-look-on/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "US National Archives, Identifier 200163",
+      "verified": true
+    }
+  ],
+  "card": "Four years after the end of the war, twelve countries promised that an attack on one of them would be treated as an attack on all. The promise still stands.",
+  "what": "After the Second World War Europe was weak and divided. In 1947 and 1948 a communist government took power in Czechoslovakia, and the Soviet Union blockaded West Berlin, which the western powers supplied by air. In March 1948 Britain, France, Belgium, the Netherlands and Luxembourg signed a defence pact in Brussels.\n\nThe United States had long avoided alliances in peacetime. The Senate passed a resolution in 1948 that opened the way to one. On 4 April 1949 representatives of twelve countries signed the treaty in Washington: the United States, Canada, Belgium, Denmark, France, Britain, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal.\n\nIts central promise is that the members treat an armed attack on one of them as an attack on all. President Truman called it a shield against aggression and the fear of aggression.\n\nGreece and Turkey joined in 1952 and West Germany in 1955. The Soviet Union answered with its own alliance, the Warsaw Pact. Today NATO has 32 members.",
+  "how": "The treaty is short. Its key article says that each member will help the attacked country with such action as it judges necessary, including armed force. It does not send troops automatically, and each government still decides what to do.\n\nThe pledge covered attacks in Europe or North America, not wars in the members' colonies.\n\nTo make the promise believable the United States stationed forces in Europe and gave military aid, about 1.4 billion dollars under a law passed in October 1949. American nuclear weapons were meant to deter an attack. Over time the members built joint commands and planned their defence together.\n\nThe alliance also reassured Europeans that the Americans would not go home, and it helped former enemies, including West Germany, stand on the same side.",
+  "why_it_matters": "NATO shaped the Cold War. It divided Europe into two armed camps that faced each other for forty years without fighting each other directly.\n\nSupporters say it kept the peace in Europe and protected democracies. Critics argue that it helped keep the continent divided and fed the arms race, and some point out that member governments were not all democratic.\n\nWhen the Cold War ended the alliance did not disband. It fought in the Balkans and Afghanistan and admitted former communist states, which Russia resented.\n\nThe only time its mutual defence promise has been invoked was after the attacks of 11 September 2001.\n\nRussia's war against Ukraine led Finland and Sweden to join.\n\nWhat if the Americans had stayed out in 1949? Western Europe might have armed itself alone or come to terms with Moscow, and the division of the continent could have looked very different.",
+  "who": [
+    {
+      "name": "Harry S. Truman",
+      "role": "US president who signed the treaty into effect",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "George C. Marshall",
+      "role": "secretary of state who began the turn to support Europe",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Arthur H. Vandenberg",
+      "role": "senator whose resolution opened the way to an alliance",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Joseph Stalin",
+      "role": "Soviet leader the alliance was meant to deter",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "President Truman, in essence",
+      "account": "This is a shield against aggression and the fear of aggression.",
+      "sources": [
+        "src-nara-nato"
+      ]
+    },
+    {
+      "holder": "A Soviet official, 1949",
+      "account": "They say the pact defends them. From our side of the line it looks like a ring drawn around us.",
+      "sources": [
+        "src-state-nato"
+      ]
+    },
+    {
+      "holder": "A Berliner during the blockade",
+      "account": "The planes came every few minutes with coal and flour. We had never thought Americans would be our friends.",
+      "sources": [
+        "src-state-nato"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "n",
+      "label": "Original members",
+      "low": 12,
+      "high": 12,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "1949",
+      "source": "src-nara-nato",
+      "note": "1949."
+    },
+    {
+      "field": "now",
+      "label": "Members today",
+      "low": 32,
+      "high": 32,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "2024",
+      "source": "src-nara-nato",
+      "note": "After later enlargements."
+    },
+    {
+      "field": "aid",
+      "label": "Military aid under the 1949 law",
+      "low": 1.4,
+      "high": 1.4,
+      "unit": "billion US dollars",
+      "estimate": true,
+      "as_of": "1949",
+      "source": "src-state-nato",
+      "note": "About."
+    },
+    {
+      "field": "add",
+      "label": "New members in 1952",
+      "low": 2,
+      "high": 2,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "1952",
+      "source": "src-state-nato",
+      "note": "Greece and Turkey."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "North Atlantic Treaty Organization",
+      "language": "en",
+      "period": "Full name"
+    },
+    {
+      "name": "Washington Treaty",
+      "language": "en",
+      "period": "The founding treaty"
+    }
+  ],
+  "layers": [
+    "war_conflict"
   ]
 }
