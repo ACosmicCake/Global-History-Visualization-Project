@@ -10,6 +10,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const RECORDS = process.env.ATLAS_RECORDS ? path.resolve(process.env.ATLAS_RECORDS) : path.resolve(HERE, '..', 'atlas', 'records');
 const WIKI_LINKS = path.resolve(HERE, '..', 'atlas', 'wiki_links.json');
 const WIKI_ALIASES = path.resolve(HERE, '..', 'atlas', 'wiki_aliases.json');
+const CAUSES = path.resolve(HERE, '..', 'atlas', 'causes.json');
 
 // Only the fields the engine needs for pins; the full record is fetched on click. The summary is only the hover
 // tooltip's teaser, so it is cut to about two lines (it was most of the pin list's size).
@@ -92,11 +93,32 @@ export function searchPayload(recs = published()) {
   return recs.map(r => [r.id, (wiki[r.id] || []).join('\n'), `${r.where?.modern_name || ''} ${r.summary || ''}`]);
 }
 
+// Cause and effect. A record may say what it caused or was caused by; atlas/causes.json holds the links researched
+// afterwards, apart from the records: { cause, effect, because, source }, with a source only where the reason comes from
+// a web page rather than from the two entries' own text. Each pair is given once; the records' own links come first.
+const readCauses = () => { try { return JSON.parse(fs.readFileSync(CAUSES, 'utf8')); } catch { return []; } };
+export function causalLinks(recs = published(), extra = readCauses()) {
+  const known = new Set(recs.map(r => r.id)), out = new Map(), add = (cause, effect, because, source) => {
+    const key = `${cause}|${effect}`, had = out.get(key);
+    if (cause === effect || !known.has(cause) || !known.has(effect)) return;
+    if (!had) out.set(key, { cause, effect, ...(because ? { because } : {}), ...(source ? { source } : {}) });
+    else if (!had.because && because) had.because = because;
+  };
+  // where both entries give a reason, the one in the entry that was caused stands
+  for (const r of recs) for (const x of r.related || []) if (x.type === 'caused_by') add(x.id, r.id, x.because);
+  for (const r of recs) for (const x of r.related || []) if (x.type === 'caused' || x.type === 'consequence') add(r.id, x.id, x.because);
+  for (const c of extra) add(c.cause, c.effect, c.because, c.source);
+  return [...out.values()];
+}
+// what the viewer loads the first time someone follows a chain of causes: [cause, effect, because]
+export const causesPayload = (recs = published()) => causalLinks(recs).map(c => [c.cause, c.effect, c.because || '']);
+
 // Connections a record doesn't list itself: the other side of each link in other records (A "caused" B also shows on B
 // as "caused by" A), and other records named word for word in its summary. Worked out here, so no record file changes.
 const OPPOSITE = { caused: 'caused_by', caused_by: 'caused', part_of: 'has_part', has_part: 'part_of', related: 'related', same_place: 'same_place', same_person: 'same_person', contemporary: 'contemporary', consequence: 'caused_by' };
 const GENERIC_TITLE = /^(the )?[a-z]+( [a-z]+)?$/;   // one or two ordinary lowercase words would match too much
-export function linkIndex(recs = published()) {
+const WEAK = new Set(['related', 'contemporary', 'same_place', 'same_person']);   // a listed link that says less than "caused"
+export function linkIndex(recs = published(), causes = causalLinks(recs)) {
   const extra = new Map(), add = (id, link) => (extra.get(id) || extra.set(id, []).get(id)).push(link);
   const listed = new Map(recs.map(r => [r.id, new Set((r.related || []).map(x => x.id))]));
   const seen = new Set(), link = (from, to, type, because) => {
@@ -104,6 +126,13 @@ export function linkIndex(recs = published()) {
     if (from === to || !listed.has(from) || !listed.has(to) || listed.get(from).has(to) || seen.has(key)) return;
     seen.add(key); add(from, { id: to, type, ...(because ? { because } : {}) });
   };
+  // causes first, so a pair a record only calls "related" is shown as cause and effect (recordPayload drops the weaker link)
+  const types = new Map(recs.map(r => [r.id, new Map((r.related || []).map(x => [x.id, x.type]))])), cause = (from, to, type, { because, source }) => {
+    const has = types.get(from).get(to), key = `${from}|${to}`;
+    if ((has && !WEAK.has(has)) || seen.has(key)) return;
+    seen.add(key); add(from, { id: to, type, ...(because ? { because } : {}), ...(source ? { source } : {}) });
+  };
+  for (const c of causes) { cause(c.cause, c.effect, 'caused', c); cause(c.effect, c.cause, 'caused_by', c); }
   for (const r of recs) for (const x of r.related || []) link(x.id, r.id, OPPOSITE[x.type] || 'related', x.because);
   const named = recs.map(r => [r.id, r.title.toLowerCase()]).filter(([, t]) => t.length >= 9 && !GENERIC_TITLE.test(t));
   for (const r of recs) {
@@ -165,7 +194,7 @@ export function recordPayload(id, links = readLinks(), index = liveLinkIndex()) 
   const { changelog, author, parent_reconciliation, reviewer_note, ...pub } = r;
   pub.visitor_note = visitorNote(r);
   const more = index.get(id);
-  if (more) pub.related = [...(r.related || []), ...more];
+  if (more) { const better = new Set(more.map(x => x.id)); pub.related = [...(r.related || []).filter(x => !better.has(x.id)), ...more]; }
   if (links[id]) pub.wiki = links[id];
   return pub;
 }

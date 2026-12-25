@@ -5,6 +5,7 @@ import { DEFAULT_T, state } from './state.js';
 import { loadTours, openTour } from './tours.js';
 import { playersTo } from './player.js';
 import { customTour } from './mytour.js';
+import { chainFromLink, openChain } from './chain.js';
 import { $, show } from './dom.js';
 import { dataReady, jumpTo, render } from './main.js';
 import { cardFromHash, cardHash, restoreStack, setWriter, snapshotFor, stamp } from './drawer.js';
@@ -27,6 +28,11 @@ export function stateHash() {
     // a visitor's own tour carries its stops and name, so the link plays it anywhere (mytour.js)
     h.set('stops', state.tour.stops.join(','));
     h.set('name', state.tour.title);
+  }
+  if (state.chain) {
+    // a chain of causes: its entries in order, and the one it was opened from (chain.js)
+    h.set('chain', state.chain.ids.join(','));
+    h.set('from', state.chain.from);
   }
   const out = h.toString();
   return out ? `#${out}` : '';
@@ -54,7 +60,8 @@ export async function applyHash() {
     t = parseFloat(h.get('t')), // older links also carry a scale and a zoom, which the strip has no use for
     tour = h.get('tour');
   restoring = true;
-  let go = null; // a tour the link names
+  let go = null, // a tour the link names
+    chain = null; // or a chain of causes
   try {
     playersTo(history.state?.p || 0); // Back closes a story or a tour first
     // Back undoes a date that opening an entry set, but not one the visitor moved to since
@@ -63,7 +70,10 @@ export async function applyHash() {
     // Back or Forward to an entry of this visit shows the stack it had; a link opened fresh shows its one card
     const snap = snapshotFor(history.state?.s);
     if (snap) restoreStack(snap);
-    else if (tour) {
+    else if (h.get('chain') && (chain = await chainFromLink(h.get('chain').split(','), h.get('from')))) {
+      jumpTo(chain.from);
+      restoreStack([{ type: 'record', id: chain.from }]); // closing the chain leaves the entry it began at
+    } else if (tour) {
       go = tour === 'mine' ? customTour((h.get('stops') || '').split(',').filter(Boolean), h.get('name')) : (await loadTours()).find(k => k.id === tour);
       restoreStack([]);
     } else {
@@ -75,6 +85,10 @@ export async function applyHash() {
     restoring = false;
   }
   if (!snapshotFor(history.state?.s)) stamp(); // so a card opened from here can come back to this one
+  if (chain) {
+    writeURL(false);
+    openChain(chain.from, 0, { ids: chain.ids, i: chain.ids.indexOf(r) });
+  }
   if (go) {
     writeURL(false); // this entry becomes the list, so leaving the tour returns to it
     openTour(go, go.stops.indexOf(r));

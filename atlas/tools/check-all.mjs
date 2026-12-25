@@ -1,5 +1,5 @@
 // The check CI runs before every deploy, and on pull requests: every record parses, every live record passes the quality
-// gate, every sequence uses actions the player can draw, every link and tour stop points at a real record, and the viewer's scripts parse. Needs no network.
+// gate, every sequence uses actions the player can draw, every link, cause and tour stop points at a real record, and the viewer's scripts parse. Needs no network.
 // Exits 1 with a list if anything fails.
 // Usage: node atlas/tools/check-all.mjs
 import fs from 'node:fs';
@@ -29,6 +29,18 @@ for (const t of JSON.parse(fs.readFileSync(path.join(VIEWER, 'tours.json'), 'utf
     if (!t.stops.includes(id)) fails.push(`tour ${t.id}: a line for ${id}, which is not a stop`);
     if (String(line).trim().split(/\s+/).length > 25) fails.push(`tour ${t.id}: the line for ${id} is over 25 words`);
   }
+}
+// the links of cause and effect kept apart from the records: two live entries, a reason in a sentence, each pair once
+const pairs = new Set(live.flatMap(r => (r.related || []).flatMap(x => (x.type === 'caused' || x.type === 'consequence' ? [`${r.id}|${x.id}`] : x.type === 'caused_by' ? [`${x.id}|${r.id}`] : []))));
+for (const c of JSON.parse(fs.readFileSync(path.resolve(ROOT, 'causes.json'), 'utf8'))) {
+  const key = `${c.cause}|${c.effect}`, name = `causes.json: ${c.cause} > ${c.effect}`;
+  for (const id of [c.cause, c.effect]) if (!liveIds.has(id)) fails.push(`${name}: unknown record ${id}`);
+  if (c.cause === c.effect) fails.push(`${name}: links an entry to itself`);
+  if (pairs.has(key)) fails.push(`${name}: given twice, or already in a record`);
+  if (pairs.has(`${c.effect}|${c.cause}`)) fails.push(`${name}: the same pair is also given the other way round`);
+  if (String(c.because || '').trim().split(/\s+/).length < 6) fails.push(`${name}: needs a reason of at least 6 words`);
+  if (c.source && !/^https:\/\//.test(c.source)) fails.push(`${name}: the source is not an https link`);
+  pairs.add(key);
 }
 const deep = JSON.parse(fs.readFileSync(path.join(VIEWER, 'deeptime.json'), 'utf8'));
 for (const id of Object.keys(deep.scenes)) if (!liveIds.has(id)) fails.push(`deeptime scene: unknown record ${id}`);

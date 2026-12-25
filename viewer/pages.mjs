@@ -87,7 +87,7 @@ ${pub.why_it_matters ? `<h2>Why it matters</h2>${paras(pub.why_it_matters)}` : '
 ${pub.how ? `<h2>How it happened</h2>${paras(pub.how)}` : ''}
 ${(pub.perspectives || []).length ? `<h2>Perspectives</h2>${pub.perspectives.map(p => `<p><b>${esc(p.holder)}:</b> ${esc(p.account)}</p>`).join('')}` : ''}
 ${pub.visitor_note ? `<h2>Least certain</h2><p>${esc(pub.visitor_note)}</p>` : ''}
-${rel.length ? `<h2>Connections</h2><ul class="rel">${rel.map(x => `<li><span>${esc(REL[x.type] || x.type)}</span> <a href="${esc(x.id)}.html">${esc(titles.get(x.id))}</a>${x.because ? ` <small>${esc(x.because)}</small>` : ''}</li>`).join('')}</ul>` : ''}
+${rel.length ? `<h2>Connections</h2><ul class="rel">${rel.map(x => `<li><span>${esc(REL[x.type] || x.type)}</span> <a href="${esc(x.id)}.html">${esc(titles.get(x.id))}</a>${x.because ? ` <small>${esc(x.because)}</small>` : ''}${x.source ? ` <small><a href="${esc(x.source)}" rel="noopener noreferrer">Source</a></small>` : ''}</li>`).join('')}</ul>` : ''}
 <h2>Sources</h2>
 <ol class="srcs">${(pub.sources || []).map(s => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.title)}</a> <small>${esc(s.publisher)} · ${esc(s.class)}${s.original_url ? ' · archived copy' : ''}</small></li>`).join('')}</ol>
 ${wiki ? `<p><a href="${esc(wiki)}" rel="noopener noreferrer">Read more on Wikipedia</a> <small>Further reading, not one of this record’s sources.</small></p>` : ''}

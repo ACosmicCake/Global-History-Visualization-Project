@@ -7,7 +7,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, recordsSeen, warmLinks } from './api.mjs';
+import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, causesPayload, recordsSeen, warmLinks } from './api.mjs';
 import pinsFormat from './pins-format.js';
 import { recordPage, browsePage, coveragePage, recentPayload, feed } from './pages.mjs';
 
@@ -26,6 +26,7 @@ http.createServer((req, res) => {
   }
   if (url.pathname === '/api/teasers.json') return send(200, TYPES['.json'], JSON.stringify(teasersPayload()));
   if (url.pathname === '/api/search.json') return send(200, TYPES['.json'], JSON.stringify(searchPayload()));
+  if (url.pathname === '/api/causes.json') return send(200, TYPES['.json'], JSON.stringify(causesPayload()));
   if (url.pathname === '/api/recent.json') return send(200, TYPES['.json'], JSON.stringify(recentPayload(published())));
   if (url.pathname === '/feed.xml') return send(200, 'application/atom+xml; charset=utf-8', feed(recentPayload(published())));
   if (url.pathname === '/coverage.html') return send(200, TYPES['.html'], coveragePage(published()));

@@ -349,6 +349,34 @@ async function run(name, opts, budget) {
   check(await soon(() => document.querySelector('#panel').dataset.card === 'browse' && document.querySelectorAll('#d-body .rows button').length > 0 && document.querySelector('#q').value === 'world war 2'), 'back from a search result returns to the results, still typed in the field');
   await page.click('#search-clear');
   check(await soon(() => document.querySelector('#q').value === '' && / in view$/.test(document.querySelector('.b-head h2')?.textContent || '')), 'clearing the search brings back the list of what is in view');
+  // following the causes: from the First World War back to a cause, on by another branch, and home again
+  await at(1914);
+  await page.evaluate(() => window.atlas.goTo('1914-world-war-i'));
+  await page.waitForSelector('.p-chain[data-dir="-1"]', { timeout: 30000 });
+  await page.waitForTimeout(1500);
+  await page.click('.p-chain[data-dir="-1"]');
+  const chained = () => page.evaluate(() => ({ ...window.atlas.state.chain, open: window.atlas.state.openRec?.id, step: document.querySelector('#step-n').textContent }));
+  check(await soon(() => { const c = window.atlas.state.chain, id = window.atlas.state.openRec?.id; return c && c.ids[c.ids.indexOf('1914-world-war-i') - 1] === id && /^1914|Led to World War I/.test(document.querySelector('.step[aria-current="true"] .s-tag')?.textContent || '') && location.hash.includes('chain='); }), `"Why did it happen?" opens a cause and says how it led there (${(await chained()).step})`);
+  const cause = await chained();
+  await page.click('#p-extra nav button');
+  check(await soon(c => window.atlas.state.chain.ids.includes('1914-world-war-i') && window.atlas.state.openRec?.id !== c, cause.open), 'another cause takes the chain that way');
+  await page.click('#p-next');
+  await page.click('#p-next');
+  check(await soon(() => { const c = window.atlas.state.chain; return window.atlas.state.openRec?.id === c.ids[c.ids.indexOf('1914-world-war-i') + 1]; }), '› goes through the war to what it led to');
+  const link = page.url();
+  await page.evaluate(() => { window.__said.length = 0; });
+  await page.click('#p-voice');
+  check(await saying('After World War I:') && await page.isVisible('#p-prev'), 'narration reads a step of the chain, and ‹ stays at hand');
+  await page.click('#p-voice');
+  await page.click('#p-close');
+  check(await soon(() => document.body.dataset.player === '0' && !window.atlas.state.chain && window.atlas.state.openRec?.id === '1914-world-war-i' && !location.hash.includes('chain=')), 'closing the causes returns to the entry they were opened from');
+  {
+    const other = await ctx.newPage();
+    await other.goto(link);
+    check(await other.waitForFunction(() => { const c = window.atlas?.state.chain; return c && c.from === '1914-world-war-i' && window.atlas.state.openRec?.id === c.ids[c.ids.indexOf(c.from) + 1]; }, null, { timeout: 60000 }).then(() => true, () => false), 'a link to a step of a chain opens at that step');
+    await other.close();
+  }
+  await page.click('#d-back');
   // a story: its steps are cards in the strip's place; closing it, by ✕ or by Back, returns to the date, the view and
   // the place in the entry where it was started
   await at(-499);

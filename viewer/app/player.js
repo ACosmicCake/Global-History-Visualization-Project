@@ -17,8 +17,9 @@ const players = []; // the tour, then the story opened from it
 const row = $('#steps');
 export const player = () => players[players.length - 1] || null;
 
-// { name, word: 'Step' | 'Stop', cards: [{ year, title, tag, text, more }], i, playing,
-//   step(i), play(on): what the bar's buttons do; read(): what turning narration on or off does; owns(card): drawer cards that belong to it; end(): what it cleans up }
+// { name, word: 'Step' | 'Stop', cards: [{ year, title, tag, spoken, text, more }], i, playing,
+//   step(i), play(on): what the bar's buttons do; read(): what turning narration on or off does; extra(): what stands
+//   above the cards; prev, next, close: names for ‹ › ✕; owns(card): drawer cards that belong to it; end(): what it cleans up }
 export function openPlayer(p) {
   const under = player();
   hush();
@@ -45,6 +46,7 @@ function draw() {
   const p = player(),
     on = !!p;
   document.body.classList.toggle('playing', on);
+  document.body.classList.toggle('chain', !!p?.prev);
   for (const b of ['#p-prev', '#p-next', '#p-close', '#step-n', '#p-bar', '#steps']) show($(b), on);
   voiceButton();
   $('.lane').inert = $('#ages').inert = $('#now').inert = on;
@@ -56,11 +58,19 @@ function draw() {
   }
   row.setAttribute('aria-label', p.name);
   row.innerHTML = p.cards
-    .map((c, i) => `<div class="step" data-i="${i}"><b>${esc(c.year == null ? '' : fmtYear(c.year))}<em></em>${c.more ? `<button class="s-more">${esc(c.more)}</button>` : ''}</b>${c.title ? `<strong>${esc(c.title)}</strong> ` : ''}${c.tag ? `<i class="s-tag" title="${esc(c.tagTitle)}">${esc(c.tag)}</i>` : ''}${esc(c.text)}</div>`)
+    .map((c, i) => `<div class="step" data-i="${i}"><b>${esc(c.year == null ? '' : fmtYear(c.year))}<em></em>${c.more ? `<button class="s-more">${esc(c.more)}</button>` : ''}</b>${c.title ? `<strong>${esc(c.title)}</strong> ` : ''}${c.tag ? `<i class="s-tag"${c.tagTitle ? ` title="${esc(c.tagTitle)}"` : ''}>${esc(c.tag)}</i>` : ''}${esc(c.text)}</div>`)
     .join('');
-  $('#p-close').setAttribute('aria-label', p.word === 'Stop' ? 'Leave the tour' : 'Close the story');
+  $('#p-close').setAttribute('aria-label', p.close || (p.word === 'Stop' ? 'Leave the tour' : 'Close the story'));
+  $('#p-prev').setAttribute('aria-label', p.prev || 'Previous step');
+  $('#p-next').setAttribute('aria-label', p.next || 'Next step');
   mark(p.i, true);
   buttons();
+  p.extra?.();
+}
+// other cards from here on (another branch of a chain of causes)
+export function recard(cards, i) {
+  Object.assign(player(), { cards, i, ended: false });
+  draw();
 }
 // the step now showing: from the story or the tour as it moves on, or from a finger on the cards
 export function mark(i, jump) {
@@ -78,22 +88,26 @@ export const figure = (i, text) => {
   const el = row.children[i]?.querySelector('em');
   if (el && el.textContent !== text) el.textContent = text;
 };
-// a chart or a picture that goes with a step, above the cards
-export function extra({ chart, unit, image } = {}) {
+// a chart, a picture or a choice of ways on that goes with a step, above the cards.
+// choices: { label, items: [{ id, title }], pick(id) }
+export function extra({ chart, unit, image, choices } = {}) {
   const box = $('#p-extra'),
     max = Math.max(...(chart || []).map(r => r[1]), 0);
   box.innerHTML =
     (max ? chart.map(([l, v]) => `<div><span>${esc(l)}</span><i style="--w:${(100 * v) / max}%"></i><b>${esc(v.toLocaleString('en-US'))}${unit ? (/^(%|percent)$/.test(unit) ? '%' : ` ${esc(unit)}`) : ''}</b></div>`).join('') : '') +
+    (choices ? `<p>${esc(choices.label)}</p><nav>${choices.items.map(c => `<button data-id="${esc(c.id)}">${esc(c.title)}</button>`).join('')}</nav>` : '') +
     (image ? `<img alt="${esc(image.alt)}" title="${esc(image.credit)}" src="${esc(image.src)}">` : '');
   const img = box.querySelector('img');
-  show(box, !!max);
+  show(box, !!max || !!choices);
+  box.classList.toggle('ways', !!choices);
+  box.querySelectorAll('button').forEach(b => (b.onclick = () => choices.pick(b.dataset.id)));
   // a picture shows once it has arrived; one that fails leaves no empty box
   if (!img) return;
   img.onload = () => img.isConnected && show(box, true);
   img.onerror = () => img.remove();
 }
 // narration: a card's words, and the button that turns the voice on or off
-export const readCard = (p, done) => say([p.cards[p.i].title, p.cards[p.i].text].filter(Boolean).join(' '), done);
+export const readCard = (p, done) => say([p.cards[p.i].title, p.cards[p.i].spoken, p.cards[p.i].text].filter(Boolean).join(' '), done);
 function voiceButton() {
   const b = $('#p-voice');
   show(b, !!player() && voiceReady());
