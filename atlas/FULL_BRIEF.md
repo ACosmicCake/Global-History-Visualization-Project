@@ -35,6 +35,17 @@ Template `directed`, 10 to 14 beats, `duration_s` 120 to 170. It must tell the s
 
 Run `node atlas/tools/sequences.mjs <id>` as well as the gate, and fix what it reports.
 
-## Before you finish
+- Let the pictures carry facts. Don't show a counter for a figure that isn't the point of the step, and don't end on a pulse called "legacy": show a real place or thing that exists now.
+- When a caption names a place, the drawing shows that place, not a country around it.
 
-Read the entry once more against each open page: every date, number, name and place. Then write in the report, for each beat, the source id and the few words on that page that support it. The coordinator checks every line, and an entry with a claim that isn't on its page is sent back.
+## Not too crowded
+
+Leave out names a reader won't need again (minor relatives, editors, every translator). One idea per sentence. If a paragraph lists more than three names, cut it.
+
+## Evidence file
+
+Write `atlas/inbox/<id>.claims.json`: a JSON array of `{ "at", "source", "quote" }`. `quote` is copied exactly from the page (at most 25 words; `...` may join two pieces) and is the evidence for that place in the entry. `at` is `"beat 3"`, `"what"`, `"how"`, `"why"`, `"card"`, `"number 2"`, `"who 1"` or `"perspective 1"`. Give one or more for every beat (from the beat's own source), every number and every perspective, and one for every date, figure, name and causal claim in `what`, `how`, `why_it_matters` and `card`: usually 35 to 60 in all.
+
+Then run `node atlas/tools/claims.mjs <id>`. It opens each page and looks for each quote. Correct every quote it doesn't find. If the page doesn't say it, take the claim out of the entry. If a page can't be opened by the tool, use another source for that claim where you can.
+
+The report file is then short: at most 150 words, with what you are least sure of. No list of beats.
