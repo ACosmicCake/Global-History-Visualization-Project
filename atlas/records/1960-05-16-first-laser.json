@@ -1,22 +1,18 @@
 {
   "id": "1960-05-16-first-laser",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "kind": "event",
   "title": "The first laser",
   "aliases": [
     {
-      "name": "Invention of the laser",
-      "lang": "en"
-    },
-    {
       "name": "Ruby laser",
-      "lang": "en"
+      "language": "en",
+      "period": "First type"
     }
   ],
-  "summary": "On 16 May 1960 the physicist Theodore Maiman made the first laser work at Hughes Research Laboratories in Malibu, California. He used a flash lamp to excite a small piece of synthetic ruby, which gave out coherent light. The idea grew from the maser, a microwave device built by Charles Townes's group in the 1950s, and several teams were racing to build a version for light. Lasers now carry telecommunications, scan goods at checkouts, read discs and are used in surgery.",
+  "summary": "On 16 May 1960 Theodore Maiman made the first working laser at Hughes in Malibu, using a ruby. Today lasers read discs, carry the internet and cut steel.",
   "when": {
     "start": {
       "year": 1960,
@@ -61,8 +57,10 @@
     },
     "uncertainty_km": 1,
     "coordinate_sources": [
-      "src-hmdb"
-    ]
+      "src-hmdb",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-hrl"
   },
   "regions": [
     "northern_america"
@@ -79,58 +77,84 @@
   "audience_note": null,
   "related": [
     {
+      "id": "person-albert-einstein",
+      "type": "caused_by",
+      "because": "Einstein’s idea of stimulated emission is the basis of the laser."
+    },
+    {
+      "id": "1966-optical-fibre",
+      "type": "caused",
+      "because": "Laser light made it practical to send messages through glass fibres."
+    },
+    {
       "id": "1947-invention-of-the-transistor",
       "type": "related"
     },
     {
-      "id": "person-albert-einstein",
+      "id": "1971-intel-4004-microprocessor",
+      "type": "related"
+    },
+    {
+      "id": "1900-quantum-mechanics",
+      "type": "related"
+    },
+    {
+      "id": "2015-09-14-first-detection-of-gravitational-waves",
       "type": "related"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 90,
     "beats": [
       {
-        "span": "1953",
-        "action": "pulse { lat: 40.8, lon: -73.96, radius_km: 60, label: 'The maser, New York' }",
-        "caption": "Researchers led by Charles Townes build the maser, a microwave forerunner of the laser.",
-        "source": "src-pw",
+        "span": "1917",
+        "action": "marker.pin { at: [52.52, 13.4], label: 'Berlin: Einstein', alt: 0.6 }",
+        "caption": "Einstein shows that light can make atoms give off more light of the same kind.",
+        "source": "src-aps",
         "consequence": false
       },
       {
-        "span": "1958",
-        "action": "pulse { lat: 40.8, lon: -73.96, radius_km: 120 }",
-        "caption": "Townes and Arthur Schawlow publish the idea of doing the same with light. The race begins.",
-        "source": "src-pw",
-        "consequence": false
-      },
-      {
-        "span": "1960-05-16",
-        "action": "marker.pin { at: [34.04276, -118.69595], label: 'Hughes Research Laboratories' }",
-        "caption": "In Malibu, Theodore Maiman flashes a lamp around a ruby rod, and the first laser fires.",
-        "source": "src-pw",
-        "consequence": false
-      },
-      {
-        "span": "1960-07-07",
-        "action": "flow.arcs { from: [34.04276, -118.69595], to: [40.76, -73.97], labels: ['Press conference, New York'] }",
-        "caption": "He announces it in New York: the first source of coherent light.",
+        "span": "1954",
+        "action": "marker.pin { at: [40.81, -73.96], label: 'New York: Townes', alt: 0.6 }",
+        "caption": "Charles Townes builds the maser, which does this with microwaves.",
         "source": "src-hrl",
         "consequence": false
       },
       {
-        "span": "1960-08-06",
-        "action": "pulse { lat: 34.04276, lon: -118.69595, radius_km: 1500 }",
-        "caption": "His short paper appears in Nature.",
+        "span": "1960-05-16",
+        "action": "marker.pin { at: [34.03, -118.78], label: 'Malibu: Hughes', alt: 0.4 }",
+        "caption": "Maiman and d’Haenens pump a ruby rod with a flash lamp and see the first laser action.",
         "source": "src-pw",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1960-07-07",
+        "action": "marker.pin { at: [40.75, -73.97], label: 'New York press conference', alt: 0.6 }",
+        "caption": "Hughes announces the laser in New York. The photo shows a bigger lamp than the real one.",
+        "source": "src-hrl",
         "consequence": false
       },
       {
-        "span": "2010",
-        "action": "region.fill { radius_km: 20000 }",
-        "caption": "Lasers now underpin telecommunications, checkout scanners, surgery and dentistry.",
+        "span": "1960-08-01",
+        "action": "marker.pin { at: [40.68, -74.4], label: 'Bell Labs', alt: 0.6 }",
+        "caption": "Bell Labs shows its own ruby laser.",
+        "source": "src-pw",
+        "consequence": true
+      },
+      {
+        "span": "1960-08-06",
+        "action": "marker.pin { at: [51.5, -0.12], label: 'Nature, London', alt: 0.8 }",
+        "caption": "A short report appears in Nature, after another journal turned it down.",
+        "source": "src-pw",
+        "consequence": true
+      },
+      {
+        "span": "1962",
+        "action": "sites.show { at: [34.03, -118.78, 40.68, -74.4, 51.5, -0.1, 55.75, 37.6, 35.7, 139.7], labels: ['', '', '', '', ''], alt: 2.4 }",
+        "caption": "Laboratories around the world now build lasers of many kinds.",
         "source": "src-aps",
         "consequence": true
       }
@@ -141,16 +165,20 @@
       "id": "src-pw",
       "url": "https://physicsworld.com/a/and-then-there-was-light/",
       "title": "And then there was light",
-      "publisher": "Physics World (Institute of Physics)",
-      "author": "Pauline Rigby",
-      "date_published": "2010-05-01",
-      "accessed": "2026-12-24",
+      "publisher": "Physics World, Institute of Physics",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "journalism",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
-        "animation"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives",
+        "when"
       ]
     },
     {
@@ -158,31 +186,36 @@
       "url": "https://hrl.com/about/laser",
       "title": "The first laser",
       "publisher": "HRL Laboratories",
-      "author": "HRL Laboratories",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
-      "class": "other",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
-        "animation"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when"
       ]
     },
     {
       "id": "src-aps",
       "url": "https://aps.org/funding-recognition/historic-sites/hughes",
-      "title": "Hughes Research Laboratories (APS Historic Sites)",
+      "title": "Historic site: Hughes Research Laboratories",
       "publisher": "American Physical Society",
-      "author": "American Physical Society",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
-        "animation"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who"
       ]
     },
     {
@@ -192,24 +225,169 @@
       "publisher": "The Historical Marker Database",
       "author": "IEEE (marker text)",
       "date_published": "2010",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "when"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/united-states/malibu",
+      "title": "Malibu coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Least sure of credit: Gordon Gould coined the word laser in 1957 and several teams were close. New York points for the maser and the press conference are city-level.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Einstein’s 1917 theory, common uses of lasers and atom cooling are general knowledge. The Bell Labs voice is composed; the others are paraphrased.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-12-24T05:57:46.484Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 2,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A drawing from a patent by Theodore Maiman for ruby lasers",
+      "file_url": "https://patentimages.storage.googleapis.com/7d/de/da/71536188f07f08/US3353115-drawings-page-1.png",
+      "source_url": "https://patents.google.com/patent/US3353115A/en",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "United States Patent Office",
+      "verified": true
+    }
+  ],
+  "card": "His bosses were not keen and his paper was rejected. With a pink ruby rod the size of a fingertip and a flash lamp, a physicist made a kind of light that no one had seen.",
+  "what": "Albert Einstein had shown in 1917 that light can stimulate atoms to give off more light of the same kind. In 1954 Charles Townes built a device that did this with microwaves, the maser. Townes and Arthur Schawlow then described how it might work with visible light, and the race was on.\n\nAt Hughes Research Laboratories in Malibu, California, Theodore Maiman worked on it with a budget of 50,000 dollars for nine months. Others had said ruby would not work, because it was thought to turn too little light into red glow. Maiman measured it and found about 75 percent, not 1 percent.\n\nOn 16 May 1960 he and his assistant Irnee d'Haenens pumped a small ruby rod with a spiral flash lamp. When the voltage passed 950 volts, they saw the sharp signs of laser action.\n\nHis first paper was turned down as just another maser paper. A shorter version appeared in Nature on 6 August 1960.",
+  "how": "A laser needs three things. First a material whose atoms can be raised to a higher energy. Second a way to pump them, here a bright flash lamp wound in a spiral around the ruby. Third two mirrors, here the silvered ends of the rod, one of them letting a little light through.\n\nWhen an excited atom is struck by light of the right colour, it gives off light that matches it exactly. That light bounces between the mirrors and triggers more atoms, until a strong, pure beam leaves through one end.\n\nThe ruby rod was about one by two centimetres. The first crystal was of poor quality, so the sharp pencil beam that people imagine did not appear until new crystals arrived in July.\n\nThe famous press photo shows a larger lamp and rod, because the real ones were too small to photograph well. Within weeks Bell Labs had made its own ruby laser.",
+  "why_it_matters": "Laser light is one colour, travels in a narrow beam and can be very strong. That made it useful in ways no one could foresee at the start.\n\nLasers read barcodes and discs, send data through glass fibres, measure distances, cut and weld metal, and correct eyesight. They help scientists cool atoms and detect gravitational waves.\n\nThe story also shows how science moves: a theory from 1917, a microwave device in 1954, and many teams racing before one made it work.\n\nCredit was disputed. Gordon Gould, who invented the word laser in 1957, won patent rights after a long court fight.\n\nMaiman was nominated twice for a Nobel Prize without winning it.\n\nWhat if Maiman had accepted the view that ruby could not work? Another team would probably have built a laser within a year or so, perhaps with a gas. The first ruby flash, however, came from someone willing to check a number everyone believed.",
+  "who": [
+    {
+      "name": "Theodore Maiman",
+      "role": "physicist who built the first working laser",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Irnee d’Haenens",
+      "role": "assistant who watched the first laser action with him",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Charles Townes",
+      "role": "invented the maser and described optical lasers",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Arthur Schawlow",
+      "role": "co-described the optical laser with Townes",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gordon Gould",
+      "role": "coined the word laser and later won patent rights",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A journal editor, 1960, in essence",
+      "account": "This looks like one more paper about masers. We have many of those already.",
+      "sources": [
+        "src-pw"
+      ]
+    },
+    {
+      "holder": "A Bell Labs physicist",
+      "account": "We were sure the answer was a gas. Then a small ruby rod in California showed us the way.",
+      "sources": [
+        "src-pw"
+      ]
+    },
+    {
+      "holder": "Charles Townes, in essence",
+      "account": "Maiman’s paper was of the greatest importance; few single pages have changed so much.",
+      "sources": [
+        "src-aps"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "v",
+      "label": "Flash-lamp voltage when lasing began",
+      "low": 950,
+      "high": 950,
+      "unit": "volts",
+      "estimate": true,
+      "as_of": "1960",
+      "source": "src-pw",
+      "note": "Above."
+    },
+    {
+      "field": "bud",
+      "label": "Budget Hughes gave him",
+      "low": 50000,
+      "high": 50000,
+      "unit": "US dollars",
+      "estimate": false,
+      "as_of": "1960",
+      "source": "src-aps",
+      "note": "For nine months."
+    },
+    {
+      "field": "q",
+      "label": "Ruby quantum efficiency",
+      "low": 75,
+      "high": 75,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "1960",
+      "source": "src-pw",
+      "note": "Not 1% as earlier thought."
+    },
+    {
+      "field": "age",
+      "label": "Year Einstein described stimulated emission",
+      "low": 1917,
+      "high": 1917,
+      "unit": "year",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-aps",
+      "note": "Theory."
+    }
+  ],
+  "layers": [
+    "science"
   ]
 }

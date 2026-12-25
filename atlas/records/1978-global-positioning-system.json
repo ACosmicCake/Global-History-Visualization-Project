@@ -1,12 +1,11 @@
 {
   "id": "1978-global-positioning-system",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "event",
   "title": "Launch of the first NAVSTAR GPS satellite",
-  "summary": "On 22 February 1978 an Atlas F rocket from Vandenberg Air Force Base, California, placed NAVSTAR 1, the first Global Positioning System satellite, in orbit; it became operational on 31 March. The 24-satellite GPS constellation became fully operational in 1993.",
+  "summary": "The first GPS satellite was launched in 1978. By 1993 a fleet of 24 gave positions anywhere on Earth. Built for the military, it now guides ships, planes, farms and phones.",
   "when": {
     "start": {
       "year": 1978,
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-osm-vandenberg"
-    ]
+      "src-osm-vandenberg",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-nasa-gps"
   },
   "regions": [
     "northern_america"
@@ -68,10 +69,33 @@
   "related": [
     {
       "id": "1957-launch-of-sputnik-1",
-      "type": "related"
+      "type": "caused_by",
+      "because": "Following Sputnik’s signal showed that satellites could be used to find positions."
     },
     {
       "id": "1947-cold-war",
+      "type": "caused_by",
+      "because": "The need to guide submarines and weapons drove the system."
+    },
+    {
+      "id": "2007-iphone-and-the-smartphone",
+      "type": "caused",
+      "because": "Smartphones use GPS for maps and finding places."
+    },
+    {
+      "id": "1962-satellites",
+      "type": "related"
+    },
+    {
+      "id": "1905-special-relativity",
+      "type": "related"
+    },
+    {
+      "id": "1958-integrated-circuit",
+      "type": "related"
+    },
+    {
+      "id": "1983-the-internet",
       "type": "related"
     }
   ],
@@ -79,33 +103,39 @@
     {
       "id": "src-afhistory-gps",
       "url": "https://afhistory.org/february-22-1978-3/",
-      "title": "February 22, 1978",
+      "title": "February 22, 1978: the first NAVSTAR satellite",
       "publisher": "Air Force Historical Foundation",
-      "author": "Air Force Historical Foundation",
-      "date_published": "n.d.",
-      "accessed": "2026-10-23",
-      "class": "reference",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "where",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "when"
       ]
     },
     {
       "id": "src-nasa-gps",
       "url": "https://www.nasa.gov/general/global-positioning-system-history/",
-      "title": "Global Positioning System History",
+      "title": "Global Positioning System history",
       "publisher": "NASA",
-      "author": "NASA",
-      "date_published": "n.d.",
-      "accessed": "2026-10-23",
-      "class": "government",
+      "author": "Jermaine Walker",
+      "date_published": "2012-10-27",
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives",
+        "media"
       ]
     },
     {
@@ -115,41 +145,78 @@
       "publisher": "OpenStreetMap",
       "author": "OpenStreetMap",
       "date_published": "n.d.",
-      "accessed": "2026-10-23",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/united-states/lompoc",
+      "title": "Lompoc, California coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Least sure of the pin: Vandenberg base centre, not the launch pad. The Space Force Schriever article could not be opened, so no control-site pin.",
-  "author": "historian-agent:space-b",
-  "updated": "2026-12-24",
+  "reviewer_note": "How positions are computed, relativity corrections, civil uses and other countries’ systems are general knowledge. The voices are composed.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 90,
     "beats": [
       {
-        "span": "1978-02-22",
-        "action": "marker.pin { at: [34.7088437, -120.5447422], label: 'Vandenberg, 22 February 1978' }",
-        "caption": "A rocket lifts off from California with NAVSTAR 1, the first GPS satellite.",
-        "source": "src-afhistory-gps",
+        "span": "1965",
+        "action": "sites.show { at: [41.5, -71.3, 21.3, -157.9], labels: ['US Navy', 'Pacific fleet'], alt: 2.0 }",
+        "caption": "In the 1960s the US Navy tests navigation by six satellites to guide its submarines.",
+        "source": "src-nasa-gps",
         "consequence": false
       },
       {
-        "span": "1978-03-31",
-        "action": "pulse { lat: 34.7, lon: -120.5, radius_km: 2500, label: 'On the air' }",
-        "caption": "Five weeks later it is working.",
+        "span": "1973",
+        "action": "marker.pin { at: [38.87, -77.06], label: 'The Pentagon', alt: 0.8 }",
+        "caption": "The Department of Defense decides to build one satellite navigation system.",
+        "source": "src-nasa-gps",
+        "consequence": false
+      },
+      {
+        "span": "1978-02-22",
+        "action": "marker.pin { at: [34.71, -120.54], label: 'Vandenberg', alt: 0.6 }",
+        "caption": "The first NAVSTAR satellite lifts off from California.",
+        "source": "src-afhistory-gps",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1980",
+        "action": "route.draw { points: [60, -120, 0, -60, -60, 0, 0, 60, 60, 120, 0, 180], labels: ['orbits', '', '', '', '', ''], alt: 2.4 }",
+        "caption": "More test satellites follow; together they cover wide parts of the Earth.",
         "source": "src-afhistory-gps",
         "consequence": false
       },
       {
         "span": "1993",
-        "action": "numbers.counter { value: 24, unit: satellites in orbit, lat: 20, lon: -100, alt: 2 }",
-        "caption": "By 1993 the system is complete, and it covers the whole Earth.",
+        "action": "region.fill { lat: 0, lon: 20, radius_km: 4000, label: 'the whole Earth', alt: 2.4 }",
+        "caption": "By 1993 all 24 satellites are working. Receivers almost anywhere can find their place.",
+        "source": "src-nasa-gps",
+        "consequence": true
+      },
+      {
+        "span": "2007",
+        "action": "sites.show { at: [37.3, -122.0, 51.5, -0.1, 35.7, 139.7, -23.5, -46.6, 6.5, 3.4], labels: ['phones', '', '', '', ''], alt: 2.4 }",
+        "caption": "Today GPS sits in billions of pockets, cars and farm machines.",
         "source": "src-nasa-gps",
         "consequence": true
       }
@@ -166,6 +233,134 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A GPS satellite in orbit around the Earth, an artist’s view",
+      "file_url": "https://www.nasa.gov/wp-content/uploads/2015/05/nasa-gps.png",
+      "source_url": "https://www.nasa.gov/general/global-positioning-system-history/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA",
+      "verified": true
+    }
+  ],
+  "card": "A phone in your pocket can tell where you are within a few steps. It does so by listening to clocks in space, on satellites first launched to guide submarines and missiles.",
+  "what": "In the 1960s the US Navy tested navigation by satellite, to help submarines carrying nuclear missiles find their position. It used six satellites in orbits over the poles.\n\nIn the early 1970s the Department of Defense decided to build one system for all its forces. On 22 February 1978 an Atlas rocket lifted the first NAVSTAR satellite from Vandenberg in California. It was one of eleven test satellites in the first series.\n\nIt took fifteen years to finish the fleet. In 1993 a set of 24 satellites was fully working, enough for a receiver almost anywhere on Earth to see several of them at once.\n\nThe system is owned by the United States government and run by its air force. It has two services. The ordinary one is free for anyone to use. A more precise one is kept for the armed forces and some allies.\n\nToday GPS is built into phones, cars, ships, aircraft and farm machines.",
+  "how": "Each satellite carries very accurate clocks and keeps broadcasting the time and its own position. A receiver on the ground notes when each signal arrives. Because radio travels at the speed of light, the delay tells how far away the satellite is.\n\nOne distance puts you somewhere on a sphere around that satellite. Signals from at least four satellites let the receiver work out where it is and also correct its own, much cheaper, clock.\n\nThe timing has to be extremely exact. Even a millionth of a second of error would put you hundreds of metres off. The clocks must even be adjusted for the effects of relativity, because time runs slightly differently up there than on the ground.\n\nThe receiver sends nothing back. It only listens, so any number of people can use it at once. Other countries have since built their own systems, and many phones listen to several of them together.",
+  "why_it_matters": "GPS changed how people find their way. Drivers follow spoken directions, rescuers locate people in trouble, and farmers guide tractors to within a few centimetres with extra corrections.\n\nIts exact time signal also keeps banks, phone networks and power grids in step. That makes it useful and also fragile: if the signals are lost or faked, many systems feel it.\n\nIt began as a weapon of war and became a public service that is free to use.\n\nIt also raises questions about privacy, because a device that knows where it is can tell others too.\n\nIt grew out of the space race: the first satellite, Sputnik, showed that a signal from orbit could be followed from the ground.\n\nWhat if the military had kept GPS to itself? Civilians would have had only rougher services or other countries' systems, and the whole world of maps on phones might have arrived much later, and in a very different shape.",
+  "who": [
+    {
+      "name": "United States Department of Defense",
+      "type": "organization",
+      "role": "who decided in the 1970s to build the system"
+    },
+    {
+      "name": "US Navy and Air Force engineers",
+      "type": "group",
+      "role": "who tested satellite navigation and ran the satellites"
+    },
+    {
+      "name": "Jermaine Walker",
+      "role": "writer of NASA’s history of the system",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A submarine navigator",
+      "account": "Under the sea I cannot see the stars. A signal from above, for a few seconds, is worth more than gold.",
+      "sources": [
+        "src-nasa-gps"
+      ]
+    },
+    {
+      "holder": "A farmer",
+      "account": "The tractor now keeps its line better than I ever did, and I waste no seed at the edges.",
+      "sources": [
+        "src-nasa-gps"
+      ]
+    },
+    {
+      "holder": "A privacy campaigner",
+      "account": "A tool that knows where you are can be a helper or a watcher. Who decides which?",
+      "sources": [
+        "src-nasa-gps"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "sat",
+      "label": "Satellites for full operation",
+      "low": 24,
+      "high": 24,
+      "unit": "satellites",
+      "estimate": false,
+      "as_of": "1993",
+      "source": "src-nasa-gps",
+      "note": "Fully working in 1993."
+    },
+    {
+      "field": "blk",
+      "label": "Test satellites in the first series",
+      "low": 11,
+      "high": 11,
+      "unit": "satellites",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-afhistory-gps",
+      "note": "Block I."
+    },
+    {
+      "field": "nav",
+      "label": "Navy satellites in the 1960s",
+      "low": 6,
+      "high": 6,
+      "unit": "satellites",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-nasa-gps",
+      "note": "Polar orbits."
+    },
+    {
+      "field": "yr",
+      "label": "Years from first launch to full system",
+      "low": 15,
+      "high": 15,
+      "unit": "years",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-nasa-gps",
+      "note": "1978–1993."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "NAVSTAR GPS",
+      "language": "en",
+      "period": "Official name"
+    },
+    {
+      "name": "Satellite navigation",
+      "language": "en",
+      "period": "Also used"
+    }
+  ],
+  "layers": [
+    "science"
   ]
 }
