@@ -1,14 +1,13 @@
 {
   "id": "1800-global-urbanization",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "kind": "process",
-  "title": "Global urbanization",
-  "summary": "Records of cities reach back to 3700 BC, but in AD 1800 Beijing is cited as the only city in the world with a million people. Today, by one measure, around 80% of people live in cities, towns and suburbs, and the world has been mostly urban since at least the 1950s. UN reports using national definitions announced that the world became majority urban in 2007.",
+  "title": "The world moves to the city",
+  "summary": "In 1800 nearly everyone lived in the country, and only one city had a million people. Factories drew people to the towns, first in England and then everywhere. Today 45 percent of humanity live in cities and many more in small towns.",
   "when": {
     "start": {
       "year": 1800
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 4000,
     "coordinate_sources": [
-      "src-geonames-beijing"
-    ]
+      "src-geonames-beijing",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-nature-reba2016"
   },
   "regions": [
     "global",
@@ -71,15 +72,28 @@
   "related": [
     {
       "id": "1760-industrial-revolution",
-      "type": "related",
-      "because": "Industrial mechanization and factory employment pulled millions of agrarian workers into expanding manufacturing cities."
+      "type": "caused_by",
+      "because": "Factories and coal drew workers from the villages into fast-growing towns."
+    },
+    {
+      "id": "1885-skyscrapers",
+      "type": "caused",
+      "because": "Dear land in crowded city centres made it worthwhile to build upwards."
     },
     {
       "id": "1800-world-population-growth",
-      "type": "contemporary"
+      "type": "related"
     },
     {
-      "id": "1750-great-divergence",
+      "id": "1854-john-snow-broad-street-cholera",
+      "type": "related"
+    },
+    {
+      "id": "1900-automobile-age",
+      "type": "related"
+    },
+    {
+      "id": "1978-reform-and-opening-of-china",
       "type": "related"
     }
   ],
@@ -131,9 +145,133 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-un",
+      "url": "https://news.un.org/en/story/2025/11/1166395",
+      "title": "Cities now home to nearly half of humanity (World Urbanization Prospects 2025)",
+      "publisher": "UN News",
+      "author": null,
+      "date_published": "2025-11",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-mck",
+      "url": "https://digfir-published.macmillanusa.com/mckaywest12e/mckaywest12e_ch22_4.html",
+      "title": "Taming the City (A History of Western Society, chapter 22)",
+      "publisher": "Bedford/St. Martin’s (Macmillan)",
+      "author": "John P. McKay and others",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-cam",
+      "url": "https://www.campop.geog.cam.ac.uk/blog/2024/10/31/urban-society/",
+      "title": "England: the first urban society",
+      "publisher": "Cambridge Group for the History of Population and Social Structure",
+      "author": "Romola Davenport",
+      "date_published": "2024-10-31",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-lon",
+      "url": "https://londonmuseum.org.uk/collections/london-stories/how-bazalgette-built-londons-first-super-sewer/",
+      "title": "How Bazalgette built London’s first super-sewer",
+      "publisher": "London Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/china/beijing",
+      "title": "Beijing coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-sky",
+      "url": "https://www.architecture.org/online-resources/buildings-of-chicago/home-insurance-building",
+      "title": "Home Insurance Building",
+      "publisher": "Chicago Architecture Center",
+      "author": "Chicago Architecture Center",
+      "date_published": null,
+      "accessed": "2026-11-30",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-she",
+      "url": "https://newsinfo.inquirer.net/1064261/how-china-opened-its-doors-to-world",
+      "title": "How China opened its doors to world",
+      "publisher": "Philippine Daily Inquirer",
+      "author": null,
+      "date_published": "2018-12-18",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-x",
+      "url": "https://docsteach.org/document/hester-street-nyc/",
+      "title": "Lantern Slide of Hester Street, New York City",
+      "publisher": "DocsTeach (U.S. National Archives)",
+      "author": null,
+      "date_published": "ca. 1903",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "The share of people in cities depends on how urban is defined, so two dates are given. The pin at Beijing is a stand-in.",
+  "reviewer_note": "The pin marks Beijing, cited as the only city of a million in 1800. Shares differ with the definition of a city. The sinking of Jakarta, the link between sewers and the end of cholera, and the parliament’s trouble in 1858 are widely documented general knowledge. The counterfactual is a judgement.",
   "published_at": "2026-11-09T04:56:45.858Z",
   "changelog": [
     {
@@ -145,42 +283,204 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "3700 BCE",
-        "action": "marker.pin { at: [31.3, 45.6], label: 'First records of cities' }",
-        "caption": "The data on cities reach back to 3700 BCE.",
-        "source": "src-nature-reba2016",
-        "consequence": false
-      },
-      {
         "span": "1800",
-        "action": "numbers.counter { value: 1000000, unit: people in Beijing, lat: 39.9075, lon: 116.39723 }",
-        "caption": "In 1800 Beijing is cited as the only city in the world with a million people.",
+        "action": "marker.pin { at: [39.9075, 116.3972], label: 'Beijing' }",
+        "caption": "Beijing is the only city in the world with a million people. Almost everyone else lives in a village.",
         "source": "src-nature-reba2016",
         "consequence": false
       },
       {
-        "span": "2007",
-        "action": "sites.show { at: [35.68, 139.69, 28.6, 77.2, 31.2, 121.5, -23.5, -46.6, 19.4, -99.1, 6.5, 3.4], labels: [Tokyo, Delhi, Shanghai, 'São Paulo', 'Mexico City', Lagos] }",
-        "caption": "The UN announces in 2007 that most people now live in cities. By another measure this was true in the 1950s.",
-        "source": "src-nature-reba2016",
+        "span": "1801",
+        "action": "chart.bars { labels: ['1801', '1851', '1891'], values: [17, 35, 54], unit: '% in towns over 20,000', lat: 52.5, lon: -1.5 }",
+        "caption": "England changes in one century. Around 1801 one person in six lives in a larger town, in 1891 more than half.",
+        "source": "src-mck",
+        "consequence": true
+      },
+      {
+        "span": "1830",
+        "action": "flow.arcs { from: [53.0, -3.2, 54.3, -2.6, 53.35, -6.26, 52.9, -1.2], to: [53.48, -2.24], labels: ['Manchester'] }",
+        "caption": "From villages in England, Wales and Ireland people come to the factories of Manchester.",
+        "source": "src-mck",
+        "consequence": true
+      },
+      {
+        "span": "1858",
+        "action": "pulse { lat: 51.507, lon: -0.12, radius_km: 25, label: 'The Great Stink' }",
+        "caption": "In London the Thames stinks unbearably. Joseph Bazalgette now has 82 miles of large sewers built.",
+        "source": "src-lon",
+        "consequence": true
+      },
+      {
+        "span": "1885",
+        "action": "marker.pin { at: [41.8798, -87.6316], label: 'Chicago' }",
+        "caption": "In Chicago a building of ten storeys stands on a frame of metal. Cities can now grow upwards.",
+        "source": "src-sky",
+        "consequence": true
+      },
+      {
+        "span": "1903",
+        "action": "marker.pin { at: [40.7155, -73.99], label: 'Hester Street' }",
+        "caption": "Immigrants from all over the world crowd into New York. In Hester Street people live and trade in the smallest space.",
+        "source": "src-geo-x",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1950",
+        "action": "chart.bars { labels: ['1950', '2025'], values: [20, 45], unit: '% of people in cities', lat: 20, lon: 60 }",
+        "caption": "One person in five now lives in a city. From here on the share rises quickly, above all in Asia and Africa.",
+        "source": "src-un",
         "consequence": false
+      },
+      {
+        "span": "1980",
+        "action": "flow.arcs { from: [25.8, 115.0, 27.6, 111.7, 30.6, 114.3, 24.5, 110.4], to: [22.543, 114.058], labels: ['Shenzhen'] }",
+        "caption": "In the south of China a few villages become the giant city of Shenzhen. Millions of people move there for work.",
+        "source": "src-she",
+        "consequence": true
       },
       {
         "span": "2020",
-        "action": "numbers.counter { value: 80, prefix: about, unit: 'per cent in cities, towns and suburbs', lat: 25, lon: 100, alt: 1.8 }",
-        "caption": "Counted with towns and suburbs, four people in five are urban today.",
-        "source": "src-nature-reba2016",
+        "action": "pulse { lat: 6.5244, lon: 3.3792, radius_km: 350, label: 'Lagos' }",
+        "caption": "Africa’s cities are growing fastest now. South of the Sahara more than half of the city people live in slums.",
+        "source": "src-owid-urbanization",
+        "consequence": true
+      },
+      {
+        "span": "2025",
+        "action": "sites.show { at: [-6.21, 106.85, 23.81, 90.41, 35.68, 139.69, 31.23, 121.47, 28.61, 77.21], labels: ['Jakarta', 'Dhaka', 'Tokyo', 'Shanghai', 'Delhi'] }",
+        "caption": "33 cities have more than ten million people. The largest are Jakarta, Dhaka and Tokyo.",
+        "source": "src-un",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Hester Street in New York City, about 1903",
+      "file_url": "https://docsteach.org/wp-content/uploads/documents/3854683/primary_5770_20201211101701.jpg",
+      "source_url": "https://docsteach.org/document/hester-street-nyc/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "U.S. National Archives",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Coalbrookdale by Night (oil painting by Philip James de Loutherbourg, 1801)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Philipp_Jakob_Loutherbourg_d._J._-_Coalbrookdale_by_Night_-_WGA13730.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Philipp_Jakob_Loutherbourg_d._J._-_Coalbrookdale_by_Night_-_WGA13730.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Philip James de Loutherbourg / Web Gallery of Art",
+      "verified": true
+    }
+  ],
+  "card": "For thousands of years cities were places where more people died than were born. They only survived because new people kept coming from the villages. Then drains and clean water turned the city from a graveyard into the healthiest place to live.",
+  "what": "Cities have existed for more than five thousand years. But they were islands in a sea of villages. Around 1800 only one city in the world had a million people: Beijing.\n\nThen something new began in England. In 1801 about 17 percent of the people there lived in towns of over 20,000. In 1891 it was 54 percent. If you count small towns too, Britain was already mostly urban by 1851. No large country had ever been so before.\n\nWestern Europe and North America followed, then Japan and Latin America. After 1950 the rest of Asia and Africa caught up at breathtaking speed. In 1950 one person in five lived in a city, in 2025 almost every second one.\n\nIn 1975 there were eight giant cities with more than ten million people. Now there are 33, and 19 of them are in Asia. The largest is Jakarta with nearly 42 million. Dhaka and Tokyo follow.",
+  "how": "People move to the city because there is work there and because there is no longer enough in the village. New ploughs, machines and fertilizer mean that fewer and fewer hands are needed in the fields. Factories, shops and offices need more and more.\n\nAt first the cities could not cope. In parts of Manchester up to 200 people shared one toilet. Sewage ran through the streets. In 1858 the Thames in London stank so badly that Parliament could hardly meet. Then the engineer Joseph Bazalgette had 82 miles of large sewers built. Cholera disappeared from the city.\n\nNew inventions let cities grow. In 1885 a building with a steel and iron frame went up in Chicago, one of the first skyscrapers. Lifts, trams and underground trains carried people upwards and outwards.\n\nEven so, about one in four city dwellers lives in a slum today, often without a toilet of their own or a safe roof. In Africa south of the Sahara it is more than half.",
+  "why_it_matters": "Cities change how people live. Whoever comes to the city usually has fewer children, sends them to school for longer and meets strangers with other ideas. Many inventions, revolutions and kinds of music began in cities.\n\nPeople there also use less land and often less energy for each person than in the suburbs. But cities also need food, water and electricity from far away. And many of the largest lie on the coast, where the sea is rising. Jakarta is sinking so fast that Indonesia is building a new capital.\n\nWhat if the sewers had never been built? Cities would still have drawn people in, because the work was there. But cholera and typhoid would have gone on killing so many that they could have grown only slowly. Perhaps there would be more medium-sized towns and hardly any city with over ten million people. Industry would have spread out over the countryside, close to rivers and railways.",
+  "who": [
+    {
+      "name": "Joseph Bazalgette",
+      "role": "built the great sewers of London",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Edwin Chadwick",
+      "role": "showed in 1842 how dirt made the poor ill",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "William Le Baron Jenney",
+      "role": "designed one of the first skyscrapers in Chicago",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Migrants from the villages",
+      "role": "made the cities grow",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Romola Davenport, historian of population",
+      "account": "Until about 1750 the English town was a graveyard. It only grew because more people moved in than died.",
+      "sources": [
+        "src-cam"
+      ]
+    },
+    {
+      "holder": "United Nations, 2025",
+      "account": "Most city people do not live in giant cities. 96 percent of all cities have fewer than a million people.",
+      "sources": [
+        "src-un"
+      ]
+    },
+    {
+      "holder": "Researchers at Our World in Data",
+      "account": "Moving to the city often goes with growing wealth. But in some countries people flee from poverty in the village and find poverty in the city.",
+      "sources": [
+        "src-owid-urbanization"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "now",
+      "label": "Share of humanity living in cities",
+      "low": 44,
+      "high": 45,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "2025",
+      "source": "src-un",
+      "note": "Towns and suburbs are counted separately."
+    },
+    {
+      "field": "jak",
+      "label": "People in Jakarta, the largest city",
+      "low": 42000000,
+      "high": 42000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2025",
+      "source": "src-un",
+      "note": "“Nearly 42 million”, counting the whole built-up area."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Urbanisation",
+      "language": "en",
+      "period": "Scientific term"
+    }
+  ],
+  "layers": [
+    "demography",
+    "civilizations"
+  ]
 }
