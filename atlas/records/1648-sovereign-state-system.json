@@ -1,14 +1,13 @@
 {
   "id": "1648-sovereign-state-system",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "kind": "process",
-  "title": "The sovereign state system",
-  "summary": "A system of sovereign states developed in Europe, culminating at the Peace of Westphalia in 1648, after which interference in other states' governing prerogatives became illegitimate. Medieval popes, emperors, kings and nobles had lacked supreme authority within a territory. The form spread worldwide over three centuries. With the decline of European colonial empires in the mid-20th century, the state became the only polity ever to cover the globe's entire land surface.",
+  "title": "A world of sovereign states",
+  "summary": "On every map today there are states with clear borders, and each may govern itself. This was not always so. In medieval Europe popes, emperors, kings and nobles all ruled at once. The new order grew in Europe and then spread over the whole earth.",
   "when": {
     "start": {
       "year": 1648
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 500,
     "coordinate_sources": [
-      "src-geonames-muenster"
-    ]
+      "src-geonames-muenster",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-yale-avalon"
   },
   "regions": [
     "europe",
@@ -65,24 +66,36 @@
     "justification": "The sovereign state became the form of polity covering all the world's land."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions war and genocide.",
   "related": [
+    {
+      "id": "1618-thirty-years-war",
+      "type": "caused_by",
+      "because": "The long war showed that neither emperor nor pope could force all under one roof."
+    },
+    {
+      "id": "1945-06-26-un-charter",
+      "type": "caused",
+      "because": "The Charter made the equality of sovereign states into a law for the whole world."
+    },
     {
       "id": "1648-peace-of-westphalia",
       "type": "related"
     },
     {
-      "id": "1618-thirty-years-war",
-      "type": "related",
-      "because": "Devastation from the Thirty Years War compelled European polities to negotiate mutual recognition and sovereign autonomy at Westphalia."
+      "id": "1789-rise-of-nationalism",
+      "type": "related"
     },
     {
-      "id": "1517-protestant-reformation",
-      "type": "related",
-      "because": "Reformation conflicts fractured unified ecclesiastical authority, necessitating a decentralized territorial settlement between Catholic and Protestant rulers."
+      "id": "1945-decolonization",
+      "type": "related"
     },
     {
-      "id": "1945-06-26-un-charter",
+      "id": "1993-european-union",
+      "type": "related"
+    },
+    {
+      "id": "org-united-nations",
       "type": "related"
     }
   ],
@@ -134,9 +147,148 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-les",
+      "url": "https://blog.oup.com/2014/10/non-westphalian-peace/",
+      "title": "The non-Westphalian peace",
+      "publisher": "Oxford University Press",
+      "author": "Randall Lesaffer",
+      "date_published": "2014-10-06",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/germany/munster",
+      "title": "Münster coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-loc",
+      "url": "https://blogs.loc.gov/law/2017/10/the-peace-of-westphalia/",
+      "title": "The Peace of Westphalia",
+      "publisher": "Library of Congress",
+      "author": "Jenny Gesley",
+      "date_published": "2017-10-24",
+      "accessed": "2026-11-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cha",
+      "url": "https://www.un.org/en/about-us/un-charter/full-text",
+      "title": "Charter of the United Nations, full text",
+      "publisher": "United Nations",
+      "author": "United Nations",
+      "date_published": "1945-06-26",
+      "accessed": "2026-10-21",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mem",
+      "url": "https://unric.org/de/entwicklung-mitgliedschaft/",
+      "title": "Entwicklung der Mitgliedschaft",
+      "publisher": "UN Regional Information Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dec",
+      "url": "https://www.un.org/en/global-issues/decolonization",
+      "title": "Decolonization",
+      "publisher": "United Nations",
+      "author": "United Nations",
+      "date_published": "2024",
+      "accessed": "2026-11-04",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mei",
+      "url": "https://history.state.gov/milestones/1830-1860/opening-to-japan",
+      "title": "Opening to Japan, 1853-1854",
+      "publisher": "Office of the Historian, U.S. Department of State",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-rwa",
+      "url": "https://reliefweb.int/report/rwanda/voicing-deep-remorse-over-uns-failure-halt-rwanda-genocide-kofi-annan-urges-action",
+      "title": "Voicing “deep remorse” over UN’s failure to halt Rwanda genocide, Kofi Annan urges action",
+      "publisher": "ReliefWeb",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ukr",
+      "url": "https://news.un.org/en/story/2022/03/1113152",
+      "title": "General Assembly resolution demands end to Russian offensive in Ukraine",
+      "publisher": "UN News",
+      "author": null,
+      "date_published": "2022-03-02",
+      "accessed": "2026-12-24",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "How much of this was settled at Westphalia, and how much later, is debated. The pin marks Münster, where treaties were concluded.",
+  "reviewer_note": "The date 1648 is a convention and is disputed. States with fixed territory existed elsewhere earlier, for example in China. The vote of 141 states took place on 2 March 2022. Hobbes, Grotius and the counterfactual are general knowledge and judgement.",
   "published_at": "2026-11-09T04:56:44.009Z",
   "changelog": [
     {
@@ -148,42 +300,212 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1500",
-        "action": "region.fill { lat: 49, lon: 9, radius_km: 800, label: 'Many masters' }",
-        "caption": "In medieval Europe popes, emperors, kings and nobles all claim power over the same land.",
+        "span": "1400",
+        "action": "pulse { lat: 48.5, lon: 10.0, radius_km: 650, label: 'Many masters' }",
+        "caption": "In the middle of Europe lie hundreds of small territories. Emperor, pope, princes and cities all want to have a say.",
         "source": "src-stanford-sovereignty",
         "consequence": false
       },
       {
-        "span": "1648",
-        "action": "marker.pin { at: [51.96236, 7.62571], label: 'Westphalia, 1648' }",
-        "caption": "The Peace of Westphalia ends a long war. From now on a state should not meddle in how another is governed.",
-        "source": "src-yale-avalon",
-        "consequence": false
-      },
-      {
-        "span": "1950",
-        "action": "flow.arcs { from: [51.96, 7.63], to: [28.6, 77.2, 5.56, -0.2, -6.2, 106.8], labels: [India, Ghana, Indonesia] }",
-        "caption": "Over three centuries the form spreads, and as colonies become free they take it too.",
-        "source": "src-stanford-sovereignty",
-        "consequence": false
-      },
-      {
-        "span": "1980",
-        "action": "pulse { lat: 10, lon: 20, radius_km: 7000, label: 'States everywhere' }",
-        "caption": "The state is the first kind of polity that has ever covered all the land on Earth.",
+        "span": "1555-09",
+        "action": "marker.pin { at: [48.3705, 10.8978], label: 'Augsburg' }",
+        "caption": "After wars of religion comes a compromise: the prince decides which faith his land has.",
         "source": "src-stanford-sovereignty",
         "consequence": true
+      },
+      {
+        "span": "1576",
+        "action": "marker.pin { at: [48.8534, 2.3488], label: 'Jean Bodin' }",
+        "caption": "In France, torn by civil war, Jean Bodin writes: a state needs one highest power, and nobody above it.",
+        "source": "src-stanford-sovereignty",
+        "consequence": true
+      },
+      {
+        "span": "1618",
+        "action": "pulse { lat: 50.5, lon: 11.5, radius_km: 420, label: 'The Thirty Years’ War' }",
+        "caption": "War devastates Germany for thirty years. Nearly every fifth person dies.",
+        "source": "src-loc",
+        "consequence": true
+      },
+      {
+        "span": "1648-10",
+        "action": "sites.show { at: [51.962, 7.626, 52.279, 8.047], labels: ['Münster', 'Osnabrück'] }",
+        "caption": "In two towns envoys sign the peace. The princes may now largely govern their lands themselves.",
+        "source": "src-yale-avalon",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1713",
+        "action": "marker.pin { at: [52.0907, 5.1214], label: 'Utrecht' }",
+        "caption": "A new peace in Utrecht goes further. The states of Europe now watch that none of them grows too strong.",
+        "source": "src-les",
+        "consequence": true
+      },
+      {
+        "span": "1854-03",
+        "action": "marker.pin { at: [35.45, 139.64], label: 'Japan' }",
+        "caption": "American warships force Japan to sign a treaty. Countries outside Europe have to join a game whose rules they did not make.",
+        "source": "src-mei",
+        "consequence": true
+      },
+      {
+        "span": "1945-06",
+        "action": "marker.pin { at: [37.7795, -122.421], label: 'San Francisco' }",
+        "caption": "50 states sign the Charter of the United Nations. All are equal, and none may attack another.",
+        "source": "src-cha",
+        "consequence": true,
+        "media": 1
+      },
+      {
+        "span": "1960",
+        "action": "pulse { lat: 5.0, lon: 18.0, radius_km: 2300, label: 'New states' }",
+        "caption": "Colony after colony becomes free. The European idea of the state now covers the whole earth.",
+        "source": "src-dec",
+        "consequence": true
+      },
+      {
+        "span": "1994-04",
+        "action": "marker.pin { at: [-1.944, 30.062], label: 'Kigali' }",
+        "caption": "In Rwanda hundreds of thousands are murdered. The world does not step in. Does sovereignty protect murderers too?",
+        "source": "src-rwa",
+        "consequence": true
+      },
+      {
+        "span": "2022-03",
+        "action": "pulse { lat: 49.0, lon: 32.0, radius_km: 480, label: 'Ukraine' }",
+        "caption": "Russia attacks its neighbour. In the United Nations 141 states vote against it.",
+        "source": "src-ukr",
+        "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "The Ratification of the Treaty of Münster, painting by Gerard ter Borch, 1648",
+      "file_url": "https://www.worldhistory.org/uploads/images/16130.jpg?v=1794454629-1657195215",
+      "source_url": "https://www.worldhistory.org/image/16130/the-ratification-of-the-treaty-of-munster",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Gerard ter Borch, National Gallery, London",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Frank Forde signing the UN Charter on behalf of Australia, San Francisco, 26 June 1945 (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Frank_Forde_signing_the_UN_Charter.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Frank_Forde_signing_the_UN_Charter.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Australian Government: Department of Information / Flinders University Library",
+      "verified": true
+    }
+  ],
+  "card": "Look at a globe: nearly every piece of land belongs to exactly one state. To someone from the year 1400 this would have seemed very odd. Whom did you obey then? It depended on whether it was about taxes, faith or war.",
+  "what": "In the Middle Ages power in Europe lay in many layers. A farmer might owe service to a lord, taxes to a king and obedience to the bishop. The emperor and the pope both claimed to stand above all others. The same place often had several masters.\n\nThen the faith split. Protestants and Catholics fought each other for more than a hundred years. In the Thirty Years’ War nearly a fifth of the people in Germany died.\n\nIn 1648 peace was made in Münster and Osnabrück. Each prince could largely decide for himself in his own land. The emperor and the pope could no longer give him orders in everything. Later scholars saw this as the birth of the sovereign state.\n\nOver the next three hundred years the European states built empires and conquered other peoples. For them sovereignty did not count. Only when the colonies became free after 1945 did the system cover the whole world. The United Nations had 51 members in 1945. Today there are 193.",
+  "how": "Sovereign means: there is nobody above it. A sovereign state makes its own laws, and no other may interfere. The French scholar Jean Bodin described this in 1576, when his country was sinking into civil war. Only one single highest power, he thought, could bring peace.\n\nFor that you need a border. On this side one law applies, on the other side another. Kings had maps drawn, set up boundary stones, collected taxes and kept standing armies. Other states had to recognise the border.\n\nStates that are equal need rules for dealing with each other: ambassadors, treaties, congresses. If one became too strong, others joined together against it.\n\nWas it really all decided in 1648? Many historians doubt it. The words “sovereignty” and “balance of power” do not even appear in the treaties. The change came slowly, before 1648 and long after it. The year has become a symbol because it is easy to remember.",
+  "why_it_matters": "The Charter of the United Nations says that all states are equal and that none may attack another. That protects small countries. In 2022 141 states therefore condemned the Russian attack on Ukraine.\n\nBut sovereignty can also be a shield for criminals. May others step in when a government murders its own people? In Rwanda in 1994 the world looked on. After that, experts proposed a new rule in 2001: whoever does not protect their people loses the right to be left alone. It is still disputed.\n\nSome problems do not stop at any border, such as the climate, diseases or the internet. In the European Union states have given up part of their power of their own free will.\n\nWhat if the emperor had won the Thirty Years’ War? Central Europe might have become one large Catholic empire, more like China than like the Europe we know. Perhaps there would have been fewer wars between neighbours. But without rivals there might also have been less pressure to try out new things.",
+  "who": [
+    {
+      "name": "Jean Bodin",
+      "role": "described sovereignty in 1576",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Thomas Hobbes",
+      "role": "called the state a Leviathan in 1651",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Emperor Ferdinand III",
+      "role": "had to give up power in the peace of 1648",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hugo Grotius",
+      "role": "Dutch founder of international law",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Jean Bodin, 1576",
+      "account": "Every state needs one highest power. Otherwise there will be civil war.",
+      "sources": [
+        "src-stanford-sovereignty"
+      ]
+    },
+    {
+      "holder": "Randall Lesaffer, legal historian",
+      "account": "That everything began in 1648 is a myth. The treaties say nothing about it. The new order came later.",
+      "sources": [
+        "src-les"
+      ]
+    },
+    {
+      "holder": "Peoples under colonial rule",
+      "account": "Europe spoke of the equality of states and denied it to the rest of the world. They had to fight for it.",
+      "sources": [
+        "src-dec"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "dead",
+      "label": "Share of the people of Germany who died in the Thirty Years’ War",
+      "low": 15,
+      "high": 33,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-loc",
+      "note": "The Library of Congress gives nearly 20 percent; others less or more."
+    },
+    {
+      "field": "un",
+      "label": "Members of the United Nations today",
+      "low": 193,
+      "high": 193,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "2024",
+      "source": "src-mem",
+      "note": "51 at the founding in 1945."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Westphalian system",
+      "language": "en",
+      "period": "Term in political science"
+    }
+  ],
+  "layers": [
+    "civilizations",
+    "conflicts"
+  ]
 }

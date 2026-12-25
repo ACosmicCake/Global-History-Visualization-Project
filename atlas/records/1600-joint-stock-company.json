@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1600-joint-stock-company",
   "kind": "process",
   "title": "The joint-stock company",
-  "summary": "In a joint-stock company, people invested capital and received part of the profits. A royal charter created the English East India Company as one on 31 December 1600. The Dutch East India Company followed in 1602; members of the public could buy its shares, and it is considered the first publicly traded company. Britain's Registration Act of 1844 and Limited Liability Act of 1855 then opened such companies more widely, and 2,488 limited liability companies formed between 1856 and 1862.",
+  "summary": "One ship to India was too dear and too risky for a single merchant. So many people each paid a part and shared the profit. From this grew the joint-stock company. It built railways and factories, and it conquered whole countries.",
   "when": {
     "start": {
       "year": 1600
@@ -47,8 +46,10 @@
     },
     "uncertainty_km": 500,
     "coordinate_sources": [
-      "src-gn-london"
-    ]
+      "src-gn-london",
+      "src-gdl"
+    ],
+    "historical_geography_source": "src-rmg-eic"
   },
   "regions": [
     "europe"
@@ -63,27 +64,36 @@
     "justification": "Investors pooling capital for shares became a basic form of large business."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions mass killing.",
   "related": [
     {
-      "id": "org-british-east-india-company",
-      "type": "has_part"
+      "id": "1602-stock-exchanges",
+      "type": "caused",
+      "because": "Shares that could not be handed back had to be sold to others, so a market arose."
+    },
+    {
+      "id": "1720-south-sea-bubble",
+      "type": "caused",
+      "because": "Shares that anyone could trade made a wild rush for quick profit possible."
     },
     {
       "id": "1602-dutch-east-india-company",
-      "type": "has_part"
+      "type": "related"
     },
     {
-      "id": "1600-rise-of-capitalism",
-      "type": "part_of"
+      "id": "org-british-east-india-company",
+      "type": "related"
     },
     {
-      "id": "1760-industrial-revolution",
-      "type": "related",
-      "because": "The capital accumulation and financial corporate structures developed by joint-stock companies financed the technologies and infrastructure of the Industrial Revolution."
+      "id": "person-adam-smith",
+      "type": "related"
     },
     {
-      "id": "1793-cotton-gin-and-black-belt",
+      "id": "1825-railway-age",
+      "type": "related"
+    },
+    {
+      "id": "1300-origins-of-modern-banking",
       "type": "related"
     }
   ],
@@ -146,7 +156,9 @@
       "date_published": "n.d.",
       "accessed": "2026-11-08",
       "opened": true,
-      "supports": "The VOC charter, public shares and first publicly traded company"
+      "supports": [
+        "The VOC charter, public shares and first publicly traded company"
+      ]
     },
     {
       "class": "scholarly",
@@ -158,12 +170,75 @@
       "title": "Accounting, Engineering, or Advertising? Limited Liability, the Company Prospectus, and the Language of Uncertainty in Victorian Britain",
       "url": "https://www.ebhsoc.org/journal/index.php/ebhs/article/download/134/115",
       "author": "Economic and Business History Society",
-      "supports": "Limited liability in British law"
+      "supports": [
+        "Limited liability in British law"
+      ]
+    },
+    {
+      "id": "src-say",
+      "url": "https://saylordotorg.github.io/text_business-law-and-the-legal-environment-v1.0-a/s46-01-historical-background.html",
+      "title": "Corporations: Historical Background",
+      "publisher": "Saylor Academy",
+      "author": "Don Mayer and others",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-sou",
+      "url": "https://www.rmg.co.uk/discover/explore/south-sea-bubble",
+      "title": "South Sea Bubble",
+      "publisher": "Royal Museums Greenwich",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-24",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ivy",
+      "url": "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929",
+      "title": "Stock Market Crash of 1929",
+      "publisher": "Federal Reserve History (Federal Reserve System)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-10-23",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gdl",
+      "url": "https://www.geodatos.net/en/coordinates/united-kingdom/london",
+      "title": "London coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Company law also developed in other countries. The pin at London is a stand-in.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The Russia Company had shares as early as 1554, and there were older forms in Italy, China and the Islamic world. Isaac Le Maire, Robert Lowe and the maid among the shareholders are documented in the specialist literature and given here from general knowledge. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-09T04:56:43.110Z",
   "changelog": [
     {
@@ -175,42 +250,233 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
+        "span": "1554",
+        "action": "marker.pin { at: [51.5133, -0.0889], label: 'The Russia Company' }",
+        "caption": "In London merchants share the cost of voyages to Russia. It is one of the first companies with shares.",
+        "source": "src-say",
+        "consequence": false
+      },
+      {
         "span": "1600-12-31",
-        "action": "marker.pin { at: [51.5133, -0.0889], label: 'East India Company' }",
-        "caption": "A royal charter lets London merchants pool their money and share the profit.",
-        "source": "src-rmg-eic",
-        "consequence": false
+        "action": "marker.pin { at: [51.5133, -0.0889], label: 'The East India Company' }",
+        "caption": "Queen Elizabeth I signs the charter for 215 merchants and investors. They alone may trade with the Indies.",
+        "source": "src-whe-eic",
+        "consequence": true
       },
       {
-        "span": "1602",
-        "action": "marker.pin { at: [52.37, 4.9], label: 'Dutch East India Company' }",
-        "caption": "In Amsterdam anybody may buy shares. This is considered the first publicly traded company.",
+        "span": "1602-08",
+        "action": "pulse { lat: 52.3731, lon: 4.8925, radius_km: 40, label: 'Shares for all' }",
+        "caption": "In Amsterdam 1,143 people buy shares in the Dutch East India Company. The first modern stock market arises.",
+        "source": "src-whe-voc",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1619",
+        "action": "route.draw { points: [52.37, 4.89, 14.9, -23.5, -33.92, 18.42, -20.2, 57.5, -6.13, 106.81], labels: ['Amsterdam', '', 'Cape of Good Hope', '', 'Batavia'] }",
+        "caption": "The company’s ships sail around Africa to Java. There it builds its own capital, Batavia.",
+        "source": "src-whe-voc",
+        "consequence": true
+      },
+      {
+        "span": "1621",
+        "action": "pulse { lat: -4.525, lon: 129.9, radius_km: 70, label: 'Banda' }",
+        "caption": "The company wants all the nutmeg for itself. Its soldiers kill over 10,000 people on the Banda Islands.",
+        "source": "src-whe-voc",
+        "consequence": true
+      },
+      {
+        "span": "1720-07",
+        "action": "chart.bars { labels: ['January', 'July'], values: [128, 1000], unit: 'pounds for one South Sea share', lat: 51.5, lon: -20 }",
+        "caption": "In London everyone is buying shares. In half a year the price rises almost eightfold. Then it crashes.",
+        "source": "src-sou",
+        "consequence": true
+      },
+      {
+        "span": "1757-06",
+        "action": "marker.pin { at: [23.8, 88.25], label: 'Plassey' }",
+        "caption": "The English company wins a battle in Bengal. A firm becomes the ruler of a country.",
+        "source": "src-whe-eic",
+        "consequence": true
+      },
+      {
+        "span": "1799-12",
+        "action": "marker.pin { at: [52.3731, 4.8925], label: 'Bankrupt' }",
+        "caption": "The Dutch company is in debt and is dissolved. It has lasted almost two hundred years.",
         "source": "src-whe-voc",
         "consequence": false
       },
       {
-        "span": "1650",
-        "action": "flow.arcs { from: [52.37, 4.9], to: [-6.13, 106.81], labels: ['Voyages paid for by shares'] }",
-        "caption": "Money from many small purses sends fleets to Asia.",
-        "source": "src-whe-voc",
-        "consequence": false
-      },
-      {
-        "span": "1855",
-        "action": "numbers.counter { value: 2488, unit: 'new limited companies, 1856 to 1862', lat: 51.51, lon: -0.09, alt: 0.6 }",
-        "caption": "British laws of 1844 and 1855 open the form to all and limit what an investor can lose.",
+        "span": "1856-07",
+        "action": "marker.pin { at: [51.4995, -0.1248], label: 'Seven people and a form' }",
+        "caption": "Britain makes it easy to found a company with limited liability. In six years almost 2,500 are set up.",
         "source": "src-ebhs-limited",
         "consequence": true
+      },
+      {
+        "span": "1899",
+        "action": "marker.pin { at: [39.158, -75.524], label: 'Delaware' }",
+        "caption": "The small American state of Delaware makes especially friendly laws for companies. Many great firms register there.",
+        "source": "src-say",
+        "consequence": true
+      },
+      {
+        "span": "1929-10",
+        "action": "marker.pin { at: [40.7067, -74.0111], label: 'The crash' }",
+        "caption": "In New York share prices collapse. Millions of people have bought shares, many of them on credit.",
+        "source": "src-ivy",
+        "consequence": true,
+        "media": 1
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Shipyard and warehouse of the Dutch East India Company in Amsterdam, print by Joseph Mulder",
+      "file_url": "https://www.worldhistory.org/uploads/images/18022.jpg",
+      "source_url": "https://www.worldhistory.org/image/18022/the-voc-wharf-and-warehouse-in-amsterdam",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Joseph Mulder, via World History Encyclopedia",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Florence Thompson with her children in a camp of pea pickers, Nipomo, California, March 1936. Photograph by Dorothea Lange",
+      "file_url": "https://tile.loc.gov/storage-services/service/pnp/fsa/8b29000/8b29500/8b29523v.jpg",
+      "source_url": "https://www.loc.gov/pictures/item/2017762903/",
+      "license": "Public domain",
+      "license_url": "https://www.loc.gov/pictures/item/2017762903/",
+      "credit": "Dorothea Lange, Library of Congress, Prints and Photographs Division, FSA/OWI Collection, LC-DIG-fsa-8b29523",
+      "verified": true
+    }
+  ],
+  "card": "A company cannot be seen, and it cannot be put in prison. It can own things, go to court and live longer than any human being. In 1602 even a maid in Amsterdam could buy a small piece of one.",
+  "what": "A voyage to Asia took about two years. Many ships sank. If a merchant put all his money into one ship, he could lose everything.\n\nThe solution was to share. On 31 December 1600 Queen Elizabeth I gave a charter to 215 merchants and investors in London. They founded the English East India Company. In 1602 the Dutch followed with a company of their own, the VOC. There anyone could join in. In August 1602 some 1,143 people in Amsterdam signed up, rich merchants as well as craftsmen and servants.\n\nWhat was new was that the money stayed in the company. Whoever wanted out could not simply ask for it back. But they could sell their share to someone else. So the first modern stock market came into being in Amsterdam.\n\nFor a long time only a king or a parliament could allow such a company. In 1856 Britain made it simple: seven people and a form were enough. Today companies with shares make a large part of all goods in the world.",
+  "how": "Three ideas make the joint-stock company so strong.\n\nThe first is sharing the risk. If a ship sinks, everyone loses a little and nobody loses everything. The second is limited liability. If the company goes bankrupt, the shareholders lose what they paid in, but not their house and home. The third is long life. People die, but the company goes on. So it can plan for decades and build things such as a railway.\n\nBut the owners do not run the business themselves. They leave it to managers. Do these look after the owners’ money or their own? Adam Smith asked this as early as 1776. He did not think much of such companies.\n\nAnd hope makes people blind. In 1720 all London wanted shares in the South Sea Company. The price rose from about 128 to 1,000 pounds in half a year. Then it collapsed. Parliament had just passed a law that made new companies difficult. It stayed in force until 1825.",
+  "why_it_matters": "Without this form there would hardly have been railways, steelworks, car factories or computer firms. No single person could have paid for them. Millions of people save for their old age today by owning small parts of companies.\n\nBut companies can also do great harm. The VOC had its own army. In 1621 its soldiers killed or enslaved almost all the people of the Banda Islands because of nutmeg. The English company ruled over large parts of India and had more than 230,000 Indian soldiers in 1857. The shareholders far away received their money and seldom asked where it came from. To this day people argue about who is responsible when a company causes damage.\n\nWhat if there had been no such companies? Kings would have had to pay for the voyages themselves, as in Spain and Portugal. Trade would have grown more slowly. India and Indonesia would perhaps have stayed free for longer. Large projects such as railways would have been matters for the state, and small family firms would be far more common.",
+  "who": [
+    {
+      "name": "Elizabeth I",
+      "role": "gave the English company its charter in 1600",
+      "type": "person",
+      "record_id": "person-elizabeth-i"
+    },
+    {
+      "name": "Isaac Le Maire",
+      "role": "large shareholder who bet on falling VOC shares",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jan Pieterszoon Coen",
+      "role": "VOC governor who had the people of Banda killed",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Adam Smith",
+      "role": "warned about managers with other people’s money",
+      "type": "person",
+      "record_id": "person-adam-smith"
+    },
+    {
+      "name": "Robert Lowe",
+      "role": "politician who opened the way for limited companies in 1856",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Merchants of the 17th century",
+      "account": "Whoever puts a little into many ships sleeps better than one who puts everything into one.",
+      "sources": [
+        "src-whe-eic"
+      ]
+    },
+    {
+      "holder": "Adam Smith, 1776",
+      "account": "He doubted that such companies had a future. Directors watch over other people’s money less carefully than over their own.",
+      "sources": [
+        "src-say"
+      ]
+    },
+    {
+      "holder": "People of the Banda Islands",
+      "account": "For them the company was not a business idea but an army that took their land and their lives.",
+      "sources": [
+        "src-whe-voc"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "inv",
+      "label": "People who bought VOC shares in Amsterdam in 1602",
+      "low": 1143,
+      "high": 1143,
+      "unit": "investors",
+      "estimate": false,
+      "as_of": "1602",
+      "source": "src-whe-voc",
+      "note": "At the first offering."
+    },
+    {
+      "field": "cap",
+      "label": "Starting capital of the VOC",
+      "low": 6400000,
+      "high": 6400000,
+      "unit": "guilders",
+      "estimate": false,
+      "as_of": "1602",
+      "source": "src-whe-voc",
+      "note": "Amsterdam gave more than half."
+    },
+    {
+      "field": "lim",
+      "label": "British limited companies founded 1856 to 1862",
+      "low": 2488,
+      "high": 2488,
+      "unit": "companies",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-ebhs-limited",
+      "note": "From July 1856 to November 1862."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Public limited company",
+      "language": "en",
+      "period": "Modern legal form"
+    },
+    {
+      "name": "Corporation",
+      "language": "en",
+      "period": "Usual word in the United States"
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ]
 }
