@@ -1,12 +1,11 @@
 {
   "id": "1100-magnetic-compass",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "process",
   "title": "The magnetic compass",
-  "summary": "The Chinese long knew that a magnetic needle points north-south, and by the eleventh century they had turned their south pointer into a magnetic compass. In Song times the needle was made smaller and fixed to a stem, sometimes in a small case with a glass top, which suited it to sea travel. The first reports of such use date to 1119. The first definite European account, by Alexander Neckam, dates from about 1187, and the compass also reached the Islamic world.",
+  "summary": "A needle rubbed on a certain stone always turns the same way. In China people first used it to choose good places for houses and graves. Around 1100 sailors took it on board. From then on they could hold their course under cloudy skies.",
   "when": {
     "start": {
       "year": 1000
@@ -16,7 +15,7 @@
     },
     "precision": "century",
     "uncertainty": {
-      "note": ""
+      "note": "The Chinese knew for more than a thousand years that a lodestone points south. The needle is first described in the 11th century, its use at sea first reported in 1119. Europe follows in the 1180s."
     },
     "as_recorded": [
       {
@@ -43,8 +42,10 @@
     },
     "uncertainty_km": 1500,
     "coordinate_sources": [
-      "src-geonames-guangzhou"
-    ]
+      "src-geonames-guangzhou",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-enc-compass"
   },
   "regions": [
     "eastern_asia",
@@ -63,17 +64,30 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1418-age-of-discovery",
+      "type": "caused",
+      "because": "Far from the coast sailors could hold a course only with the needle."
+    },
+    {
       "id": "1088-magnetic-compass-dream-pool-essays",
-      "type": "part_of"
+      "type": "caused_by",
+      "because": "Shen Kuo wrote down what fortune tellers knew about rubbed needles."
     },
     {
       "id": "person-shen-kuo",
       "type": "related"
     },
     {
+      "id": "1405-zheng-he-treasure-voyages",
+      "type": "related"
+    },
+    {
       "id": "1492-columbus-first-voyage",
-      "type": "related",
-      "because": "The adoption of the mariner's magnetic compass made transoceanic navigation across the Atlantic possible."
+      "type": "related"
+    },
+    {
+      "id": "0100-indian-ocean-trade-network",
+      "type": "related"
     }
   ],
   "sources": [
@@ -126,21 +140,131 @@
       ]
     },
     {
-      "id": "src-jon-compasses",
+      "id": "src-nas",
+      "url": "https://pwg.gsfc.nasa.gov/earthmag/mill_2.htm",
+      "title": "Magnetism before 1600",
+      "publisher": "NASA Goddard Space Flight Center",
+      "author": "David P. Stern",
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "scholarly",
-      "publisher": "The Journal of Navigation (Cambridge University Press)",
-      "title": "Were Compasses used in Antiquity?",
-      "url": "https://cambridge.org/core/journals/journal-of-navigation/article/were-compasses-used-in-antiquity/AE080A84AEE68C9EDC2217230AEF2D2F",
-      "author": "The Journal of Navigation",
-      "date_published": "n.d.",
-      "accessed": "2026-11-09",
       "opened": true,
-      "supports": "First definite European account of the compass"
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-pet",
+      "url": "https://gutenberg.org/cache/epub/50524/pg50524-images.html",
+      "title": "The Letter of Petrus Peregrinus on the Magnet, A.D. 1269",
+      "publisher": "Project Gutenberg",
+      "author": "Petrus Peregrinus",
+      "date_published": "1269",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-iee",
+      "url": "https://reach.ieee.org/wp-content/uploads/2016/11/REACH-Early-Maritime-Navigation-Background-Information.pdf",
+      "title": "Early Maritime Navigation: background information",
+      "publisher": "IEEE REACH",
+      "author": null,
+      "date_published": "2016",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-she",
+      "url": "https://www.schoolsobservatory.org/learn/history/biographies/shen-kuo",
+      "title": "Shen Kuo",
+      "publisher": "The Schools’ Observatory",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-img",
+      "url": "https://wellcomecollection.org/works/pua5r5gp",
+      "title": "Feng shui geometric compass",
+      "publisher": "Wellcome Collection",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "media",
+        "how"
+      ]
+    },
+    {
+      "id": "src-zh",
+      "url": "https://asiasociety.org/education/chinese-trade-indian-ocean",
+      "title": "Chinese Trade in the Indian Ocean",
+      "publisher": "Asia Society",
+      "author": "Jean Johnson",
+      "accessed": "2026-10-22",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-col",
+      "url": "https://www.gutenberg.org/cache/epub/18571/pg18571.txt",
+      "title": "The Northmen, Columbus and Cabot, 985-1503: The Voyages of Columbus (Journal of the First Voyage)",
+      "publisher": "Project Gutenberg / Charles Scribner's Sons",
+      "author": "Christopher Columbus (abstracted by Bartolomé de las Casas; translated by Clements R. Markham; edited by Edward Gaylord Bourne)",
+      "date_published": "1906",
+      "accessed": "2026-10-21",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/china/guangzhou",
+      "title": "Guangzhou coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "How the compass travelled west remains uncertain. The pin at Guangzhou is a stand-in for Song China.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Whether Europe took over the compass from China is not known. The Earth’s liquid iron core, sailing in winter, medieval ideas about the needle, Polynesian and Viking navigation and compasses in aircraft are general knowledge. Dates for the first use at sea vary by a few years (1111 to 1119). The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-09T04:56:41.182Z",
   "changelog": [
     {
@@ -152,42 +276,207 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 155,
     "beats": [
       {
-        "span": "1050",
-        "action": "polity.show { names: [Northern Song], as_of: 1100, label: 'Song China', keep: 0 }",
-        "caption": "The Chinese have long known that a magnet points south. By the 11th century they have made it into a compass.",
-        "source": "src-afe-compass",
-        "consequence": false
-      },
-      {
-        "span": "1119",
-        "action": "flow.arcs { from: [23.1167, 113.25], to: [10.8, 106.7], labels: ['Steering by needle'] }",
-        "caption": "A small needle on a stem, in a case, works on a rolling ship. Its use at sea is reported by 1119.",
-        "source": "src-afe-compass",
-        "consequence": false
-      },
-      {
-        "span": "1187",
-        "action": "marker.pin { at: [51.75, -0.34], label: 'Alexander Neckam' }",
-        "caption": "In about 1187 an Englishman, Alexander Neckam, writes the first definite account in Europe.",
+        "span": "-0300",
+        "action": "pulse { lat: 35, lon: 110, radius_km: 600, label: 'The south pointer' }",
+        "caption": "In China people know a stone that always turns to the south. Travellers use it, and later the masters of feng shui.",
         "source": "src-enc-compass",
         "consequence": false
       },
       {
-        "span": "1250",
-        "action": "pulse { lat: 28, lon: 50, radius_km: 1800, label: 'Islamic world' }",
-        "caption": "Sailors of the Islamic world use it too.",
-        "source": "src-jon-compasses",
+        "span": "1044",
+        "action": "marker.pin { at: [34.7986, 114.3074], label: 'Kaifeng' }",
+        "caption": "A military handbook describes how soldiers find their way at night: with a small iron fish on water.",
+        "source": "src-enc-compass",
+        "consequence": false
+      },
+      {
+        "span": "1088",
+        "action": "marker.pin { at: [32.2109, 119.4551], label: 'Shen Kuo' }",
+        "caption": "Shen Kuo writes down how a needle is rubbed on the stone and hung up by a thread.",
+        "source": "src-she",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1119",
+        "action": "flow.arcs { from: [23.12, 113.25], to: [10.8, 106.7, -2.98, 104.76], labels: ['Champa', 'Sumatra'], alt: 0.7 }",
+        "caption": "Ships from Guangzhou sail with a needle on board. When clouds cover the sky it shows the pilot the way.",
+        "source": "src-afe-compass",
+        "consequence": true
+      },
+      {
+        "span": "1187",
+        "action": "marker.pin { at: [51.755, -0.336], label: 'St Albans' }",
+        "caption": "An English monk writes about sailors with a needle on a pivot. It is the first mention in Europe.",
+        "source": "src-nas",
+        "consequence": true
+      },
+      {
+        "span": "1232",
+        "action": "marker.pin { at: [32.5, 53.5], label: 'Persia' }",
+        "caption": "A Persian tale mentions the needle too. How the knowledge travelled nobody knows.",
+        "source": "src-iee",
+        "consequence": false
+      },
+      {
+        "span": "1269-08",
+        "action": "marker.pin { at: [41.507, 15.334], label: 'Lucera' }",
+        "caption": "A Frenchman in an army camp tests magnets. He puts the needle in a case with 360 degrees.",
+        "source": "src-pet",
+        "consequence": true
+      },
+      {
+        "span": "1300",
+        "action": "flow.arcs { from: [44.41, 8.93], to: [41.38, 2.17, 36.9, 10.18, 41.01, 28.95], labels: ['Barcelona', 'Tunis', 'Constantinople'], alt: 0.55 }",
+        "caption": "Italian ships now carry the compass. New charts show coasts and straight courses from port to port.",
+        "source": "src-iee",
+        "consequence": true
+      },
+      {
+        "span": "1405",
+        "action": "route.draw { points: [32.06, 118.78, 2.19, 102.25, 6.93, 79.85, 11.25, 75.78], labels: ['Nanjing', 'Melaka', 'Ceylon', 'Calicut'], alt: 1.0 }",
+        "caption": "Zheng He’s huge fleet sails from China to India, along courses that pilots know by the needle.",
+        "source": "src-zh",
+        "consequence": true
+      },
+      {
+        "span": "1492-09",
+        "action": "route.draw { points: [28.1, -17.1, 28, -45, 24.05, -74.49], labels: ['Canary Islands', '', 'Bahamas'], alt: 1.1 }",
+        "caption": "In the middle of the Atlantic Columbus notices that the needle no longer points at the Pole Star. The crew is frightened.",
+        "source": "src-col",
+        "consequence": true
+      },
+      {
+        "span": "1600",
+        "action": "marker.pin { at: [51.5074, -0.1278], label: 'William Gilbert' }",
+        "caption": "In London a doctor explains the riddle: the Earth itself is a great magnet.",
+        "source": "src-iee",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Chinese feng shui compass with a needle in the middle",
+      "file_url": "https://iiif.wellcomecollection.org/image/L0045144/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/pua5r5gp",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "Fog. No land, no sun, no star. A pilot from Guangzhou takes out a small bowl of water. On it floats a needle. It trembles, turns and stops. Now he knows where south is.",
+  "what": "There is a black stone that attracts iron. It is called lodestone. In ancient China people noticed something else: if it can turn freely, it always comes to rest pointing south. For over a thousand years this served mainly for feng shui. Houses, temples and graves were to stand in harmony with the landscape.\n\nIn 1088 the scholar Shen Kuo described how fortune tellers rubbed a needle on the stone and so made it a pointer. Soon after, sailors used the trick. The first reports of it date from 1119. In good weather they steered by the sun and stars, in fog by the needle.\n\nIn Europe the English monk Alexander Neckam wrote about it in the 1180s. In the Islamic world it appears in a text from 1232. Nobody knows whether it travelled there from China or was discovered again.\n\nFrom about 1300 it stood on the ships of the Italians. A round card with the winds on it turned the needle into a real instrument.",
+  "how": "The Earth itself is a large magnet. Deep inside it liquid iron moves and creates a magnetic field. A magnetised needle lines up with it. In the Middle Ages no one could know that. Many thought that the needle was drawn by the Pole Star or by a mountain of magnets in the far north.\n\nIn 1269 Petrus Peregrinus, a Frenchman, was lying with an army outside an Italian town. There he wrote a letter about magnets. He tried things out instead of only reading: like poles push each other away. Break a magnet, and each half has two poles again. He put a needle on a pivot and set a scale of 360 degrees around it.\n\nBut the needle does not point exactly north. Shen Kuo already knew that. How far it is off depends on where you are. On his voyage in 1492 Columbus saw with alarm that it had shifted.\n\nIn 1600 the English doctor William Gilbert built a small globe out of lodestone and showed on it: the Earth is a magnet.",
+  "why_it_matters": "Before the compass hardly any ship in the Mediterranean sailed in winter, because clouds hid the stars. With the needle people could sail for almost the whole year. Italian mapmakers drew coasts with an accuracy that had never been seen before. In China the fleets of Zheng He followed fixed courses in degrees from Nanjing to Africa.\n\nThe compass did not make the great voyages all by itself. Polynesians found tiny islands in the largest ocean without any needle, by stars, waves and birds. Vikings reached America without one.\n\nToday a satellite tells us where we are. But ships and aeroplanes still have a magnetic compass on board. It needs no electricity.\n\nWhat if the needle had stayed with the fortune tellers? Then sailors would have followed coasts and stars for longer. The leap across the Atlantic would have been more dangerous, but not impossible, for the winds blow reliably there. Above all something else would have been missing: the first experiments with magnets. From them grew the knowledge of electricity, and with it motors and radio.",
+  "who": [
+    {
+      "name": "Feng shui masters",
+      "role": "used the south pointer for houses and graves",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Shen Kuo",
+      "role": "described the magnetic needle in 1088",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Alexander Neckam",
+      "role": "first wrote about the needle in Europe, in the 1180s",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Petrus Peregrinus",
+      "role": "carried out experiments with magnets in 1269",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "William Gilbert",
+      "role": "recognised the Earth as a magnet in 1600",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A feng shui master",
+      "account": "The needle shows how the breath of the earth flows. It is about more than direction.",
+      "sources": [
+        "src-img",
+        "src-enc-compass"
+      ]
+    },
+    {
+      "holder": "A helmsman",
+      "account": "By day I watch the sun, by night the stars, and under clouds the needle.",
+      "sources": [
+        "src-afe-compass"
+      ]
+    },
+    {
+      "holder": "Petrus Peregrinus",
+      "account": "Do not only read about the stone. Take it in your hand and test it.",
+      "sources": [
+        "src-pet"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "sea",
+      "label": "First report of a compass used at sea",
+      "low": 1119,
+      "high": 1119,
+      "unit": "year CE",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-afe-compass",
+      "note": "In a Chinese text about Guangzhou."
+    },
+    {
+      "field": "eur",
+      "label": "Years until the first mention in Europe",
+      "low": 61,
+      "high": 70,
+      "unit": "years",
+      "estimate": true,
+      "as_of": "1187",
+      "source": "src-iee",
+      "note": "Neckam wrote in the 1180s, 1187 at the latest."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "South pointer",
+      "language": "en",
+      "period": "Translation of the Chinese name, 指南针 zhǐnánzhēn"
+    }
+  ],
+  "layers": [
+    "technology"
+  ]
 }
