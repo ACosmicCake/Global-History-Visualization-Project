@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:mig-1",
-  "updated": "2026-11-04",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "-45ka-modern-humans-across-eurasia",
   "kind": "process",
-  "title": "Modern humans spread across Eurasia",
-  "summary": "Around 45,000 years ago small groups of Homo sapiens appear across Eurasia, from Germany and Bulgaria to Siberia, with another at Tianyuan near Beijing about 40,000 years ago. Some of these early groups, such as the one at Ranis, left no descendants among people alive today.",
+  "title": "Modern humans across Eurasia",
+  "summary": "Around 45,000 years ago small groups of people like us appeared from Bulgaria to Siberia and China. There were a few hundred of them, and many of these groups died out. In almost everyone alive today they live on in a trace of Neanderthal DNA.",
   "when": {
     "start": {
       "year": -43040
@@ -18,7 +17,7 @@
     },
     "precision": "millennium",
     "uncertainty": {
-      "note": "Years are 1950 minus the age. Ranis13: 43,400-46,580 cal BP (midpoint 44,990). Bacho Kiro: occupation window 45,820-43,650 years ago (midpoint 44,735). Ust'-Ishim: \"approximately 44 kyr\" (Sumer et al. 2024); the 2014 genome paper gives 46,880-43,210 cal BP. Tianyuan: about 40,000 years. The sites are separate population records, not one migrating group; route order follows date and west-to-east position. Levant sites are omitted because no opened source dates them."
+      "note": "Dates before about 40,000 years ago are at the limit of the radiocarbon method. The four best-known sites lie between about 47,000 and 40,000 years ago."
     },
     "as_recorded": [
       {
@@ -97,7 +96,8 @@
       "src-wd-bacho",
       "src-wd-ustishim",
       "src-wd-tianyuan"
-    ]
+    ],
+    "historical_geography_source": "src-sumer2024"
   },
   "regions": [
     "europe",
@@ -116,12 +116,33 @@
   "audience_note": null,
   "related": [
     {
-      "id": "-70ka-out-of-africa",
-      "type": "caused_by",
-      "because": "These groups descended from the population that left Africa."
+      "id": "-40ka-extinction-of-neanderthals",
+      "type": "caused",
+      "because": "Competition with the newcomers was probably one reason why the Neanderthals vanished."
     },
     {
-      "id": "-40ka-extinction-of-neanderthals",
+      "id": "-70ka-out-of-africa",
+      "type": "caused_by",
+      "because": "The groups descended from people who had recently left Africa."
+    },
+    {
+      "id": "-47ka-neanderthal-modern-human-interbreeding",
+      "type": "related"
+    },
+    {
+      "id": "-40ka-oase-early-modern-human",
+      "type": "related"
+    },
+    {
+      "id": "-65ka-peopling-of-sahul",
+      "type": "related"
+    },
+    {
+      "id": "-34000-chauvet-cave-paintings",
+      "type": "related"
+    },
+    {
+      "id": "-23ka-peopling-of-the-americas",
       "type": "related"
     }
   ],
@@ -229,33 +250,107 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-oas",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/4537386",
+      "title": "An early modern human from Romania with a recent Neanderthal ancestor",
+      "publisher": "Nature (via PubMed Central)",
+      "author": "Fu, Hajdinjak, Moldovan and others",
+      "date_published": null,
+      "accessed": "2026-10-22",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-chau",
+      "url": "https://www.worldhistory.org/Chauvet_Cave/",
+      "title": "Chauvet Cave",
+      "publisher": "World History Encyclopedia",
+      "author": "Emma Groeneveld",
+      "date_published": "2017-02-12",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ias",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12184710/",
+      "title": "Neanderthal ancestry through time: Insights from genomes of ancient and present-day humans (Science 386:eadq3010)",
+      "publisher": "Science (AAAS, via PubMed Central)",
+      "author": "Leonardo N. M. Iasi, Manjusha Chintalapati, Laurits Skov, Alba Bossoms Mesa et al.",
+      "date_published": "2024-12-13",
+      "accessed": "2026-10-21",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "how"
+      ]
     }
   ],
-  "reviewer_note": "Least sure: Ust'-Ishim at 44 ka (Sumer) versus 45 ka midpoint (2014 paper); Ranis point is the town, not the cave; the four sites are not one migrating band, and Levant stepping stones are omitted for lack of an opened source.",
+  "reviewer_note": "The present share of Neanderthal DNA, its effects, sewn furs and dark skin are general knowledge; the genomes lack the variants for light skin. The sites are separate groups, not one march. The voices are composed. The counterfactual is a judgement.",
   "animation": {
-    "template": "path",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 30,
+    "duration_s": 120,
     "beats": [
       {
-        "span": "46,580-43,400 cal BP",
-        "action": "pulse { radius_km: 200 }",
-        "caption": "About 45,000 years ago a small modern human group lives at Ranis in Germany, among Neanderthals.",
-        "source": "src-sumer2024",
-        "consequence": false
+        "span": "-46000",
+        "action": "pulse { lat: 33.5, lon: 42.0, radius_km: 900, label: 'Somewhere in western Asia', alt: 0.8 }",
+        "caption": "People from Africa and Neanderthals have children together. Almost everyone alive today carries a trace of it.",
+        "source": "src-ias",
+        "consequence": true
       },
       {
-        "span": "45,820-43,650 years ago / c. 44 ka",
-        "action": "path.trace {}",
-        "caption": "Modern humans occupy Bacho Kiro Cave in Bulgaria and reach Ust-Ishim in western Siberia within the same few thousand years.",
+        "span": "-43500",
+        "action": "route.draw { points: [33.5, 42.0, 39.0, 35.0, 42.95, 25.43], labels: ['Near East', 'Anatolia', 'Bacho Kiro'], alt: 0.6 }",
+        "caption": "In a cave in Bulgaria a group stays for a while. They wear cave bear teeth around their necks.",
         "source": "src-mpg-bacho",
+        "consequence": true
+      },
+      {
+        "span": "-43040",
+        "action": "flow.arcs { from: [42.95, 25.43], to: [50.66, 11.57], labels: ['Ranis'], alt: 0.4 }",
+        "caption": "Hunters push on into the cold north. There are perhaps 300 of them in all, and their line will die out.",
+        "source": "src-sumer2024",
+        "consequence": true
+      },
+      {
+        "span": "-42500",
+        "action": "flow.arcs { from: [39.0, 52.0], to: [57.7, 71.17], labels: ['Ust’-Ishim'], alt: 0.9 }",
+        "caption": "At the same time a man is hunting in western Siberia. His thigh bone will give us one of the oldest human genomes.",
+        "source": "src-sumer2024",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "-38600",
+        "action": "marker.pin { at: [45.017, 21.833], label: 'Oase', alt: 0.35 }",
+        "caption": "In Romania a young man has a Neanderthal ancestor only four to six generations back.",
+        "source": "src-oas",
         "consequence": false
       },
       {
-        "span": "c. 40,000 years ago",
-        "action": "region.fill { radius_km: 300 }",
-        "caption": "By about 40,000 years ago a modern human lives at Tianyuan Cave near Beijing, related to many living Asians and Native Americans.",
+        "span": "-38050",
+        "action": "route.draw { points: [57.7, 71.17, 50.0, 88.0, 47.0, 107.0, 39.66, 115.87], labels: ['Siberia', 'Altai', 'Mongolia', 'Tianyuan'], alt: 1.0 }",
+        "caption": "People live near today’s Beijing. Many Asians and Native Americans are related to them.",
         "source": "src-mpg-tianyuan",
+        "consequence": true
+      },
+      {
+        "span": "-34000",
+        "action": "marker.pin { at: [44.388, 4.414], label: 'Chauvet Cave', alt: 0.35 }",
+        "caption": "The Neanderthals are gone. In the light of torches people paint lions and rhinos on the rock.",
+        "source": "src-chau",
         "consequence": true
       }
     ]
@@ -270,7 +365,138 @@
       "date": "2026-11-04",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
-  "published_at": "2026-10-22T06:07:22.807Z"
+  "published_at": "2026-10-22T06:07:22.807Z",
+  "media": [
+    {
+      "type": "image",
+      "title": "Femur of Ust'-Ishim man, western Siberia, c. 45,000 years ago",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Femur_ust-ishim_2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Femur_ust-ishim_2.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "CRamosAcosta / Own work",
+      "verified": true
+    }
+  ],
+  "card": "In a cave in Thuringia lay splinters of bone, thrown into boxes in the 1930s. Ninety years later their genes were read. The dead belonged to a family of explorers. None of us descends from them.",
+  "what": "After leaving Africa people mixed with Neanderthals somewhere in western Asia. That happened between about 49,000 and 45,000 years ago, over a few dozen generations. Then everything went quickly.\n\nBy around 45,000 years ago modern humans were living in Bacho Kiro in Bulgaria. They wore the teeth of cave bears as pendants. At the same time others hunted near Ranis in Germany, in a landscape like northern Scandinavia today. One man’s thigh bone was found by the river Irtysh in Siberia, near Ust’-Ishim. About 40,000 years ago people lived in Tianyuan Cave near Beijing.\n\nGenes show how few they were. The group to which Ranis belonged had about 300 members. It left no descendants. The man from Tianyuan, by contrast, is related to many Asians and Native Americans of today.\n\nIn these same millennia the Neanderthals vanished. For a time both kinds of human lived side by side, sometimes only a few valleys apart.",
+  "how": "How can one know so much about people who left no writing? Bones contain DNA, and with luck it survives in cold caves. Long stretches of Neanderthal DNA mean that the mixing was recent, because with each generation the pieces become shorter. In a man from the cave of Oase in Romania researchers found an ancestor who was a Neanderthal only four to six generations back.\n\nWhy did they spread so fast? They were not better adapted to the cold. Their skin was still dark, and their bodies were made for warmth. They relied on what they could make: sewn furs, fires, long thin blades and spears.\n\nContacts helped too. The flint in Bacho Kiro came from up to 180 kilometres away. Whoever knows people elsewhere can go to them in a bad year.\n\nOften it was not enough. Many groups died out, and new ones moved into the empty land.",
+  "why_it_matters": "The settling of Eurasia was not a triumphal march. It was a series of attempts, and most of them failed. We are descended from the few that did not.\n\nWhat they brought with them remained. Paintings, flutes and carved figures appear in Europe soon afterwards. From the same wave came the ancestors of the people of Australia, Asia and America.\n\nAnd we carry a memory of the encounter. All people outside Africa have one to two percent Neanderthal DNA, and through later migrations many in Africa have a little too. It affects the skin, the immune system and perhaps sleep.\n\nWhat if Neanderthals and modern humans had never met? Modern humans would probably have settled Eurasia all the same. But they would have lacked some useful genes against local germs. And without competition the Neanderthals might have lasted a little longer. Climate and small numbers were already hard on them. Whether they would have survived until today nobody can say.",
+  "who": [
+    {
+      "name": "The people of Ranis",
+      "role": "hunters in the cold north, without descendants today",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The man of Ust’-Ishim",
+      "role": "hunter in Siberia, one of the oldest human genomes",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The Tianyuan man",
+      "role": "related to today’s East Asians and Native Americans",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Svante Pääbo",
+      "role": "geneticist whose team read the DNA of early humans",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A woman at the fire near Ranis",
+      "account": "We have not seen strangers for two winters. My daughter will need a man.",
+      "sources": [
+        "src-sumer2024"
+      ]
+    },
+    {
+      "holder": "A Neanderthal who sees them",
+      "account": "They are thin and dark and they talk a lot. They stay longer than we thought.",
+      "sources": [
+        "src-mpg-bacho"
+      ]
+    },
+    {
+      "holder": "A geneticist",
+      "account": "We used to look for the first Europeans. We found people who are nobody’s ancestors.",
+      "sources": [
+        "src-sumer2024"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "ran",
+      "label": "Age of the oldest bones from Ranis",
+      "low": 43400,
+      "high": 46580,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-sumer2024",
+      "note": "Calibrated radiocarbon dates."
+    },
+    {
+      "field": "pop",
+      "label": "Size of the group to which Ranis belonged",
+      "low": 242,
+      "high": 374,
+      "unit": "people",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-sumer2024",
+      "note": "Best estimate about 300, from the DNA."
+    },
+    {
+      "field": "nea",
+      "label": "Neanderthal share in the man from Oase",
+      "low": 6,
+      "high": 9,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-oas",
+      "note": "Today outside Africa it is one to two percent."
+    },
+    {
+      "field": "fli",
+      "label": "Distance flint was carried to Bacho Kiro",
+      "low": 180,
+      "high": 180,
+      "unit": "km",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-mpg-bacho",
+      "note": "At most."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Initial Upper Palaeolithic dispersal",
+      "language": "en",
+      "period": "Research term"
+    }
+  ],
+  "layers": [
+    "people"
+  ]
 }
