@@ -481,6 +481,27 @@ async function run(name, opts, budget) {
   await page.evaluate(() => window.atlas.goTo('place-rome'));
   check(await soon(() => !window.Sequence.playing && document.body.dataset.player === '0' && window.atlas.state.selected === 'place-rome'), 'opening another entry ends the story');
   await page.click('#d-back');
+  // in deep time a story's names ride the plates with their places, instead of staying at today's position behind the globe
+  await page.evaluate(() => window.atlas.goTo('species-lystrosaurus'));
+  await page.waitForSelector('#play-seq', { state: 'attached', timeout: 30000 });
+  await page.waitForTimeout(1500);
+  await page.evaluate(() => document.querySelector('#play-seq').click());
+  check(await soon(() => {   // names are the sprites that sit just above their point (sequence.js, tag)
+    const g = window.atlas.globe; let seen = false;
+    g.scene().traverseVisible(o => { if (o.isSprite && o.renderOrder === 9 && o.center.y === -0.35) seen ||= g.toGeoCoords(o.getWorldPosition(o.position.clone())).lat < -45; });
+    return window.Sequence.playing && window.atlas.state.t < -2e8 && seen;
+  }), 'a story 250 million years back names its place where the plates had carried it');
+  await page.click('#p-close');
+  await soon(() => document.body.dataset.player === '0');
+  await page.click('#d-back');
+  // a Snowball Earth's ice is gone on the date the glaciation ended
+  const ice = [];
+  for (const ma of [663, 662, 636, 635]) {
+    await at(-ma * 1e6);
+    await page.waitForTimeout(300);
+    ice.push(await page.evaluate(() => { let lat; window.atlas.globe.scene().traverse(o => { lat = o.material?.uniforms?.iceLat?.value ?? lat; }); return lat; }));
+  }
+  check(ice[0] < 10 && ice[1] === 90 && ice[2] < 10 && ice[3] === 90, `the ice goes when each Snowball Earth ends (drawn poleward of ${ice.join(', ')} degrees)`);
 
   await page.goto(`${BASE}#t=1945&l=modern&r=${id}`);
   await page.reload({ waitUntil: 'domcontentloaded' });

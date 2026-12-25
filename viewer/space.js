@@ -760,15 +760,19 @@
     setPlateLines(ma);
   }
   // The latitude poleward of which ice is drawn, for the major glaciations (a schematic picture by latitude, not a
-  // reconstruction of the ice sheets): the Cryogenian "Snowball Earth" glaciations (Sturtian c. 717-660 Ma, Marinoan
+  // reconstruction of the ice sheets): the Cryogenian "Snowball Earth" glaciations (Sturtian c. 717-662 Ma, Marinoan
   // c. 650-635 Ma) reach the tropics; the end-Ordovician (c. 445 Ma) and late Paleozoic (c. 335-260 Ma) ice ages
   // cover the polar regions; Antarctica's ice sheet grows from about 34 Ma. 90 means no ice.
-  const ICE = [[717, 660, 8], [650, 635, 8], [446, 443, 58], [335, 260, 55], [34, 0, 68]];
+  // Each entry: from, to, latitude. The two Snowball Earth entries stop 1 My before the date the glaciation ended (662
+  // and 635 Ma), a drawing choice: the thaw then plays over that last million years and the globe is clear on the date.
+  const ICE = [[717, 663, 8], [650, 636, 8], [446, 443, 58], [335, 260, 55], [34, 0, 68]];
   function iceLine(ma) {
     let lat = 90;
     for (const [a, b, l] of ICE) {
-      const out = Math.max(0, b - ma, ma - a);   // millions of years outside the glaciation; the ice fades over 8 My, so a scrub through it doesn't flash
-      if (out < 8) lat = Math.min(lat, l + ((90 - l) * out) / 8);
+      // Millions of years outside the glaciation, over the time the ice takes to fade: 8 My, so a scrub through it doesn't
+      // flash, but 1 My for the end of a Snowball Earth, which was abrupt.
+      const fade = ma < b && a > 600 ? 1 : 8, out = Math.max(0, b - ma, ma - a) / fade;
+      if (out < 1) lat = Math.min(lat, l + (90 - l) * out);
     }
     return lat;
   }
