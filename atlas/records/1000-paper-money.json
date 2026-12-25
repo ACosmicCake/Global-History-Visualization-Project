@@ -1,14 +1,13 @@
 {
   "id": "1000-paper-money",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "kind": "process",
   "title": "Paper money",
-  "summary": "To avoid carrying strings of coins, merchants in late Tang China, around 900 CE, began trading receipts from deposit shops. In the 1020s the Song government took over the system, producing the world's first government-issued paper money. High inflation made it almost obsolete in the late 13th century, though Marco Polo reported its wide use under the Yuan. In Europe, Stockholms Banco issued the first real banknotes in 1661. Its success ended in a bank failure.",
+  "summary": "Around 1000 merchants in Sichuan carried iron coins so heavy that they preferred paper receipts. Soon the state printed notes itself. China used paper money six centuries before Europe. It also learned first what happens when a state prints too much.",
   "when": {
     "start": {
       "year": 900
@@ -18,7 +17,11 @@
     },
     "precision": "century",
     "uncertainty": {
-      "note": ""
+      "note": "Receipts used like money appear in late Tang China around 900. The first state notes followed in the 1020s. The end date marks the first banknotes in Europe.",
+      "start_minus_years": 100,
+      "start_plus_years": 100,
+      "end_minus_years": 0,
+      "end_plus_years": 0
     },
     "as_recorded": [
       {
@@ -45,8 +48,10 @@
     },
     "uncertainty_km": 800,
     "coordinate_sources": [
-      "src-geonames-chengdu"
-    ]
+      "src-geonames-chengdu",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-gla"
   },
   "regions": [
     "eastern_asia",
@@ -65,17 +70,38 @@
   "audience_note": null,
   "related": [
     {
-      "id": "1024-jiaozi-paper-money",
-      "type": "has_part"
+      "id": "0105-cai-lun-papermaking",
+      "type": "caused_by",
+      "because": "Tough, cheap paper made of mulberry bark was a material that notes could be printed on."
     },
     {
-      "id": "0105-cai-lun-papermaking",
-      "type": "related",
-      "because": "Papermaking provided the light, resilient, and printable medium required to replace metallic coin strings."
+      "id": "1024-jiaozi-paper-money",
+      "type": "caused",
+      "because": "When private issuers went bankrupt, the state in Sichuan took over the notes."
     },
     {
       "id": "polity-song-dynasty",
-      "type": "part_of"
+      "type": "related"
+    },
+    {
+      "id": "1271-yuan-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "1271-marco-polo-journey-to-china",
+      "type": "related"
+    },
+    {
+      "id": "0700-woodblock-printing",
+      "type": "related"
+    },
+    {
+      "id": "1300-origins-of-modern-banking",
+      "type": "related"
+    },
+    {
+      "id": "1694-central-banking",
+      "type": "related"
     }
   ],
   "sources": [
@@ -136,10 +162,75 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "First banknotes in Europe, 1661"
+      "supports": [
+        "First banknotes in Europe, 1661"
+      ]
+    },
+    {
+      "id": "src-gla",
+      "url": "https://www.hoover.org/sites/default/files/2025-02/The%20Rise%20and%20Demise%20of%20Paper%20Money%20in%20Imperial%20China.pdf",
+      "title": "The Rise and Demise of Paper Money in Imperial China",
+      "publisher": "Hoover Institution",
+      "author": "Richard von Glahn",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-pol",
+      "url": "https://historyofinformation.com/detail.php?id=243",
+      "title": "Marco Polo Describes the Issue of Paper Money in the Mongol Empire",
+      "publisher": "HistoryofInformation.com",
+      "author": "Marco Polo, translated by Henry Yule",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nix",
+      "url": "https://www.federalreservehistory.org/essays/gold-convertibility-ends?",
+      "title": "Nixon Ends Convertibility of U.S. Dollars to Gold and Announces Wage/Price Controls",
+      "publisher": "Federal Reserve History",
+      "author": "Sandra Kollen Ghizoni",
+      "date_published": "2013-11-22",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/china/chengdu",
+      "title": "Chengdu coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Paper money after 1661 is not traced here. The pin at Chengdu is a stand-in for Sichuan, where one source places the first government certificates.",
+  "reviewer_note": "Whether the receipts of the Tang count as paper money is a matter of definition. The Hoover paper gives 1023 for the state issue; the first notes went out in early 1024. The inflation in France, Germany and Zimbabwe, the red seals and the reward for reporting forgers are general knowledge. The counterfactual is a judgement.",
   "published_at": "2026-11-09T05:52:22.253Z",
   "changelog": [
     {
@@ -151,42 +242,218 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 150,
     "beats": [
       {
         "span": "0900",
-        "action": "marker.pin { at: [34.2583, 108.9286], label: 'Tang merchants' }",
-        "caption": "Strings of coins are heavy. Merchants leave them at a deposit shop and trade the receipts instead.",
+        "action": "marker.pin { at: [34.2583, 108.9286], label: '“Flying money”' }",
+        "caption": "Merchants in the China of the Tang hand in their coins and get a receipt. In another city they are paid out.",
         "source": "src-columbia-papermoney",
         "consequence": false
       },
       {
-        "span": "1024",
-        "action": "marker.pin { at: [30.666667, 104.066667], label: 'Sichuan, 1020s' }",
-        "caption": "The Song government takes over and prints the first paper money issued by a state.",
-        "source": "src-columbia-papermoney",
+        "span": "0995",
+        "action": "marker.pin { at: [30.6667, 104.0667], label: 'Chengdu' }",
+        "caption": "In Sichuan the coins are made of iron and terribly heavy. Merchants issue paper notes that pass from hand to hand.",
+        "source": "src-gla",
+        "consequence": true
+      },
+      {
+        "span": "1023",
+        "action": "marker.pin { at: [30.6667, 104.0667], label: 'The state takes over' }",
+        "caption": "After several failures the state prints the notes itself. They are the first state banknotes in the world.",
+        "source": "src-gla",
+        "consequence": true
+      },
+      {
+        "span": "1107",
+        "action": "pulse { lat: 30.67, lon: 104.07, radius_km: 350, label: 'Too much paper' }",
+        "caption": "To pay for wars the state prints more and more. The notes in Sichuan lose almost all their value.",
+        "source": "src-gla",
+        "consequence": true
+      },
+      {
+        "span": "1161",
+        "action": "marker.pin { at: [30.27, 120.16], label: 'Hangzhou' }",
+        "caption": "In the south, at war again, the Song introduce new notes. This time they stay stable for thirty years.",
+        "source": "src-gla",
         "consequence": false
       },
       {
-        "span": "1280",
-        "action": "polity.show { names: [Yuan Dynasty], as_of: 1300, label: 'Yuan China', keep: 0 }",
-        "caption": "High inflation makes it almost worthless in the late 13th century. Yet Marco Polo still reports paper in use everywhere under the Yuan.",
-        "source": "src-whe-papermoney",
+        "span": "1260",
+        "action": "marker.pin { at: [39.9075, 116.3972], label: 'Kublai Khan' }",
+        "caption": "The Mongol ruler makes paper the only legal money. Gold and silver may no longer be used for payment.",
+        "source": "src-gla",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1290",
+        "action": "pulse { lat: 36.0, lon: 112.0, radius_km: 1100, label: 'Marco Polo is amazed' }",
+        "caption": "Marco Polo travels through a country where paper buys everything. Whoever forges it or refuses it risks death.",
+        "source": "src-pol",
         "consequence": false
+      },
+      {
+        "span": "1375",
+        "action": "marker.pin { at: [32.06, 118.8], label: 'Nanjing' }",
+        "caption": "The first Ming emperor prints notes the size of a sheet of writing paper. But nobody can exchange them for coins.",
+        "source": "src-columbia-papermoney",
+        "consequence": true
+      },
+      {
+        "span": "1450",
+        "action": "pulse { lat: 33.0, lon: 113.0, radius_km: 1000, label: 'Back to silver' }",
+        "caption": "The notes are worthless. China turns to silver, and soon half the world will supply it.",
+        "source": "src-gla",
+        "consequence": true
       },
       {
         "span": "1661",
-        "action": "marker.pin { at: [59.33, 18.07], label: 'Stockholms Banco' }",
-        "caption": "Europe’s first real banknotes appear in Stockholm. They are a success until the bank fails.",
+        "action": "marker.pin { at: [59.3293, 18.0686], label: 'Stockholm' }",
+        "caption": "A bank in Sweden prints the first real banknotes in Europe. It, too, prints too many and collapses.",
         "source": "src-riksbank-1661",
         "consequence": true
+      },
+      {
+        "span": "1971-08-15",
+        "action": "marker.pin { at: [38.8977, -77.0365], label: 'The end of gold' }",
+        "caption": "President Nixon closes the gold window. From now on money rests on trust alone, almost everywhere in the world.",
+        "source": "src-nix",
+        "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Banknote of the Yuan dynasty, 13th century, with the plate it was printed from",
+      "file_url": "https://www.worldhistory.org/uploads/images/7286.jpg",
+      "source_url": "https://www.worldhistory.org/image/7286/yuan-dynasty-bank-note--plate/",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "credit": "PHGCOM, via World History Encyclopedia",
+      "verified": true
+    }
+  ],
+  "card": "Marco Polo told Italy that the great khan turned the bark of trees into gold. He had it made into paper, stamped, and everybody took it as money. Many readers thought he was making it up.",
+  "what": "Coins in old China were threaded on strings. A string of a thousand weighed several kilos. In Sichuan they were even made of iron. Whoever wanted to buy a horse needed a cart for the money.\n\nSo merchants left their coins with a trusted house and took a receipt. Soon people paid with the receipt itself. In the 990s private firms in Chengdu issued such notes, called jiaozi. Some went bankrupt. In 1023 the state took over the business. These were the first state banknotes in the world.\n\nThe Mongol ruler Kublai Khan went further. From 1260 only his paper money was to count. Marco Polo was amazed. But wars were expensive, and the rulers printed more and more. The notes lost their value. The Ming tried it again in 1375 and failed too. By about 1450 paper money in China was finished.\n\nIn Europe a bank in Stockholm printed the first real banknotes in 1661. It collapsed within a few years.",
+  "how": "A banknote is a promise. At first it said: whoever brings this gets coins for it. As long as people believe that, hardly anyone comes to change it. So whoever issues notes can print more of them than there are coins in the chest. That is a great temptation.\n\nIn China the state protected the notes with fine patterns, several colours and red seals. On many of them stood the punishment for forgers: death. Whoever reported one received a reward. The Mongols simply exchanged torn notes for a fee of three in a hundred.\n\nWhen does it go wrong? When a ruler prints money to pay for soldiers and nobody can exchange it any more. There is more and more paper but not more rice. So the rice becomes dearer. This is called inflation. Around 1107 the notes in Sichuan had become almost worthless, and under the late Mongols people went back to barter and copper.",
+  "why_it_matters": "Almost all the money in the world today is a promise of this kind. Since 1971, when the United States closed its gold window, no great currency can be exchanged for gold. A note is worth something because the state accepts it for taxes and because a central bank watches over the amount.\n\nChina’s experience was repeated again and again: in France in the 1790s, in Germany in 1923 and in Zimbabwe in 2008. Each time a state in need printed too much. Yet without paper money there would be too few coins for a growing economy.\n\nWhat if China had kept its notes stable? Then in the 15th century it would not have turned to silver. It was this hunger for silver that later drew ships full of metal from Peru and Mexico to Asia. World trade would have looked quite different. Perhaps China would also have had banks and state loans early on, as Holland and England did later. But for that the emperors would have had to accept limits to their power.",
+  "who": [
+    {
+      "name": "Merchants of Chengdu",
+      "role": "issued the first notes in the 990s",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Kublai Khan",
+      "role": "made paper the only legal money in 1260",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Marco Polo",
+      "role": "told Europe about it",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Zhu Yuanzhang",
+      "role": "first Ming emperor, tried paper money again in 1375",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Johan Palmstruch",
+      "role": "printed the first European banknotes in 1661",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Richard Nixon",
+      "role": "ended the exchange of dollars for gold in 1971",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Merchants in Sichuan",
+      "account": "Iron coins break the axle of the cart. A slip of paper fits in my sleeve.",
+      "sources": [
+        "src-gla",
+        "src-columbia-papermoney"
+      ]
+    },
+    {
+      "holder": "Marco Polo",
+      "account": "The khan has found the philosopher’s stone. He pays with paper, and all his subjects have to take it.",
+      "sources": [
+        "src-pol"
+      ]
+    },
+    {
+      "holder": "Richard von Glahn, historian",
+      "account": "The notes did not fail because they were paper. They failed when the state would not take them back.",
+      "sources": [
+        "src-gla"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "coi",
+      "label": "Bronze coins that China made in a year around 1085",
+      "low": 6000000000,
+      "high": 6000000000,
+      "unit": "coins",
+      "estimate": true,
+      "as_of": "1085",
+      "source": "src-columbia-papermoney",
+      "note": "Even so there were not enough. The source says more than six billion."
+    },
+    {
+      "field": "fee",
+      "label": "Fee for exchanging a torn note under the Mongols",
+      "low": 3,
+      "high": 3,
+      "unit": "per cent",
+      "estimate": true,
+      "as_of": "13th century",
+      "source": "src-whe-papermoney",
+      "note": "According to Marco Polo."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Jiaozi",
+      "language": "zh-Latn",
+      "period": "Notes in Sichuan, from about 995"
+    },
+    {
+      "name": "Chao",
+      "language": "zh-Latn",
+      "period": "Notes of the Yuan and Ming"
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ]
 }
