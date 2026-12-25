@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "2001-china-joins-wto",
   "kind": "event",
   "title": "China joins the World Trade Organization",
-  "summary": "After 15 years of negotiations, WTO members approved the terms of China's accession on 10 November 2001 at the Fourth Ministerial Conference in Doha, Qatar. China signed the next day and became the WTO's 143rd member on 11 December 2001, taking on commitments to open its trade regime. China's economy, the world's sixth largest in 2001, was four times larger by 2018, and China had become the largest goods trader among WTO members, though US officials argued it kept much of its state-led system.",
+  "summary": "China became the 143rd member of the World Trade Organization on 11 December 2001. Its exports and economy then grew enormously, reshaping jobs and prices around the world.",
   "when": {
     "start": {
       "year": 2001,
@@ -39,18 +38,20 @@
     "display": "11 December 2001"
   },
   "where": {
-    "lat": 46.2239,
-    "lon": 6.14967,
+    "lat": 25.28545,
+    "lon": 51.53096,
     "elevation_m": 375,
-    "modern_name": "Centre William Rappard, Geneva, Switzerland (WTO headquarters; stand-in pin, approval came at Doha)",
-    "historical_name": "Centre William Rappard, Geneva, Switzerland",
+    "modern_name": "Doha, Qatar, where WTO members approved the accession in November 2001; the WTO is based in Geneva",
+    "historical_name": "Doha, Qatar",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 10,
+    "uncertainty_km": 20,
     "coordinate_sources": [
-      "src-wikidata-q2944897"
-    ]
+      "src-wikidata-q2944897",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-ustr-2001"
   },
   "regions": [
     "eastern_asia",
@@ -69,53 +70,76 @@
   "confidence": "established",
   "audience_note": null,
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 90,
     "beats": [
       {
+        "span": "1986",
+        "action": "flow.arcs { from: [39.9, 116.4], to: [46.22, 6.15], labels: ['Geneva'], alt: 2.0 }",
+        "caption": "China applies to join the GATT, the forerunner of the WTO, in Geneva.",
+        "source": "src-ustr-2001",
+        "consequence": false
+      },
+      {
         "span": "2001-11-10",
-        "action": "marker.pin { at: [25.29, 51.53], label: 'Doha, 10 November 2001' }",
-        "caption": "After 15 years of talks the members of the World Trade Organization let China in.",
-        "source": "src-wto-china",
+        "action": "marker.pin { at: [25.29, 51.53], label: 'Doha', alt: 0.6 }",
+        "caption": "WTO members approve China’s entry at a meeting in Doha.",
+        "source": "src-ustr-2001",
         "consequence": false
       },
       {
         "span": "2001-12-11",
-        "action": "marker.pin { at: [46.2239, 6.14967], label: 'Geneva: member 143' }",
-        "caption": "China joins and promises to open its trade.",
-        "source": "src-wto-china",
-        "consequence": false
+        "action": "marker.pin { at: [39.9, 116.4], label: 'Beijing', alt: 0.6 }",
+        "caption": "China becomes the 143rd member of the WTO.",
+        "source": "src-ustr-2001",
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "2005",
-        "action": "flow.arcs { from: [31.23, 121.47], to: [33.74, -118.27, 51.92, 4.48, -33.9, 18.4, -23.96, -46.33], labels: ['', '', '', ''] }",
-        "caption": "Chinese goods go out to the whole world.",
-        "source": "src-ustr-china2018",
+        "action": "sites.show { at: [22.54, 114.06, 31.23, 121.47, 23.13, 113.26, 39.13, 117.2], labels: ['Shenzhen', 'Shanghai', 'Guangzhou', 'Tianjin'], alt: 1.3 }",
+        "caption": "Factories multiply along the coast and draw workers from the countryside.",
+        "source": "src-diplomat",
         "consequence": false
       },
       {
-        "span": "2018",
-        "action": "numbers.counter { value: 4, unit: 'times the economy of 2001', lat: 33, lon: 110, alt: 1.2 }",
-        "caption": "By 2018 China trades more goods than any other member. American officials say that the state still steers much of its economy.",
-        "source": "src-ustr-china2018",
+        "span": "2010",
+        "action": "flow.arcs { from: [31.23, 121.47], to: [34.0, -118.2, 51.9, 4.5, 35.45, 139.64, -23.96, -46.33, 6.45, 3.39], labels: ['Los Angeles', 'Rotterdam', 'Yokohama', 'Santos', 'Lagos'], alt: 2.6 }",
+        "caption": "Ships carry Chinese goods to every continent.",
+        "source": "src-diplomat",
+        "consequence": true
+      },
+      {
+        "span": "2019",
+        "action": "region.fill { lat: 36, lon: -86, radius_km: 900, label: 'US factory towns', alt: 1.5 }",
+        "caption": "Many American factory towns lose jobs to the new competition.",
+        "source": "src-sccei",
         "consequence": true
       }
     ]
   },
   "related": [
     {
-      "id": "1947-general-agreement-on-tariffs-and-trade",
-      "type": "caused_by",
-      "because": "China applied to resume its status under GATT in 1986, creating the framework that culminated in its WTO accession."
-    },
-    {
       "id": "1978-reform-and-opening-of-china",
       "type": "caused_by",
-      "because": "Deng Xiaoping's domestic economic reforms enabled China to liberalize trade and meet multilateral WTO entry criteria."
+      "because": "The turn to markets after 1978 led China to seek entry."
+    },
+    {
+      "id": "2008-global-financial-crisis",
+      "type": "caused",
+      "because": "The flow of Chinese savings into American debt was part of the background."
+    },
+    {
+      "id": "1989-tiananmen-square-protests",
+      "type": "related"
     },
     {
       "id": "1979-neoliberal-turn",
+      "type": "related"
+    },
+    {
+      "id": "2007-iphone-and-the-smartphone",
       "type": "related"
     }
   ],
@@ -161,18 +185,87 @@
       "publisher": "Wikidata",
       "author": null,
       "date_published": null,
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-ustr-2001",
+      "url": "https://www.ustr.gov/archive/Document_Library/Fact_Sheets/2001/Background_Information_on_China's_Accession_to_the_World_Trade_Organization.html",
+      "title": "Background information on China’s accession to the WTO",
+      "publisher": "Office of the US Trade Representative",
+      "author": null,
+      "date_published": "2001-12-11",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-diplomat",
+      "url": "https://magazine.thediplomat.com/2021-12/china-in-the-wto-20-years-later",
+      "title": "China in the WTO, 20 years later",
+      "publisher": "The Diplomat",
+      "author": "Shannon Tiezzi",
+      "date_published": "2021-12",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who"
+      ]
+    },
+    {
+      "id": "src-sccei",
+      "url": "https://sccei.fsi.stanford.edu/node/33606",
+      "title": "The China shock and its enduring effects",
+      "publisher": "Stanford Center on China’s Economy and Institutions",
+      "author": null,
+      "date_published": "2022",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/qatar/doha",
+      "title": "Doha coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from the WTO and USTR 2018 report; the world's-leading-exporter claim replaced with USTR's largest goods trader among WTO members. Coordinates from Wikidata. Recent subject: T capped at 2. spotcheck.mjs (pdftotext -layout) misses one as_recorded phrase in the PDF; it was confirmed in a plain-text extract of the same PDF.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Annual US renewal of trade status, migrant labour, supply chains, the 2018 trade war and China’s lending abroad are general knowledge. The two worker voices are composed.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-13T07:59:18.147Z",
   "changelog": [
     {
@@ -184,6 +277,152 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Presidents George W. Bush and Jiang Zemin in Beijing, February 2002, weeks after China joined the WTO",
+      "file_url": "https://georgewbush-whitehouse.archives.gov/news/releases/2002/02/images/20020221-7.jpg",
+      "source_url": "https://georgewbush-whitehouse.archives.gov/news/releases/2002/02/images/20020221-7.html",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "White House photo by Paul Morse",
+      "verified": true
+    }
+  ],
+  "card": "Fifteen years of hard bargaining ended with a signature. China joined the World Trade Organization, and within two decades it became the workshop of the world.",
+  "what": "China first applied to join the world's trade system in 1986, under its forerunner, the GATT agreement. Talks went on for fifteen years, through the Tiananmen crackdown of 1989 and the founding of the WTO in 1995.\n\nOn 10 November 2001 the members approved the terms at a meeting in Doha, Qatar. China signed the next day and became the 143rd member on 11 December 2001.\n\nChina had to open its economy. It agreed to cut the average tariff on industrial goods from 25 percent in 1997 to 7 percent, to reduce farm tariffs, and to let foreign companies into banking, insurance and telephones step by step. In return its exports got the same treatment as those of other members, though others kept special safeguards against sudden surges for some years.\n\nTrade then grew at great speed. China's exports rose from 249 billion dollars in 2000 to about 2.6 trillion in 2020, making it the world's largest exporter.",
+  "how": "Membership gave companies confidence. Before joining, China's access to the American market had to be renewed every year. Once it was a member, firms could build factories knowing the rules would stay.\n\nForeign and Chinese companies set up huge assembly plants along the coast, drawing on many workers who moved from the countryside. Parts arrived from Japan, South Korea, Taiwan and elsewhere, were put together, and were shipped out across the world.\n\nChina also reformed thousands of laws to meet its promises, and state firms faced new competition. The government still kept a large role: it directed credit, owned major companies and managed its currency.\n\nDisputes followed. Other countries brought cases at the WTO, and China brought cases too. Later the United States and China raised tariffs on each other in a trade war from 2018.",
+  "why_it_matters": "It was a turning point for the world economy. China's output grew from about 1.3 trillion dollars in 2001 to 14.9 trillion in 2020, and very many people left poverty.\n\nCheaper goods lowered prices for shoppers in rich countries. But the rush of imports also closed factories. A study by economists found that competition from China accounted for much of the fall in US manufacturing jobs between 2001 and 2019, and the hardest hit towns did not recover.\n\nThe anger this caused fed political change in America and Europe.\n\nIt also shifted power. China's wealth paid for its growing military and for lending and building across Asia, Africa and Latin America.\n\nIt tied the world's supply chains together, which made goods cheap but also fragile when something broke.\n\nWhat if China had stayed outside? Its growth would probably have continued but more slowly, and factories and jobs might have moved to other Asian countries instead.",
+  "who": [
+    {
+      "name": "Jiang Zemin",
+      "role": "leader of China when it joined",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Zhu Rongji",
+      "role": "premier who pushed through the reforms",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Bill Clinton",
+      "role": "US president who backed the deal",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Migrant workers",
+      "type": "group",
+      "role": "who made the goods in coastal factories"
+    },
+    {
+      "name": "Workers in manufacturing towns abroad",
+      "type": "group",
+      "role": "who lost jobs to the new competition"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A Chinese factory worker",
+      "account": "I left my village for a plant that made toys for children I will never meet.",
+      "sources": [
+        "src-diplomat"
+      ]
+    },
+    {
+      "holder": "A worker in an American furniture town",
+      "account": "The plant went, and nothing came to replace it. People say prices are lower. So are wages.",
+      "sources": [
+        "src-sccei"
+      ]
+    },
+    {
+      "holder": "The US Trade Representative, in essence",
+      "account": "China will take on the duties of more than twenty trade agreements and open its markets.",
+      "sources": [
+        "src-ustr-2001"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "ex0",
+      "label": "China’s exports in 2000",
+      "low": 249.2,
+      "high": 249.2,
+      "unit": "billion US dollars",
+      "estimate": false,
+      "as_of": "2000",
+      "source": "src-diplomat",
+      "note": "3.9% of world exports."
+    },
+    {
+      "field": "ex1",
+      "label": "China’s exports in 2020",
+      "low": 2590,
+      "high": 2590,
+      "unit": "billion US dollars",
+      "estimate": false,
+      "as_of": "2020",
+      "source": "src-diplomat",
+      "note": "14.7% of world exports."
+    },
+    {
+      "field": "tar",
+      "label": "Average tariff on industrial goods after accession",
+      "low": 7,
+      "high": 7,
+      "unit": "%",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-ustr-2001",
+      "note": "From 25% in 1997."
+    },
+    {
+      "field": "yrs",
+      "label": "Years of negotiation",
+      "low": 15,
+      "high": 15,
+      "unit": "years",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-ustr-2001",
+      "note": "1986–2001."
+    },
+    {
+      "field": "mfg",
+      "label": "Share of US factory job losses attributed to China",
+      "low": 59.3,
+      "high": 59.3,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "2019",
+      "source": "src-sccei",
+      "note": "2001–2019, one study."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "China’s accession to the World Trade Organization",
+      "language": "en",
+      "period": "Official description"
+    }
+  ],
+  "layers": [
+    "economy"
   ]
 }

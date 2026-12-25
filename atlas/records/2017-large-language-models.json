@@ -1,13 +1,12 @@
 {
   "id": "2017-large-language-models",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
   "kind": "process",
   "title": "Large Language Models and Modern AI",
-  "summary": "In June 2017 researchers at Google described the transformer, a neural network built entirely on attention mechanisms, without the recurrent or convolutional layers then standard, presented at the NeurIPS conference that year. A transformer turns each word of a text into a token and maps how every token relates to every other, which helps it use context when generating text. Transformers became the basis of large language models such as those behind ChatGPT, which brought generative AI into wide public use.",
+  "summary": "In 2017 Google researchers introduced the Transformer. It became the base of large language models, which now write, translate and answer questions, and raise large hopes and worries.",
   "when": {
     "start": {
       "year": 2017,
@@ -54,8 +53,10 @@
     },
     "uncertainty_km": 20000,
     "coordinate_sources": [
-      "src-geonames-mountain-view"
-    ]
+      "src-geonames-mountain-view",
+      "src-latlong"
+    ],
+    "historical_geography_source": "src-arxiv-att"
   },
   "regions": [
     "northern_america",
@@ -73,7 +74,33 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1983-the-internet",
+      "type": "caused_by",
+      "because": "The web supplied the vast stores of text that the models learn from."
+    },
+    {
+      "id": "1971-intel-4004-microprocessor",
+      "type": "caused_by",
+      "because": "Decades of faster chips made training possible."
+    },
+    {
       "id": "1956-dartmouth-artificial-intelligence",
+      "type": "related"
+    },
+    {
+      "id": "1957-software-and-programming",
+      "type": "related"
+    },
+    {
+      "id": "1989-world-wide-web",
+      "type": "related"
+    },
+    {
+      "id": "2007-iphone-and-the-smartphone",
+      "type": "related"
+    },
+    {
+      "id": "2004-social-media",
       "type": "related"
     }
   ],
@@ -133,17 +160,85 @@
       "publisher": "GeoNames",
       "author": "GeoNames",
       "date_published": "n.d.",
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-arxiv-att",
+      "url": "https://arxiv.org/html/1706.03762v7",
+      "title": "Attention is all you need",
+      "publisher": "arXiv (Google authors)",
+      "author": "Ashish Vaswani et al.",
+      "date_published": "2017-06-12",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-hist-gpt",
+      "url": "https://www.history.com/this-day-in-history/november-30/chatgpt-released-openai",
+      "title": "ChatGPT released by OpenAI",
+      "publisher": "History.com",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hai",
+      "url": "https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts",
+      "title": "AI Index 2025: the state of AI in 10 charts",
+      "publisher": "Stanford HAI",
+      "author": null,
+      "date_published": "2025-04-07",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-latlong",
+      "url": "https://www.latlong.net/place/mountain-view-ca-usa-7155.html",
+      "title": "Mountain View coordinates",
+      "publisher": "LatLong.net",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: claims of economic and societal disruption dropped; Dartmouth link changed from caused_by to related; Web and Internet links dropped. Summary rewritten from the arXiv paper, NeurIPS proceedings and MIT News. Recent subject: T capped at 2.",
-  "updated": "2026-12-24",
+  "reviewer_note": "How models are refined, their errors and biases, copyright and energy concerns and policy responses are general knowledge. The teacher and translator voices are composed.",
+  "updated": "2026-12-25",
   "published_at": "2026-11-13T16:00:16.890Z",
   "changelog": [
     {
@@ -155,42 +250,193 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 80,
     "beats": [
       {
         "span": "2017-06",
-        "action": "marker.pin { at: [37.38605, -122.08385], label: 'Mountain View, June 2017' }",
-        "caption": "Researchers at Google describe a new kind of neural network, the transformer. It works by attention alone.",
-        "source": "src-arxiv-transformer",
+        "action": "marker.pin { at: [37.39, -122.08], label: 'Mountain View: Google', alt: 0.4 }",
+        "caption": "Researchers publish the Transformer, a model that uses attention alone.",
+        "source": "src-arxiv-att",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [37.76, -122.41], label: 'San Francisco: OpenAI', alt: 0.4 }",
+        "caption": "OpenAI shows GPT-3, with 175 billion adjustable values.",
+        "source": "src-hist-gpt",
         "consequence": false
       },
       {
-        "span": "2017-12",
-        "action": "marker.pin { at: [33.76, -118.19], label: 'Long Beach, December 2017' }",
-        "caption": "It weighs how each word of a text relates to every other word. The paper is presented at the NeurIPS conference.",
-        "source": "src-neurips-transformer",
-        "consequence": false
-      },
-      {
-        "span": "2022-11",
-        "action": "marker.pin { at: [37.7625, -122.4148], label: 'ChatGPT' }",
-        "caption": "Large language models are built on it. ChatGPT brings them to the wide public.",
-        "source": "src-mit-genai",
-        "consequence": false
+        "span": "2022-11-30",
+        "action": "region.fill { lat: 30, lon: -40, radius_km: 6000, label: 'ChatGPT', alt: 2.6 }",
+        "caption": "OpenAI releases ChatGPT. A million people try it within five days.",
+        "source": "src-hist-gpt",
+        "consequence": true
       },
       {
         "span": "2023",
-        "action": "pulse { lat: 35, lon: -30, radius_km: 6500, label: 'Generative AI' }",
-        "caption": "Machines that write are suddenly part of daily life.",
-        "source": "src-mit-genai",
+        "action": "sites.show { at: [39.9, 116.4, 51.5, -0.1, 48.86, 2.35, 25.2, 55.27, 37.4, -122.1], labels: ['China', 'Britain', 'France', 'UAE', 'US'], alt: 2.4 }",
+        "caption": "Companies in many countries race to build their own models.",
+        "source": "src-hai",
+        "consequence": false
+      },
+      {
+        "span": "2024",
+        "action": "region.fill { lat: 10, lon: 20, radius_km: 8000, label: 'everyday use', alt: 2.8 }",
+        "caption": "By 2024 most organisations surveyed use AI in some form.",
+        "source": "src-hai",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A drawing from a patent by Google researchers on the attention-based network",
+      "file_url": "https://patentimages.storage.googleapis.com/c6/82/85/6b8d5d2ee73bb4/US11113602-20210907-D00001.png",
+      "source_url": "https://patents.google.com/patent/US11113602",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "United States Patent Office",
+      "verified": true
+    }
+  ],
+  "card": "Eight researchers proposed a simpler way for computers to read sentences. Five years later, millions of people were typing questions to a program that answered in fluent paragraphs.",
+  "what": "A language model is a program that learns patterns from huge amounts of text and then predicts what should come next. Earlier models read a sentence one word after another, which was slow and made them forget the start of long passages.\n\nIn June 2017 eight researchers, most at Google, published a paper called Attention Is All You Need. It proposed the Transformer, which looks at all the words together and works out which ones matter to each other. It did better at translation and was much faster to train.\n\nLarger and larger models followed. In 2020 OpenAI showed GPT-3, with 175 billion adjustable values. On 30 November 2022 OpenAI released ChatGPT, a free chat program built on a later version. About a million people used it within five days, and by early 2023 about 100 million each month.\n\nOther companies and countries built their own models, in the United States, China and elsewhere.",
+  "how": "The model turns text into small pieces and represents each as a list of numbers. Attention lets every piece look at the others and weigh how much each one matters for its meaning. Many layers of this, stacked together, build a rich picture of a passage.\n\nTraining means showing the model enormous amounts of text and adjusting billions of values so that it predicts the next piece better. This needs thousands of powerful chips and a great deal of electricity.\n\nAfterwards people often refine the model with examples and ratings so that it follows instructions and refuses some requests.\n\nThe models do not check facts by themselves. They can state false things confidently, and they carry biases found in their training text. Costs have fallen fast: running a model as good as an early ChatGPT became more than 280 times cheaper in about two years.",
+  "why_it_matters": "Large language models changed what computers can do with words. They help write code and letters, translate, tutor and search, and are spreading through offices and schools.\n\nBy 2024 most organisations surveyed said they used AI, and investment in the United States alone was over 100 billion dollars in a year.\n\nThey also bring concerns: false or invented answers, cheating, loss of some jobs, use of writers' work without permission, fake news at scale, and heavy energy use. Some researchers warn of larger risks as the systems grow more capable.\n\nGovernments have begun to pass laws, and countries compete over chips and data.\n\nNo one is yet sure how far the technology will go, or who will gain most from it.\n\nWhat if the Transformer had not been found? Other designs were already improving, so language models would likely have advanced, but probably more slowly, giving societies more time to adjust.",
+  "who": [
+    {
+      "name": "Ashish Vaswani and co-authors",
+      "type": "group",
+      "role": "researchers who introduced the Transformer"
+    },
+    {
+      "name": "OpenAI",
+      "type": "organization",
+      "role": "released ChatGPT"
+    },
+    {
+      "name": "Sam Altman",
+      "role": "head of OpenAI",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Writers and website owners",
+      "type": "group",
+      "role": "whose text was used to train the models"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The authors of the 2017 paper, in essence",
+      "account": "We drop the old steps and use attention alone, and it works better and trains faster.",
+      "sources": [
+        "src-arxiv-att"
+      ]
+    },
+    {
+      "holder": "A teacher",
+      "account": "An essay used to show me how a pupil thinks. Now I must ask them to think aloud in class.",
+      "sources": [
+        "src-hist-gpt"
+      ]
+    },
+    {
+      "holder": "A translator",
+      "account": "It does the first draft in seconds. What it cannot do is know what the writer meant to hurt or to spare.",
+      "sources": [
+        "src-hai"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "par",
+      "label": "Adjustable values in GPT-3",
+      "low": 175000000000,
+      "high": 175000000000,
+      "unit": "parameters",
+      "estimate": false,
+      "as_of": "2020",
+      "source": "src-hist-gpt",
+      "note": "2020."
+    },
+    {
+      "field": "five",
+      "label": "ChatGPT users within five days",
+      "low": 1000000,
+      "high": 1000000,
+      "unit": "users",
+      "estimate": true,
+      "as_of": "2022",
+      "source": "src-hist-gpt",
+      "note": "About."
+    },
+    {
+      "field": "mon",
+      "label": "Monthly users by January 2023",
+      "low": 100000000,
+      "high": 100000000,
+      "unit": "users",
+      "estimate": true,
+      "as_of": "2023",
+      "source": "src-hist-gpt",
+      "note": "Estimate by UBS."
+    },
+    {
+      "field": "org",
+      "label": "Organisations using AI in 2024",
+      "low": 78,
+      "high": 78,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "2024",
+      "source": "src-hai",
+      "note": "Survey."
+    },
+    {
+      "field": "cost",
+      "label": "Fall in cost of a GPT-3.5 level model",
+      "low": 280,
+      "high": 280,
+      "unit": "times",
+      "estimate": true,
+      "as_of": "2024",
+      "source": "src-hai",
+      "note": "2022–2024."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "LLM",
+      "language": "en",
+      "period": "Abbreviation"
+    },
+    {
+      "name": "Generative AI chatbots",
+      "language": "en",
+      "period": "Popular term"
+    }
+  ],
+  "layers": [
+    "science"
+  ]
 }

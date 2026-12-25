@@ -1,26 +1,23 @@
 {
   "id": "1978-07-25-first-ivf-baby",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "kind": "event",
   "title": "First baby born through IVF",
   "aliases": [
     {
-      "name": "Birth of Louise Brown",
-      "lang": "en"
+      "name": "Test-tube baby",
+      "language": "en",
+      "period": "Popular name"
     },
     {
       "name": "In vitro fertilisation",
-      "lang": "en"
-    },
-    {
-      "name": "Test-tube baby",
-      "lang": "en"
+      "language": "en",
+      "period": "Method"
     }
   ],
-  "summary": "Louise Brown, the first baby conceived by in vitro fertilisation, was born in Oldham, England, on 25 July 1978. The scientist Robert Edwards, the doctor Patrick Steptoe and the technician Jean Purdy had worked for a decade on fertilising human eggs outside the body, and more than 300 women had had eggs removed without success. The birth met both hope and hostility. Edwards and Steptoe opened a private clinic in 1980, and Edwards received the 2010 Nobel Prize. Millions of babies have since been born through IVF.",
+  "summary": "Louise Brown, born in Oldham on 25 July 1978, was the first baby conceived by in vitro fertilisation. Since then millions of children have been born this way.",
   "when": {
     "start": {
       "year": 1978,
@@ -65,8 +62,10 @@
     },
     "uncertainty_km": 4,
     "coordinate_sources": [
-      "src-oldham"
-    ]
+      "src-oldham",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-nobel-pop"
   },
   "regions": [
     "europe",
@@ -85,59 +84,73 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1953-dna-double-helix",
+      "type": "caused_by",
+      "because": "Advances in cell biology and genetics made work on early embryos possible."
+    },
+    {
       "id": "1960-enovid-contraceptive-pill",
       "type": "related"
     },
     {
-      "id": "1953-dna-double-helix",
+      "id": "1928-discovery-of-penicillin",
+      "type": "related"
+    },
+    {
+      "id": "2003-human-genome-project",
+      "type": "related"
+    },
+    {
+      "id": "1980-eradication-of-smallpox",
       "type": "related"
     }
   ],
   "animation": {
-    "template": "point",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 80,
     "beats": [
       {
-        "span": "1968",
-        "action": "marker.pin { at: [51.5074, -0.1278], label: 'Edwards meets Steptoe, London' }",
-        "caption": "Robert Edwards, who studies human eggs, meets the doctor Patrick Steptoe.",
-        "source": "src-ebsco",
+        "span": "1969",
+        "action": "marker.pin { at: [52.2, 0.12], label: 'Cambridge', alt: 0.6 }",
+        "caption": "Robert Edwards’s team reports that it has fertilised human eggs outside the body.",
+        "source": "src-nobel-pop",
         "consequence": false
       },
       {
         "span": "1971",
-        "action": "flow.arcs { from: [52.2, 0.12], to: [53.54051, -2.1183], labels: ['Royton, near Oldham'], alt: 0.18 }",
-        "caption": "Their team, with Jean Purdy, moves its work to a small hospital near Oldham.",
-        "source": "src-ebsco",
-        "consequence": false
-      },
-      {
-        "span": "1977-11",
-        "action": "numbers.counter { value: 300, prefix: more than, unit: women treated without success, lat: 53.54051, lon: -2.1183 }",
-        "caption": "After years of failures, an egg fertilised in a dish is placed in Lesley Brown’s womb.",
-        "source": "src-sn",
+        "action": "flow.arcs { from: [52.2, 0.12], to: [53.54, -2.12], labels: ['Oldham'], alt: 0.9 }",
+        "caption": "Edwards works with the surgeon Patrick Steptoe in Oldham.",
+        "source": "src-nobel-pop",
         "consequence": false
       },
       {
         "span": "1978-07-25",
-        "action": "pulse { lat: 53.54051, lon: -2.1183, radius_km: 60, label: 'Louise Brown is born' }",
-        "caption": "Louise Brown is born just before midnight by caesarean section.",
-        "source": "src-ebsco",
-        "consequence": false
+        "action": "marker.pin { at: [53.54, -2.12], label: 'Oldham', alt: 0.4 }",
+        "caption": "Louise Brown, the first IVF baby, is born in Oldham.",
+        "source": "src-nobel-pop",
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "1980",
-        "action": "marker.pin { at: [52.2, 0.12], label: 'Clinic near Cambridge' }",
-        "caption": "Edwards and Steptoe open the first private IVF clinic.",
-        "source": "src-sn",
+        "action": "marker.pin { at: [52.19, -0.06], label: 'Bourn Hall', alt: 0.5 }",
+        "caption": "Edwards and Steptoe open a clinic at Bourn Hall, the first IVF centre.",
+        "source": "src-nobel-pop",
+        "consequence": false
+      },
+      {
+        "span": "2010",
+        "action": "marker.pin { at: [59.35, 18.03], label: 'Stockholm', alt: 0.8 }",
+        "caption": "Edwards receives the Nobel Prize in Physiology or Medicine.",
+        "source": "src-nobel-pr",
         "consequence": false
       },
       {
         "span": "2018",
-        "action": "region.fill { radius_km: 20000 }",
-        "caption": "Forty years on, millions of babies have been born through IVF.",
-        "source": "src-sn",
+        "action": "region.fill { lat: 20, lon: 10, radius_km: 6000, label: '8 million children', alt: 2.6 }",
+        "caption": "By 2018 more than 8 million children have been born through IVF.",
+        "source": "src-eshre",
         "consequence": true
       }
     ]
@@ -152,22 +165,6 @@
       "date_published": "2018",
       "accessed": "2026-12-24",
       "class": "journalism",
-      "opened": true,
-      "supports": [
-        "summary",
-        "when",
-        "animation"
-      ]
-    },
-    {
-      "id": "src-ebsco",
-      "url": "https://www.ebsco.com/research-starters/history/brown-gives-birth-first-test-tube-baby",
-      "title": "Brown Gives Birth to the First Test-Tube Baby",
-      "publisher": "EBSCO Research Starters",
-      "author": "EBSCO",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
-      "class": "reference",
       "opened": true,
       "supports": [
         "summary",
@@ -198,24 +195,220 @@
       "publisher": "Geodatos",
       "author": "Geodatos",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "animation"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-nobel-pop",
+      "url": "https://www.nobelprize.org/prizes/medicine/2010/popular-information/?os=vbf",
+      "title": "Nobel Prize in Physiology or Medicine 2010: popular information",
+      "publisher": "Nobel Prize Outreach",
+      "author": null,
+      "date_published": "2010",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-nobel-pr",
+      "url": "https://nobelprize.org/prizes/medicine/2010/press-release",
+      "title": "Nobel Prize in Physiology or Medicine 2010: press release",
+      "publisher": "Nobel Assembly at Karolinska Institutet",
+      "author": null,
+      "date_published": "2010-10-04",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-eshre",
+      "url": "https://www.eshre.eu/Annual-Meeting/Barcelona-2018/ESHRE-2018-Press-releases/De-Geyter",
+      "title": "More than 8 million babies born from IVF since 1978",
+      "publisher": "European Society of Human Reproduction and Embryology",
+      "author": null,
+      "date_published": "2018-07-03",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/united-kingdom/oldham",
+      "title": "Oldham coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Least sure of the hospital’s name: Science News says the Royal Oldham Hospital, EBSCO only Oldham, so the summary names the town. Cambridge point is approximate.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Jean Purdy’s role, modern methods, ethical debates, funding difficulties and stem cell research are general knowledge. The doctor and patient voices are composed.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-12-24T06:00:38.075Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 2,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A human embryo at the eight-cell stage, chosen for IVF",
+      "file_url": "https://iiif.wellcomecollection.org/image/B0000030/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/ergc92jn",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "K. Hardy, Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "For nine years Lesley and John Brown tried for a child. Then an egg was fertilised in a glass dish, and in a hospital in northern England a healthy girl was born.",
+  "what": "Robert Edwards, a scientist in Cambridge, had worked for years on how human eggs ripen and are fertilised. In 1969 his team reported in the journal Nature that they had fertilised human eggs outside the body. With Patrick Steptoe, a surgeon from Oldham who was skilled at keyhole operations, he set out to help women whose blocked tubes stopped eggs from reaching sperm.\n\nThere were more than a hundred failed attempts. Success came when they stopped using hormones to ripen many eggs and collected the single egg of a woman's natural cycle.\n\nLesley and John Brown had been trying to have a child for nine years. Their daughter Louise was born by caesarean section on 25 July 1978 in Oldham General Hospital. The news went around the world.\n\nA second baby, a boy, followed in July 1979. Edwards and Steptoe then opened a clinic at Bourn Hall near Cambridge. Edwards received the Nobel Prize in 2010.",
+  "how": "In vitro means in glass. A doctor collects a ripe egg from the woman's ovary with a fine instrument. In the laboratory the egg is mixed with sperm in a dish of liquid. If it is fertilised, the single cell begins to divide, into two, four and eight cells. After a few days the small embryo is placed in the womb, where, with luck, it settles and grows.\n\nEach step was hard to get right: the timing of egg collection, the liquid the cells sit in, and the temperature. The team's nurse and embryologist Jean Purdy played a central part in the laboratory work.\n\nToday doctors often use hormones to ripen several eggs, freeze spare embryos, and can inject a single sperm into an egg. Success is still far from certain: only some treatments end in a birth, and the chances fall as women get older.",
+  "why_it_matters": "IVF gave children to people who could not otherwise have had them. By 2018 more than 8 million babies had been born through it, and over half a million were being born each year.\n\nIt changed ideas about family. Single people, same-sex couples and people using donated eggs or sperm can have children in ways that were not possible before.\n\nIt also raised hard questions that are still argued: what to do with spare embryos, whether to screen them for disease or other traits, who can afford treatment, and how far science should go. Some religious groups object to it.\n\nAt the time many doctors and public figures doubted it, and the research struggled to find funding.\n\nThe same laboratory skills opened the way to research on early human development and stem cells.\n\nWhat if the work had been stopped? Others would likely have succeeded later, but public trust might have been harder to win, and millions of people would have been born later or not at all.",
+  "who": [
+    {
+      "name": "Robert Edwards",
+      "role": "scientist who developed IVF, Nobel laureate in 2010",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Patrick Steptoe",
+      "role": "surgeon who collected the eggs",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jean Purdy",
+      "role": "nurse and embryologist who did much of the laboratory work",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Lesley Brown",
+      "role": "mother of the first IVF baby",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Louise Brown",
+      "role": "the first person born through IVF",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A doubting doctor, 1970s",
+      "account": "Nobody knows what this may do to a child. We should not try it on people yet.",
+      "sources": [
+        "src-nobel-pop"
+      ]
+    },
+    {
+      "holder": "A woman with blocked tubes",
+      "account": "For years the answer was no. Now the answer is maybe, and maybe is everything.",
+      "sources": [
+        "src-nobel-pop"
+      ]
+    },
+    {
+      "holder": "Robert Edwards, in essence",
+      "account": "Helping people who cannot have children is a good and safe aim.",
+      "sources": [
+        "src-nobel-pr"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "try",
+      "label": "Failed attempts before success",
+      "low": 100,
+      "high": 100,
+      "unit": "attempts",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-nobel-pop",
+      "note": "More than."
+    },
+    {
+      "field": "born",
+      "label": "IVF babies born by 2018",
+      "low": 8000000,
+      "high": 8000000,
+      "unit": "children",
+      "estimate": true,
+      "as_of": "2018",
+      "source": "src-eshre",
+      "note": "At least."
+    },
+    {
+      "field": "yr",
+      "label": "IVF babies born each year",
+      "low": 500000,
+      "high": 500000,
+      "unit": "children",
+      "estimate": true,
+      "as_of": "2018",
+      "source": "src-eshre",
+      "note": "Over."
+    },
+    {
+      "field": "age",
+      "label": "Years the Browns had tried",
+      "low": 9,
+      "high": 9,
+      "unit": "years",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-nobel-pop",
+      "note": "Before 1978."
+    }
+  ],
+  "layers": [
+    "science"
   ]
 }

@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "2011-syrian-civil-war",
   "kind": "event",
   "title": "Syrian civil war",
-  "summary": "In March 2011 the arrest of students in Daraa for anti-regime graffiti, and the government's brutal response, set off nationwide protests that turned into armed conflict. Rebel groups fought President Bashar al-Assad's forces, the self-proclaimed Islamic State seized territory from 2013, a US-led coalition fought it, Turkey attacked Kurdish forces, and Russia began air strikes for the government in 2015. The regime was accused of repeated chemical attacks. UN estimates put the dead at over 580,000. Assad was overthrown in December 2024.",
+  "summary": "Protests in 2011 met violent repression and turned into a long war with many foreign powers involved. Hundreds of thousands died and millions fled, until Assad's government fell in late 2024.",
   "when": {
     "start": {
       "year": 2011,
@@ -54,8 +53,10 @@
     },
     "uncertainty_km": 50,
     "coordinate_sources": [
-      "src-geonames-damascus"
-    ]
+      "src-geonames-damascus",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-cfr-war"
   },
   "regions": [
     "western_asia"
@@ -71,15 +72,32 @@
     "justification": "Killed hundreds of thousands, displaced over half of Syria and drove a refugee crisis felt across the Middle East and Europe (R3 D4 T2 L2)."
   },
   "confidence": "established",
-  "audience_note": "Includes chemical weapons attacks, siege warfare, torture, mass displacement, and heavy civilian casualties.",
+  "audience_note": "Deals with war, mass death and chemical weapons. Treated factually, without graphic detail.",
   "related": [
     {
-      "id": "2010-arab-spring",
+      "id": "2003-iraq-war",
       "type": "caused_by",
-      "because": "The regional wave of Arab Spring demonstrations in early 2011 inspired the initial anti-government street protests across Syrian cities."
+      "because": "Fighters and extremist networks that grew in Iraq spread into Syria."
     },
     {
-      "id": "2003-iraq-war",
+      "id": "2014-russo-ukrainian-war",
+      "type": "caused",
+      "because": "Russia’s role in both wars shows its more forceful foreign policy."
+    },
+    {
+      "id": "1947-cold-war",
+      "type": "related"
+    },
+    {
+      "id": "1979-soviet-afghan-war",
+      "type": "related"
+    },
+    {
+      "id": "2001-09-11-september-11-attacks",
+      "type": "related"
+    },
+    {
+      "id": "1980-iran-iraq-war",
       "type": "related"
     }
   ],
@@ -125,60 +143,134 @@
       "publisher": "GeoNames",
       "author": "GeoNames",
       "date_published": "n.d.",
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-cfr-war",
+      "url": "https://www.cfr.org/article/syrias-civil-war",
+      "title": "Syria’s civil war",
+      "publisher": "Council on Foreign Relations",
+      "author": "CFR Editors",
+      "date_published": "2019-10-15",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-un-civ",
+      "url": "https://news.un.org/en/story/2022/06/1121532",
+      "title": "Syria: decade of war left nearly 307,000 civilians dead",
+      "publisher": "United Nations News",
+      "author": null,
+      "date_published": "2022-06-28",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/syria/damascus",
+      "title": "Damascus coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 40,
+    "duration_s": 95,
     "beats": [
       {
         "span": "2011-03",
-        "action": "marker.pin { at: [32.62, 36.1], label: 'Daraa, March 2011' }",
-        "caption": "Students are arrested for graffiti against the regime. The brutal response sets off protest across the country.",
-        "source": "src-state-syria",
+        "action": "marker.pin { at: [32.62, 36.1], label: 'Deraa', alt: 0.5 }",
+        "caption": "In spring 2011 protests begin in Deraa and spread across Syria.",
+        "source": "src-cfr-war",
         "consequence": false
       },
       {
-        "span": "2012",
-        "action": "sites.show { at: [33.51, 36.29, 34.73, 36.71, 36.2, 37.16], labels: [Damascus, Homs, Aleppo] }",
-        "caption": "Protest turns into civil war between President Assad’s army and rebel groups.",
-        "source": "src-state-syria",
-        "consequence": false
+        "span": "2011-07",
+        "action": "sites.show { at: [33.51, 36.29, 34.73, 36.71, 35.13, 36.75, 36.2, 37.16], labels: ['Damascus', 'Homs', 'Hama', 'Aleppo'], alt: 1.0 }",
+        "caption": "Army defectors form the Free Syrian Army. Fighting spreads through the cities.",
+        "source": "src-cfr-war",
+        "consequence": true
       },
       {
         "span": "2013",
-        "action": "marker.pin { at: [35.95, 39.01], label: 'Raqqa' }",
-        "caption": "From 2013 the so-called Islamic State seizes land. A coalition led by the United States fights it.",
-        "source": "src-cfr-syria",
-        "consequence": false
+        "action": "pulse { lat: 33.55, lon: 36.45, radius_km: 12, label: 'Ghouta', alt: 0.4 }",
+        "caption": "A chemical attack near Damascus kills about 1,400 civilians.",
+        "source": "src-cfr-war",
+        "consequence": true
+      },
+      {
+        "span": "2014",
+        "action": "region.fill { lat: 35.95, lon: 39.0, radius_km: 200, label: 'Islamic State', alt: 1.1 }",
+        "caption": "The Islamic State seizes large areas, with its capital at Raqqa.",
+        "source": "src-cfr-war",
+        "consequence": true
       },
       {
         "span": "2015-09",
-        "action": "flow.arcs { from: [55.75, 37.62, 39.93, 32.86], to: [35.4, 36, 36.6, 38], labels: ['Russian air strikes', 'Turkish army'] }",
-        "caption": "Russia bombs for the government, and Turkey attacks Kurdish forces.",
-        "source": "src-cfr-syria",
+        "action": "flow.arcs { from: [55.75, 37.6], to: [35.4, 35.95], labels: ['Latakia'], alt: 2.0 }",
+        "caption": "Russia begins air strikes in support of the government.",
+        "source": "src-cfr-war",
         "consequence": false
       },
       {
-        "span": "2024-12",
-        "action": "numbers.counter { value: 580000, prefix: over, unit: dead (UN estimates), lat: 35, lon: 38 }",
-        "caption": "In December 2024 Assad is overthrown.",
-        "source": "src-cfr-syria",
+        "span": "2016-12",
+        "action": "marker.pin { at: [36.2, 37.16], label: 'Aleppo', alt: 0.5 }",
+        "caption": "Government forces take eastern Aleppo after a long siege.",
+        "source": "src-cfr-war",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2018",
+        "action": "flow.arcs { from: [35.5, 38.0], to: [38.9, 35.4, 33.9, 35.9, 31.9, 36.0, 50.1, 8.7], labels: ['Turkey', 'Lebanon', 'Jordan', 'Europe'], alt: 2.1 }",
+        "caption": "Millions of Syrians are refugees in Turkey, Lebanon, Jordan and Europe.",
+        "source": "src-cfr-war",
+        "consequence": true
+      },
+      {
+        "span": "2024-12-08",
+        "action": "marker.pin { at: [33.51, 36.29], label: 'Damascus', alt: 0.6 }",
+        "caption": "Rebels topple Bashar al-Assad, who flees to Moscow.",
+        "source": "src-cfr-war",
         "consequence": true
       }
     ]
   },
-  "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from the State Department and CFR; the UN estimate of at least 580,000 dead and over half the population displaced is from CFR. Recent subject: T capped at 2. Damascus is a stand-in pin.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The arrest of schoolchildren in Deraa and attacks on hospitals and markets are general knowledge. The family voice is composed; others are paraphrased.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-13T08:16:45.363Z",
   "changelog": [
     {
@@ -190,6 +282,151 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Middle East at night in 2016: much of Syria has gone dark compared with 2012",
+      "file_url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/90000/90100/middleast_vir_2016.jpg",
+      "source_url": "https://science.nasa.gov/earth/earth-observatory/night-lights-change-in-the-middle-east-90100",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA Earth Observatory, Joshua Stevens; data from Miguel Román",
+      "verified": true
+    }
+  ],
+  "card": "It began with protests in a southern city, after children were arrested for writing on a wall. It became one of the worst wars of the century, and half of the country's people had to leave their homes.",
+  "what": "Syria had been ruled since 1970 by Hafez al-Assad and, from 2000, by his son Bashar. In 2011, during the Arab Spring, protests broke out in the southern city of Deraa and spread. The government answered with force, and in April tanks besieged Deraa.\n\nSome soldiers and civilians took up arms. In July 2011 officers who had left the army formed the Free Syrian Army. Over the following years the opposition split into many groups, and extremists including al-Qaeda's Syrian branch and the Islamic State gained ground.\n\nOutside powers joined. Iran and Russia backed the government, and Russia began air strikes in 2015. Turkey, the United States and Gulf states backed other sides. A chemical attack in 2013 killed about 1,400 civilians.\n\nA UN estimate counted 306,887 civilians killed from March 2011 to March 2021. About 7 million people were displaced inside the country and nearly 7 million fled abroad. In late 2024 rebels toppled Bashar al-Assad, who fled to Moscow.",
+  "how": "The war grew from several pressures. The government was authoritarian and many Syrians saw its economic changes as favouring a few. A severe drought from 2006 to 2010 pushed rural families into the towns.\n\nThe violent response to peaceful protest led some opponents to fight back. The government released some Islamist prisoners, and divided rebel groups let extremists grow.\n\nForeign support kept each side going. Without Russian and Iranian help the government might have fallen early; with it, it recovered most of the large cities, including eastern Aleppo in December 2016.\n\nSieges and air strikes hit towns, hospitals and markets. Over a million people lived under siege at one time.\n\nDiplomacy stalled, partly because great powers disagreed at the United Nations.",
+  "why_it_matters": "The war destroyed much of a country. Satellite images showed its lights going dark, with whole cities without power.\n\nRefugees went mainly to Turkey, Lebanon and Jordan, and more than a million reached Europe, where the arrivals shaped elections and policy.\n\nThe war gave the Islamic State a base from which it attacked other countries, and drew foreign armies into the region.\n\nIt tested international law: attacks on civilians and the use of chemical weapons went largely unpunished at the time.\n\nEven after 2024, rebuilding homes, finding the missing and living together again will take many years.\n\nWhat if the protests in 2011 had been met with reforms instead of bullets? The war might have been avoided, though deep grievances would have remained. No one can know.",
+  "who": [
+    {
+      "name": "Bashar al-Assad",
+      "role": "president from 2000 until he fled in 2024",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Syrian protesters and rebel groups",
+      "type": "group",
+      "role": "who opposed the government"
+    },
+    {
+      "name": "Vladimir Putin",
+      "role": "leader of Russia, which intervened from 2015",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Islamic State",
+      "type": "organization",
+      "role": "extremist group that seized large areas"
+    },
+    {
+      "name": "Syrian civilians and refugees",
+      "type": "group",
+      "role": "who bore most of the suffering"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A protester from Deraa, in essence",
+      "account": "We asked for dignity and freedom. They answered with soldiers.",
+      "sources": [
+        "src-cfr-war"
+      ]
+    },
+    {
+      "holder": "A UN rights chief, in essence",
+      "account": "These are only the civilians killed directly by the war. Many more died for lack of care and food.",
+      "sources": [
+        "src-un-civ"
+      ]
+    },
+    {
+      "holder": "A family that fled to Lebanon",
+      "account": "We carried the keys to our house. We do not know if the door still stands.",
+      "sources": [
+        "src-cfr-war"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "civ",
+      "label": "Civilians killed, March 2011–March 2021",
+      "low": 306887,
+      "high": 306887,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2022",
+      "source": "src-un-civ",
+      "note": "UN estimate."
+    },
+    {
+      "field": "idp",
+      "label": "People displaced inside Syria",
+      "low": 7000000,
+      "high": 7000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-cfr-war",
+      "note": "About."
+    },
+    {
+      "field": "ref",
+      "label": "Refugees abroad",
+      "low": 7000000,
+      "high": 7000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-cfr-war",
+      "note": "Nearly."
+    },
+    {
+      "field": "chem",
+      "label": "Civilians killed in the 2013 chemical attack",
+      "low": 1400,
+      "high": 1400,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2013",
+      "source": "src-cfr-war",
+      "note": "About."
+    },
+    {
+      "field": "pop",
+      "label": "Population before the war",
+      "low": 22000000,
+      "high": 22000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2011",
+      "source": "src-cfr-war",
+      "note": "About."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Syrian conflict",
+      "language": "en",
+      "period": "Also used"
+    }
+  ],
+  "layers": [
+    "war_conflict"
   ]
 }

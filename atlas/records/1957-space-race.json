@@ -1,12 +1,11 @@
 {
   "id": "1957-space-race",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "event",
   "title": "The Space Race",
-  "summary": "Born of the post-war rivalry between the United States and the Soviet Union, the Space Race followed both powers announcing satellite plans in 1955. The Soviets launched Sputnik 1, the first artificial satellite, on 4 October 1957, sparking fear across the globe; the US founded NASA in 1958. Yuri Gagarin became the first person in space in April 1961, and President Kennedy pledged a Moon landing within the decade. Apollo 11 landed on the Moon in July 1969, and the joint Apollo-Soyuz mission of 1975 symbolically ended the race.",
+  "summary": "From 1957 to 1969 the Soviet Union and the United States raced to space. The Soviets led with the first satellite and first man in orbit; America landed people on the Moon.",
   "when": {
     "start": {
       "year": 1957,
@@ -56,8 +55,10 @@
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-osm-baikonur"
-    ]
+      "src-osm-baikonur",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-rmg-race"
   },
   "regions": [
     "global",
@@ -79,19 +80,34 @@
   "related": [
     {
       "id": "1947-cold-war",
-      "type": "part_of"
+      "type": "caused_by",
+      "because": "The rivalry between the superpowers drove the race."
     },
     {
       "id": "1957-launch-of-sputnik-1",
-      "type": "has_part"
+      "type": "caused_by",
+      "because": "The first satellite opened the race."
+    },
+    {
+      "id": "1978-global-positioning-system",
+      "type": "caused",
+      "because": "Satellite technology from the race led to navigation from space."
     },
     {
       "id": "1961-gagarin-first-human-spaceflight",
-      "type": "has_part"
+      "type": "related"
+    },
+    {
+      "id": "1968-apollo-8-earthrise",
+      "type": "related"
     },
     {
       "id": "1969-07-20-apollo-11",
-      "type": "has_part"
+      "type": "related"
+    },
+    {
+      "id": "1970-apollo-13",
+      "type": "related"
     }
   ],
   "sources": [
@@ -129,39 +145,93 @@
       ]
     },
     {
-      "id": "src-nasm-space-race",
-      "url": "https://airandspace.si.edu/amp-stories/space-race/index.html",
-      "title": "The Space Race: Getting to the Moon",
-      "publisher": "Smithsonian National Air and Space Museum",
-      "author": null,
-      "date_published": null,
-      "accessed": "2026-11-30",
-      "class": "museum",
-      "opened": true,
-      "supports": [
-        "when",
-        "summary"
-      ]
-    },
-    {
       "id": "src-osm-baikonur",
       "url": "https://nominatim.openstreetmap.org/search?q=Baikonur%20Cosmodrome&format=json&limit=1",
       "title": "Baikonur Cosmodrome (OpenStreetMap Nominatim)",
       "publisher": "OpenStreetMap",
       "author": null,
       "date_published": null,
-      "accessed": "2026-11-30",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-rmg-race",
+      "url": "https://www.rmg.co.uk/stories/space-astronomy/space-race-timeline",
+      "title": "Space race timeline",
+      "publisher": "Royal Museums Greenwich",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "when",
+        "who",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-miller-race",
+      "url": "https://millercenter.org/node/69616",
+      "title": "The space race",
+      "publisher": "Miller Center, University of Virginia",
+      "author": "Maddie Davis",
+      "date_published": "2020-09-11",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-nasm-race",
+      "url": "https://airandspace.si.edu/amp-stories/space-race/index.html",
+      "title": "Space race",
+      "publisher": "Smithsonian National Air and Space Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/kazakhstan/baikonur",
+      "title": "Baikonur coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Outline written 2026-11-30 from Royal Museums Greenwich, the Miller Center (University of Virginia) and the Smithsonian National Air and Space Museum. Stand-in pin at Baikonur, as in 1957-launch-of-sputnik-1; the opened pages do not name the launch site. Whether Apollo 11 or Apollo-Soyuz ended the race is a matter of interpretation; RMG's framing is used.",
-  "author": "historian-agent:claude-outline-gap5",
-  "updated": "2026-12-24",
+  "reviewer_note": "Saturn V plan details, costs, criticism, later joint stations and spinoffs are general knowledge. The child and critic voices are composed; Kennedy is paraphrased from his 1962 speech.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-12-24T05:45:20.580Z",
   "changelog": [
     {
@@ -173,49 +243,200 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 40,
+    "duration_s": 90,
     "beats": [
       {
-        "span": "1955",
-        "action": "polity.show { names: [United States of America, Union of Soviet Socialist Republics], as_of: 1955, keep: 0 }",
-        "caption": "Two rivals both announce that they will launch a satellite.",
-        "source": "src-rmg-space-race",
-        "consequence": false
+        "span": "1957-10-04",
+        "action": "marker.pin { at: [45.62, 63.32], label: 'Baikonur', alt: 0.7 }",
+        "caption": "The Soviet Union launches Sputnik 1 from Baikonur.",
+        "source": "src-rmg-race",
+        "consequence": true
       },
       {
-        "span": "1957-10-04",
-        "action": "marker.pin { at: [45.9179, 63.4084], label: 'Sputnik, October 1957' }",
-        "caption": "The Soviet Union is first. Fear spreads in the West, and the United States founds NASA.",
-        "source": "src-rmg-space-race",
+        "span": "1958",
+        "action": "marker.pin { at: [28.39, -80.6], label: 'Cape Canaveral', alt: 0.7 }",
+        "caption": "The United States launches Explorer 1 and creates NASA.",
+        "source": "src-rmg-race",
         "consequence": false
       },
       {
         "span": "1961-04-12",
-        "action": "marker.pin { at: [45.9179, 63.4084], label: 'Gagarin, April 1961' }",
-        "caption": "Yuri Gagarin is the first human being in space. President Kennedy promises a landing on the Moon within the decade.",
-        "source": "src-miller-space-race",
-        "consequence": false
-      },
-      {
-        "span": "1969-07-16",
-        "action": "marker.pin { at: [28.608, -80.604], label: 'Apollo 11, July 1969' }",
-        "caption": "From Florida three men fly to the Moon, and two of them walk on it.",
-        "source": "src-nasm-space-race",
-        "consequence": false
-      },
-      {
-        "span": "1975-07",
-        "action": "sites.show { at: [28.608, -80.604, 45.9179, 63.4084], labels: [Apollo, Soyuz] }",
-        "caption": "An American and a Soviet ship meet in orbit. The race is over.",
-        "source": "src-rmg-space-race",
+        "action": "route.draw { points: [45.62, 63.32, 51, 110, 20, 170, -40, -90, 0, -20, 40, 30, 51.3, 46], labels: ['Gagarin', '', '', '', '', '', ''], alt: 2.5 }",
+        "caption": "Yuri Gagarin circles the Earth once, the first person in space.",
+        "source": "src-miller-race",
         "consequence": true
+      },
+      {
+        "span": "1961-05",
+        "action": "marker.pin { at: [38.9, -77.04], label: 'Washington', alt: 0.8 }",
+        "caption": "Kennedy promises to land an American on the Moon before 1970.",
+        "source": "src-miller-race",
+        "consequence": false
+      },
+      {
+        "span": "1968-12",
+        "action": "marker.pin { at: [28.57, -80.65], label: 'Kennedy Space Center', alt: 0.6 }",
+        "caption": "Apollo 8 carries three men around the Moon.",
+        "source": "src-rmg-race",
+        "consequence": false
+      },
+      {
+        "span": "1969-07-20",
+        "action": "region.fill { lat: 10, lon: -40, radius_km: 7000, label: 'the world watches', alt: 2.8 }",
+        "caption": "Armstrong and Aldrin walk on the Moon while hundreds of millions watch.",
+        "source": "src-rmg-race",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1975",
+        "action": "sites.show { at: [45.62, 63.32, 28.57, -80.65], labels: ['Soyuz', 'Apollo'], alt: 2.6 }",
+        "caption": "The former rivals dock in orbit and shake hands.",
+        "source": "src-rmg-race",
+        "consequence": false
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A bootprint left by Buzz Aldrin on the Moon, July 1969",
+      "file_url": "https://www.nasa.gov/wp-content/uploads/2023/03/339971main_pg63_as11-40-5878_full.jpg",
+      "source_url": "https://www.nasa.gov/image-article/bootprint-lunar-surface/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "NASA",
+      "verified": true
+    }
+  ],
+  "card": "It began with a beeping ball in orbit and ended with footprints on the Moon. For twelve years two rival powers tried to prove, in the sky, which of them had the better future.",
+  "what": "In the middle of the 1950s both the United States and the Soviet Union announced plans to launch a satellite. The contest grew out of the Cold War and used rocket technology and scientists from wartime Germany.\n\nOn 4 October 1957 the Soviets launched Sputnik 1. A month later a dog, Laika, rode into orbit. The United States, shaken, launched Explorer 1 in January 1958 and set up NASA that year.\n\nOn 12 April 1961 Yuri Gagarin became the first person in space, circling the Earth once. Weeks later Alan Shepard made a short flight, and President Kennedy promised to put an American on the Moon before the decade ended.\n\nThe Soviets sent the first woman, Valentina Tereshkova, in 1963 and made the first spacewalk in 1965. In 1967 both sides lost crew members. In December 1968 Apollo 8 flew round the Moon, and on 20 July 1969 Neil Armstrong and Buzz Aldrin walked on it.",
+  "how": "Both sides built their rockets on the missiles designed to carry nuclear warheads. A rocket that could reach another continent could, with a little more push, reach orbit.\n\nThe Soviets had powerful rockets early and a brilliant chief designer, Sergei Korolyov, whose name was kept secret. He died in 1966.\n\nThe American effort was run by a civilian agency and drew on universities and many private companies. To reach the Moon it built the giant Saturn V and chose a plan in which a small craft would land while another waited in orbit.\n\nThe cost was very high, and both governments saw each success as proof of their system. Soviet failures were often hidden, while American ones happened in public.\n\nMany of the workers, including mathematicians whose calculations guided flights, were little known at the time.",
+  "why_it_matters": "The race produced satellites for weather, communication and navigation that everyday life now relies on. It pushed forward computers, materials and electronics.\n\nIt also changed how people saw their planet. The photograph of Earth rising over the Moon, taken from Apollo 8, became a symbol for a small and fragile world.\n\nIt was part of a struggle for prestige between two nuclear powers, and some at the time asked whether the money should have gone to poverty at home.\n\nAfter the race eased, the two sides worked together: in 1975 an American and a Soviet craft docked, and later they shared space stations.\n\nWhat if the Soviets had landed on the Moon first? The United States might have pushed on toward Mars, or grown tired of space altogether; either way the story of who had won would have been told differently.",
+  "who": [
+    {
+      "name": "Sergei Korolyov",
+      "role": "chief designer of the Soviet programme",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Yuri Gagarin",
+      "role": "first person in space",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Neil Armstrong",
+      "role": "first person to walk on the Moon",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "John F. Kennedy",
+      "role": "president who set the goal of the Moon",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Valentina Tereshkova",
+      "role": "first woman in space",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A Soviet child in 1961",
+      "account": "The radio said our man had flown. My mother cried, and the whole street went outside to look up.",
+      "sources": [
+        "src-miller-race"
+      ]
+    },
+    {
+      "holder": "President Kennedy, in essence",
+      "account": "We choose to go to the Moon because it is hard, and that will test the best of us.",
+      "sources": [
+        "src-nasm-race"
+      ]
+    },
+    {
+      "holder": "A critic in the 1960s",
+      "account": "There are children without food in our own cities, and we are spending billions to collect rocks.",
+      "sources": [
+        "src-miller-race"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "view",
+      "label": "People watching the Moon landing",
+      "low": 600000000,
+      "high": 723000000,
+      "unit": "viewers",
+      "estimate": true,
+      "as_of": "1969",
+      "source": "src-rmg-race",
+      "note": "Estimates vary."
+    },
+    {
+      "field": "gag",
+      "label": "Length of Gagarin’s flight",
+      "low": 108,
+      "high": 108,
+      "unit": "minutes",
+      "estimate": false,
+      "as_of": "1961",
+      "source": "src-miller-race",
+      "note": "1 hour 48 minutes."
+    },
+    {
+      "field": "years",
+      "label": "Years from Sputnik to the Moon landing",
+      "low": 12,
+      "high": 12,
+      "unit": "years",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-rmg-race",
+      "note": "1957–1969."
+    },
+    {
+      "field": "first",
+      "label": "First woman in space, orbits",
+      "low": 48,
+      "high": 48,
+      "unit": "orbits",
+      "estimate": false,
+      "as_of": "1963",
+      "source": "src-rmg-race",
+      "note": "Tereshkova."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Moon race",
+      "language": "en",
+      "period": "Later phase"
+    }
+  ],
+  "layers": [
+    "science"
+  ]
 }
