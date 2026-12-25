@@ -514,6 +514,9 @@ async function run(name, opts, budget) {
   }
   check(ice[0] < 10 && ice[1] === 90 && ice[2] < 10 && ice[3] === 90, `the ice goes when each Snowball Earth ends (drawn poleward of ${ice.join(', ')} degrees)`);
 
+  // the address bar follows the date 0.4 s later: goto would take that write for its own navigation, and the reload would
+  // then open the old address
+  await soon(() => location.hash.startsWith('#t=-635000000'));
   await page.goto(`${BASE}#t=1945&l=modern&r=${id}`);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await ready().catch(() => {});
