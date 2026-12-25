@@ -494,6 +494,17 @@ async function run(name, opts, budget) {
   await page.click('#p-close');
   await soon(() => document.body.dataset.player === '0');
   await page.click('#d-back');
+  // a story from before the Earth formed plays among gas and stars, and the globe is back when the story closes
+  const globeShown = shown => soon(shown => { let on = null; window.atlas.globe.scene().traverse(o => { if (o.material?.uniforms?.iceSouth && o.material.uniforms.there) on = o.visible && o.material.uniforms.there.value === 1; }); return on === shown; }, shown);
+  await page.evaluate(() => window.atlas.goTo('-13800my-big-bang-and-origin-of-the-universe'));
+  await page.waitForSelector('#play-seq', { state: 'attached', timeout: 30000 });
+  await page.waitForTimeout(1500);
+  const earthFirst = await globeShown(true);
+  await page.evaluate(() => document.querySelector('#play-seq').click());
+  check(earthFirst && await soon(() => window.Sequence.playing && window.atlas.state.t < -1.3e10) && await globeShown(false), 'the Big Bang plays with no Earth in view');
+  await page.click('#p-close');
+  check(await soon(() => document.body.dataset.player === '0') && await globeShown(true), 'closing it brings the Earth back');
+  await page.click('#d-back');
   // a Snowball Earth's ice is gone on the date the glaciation ended
   const ice = [];
   for (const ma of [663, 662, 636, 635]) {
