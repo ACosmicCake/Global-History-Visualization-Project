@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "id": "1971-intel-4004-microprocessor",
   "kind": "event",
   "title": "Intel 4004, the first commercial microprocessor",
-  "summary": "In 1971 Intel introduced the 4004, advertised that November as the first commercially available microprocessor. It began as a contract for the Japanese calculator company Busicom, when Ted Hoff proposed a general-purpose 4-bit computer on four chips. Federico Faggin, assisted by Masatoshi Shima, fitted its 2,300 transistors onto one chip using silicon-gate technology. In May 1971 Intel bought back the rights for uses beyond calculators.",
+  "summary": "In 1971 Intel sold the 4004, the first commercial microprocessor. It put the core of a computer on one chip and started the age of cheap computing.",
   "when": {
     "start": {
       "year": 1971
@@ -47,8 +46,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-geonames-santa-clara"
-    ]
+      "src-geonames-santa-clara",
+      "src-gnm2"
+    ],
+    "historical_geography_source": "src-intel-4004"
   },
   "regions": [
     "northern_america"
@@ -66,7 +67,34 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1958-integrated-circuit",
+      "type": "caused_by",
+      "because": "Putting many parts on one chip was the step that made a processor possible."
+    },
+    {
+      "id": "1977-personal-computer",
+      "type": "caused",
+      "because": "Cheap processors made home computers possible a few years later."
+    },
+    {
       "id": "1947-invention-of-the-transistor",
+      "type": "caused_by",
+      "because": "The transistor is the building block of the chip."
+    },
+    {
+      "id": "1945-digital-revolution",
+      "type": "related"
+    },
+    {
+      "id": "1978-global-positioning-system",
+      "type": "related"
+    },
+    {
+      "id": "2007-iphone-and-the-smartphone",
+      "type": "related"
+    },
+    {
+      "id": "1957-software-and-programming",
       "type": "related"
     }
   ],
@@ -76,31 +104,37 @@
       "url": "https://www.computerhistory.org/revolution/digital-logic/12/285",
       "title": "The Intel 4004",
       "publisher": "Computer History Museum",
-      "author": "Computer History Museum",
-      "date_published": "2011-01-01",
-      "accessed": "2026-11-04",
-      "class": "museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when"
       ]
     },
     {
       "id": "src-intel-4004",
       "url": "https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html",
-      "title": "Announcing a New Era of Integrated Electronics",
-      "publisher": "Intel Corporation",
-      "author": "Intel Corporation",
-      "date_published": "2020-10-15",
-      "accessed": "2026-11-04",
+      "title": "The story of the Intel 4004",
+      "publisher": "Intel",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "primary",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives"
       ]
     },
     {
@@ -110,32 +144,33 @@
       "publisher": "GeoNames",
       "author": "GeoNames",
       "date_published": "2024-01-01",
-      "accessed": "2026-11-04",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
       ]
     },
     {
-      "id": "src-chm-silicon-engine",
-      "url": "https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/",
-      "title": "1971: Microprocessor Integrates CPU Function onto a Single Chip",
-      "publisher": "Computer History Museum",
+      "id": "src-gnm2",
+      "url": "https://www.geonames.org/5392171/san-jose.html",
+      "title": "San Jose, California",
+      "publisher": "GeoNames",
       "author": null,
       "date_published": null,
-      "accessed": "2026-11-04",
-      "class": "museum",
+      "accessed": "2026-12-25",
+      "class": "dataset",
       "opened": true,
       "supports": [
-        "summary"
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "The pin is approximate: Santa Clara is where a source places an Intel facility, but no source opened says where the 4004 was designed. Only the year 1971 and the November advertisement are dated. Stanley Mazor also worked on the architecture.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Later chip generations, uses in appliances and the bacteria comparison are general knowledge. The voices are composed or in essence.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "changelog": [
     {
       "date": "2026-11-04",
@@ -151,43 +186,205 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "published_at": "2026-11-04T15:56:38.707Z",
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 85,
     "beats": [
       {
         "span": "1969",
-        "action": "flow.arcs { from: [35.69, 139.69], to: [37.35411, -121.95524], labels: ['An order from Busicom'] }",
-        "caption": "A Japanese maker of calculators asks Intel for a set of chips. Ted Hoff proposes a small general computer instead.",
-        "source": "src-chm-4004",
+        "action": "flow.arcs { from: [35.7, 139.7], to: [37.35, -121.96], labels: ['Intel'], alt: 1.9 }",
+        "caption": "A Japanese calculator maker asks Intel to design chips for a printing calculator.",
+        "source": "src-intel-4004",
+        "consequence": false
+      },
+      {
+        "span": "1970",
+        "action": "marker.pin { at: [37.35, -121.96], label: 'Santa Clara', alt: 0.5 }",
+        "caption": "Faggin takes over the design; Shima of Busicom helps.",
+        "source": "src-intel-4004",
         "consequence": false
       },
       {
         "span": "1971-01",
-        "action": "numbers.counter { value: 2300, unit: transistors on one chip, lat: 37.35411, lon: -121.95524 }",
-        "caption": "Federico Faggin and Masatoshi Shima get the whole processor onto one piece of silicon.",
-        "source": "src-chm-silicon-engine",
-        "consequence": false
+        "action": "pulse { lat: 37.35, lon: -121.96, radius_km: 20, label: 'Intel', alt: 0.35 }",
+        "caption": "Early in 1971 the four chips are finished. One of them, the 4004, is a whole processor.",
+        "source": "src-intel-4004",
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "1971-05",
-        "action": "marker.pin { at: [37.35411, -121.95524], label: 'Santa Clara' }",
-        "caption": "Intel buys back the right to sell it for other uses.",
-        "source": "src-chm-4004",
-        "consequence": false
+        "action": "flow.arcs { from: [37.35, -121.96], to: [35.7, 139.7], labels: ['Busicom'], alt: 1.9 }",
+        "caption": "Intel pays Busicom back 60,000 dollars and wins the right to sell the chip to others.",
+        "source": "src-intel-4004",
+        "consequence": true
       },
       {
         "span": "1971-11",
-        "action": "pulse { lat: 37.35411, lon: -121.95524, radius_km: 900, label: 'The 4004' }",
-        "caption": "In November it is advertised to everyone: the first microprocessor that anybody can buy.",
-        "source": "src-intel-4004",
+        "action": "sites.show { at: [37.35, -121.96, 40.7, -74.0, 42.36, -71.06], labels: ['Santa Clara', 'New York', 'Boston'], alt: 1.4 }",
+        "caption": "Intel advertises a computer on a chip in Electronic News.",
+        "source": "src-chm-4004",
         "consequence": true
+      },
+      {
+        "span": "1974",
+        "action": "marker.pin { at: [35.7, 139.7], label: 'Tokyo: Busicom', alt: 0.8 }",
+        "caption": "Busicom, which first paid for the design, goes bankrupt.",
+        "source": "src-intel-4004",
+        "consequence": false
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A drawing from the patent by Hoff, Mazor and Faggin for the chip set",
+      "file_url": "https://patentimages.storage.googleapis.com/70/5d/01/dbbcb01d76767f/US3821715-drawings-page-2.png",
+      "source_url": "https://patents.google.com/patent/US3821715A/en",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "United States Patent Office",
+      "verified": true
+    }
+  ],
+  "card": "A Japanese calculator maker asked a young American company for twelve chips. The engineers answered: we can do it with four. One of the four was a computer’s brain, the size of a fingernail.",
+  "what": "In 1969 the Nippon Calculating Machine Corporation asked Intel to build twelve special chips for a printing calculator, the Busicom 141-PF. Ted Hoff, an Intel engineer, proposed a different plan: four chips, one of which would be a general processor that could be programmed.\n\nFederico Faggin took charge of the design in 1970, helped by Masatoshi Shima of Busicom. Stan Mazor wrote software ideas and worked on the architecture. By early 1971 the four chips, called the MCS-4 set, were finished.\n\nThe processor, the 4004, held about 2,300 transistors on a piece of silicon of 12 square millimetres. It handled four bits at a time and came in a package with sixteen legs.\n\nIn May 1971 Intel paid back Busicom's 60,000 dollars to get the right to sell the chip to others, except for calculators. In November 1971 it was advertised in Electronic News as a computer on a chip.",
+  "how": "A processor reads instructions from memory and carries them out: adding, comparing, moving numbers. Earlier machines built this from many separate parts. The 4004 put it all on one piece of silicon.\n\nIt was made by building layers on a thin slice of silicon, 2 inches across, using a technology called silicon gate that Faggin had helped to develop. The finest lines were 10 micrometres wide, thicker than many bacteria.\n\nBecause it could be programmed, the same chip could serve many machines. A maker wrote different software instead of designing new hardware. That made it cheap to add intelligence to scales, cash registers and traffic lights.\n\nWithin a few years came faster chips that worked on eight and then sixteen bits. Each generation held many more transistors in the same space, a trend that has continued for decades.",
+  "why_it_matters": "The microprocessor made computers small and cheap. It is now inside phones, cars, washing machines, medical devices and toys.\n\nIt led directly to the personal computer a few years later, and through it to the digital world of today.\n\nIt was also a turn in business. Intel had been a memory maker; the chip pointed to a new direction that made it one of the largest companies in the industry.\n\nIts story shows how much depends on teams, and on who holds the rights. Busicom, which paid for the first design, went bankrupt in 1974 and had given up the rights for most uses.\n\nThe same idea, a general chip that software can shape, is behind today's powerful processors.\n\nWhat if Intel had built the twelve special chips as asked? Others were working on similar ideas, so a processor on a chip would have come soon, but maybe later, and possibly in another country.",
+  "who": [
+    {
+      "name": "Ted Hoff",
+      "role": "Intel engineer who proposed a general processor instead of many special chips",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Federico Faggin",
+      "role": "engineer who led the design of the chips",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Stan Mazor",
+      "role": "engineer who worked on the architecture",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Masatoshi Shima",
+      "role": "Busicom engineer who helped with the design",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Robert Noyce",
+      "role": "head of Intel who bought back the rights",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A Busicom calculator designer",
+      "account": "We wanted chips that would do our sums. They gave us a small computer. We had not asked for that.",
+      "sources": [
+        "src-intel-4004"
+      ]
+    },
+    {
+      "holder": "Ted Hoff, in essence",
+      "account": "Why design twelve chips that do one job each, when one that can be told what to do will serve them all?",
+      "sources": [
+        "src-intel-4004"
+      ]
+    },
+    {
+      "holder": "A customer in 1972",
+      "account": "A computer on a chip. I did not know what to do with it, and then I could not stop thinking of things.",
+      "sources": [
+        "src-chm-4004"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "tr",
+      "label": "Transistors on the 4004",
+      "low": 2300,
+      "high": 2300,
+      "unit": "transistors",
+      "estimate": true,
+      "as_of": "1971",
+      "source": "src-chm-4004",
+      "note": "About."
+    },
+    {
+      "field": "die",
+      "label": "Die area",
+      "low": 12,
+      "high": 12,
+      "unit": "mm²",
+      "estimate": false,
+      "as_of": "1971",
+      "source": "src-chm-4004",
+      "note": "Silicon."
+    },
+    {
+      "field": "lin",
+      "label": "Finest line width",
+      "low": 10,
+      "high": 10,
+      "unit": "micrometres",
+      "estimate": false,
+      "as_of": "1971",
+      "source": "src-chm-4004",
+      "note": "Minimum."
+    },
+    {
+      "field": "fee",
+      "label": "Money returned to Busicom",
+      "low": 60000,
+      "high": 60000,
+      "unit": "US dollars",
+      "estimate": false,
+      "as_of": "1971",
+      "source": "src-intel-4004",
+      "note": "For the rights."
+    },
+    {
+      "field": "pin",
+      "label": "Pins on the package",
+      "low": 16,
+      "high": 16,
+      "unit": "pins",
+      "estimate": false,
+      "as_of": "1971",
+      "source": "src-chm-4004",
+      "note": "Dual in-line."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "MCS-4",
+      "language": "en",
+      "period": "Name of the chip set"
+    }
+  ],
+  "layers": [
+    "science"
+  ]
 }

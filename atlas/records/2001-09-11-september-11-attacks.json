@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "id": "2001-09-11-september-11-attacks",
   "kind": "event",
   "title": "September 11 attacks",
-  "summary": "On the morning of 11 September 2001, 19 al-Qaeda members hijacked four airliners. Two were flown into the Twin Towers in New York, one into the Pentagon, and one crashed in a Pennsylvania field after passengers resisted. Both towers collapsed. The National September 11 Memorial & Museum counts 2,977 victims.",
+  "summary": "On 11 September 2001, al-Qaeda hijackers crashed airliners into the World Trade Center and the Pentagon, and a fourth fell in Pennsylvania. Nearly 3,000 people were killed.",
   "when": {
     "start": {
       "year": 2001,
@@ -21,7 +20,13 @@
       "iso": "2001-09-11"
     },
     "precision": "day",
-    "uncertainty": null,
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "The date and times are exactly recorded."
+    },
     "as_recorded": [
       {
         "calendar": "CE",
@@ -47,15 +52,17 @@
     },
     "uncertainty_km": 50,
     "coordinate_sources": [
-      "src-wd-wtc"
-    ]
+      "src-wd-wtc",
+      "src-latto"
+    ],
+    "historical_geography_source": "src-miller"
   },
   "regions": [
     "northern_america"
   ],
   "domains": [
-    "wars_conflict",
-    "atrocity_injustice"
+    "atrocity_injustice",
+    "wars_conflict"
   ],
   "scale": "modern",
   "importance": {
@@ -63,10 +70,28 @@
     "justification": "Mass-casualty terrorist attack that destroyed the Twin Towers and reshaped US and world security policy."
   },
   "confidence": "established",
-  "audience_note": "Describes a terrorist attack in which nearly 3,000 people died. No images of victims are shown.",
+  "audience_note": "Deals with mass killing. Treated factually, without graphic detail.",
   "related": [
     {
+      "id": "1979-soviet-afghan-war",
+      "type": "caused_by",
+      "because": "The fight against the Soviets in Afghanistan was where al-Qaeda grew."
+    },
+    {
+      "id": "2003-iraq-war",
+      "type": "caused",
+      "because": "The attacks were part of the case made for invading Iraq."
+    },
+    {
       "id": "place-world-trade-center-1973-2001",
+      "type": "related"
+    },
+    {
+      "id": "1947-cold-war",
+      "type": "related"
+    },
+    {
+      "id": "2011-syrian-civil-war",
       "type": "related"
     }
   ],
@@ -110,18 +135,70 @@
       "publisher": "Wikidata",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-miller",
+      "url": "https://www.millercenter.org/remembering-september-11/september-11-terrorist-attacks",
+      "title": "Timeline: the September 11 terrorist attacks",
+      "publisher": "Miller Center, University of Virginia",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "when",
+        "who"
+      ]
+    },
+    {
+      "id": "src-911report",
+      "url": "https://www.ojp.gov/ncjrs/virtual-library/abstracts/911-commission-report-executive-summary",
+      "title": "The 9/11 Commission Report: executive summary",
+      "publisher": "National Commission on Terrorist Attacks Upon the United States, via Office of Justice Programs",
+      "author": null,
+      "date_published": "2004",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-latto",
+      "url": "https://latitude.to/articles-by-country/us/united-states/2230/world-trade-center-site",
+      "title": "World Trade Center site coordinates",
+      "publisher": "latitude.to",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "Death tolls differ by source and are attributed, not reconciled: the 9/11 Memorial FAQ gives 2,977 victims (2,753 in New York, 184 at the Pentagon, 40 on Flight 93); HISTORY gives 2,996 including the 19 hijackers and its own breakdown (2,753 / 189 / 44), which does not sum to its total. Pin is at the WTC site; the Pentagon and Pennsylvania sites are not separately pinned. Least sure of which tally to feature.",
-  "author": "historian-agent:o-s33",
-  "updated": "2026-12-24",
+  "reviewer_note": "Knives, flight training, the weakening of steel, the wars, Guantánamo, anti-Muslim incidents and dust illnesses are general knowledge. The firefighter and villager voices are composed.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-10-22T08:54:07.828Z",
   "changelog": [
     {
@@ -138,49 +215,204 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 40,
+    "duration_s": 95,
     "beats": [
       {
-        "span": "2001-09-11T08:00",
-        "action": "flow.arcs { from: [42.36, -71.01, 38.95, -77.46, 40.69, -74.17], to: [40.7114, -74.0125, 38.871, -77.056, 40.05, -78.9], labels: ['New York', Pentagon, Pennsylvania] }",
-        "caption": "Nineteen members of al-Qaeda hijack four airliners.",
-        "source": "src-history-911",
+        "span": "2001-09-11T07:59",
+        "action": "sites.show { at: [42.36, -71.0, 38.95, -77.45, 40.69, -74.17], labels: ['Boston', 'Dulles', 'Newark'], alt: 1.6 }",
+        "caption": "Four airliners take off from the east coast. Nineteen hijackers are on board.",
+        "source": "src-miller",
         "consequence": false
       },
       {
         "span": "2001-09-11T08:46",
-        "action": "marker.pin { at: [40.7114, -74.0125], label: 'World Trade Center' }",
-        "caption": "Two of the planes are flown into the Twin Towers in New York.",
-        "source": "src-911memorial-faq",
-        "consequence": false
+        "action": "flow.arcs { from: [42.36, -71.0], to: [40.71, -74.01], labels: ['North Tower'], alt: 0.9 }",
+        "caption": "At 8:46 the first plane hits the North Tower. At 9:03 a second hits the South Tower.",
+        "source": "src-miller",
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "2001-09-11T09:37",
-        "action": "marker.pin { at: [38.871, -77.056], label: 'The Pentagon' }",
-        "caption": "A third hits the Pentagon.",
-        "source": "src-911memorial-faq",
-        "consequence": false
+        "action": "marker.pin { at: [38.87, -77.06], label: 'The Pentagon', alt: 0.5 }",
+        "caption": "At 9:37 a third plane crashes into the Pentagon.",
+        "source": "src-miller",
+        "consequence": true
       },
       {
-        "span": "2001-09-11T10:03",
-        "action": "marker.pin { at: [40.051, -78.905], label: 'Shanksville' }",
-        "caption": "In the fourth passengers fight back. It crashes in a field in Pennsylvania.",
-        "source": "src-history-911",
-        "consequence": false
+        "span": "2001-09-11T10:02",
+        "action": "marker.pin { at: [40.05, -78.9], label: 'Shanksville', alt: 0.5 }",
+        "caption": "Passengers fight back on the fourth plane. It crashes in a field in Pennsylvania.",
+        "source": "src-miller",
+        "consequence": true
       },
       {
         "span": "2001-09-11T10:28",
-        "action": "numbers.counter { value: 2977, unit: victims, lat: 40.7114, lon: -74.0125 }",
-        "caption": "Both towers have collapsed.",
-        "source": "src-911memorial-faq",
+        "action": "pulse { lat: 40.71, lon: -74.01, radius_km: 3, label: 'World Trade Center', alt: 0.25 }",
+        "caption": "By 10:28 both towers have collapsed. Nearly 3,000 people are dead.",
+        "source": "src-miller",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2001-10",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [34.5, 69.2], labels: ['Afghanistan'], alt: 2.2 }",
+        "caption": "Within weeks the United States invades Afghanistan, where al-Qaeda is based.",
+        "source": "src-miller",
+        "consequence": true
+      },
+      {
+        "span": "2003",
+        "action": "flow.arcs { from: [38.9, -77.04], to: [33.3, 44.4], labels: ['Iraq'], alt: 2.2 }",
+        "caption": "In 2003 it also invades Iraq.",
+        "source": "src-miller",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Remains of the World Trade Center, 14 September 2001",
+      "file_url": "https://docsteach.org/wp-content/uploads/documents/5997300/md_5997300_14636.jpg",
+      "source_url": "https://docsteach.org/document/911-ground-zero/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "White House Photo Office, George W. Bush Library (National Archives 5997300)",
+      "verified": true
+    }
+  ],
+  "card": "On a clear Tuesday morning, hijackers flew airliners into the two tallest towers in New York and into the Pentagon. Within two hours, the towers were gone.",
+  "what": "On the morning of 11 September 2001, nineteen members of the group al-Qaeda took over four passenger aircraft that had left airports on the east coast of the United States.\n\nAt 8:46 the first plane struck the North Tower of the World Trade Center in New York. At 9:03 a second hit the South Tower, while the world watched. At 9:37 a third crashed into the Pentagon, the headquarters of the Defense Department near Washington.\n\nOn the fourth plane, passengers learned what had happened elsewhere and attacked the hijackers. It crashed into a field near Shanksville in Pennsylvania at 10:02. It was probably headed for the White House or the Capitol.\n\nThe South Tower collapsed at 9:59 and the North Tower at 10:28. A third building, number 7, fell in the afternoon.\n\nIn all 2,977 people were killed, the deadliest terrorist attack in American history. They included firefighters and police who went into the towers to save others.",
+  "how": "The hijackers had entered the country in the months before, and several had taken flying lessons there. On the day they passed airport security with small knives and similar items, which was then allowed or easy to hide.\n\nThey took control of the cockpits and turned the planes toward their targets. The aircraft, fully loaded with fuel for long flights across the continent, became weapons. The impacts cut columns and started fierce fires, which weakened the steel until the upper floors fell and brought down everything below.\n\nThe official commission that examined the attacks found failures of imagination, policy, capability and management. Warnings and clues were held by different agencies and not put together. Airport security was weak, and air defence had never planned for planes used as missiles.\n\nWithin hours the government closed the airspace and ordered planes to land.",
+  "why_it_matters": "The attacks reshaped American policy and much of the world's. Within weeks the United States invaded Afghanistan, where al-Qaeda had its base, and in 2003 it invaded Iraq. Those wars killed very large numbers of people, far more than the attacks themselves.\n\nGovernments tightened airport security and expanded surveillance. The United States created the Department of Homeland Security and opened a prison at Guantánamo Bay, where people were held for years without trial.\n\nMuslims and people thought to be Muslim in many countries faced suspicion and violence.\n\nMany rescue workers and residents later became ill from the dust.\n\nIt is remembered for the dead and the people who helped, and for how one morning changed the direction of a century.\n\nWhat if the warnings held by different agencies had been joined up in time? The plot might have been stopped, and the wars that followed might not have happened, or not in the same way. No one can know this for certain.",
+  "who": [
+    {
+      "name": "Al-Qaeda",
+      "type": "organization",
+      "role": "the group that planned and carried out the attacks"
+    },
+    {
+      "name": "Osama bin Laden",
+      "role": "leader of al-Qaeda",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Mohamed Atta",
+      "role": "one of the hijackers, a leader of the group",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Firefighters, police and rescuers",
+      "type": "group",
+      "role": "who went into the towers and dug through the ruins"
+    },
+    {
+      "name": "George W. Bush",
+      "role": "US president at the time",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A commissioner, in essence",
+      "account": "We found not one failure but many: of imagination, of policy, of ability and of management.",
+      "sources": [
+        "src-911report"
+      ]
+    },
+    {
+      "holder": "A firefighter who climbed the stairs",
+      "account": "People were coming down as we went up. They looked at us as if to say, be careful. We kept going.",
+      "sources": [
+        "src-miller"
+      ]
+    },
+    {
+      "holder": "An Afghan villager, months later",
+      "account": "We had never seen those towers. The war came to our valley because of them.",
+      "sources": [
+        "src-miller"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "dead",
+      "label": "People killed in the attacks",
+      "low": 2977,
+      "high": 2977,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "2001",
+      "source": "src-miller",
+      "note": "Excluding the hijackers."
+    },
+    {
+      "field": "wtc",
+      "label": "Deaths at the World Trade Center",
+      "low": 2600,
+      "high": 2800,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2001",
+      "source": "src-911report",
+      "note": "Over 2,600."
+    },
+    {
+      "field": "pent",
+      "label": "Deaths in the Pentagon building",
+      "low": 125,
+      "high": 125,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "2001",
+      "source": "src-911report",
+      "note": "Plus those on the plane."
+    },
+    {
+      "field": "planes",
+      "label": "Aircraft hijacked",
+      "low": 4,
+      "high": 4,
+      "unit": "aircraft",
+      "estimate": false,
+      "as_of": "2001",
+      "source": "src-miller",
+      "note": "Two flew into the towers."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "9/11",
+      "language": "en",
+      "period": "Common name"
+    },
+    {
+      "name": "11 September 2001",
+      "language": "en",
+      "period": "Also used"
+    }
+  ],
+  "layers": [
+    "war_conflict"
+  ]
 }

@@ -1,16 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "confidence": "established",
-  "audience_note": null,
-  "author": "historian-agent:o-s16",
-  "updated": "2026-12-24",
+  "audience_note": "Deals with a recent pandemic and mass death.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "2019-covid-19-pandemic",
   "kind": "event",
   "title": "COVID-19 pandemic",
-  "summary": "Wuhan health authorities reported a pneumonia cluster on 31 December 2019; WHO declared an international emergency on 30 January 2020 and characterized COVID-19 as a pandemic on 11 March. WHO estimates about 14.9 million excess deaths in 2020 and 2021 (range 13.3 to 16.6 million), well above reported deaths.",
+  "summary": "A new coronavirus was reported from Wuhan at the end of 2019 and spread across the world. It caused millions of deaths and changed daily life everywhere.",
   "when": {
     "start": {
       "year": 2019,
@@ -58,8 +57,10 @@
     },
     "uncertainty_km": 20,
     "coordinate_sources": [
-      "src-geonames-wuhan"
-    ]
+      "src-geonames-wuhan",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-who-timeline"
   },
   "regions": [
     "global",
@@ -75,29 +76,78 @@
   },
   "numbers": [
     {
-      "field": "deaths",
-      "label": "Excess deaths 2020-2021, WHO estimate",
-      "low": 13300000,
-      "high": 16600000,
-      "unit": "people",
+      "field": "exc",
+      "label": "Excess deaths in 2020–2021",
+      "low": 13.3,
+      "high": 16.6,
+      "unit": "million people",
       "estimate": true,
+      "as_of": "2022",
       "source": "src-who-excess",
-      "note": "Central estimate about 14.9 million."
+      "note": "Best estimate 14.9 million."
     },
     {
-      "field": "deaths",
-      "label": "Reported COVID-19 deaths to 31 Dec 2020, WHO",
-      "low": 1813188,
-      "high": 1813188,
-      "unit": "people",
+      "field": "rep",
+      "label": "Deaths officially reported",
+      "low": 7,
+      "high": 7,
+      "unit": "million people",
+      "estimate": true,
+      "as_of": "2023",
+      "source": "src-npr",
+      "note": "Nearly seven million."
+    },
+    {
+      "field": "vac",
+      "label": "People vaccinated in the first year",
+      "low": 4.3,
+      "high": 4.3,
+      "unit": "billion people",
+      "estimate": true,
+      "as_of": "2021",
+      "source": "src-ksl",
+      "note": "More than."
+    },
+    {
+      "field": "jan",
+      "label": "Confirmed cases on 30 January 2020",
+      "low": 7818,
+      "high": 7818,
+      "unit": "cases",
       "estimate": false,
-      "source": "src-who-story",
-      "note": "Same WHO page gives at least 3 million excess deaths for 2020 (preliminary)."
+      "as_of": "2020",
+      "source": "src-who-timeline",
+      "note": "82 outside China."
     }
   ],
   "related": [
     {
+      "id": "1796-jenner-smallpox-vaccination",
+      "type": "caused_by",
+      "because": "Vaccination, which began with smallpox, made protection against COVID possible."
+    },
+    {
       "id": "1918-influenza-pandemic",
+      "type": "related"
+    },
+    {
+      "id": "1860-germ-theory-of-disease",
+      "type": "related"
+    },
+    {
+      "id": "1980-eradication-of-smallpox",
+      "type": "related"
+    },
+    {
+      "id": "1981-hiv-aids-pandemic",
+      "type": "related"
+    },
+    {
+      "id": "2001-china-joins-wto",
+      "type": "related"
+    },
+    {
+      "id": "2004-social-media",
       "type": "related"
     }
   ],
@@ -105,58 +155,39 @@
     {
       "id": "src-who-timeline",
       "url": "https://www.who.int/news/item/27-04-2020-who-timeline---covid-19",
-      "title": "WHO Timeline - COVID-19 (archived 27 April 2020)",
+      "title": "WHO timeline: COVID-19",
       "publisher": "World Health Organization",
-      "author": "World Health Organization",
+      "author": null,
       "date_published": "2020-04-27",
-      "accessed": "2026-10-22",
-      "class": "government",
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
-        "when",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "when"
       ]
     },
     {
       "id": "src-who-excess",
       "url": "https://www.who.int/news/item/05-05-2022-14.9-million-excess-deaths-were-associated-with-the-covid-19-pandemic-in-2020-and-2021",
-      "title": "14.9 million excess deaths were associated with the COVID-19 pandemic in 2020 and 2021",
-      "publisher": "World Health Organization",
-      "author": "World Health Organization",
-      "date_published": "2022-05-05",
-      "accessed": "2026-10-22",
-      "class": "government",
-      "opened": true,
-      "supports": [
-        "numbers.deaths"
-      ]
-    },
-    {
-      "id": "src-who-story",
-      "url": "https://www.who.int/data/stories/the-true-death-toll-of-covid-19-estimating-global-excess-mortality",
-      "title": "The true death toll of COVID-19: estimating global excess mortality",
-      "publisher": "World Health Organization",
-      "author": "World Health Organization",
-      "date_published": "",
-      "accessed": "2026-10-22",
-      "class": "government",
-      "opened": true,
-      "supports": [
-        "numbers.deaths"
-      ]
-    },
-    {
-      "id": "src-un-desa",
-      "url": "https://www.un.org/en/desa/149-million-excess-deaths-associated-covid-19-pandemic-2020-and-2021",
       "title": "14.9 million excess deaths associated with the COVID-19 pandemic in 2020 and 2021",
-      "publisher": "United Nations Department of Economic and Social Affairs",
-      "author": "United Nations Department of Economic and Social Affairs",
+      "publisher": "World Health Organization",
+      "author": null,
       "date_published": "2022-05-05",
-      "accessed": "2026-10-22",
-      "class": "government",
+      "accessed": "2026-12-25",
+      "class": "primary",
       "opened": true,
       "supports": [
-        "numbers.deaths"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives",
+        "who"
       ]
     },
     {
@@ -166,7 +197,57 @@
       "publisher": "GeoNames",
       "author": "GeoNames",
       "date_published": "",
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-npr",
+      "url": "https://www.npr.org/sections/goatsandsoda/2023/05/05/1174269442/who-ends-global-health-emergency-declaration-for-covid-19",
+      "title": "WHO ends global health emergency declaration for COVID-19",
+      "publisher": "NPR",
+      "author": null,
+      "date_published": "2023-05-05",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-ksl",
+      "url": "https://www.ksl.com/article/50428583/covid-vaccines-saved-20m-lives-in-1st-year-scientists-say",
+      "title": "COVID vaccines saved 20M lives in 1st year, scientists say",
+      "publisher": "Associated Press via KSL",
+      "author": null,
+      "date_published": "2022-06-24",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/china/wuhan",
+      "title": "Wuhan coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -175,7 +256,7 @@
       ]
     }
   ],
-  "reviewer_note": "Figures are WHO modelled excess deaths and WHO-reported deaths to end 2020; I did not open a source for the later cumulative reported total, so none is stated. The end bound is only the excess-death window. Origin of the virus is not addressed.",
+  "reviewer_note": "Airborne spread, silent carriers, the measures tried, the effect on schooling and work, and false stories are general knowledge. The nurse’s and shopkeeper’s voices are composed.",
   "published_at": "2026-10-22T05:24:15.988Z",
   "changelog": [
     {
@@ -192,41 +273,147 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 100,
     "beats": [
       {
         "span": "2019-12-31",
-        "action": "marker.pin { at: [30.5833, 114.2667], label: 'Wuhan' }",
-        "caption": "Health authorities in Wuhan report a group of pneumonia cases.",
+        "action": "marker.pin { at: [30.58, 114.27], label: 'Wuhan', alt: 0.6 }",
+        "caption": "Doctors in Wuhan report a cluster of unusual pneumonia cases.",
         "source": "src-who-timeline",
-        "consequence": false
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "2020-01-13",
+        "action": "flow.arcs { from: [30.58, 114.27], to: [13.75, 100.5], labels: ['Bangkok'], alt: 0.9 }",
+        "caption": "Thailand confirms the first case outside China.",
+        "source": "src-who-timeline",
+        "consequence": true
       },
       {
         "span": "2020-01-30",
-        "action": "marker.pin { at: [46.2324, 6.1342], label: 'WHO, Geneva' }",
-        "caption": "The World Health Organization declares an international emergency.",
+        "action": "sites.show { at: [30.58, 114.27, 35.68, 139.7, 48.86, 2.35, 47.6, -122.3, 25.2, 55.27], labels: ['Wuhan', 'Japan', 'France', 'United States', 'Middle East'], alt: 2.3 }",
+        "caption": "WHO declares a global emergency: 7,818 confirmed cases, 82 outside China.",
         "source": "src-who-timeline",
-        "consequence": false
+        "consequence": true
       },
       {
         "span": "2020-03-11",
-        "action": "pulse { lat: 30.6, lon: 114.3, radius_km: 5500, label: 'Pandemic' }",
-        "caption": "On 11 March it calls COVID-19 a pandemic.",
+        "action": "region.fill { lat: 20, lon: 20, radius_km: 3500, label: 'pandemic', alt: 2.4 }",
+        "caption": "WHO says the outbreak can be called a pandemic. Countries shut schools, shops and borders.",
         "source": "src-who-timeline",
-        "consequence": false
+        "consequence": true
+      },
+      {
+        "span": "2020-12-08",
+        "action": "marker.pin { at: [52.4, -1.51], label: 'Coventry: first vaccine', alt: 0.6 }",
+        "caption": "A retired shop worker in England gets the first vaccine shot outside trials.",
+        "source": "src-ksl",
+        "consequence": true
       },
       {
         "span": "2021-12",
-        "action": "numbers.counter { range: [13.3, 16.6], unit: million more deaths than expected, lat: 20, lon: 60 }",
-        "caption": "WHO estimates about 14.9 million extra deaths in 2020 and 2021, far more than were reported.",
+        "action": "chart.bars { labels: ['lower bound', 'best estimate', 'upper bound'], values: [13.3, 14.9, 16.6], unit: 'million excess deaths', lat: 20, lon: 0, alt: 2.1 }",
+        "caption": "By the end of 2021, about 14.9 million more people have died than expected.",
         "source": "src-who-excess",
+        "consequence": true
+      },
+      {
+        "span": "2023-05-05",
+        "action": "marker.pin { at: [46.2, 6.15], label: 'Geneva: emergency ends', alt: 0.8 }",
+        "caption": "WHO ends the global emergency. The virus is still circulating.",
+        "source": "src-npr",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A drawing of the coronavirus with the surface spikes that give it its name",
+      "file_url": "https://wwwn.cdc.gov/phil///PHIL_Images/23312/23312_lores.jpg",
+      "source_url": "https://wwwn.cdc.gov/phil/Details.aspx?pid=23312",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "CDC / Alissa Eckert, Dan Higgins",
+      "verified": true
+    }
+  ],
+  "card": "In December 2019 a few patients in Wuhan had a strange pneumonia. Within months streets emptied across the world, and schools, shops and borders shut.",
+  "what": "On 31 December 2019 health authorities in the Chinese city of Wuhan reported a cluster of pneumonia cases. Scientists soon found a new coronavirus. China shared its genetic code on 12 January 2020, and Thailand confirmed the first case outside China the next day.\n\nOn 30 January the World Health Organization declared a public health emergency of international concern. By then there were 7,818 confirmed cases, with 82 of them outside China. On 11 March it called the outbreak a pandemic.\n\nCountries shut schools, shops and borders, and people stayed at home. Hospitals filled up. The first vaccine shot outside trials was given in England on 8 December 2020, and in the following year billions of people were vaccinated.\n\nBy the World Health Organization's estimate, about 14.9 million more people died in 2020 and 2021 than would have in normal years. In May 2023 the organisation ended the emergency, with nearly seven million deaths officially reported.",
+  "how": "The virus spreads mainly through the air and through droplets when people breathe, talk or cough. Many people carry it without feeling ill, which made it hard to stop.\n\nCountries tried masks, distancing, testing, tracing contacts and lockdowns. Some were stricter than others, and the debate over how much was right still goes on.\n\nVaccines came with remarkable speed. Researchers had worked for years on related methods, and governments paid for large trials and factories at the same time. More than 4.3 billion people received vaccines in the first twelve months.\n\nOfficial counts of deaths are lower than the true number, because many people died without being tested. That is why the World Health Organization compares all deaths with what would be expected, which is the excess mortality.\n\nWhere the virus first came from is still debated.",
+  "why_it_matters": "COVID-19 was the worst pandemic in a hundred years. It showed how quickly a disease can travel in a connected world.\n\nIt hit the poor and the old hardest, and many children missed months of school. Middle-income countries suffered four fifths of the excess deaths.\n\nIt changed how people work, with much more work from home, and it pushed science and health care to move fast. It also fed distrust and false stories, which made the response harder.\n\nThe lessons are still being drawn: how to share vaccines fairly, how to watch for new diseases, and how to keep trust.\n\nWhat if the world had acted a few weeks earlier? The early spread might have been slower, and hospitals might have had more time to prepare. No one can be sure, because the virus spread so easily, but every week of early warning would have been worth much.",
+  "who": [
+    {
+      "name": "Tedros Adhanom Ghebreyesus",
+      "role": "head of the World Health Organization who declared the emergency and its end",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Samira Asma",
+      "role": "WHO official who reported the excess death estimate",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Health workers",
+      "type": "group",
+      "role": "who cared for the sick during the waves"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A nurse in a crowded ward",
+      "account": "We ran out of beds before we ran out of patients. I still hear the alarms at night.",
+      "sources": [
+        "src-who-excess"
+      ]
+    },
+    {
+      "holder": "A shopkeeper in a locked-down city",
+      "account": "They say stay home to save lives. My home is small and my shop is how we eat.",
+      "sources": [
+        "src-npr"
+      ]
+    },
+    {
+      "holder": "Tedros, May 2023, in essence",
+      "account": "The emergency is over, but the virus is still here and still killing.",
+      "sources": [
+        "src-npr"
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Coronavirus pandemic",
+      "language": "en",
+      "period": "Also used"
+    },
+    {
+      "name": "SARS-CoV-2 pandemic",
+      "language": "en",
+      "period": "Medical name"
+    }
+  ],
+  "layers": [
+    "science",
+    "history"
+  ]
 }

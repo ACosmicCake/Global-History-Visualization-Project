@@ -1,16 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "audience_note": null,
   "confidence": "established",
-  "author": "historian-agent:essentials-f1",
-  "updated": "2026-12-24",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "1953-dna-double-helix",
   "kind": "event",
   "title": "Watson and Crick publish the double-helix structure of DNA",
-  "summary": "James Watson and Francis Crick, who worked at the Cavendish Laboratory in Cambridge, proposed the double-helix structure of DNA in a one-page paper in Nature on 25 April 1953. Their model paired the bases A with T and C with G inside two backbones, which suggested a mechanism for copying genetic material.",
+  "summary": "In 1953 James Watson and Francis Crick proposed that DNA is two strands wound round each other. Their model rested on X-ray work by Rosalind Franklin and showed how genes can be copied.",
   "when": {
     "start": {
       "year": 1953
@@ -41,8 +40,8 @@
     ]
   },
   "where": {
-    "lat": 52.1975846,
-    "lon": 0.1391537,
+    "lat": 52.2,
+    "lon": 0.11667,
     "elevation_m": null,
     "modern_name": "Cambridge, England (Cavendish Laboratory)",
     "historical_name": "Cavendish Laboratory, University of Cambridge, United Kingdom",
@@ -51,8 +50,10 @@
     },
     "uncertainty_km": 3,
     "coordinate_sources": [
-      "src-osm"
-    ]
+      "src-geo",
+      "src-gnm"
+    ],
+    "historical_geography_source": "src-nlm"
   },
   "regions": [
     "europe"
@@ -65,61 +66,146 @@
     "score": 4,
     "justification": "Established the paired two-strand structure of DNA and suggested how it is copied."
   },
-  "related": [],
+  "related": [
+    {
+      "id": "1865-genetics",
+      "type": "caused_by",
+      "because": "Mendel’s laws of inheritance needed a physical carrier; the double helix showed it."
+    },
+    {
+      "id": "2003-human-genome-project",
+      "type": "caused",
+      "because": "Knowing the structure made it possible to read the human genome."
+    },
+    {
+      "id": "2012-crispr-gene-editing",
+      "type": "caused",
+      "because": "Editing genes depends on knowing how DNA’s strands pair."
+    },
+    {
+      "id": "1866-mendel-pea-plant-experiments",
+      "type": "related"
+    },
+    {
+      "id": "2010-05-07-draft-neanderthal-genome",
+      "type": "related"
+    },
+    {
+      "id": "1928-discovery-of-penicillin",
+      "type": "related"
+    },
+    {
+      "id": "person-charles-darwin",
+      "type": "related"
+    }
+  ],
   "sources": [
     {
       "id": "src-nlm",
       "url": "https://profiles.nlm.nih.gov/spotlight/sc/feature/doublehelix",
-      "title": "The Discovery of the Double Helix, 1951-1953 (Francis Crick Papers)",
-      "publisher": "U.S. National Library of Medicine",
-      "accessed": "2026-10-23",
-      "class": "government",
-      "opened": true,
-      "supports": [
-        "when.as_recorded",
-        "summary"
-      ]
-    },
-    {
-      "id": "src-nobel-w",
-      "url": "https://www.nobelprize.org/prizes/medicine/1962/watson/biographical/",
-      "title": "James D. Watson - Biographical",
-      "publisher": "Nobel Prize Outreach",
-      "accessed": "2026-10-23",
+      "title": "The discovery of the double helix, 1951–1953",
+      "publisher": "US National Library of Medicine",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "where",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives",
+        "when",
+        "where.lat"
       ]
     },
     {
-      "id": "src-nobel-c",
-      "url": "https://www.nobelprize.org/prizes/medicine/1962/crick/biographical/",
-      "title": "Francis Crick - Biographical",
-      "publisher": "Nobel Prize Outreach",
-      "accessed": "2026-10-23",
+      "id": "src-kcl",
+      "url": "https://www.kcl.ac.uk/the-story-behind-photograph-51",
+      "title": "The story behind Photograph 51",
+      "publisher": "King’s College London",
+      "author": "Brian Sutton",
+      "date_published": "2023-04-14",
+      "accessed": "2026-12-25",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "where",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who"
       ]
     },
     {
-      "id": "src-osm",
-      "url": "https://nominatim.openstreetmap.org/search?format=json&limit=2&q=Cambridge,+England",
-      "title": "OpenStreetMap Nominatim search result",
-      "publisher": "OpenStreetMap contributors",
-      "accessed": "2026-10-23",
+      "id": "src-his",
+      "url": "https://www.history.com/articles/rosalind-franklin-photo-51-dna",
+      "title": "Rosalind Franklin and Photo 51",
+      "publisher": "HISTORY",
+      "author": "Becky Little",
+      "date_published": "2025-05-28",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "who",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-nob",
+      "url": "https://www.nobelprize.org/prizes/medicine/1962/summary/",
+      "title": "The Nobel Prize in Physiology or Medicine 1962",
+      "publisher": "Nobel Prize Outreach",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/united-kingdom/cambridge",
+      "title": "Cambridge coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-gnm",
+      "url": "https://www.geonames.org/2653941/cambridge.html",
+      "title": "Cambridge",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
-  "reviewer_note": "The Nobel biographies place both men at the Cavendish Laboratory but do not give its street address in 1953, so the pin is Cambridge with a 3 km tolerance. Contributions of Rosalind Franklin and Maurice Wilkins (X-ray data) are noted on the NLM page but not developed in this outline.",
+  "reviewer_note": "The uses of DNA knowledge in forensics and medicine and Franklin’s March 1953 manuscript timing are partly general knowledge. Watson quotes Crick; Crick did not remember saying it. The historian voice is composed.",
   "published_at": "2026-10-23T14:56:11.748Z",
   "changelog": [
     {
@@ -136,41 +222,205 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 95,
     "beats": [
       {
-        "span": "1951",
-        "action": "marker.pin { at: [52.1976, 0.1392], label: 'Cavendish Laboratory' }",
-        "caption": "James Watson and Francis Crick work on the structure of DNA in Cambridge.",
-        "source": "src-nobel-w",
-        "consequence": false
-      },
-      {
-        "span": "1953-04-25",
-        "action": "pulse { lat: 52.2, lon: 0.14, radius_km: 40, label: 'Double helix' }",
-        "caption": "On 25 April 1953 one page in Nature describes it: two strands wound around each other.",
+        "span": "1944",
+        "action": "marker.pin { at: [40.76, -73.95], label: 'New York: Avery', alt: 0.7 }",
+        "caption": "In New York Oswald Avery shows that DNA carries inherited traits.",
         "source": "src-nlm",
         "consequence": false
       },
       {
-        "span": "1953-04-25",
-        "action": "pulse { lat: 52.2, lon: 0.14, radius_km: 200, label: 'A with T, C with G' }",
-        "caption": "Inside, the bases pair up, A with T and C with G.",
-        "source": "src-nobel-c",
+        "span": "1952-05",
+        "action": "marker.pin { at: [51.51, -0.12], label: 'King’s College London', alt: 0.4 }",
+        "caption": "Franklin and Gosling take Photograph 51. Its cross pattern points to a helix.",
+        "source": "src-kcl",
+        "consequence": true
+      },
+      {
+        "span": "1953-01",
+        "action": "pulse { lat: 51.51, lon: -0.12, radius_km: 30, label: 'London', alt: 0.35 }",
+        "caption": "Wilkins shows Watson the picture. Franklin does not know.",
+        "source": "src-his",
+        "consequence": true
+      },
+      {
+        "span": "1953-02",
+        "action": "marker.pin { at: [34.14, -118.13], label: 'Pasadena: Pauling', alt: 0.7 }",
+        "caption": "In California Linus Pauling proposes a three-strand model. It is soon found to be wrong.",
+        "source": "src-nlm",
         "consequence": false
       },
       {
-        "span": "1953-04-25",
-        "action": "pulse { lat: 52.2, lon: 0.14, radius_km: 2500, label: 'How life copies itself' }",
-        "caption": "The pairs suggest how genetic material copies itself.",
+        "span": "1953-02-28",
+        "action": "marker.pin { at: [52.2, 0.12], label: 'Cambridge', alt: 0.4 }",
+        "caption": "Watson finds the pairs A with T and C with G. The model falls into place.",
         "source": "src-nlm",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1953-04-25",
+        "action": "flow.arcs { from: [52.2, 0.12], to: [51.51, -0.12], labels: ['London'], alt: 0.5 }",
+        "caption": "The model is published in Nature, together with the King’s College work.",
+        "source": "src-nlm",
+        "consequence": true
+      },
+      {
+        "span": "1962",
+        "action": "marker.pin { at: [59.33, 18.07], label: 'Stockholm', alt: 0.7 }",
+        "caption": "Watson, Crick and Wilkins receive the Nobel Prize. Franklin had died in 1958.",
+        "source": "src-nob",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Francis Crick’s pencil sketch of the double helix",
+      "file_url": "https://iiif.wellcomecollection.org/image/L0033046/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/kmebmktz",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "On a February morning in 1953 James Watson shifted a few cardboard shapes on his desk and saw that they fitted together. The pattern explained how life copies itself.",
+  "what": "By 1950 scientists knew that genes are made of DNA; Oswald Avery had shown it in 1944. But no one knew what the molecule looked like, or how it could carry and copy information.\n\nAt the Cavendish Laboratory in Cambridge James Watson and Francis Crick set out to build it from models. They did no experiments on DNA themselves. In London, at King's College, Rosalind Franklin and her student Raymond Gosling made X-ray pictures. Their Photograph 51, taken in May 1952 after 62 hours of exposure, showed the sharp cross of a helix.\n\nIn January 1953 Maurice Wilkins showed Watson the picture without Franklin's knowledge. On 28 February Watson saw that the bases pair up: A with T, C with G. On 25 April 1953 the model appeared in the journal Nature, together with papers by Franklin and Gosling and by Wilkins.\n\nIn 1962 Watson, Crick and Wilkins received the Nobel Prize. Franklin had died in 1958, and the prize is not given after death.",
+  "how": "The model looks like a twisted ladder. The two sides are chains of sugar and phosphate. The rungs are pairs of bases held together in the middle. Because A always joins T and C always joins G, each chain holds the information to rebuild the other.\n\nTo copy itself, the ladder comes apart down the middle, and each half serves as a pattern for a new partner. In a second paper in May 1953 Watson and Crick set out this idea.\n\nThe clues came from several places. Franklin's measurements showed that the molecule is a helix with ten bases in every turn, and how the two chains were spaced. The idea of matching bases came from trying shapes in models. Linus Pauling in California had proposed a model with three strands in early 1953, which was quickly shown to be wrong.\n\nModel building and measurement needed each other. Neither would have been enough alone.",
+  "why_it_matters": "The double helix opened the way to reading and writing the code of life. From it came the understanding of how proteins are made, how diseases are inherited and how living things are related. Forensic tests, many medicines and the reading of the whole human genome rest on it.\n\nIt is also a story about credit. Franklin's pictures and notes were central, yet the 1953 paper gave her little acknowledgment, and Watson's later book presented her unkindly. Historians have since worked to set the record straight.\n\nThe method of building models to test ideas is used in many sciences today.\n\nAnd the structure was so simple and clear that it changed how people think about life itself: as information carried in a molecule that can be read, copied and altered.\n\nWhat if Franklin's picture had never been shown to Watson? Franklin had drafted a paper in March 1953 saying a helix was highly probable. The structure would probably have been found within months, and Franklin's name might stand first.",
+  "who": [
+    {
+      "name": "Rosalind Franklin",
+      "role": "whose X-ray pictures and measurements were central",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "James Watson",
+      "role": "co-proposed the model at Cambridge",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Francis Crick",
+      "role": "co-proposed the model at Cambridge",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Maurice Wilkins",
+      "role": "worked at King’s College and showed Watson the picture",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Raymond Gosling",
+      "role": "student who took Photograph 51 with Franklin",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Francis Crick in the Eagle pub, in essence",
+      "account": "We have found the secret of life.",
+      "sources": [
+        "src-nlm"
+      ]
+    },
+    {
+      "holder": "Rosalind Franklin, March 1953, in essence",
+      "account": "The evidence suggests that a helical structure is highly probable; more work will tell the rest.",
+      "sources": [
+        "src-kcl"
+      ]
+    },
+    {
+      "holder": "A historian of science",
+      "account": "Watson and Crick saw further, but they stood on a picture they had not made and barely thanked.",
+      "sources": [
+        "src-his"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "exp",
+      "label": "Hours of exposure for Photograph 51",
+      "low": 62,
+      "high": 62,
+      "unit": "hours",
+      "estimate": false,
+      "as_of": "1952",
+      "source": "src-kcl",
+      "note": "May 1952."
+    },
+    {
+      "field": "tur",
+      "label": "Bases in each turn of the helix",
+      "low": 10,
+      "high": 10,
+      "unit": "base pairs",
+      "estimate": true,
+      "as_of": "1953",
+      "source": "src-kcl",
+      "note": "From the photo."
+    },
+    {
+      "field": "yr",
+      "label": "Nobel Prize year",
+      "low": 1962,
+      "high": 1962,
+      "unit": "year",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-nob",
+      "note": "Watson, Crick, Wilkins."
+    },
+    {
+      "field": "pg",
+      "label": "Length of the 1953 paper",
+      "low": 1,
+      "high": 1,
+      "unit": "page",
+      "estimate": false,
+      "as_of": "1953",
+      "source": "src-nlm",
+      "note": "In Nature."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Structure of DNA",
+      "language": "en",
+      "period": "Also used"
+    },
+    {
+      "name": "Double helix",
+      "language": "en",
+      "period": "Common name"
+    }
+  ],
+  "layers": [
+    "science"
+  ]
 }
