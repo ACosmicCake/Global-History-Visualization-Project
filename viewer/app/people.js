@@ -175,6 +175,7 @@ function nameOf(c) {
     s.userData = { w: t.w * 0.9, h: t.h * 0.9 };
     s.position.copy(spots[c.i]);
     s.renderOrder = 7;
+    s.visible = false; // until it is given its size: unsized, it would fill the screen
     s.raycast = () => {};
     names.set(c.i, s);
     group.add(s);
