@@ -1,28 +1,27 @@
 {
   "id": "-1000-origins-of-judaism",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "kind": "process",
-  "title": "Origins of Judaism",
-  "summary": "Israelites remained henotheists, focusing on one supreme god among many, through the time of the Judges and the Kingdom of Israel. The Kingdom of Judah survived until 586 BCE, when the Babylonians conquered it, Jerusalem fell, and its people went into exile. Those who gave the Hebrew scriptures their final form held an ethical monotheistic perspective, and tried to impose it on their older source material.",
+  "title": "The origins of Judaism",
+  "summary": "A small people in the hills of Canaan worshipped the god Yahweh, at first beside others. When its temple was destroyed in 586 BCE, it kept him. Out of the disaster grew the belief in one God, and a religion that could live anywhere.",
   "when": {
     "start": {
       "year": -1080
     },
     "end": {
-      "year": -586
+      "year": 70
     },
     "precision": "century",
     "uncertainty": {
       "start_minus_years": 80,
       "start_plus_years": 70,
       "end_minus_years": 0,
-      "end_plus_years": 23,
-      "note": "Traditional and archaeological chronologies place the emergence of the United Monarchy and early Kingdom of Israel around 1080–931 BCE; the Babylonian destruction took place in 586 BCE and the Second Temple was consecrated c. 516 BCE."
+      "end_plus_years": 0,
+      "note": "There is no founding year. The Kingdom of Israel is usually dated from about 1080 to 1000 BCE. The belief in one God took shape in the centuries around the exile of 586 BCE. The destruction of the Second Temple in 70 CE ends the early period."
     },
     "as_recorded": [
       {
@@ -36,7 +35,7 @@
         "source": "src-yale-rlst145"
       }
     ],
-    "display": "c. 1080–586 BCE"
+    "display": "c. 1080 BCE to 70 CE"
   },
   "where": {
     "lat": 31.77778,
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-gn-jerusalem"
-    ]
+      "src-gn-jerusalem",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-yale-rlst145"
   },
   "regions": [
     "western_asia"
@@ -65,22 +66,36 @@
     "justification": "The emergence of Judaism established ethical monotheism, shaping Christianity, Islam, and the foundational religious and legal heritage of Western and Near Eastern civilizations."
   },
   "confidence": "probable",
-  "audience_note": null,
+  "audience_note": "Mentions deportation and persecution.",
   "related": [
     {
       "id": "-0585-babylonian-captivity",
+      "type": "caused_by",
+      "because": "Without temple and king the exiles had to find a new way to hold on to their God."
+    },
+    {
+      "id": "0030-origins-of-early-christianity",
+      "type": "caused",
+      "because": "Jesus and his first followers were Jews, and their Bible was the Hebrew one."
+    },
+    {
+      "id": "-0400-formation-of-the-bible",
       "type": "related"
     },
     {
       "id": "place-jerusalem",
-      "type": "same_place"
+      "type": "related"
     },
     {
       "id": "person-cyrus-the-great",
       "type": "related"
     },
     {
-      "id": "-0400-formation-of-the-bible",
+      "id": "person-moses",
+      "type": "related"
+    },
+    {
+      "id": "0070-rabbinic-judaism",
       "type": "related"
     }
   ],
@@ -126,10 +141,133 @@
       "title": "Jerusalem",
       "url": "https://www.geonames.org/281184/jerusalem.html",
       "accessed": "2026-11-04",
-      "opened": true
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-mer",
+      "url": "https://historyofinformation.com/detail.php?id=1561",
+      "title": "The Merneptah Stele",
+      "publisher": "HistoryofInformation.com",
+      "author": "Jeremy Norman",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-smo",
+      "url": "https://mdpi.com/2077-1444/10/3/211",
+      "title": "Religion at Kuntillet ʿAjrud",
+      "publisher": "Religions (MDPI)",
+      "author": "Jeremy Smoak and William Schniedewind",
+      "date_published": "2019-03-19",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-jos",
+      "url": "https://www.bu.edu/mzank/Jerusalem/cp/deuteronomy.htm",
+      "title": "The Reforms of King Josiah of Judah",
+      "publisher": "Boston University",
+      "author": "Michael Zank",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ear",
+      "url": "https://worldhistory.org/article/1139",
+      "title": "Early Judaism",
+      "publisher": "World History Encyclopedia",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/israel/jerusalem",
+      "title": "Jerusalem coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-neb",
+      "url": "https://www.livius.org/sources/content/mesopotamian-chronicles-content/abc-5-jerusalem-chronicle/",
+      "title": "Jerusalem Chronicle (ABC 5)",
+      "publisher": "Livius.org",
+      "author": "Livius.org (translation adapted from A.K. Grayson and J.-J. Glassner)",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what"
+      ]
+    },
+    {
+      "id": "src-cyr",
+      "url": "https://www.worldhistory.org/article/2022/cyrus-the-greats-conquests/",
+      "title": "Cyrus the Great's Conquests",
+      "publisher": "World History Encyclopedia",
+      "author": "Matt Waters",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-jw",
+      "url": "https://www.bu.edu/mzank/Jerusalem/tx/Josephuswar6.htm",
+      "title": "The Wars of the Jews, Book VI",
+      "publisher": "Boston University",
+      "author": "Flavius Josephus",
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "There is no agreed moment when Israelite religion became Judaism. The dates mark the monarchy and the exile, and later stages are in the Hebrew Bible record.",
+  "reviewer_note": "Dates before 850 BCE are uncertain, and the size of the kingdom of David and Solomon is disputed. The meaning of “his asherah” is open. World population of Jews, the Holocaust and the share of Abrahamic religions are general knowledge. The words of the prophets are paraphrases. The counterfactual is a judgement.",
   "published_at": "2026-11-04T21:39:22.008Z",
   "changelog": [
     {
@@ -141,42 +279,220 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 170,
     "beats": [
       {
-        "span": "-1079",
-        "action": "region.fill { lat: 31.9, lon: 35.2, radius_km: 110, label: 'Hill country of Israel' }",
-        "caption": "In the time of the Judges the Israelites worship one supreme god, while accepting that others exist.",
-        "source": "src-worldhistory-yahweh",
+        "span": "-1208",
+        "action": "marker.pin { at: [25.7206, 32.6105], label: '“Israel is wasted”' }",
+        "caption": "In Thebes King Merneptah has a victory carved in stone. Among the beaten he names a people called Israel, for the first time.",
+        "source": "src-mer",
         "consequence": false
       },
       {
-        "span": "900 BCE",
-        "action": "marker.pin { at: [31.77778, 35.23167], label: 'Jerusalem' }",
-        "caption": "Kingdoms rise in the land, with Jerusalem as the capital of Judah.",
-        "source": "src-worldhistory-yahweh",
+        "span": "-1000",
+        "action": "pulse { lat: 31.9, lon: 35.2, radius_km: 70, label: 'A kingdom in the hills' }",
+        "caption": "In the hills of Canaan a small kingdom arises. According to the Bible David and Solomon rule in Jerusalem.",
+        "source": "src-yale-rlst145",
         "consequence": false
+      },
+      {
+        "span": "-0800",
+        "action": "marker.pin { at: [30.195, 34.428], label: 'Kuntillet Ajrud' }",
+        "caption": "At a rest stop in the desert travellers write blessings on jars: by Yahweh and his asherah.",
+        "source": "src-smo",
+        "consequence": false
+      },
+      {
+        "span": "-0722",
+        "action": "marker.pin { at: [32.276, 35.19], label: 'Samaria' }",
+        "caption": "The Assyrians conquer the northern kingdom and deport its people. Only little Judah is left.",
+        "source": "src-yale-rlst145",
+        "consequence": true
+      },
+      {
+        "span": "-0622",
+        "action": "marker.pin { at: [31.7778, 35.2354], label: 'Josiah cleans the temple' }",
+        "caption": "A book of laws is found in the temple. King Josiah then has all other gods thrown out.",
+        "source": "src-jos",
+        "consequence": true
       },
       {
         "span": "-0586",
-        "action": "flow.arcs { from: [31.77778, 35.23167], to: [32.54, 44.42], labels: ['Exile in Babylon'] }",
-        "caption": "The Babylonians take Jerusalem in 586 BCE, and its people go into exile.",
+        "action": "flow.arcs { from: [31.78, 35.24], to: [32.54, 44.42], labels: ['Babylon'], alt: 0.4 }",
+        "caption": "The Babylonians burn Jerusalem and its temple. Many are led away into exile.",
+        "source": "src-neb",
+        "consequence": true
+      },
+      {
+        "span": "-0560",
+        "action": "marker.pin { at: [32.5355, 44.4275], label: 'By the rivers of Babylon' }",
+        "caption": "In exile there is no temple. The people hold on to what they can carry: stories, laws and the Sabbath.",
+        "source": "src-ear",
+        "consequence": true
+      },
+      {
+        "span": "-0538",
+        "action": "flow.arcs { from: [32.54, 44.42], to: [31.78, 35.24], labels: ['Home again'], alt: 0.4 }",
+        "caption": "The Persian king Cyrus has taken Babylon. He allows the exiles to go home. Many remain all the same.",
+        "source": "src-cyr",
+        "consequence": true
+      },
+      {
+        "span": "-0515",
+        "action": "marker.pin { at: [31.7778, 35.2354], label: 'The Second Temple' }",
+        "caption": "In Jerusalem a new temple stands. The holy writings are collected and read out.",
         "source": "src-worldhistory-yahweh",
+        "consequence": true
+      },
+      {
+        "span": "-0410",
+        "action": "marker.pin { at: [24.085, 32.886], label: 'Elephantine' }",
+        "caption": "On an island in the Nile, too, there are Jews who worship Yahweh. Their letters on papyrus have survived.",
+        "source": "src-ear",
         "consequence": false
       },
       {
-        "span": "500 BCE",
-        "action": "pulse { lat: 31.77778, lon: 35.23167, radius_km: 300, label: 'One God' }",
-        "caption": "The people who give the scriptures their final form believe in one God alone, and they read the older stories in that light.",
-        "source": "src-yale-rlst145",
+        "span": "-0250",
+        "action": "marker.pin { at: [31.2, 29.92], label: 'Alexandria' }",
+        "caption": "In Egypt the first houses of prayer are documented. The faith no longer needs the temple nearby.",
+        "source": "src-ear",
         "consequence": true
+      },
+      {
+        "span": "-0164",
+        "action": "marker.pin { at: [31.7778, 35.2354], label: 'The Maccabees' }",
+        "caption": "A foreign king has banned the Jewish law. Rebels win back the temple. Hanukkah recalls this to this day.",
+        "source": "src-ear",
+        "consequence": true
+      },
+      {
+        "span": "0070-09",
+        "action": "marker.pin { at: [31.7778, 35.2354], label: 'The temple burns' }",
+        "caption": "Roman soldiers destroy the Second Temple. Judaism survives, with books, prayers and teachers.",
+        "source": "src-jw",
+        "consequence": true,
+        "media": 1
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "The Psalms Scroll (11Q5) from Qumran Cave 11 (photograph)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Psalms_Scroll.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Psalms_Scroll.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Photograph: Israel Antiquities Authority 1993 / Library of Congress",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Jerusalem, photographed by Auguste Salzmann in 1854, printed 1856",
+      "file_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/285688/603240/main-image",
+      "source_url": "https://www.metmuseum.org/art/collection/search/285688",
+      "license": "Public domain",
+      "license_url": "https://www.metmuseum.org/art/collection/search/285688",
+      "credit": "Auguste Salzmann; The Metropolitan Museum of Art, Gilman Collection, Gift of The Howard Gilman Foundation, 2005",
+      "verified": true
+    }
+  ],
+  "card": "When a city fell in those days, its god had lost as well. The people of Judah thought differently. Their god had not been beaten, they said. He had used the enemy to teach them a lesson. That thought changed the history of religion.",
+  "what": "Around 1208 BCE an Egyptian king boasted of a victory in Canaan. On his stone the name Israel appears for the first time. There were probably farmers and herders in the hills there who had much in common with their neighbours.\n\nFrom about 1000 BCE there was a kingdom, later two: Israel in the north and Judah in the south with Jerusalem. Assyria destroyed the north in 722 BCE. In Judah King Josiah had everything thrown out of the temple in 622 BCE that did not belong to Yahweh.\n\nIn 586 BCE the Babylonians burned Jerusalem and its temple and led many people away. In Babylon the exiles kept to their god. In 538 BCE the Persian king Cyrus let them go home. By about 515 BCE a new temple stood.\n\nNow the holy writings were collected and read aloud. Jewish communities lived in Babylon, Egypt and later around the whole Mediterranean. In 70 CE the Romans destroyed the Second Temple too. Judaism lived on without it.",
+  "how": "The Bible tells of Abraham, Moses and the way out of Egypt. For believers this is the beginning. Archaeologists have found no traces of a great departure from Egypt. They read the Bible as a library that grew over centuries and that also remembers old things.\n\nIn the beginning Yahweh was probably one god among several. In the desert at Kuntillet Ajrud blessings were found from about 800 BCE: “by Yahweh and his asherah”. Perhaps this means a goddess, perhaps a sacred pole. Prophets such as Hosea and Isaiah demanded that he alone be worshipped.\n\nThe exile was decisive. There was no temple in Babylon and no king. What was left could be carried along: stories, laws, the Sabbath as a day of rest, prayer. A people became a community held together by a book.\n\nFrom the 3rd century BCE there is evidence of houses of prayer, the synagogues. One could be a Jew in Alexandria as well as in Jerusalem.",
+  "why_it_matters": "From Judaism came Christianity and, in close contact with both, Islam. Over half of humanity today belongs to a religion that calls on the God of Abraham. The week with a day of rest also comes from here, and so does the thought that even a king stands under the law.\n\nThe Jews themselves have remained a small people of about 16 million. They paid a terrible price for holding on to their faith. Again and again they were driven out and murdered, worst of all in the Holocaust.\n\nWhat if Cyrus had not let the exiles go? Many stayed in Babylon in any case, and important schools of Judaism grew there later. The faith would probably have survived. But without a new temple in Jerusalem its centre would have been missing. Jesus would not have walked there as a pilgrim. Whether Christianity and Islam would have come into being, and what they would have looked like, nobody can say.",
+  "who": [
+    {
+      "name": "King Josiah",
+      "role": "cleared the temple of other gods in 622 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Nebuchadnezzar II",
+      "role": "destroyed Jerusalem and led its people away",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Cyrus the Great",
+      "role": "allowed the exiles to return",
+      "type": "person",
+      "record_id": "person-cyrus-the-great"
+    },
+    {
+      "name": "Isaiah",
+      "role": "prophet under whose name some of the clearest words about one God stand",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Moses",
+      "role": "brought the law from Sinai, according to tradition",
+      "type": "person",
+      "record_id": "person-moses"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Jewish tradition",
+      "account": "God made a covenant with Abraham and gave Moses the law on Sinai. We have kept it since then.",
+      "sources": [
+        "src-yale-rlst145"
+      ]
+    },
+    {
+      "holder": "Historians and archaeologists",
+      "account": "The belief in one God did not fall from the sky. It grew over centuries, in debates and disasters.",
+      "sources": [
+        "src-yale-rlst145",
+        "src-jos"
+      ]
+    },
+    {
+      "holder": "The prophets",
+      "account": "It was not foreign gods that were stronger. We broke the covenant, and for that Jerusalem fell.",
+      "sources": [
+        "src-yale-rlst145"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "boo",
+      "label": "Books of the Hebrew Bible",
+      "low": 24,
+      "high": 24,
+      "unit": "books",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-yale-rlst145",
+      "note": "In Christian counting there are 39, because some are divided."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Yahwism",
+      "language": "en",
+      "period": "Researchers’ name for the older religion before the exile"
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ]
 }
