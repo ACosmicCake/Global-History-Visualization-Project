@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "person-plato",
   "kind": "person",
   "title": "Plato",
-  "summary": "Plato, a philosopher of ancient Greece who wrote in the middle of the fourth century BCE, was the student of Socrates and the teacher of Aristotle, and founded the Academy. His most famous work, the Republic, is generally regarded as giving his own philosophy. The Stanford Encyclopedia of Philosophy calls him one of the most penetrating, wide-ranging and influential authors in Western literature.",
+  "summary": "Plato wrote conversations in which people think out loud about justice, love and truth. He founded a school in Athens that taught philosophy and mathematics. His questions have kept readers busy for almost 2,400 years.",
   "when": {
     "start": {
       "year": -428
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-geonames-athens"
-    ]
+      "src-geonames-athens",
+      "src-gda"
+    ],
+    "historical_geography_source": "src-iep-plato"
   },
   "regions": [
     "europe"
@@ -69,27 +70,29 @@
   "audience_note": null,
   "related": [
     {
-      "id": "person-socrates",
-      "type": "related",
-      "because": "Plato was the student of Socrates, whose life, dialectical method, and execution motivated Plato's philosophical dialogues."
+      "id": "person-aristotle",
+      "type": "caused",
+      "because": "Aristotle learned philosophy at the Academy, the school that Plato had founded."
     },
     {
-      "id": "person-aristotle",
-      "type": "related",
-      "because": "Aristotle studied at Plato's Academy for two decades before developing his own philosophical system."
+      "id": "-0600-greek-philosophy",
+      "type": "related"
+    },
+    {
+      "id": "person-socrates",
+      "type": "related"
     },
     {
       "id": "-0398-trial-of-socrates",
-      "type": "related",
-      "because": "The condemnation and death of Socrates profoundly altered Plato's view of Athenian democracy and spurred his political writings."
+      "type": "related"
     },
     {
       "id": "-0507-classical-athens",
-      "type": "part_of"
+      "type": "related"
     },
     {
-      "id": "place-acropolis-of-athens",
-      "type": "same_place"
+      "id": "1400-italian-renaissance",
+      "type": "related"
     }
   ],
   "sources": [
@@ -140,9 +143,86 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-mact",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Plato/",
+      "title": "Plato: biography",
+      "publisher": "MacTutor, University of St Andrews",
+      "author": "J. J. O’Connor and E. F. Robertson",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-fic",
+      "url": "https://plato.stanford.edu/entries/ficino/",
+      "title": "Marsilio Ficino",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-eth",
+      "url": "https://plato.stanford.edu/entries/plato-ethics-politics/",
+      "title": "Plato’s Ethics and Politics in The Republic",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": "Eric Brown",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ara",
+      "url": "https://plato.stanford.edu/entries/arabic-islamic-greek/",
+      "title": "Greek Sources in Arabic and Islamic Philosophy",
+      "publisher": "Stanford Encyclopedia of Philosophy",
+      "author": "Cristina D’Ancona",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gda",
+      "url": "https://www.geodatos.net/en/coordinates/greece/athens",
+      "title": "Athens, Greece Geographic coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Birth year differs: 429 with a question mark in one source, 428 or 427 in the other. The pin marks Athens.",
+  "reviewer_note": "Dates of birth, the first journeys and the founding of the Academy are approximate. Sources differ on the first visit to Syracuse: IEP counts three voyages, MacTutor dates the two later ones to 367 and 361 BCE. Counterfactual is a judgement.",
   "published_at": "2026-11-04T21:56:48.927Z",
   "changelog": [
     {
@@ -154,41 +234,233 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "0399 BCE",
-        "action": "marker.pin { at: [37.98376, 23.72784], label: 'Athens' }",
-        "caption": "Plato, a student of Socrates, is twenty-eight when Athens puts his teacher to death.",
+        "span": "0428 BCE",
+        "action": "polity.show { names: ['Greek City-States'], as_of: -428, label: 'The Greek cities', keep: 0 }",
+        "caption": "Plato is born in Athens. Greece is made of many small states, and Athens is at war with Sparta.",
+        "source": "src-mact",
+        "consequence": false
+      },
+      {
+        "span": "0404 BCE",
+        "action": "marker.pin { at: [37.984, 23.728], label: 'The Thirty' }",
+        "caption": "Athens has lost the war. Thirty men seize power. One of them is Plato’s uncle Charmides.",
         "source": "src-iep-plato",
         "consequence": false
+      },
+      {
+        "span": "0399 BCE",
+        "action": "pulse { lat: 37.976, lon: 23.722, radius_km: 90, label: 'Socrates must die' }",
+        "caption": "Democracy is back. A court has Socrates put to death. His pupil Plato is about 28 and leaves the city.",
+        "source": "src-iep-plato",
+        "consequence": true
       },
       {
         "span": "0390 BCE",
-        "action": "marker.pin { at: [37.9925, 23.7083], label: 'The Academy' }",
-        "caption": "He travels, comes back and founds a school, the Academy, just outside the city.",
+        "action": "flow.arcs { from: [37.98, 23.73], to: [31.2, 29.9, 40.47, 17.24], labels: ['Egypt', 'Italy'] }",
+        "caption": "He travels, by later accounts to Egypt and to Italy. There he meets people who explain the world with numbers.",
+        "source": "src-mact",
+        "consequence": false
+      },
+      {
+        "span": "0387 BCE",
+        "action": "marker.pin { at: [37.992, 23.707], label: 'The Academy' }",
+        "caption": "Back in Athens he founds a school in a grove outside the walls: the Academy.",
+        "source": "src-mact",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "0375 BCE",
+        "action": "marker.pin { at: [37.984, 23.728], label: 'The just city' }",
+        "caption": "In the Republic Socrates imagines a just city. Philosophers rule it, women as well as men, and they may own almost nothing.",
+        "source": "src-eth",
+        "consequence": false
+      },
+      {
+        "span": "0367 BCE",
+        "action": "flow.arcs { from: [37.98, 23.73], to: [37.06, 15.29], labels: ['Syracuse'] }",
+        "caption": "Plato sails to Syracuse to make a wise king of young Dionysius II. The ruler holds him there against his will.",
         "source": "src-iep-plato",
         "consequence": false
       },
       {
-        "span": "0375 BCE",
-        "action": "pulse { lat: 37.99, lon: 23.71, radius_km: 40, label: 'The Republic' }",
-        "caption": "He writes dialogues. The most famous, the Republic, asks what a just city would be.",
-        "source": "src-sep-plato",
+        "span": "0361 BCE",
+        "action": "marker.pin { at: [37.06, 15.29], label: 'Held once more' }",
+        "caption": "He lets himself be called back and is trapped again. Friends from Tarentum help him to escape.",
+        "source": "src-iep-plato",
         "consequence": false
       },
       {
-        "span": "0348 BCE",
-        "action": "pulse { lat: 37.99, lon: 23.71, radius_km: 600, label: 'Read ever since' }",
-        "caption": "His pupil Aristotle carries philosophy on. Few authors in Western literature have had so much influence.",
+        "span": "0347 BCE",
+        "action": "pulse { lat: 37.992, lon: 23.707, radius_km: 120, label: 'Plato is dead' }",
+        "caption": "He dies at about 80. His student Aristotle has long been thinking for himself.",
+        "source": "src-iep-plato",
+        "consequence": true
+      },
+      {
+        "span": "0529",
+        "action": "marker.pin { at: [41.008, 28.978], label: 'Justinian' }",
+        "caption": "Emperor Justinian closes the Academy. He thinks it pagan.",
+        "source": "src-mact",
+        "consequence": true
+      },
+      {
+        "span": "0850",
+        "action": "flow.arcs { from: [37.98, 23.73], to: [33.34, 44.40], labels: ['Baghdad'] }",
+        "caption": "In Baghdad scholars around Hunayn ibn Ishaq put parts of Plato into Arabic, mostly as summaries.",
+        "source": "src-ara",
+        "consequence": true
+      },
+      {
+        "span": "1484-10",
+        "action": "marker.pin { at: [43.77, 11.255], label: 'Florence' }",
+        "caption": "Marsilio Ficino publishes Plato’s works in Latin. This text stays the standard for more than three centuries.",
+        "source": "src-fic",
+        "consequence": true
+      },
+      {
+        "span": "2020",
+        "action": "marker.pin { at: [37.992, 23.707], label: 'Still in class' }",
+        "caption": "His dialogues are read all over the world. Philosophers in every age have counted themselves among his followers.",
         "source": "src-sep-plato",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "The School of Athens (Renaissance fresco painted 1509–1511 by Raphael, depicting Plato and Aristotle at center)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_School_of_Athens_by_Raffaello_Sanzio_da_Urbino.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Raphael Sanzio / Own work",
+      "verified": true
+    }
+  ],
+  "card": "Athens put his teacher Socrates to death. Plato was about 28. He never entered politics. He wrote conversations instead, and nearly always it is Socrates who asks the questions. Many people still meet philosophy through them.",
+  "what": "Plato was born in Athens around 428 BCE into a well-known family. He grew up during a long war with Sparta and probably served in it. Close to him was Socrates, a man who stopped people in the street and asked them what they really knew.\n\nIn 399 BCE an Athenian court had Socrates put to death. Plato left the city and travelled, by later accounts as far as Egypt and Italy. Around 387 BCE he came back and founded a school in a grove outside the city walls. The grove was sacred to the hero Academus, and so the school was called the Academy.\n\nTwice more he sailed to Syracuse in Sicily. He hoped to make its young ruler Dionysius II a wise king. It went wrong both times. The ruler kept him there against his will, and friends had to help him get away.\n\nPlato then taught in Athens until he died in about 347 BCE, at around 80. His most famous student was Aristotle.",
+  "how": "Plato almost never says what he himself thinks. He wrote dialogues, a little like plays. Characters argue, get stuck and begin again. In nearly all of them Socrates takes part. So readers still ask: is this the real Socrates, or Plato speaking through him?\n\nOne idea returns often. We see many beautiful things, but each of them changes and fades. Behind them, Plato’s characters say, there is beauty itself, which never changes. He called such lasting patterns Forms. In another dialogue, the Parmenides, he attacks this idea himself.\n\nIn the Republic Socrates imagines a perfectly just city. It has three groups: those who produce, those who defend, and those who rule. The rulers are to be philosophers, because they know what is good and do not want power. Women may rule as well as men. The ruling groups own almost nothing and have no families of their own.\n\nMathematics mattered to him because it trains the mind to be exact. It is said that a sentence over the Academy’s door kept out anyone who knew no geometry.",
+  "why_it_matters": "What is justice? How do we know something, rather than just believe it? Who should rule? Plato did not ask these questions first, but he gave them a form that people still use.\n\nThe Academy lasted, with changes, for a very long time. In 529 CE the emperor Justinian closed the last school of that name. In Baghdad scholars translated parts and summaries of Plato’s works in the 9th century. In western Europe readers for centuries knew little more than one dialogue, the Timaeus. Then Marsilio Ficino in Florence translated all of them into Latin. The printed book came out in 1484.\n\nPlato is also disputed. The philosopher Karl Popper saw in the Republic a plan for a state with total power. Others read it as a thought experiment about the human soul.\n\nWhat if Plato had written nothing down? Socrates left no books. We would know him only from a few others, among them a comic poet who made fun of him. Philosophy would surely have continued. But it would have lost its best-known voice, and perhaps the habit of teaching by asking.",
+  "who": [
+    {
+      "name": "Plato",
+      "role": "philosopher in Athens and founder of the Academy",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Socrates",
+      "role": "his teacher, put to death in 399 BCE",
+      "type": "person",
+      "record_id": "person-socrates"
+    },
+    {
+      "name": "Aristotle",
+      "role": "his most famous student",
+      "type": "person",
+      "record_id": "person-aristotle"
+    },
+    {
+      "name": "Dionysius II",
+      "role": "ruler of Syracuse whom Plato tried to teach",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Dion",
+      "role": "his friend in Syracuse",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Marsilio Ficino",
+      "role": "translated all of Plato into Latin in Florence",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Karl Popper, philosopher, 20th century",
+      "account": "The Republic gives all power to one group and lets it control culture and tell a “noble lie”. That is the pattern of a totalitarian state.",
+      "sources": [
+        "src-eth"
+      ]
+    },
+    {
+      "holder": "Readers who see an ideal, not a programme",
+      "account": "Socrates admits that such a city is unlikely. It is a measure to hold up against real cities and real people.",
+      "sources": [
+        "src-eth"
+      ]
+    },
+    {
+      "holder": "Gregory Vlastos and others",
+      "account": "The early dialogues show the historical Socrates and the later ones Plato’s own thinking. Other scholars doubt that the order of the works is known well enough for that.",
+      "sources": [
+        "src-sep-plato"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "age",
+      "label": "Plato’s age when he died",
+      "low": 80,
+      "high": 84,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-iep-plato",
+      "note": "About 80 or 81; the ancient writer Diogenes Laertius gives another figure, 84."
+    },
+    {
+      "field": "works",
+      "label": "Works in Ficino’s Latin edition",
+      "low": 36,
+      "high": 36,
+      "unit": "works",
+      "estimate": false,
+      "as_of": "1484",
+      "source": "src-fic",
+      "note": "35 dialogues and the letters. Some of them are no longer thought to be by Plato."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Πλάτων",
+      "language": "grc",
+      "transliteration": "Plátōn",
+      "period": "Ancient Greek name"
+    },
+    {
+      "name": "Aristocles",
+      "language": "en",
+      "period": "Apparently his original name"
+    }
+  ],
+  "layers": [
+    "people",
+    "civilizations"
+  ]
 }

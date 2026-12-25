@@ -1,12 +1,11 @@
 {
   "id": "person-james-watt",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "person",
   "title": "James Watt",
-  "summary": "Born in Greenock in 1736, Watt worked as mathematical instrument maker to the University of Glasgow. In 1765, strolling on Glasgow Green, he devised a separate condenser that made steam engines far more fuel-efficient, and patented it in 1769. In 1774 he moved to Birmingham to partner Matthew Boulton at Soho. He died at Heathfield in 1819.",
+  "summary": "Watt did not invent the steam engine. He made it use only about a quarter of the coal. With Matthew Boulton he built engines that could drive machines anywhere, and they helped to change how people work.",
   "when": {
     "start": {
       "year": 1736
@@ -42,7 +41,13 @@
         "value": "Watt died at Heathfield in 1819 aged 83.",
         "source": "src-bham"
       }
-    ]
+    ],
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 0
+    }
   },
   "where": {
     "lat": 55.861155,
@@ -55,8 +60,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-osm"
-    ]
+      "src-osm",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-dnb"
   },
   "regions": [
     "europe"
@@ -71,15 +78,32 @@
     "justification": "Developed the separate condenser that transformed steam-engine efficiency; his Birmingham partnership manufactured the improved engines."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions slavery and the sale of a child.",
   "related": [
     {
       "id": "1712-newcomen-steam-engine",
-      "type": "related"
+      "type": "caused_by",
+      "because": "Repairing a model of this engine showed him how much steam it wasted."
     },
     {
       "id": "1760-industrial-revolution",
-      "type": "part_of"
+      "type": "related"
+    },
+    {
+      "id": "1800-fossil-fuel-age",
+      "type": "related"
+    },
+    {
+      "id": "1825-railway-age",
+      "type": "related"
+    },
+    {
+      "id": "1807-steamships",
+      "type": "related"
+    },
+    {
+      "id": "1501-transatlantic-slave-trade",
+      "type": "related"
     }
   ],
   "sources": [
@@ -133,11 +157,76 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-dnb",
+      "url": "https://mathshistory.st-andrews.ac.uk/DNB/Watt.html",
+      "title": "Watt, James (1736–1819)",
+      "publisher": "Oxford Dictionary of National Biography, via MacTutor",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-whe",
+      "url": "https://www.worldhistory.org/Watt_Steam_Engine",
+      "title": "Watt Steam Engine",
+      "publisher": "World History Encyclopedia",
+      "author": "Mark Cartwright",
+      "date_published": "2023",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mul",
+      "url": "https://www.historyworkshop.org.uk/slavery/james-watt-and-slavery-in-scotland/",
+      "title": "James Watt and Slavery in Scotland",
+      "publisher": "History Workshop",
+      "author": "Stephen Mullen",
+      "date_published": "2020-08-17",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/united-kingdom/glasgow",
+      "title": "Glasgow coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Sources differ on the condenser: Glasgow University says 1765 (Glasgow Green), the Science Museum Group says 1767 after repairing a Newcomen model; I follow the university. Glasgow dates his instrument-maker work 1756-1764, the Science Museum Group a return in 1757. The pin is the city, not Watt's workshop.",
-  "author": "historian-agent:essentials-f2",
-  "updated": "2026-12-24",
+  "reviewer_note": "“Three quarters in 1835” is the World History Encyclopedia’s figure. Counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-10-23T14:56:26.746Z",
   "changelog": [
     {
@@ -149,48 +238,227 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1736",
-        "action": "marker.pin { at: [55.95, -4.76], label: 'Greenock' }",
-        "caption": "James Watt is born in Greenock.",
-        "source": "src-gla",
+        "span": "1736-01",
+        "action": "marker.pin { at: [55.948, -4.765], label: 'Greenock' }",
+        "caption": "James Watt is born in the port of Greenock. His father trades with the colonies, and in people too.",
+        "source": "src-mul",
         "consequence": false
       },
       {
-        "span": "1757",
-        "action": "marker.pin { at: [55.861155, -4.2501687], label: 'Glasgow' }",
-        "caption": "He makes mathematical instruments for the University of Glasgow.",
-        "source": "src-gla",
+        "span": "1755",
+        "action": "flow.arcs { from: [55.86, -4.25], to: [51.507, -0.128], labels: ['London'] }",
+        "caption": "He goes to London for a year and learns to make fine measuring instruments.",
+        "source": "src-dnb",
+        "consequence": false
+      },
+      {
+        "span": "1764",
+        "action": "marker.pin { at: [55.872, -4.288], label: 'The broken model' }",
+        "caption": "At the University of Glasgow he repairs a model steam engine. It wastes most of its steam.",
+        "source": "src-dnb",
         "consequence": false
       },
       {
         "span": "1765",
-        "action": "marker.pin { at: [55.85, -4.236], label: 'Glasgow Green' }",
-        "caption": "On a walk across Glasgow Green he thinks of a separate condenser. Steam engines will need far less fuel.",
+        "action": "marker.pin { at: [55.851, -4.24], label: 'The idea on Glasgow Green' }",
+        "caption": "On a walk he finds the answer: the steam must be cooled in a container of its own.",
         "source": "src-gla",
+        "consequence": true
+      },
+      {
+        "span": "1769-01",
+        "action": "marker.pin { at: [56.01, -3.63], label: 'Kinneil' }",
+        "caption": "He patents the idea. But the first big engine stands in Scotland for years without working well.",
+        "source": "src-dnb",
         "consequence": false
       },
       {
         "span": "1774",
-        "action": "flow.arcs { from: [55.86, -4.25], to: [52.4995, -1.927], labels: ['Soho, Birmingham'] }",
-        "caption": "He moves to Birmingham as the partner of Matthew Boulton.",
-        "source": "src-bham",
+        "action": "flow.arcs { from: [55.86, -4.25], to: [52.498, -1.927], labels: ['Birmingham'] }",
+        "caption": "He moves to Birmingham. The factory owner Matthew Boulton becomes his partner.",
+        "source": "src-dnb",
+        "consequence": true
+      },
+      {
+        "span": "1777",
+        "action": "pulse { lat: 50.25, lon: -5.15, radius_km: 70, label: 'The mines of Cornwall' }",
+        "caption": "The tin and copper mines of Cornwall have no coal of their own. An engine that saves three quarters is worth a lot there.",
+        "source": "src-whe",
+        "consequence": true
+      },
+      {
+        "span": "1781",
+        "action": "marker.pin { at: [52.498, -1.927], label: 'Up and down becomes round' }",
+        "caption": "New gears turn the movement into a circle. Now steam can drive machines of every kind.",
+        "source": "src-dnb",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1785",
+        "action": "sites.show { at: [52.95, -1.15, 51.507, -0.105, 53.48, -2.24], labels: ['Nottingham', 'London', 'Manchester'] }",
+        "caption": "A cotton mill gets its first engine. In London one drives a brewery and others a great flour mill.",
+        "source": "src-whe",
+        "consequence": true
+      },
+      {
+        "span": "1800",
+        "action": "numbers.counter { value: 449, unit: 'engines in Britain, about', lat: 52.498, lon: -1.927 }",
+        "caption": "The patent runs out, and Watt retires. Now anyone may build engines like his.",
+        "source": "src-dnb",
+        "consequence": true
+      },
+      {
+        "span": "1803",
+        "action": "flow.arcs { from: [52.498, -1.927], to: [18.11, -77.30, 10.45, -61.25, 6.80, -58.16], labels: ['Jamaica', 'Trinidad', 'Guiana'] }",
+        "caption": "The firm begins to send engines to the Caribbean. They press sugar cane that enslaved people have cut.",
+        "source": "src-mul",
+        "consequence": true
+      },
+      {
+        "span": "1819-08",
+        "action": "marker.pin { at: [52.51, -1.94], label: 'Heathfield' }",
+        "caption": "Watt dies in his house near Birmingham.",
+        "source": "src-dnb",
         "consequence": false
       },
       {
-        "span": "1819",
-        "action": "marker.pin { at: [52.51, -1.93], label: 'Heathfield' }",
-        "caption": "He dies at Heathfield in 1819.",
-        "source": "src-bham",
+        "span": "1835",
+        "action": "pulse { lat: 53.6, lon: -2.2, radius_km: 110, label: 'Steam and cotton' }",
+        "caption": "Three quarters of Britain’s cotton mills now run on steam. Coal smoke hangs over the cities.",
+        "source": "src-whe",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Boulton & Watt rotative steam engine design (1784 sketch published by Robert H. Thurston, 1878)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/SteamEngine_Boulton%26Watt_1784.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SteamEngine_Boulton%26Watt_1784.png",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Robert Henry Thurston / D. Appleton and Company",
+      "verified": true
+    }
+  ],
+  "card": "In 1764 a broken model of a steam engine lay on James Watt’s workbench. It swallowed far too much steam. He wondered why. A year later the answer came to him, and with it a new kind of engine.",
+  "what": "James Watt was born in 1736 in the Scottish port of Greenock. His father was a merchant. As a young man he learned to make fine instruments in London and then worked for the University of Glasgow.\n\nIn the winter of 1763 he was given a model of a Newcomen engine to repair. Such engines had been pumping water out of mines for fifty years. In 1765 Watt had an idea that made them far better. In 1769 he took out a patent.\n\nThen years went by. His first backer went bankrupt, and Watt lived from measuring land for canals. In 1774 he moved to Birmingham. There the factory owner Matthew Boulton became his partner. Boulton had money, skilled workers and a sense for business.\n\nBy 1800 the firm had built around 450 engines for Britain and more for other countries. Watt retired a rich man. He died in his house near Birmingham in 1819.",
+  "how": "In Newcomen’s engine steam filled a large cylinder. Then cold water was sprayed in. The steam turned back into water and left almost empty space, and the air outside pushed the piston down. But each time the whole cylinder was cooled and had to be heated again. Most of the coal was wasted on that.\n\nWatt’s solution was a second container. The steam was drawn off into it and cooled there. The cylinder itself stayed hot all the time.\n\nAt first the engines only moved up and down, which is right for a pump. In 1781 Watt patented a set of gears that turned this into a round movement. Now an engine could drive a mill, a hammer or a spinning machine. In 1782 he let the steam push from both sides.\n\nCustomers wanted to know how many horses an engine would replace. So Watt reckoned in horsepower, and many of them paid by it. In 1775 Parliament extended his patent by 25 years. Boulton and Watt defended it in court.",
+  "why_it_matters": "A water mill needs a river. A steam engine needs only coal, and coal can be carried. Factories could now stand in the middle of a city. In 1835 three quarters of Britain’s cotton mills used steam power.\n\nThis wealth had dark sides. The cotton came largely from fields where enslaved people worked. Watt’s father traded in enslaved people. In 1762 Watt himself had a hand in delivering a Black boy called Frederick to a buyer in Scotland. Later he hoped in a letter that slavery would end, step by step. From 1803 his firm sent engines to sugar plantations in the Caribbean.\n\nAnd with the engines began the great burning of coal that still warms the climate today.\n\nWhat if Watt had not had his idea? Newcomen’s engines would have gone on working, above all at mines where coal was cheap. Other engineers were looking for improvements too. Steam power in factories would probably have come later, perhaps by decades. But it would have come: in 1800 more than 2,500 steam engines were already running in Britain, and most of them were not Watt’s.",
+  "who": [
+    {
+      "name": "James Watt",
+      "role": "instrument maker and engineer",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Matthew Boulton",
+      "role": "factory owner in Birmingham and Watt’s partner",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Thomas Newcomen",
+      "role": "built the older engine that Watt improved",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Joseph Black",
+      "role": "professor in Glasgow and friend who gave him work",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "John Roebuck",
+      "role": "first backer, who went bankrupt",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Frederick",
+      "role": "Black boy whose delivery to a buyer Watt helped to arrange",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Stephen Mullen, historian",
+      "account": "Watt’s family and firm were tied to slavery, and this belongs in his story.",
+      "sources": [
+        "src-mul"
+      ]
+    },
+    {
+      "holder": "Watt himself, 1791",
+      "account": "In a private letter he hoped that slavery would be ended by gradual steps.",
+      "sources": [
+        "src-mul"
+      ]
+    },
+    {
+      "holder": "World History Encyclopedia",
+      "account": "The engine opened up uses for steam far beyond the mines, from mills to farms.",
+      "sources": [
+        "src-whe"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "engines",
+      "label": "Engines built in Britain under the patent",
+      "low": 318,
+      "high": 512,
+      "unit": "engines",
+      "estimate": true,
+      "as_of": "1775 to 1800",
+      "source": "src-dnb",
+      "note": "The most likely figure is 449."
+    },
+    {
+      "field": "horse",
+      "label": "Average power of an engine",
+      "low": 25,
+      "high": 25,
+      "unit": "horsepower",
+      "estimate": true,
+      "as_of": "1800",
+      "source": "src-dnb",
+      "note": "A little under 25, by the end of 1800."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "James Watt junior",
+      "language": "en",
+      "period": "In early papers, to tell him from his father"
+    }
+  ],
+  "layers": [
+    "people",
+    "technology"
+  ]
 }

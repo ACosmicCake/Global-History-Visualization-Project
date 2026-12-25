@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1938-discovery-of-nuclear-fission",
   "kind": "event",
-  "title": "Discovery of nuclear fission",
-  "summary": "In December 1938, bombarding uranium with neutrons at the Kaiser Wilhelm Institute for Chemistry in Berlin-Dahlem, Otto Hahn and Fritz Strassmann found radioactive barium among the products: the uranium nucleus had burst. In January 1939 Lise Meitner, who had fled to Sweden, and her nephew Otto Frisch explained it with the liquid-drop model as a split into two fragments releasing huge energy, and Frisch named it nuclear fission. The discovery opened the way to nuclear energy and led directly to the atomic bomb.",
+  "title": "The discovery of nuclear fission",
+  "summary": "In December 1938 two chemists in Berlin found that uranium had broken in two. Lise Meitner, who had fled from the Nazis, explained why with her nephew. Within seven years there was an atomic bomb.",
   "when": {
     "start": {
       "year": 1938,
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 0.5,
     "coordinate_sources": [
-      "src-wikidata-q61768425"
-    ]
+      "src-wikidata-q61768425",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-mpic-fission"
   },
   "regions": [
     "europe"
@@ -68,46 +69,130 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1942-manhattan-project",
+      "type": "caused",
+      "because": "The finding that uranium can split and release energy made an atomic bomb thinkable."
+    },
+    {
       "id": "person-lise-meitner",
       "type": "related"
     },
     {
-      "id": "1942-manhattan-project",
-      "type": "caused",
-      "because": "The discovery of nuclear fission demonstrated the feasibility of an explosive nuclear chain reaction, prompting the Allied race to develop the atomic bomb."
+      "id": "person-albert-einstein",
+      "type": "related"
+    },
+    {
+      "id": "1942-chicago-pile-1",
+      "type": "related"
+    },
+    {
+      "id": "1945-nuclear-age",
+      "type": "related"
+    },
+    {
+      "id": "1945-08-06-hiroshima-bombing",
+      "type": "related"
+    },
+    {
+      "id": "1900-quantum-mechanics",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
+        "span": "1934",
+        "action": "marker.pin { at: [41.9, 12.49], label: 'Rome' }",
+        "caption": "Enrico Fermi shoots neutrons at uranium. He thinks he has made new elements. In truth he has split the atom.",
+        "source": "src-pea",
+        "consequence": false
+      },
+      {
+        "span": "1934",
+        "action": "marker.pin { at: [52.52, 13.4], label: 'Ida Noddack' }",
+        "caption": "The German chemist Ida Noddack writes that the nucleus may be breaking into large pieces. Hardly anyone listens.",
+        "source": "src-pea",
+        "consequence": false
+      },
+      {
+        "span": "1935",
+        "action": "marker.pin { at: [52.448, 13.284], label: 'Berlin-Dahlem' }",
+        "caption": "Lise Meitner, Otto Hahn and Fritz Strassmann search for the new elements. The results make less and less sense.",
+        "source": "src-sim",
+        "consequence": false
+      },
+      {
+        "span": "1938-07",
+        "action": "flow.arcs { from: [52.45, 13.28], to: [59.33, 18.07], labels: ['Stockholm'] }",
+        "caption": "The Nazis have taken Austria, and Meitner is in danger. She flees from Germany to Sweden.",
+        "source": "src-aps",
+        "consequence": true
+      },
+      {
+        "span": "1938-11",
+        "action": "sites.show { at: [55.68, 12.57], labels: ['Copenhagen'] }",
+        "caption": "She meets Hahn at Niels Bohr’s institute in Copenhagen. They talk over the puzzling results.",
+        "source": "src-sim",
+        "consequence": false
+      },
+      {
         "span": "1938-12-19",
-        "action": "marker.pin { at: [52.447984, 13.284274], label: 'Berlin-Dahlem' }",
-        "caption": "Otto Hahn and Fritz Strassmann fire neutrons at uranium. Among the products they find barium: the nucleus has burst.",
+        "action": "pulse { lat: 52.448, lon: 13.284, radius_km: 130, label: 'Barium' }",
+        "caption": "Hahn and Strassmann find barium in their uranium. That is impossible by all the rules. Hahn writes to Meitner.",
         "source": "src-mpic-fission",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "1938-12-24",
-        "action": "flow.arcs { from: [52.447984, 13.284274], to: [57.87, 11.98], labels: ['Meitner in Sweden'] }",
-        "caption": "Hahn writes to Lise Meitner, who has had to flee to Sweden.",
-        "source": "src-mpic-fission",
-        "consequence": false
+        "span": "1938-12-25",
+        "action": "marker.pin { at: [57.87, 11.98], label: 'The walk in the snow' }",
+        "caption": "In western Sweden she works it out with her nephew Otto Frisch: the nucleus wobbles like a drop and tears in two.",
+        "source": "src-aps",
+        "consequence": true
       },
       {
-        "span": "1939-01-16",
-        "action": "pulse { lat: 57.87, lon: 11.98, radius_km: 200, label: 'The nucleus splits' }",
-        "caption": "She and her nephew Otto Frisch explain it: the nucleus divides like a drop and sets free huge energy. Frisch names it fission.",
-        "source": "src-mpic-fission",
-        "consequence": false
+        "span": "1939-01",
+        "action": "flow.arcs { from: [55.68, 12.57], to: [40.71, -74.01], labels: ['New York'] }",
+        "caption": "Niels Bohr takes the news to America. Within days laboratories there repeat the experiment.",
+        "source": "src-chr",
+        "consequence": true
       },
       {
-        "span": "1945",
-        "action": "sites.show { at: [33.68, -106.48, 34.3955, 132.4536], labels: ['Trinity test', Hiroshima] }",
-        "caption": "Within seven years it has led to the atomic bomb.",
-        "source": "src-ahf-hahn",
+        "span": "1939-03",
+        "action": "marker.pin { at: [48.846, 2.345], label: 'New neutrons' }",
+        "caption": "When a nucleus splits, it sets new neutrons free. A chain reaction is possible.",
+        "source": "src-chr",
+        "consequence": true
+      },
+      {
+        "span": "1939-10",
+        "action": "marker.pin { at: [38.8977, -77.0365], label: 'The letter' }",
+        "caption": "President Roosevelt receives a warning about a German bomb. Szilard wrote it, and Einstein signed.",
+        "source": "src-szi",
+        "consequence": true
+      },
+      {
+        "span": "1942-12",
+        "action": "marker.pin { at: [41.792, -87.601], label: 'Chicago' }",
+        "caption": "Fermi’s group starts the first chain reaction that keeps itself going.",
+        "source": "src-chr",
+        "consequence": true
+      },
+      {
+        "span": "1945-07",
+        "action": "pulse { lat: 33.677, lon: -106.476, radius_km: 240, label: 'The first bomb' }",
+        "caption": "In the desert of New Mexico the first atomic bomb explodes.",
+        "source": "src-chr",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1945-08",
+        "action": "sites.show { at: [34.40, 132.45, 32.77, 129.86], labels: ['Hiroshima', 'Nagasaki'] }",
+        "caption": "Two atomic bombs destroy two Japanese cities. Meitner had refused to work on them.",
+        "source": "src-chr",
         "consequence": true
       }
     ]
@@ -162,11 +247,107 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-aps",
+      "url": "https://www.aps.org/apsnews/2007/12/december-1938-discovery-nuclear-fission",
+      "title": "December 1938: Discovery of Nuclear Fission",
+      "publisher": "American Physical Society",
+      "author": null,
+      "date_published": "2007-12",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sim",
+      "url": "https://www.aip.org/sites/default/files/Lise%20Meitner%20and%20the%20Discovery%20of%20Nuclear%20Fission.pdf",
+      "title": "Lise Meitner and the Discovery of Nuclear Fission",
+      "publisher": "Scientific American, via American Institute of Physics",
+      "author": "Ruth Lewin Sime",
+      "date_published": "1998-01",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-pea",
+      "url": "https://physicstoday.aip.org/features/on-the-belated-discovery-of-fission",
+      "title": "On the belated discovery of fission",
+      "publisher": "Physics Today",
+      "author": "J. Michael Pearson",
+      "date_published": "2015-06",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-chr",
+      "url": "https://history.aip.org/exhibits/mod/fission/fission2/07.html",
+      "title": "Nuclear energy chronology: 1896–1945",
+      "publisher": "American Institute of Physics",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-szi",
+      "url": "https://www.osti.gov/opennet/manhattan-project-history/People/Scientists/leo-szilard.html",
+      "title": "Leo Szilard",
+      "publisher": "U.S. Department of Energy, Office of Scientific and Technical Information",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/germany/berlin",
+      "title": "Berlin coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from MPIC and AHF pages; coordinates now from Wikidata for the former institute building (Hahn-Meitner-Bau) instead of GeoNames city centre.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The Nuclear Museum dates the finding to 16 December and the Max Planck Institute to 19 December 1938; the paper was submitted on 22 December. The comparison with coal is a general order of magnitude (a few electron volts per atom). Counterfactual follows Pearson and is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-13T07:59:11.016Z",
   "changelog": [
     {
@@ -178,6 +359,123 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Trinity Test Fireball at 16 Milliseconds",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Trinity_Test_Fireball_16ms.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Trinity_Test_Fireball_16ms.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Berlyn Brixner / Los Alamos National Laboratory / http://www.lanl.gov/orgs/pa/photos/images/PA-98-0520.jpeg",
+      "verified": true
+    }
+  ],
+  "card": "On a snowy walk in Sweden at Christmas 1938, two refugees sat down on a tree trunk and did a sum on a piece of paper. It came out right. The heart of an atom can split.",
+  "what": "In 1934 the physicist Enrico Fermi in Rome shot neutrons at uranium. New radioactive substances appeared. He believed that he had made heavier elements than any that exist in nature.\n\nIn Berlin Lise Meitner, Otto Hahn and Fritz Strassmann followed this up. They worked on it for four years. Meitner was a physicist from Vienna and came from a Jewish family. In July 1938 she had to flee from the Nazis. She found a place in Stockholm and went on advising the others by letter.\n\nIn December 1938 Hahn and Strassmann found something in their samples that could not be there: barium. It is only a little more than half as heavy as uranium. Hahn wrote to Meitner about it.\n\nShe spent Christmas in western Sweden with her nephew Otto Frisch, who was also a physicist. On a walk they understood: the uranium nucleus had split into two parts. Frisch called it fission, after the word for the splitting of living cells.",
+  "how": "An atom has a tiny nucleus in the middle. Physicists were sure that only small pieces could be knocked out of it. So nobody was looking for two large halves. The chemist Ida Noddack had written as early as 1934 that uranium might fall apart into big pieces. Hardly anyone took her seriously.\n\nMeitner and Frisch thought of the nucleus as a drop of water. When a neutron hits it, the drop begins to wobble. It becomes longer, grows a waist and tears in two. The two parts push each other away with enormous force.\n\nTogether the parts weigh a little less than the nucleus did before. The missing mass has turned into energy, just as Einstein’s formula says. Meitner worked out about 200 million electron volts for a single nucleus. That is many million times as much as when one atom of coal burns.\n\nIn March 1939 researchers in Paris and New York found something more. When the nucleus splits, new neutrons fly out. These can split further nuclei, and so on. This is called a chain reaction.",
+  "why_it_matters": "The news spread within weeks. Only months later the Second World War began. Scientists who had fled from Hitler feared that Germany might build a bomb. Leo Szilard drafted a letter to President Roosevelt, and Albert Einstein signed it. In August 1945 atomic bombs destroyed Hiroshima and Nagasaki.\n\nThe same process also heats the reactors of nuclear power stations.\n\nIn 1944 the Nobel Prize for Chemistry went to Hahn alone. Meitner and Strassmann got nothing. Hahn later described it as a pure success of chemistry. The historian Ruth Lewin Sime has shown from letters how much Meitner had to do with it.\n\nWhat if fission had been found in 1934 or 1935? Fermi was close, but a thin sheet of metal in his apparatus held back the very pieces that would have shown it. Then several countries, Germany among them, would have had years in peacetime to work on a bomb. The physicist J. Michael Pearson thinks that the war would probably have taken a different form.",
+  "who": [
+    {
+      "name": "Lise Meitner",
+      "role": "physicist who explained the splitting while a refugee",
+      "type": "person",
+      "record_id": "person-lise-meitner"
+    },
+    {
+      "name": "Otto Hahn",
+      "role": "chemist in Berlin who received the Nobel Prize alone",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Fritz Strassmann",
+      "role": "chemist who identified the barium",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Otto Frisch",
+      "role": "Meitner’s nephew; gave fission its name",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Enrico Fermi",
+      "role": "split uranium in 1934 without noticing",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ida Noddack",
+      "role": "suggested early that the nucleus might break up",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Leo Szilard",
+      "role": "saw the danger of a chain reaction",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Otto Hahn, after the war",
+      "account": "He described the discovery as the work of chemistry alone, done after Meitner had left Berlin.",
+      "sources": [
+        "src-sim"
+      ]
+    },
+    {
+      "holder": "Fritz Strassmann",
+      "account": "He insisted that Meitner had been the intellectual leader of their group.",
+      "sources": [
+        "src-sim"
+      ]
+    },
+    {
+      "holder": "Ruth Lewin Sime, historian",
+      "account": "Meitner was left out for political reasons, because she was a refugee, and because many in science did not take women seriously.",
+      "sources": [
+        "src-sim"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "mev",
+      "label": "Energy from the splitting of one nucleus",
+      "low": 200,
+      "high": 200,
+      "unit": "million electron volts",
+      "estimate": true,
+      "as_of": "1938",
+      "source": "src-aps",
+      "note": "Meitner’s estimate at Christmas 1938."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Kernspaltung",
+      "language": "de",
+      "period": "German term"
+    }
+  ],
+  "layers": [
+    "technology",
+    "people"
   ]
 }

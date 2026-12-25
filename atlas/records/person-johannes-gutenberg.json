@@ -1,15 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "audience_note": null,
-  "author": "historian-agent:o-s51",
-  "updated": "2026-12-24",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "id": "person-johannes-gutenberg",
   "kind": "person",
   "title": "Johannes Gutenberg",
-  "summary": "Johannes Gutenberg (born Johann Gensfleisch zur Laden) was born around 1398 in Mainz and trained there as a goldsmith. After years in Strasbourg he had a printing operation by 1450, funded by a loan from Johann Fust; Fust sued and the partnership was dissolved in 1455. He died in Mainz in 1468.",
+  "summary": "Gutenberg worked out how to print books in Europe with movable metal letters. Around 1455 his workshop in Mainz finished a Latin Bible. He lost the business in a lawsuit, but his method spread across the continent.",
   "when": {
     "start": {
       "year": 1398
@@ -50,8 +49,10 @@
     },
     "uncertainty_km": 5,
     "coordinate_sources": [
-      "src-osm-mainz"
-    ]
+      "src-osm-mainz",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-tim"
   },
   "regions": [
     "europe"
@@ -69,18 +70,35 @@
   "related": [
     {
       "id": "1450-gutenberg-printing-press",
-      "type": "same_person"
+      "type": "caused",
+      "because": "He developed the casting of single metal letters and ran the workshop that printed the Bible."
     },
     {
       "id": "place-mainz",
       "type": "related"
     },
     {
-      "id": "1462-sack-of-mainz",
+      "id": "1377-jikji-movable-metal-type",
+      "type": "related"
+    },
+    {
+      "id": "1040-bi-sheng-clay-movable-type",
+      "type": "related"
+    },
+    {
+      "id": "0700-woodblock-printing",
+      "type": "related"
+    },
+    {
+      "id": "1517-protestant-reformation",
       "type": "related"
     },
     {
       "id": "1457-mainz-psalter",
+      "type": "related"
+    },
+    {
+      "id": "1462-sack-of-mainz",
       "type": "related"
     }
   ],
@@ -128,9 +146,122 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-tim",
+      "url": "https://www.gutenberg.de/en/zeit/zeitleiste_gutenberg",
+      "title": "Gutenberg and his time in data",
+      "publisher": "City of Mainz",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-loc",
+      "url": "https://blogs.loc.gov/international-collections/2023/10/man-behind-the-bible-johannes-gutenbergs-life-of-adventure-and-art-loclr-blogint/",
+      "title": "The Man Behind the Bible: Johannes Gutenberg’s Life of Adventure and Art",
+      "publisher": "Library of Congress",
+      "author": "David Morris",
+      "date_published": "2023-10-17",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mor",
+      "url": "https://www.themorgan.org/collections/works/gutenberg/who-was-gutenberg",
+      "title": "Who was Gutenberg?",
+      "publisher": "The Morgan Library & Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-bsb",
+      "url": "https://digitale-sammlungen.de/en/gutenberg-bible",
+      "title": "The Gutenberg Bible",
+      "publisher": "Bavarian State Library",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dit",
+      "url": "https://cepr.org/voxeu/columns/information-technology-and-economic-change-impact-printing-press",
+      "title": "Information technology and economic change: The impact of the printing press",
+      "publisher": "Centre for Economic Policy Research (VoxEU)",
+      "author": "Jeremiah Dittmar",
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-kor",
+      "url": "https://artsandculture.google.com/story/zgXxwilonG6kIg",
+      "title": "The invention of movable metal type: Goryeo technology and wisdom",
+      "publisher": "Cheongju Early Printing Museum, via Google Arts & Culture",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/germany/mainz",
+      "title": "Mainz coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Birth year is not firmly attested. Pin is the city of Mainz. Day of death is doubtful per the Gutenberg-Gesellschaft, so only the year is used. The 1462 losses are in 1462-sack-of-mainz. The Fust loan figure (800 guilders) is on Encyclopedia.com only.",
+  "reviewer_note": "Birth year is not recorded; around 1400 is the usual estimate, and sources differ from the mid-1390s on. The amount lent is given as 800 plus 800 guilders (Morgan) or 1,550 (Library of Congress). The date of death, 3 February 1468, may have been invented later. Counterfactual is a judgement.",
   "published_at": "2026-10-22T10:53:11.831Z",
   "changelog": [
     {
@@ -142,48 +273,243 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1398",
-        "action": "marker.pin { at: [49.9995205, 8.2736253], label: 'Mainz' }",
-        "caption": "Johannes Gutenberg is born in Mainz around 1398. He trains as a goldsmith.",
-        "source": "src-encyc-gutenberg",
+        "span": "1377",
+        "action": "marker.pin { at: [36.64, 127.47], label: 'Korea' }",
+        "caption": "In Cheongju monks print a book with metal letters. It is the oldest of its kind that still exists.",
+        "source": "src-kor",
         "consequence": false
       },
       {
-        "span": "1440",
-        "action": "flow.arcs { from: [50, 8.27], to: [48.58, 7.75], labels: ['Strasbourg'] }",
-        "caption": "He spends years in Strasbourg.",
-        "source": "src-encyc-gutenberg",
+        "span": "1400",
+        "action": "marker.pin { at: [49.9995, 8.2736], label: 'Mainz' }",
+        "caption": "Johannes Gutenberg is born in Mainz around 1400. His family has links with goldsmiths and the mint.",
+        "source": "src-mor",
         "consequence": false
       },
       {
-        "span": "1450",
-        "action": "marker.pin { at: [50, 8.27], label: 'Printing in Mainz' }",
-        "caption": "By 1450 he is printing in Mainz, with money borrowed from Johann Fust.",
-        "source": "src-encyc-gutenberg",
+        "span": "1434",
+        "action": "flow.arcs { from: [49.9995, 8.2736], to: [48.58, 7.75], labels: ['Strasbourg'] }",
+        "caption": "He now lives in Strasbourg. With partners he makes mirrors for pilgrims and works on a secret art.",
+        "source": "src-tim",
         "consequence": false
+      },
+      {
+        "span": "1448",
+        "action": "flow.arcs { from: [48.58, 7.75], to: [49.9995, 8.2736], labels: ['Mainz'] }",
+        "caption": "He is back in Mainz and borrows money. Soon the rich citizen Johannes Fust lends him 800 guilders.",
+        "source": "src-tim",
+        "consequence": false
+      },
+      {
+        "span": "1454",
+        "action": "marker.pin { at: [50.1109, 8.6821], label: 'Frankfurt' }",
+        "caption": "At a great assembly of princes in Frankfurt the first pages of his printed Bible can be seen.",
+        "source": "src-tim",
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1455",
-        "action": "pulse { lat: 50, lon: 8.27, radius_km: 40, label: 'Fust sues' }",
-        "caption": "Fust takes him to court, and in 1455 their partnership ends.",
-        "source": "src-encyc-gutenberg",
+        "action": "numbers.counter { value: 180, unit: 'Bibles, perhaps', lat: 49.9995, lon: 8.2736 }",
+        "caption": "The Bible is finished. It took 290 different characters. In the same year Fust goes to court for his money.",
+        "source": "src-bsb",
+        "consequence": true
+      },
+      {
+        "span": "1462-10",
+        "action": "pulse { lat: 49.9995, lon: 8.2736, radius_km: 60, label: 'Mainz is taken' }",
+        "caption": "Troops of Adolf of Nassau take Mainz. Gutenberg is driven out of the city.",
+        "source": "src-loc",
         "consequence": false
       },
       {
-        "span": "1468",
-        "action": "pulse { lat: 50, lon: 8.27, radius_km: 900, label: 'His method outlives him' }",
-        "caption": "Gutenberg dies in Mainz in 1468.",
-        "source": "src-gg-final-years",
+        "span": "1465",
+        "action": "marker.pin { at: [50.027, 8.118], label: 'Eltville' }",
+        "caption": "Now the same archbishop takes him into his service. He receives grain, wine and clothing.",
+        "source": "src-tim",
+        "consequence": false
+      },
+      {
+        "span": "1468-02",
+        "action": "marker.pin { at: [49.9995, 8.2736], label: 'Death in Mainz' }",
+        "caption": "Gutenberg dies in Mainz. Printers are already at work in other cities.",
+        "source": "src-tim",
+        "consequence": false
+      },
+      {
+        "span": "1470",
+        "action": "flow.arcs { from: [49.9995, 8.2736], to: [50.94, 6.96, 41.89, 12.48, 45.44, 12.33, 48.85, 2.35], labels: ['Cologne', 'Rome', 'Venice', 'Paris'] }",
+        "caption": "The new art travels outwards from Mainz. Places nearby usually have it first.",
+        "source": "src-dit",
         "consequence": true
+      },
+      {
+        "span": "1500",
+        "action": "sites.show { at: [50.0, 8.27, 48.85, 2.35, 45.44, 12.33, 51.5, -0.12, 41.39, 2.17, 50.06, 19.94, 41.89, 12.48], labels: ['Mainz', 'Paris', 'Venice', 'London', 'Barcelona', 'Kraków', 'Rome'] }",
+        "caption": "Within fifty years there are presses in 205 European cities.",
+        "source": "src-dit",
+        "consequence": true
+      },
+      {
+        "span": "1600",
+        "action": "pulse { lat: 48.5, lon: 8.5, radius_km: 900, label: 'Cities with a press grow' }",
+        "caption": "Cities that printed early have grown faster than others. Knowledge has become a trade.",
+        "source": "src-dit",
+        "consequence": true
+      },
+      {
+        "span": "1900",
+        "action": "marker.pin { at: [49.9995, 8.2736], label: 'The museum' }",
+        "caption": "Mainz celebrates his 500th birthday and founds a Gutenberg Museum. Nobody knows what he really looked like.",
+        "source": "src-gg-final-years",
+        "consequence": false,
+        "media": 0
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Posthumous copper engraving portrait of Johannes Gutenberg (16th century)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Gutenberg.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gutenberg.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown 16th-century engraver",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Gutenberg Bible (42-line Bible), Lenox Copy, New York Public Library",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Gutenberg_Bible%2C_Lenox_Copy%2C_New_York_Public_Library%2C_2009._Pic_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gutenberg_Bible,_Lenox_Copy,_New_York_Public_Library,_2009._Pic_01.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "NYC Wanderer (Kevin Eng) / originally posted to Flickr as Gutenberg Bible",
+      "verified": true
+    }
+  ],
+  "card": "No portrait of him from his own time exists, and his name stands in none of his books. We know him mostly from court papers about debts. Yet his workshop changed how Europe read, learned and argued.",
+  "what": "Johannes Gutenberg was born in Mainz on the Rhine around 1400. His family belonged to the city’s upper class and had links with goldsmiths and the mint. Because of a quarrel over taxes, the family left the city around 1428.\n\nFrom 1434 to 1444 he lived in Strasbourg. There he and his partners made small metal mirrors for pilgrims. In a court case witnesses spoke of a secret art. Perhaps it was already printing.\n\nBy 1448 he was back in Mainz. He borrowed 800 guilders from Johannes Fust, a rich citizen, and later as much again. With the money he set up a workshop and printed a Bible in Latin. Each page has 42 lines. About 180 copies were made.\n\nIn 1455 Fust went to court and demanded his money back. Gutenberg probably lost most of the workshop and the Bibles too.\n\nIn 1465 the archbishop took him into his service and gave him grain, wine and clothing. Gutenberg died in Mainz in early 1468.",
+  "how": "Before Gutenberg, a book in Europe was written by hand, letter by letter, or printed from a carved wooden block. He took another way. Each letter was cast in metal as a small piece of its own. The pieces could be put together into a page, inked, printed, taken apart and used again.\n\nHis work had to look like a handwritten book. So he had 290 different characters made: capitals, small letters, joined letters and signs. Coloured headings were left to a writer who added them by hand.\n\nThis was expensive. Metal, paper, animal skins for the special copies and wages had to be paid long before the first Bible was sold. That made him depend on Fust.\n\nHe did not invent printing as such. In China people had long printed with wooden blocks. In Korea monks printed a book with metal letters in 1377, and it still exists. Whether Gutenberg knew anything of this is not known.",
+  "why_it_matters": "By 1500 there were printing presses in 205 European cities. They spread outwards from Mainz, first to places close by. Cities that took up printing early grew faster in the next century, the economist Jeremiah Dittmar found. He thinks that new knowledge and trade were the reason.\n\nPrinting also gave more people a voice. Luther’s writings went through Germany as printed sheets. Scholars in distant cities could look at the same page and correct the same mistake.\n\nWhat if Fust had not lent him the money? Others were interested in similar things, and the need for books was growing. Printing with metal letters would probably have come a few decades later, perhaps from another city. But Luther might then have found no printers for his theses, and we would perhaps not know Gutenberg’s name at all.",
+  "who": [
+    {
+      "name": "Johannes Gutenberg",
+      "role": "inventor and printer in Mainz",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Johannes Fust",
+      "role": "lent the money and then went to court",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Andreas Dritzehn",
+      "role": "partner in Strasbourg; after his death his brother sued Gutenberg",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Enea Silvio Piccolomini",
+      "role": "later Pope Pius II; saw printed pages in Frankfurt",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Adolf of Nassau",
+      "role": "archbishop who looked after Gutenberg in old age",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Witnesses in Strasbourg, 1439",
+      "account": "They spoke in court of a secret art. Some scholars see printing in it. The Morgan Library warns that they may only have meant the mirrors.",
+      "sources": [
+        "src-mor"
+      ]
+    },
+    {
+      "holder": "Johannes Fust, 1455",
+      "account": "He said that he had put 1,600 guilders into the work and wanted to have his money with interest.",
+      "sources": [
+        "src-mor"
+      ]
+    },
+    {
+      "holder": "Cheongju Early Printing Museum, Korea",
+      "account": "Metal letters were in use in Korea from the early 13th century, long before Gutenberg.",
+      "sources": [
+        "src-kor"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "copies",
+      "label": "Bibles printed",
+      "low": 180,
+      "high": 180,
+      "unit": "copies",
+      "estimate": true,
+      "as_of": "c. 1455",
+      "source": "src-bsb",
+      "note": "The figure rests on a single letter by Piccolomini."
+    },
+    {
+      "field": "left",
+      "label": "Copies that survive more or less complete",
+      "low": 49,
+      "high": 49,
+      "unit": "copies",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-bsb",
+      "note": "12 on animal skin and 37 on paper."
+    },
+    {
+      "field": "cities",
+      "label": "European cities with a press by 1500",
+      "low": 205,
+      "high": 205,
+      "unit": "cities",
+      "estimate": true,
+      "as_of": "1450 to 1500",
+      "source": "src-dit",
+      "note": "From a survey of historic cities."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Johannes Gensfleisch zur Laden zum Gutenberg",
+      "language": "de",
+      "period": "Family name"
+    }
+  ],
+  "layers": [
+    "people",
+    "technology"
+  ]
 }
