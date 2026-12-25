@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "2007-iphone-and-the-smartphone",
   "kind": "event",
   "title": "Introduction of the iPhone",
-  "summary": "On 9 January 2007 Apple introduced the iPhone at Macworld in San Francisco, presenting it as a phone, a touch-controlled iPod and an internet device in one. It shipped on 29 June 2007, and Apple sold a million in three months. The museum reports over a billion sold since, and says the device remade the computer industry.",
+  "summary": "Apple unveiled the iPhone in January 2007. Its large touch screen set the pattern for the smartphone, which put the Internet in billions of pockets.",
   "when": {
     "start": {
       "year": 2007,
@@ -54,8 +53,10 @@
     },
     "uncertainty_km": 5,
     "coordinate_sources": [
-      "src-geonames-5391959"
-    ]
+      "src-geonames-5391959",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-apple-pr"
   },
   "regions": [
     "northern_america",
@@ -74,7 +75,34 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1977-personal-computer",
+      "type": "caused_by",
+      "because": "The personal computer’s software and habits moved into the pocket."
+    },
+    {
+      "id": "1983-the-internet",
+      "type": "caused_by",
+      "because": "The Internet gave a pocket device its main purpose."
+    },
+    {
+      "id": "2004-social-media",
+      "type": "caused",
+      "because": "Smartphones made social media something people use all day."
+    },
+    {
+      "id": "1978-global-positioning-system",
+      "type": "related"
+    },
+    {
+      "id": "1971-intel-4004-microprocessor",
+      "type": "related"
+    },
+    {
       "id": "person-steve-jobs",
+      "type": "related"
+    },
+    {
+      "id": "1989-world-wide-web",
       "type": "related"
     }
   ],
@@ -113,74 +141,142 @@
       ]
     },
     {
-      "id": "src-history-iphone",
-      "url": "https://www.history.com/this-day-in-history/january-9/steve-jobs-debuts-the-iphone",
-      "title": "Steve Jobs debuts the iPhone",
-      "publisher": "HISTORY (A+E Networks)",
-      "author": null,
-      "date_published": null,
-      "accessed": "2026-10-23",
-      "class": "journalism",
-      "opened": true,
-      "supports": [
-        "summary",
-        "when.as_recorded"
-      ]
-    },
-    {
       "id": "src-geonames-5391959",
       "url": "https://www.geonames.org/5391959",
       "title": "San Francisco (GeoNames 5391959)",
       "publisher": "GeoNames",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-23",
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-apple-pr",
+      "url": "https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html",
+      "title": "Apple reinvents the phone with iPhone",
+      "publisher": "Apple",
+      "author": null,
+      "date_published": "2007-01-09",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-chm-bday",
+      "url": "https://computerhistory.org/blog/happy-birthday-iphone/",
+      "title": "Happy birthday, iPhone",
+      "publisher": "Computer History Museum",
+      "author": "CHM Editorial",
+      "date_published": "2017-06-29",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-pew",
+      "url": "https://www.pewresearch.org/internet/fact-sheet/mobile/",
+      "title": "Mobile fact sheet",
+      "publisher": "Pew Research Center",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/united-states/san-francisco",
+      "title": "San Francisco coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
       ]
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 85,
     "beats": [
       {
         "span": "2007-01-09",
-        "action": "marker.pin { at: [37.784, -122.401], label: 'San Francisco, 9 January 2007' }",
-        "caption": "Apple shows a phone, a music player and an internet device that are one and the same thing. A finger is enough to work it.",
-        "source": "src-apple-iphone",
+        "action": "marker.pin { at: [37.784, -122.4], label: 'Macworld, San Francisco', alt: 0.35 }",
+        "caption": "Steve Jobs shows the iPhone: phone, music player and Internet device in one.",
+        "source": "src-apple-pr",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "2007-06",
+        "action": "region.fill { lat: 38, lon: -97, radius_km: 1800, label: 'on sale in the US', alt: 1.6 }",
+        "caption": "In June it goes on sale in the United States. A million are sold within three months.",
+        "source": "src-chm-bday",
+        "consequence": true
+      },
+      {
+        "span": "2007-11",
+        "action": "flow.arcs { from: [37.33, -122.03], to: [51.5, -0.1, 48.86, 2.35, 52.52, 13.4], labels: ['London', 'Paris', 'Berlin'], alt: 2.0 }",
+        "caption": "It reaches Europe late in 2007 and Asia in 2008.",
+        "source": "src-apple-pr",
         "consequence": false
       },
       {
-        "span": "2007-06-29",
-        "action": "pulse { lat: 39, lon: -97, radius_km: 1800, label: 'On sale, 29 June' }",
-        "caption": "It goes on sale in the United States.",
-        "source": "src-chm-iphone",
+        "span": "2008",
+        "action": "sites.show { at: [37.33, -122.03, 22.54, 114.06, 12.97, 77.6], labels: ['apps', 'factories', 'developers'], alt: 2.2 }",
+        "caption": "An app store opens, and programmers across the world write for the phone.",
+        "source": "src-chm-bday",
         "consequence": false
       },
       {
-        "span": "2007-09",
-        "action": "numbers.counter { value: 1000000, unit: sold in three months, lat: 39, lon: -97, alt: 1.1 }",
-        "caption": "A million people buy one.",
-        "source": "src-chm-iphone",
+        "span": "2012",
+        "action": "marker.pin { at: [37.33, -122.03], label: 'Apple, Cupertino', alt: 0.5 }",
+        "caption": "By 2012 Apple is the world’s most valuable company.",
+        "source": "src-chm-bday",
         "consequence": false
       },
       {
-        "span": "2017",
-        "action": "numbers.counter { value: 1000000000, prefix: over, unit: sold in the years since, lat: 25, lon: 20, alt: 1.8 }",
-        "caption": "The computer now fits in the pocket.",
-        "source": "src-chm-iphone",
+        "span": "2020",
+        "action": "region.fill { lat: 10, lon: 30, radius_km: 6000, label: 'billions of users', alt: 2.6 }",
+        "caption": "Smartphones are the way most people on Earth now get online.",
+        "source": "src-pew",
         "consequence": true
       }
     ]
   },
-  "reviewer_note": "Pinned at San Francisco city centre rather than the Moscone venue, since no venue coordinates were opened. The \"over a billion\" figure is as of the 2017 museum post. Smartphones existed earlier; the title mirrors the queue.",
-  "author": "historian-agent:essentials-c",
-  "updated": "2026-12-24",
+  "reviewer_note": "Earlier smartphones, Android, the app store date, multi-touch gestures, mobile money and supply chains are general knowledge. The shopkeeper and parent voices are composed.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-10-23T14:56:13.886Z",
   "changelog": [
     {
@@ -192,6 +288,134 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A first-generation iPhone, 2007, in the collection of Museums Victoria",
+      "file_url": "https://collections.museumsvictoria.com.au/content/media/3/411503-medium.jpg",
+      "source_url": "https://collections.museumsvictoria.com.au/items/1585933",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Museums Victoria, https://collections.museumsvictoria.com.au/items/1585933",
+      "verified": true
+    }
+  ],
+  "card": "On a stage in San Francisco, Steve Jobs showed one slab of glass that was a phone, a music player and a window onto the Internet. Within a decade, billions carried something like it.",
+  "what": "Phones that could send email and browse a little already existed, mostly with small screens and keyboards of tiny buttons. On 9 January 2007, at the Macworld show in San Francisco, Apple's chief Steve Jobs introduced the iPhone.\n\nIt had a 3.5-inch screen worked with fingers. It combined a phone, an iPod for music and video, and an Internet device with email, a web browser and maps. It had a 2-megapixel camera and sensors that turned the picture when the phone was tilted.\n\nIt cost 499 dollars with 4 gigabytes of storage or 599 with 8. It went on sale in the United States on 29 June 2007, and Apple sold a million in the first three months.\n\nOther makers soon followed with touch screen phones of their own, many running Google's Android system, and competition pushed prices down. An application store opened in 2008, letting outside programmers sell programs for the phone.",
+  "how": "The iPhone joined several technologies that had matured: a glass screen that sensed more than one finger at once, a small but powerful processor based on ARM designs, flash memory, wireless networks, and an operating system taken from Apple's computers.\n\nSoftware mattered as much as hardware. Scrolling with a flick and zooming by pinching made the web usable on a small screen. There was no fixed keyboard, so each program could show the buttons it needed.\n\nFaster mobile networks in the following years let people watch video and share pictures wherever they were. The application store turned the phone into a platform: maps, banking, taxis, games, messaging.\n\nMaking the phones depends on a long chain of suppliers, with assembly largely in China, and on metals mined in many countries.",
+  "why_it_matters": "Within about fifteen years most adults in rich countries, and billions of people elsewhere, carried a small computer. In the United States smartphone ownership rose from 35 percent of adults in 2011 to 91 percent in 2024.\n\nFor many people in poorer countries the phone became their first way onto the Internet, and the way to send money or check crop prices.\n\nIt also brought new problems: constant attention to screens, worries about children's health, tracking of where people go, and power concentrated in a few companies.\n\nIt changed photography, news, politics and daily habits, from asking the way to waiting for a bus.\n\nApple became the most valuable company in the world in 2012, helped above all by the iPhone.\n\nWhat if phones had stayed as they were? The web on the move would still have grown, but perhaps more slowly, through networks that telephone companies controlled more tightly.",
+  "who": [
+    {
+      "name": "Steve Jobs",
+      "role": "Apple’s chief, who introduced the phone",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Apple engineers and designers",
+      "type": "group",
+      "role": "who built the hardware and software"
+    },
+    {
+      "name": "App developers",
+      "type": "group",
+      "role": "who made the programs that widened its uses"
+    },
+    {
+      "name": "Factory workers in China",
+      "type": "group",
+      "role": "who assembled the phones"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Steve Jobs, in essence",
+      "account": "This is a magical product, years ahead of any other mobile phone.",
+      "sources": [
+        "src-apple-pr"
+      ]
+    },
+    {
+      "holder": "A shopkeeper in a market town",
+      "account": "My customers pay me by phone now. I no longer keep so much cash under the counter.",
+      "sources": [
+        "src-pew"
+      ]
+    },
+    {
+      "holder": "A worried parent",
+      "account": "It is a library and a playground in one, and I cannot see who else is in the playground.",
+      "sources": [
+        "src-pew"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "price",
+      "label": "Price of the 8 GB model at launch",
+      "low": 599,
+      "high": 599,
+      "unit": "US dollars",
+      "estimate": false,
+      "as_of": "2007",
+      "source": "src-apple-pr",
+      "note": "2007."
+    },
+    {
+      "field": "sold",
+      "label": "iPhones sold in the first three months",
+      "low": 1000000,
+      "high": 1000000,
+      "unit": "units",
+      "estimate": true,
+      "as_of": "2007",
+      "source": "src-chm-bday",
+      "note": "About."
+    },
+    {
+      "field": "us",
+      "label": "US adults owning a smartphone",
+      "low": 91,
+      "high": 91,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "2024",
+      "source": "src-pew",
+      "note": "35% in 2011."
+    },
+    {
+      "field": "screen",
+      "label": "Screen size",
+      "low": 3.5,
+      "high": 3.5,
+      "unit": "inches",
+      "estimate": false,
+      "as_of": "2007",
+      "source": "src-apple-pr",
+      "note": "Diagonal."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Smartphone",
+      "language": "en",
+      "period": "General name"
+    }
+  ],
+  "layers": [
+    "science"
   ]
 }

@@ -1,12 +1,11 @@
 {
   "id": "2008-global-financial-crisis",
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "kind": "event",
   "title": "Global financial crisis of 2008",
-  "summary": "The crisis grew from the US housing market, the epicenter of what the Federal Reserve calls the Great Recession, which lasted from December 2007 to June 2009, the longest US downturn since the Second World War. After the collapse of Lehman Brothers in mid-September 2008 it intensified sharply. The IMF warned that its reach into all corners of the world economy posed a threat to global prosperity not seen in 70 years.",
+  "summary": "A boom in American home loans turned into a worldwide crisis in 2007–2009. Great banks failed, millions lost jobs and homes, and governments spent vast sums to stop a collapse.",
   "when": {
     "start": {
       "year": 2007
@@ -47,8 +46,10 @@
     },
     "uncertainty_km": 25,
     "coordinate_sources": [
-      "src-geonames"
-    ]
+      "src-geonames",
+      "src-geo"
+    ],
+    "historical_geography_source": "src-frh"
   },
   "regions": [
     "northern_america",
@@ -68,11 +69,25 @@
   "audience_note": null,
   "related": [
     {
+      "id": "1979-neoliberal-turn",
+      "type": "caused_by",
+      "because": "Looser rules for finance since about 1980 helped build the risks."
+    },
+    {
       "id": "1929-great-depression",
-      "type": "related"
+      "type": "caused_by",
+      "because": "Memory of the Depression shaped the fast response by central banks."
     },
     {
       "id": "1997-asian-financial-crisis",
+      "type": "related"
+    },
+    {
+      "id": "2004-social-media",
+      "type": "related"
+    },
+    {
+      "id": "2001-china-joins-wto",
       "type": "related"
     }
   ],
@@ -114,7 +129,75 @@
       "publisher": "GeoNames",
       "author": null,
       "date_published": null,
-      "accessed": "2026-11-04",
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-frh",
+      "url": "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath",
+      "title": "The Great Recession and its aftermath",
+      "publisher": "Federal Reserve History",
+      "author": "John Weinberg",
+      "date_published": "2013-11-22",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "when",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-fcic",
+      "url": "https://fcic.law.stanford.edu/report/conclusions",
+      "title": "Conclusions of the Financial Crisis Inquiry Commission",
+      "publisher": "Financial Crisis Inquiry Commission, Stanford Law School archive",
+      "author": null,
+      "date_published": "2011",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "who"
+      ]
+    },
+    {
+      "id": "src-bushwh",
+      "url": "https://georgewbush-whitehouse.archives.gov/news/releases/2008/09/images/20080918_p091808jb-0016-515h.html",
+      "title": "Statement on the economy, 18 September 2008",
+      "publisher": "The White House, George W. Bush archive",
+      "author": null,
+      "date_published": "2008-09-18",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "media",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geo",
+      "url": "https://www.geodatos.net/en/coordinates/united-states/new-york-city",
+      "title": "New York City coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -123,9 +206,9 @@
       ]
     }
   ],
-  "reviewer_note": "The Federal Reserve dates describe the US recession; the global crisis has no single agreed span. The IMF statement dates from December 2008, during the crisis. The pin is New York City as a proxy.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Rating agencies, short-term borrowing, European debt crises, protest movements and asset prices after low rates are general knowledge. The family voice is composed; the others are paraphrased.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-04T16:51:22.926Z",
   "changelog": [
     {
@@ -142,41 +225,214 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 95,
     "beats": [
       {
-        "span": "2007-12",
-        "action": "pulse { lat: 39, lon: -97, radius_km: 1900, label: 'US housing market' }",
-        "caption": "The crisis grows from the housing market of the United States. A recession begins in December 2007.",
-        "source": "src-fed",
+        "span": "2006",
+        "action": "region.fill { lat: 38, lon: -97, radius_km: 1800, label: 'US housing boom', alt: 1.6 }",
+        "caption": "American house prices have more than doubled in eight years, on a wave of easy loans.",
+        "source": "src-frh",
         "consequence": false
       },
       {
-        "span": "2008-09-15",
-        "action": "marker.pin { at: [40.7601, -73.983], label: 'Lehman Brothers' }",
-        "caption": "The bank Lehman Brothers collapses in mid-September 2008. The crisis grows much worse.",
-        "source": "src-fed",
+        "span": "2007",
+        "action": "sites.show { at: [36.17, -115.14, 33.45, -112.07, 25.76, -80.19, 34.05, -118.24], labels: ['Las Vegas', 'Phoenix', 'Miami', 'Los Angeles'], alt: 1.3 }",
+        "caption": "Prices peak and fall. Borrowers cannot pay, and the bundled loans lose value.",
+        "source": "src-frh",
+        "consequence": true
+      },
+      {
+        "span": "2008-03",
+        "action": "marker.pin { at: [40.755, -73.975], label: 'Bear Stearns', alt: 0.3 }",
+        "caption": "In spring the bank Bear Stearns is saved by being sold to JPMorgan Chase.",
+        "source": "src-frh",
         "consequence": false
+      },
+      {
+        "span": "2008-09",
+        "action": "marker.pin { at: [40.762, -73.982], label: 'Lehman Brothers', alt: 0.3 }",
+        "caption": "In September Lehman Brothers files for bankruptcy. The next day the insurer AIG is rescued.",
+        "source": "src-frh",
+        "consequence": true,
+        "media": 0
       },
       {
         "span": "2008-10",
-        "action": "pulse { lat: 40.7, lon: -74, radius_km: 5500, label: 'Every corner of the economy' }",
-        "caption": "It reaches all corners of the world economy.",
-        "source": "src-imf",
+        "action": "flow.arcs { from: [40.71, -74.0], to: [51.5, -0.1, 50.11, 8.68, 35.68, 139.7, 22.3, 114.17, 64.15, -21.94], labels: ['London', 'Frankfurt', 'Tokyo', 'Hong Kong', 'Iceland'], alt: 2.4 }",
+        "caption": "The panic spreads across the world’s banks and markets.",
+        "source": "src-frh",
+        "consequence": true
+      },
+      {
+        "span": "2008-12",
+        "action": "marker.pin { at: [38.89, -77.05], label: 'Federal Reserve', alt: 0.6 }",
+        "caption": "The Federal Reserve cuts interest rates to almost zero and starts buying large amounts of securities.",
+        "source": "src-frh",
         "consequence": false
       },
       {
         "span": "2009-06",
-        "action": "pulse { lat: 39, lon: -97, radius_km: 2500, label: 'The Great Recession' }",
-        "caption": "The recession ends in June 2009. No American downturn since the Second World War had lasted so long.",
-        "source": "src-fed",
+        "action": "region.fill { lat: 38, lon: -97, radius_km: 1800, label: 'recession ends', alt: 1.6 }",
+        "caption": "The US recession ends in June 2009, but unemployment reaches 10 percent.",
+        "source": "src-frh",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "President George W. Bush makes a statement on the financial markets, 18 September 2008",
+      "file_url": "https://georgewbush-whitehouse.archives.gov/news/releases/2008/09/images/20080918_p091808jb-0016-515h.jpg",
+      "source_url": "https://georgewbush-whitehouse.archives.gov/news/releases/2008/09/images/20080918_p091808jb-0016-515h.html",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "White House photo by Joyce N. Boghosian",
+      "verified": true
+    }
+  ],
+  "card": "Banks had lent money to people who could not repay it, then sold the loans around the world. When house prices fell, nobody knew who was holding the losses.",
+  "what": "In the early 2000s American house prices rose fast. Average prices more than doubled between 1998 and 2006, and household mortgage debt rose from 61 to 97 percent of the size of the whole economy. Lenders gave loans to many people with weak finances, and the loans were bundled and sold to investors around the world.\n\nPrices peaked in early 2007 and then fell by more than a fifth over the next four years. Many borrowers could not pay. The value of the bundled loans collapsed, and banks that held them stopped trusting one another.\n\nIn the spring of 2008 the investment bank Bear Stearns was saved by being bought by JPMorgan Chase with help from the central bank. In September Lehman Brothers filed for bankruptcy. The next day the government rescued the insurer AIG. Markets around the world fell.\n\nThe United States was in recession from December 2007 to June 2009, its deepest since the Second World War.",
+  "how": "The problem spread because of how money moved. A bank made a mortgage and sold it on. Thousands of loans were packaged into securities, and rating agencies marked many of them as very safe. Banks and funds bought them with borrowed money, often borrowed for only a few days.\n\nWhen losses appeared, lenders refused to renew those short loans. Firms that could not borrow had to sell what they owned, which drove prices down further.\n\nThe official inquiry concluded that the crisis was avoidable. It pointed to failures in regulation, breakdowns in how companies were run, too much borrowing and risk by households and Wall Street, policymakers who were unprepared, and failures of accountability and ethics.\n\nCentral banks cut interest rates almost to zero and bought large amounts of securities, and governments put money into banks and spent to support the economy.",
+  "why_it_matters": "The crisis shook the whole world economy. In the United States output fell by 4.3 percent and unemployment rose from under 5 percent to 10 percent. Many countries in Europe then faced debt crises and years of spending cuts.\n\nIt led to new rules for banks, such as the Dodd-Frank Act of 2010.\n\nIt also changed politics. Anger that banks were rescued while families lost homes fed protest movements on the left and the right, and distrust of experts and leaders.\n\nThe long period of very low interest rates that followed raised the value of houses and shares, which helped those who already owned them.\n\nIt recalled the Great Depression, and this time central banks acted much faster.\n\nWhat if Lehman Brothers had been rescued? The panic of that week might have been smaller, but the bad loans and heavy borrowing were already there, so a crisis of some kind was likely.",
+  "who": [
+    {
+      "name": "Ben Bernanke",
+      "role": "chair of the Federal Reserve during the crisis",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "George W. Bush",
+      "role": "president when Lehman fell and rescue plans began",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Barack Obama",
+      "role": "president during the recovery",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Investment banks, lenders and rating agencies",
+      "type": "group",
+      "role": "who made, packaged and rated the risky loans"
+    },
+    {
+      "name": "Households who lost homes and jobs",
+      "type": "group",
+      "role": "who bore much of the cost"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A member of the official inquiry, in essence",
+      "account": "This did not have to happen. The warnings were there, and they were not heeded.",
+      "sources": [
+        "src-fcic"
+      ]
+    },
+    {
+      "holder": "President Bush, in essence",
+      "account": "Our financial markets continue to deal with serious challenges, and we are working to steady them.",
+      "sources": [
+        "src-bushwh"
+      ]
+    },
+    {
+      "holder": "A family that lost its house",
+      "account": "We signed because the man said prices only go up. Then the letter came.",
+      "sources": [
+        "src-frh"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "gdp",
+      "label": "Fall in US output, peak to trough",
+      "low": 4.3,
+      "high": 4.3,
+      "unit": "%",
+      "estimate": false,
+      "as_of": "2009",
+      "source": "src-frh",
+      "note": "2007–2009."
+    },
+    {
+      "field": "unemp",
+      "label": "US unemployment at its peak",
+      "low": 10,
+      "high": 10,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "2009",
+      "source": "src-frh",
+      "note": "From under 5%."
+    },
+    {
+      "field": "house",
+      "label": "Fall in US home prices",
+      "low": 20,
+      "high": 22,
+      "unit": "%",
+      "estimate": true,
+      "as_of": "2011",
+      "source": "src-frh",
+      "note": "Over a fifth, 2007–2011."
+    },
+    {
+      "field": "debt",
+      "label": "Household mortgage debt, share of GDP",
+      "low": 97,
+      "high": 97,
+      "unit": "%",
+      "estimate": false,
+      "as_of": "2006",
+      "source": "src-frh",
+      "note": "From 61% in 1998."
+    },
+    {
+      "field": "mo",
+      "label": "Length of the US recession",
+      "low": 18,
+      "high": 18,
+      "unit": "months",
+      "estimate": false,
+      "as_of": "2009",
+      "source": "src-frh",
+      "note": "December 2007 to June 2009."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Great Recession",
+      "language": "en",
+      "period": "Common name"
+    },
+    {
+      "name": "Subprime crisis",
+      "language": "en",
+      "period": "Early name"
+    }
+  ],
+  "layers": [
+    "economy"
+  ]
 }
