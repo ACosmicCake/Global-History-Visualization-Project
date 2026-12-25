@@ -1,14 +1,13 @@
 {
   "id": "1800-mass-schooling-and-literacy",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "kind": "process",
-  "title": "Mass schooling and literacy",
-  "summary": "Prussia's decree of 1763 ordered children to school from age five until thirteen or fourteen. Two centuries ago, the best estimate is that 12% of the world's people could read and write. Global literacy more than doubled over the 19th century, and more than four out of five people can now read. Literacy improved especially fast in northwest Europe in 1600–1800, and by the mid-19th century, school enrollment in the United States exceeded that of any other nation.",
+  "title": "School for everyone",
+  "summary": "Around 1820 only about one person in ten could read and write. Today only about one in ten cannot. States opened schools for all children, for good reasons and for less good ones. It changed almost everything else.",
   "when": {
     "start": {
       "year": 1763
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 4000,
     "coordinate_sources": [
-      "src-geonames-berlin2"
-    ]
+      "src-geonames-berlin2",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-ghdi-1763"
   },
   "regions": [
     "global",
@@ -70,8 +71,8 @@
   "related": [
     {
       "id": "1450-gutenberg-printing-press",
-      "type": "related",
-      "because": "Movable-type printing dramatically lowered the cost of books, providing the reading materials essential for widespread literacy."
+      "type": "caused_by",
+      "because": "Printing made books cheap enough for ordinary children to have them."
     },
     {
       "id": "1789-spread-of-democracy",
@@ -79,6 +80,22 @@
     },
     {
       "id": "1760-industrial-revolution",
+      "type": "related"
+    },
+    {
+      "id": "1868-meiji-restoration",
+      "type": "related"
+    },
+    {
+      "id": "1789-rise-of-nationalism",
+      "type": "related"
+    },
+    {
+      "id": "person-malala-yousafzai",
+      "type": "related"
+    },
+    {
+      "id": "1833-factory-act",
       "type": "related"
     }
   ],
@@ -125,7 +142,9 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "Coordinates"
+      "supports": [
+        "Coordinates"
+      ]
     },
     {
       "id": "src-ghdi-1763",
@@ -137,7 +156,9 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "Terms of the 1763 decree"
+      "supports": [
+        "Terms of the 1763 decree"
+      ]
     },
     {
       "id": "src-owid-education",
@@ -149,10 +170,137 @@
       "date_published": "n.d.",
       "accessed": "2026-11-09",
       "opened": true,
-      "supports": "Learning gaps in school"
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-soc",
+      "url": "https://www.sociostudies.org/upload/sociostudies.org/almanac/globalistics_and_globalization_studies_5/063-070.pdf",
+      "title": "The spread of mass education (Globalistics and Globalization Studies 5)",
+      "publisher": "Uchitel Publishing House",
+      "author": "Julia Zinkina and others",
+      "date_published": "2016",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-pag",
+      "url": "https://today.ucsd.edu/story/education-systems-were-first-designed-to-suppress-dissent",
+      "title": "Education Systems Were First Designed to Suppress Dissent",
+      "publisher": "University of California San Diego",
+      "author": null,
+      "date_published": "2022-04-28",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-pre",
+      "url": "https://chnm.gmu.edu/cyh/primary-sources/129",
+      "title": "Preamble to the Fundamental Code of Education, 1872",
+      "publisher": "Roy Rosenzweig Center for History and New Media",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mex",
+      "url": "https://www.mext.go.jp/b_menu/hakusho/html/hpae196301/hpae196301_2_013.html",
+      "title": "Japan’s Growth and Education",
+      "publisher": "Ministry of Education, Japan",
+      "author": null,
+      "date_published": "1963",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/germany/berlin",
+      "title": "Berlin coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
+    },
+    {
+      "id": "src-fac",
+      "url": "https://www.ebsco.com/research-starters/history/factory-act/",
+      "title": "Factory Act",
+      "publisher": "EBSCO Research Starters",
+      "author": "n.d.",
+      "date_published": "n.d.",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mal",
+      "url": "https://www.nobelprize.org/prizes/peace/2014/yousafzai/facts/",
+      "title": "Malala Yousafzai – Facts",
+      "publisher": "Nobel Prize Outreach AB",
+      "author": null,
+      "date_published": "2014",
+      "accessed": "2026-10-22",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-cla",
+      "url": "https://docsteach.org/documents/document/photograph-of-the-1st-grade-classroom-at-the-south-pittsburg-colored-school",
+      "title": "Photograph of the 1st Grade Classroom at the South Pittsburg Colored School",
+      "publisher": "DocsTeach (U.S. National Archives)",
+      "author": null,
+      "date_published": "1948-12-15",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Schooling and literacy are not the same, and in many low-income countries children in school still learn little. The pin at Berlin is a stand-in.",
+  "reviewer_note": "The pin marks Berlin, capital of Prussia. The boarding schools for Indigenous children, Horace Mann, Jules Ferry and Fukuzawa are general knowledge. The counterfactual is a judgement.",
   "published_at": "2026-11-09T04:56:46.854Z",
   "changelog": [
     {
@@ -164,42 +312,229 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1763",
-        "action": "marker.pin { at: [52.52437, 13.41053], label: 'Prussia, 1763' }",
-        "caption": "A royal decree orders every child to school from age five to thirteen or fourteen.",
+        "span": "1763-08",
+        "action": "marker.pin { at: [52.5244, 13.4105], label: 'The King’s order' }",
+        "caption": "Frederick the Great orders all village children in Prussia to go to school from the age of five.",
         "source": "src-ghdi-1763",
+        "consequence": true
+      },
+      {
+        "span": "1774",
+        "action": "marker.pin { at: [48.2082, 16.3738], label: 'Vienna' }",
+        "caption": "Austria follows. Children from six to twelve are now to go to school.",
+        "source": "src-soc",
+        "consequence": true
+      },
+      {
+        "span": "1820",
+        "action": "pulse { lat: 35.0, lon: 60.0, radius_km: 3500, label: 'One in ten can read' }",
+        "caption": "In the whole world only about one person in ten can read and write.",
+        "source": "src-owid-literacy",
         "consequence": false
       },
       {
-        "span": "1800",
-        "action": "numbers.counter { value: 12, prefix: about, unit: per cent of the world could read, lat: 45, lon: 15, alt: 1.6 }",
-        "caption": "Around 1800 perhaps one person in eight can read and write.",
-        "source": "src-nber-goldin2003",
-        "consequence": false
+        "span": "1833",
+        "action": "marker.pin { at: [53.48, -2.24], label: 'Two hours a day' }",
+        "caption": "In England factory children must now have two hours of school a day. Many fall asleep over it.",
+        "source": "src-fac",
+        "consequence": true
       },
       {
-        "span": "1850",
-        "action": "region.fill { lat: 40, lon: -85, radius_km: 900, label: 'United States' }",
-        "caption": "By the middle of the 19th century no nation has more of its children in school than the United States.",
-        "source": "src-nber-goldin2003",
-        "consequence": false
+        "span": "1872",
+        "action": "marker.pin { at: [35.68, 139.76], label: 'Tokyo' }",
+        "caption": "Japan announces: no village with an illiterate family, no family with an illiterate person.",
+        "source": "src-pre",
+        "consequence": true
       },
       {
-        "span": "2020",
-        "action": "numbers.counter { value: 80, prefix: more than, unit: per cent can read today, lat: 20, lon: 60, alt: 1.8 }",
-        "caption": "Now more than four people in five can read.",
-        "source": "src-nber-goldin2003",
+        "span": "1873",
+        "action": "chart.bars { labels: ['1873', '1883', '1906'], values: [28, 50, 96], unit: '% of children at school', lat: 36.5, lon: 138 }",
+        "caption": "At first only a few Japanese children come. A generation later nearly all of them do.",
+        "source": "src-mex",
+        "consequence": true
+      },
+      {
+        "span": "1882",
+        "action": "marker.pin { at: [48.8534, 2.3488], label: 'Paris' }",
+        "caption": "After losing a war against Prussia, France makes school free and compulsory for all.",
+        "source": "src-soc",
+        "consequence": true
+      },
+      {
+        "span": "1884",
+        "action": "marker.pin { at: [-34.6037, -58.3816], label: 'Buenos Aires' }",
+        "caption": "Argentina does the same. In Latin America more and more people learn to read.",
+        "source": "src-soc",
+        "consequence": true
+      },
+      {
+        "span": "1948",
+        "action": "marker.pin { at: [35.01, -85.7], label: 'South Pittsburg' }",
+        "caption": "In the southern United States Black children must go to separate, poorer schools. They learn all the same.",
+        "source": "src-cla",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1950",
+        "action": "pulse { lat: 12.0, lon: 45.0, radius_km: 3200, label: 'New states, new schools' }",
+        "caption": "Asia and Africa free themselves from colonial rule. The new states build schools everywhere.",
+        "source": "src-owid-education",
+        "consequence": true
+      },
+      {
+        "span": "2012-10",
+        "action": "marker.pin { at: [34.7725, 72.3608], label: 'Malala Yousafzai' }",
+        "caption": "In Pakistan the Taliban shoot a schoolgirl because she wants girls to learn. She survives and wins the Nobel Peace Prize.",
+        "source": "src-mal",
+        "consequence": true
+      },
+      {
+        "span": "2023",
+        "action": "pulse { lat: 8.0, lon: 18.0, radius_km: 2300, label: 'Not in school' }",
+        "caption": "244 million children and young people do not go to school. A great many of them live in Africa.",
+        "source": "src-owid-education",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A first-grade class in South Pittsburg, Tennessee, 1948",
+      "file_url": "https://docsteach.org/wp-content/uploads/documents/2641483/md_2641483_12907.jpg",
+      "source_url": "https://docsteach.org/documents/document/photograph-of-the-1st-grade-classroom-at-the-south-pittsburg-colored-school",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "U.S. National Archives, 2641483",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "A carpentry class in a New York school, July 1918",
+      "file_url": "https://docsteach.org/wp-content/uploads/documents/103141264534/md_103141264534_246491.jpg",
+      "source_url": "https://www.docsteach.org/documents/document/typical-carpenter-class-east-side-new-york-school",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "U.S. National Archives",
+      "verified": true
+    }
+  ],
+  "card": "School seems as natural as rain. Yet the idea that every child should sit in a classroom for years is hardly older than 250 years. Kings did not introduce it out of kindness alone. They wanted obedient subjects.",
+  "what": "For most of history only a few people learned to read: priests, scribes, merchants and the children of the rich. The others learned from their parents how to plough, weave or cook.\n\nIn 1763 King Frederick the Great of Prussia ordered all children in the countryside to go to school from the age of five. In many villages this stood only on paper at first. But the idea spread. In 1774 Austria followed. In 1872 Japan declared that no family was to have a single member who could not read. In 1882 school became free and compulsory for all in France, in 1884 in Argentina.\n\nAround 1820 about one person in ten in the world could read and write. Today more than four out of five can. Never before have so many people learned so much so quickly.\n\nBut 244 million children and young people still do not go to school. And in many poor countries fewer than one child in five can read a simple text properly at the end of primary school.",
+  "how": "Why did states want everyone to go to school? There were several reasons.\n\nOne was the army. Prussia had noticed in war how few of its officers could read well. France brought in its great school law after it had lost the war against Prussia in 1871.\n\nOne was obedience. The scholar Agustina Paglayan has compared 40 countries. Again and again states built schools after a revolt. Children were to learn early to obey and to love their country. And they were all to speak the same language.\n\nOne was the economy. Factories and offices needed people who could read instructions and do sums.\n\nBut parents and children wanted something too: a better life. They often resisted at first, because children were needed for work. In Japan only 28 percent of the children went to school in 1873. In 1906 it was over 96 percent.\n\nGirls had to wait longer almost everywhere. Today they have caught up in most countries.",
+  "why_it_matters": "Whoever can read can find things out for themselves. Mothers who went to school have healthier children. Workers can organise, voters can check what they are told. Governments built schools to get obedient subjects. Often they got citizens who asked questions.\n\nSchool has also destroyed things. In Canada, Australia and the United States the children of Indigenous peoples were taken away from their families. In the schools they were not allowed to speak their own language. Many small languages have died out that way.\n\nWhat if school had never become compulsory? In some places, such as Scotland and New England, many people could already read before that, because of the Bible. The children of merchants and craftsmen would have gone on learning. But the poorest and above all the girls would have been left out for much longer. Industry would have found fewer trained people, and it would have been far harder for democracy to take root.",
+  "who": [
+    {
+      "name": "Frederick the Great",
+      "role": "ordered schooling for village children in Prussia in 1763",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Horace Mann",
+      "role": "fought for free schools in Massachusetts",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jules Ferry",
+      "role": "made school free and compulsory in France",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Fukuzawa Yukichi",
+      "role": "writer who called on the Japanese to learn",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Malala Yousafzai",
+      "role": "fights for girls’ right to go to school",
+      "type": "person",
+      "record_id": "person-malala-yousafzai"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Japanese government, 1872",
+      "account": "Learning is the key to success in life. Whoever does not send their child to school neglects their duty.",
+      "sources": [
+        "src-pre"
+      ]
+    },
+    {
+      "holder": "Agustina Paglayan, political scientist",
+      "account": "Compulsory school was not born of kindness. States wanted to teach children obedience, above all after revolts.",
+      "sources": [
+        "src-pag"
+      ]
+    },
+    {
+      "holder": "Malala Yousafzai",
+      "account": "Every girl has a right to school. She went on saying so after a Taliban gunman had shot her for it.",
+      "sources": [
+        "src-mal"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "lit",
+      "label": "Share of people who can read and write today",
+      "low": 80,
+      "high": 90,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-owid-literacy",
+      "note": "Around 1820 it was about 10 to 12 percent."
+    },
+    {
+      "field": "out",
+      "label": "Children and young people not in school",
+      "low": 244000000,
+      "high": 244000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2023",
+      "source": "src-owid-education",
+      "note": "Primary and secondary school."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Compulsory education",
+      "language": "en",
+      "period": "Legal term"
+    },
+    {
+      "name": "Schulpflicht",
+      "language": "de",
+      "period": "From the 18th century"
+    }
+  ],
+  "layers": [
+    "civilizations",
+    "people"
+  ]
 }

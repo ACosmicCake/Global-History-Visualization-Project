@@ -1,13 +1,12 @@
 {
   "id": "1800-fossil-fuel-age",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
+  "record_version": 4,
+  "status": "published",
+  "author": "claude-coordinator",
   "kind": "period",
-  "title": "The fossil fuel age",
-  "summary": "Global energy data going back to 1800 show how slowly energy sources change. Energy production, mainly the burning of fossil fuels, accounts for around three-quarters of global greenhouse gas emissions. NOAA says carbon dioxide is rising mostly because of fossil fuels burned for energy, and atmospheric carbon dioxide is now 50 percent higher than before the Industrial Revolution.",
+  "title": "The age of coal, oil and gas",
+  "summary": "For almost all of history people lived on what sun, wind and muscles gave them. Then they began to burn coal, later oil and gas. That made us richer and stronger than ever before. It also changes the climate of the whole earth.",
   "when": {
     "start": {
       "year": 1800
@@ -48,8 +47,10 @@
     },
     "uncertainty_km": 20000,
     "coordinate_sources": [
-      "src-geonames-coalbrookdale"
-    ]
+      "src-geonames-coalbrookdale",
+      "src-une"
+    ],
+    "historical_geography_source": "src-une"
   },
   "regions": [
     "europe",
@@ -66,17 +67,46 @@
     "justification": "The transition from organic energy to fossil fuels unlocked unprecedented mechanical power, reshaping global civilization and altering Earth's atmosphere."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions child labour and deaths.",
   "related": [
     {
-      "id": "1760-industrial-revolution",
-      "type": "related",
-      "because": "Mechanization and steam engine deployment during the Industrial Revolution catalyzed the transition to coal and other fossil fuels."
+      "id": "1850-human-caused-climate-change",
+      "type": "caused",
+      "because": "Burning coal, oil and gas has raised the carbon dioxide in the air by half."
     },
     {
-      "id": "1850-human-caused-climate-change",
-      "type": "related",
-      "because": "Combustion of coal, oil, and gas released ancient carbon that accumulated in the atmosphere and drove global warming."
+      "id": "1760-industrial-revolution",
+      "type": "caused_by",
+      "because": "Steam engines, ironworks and factories made people dig and burn ever more coal."
+    },
+    {
+      "id": "-310my-carboniferous-coal-forests",
+      "type": "caused_by",
+      "because": "The plants of the ancient swamp forests turned into the coal that we burn."
+    },
+    {
+      "id": "1712-newcomen-steam-engine",
+      "type": "related"
+    },
+    {
+      "id": "1859-drake-well-and-the-oil-industry",
+      "type": "related"
+    },
+    {
+      "id": "1938-persian-gulf-oil",
+      "type": "related"
+    },
+    {
+      "id": "1973-oil-embargo",
+      "type": "related"
+    },
+    {
+      "id": "1900-automobile-age",
+      "type": "related"
+    },
+    {
+      "id": "1880-electrification",
+      "type": "related"
     }
   ],
   "sources": [
@@ -126,10 +156,180 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-ff",
+      "url": "https://ourworldindata.org/fossil-fuels",
+      "title": "Fossil fuels",
+      "publisher": "Our World in Data",
+      "author": "Hannah Ritchie and Pablo Rosado",
+      "date_published": "2022-10",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-wef",
+      "url": "https://www.weforum.org/stories/2022/04/visualizing-the-history-of-energy-transitions/",
+      "title": "The 200-year history of mankind’s energy transitions",
+      "publisher": "World Economic Forum",
+      "author": "Govind Bhutada",
+      "date_published": "2022-04",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bmj",
+      "url": "https://bmjgroup.com/air-pollution-from-fossil-fuel-use-accounts-for-over-5-million-extra-deaths-a-year/",
+      "title": "Air pollution from fossil fuel use accounts for over 5 million extra deaths a year",
+      "publisher": "BMJ Group",
+      "author": null,
+      "date_published": "2023-11-30",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bre",
+      "url": "https://docsteach.org/document/view-of-the-ewen-breaker-of-the-pa-coal-co-s-pittston-pa/",
+      "title": "View of the Ewen Breaker of the Pa. Coal Co., South Pittston, Pa.",
+      "publisher": "DocsTeach (U.S. National Archives)",
+      "author": "Lewis Hine",
+      "date_published": "1911-01-10",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-une",
+      "url": "https://whc.unesco.org/en/list/371/",
+      "title": "Ironbridge Gorge (World Heritage List no. 371)",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": "UNESCO",
+      "date_published": "1986",
+      "accessed": "2026-10-21",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "how",
+        "where.lat",
+        "where.lon",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-new",
+      "url": "https://imeche.org/news/news-article/raising-water-by-fire",
+      "title": "Raising water by fire",
+      "publisher": "Institution of Mechanical Engineers",
+      "author": "Laura Gardner",
+      "date_published": "2012-03-06",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dra",
+      "url": "https://www.aoghs.org/petroleum-pioneers/american-oil-history/",
+      "title": "First American Oil Well",
+      "publisher": "American Oil & Gas Historical Society",
+      "author": "B. A. Wells and K. L. Wells",
+      "date_published": "2016-04-14",
+      "accessed": "2026-11-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gul",
+      "url": "https://geoexpro.com/the-great-burgan-field-kuwait/",
+      "title": "The Great Burgan Field, Kuwait",
+      "publisher": "GeoExpro",
+      "author": "Rasoul Sorkhabi",
+      "date_published": "2012-02-15",
+      "accessed": "2026-11-13",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-emb",
+      "url": "https://history.state.gov/milestones/1969-1976/oil-embargo",
+      "title": "Oil Embargo, 1973–1974",
+      "publisher": "Office of the Historian, U.S. Department of State",
+      "author": "Office of the Historian",
+      "date_published": "n.d.",
+      "accessed": "2026-11-13",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iea",
+      "url": "https://www.iea.org/reports/global-ev-outlook-2025/executive-summary",
+      "title": "Global EV Outlook 2025: Executive summary",
+      "publisher": "International Energy Agency",
+      "author": null,
+      "date_published": "2025",
+      "accessed": "2026-12-25",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ipc",
+      "url": "https://www.ipcc.ch/report/ar6/syr/downloads/report/IPCC_AR6_SYR_SPM.pdf",
+      "title": "AR6 Synthesis Report: Summary for Policymakers",
+      "publisher": "Intergovernmental Panel on Climate Change",
+      "author": "IPCC",
+      "date_published": "2023",
+      "accessed": "2026-12-04",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "There is no agreed start date; 1800 is where the energy data begins. The pin at Coalbrookdale in England is a stand-in, not a place the sources name.",
-  "updated": "2026-12-24",
+  "reviewer_note": "The pin marks Coalbrookdale. China used coal and coke for iron much earlier. The deaths of miners, the age of the boys and oil wars are general knowledge. The counterfactual is a judgement.",
+  "updated": "2026-12-25",
   "published_at": "2026-11-04T21:56:57.060Z",
   "changelog": [
     {
@@ -141,41 +341,235 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
+        "span": "1709",
+        "action": "marker.pin { at: [52.638, -2.492], label: 'Coalbrookdale' }",
+        "caption": "Abraham Darby smelts iron with coke instead of charcoal. Iron no longer needs whole forests.",
+        "source": "src-une",
+        "consequence": true
+      },
+      {
+        "span": "1712",
+        "action": "marker.pin { at: [52.515, -2.08], label: 'The steam engine' }",
+        "caption": "Near Dudley a machine pumps water out of a coal mine. It burns coal in order to get more coal.",
+        "source": "src-new",
+        "consequence": true
+      },
+      {
         "span": "1800",
-        "action": "marker.pin { at: [52.63821, -2.49174], label: 'Coalbrookdale' }",
-        "caption": "World energy data begin in 1800. Energy sources change slowly.",
-        "source": "src-owid-energy",
+        "action": "pulse { lat: 53.0, lon: -1.5, radius_km: 320, label: 'Coal country' }",
+        "caption": "Only England burns coal on a large scale. In the whole world it supplies less than two percent of the energy.",
+        "source": "src-wef",
         "consequence": false
+      },
+      {
+        "span": "1859-08",
+        "action": "marker.pin { at: [41.611, -79.658], label: 'Oil!' }",
+        "caption": "In Pennsylvania Edwin Drake strikes oil. A rush for the black liquid begins.",
+        "source": "src-dra",
+        "consequence": true,
+        "media": 1
       },
       {
         "span": "1900",
-        "action": "sites.show { at: [53, -1.5, 51.5, 7.2, 40.4, -80], labels: ['Britain', 'Germany', 'United States'] }",
-        "caption": "Over the next two centuries people burn coal, then oil and gas as well.",
-        "source": "src-owid-energy",
-        "consequence": false
+        "action": "chart.bars { labels: ['1800', '1900'], values: [1.7, 47.2], unit: '% of world energy from coal', lat: 50, lon: 20 }",
+        "caption": "Coal now supplies almost half of the energy in the world. The other half still comes from wood and dung.",
+        "source": "src-wef",
+        "consequence": true
       },
       {
-        "span": "2025",
-        "action": "numbers.counter { value: 75, unit: per cent of greenhouse gases, about, from energy, lat: 30, lon: 0 }",
-        "caption": "Energy, mainly the burning of fossil fuels, causes about three quarters of greenhouse gas emissions.",
-        "source": "src-owid-energy",
-        "consequence": false
+        "span": "1911-01",
+        "action": "marker.pin { at: [41.32, -75.79], label: 'Boys in the dust' }",
+        "caption": "In Pennsylvania boys pick stones out of the coal. The dust is so thick that one can hardly see them.",
+        "source": "src-bre",
+        "consequence": true,
+        "media": 0
       },
       {
-        "span": "2025",
-        "action": "numbers.counter { value: 50, unit: per cent more carbon dioxide than before industry, lat: 19.54, lon: -155.58 }",
-        "caption": "The air now holds 50 per cent more carbon dioxide than before the Industrial Revolution.",
-        "source": "src-noaa-co2",
+        "span": "1938-02",
+        "action": "sites.show { at: [29.10, 47.95, 26.32, 50.13], labels: ['Burgan', 'Dammam'] }",
+        "caption": "On the Persian Gulf drillers find huge oil fields. The desert suddenly becomes the centre of the world.",
+        "source": "src-gul",
+        "consequence": true
+      },
+      {
+        "span": "1973-10",
+        "action": "flow.arcs { from: [24.71, 46.68, 29.37, 47.98], to: [38.90, -77.04], labels: ['Washington'] }",
+        "caption": "Arab states stop delivering oil to the United States. Prices shoot up. Everyone sees how much depends on oil.",
+        "source": "src-emb",
+        "consequence": true
+      },
+      {
+        "span": "2019",
+        "action": "pulse { lat: 30.0, lon: 95.0, radius_km: 2600, label: 'Dirty air' }",
+        "caption": "About five million people a year die early from the dirty air. More than four million of them live in China and India.",
+        "source": "src-bmj",
+        "consequence": true
+      },
+      {
+        "span": "2020",
+        "action": "pulse { lat: 72.0, lon: -40.0, radius_km: 1500, label: 'The ice is melting' }",
+        "caption": "There is half as much carbon dioxide again in the air as before the age of industry. The earth is about 1.1 degrees warmer.",
+        "source": "src-ipc",
+        "consequence": true,
+        "media": 2
+      },
+      {
+        "span": "2024",
+        "action": "pulse { lat: 35.0, lon: 105.0, radius_km: 1500, label: 'After the fire' }",
+        "caption": "In China almost every second new car now runs on electricity. Is the age of coal and oil coming to an end?",
+        "source": "src-iea",
         "consequence": true
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "Boys sorting coal in the Ewen Breaker, South Pittston, Pennsylvania, 10 January 1911",
+      "file_url": "https://docsteach.org/wp-content/uploads/documents/163878458764/primary_11427_20200929163124.jpg",
+      "source_url": "https://docsteach.org/document/view-of-the-ewen-breaker-of-the-pa-coal-co-s-pittston-pa/",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Lewis Hine, U.S. National Archives",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Edwin L. Drake (right) in front of the Drake well, Titusville (retouched photograph, reproduction copyrighted 1890)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/First_Oil_Well.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:First_Oil_Well.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown author; Library of Congress Prints and Photographs Division (cph.3a14109)",
+      "verified": true
+    },
+    {
+      "type": "chart",
+      "title": "The Keeling curve: carbon dioxide measured at Mauna Loa (chart from NOAA data)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Mauna_Loa_Carbon_Dioxide-en.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mauna_Loa_Carbon_Dioxide-en.svg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Sémhur, after Robert A. Rohde (NOAA data)",
+      "verified": true
+    }
+  ],
+  "card": "Coal is the light of a sun that shone 300 million years ago. In two centuries we have burned what took nature an unimaginably long time to make. It has given each of us the strength of many horses, and a warmer world.",
+  "what": "Until the 19th century people lived from living things. Wood gave heat, oxen pulled the plough, wind filled the sails. There was never more energy than fields and forests could supply.\n\nBut deep in the earth lay coal, oil and gas. They come from plants and tiny sea creatures that died many millions of years ago. In them is stored sunlight.\n\nEngland was the first country to use this treasure on a large scale. In 1800 coal supplied less than two percent of the world’s energy. In 1900 it was almost half. The rest still came mostly from wood, straw and dung.\n\nIn the 20th century came oil, then natural gas. Since 1950 our use of all three together has grown about eightfold. Even today around four fifths of the energy comes from them.\n\nNo old source has disappeared so far. The new ones were always added on top. Humanity burns more coal today than in the time of the steam engine.",
+  "how": "Coal had been burned in stoves for a long time. Three steps turned it into a revolution. In 1709 Abraham Darby in Coalbrookdale smelted iron with coke, which is made from coal. In 1712 Thomas Newcomen built a steam engine that pumped the water out of mines. So more coal could be dug, and with it more iron and more engines could be made. One thing drove the other.\n\nIn 1859 Edwin Drake struck oil in Pennsylvania. At first people needed it only for lamps. Then came the car, the ship’s engine and the aeroplane. Oil is liquid, light and full of energy. In 1938 huge fields were found on the Persian Gulf.\n\nGas and coal make electricity in power stations. Oil is also turned into plastic, and gas into fertilizer.\n\nThe work was dangerous. In Pennsylvania boys of ten sat in clouds of dust and picked stones out of the coal. Their overseers hit and kicked them. Thousands of miners died every year in explosions and collapsed tunnels.",
+  "why_it_matters": "Almost everything we call modern hangs on this fire: light at night, warm flats, full shops, flights and hospitals. It also freed people. A machine does work today for which slaves and serfs were once driven.\n\nBut the smoke kills. According to one study about five million people a year die early because of the dirty air from coal, oil and gas. And the carbon dioxide warms the earth. It is now half as much again as before industry began. Wars have been fought over oil, and countries have used it as a weapon.\n\nIn our time wind and sun are becoming cheap. This may be the beginning of the next great change.\n\nWhat if there had been no coal in England? The first steam engines would have made no sense, for they stood at the mines. People would have gone on using water wheels, windmills and wood. Industry would have come more slowly and stayed smaller. Perhaps it would have started later in another country with coal, such as Belgium, Germany or China.",
+  "who": [
+    {
+      "name": "Abraham Darby",
+      "role": "smelted iron with coke in 1709",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Thomas Newcomen",
+      "role": "built the first useful steam engine",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Edwin Drake",
+      "role": "drilled for oil in Pennsylvania",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Miners and breaker boys",
+      "role": "brought the coal to light and sorted it",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Climate scientists of the IPCC",
+      "account": "Humans have clearly warmed the earth, above all by burning coal, oil and gas. Emissions must fall quickly.",
+      "sources": [
+        "src-ipc"
+      ]
+    },
+    {
+      "holder": "Lewis Hine, photographer, 1911",
+      "account": "He showed the boys in the dust of the coal works. He wanted people to see who paid the price.",
+      "sources": [
+        "src-bre"
+      ]
+    },
+    {
+      "holder": "Hannah Ritchie, data scientist",
+      "account": "Fossil fuels brought great progress. But they make people ill and heat the climate, so we have to replace them.",
+      "sources": [
+        "src-ff"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "share",
+      "label": "Share of coal, oil and gas in the world’s energy today",
+      "low": 78,
+      "high": 82,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-ff",
+      "note": "“Around four-fifths”."
+    },
+    {
+      "field": "coal",
+      "label": "Share of coal in 1800",
+      "low": 1.7,
+      "high": 1.7,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "1800",
+      "source": "src-wef",
+      "note": "In 1900 it was 47.2 percent."
+    },
+    {
+      "field": "dead",
+      "label": "Early deaths a year from this air pollution",
+      "low": 5100000,
+      "high": 5100000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "2019",
+      "source": "src-bmj",
+      "note": "Estimate for 2019; other studies give lower or higher numbers."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Fossil energy",
+      "language": "en",
+      "period": "Technical term"
+    }
+  ],
+  "layers": [
+    "climate",
+    "science",
+    "civilizations"
+  ]
 }
