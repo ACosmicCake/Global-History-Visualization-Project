@@ -18,16 +18,26 @@ const plain = s => s
 // Letters and digits only, so that quote marks, dashes, footnote marks and line breaks don't matter.
 const norm = s => plain(s).normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/\[\d+\]/g, ' ').replace(/[^\p{L}\p{N}]+/gu, '');
 
-async function page(url) {
-  const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'text/html,application/pdf,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(60000) });
+// Some sites (PubMed Central among them) answer a browser user agent with a bot check but serve an honest one.
+const UA_HONEST = 'LivingAtlas-claims/1.0 (educational history atlas)';
+const CHALLENGE = /checking your browser|verify you are (a )?human|enable javascript and cookies|captcha|cf-chl|just a moment\.\.\./i;
+async function get(url, ua) {
+  const res = await fetch(url, { headers: { 'User-Agent': ua, Accept: 'text/html,application/pdf,*/*' }, redirect: 'follow', signal: AbortSignal.timeout(60000) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.subarray(0, 4).toString() !== '%PDF' && CHALLENGE.test(buf.toString('utf8').slice(0, 20000))) throw new Error('bot check page');
+  return buf;
+}
+// pdftotext comes with Git for Windows; outside Git Bash it may not be on PATH.
+const PDFTOTEXT = [process.env.PDFTOTEXT, 'C:/Program Files/Git/mingw64/bin/pdftotext.exe'].find(p => p && fs.existsSync(p)) || 'pdftotext';
+async function page(url) {
+  const buf = await get(url, UA).catch(() => get(url, UA_HONEST));
   if (buf.subarray(0, 4).toString() !== '%PDF') {
     return norm(buf.toString('utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<sup[\s\S]*?<\/sup>/gi, ' ').replace(/<[^>]+>/g, ' '));
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-claims-'));
   fs.writeFileSync(path.join(dir, 'f.pdf'), buf);
-  execFileSync('pdftotext', [path.join(dir, 'f.pdf'), path.join(dir, 'f.txt')]);
+  execFileSync(PDFTOTEXT, [path.join(dir, 'f.pdf'), path.join(dir, 'f.txt')]);
   return norm(fs.readFileSync(path.join(dir, 'f.txt'), 'utf8'));
 }
 
