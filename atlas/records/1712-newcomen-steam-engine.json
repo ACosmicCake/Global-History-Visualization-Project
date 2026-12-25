@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1712-newcomen-steam-engine",
   "kind": "event",
-  "title": "Newcomen's atmospheric steam engine (and Watt's separate condenser)",
-  "summary": "In 1712 Thomas Newcomen, an ironmonger from Dartmouth, erected a steam-powered pumping engine near Dudley Castle in the Midlands to drain coal mines. In 1769 James Watt patented a version with a separate condenser, which greatly improved efficiency over Newcomen's design.",
+  "title": "The Newcomen steam engine",
+  "summary": "In 1712 Thomas Newcomen set up an engine near Dudley Castle that pumped water out of a coal mine. It was the first steam engine that did useful work day after day. For the first time people could turn fire into motion.",
   "when": {
     "start": {
       "year": 1712
@@ -52,8 +51,10 @@
     },
     "uncertainty_km": 2,
     "coordinate_sources": [
-      "src-wd"
-    ]
+      "src-wd",
+      "src-geod"
+    ],
+    "historical_geography_source": "src-ime"
   },
   "regions": [
     "europe"
@@ -68,7 +69,30 @@
   },
   "confidence": "established",
   "audience_note": null,
-  "related": [],
+  "related": [
+    {
+      "id": "person-james-watt",
+      "type": "caused",
+      "because": "Repairing a model of this engine set Watt on the way to his separate condenser."
+    },
+    {
+      "id": "1760-industrial-revolution",
+      "type": "caused",
+      "because": "Pumped mines gave the coal that later fed Britain’s ironworks and factories."
+    },
+    {
+      "id": "1800-fossil-fuel-age",
+      "type": "related"
+    },
+    {
+      "id": "1825-railway-age",
+      "type": "related"
+    },
+    {
+      "id": "-310my-carboniferous-coal-forests",
+      "type": "related"
+    }
+  ],
   "sources": [
     {
       "id": "src-sciencemuseum",
@@ -115,11 +139,106 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-ime",
+      "url": "https://imeche.org/news/news-article/raising-water-by-fire",
+      "title": "Raising water by fire",
+      "publisher": "Institution of Mechanical Engineers",
+      "author": "Laura Gardner",
+      "date_published": "2012-03-06",
+      "accessed": "2026-12-25",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ebs",
+      "url": "https://ebsco.com/research-starters/biography/thomas-newcomen",
+      "title": "Thomas Newcomen",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-lin",
+      "url": "https://lindahall.org/thomas-newcomen",
+      "title": "Thomas Newcomen",
+      "publisher": "Linda Hall Library",
+      "author": "William B. Ashworth, Jr.",
+      "date_published": "2021-08-05",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wst",
+      "url": "https://www.worldhistory.org/article/2166/the-steam-engine-in-the-british-industrial-revolut",
+      "title": "The Steam Engine in the British Industrial Revolution",
+      "publisher": "World History Encyclopedia",
+      "author": "Mark Cartwright",
+      "date_published": "2023-02-08",
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-dnb",
+      "url": "https://mathshistory.st-andrews.ac.uk/DNB/Watt.html",
+      "title": "Watt, James (1736–1819)",
+      "publisher": "Oxford Dictionary of National Biography, via MacTutor",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geod",
+      "url": "https://www.geodatos.net/en/coordinates/united-kingdom/dudley",
+      "title": "Dudley coordinates",
+      "publisher": "Geodatos",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Pin is Dudley Castle as a proxy; the engine stood near it, exact site not given in sources I read. Wikidata coordinates converted from DMS.",
-  "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-12-24",
+  "reviewer_note": "The end year 1769 marks Watt’s patent. The first engine stood at Tipton, close to Dudley Castle; the pin is at the castle. An engine may have run in Cornwall before 1712, but there is no firm evidence. Newcomen’s birth year is given as 1663 or 1664. Counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-10-23T05:53:41.715Z",
   "changelog": [
     {
@@ -131,41 +250,225 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
+        "span": "1698",
+        "action": "marker.pin { at: [51.51, -0.12], label: 'Savery’s patent' }",
+        "caption": "Thomas Savery patents a steam pump. It is too weak for deep mines.",
+        "source": "src-wst",
+        "consequence": false
+      },
+      {
         "span": "1700",
-        "action": "marker.pin { at: [50.35, -3.58], label: 'Dartmouth' }",
-        "caption": "Thomas Newcomen is an ironmonger in Dartmouth.",
+        "action": "pulse { lat: 50.25, lon: -5.2, radius_km: 80, label: 'Water in the mines' }",
+        "caption": "The mines go deeper, and water runs in. Pumps driven by horses can no longer keep up.",
         "source": "src-sciencemuseum",
+        "consequence": false
+      },
+      {
+        "span": "1705",
+        "action": "marker.pin { at: [50.351, -3.579], label: 'Dartmouth' }",
+        "caption": "In the port of Dartmouth the iron merchant Newcomen and the plumber Calley test one small model after another.",
+        "source": "src-ebs",
         "consequence": false
       },
       {
         "span": "1712",
-        "action": "marker.pin { at: [52.5146, -2.07963], label: 'Near Dudley Castle' }",
-        "caption": "In 1712 he puts up a steam engine near Dudley Castle. It pumps water out of coal mines.",
-        "source": "src-sciencemuseum",
-        "consequence": false
+        "action": "marker.pin { at: [52.5146, -2.0796], label: 'The first engine' }",
+        "caption": "Near Dudley Castle the great beam rocks for the first time. Twelve times a minute it lifts water from the mine.",
+        "source": "src-lin",
+        "consequence": true,
+        "media": 0
       },
       {
-        "span": "1769",
-        "action": "marker.pin { at: [55.86, -4.25], label: 'James Watt' }",
-        "caption": "James Watt patents a version with a separate condenser.",
-        "source": "src-worldhistory",
-        "consequence": false
-      },
-      {
-        "span": "1769",
-        "action": "pulse { lat: 53, lon: -2, radius_km: 500, label: 'Far less waste' }",
-        "caption": "It is far more efficient than the engine that Newcomen designed.",
-        "source": "src-worldhistory",
+        "span": "1716",
+        "action": "sites.show { at: [52.8, -2.1, 52.3, -1.6, 50.25, -5.2, 53.2, -3.15], labels: ['Stafford', 'Warwick', 'Cornwall', 'Flint'] }",
+        "caption": "A newspaper names four regions where such engines are already at work.",
+        "source": "src-ebs",
         "consequence": true
+      },
+      {
+        "span": "1722",
+        "action": "flow.arcs { from: [52.51, -2.08], to: [48.43, 18.64], labels: ['Königsberg'] }",
+        "caption": "One of the first engines abroad is built at a mine in Upper Hungary, in today’s Slovakia.",
+        "source": "src-ebs",
+        "consequence": true
+      },
+      {
+        "span": "1726",
+        "action": "marker.pin { at: [48.857, 2.28], label: 'Passy' }",
+        "caption": "Near Paris an engine draws water from the Seine.",
+        "source": "src-ebs",
+        "consequence": false
+      },
+      {
+        "span": "1729-08",
+        "action": "marker.pin { at: [51.5237, -0.0888], label: 'Bunhill Fields' }",
+        "caption": "Newcomen dies in London. Nobody knows exactly where in the cemetery his grave is.",
+        "source": "src-ebs",
+        "consequence": false
+      },
+      {
+        "span": "1733",
+        "action": "pulse { lat: 54.0, lon: -2.0, radius_km: 420, label: 'At least 110 engines' }",
+        "caption": "The old patent runs out. Now anyone may build such engines.",
+        "source": "src-ebs",
+        "consequence": true
+      },
+      {
+        "span": "1764",
+        "action": "flow.arcs { from: [52.51, -2.08], to: [55.87, -4.29], labels: ['Watt’s workbench'] }",
+        "caption": "In Glasgow James Watt repairs a model. He sees how much steam it wastes, and he has a better idea.",
+        "source": "src-dnb",
+        "consequence": true
+      },
+      {
+        "span": "1800",
+        "action": "chart.bars { labels: ['By 1733', 'By 1800'], values: [110, 1454], unit: 'engines', lat: 53.5, lon: -2.0 }",
+        "caption": "Before 1800 more than 1,400 Newcomen engines have been built in England.",
+        "source": "src-ebs",
+        "consequence": true
+      },
+      {
+        "span": "1835",
+        "action": "pulse { lat: 53.6, lon: -2.2, radius_km: 110, label: 'Steam everywhere' }",
+        "caption": "The offspring of his engine drive three out of four British cotton mills.",
+        "source": "src-wst",
+        "consequence": true
+      },
+      {
+        "span": "1986",
+        "action": "marker.pin { at: [52.519, -2.076], label: 'It rocks again' }",
+        "caption": "In a museum near Dudley a copy of the engine is built. It really works.",
+        "source": "src-ime",
+        "consequence": false
       }
     ]
-  }
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A Newcomen steam engine, engraving, 1747",
+      "file_url": "https://iiif.wellcomecollection.org/image/V0024483ER/full/800%2C/0/default.jpg",
+      "source_url": "https://content.www.wellcomecollection.org/works/gwv62367",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "An iron merchant from a small port in Devon solved a problem that learned men had struggled with. His engine was as tall as a house. It wheezed, it swallowed mountains of coal, and it kept the mines dry.",
+  "what": "Britain needed more and more coal. But the deeper people dug, the more water ran into the mines. Horses at the pumps could no longer keep up with it.\n\nIn 1698 Thomas Savery had a pump patented that worked with steam. It could lift water only about eight or nine metres. That was far too little for a deep mine.\n\nThomas Newcomen sold iron goods in the port of Dartmouth and knew the mines from his customers. With the plumber John Calley he worked on small models for more than ten years. In 1712 their first engine that we know for certain stood at Tipton, near Dudley Castle in the English Midlands.\n\nIt moved up and down twelve times a minute and lifted more than 500 litres of water each minute. Because Savery’s patent covered a great deal, Newcomen had to come to an agreement with him.\n\nBy 1733 at least 110 of his engines were at work. Newcomen had died in London in 1729. He had hardly grown rich from them.",
+  "how": "A long wooden beam rocks on a high wall like a seesaw. On one end hang the pump rods, which go down into the mine. On the other end hangs a piston in a wide upright cylinder.\n\nFirst, steam from a boiler flows into the cylinder under the piston. The heavy pump rods pull the other end of the beam down, and the piston rises. Then a jet of cold water is sprayed into the steam. The steam turns back into a few drops of water, and an almost empty space is left. Now the air outside presses the piston down with great force. The beam tips, and the pump lifts the water.\n\nSo it is not the steam that does the work but the weight of the air. That is why it is also called an atmospheric engine.\n\nIt is said that the jet of cold water was found by accident, when water leaked into the cylinder. The great weakness was the fuel. The whole cylinder was cooled and heated again with every stroke. At a coal mine that hardly mattered.",
+  "why_it_matters": "Until then people had only muscles, wind and flowing water to drive machines. Newcomen’s engine drew its strength from coal, that is, from sunlight that plants had stored hundreds of millions of years before. It could work day and night and in any weather.\n\nWith it the mines went deeper and brought up more coal. More coal made more iron, and more iron made more machines. In 1764 James Watt repaired a model of this engine and began to think about how to improve it.\n\nBefore 1800 over 1,400 engines of this kind were built in England. Many went on working at mines long after Watt’s better engine had appeared, because they were simple and cheap.\n\nWhat if Newcomen had given up? The need was great, and others such as Savery and Denis Papin were at work on steam too. Someone would probably have managed it, perhaps decades later. But then Watt would have had no engine to improve, and the age of factories might have begun quite differently.",
+  "who": [
+    {
+      "name": "Thomas Newcomen",
+      "role": "iron merchant from Dartmouth who built the engine",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "John Calley",
+      "role": "plumber and glazier, his partner",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Thomas Savery",
+      "role": "held the patent on raising water by fire",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Denis Papin",
+      "role": "showed a model with piston and steam before him",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "James Watt",
+      "role": "later made the engine far more economical",
+      "type": "person",
+      "record_id": "person-james-watt"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Mårten Triewald, Swedish visitor",
+      "account": "He thought that the lucky accident with the cold water was the work of God: “a special ordering of Providence.”",
+      "sources": [
+        "src-ebs"
+      ]
+    },
+    {
+      "holder": "John Robison, 1797",
+      "account": "He claimed that the scholar Robert Hooke had put Newcomen on the track. Later research found no proof of it.",
+      "sources": [
+        "src-ime"
+      ]
+    },
+    {
+      "holder": "Linda Hall Library",
+      "account": "As a Baptist Newcomen could not go to a university. He came to his engine as a craftsman.",
+      "sources": [
+        "src-lin"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "built",
+      "label": "Engines built by 1733",
+      "low": 110,
+      "high": 120,
+      "unit": "engines",
+      "estimate": true,
+      "as_of": "1733",
+      "source": "src-ebs",
+      "note": "“At least 110”; the Linda Hall Library speaks of over 120 within twenty years."
+    },
+    {
+      "field": "eng",
+      "label": "Such engines built in England before 1800",
+      "low": 1400,
+      "high": 1454,
+      "unit": "engines",
+      "estimate": true,
+      "as_of": "1800",
+      "source": "src-ebs",
+      "note": "“At least 1,454”; the Linda Hall Library gives over 1,400."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Atmospheric engine",
+      "language": "en",
+      "period": "Technical name"
+    },
+    {
+      "name": "Fire engine",
+      "language": "en",
+      "period": "18th-century name"
+    }
+  ],
+  "layers": [
+    "technology"
+  ]
 }
