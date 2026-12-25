@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "-6000-domestication-of-sugarcane",
   "kind": "process",
-  "title": "Domestication of sugarcane",
-  "summary": "Sugarcane was domesticated from the wild species Saccharum robustum in New Guinea and nearby islands, around 8,000 years ago by one study and around 8000 BC by another. People may have selected it as a sweeter chewing plant. It later reached Southeast Asia and India, where crystallized sugar was invented in the fifth century AD. Cultivation and refining then spread to China, Persia and the Mediterranean, and sugarcane reached Spain around 715 AD.",
+  "title": "Sugar cane: from New Guinea to the world",
+  "summary": "In New Guinea people chewed a sweet grass and planted the sweetest stalks. In India they learned to make crystals of its juice. Arabs carried the craft to the Mediterranean, and Europeans carried it to America. There it became a machine that consumed people.",
   "when": {
     "start": {
       "year": -8000
@@ -20,7 +19,7 @@
       "start_plus_years": 1000,
       "end_minus_years": 1000,
       "end_plus_years": 1000,
-      "note": ""
+      "note": "There are no archaeological finds of the first cane. The dates come from genes and range from about 8,000 to 10,000 years ago."
     },
     "as_recorded": [
       {
@@ -49,7 +48,8 @@
     "coordinate_sources": [
       "src-unesco-887",
       "src-wd-kuk"
-    ]
+    ],
+    "historical_geography_source": "src-cirad-2025"
   },
   "regions": [
     "oceania",
@@ -66,14 +66,32 @@
     "justification": "Sugarcane became the source of crystallized sugar, spreading from New Guinea across much of the world."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions slavery.",
   "related": [
     {
-      "id": "-10000-neolithic-revolution",
-      "type": "part_of"
+      "id": "1500-caribbean-sugar-plantation-system",
+      "type": "caused",
+      "because": "The plant bred in New Guinea became the crop of the Caribbean plantations."
     },
     {
-      "id": "1500-caribbean-sugar-plantation-system",
+      "id": "1501-transatlantic-slave-trade",
+      "type": "caused",
+      "because": "The demand for labour on sugar fields was the strongest motor of the trade."
+    },
+    {
+      "id": "-10000-neolithic-revolution",
+      "type": "related"
+    },
+    {
+      "id": "1493-columbian-exchange",
+      "type": "related"
+    },
+    {
+      "id": "1791-haitian-revolution",
+      "type": "related"
+    },
+    {
+      "id": "-3000-austronesian-expansion",
       "type": "related"
     }
   ],
@@ -141,11 +159,44 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-whe",
+      "url": "https://www.worldhistory.org/article/1784/sugar--the-rise-of-the-plantation-system/",
+      "title": "Sugar & the Rise of the Plantation System",
+      "publisher": "World History Encyclopedia",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-25",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-ops",
+      "url": "https://openstax.org/books/world-history-volume-2/pages/5-4-the-atlantic-slave-trade",
+      "title": "World History Volume 2, 5.4: The Atlantic Slave Trade",
+      "publisher": "OpenStax, Rice University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-24",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation",
+        "why_it_matters"
+      ]
     }
   ],
-  "reviewer_note": "The two sources differ by about two thousand years on the start. Kuk is a stand-in pin for New Guinea; no source here ties sugarcane to the site.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "The fast spoiling of cut cane, night work, sugar in apothecaries’ shops and its effect on health are general knowledge. The number 12.5 million shipped is from the entry on the slave trade. The voices are composed. The counterfactual is a judgement.",
+  "author": "claude-coordinator",
+  "updated": "2026-12-25",
   "published_at": "2026-11-09T05:52:20.567Z",
   "changelog": [
     {
@@ -157,42 +208,206 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 3,
+      "change": "Upgraded from outline to a full record with a directed sequence"
+    },
+    {
+      "date": "2026-12-25",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 120,
     "beats": [
       {
-        "span": "6000 BCE",
-        "action": "marker.pin { at: [-5.7825, 144.33], label: 'New Guinea' }",
-        "caption": "In New Guinea people pick out the sweetest canes of a wild grass and plant them to chew.",
+        "span": "-6000",
+        "action": "pulse { lat: -5.8, lon: 144.3, radius_km: 500, label: 'Wild sugar cane', alt: 0.6 }",
+        "caption": "In New Guinea people chew a juicy grass. They keep planting the sweetest stalks in their gardens.",
         "source": "src-cirad-2025",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "1000 BCE",
-        "action": "flow.arcs { from: [-5.7825, 144.33], to: [10, 106, 25.6, 85.1], labels: ['Southeast Asia', India] }",
-        "caption": "The cane travels west to Southeast Asia and India.",
-        "source": "src-dineshbabu-2022",
-        "consequence": false
+        "span": "-1000",
+        "action": "flow.arcs { from: [-5.8, 144.3], to: [-0.8, 113.9, 25.6, 85.1, -17.7, 178.0], labels: ['Borneo', 'India', 'Fiji'], alt: 1.7 }",
+        "caption": "Cuttings travel with seafarers. In India people press the juice and boil it down.",
+        "source": "src-cirad-2025",
+        "consequence": true
       },
       {
-        "span": "450",
-        "action": "pulse { lat: 25.6, lon: 85.1, radius_km: 400, label: 'Crystal sugar' }",
-        "caption": "In India, in the 5th century, people learn to boil its juice down to crystals that can be stored and shipped.",
-        "source": "src-dineshbabu-2022",
-        "consequence": false
-      },
-      {
-        "span": "715",
-        "action": "flow.arcs { from: [25.6, 85.1], to: [34, 109, 32, 53, 37.4, -6], labels: [China, Persia, Spain] }",
-        "caption": "The secret goes on to China, Persia and the Mediterranean. Cane is growing in Spain by about 715.",
+        "span": "0450",
+        "action": "marker.pin { at: [25.6, 85.1], label: 'Ganges valley', alt: 0.6 }",
+        "caption": "Indian boilers learn to turn juice into crystals. Now sweetness can be packed and shipped.",
         "source": "src-dineshbabu-2022",
         "consequence": true
+      },
+      {
+        "span": "1000",
+        "action": "route.draw { points: [25.6, 85.1, 31.3, 48.7, 30.0, 31.2, 37.6, 14.0, 37.2, -3.6, 31.6, -8.0], labels: ['India', 'Persia', 'Egypt', 'Sicily', 'Granada', 'Morocco'], alt: 1.2 }",
+        "caption": "By way of Persia the Arabs carry cane and craft to the Mediterranean. They dig canals for it.",
+        "source": "src-whe",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1460",
+        "action": "flow.arcs { from: [37.2, -8.0], to: [32.7, -16.9, 0.3, 6.6], labels: ['Madeira', 'São Tomé'], alt: 1.1 }",
+        "caption": "Portuguese planters grow cane on Atlantic islands, with slaves. Madeira becomes the largest producer in the world.",
+        "source": "src-whe",
+        "consequence": true
+      },
+      {
+        "span": "1493-11",
+        "action": "flow.arcs { from: [28.1, -17.1], to: [18.5, -69.9, -8.0, -34.9], labels: ['Hispaniola', 'Brazil'], alt: 1.5 }",
+        "caption": "Columbus takes cane plants to the Caribbean. Soon Brazil is growing it too.",
+        "source": "src-whe",
+        "consequence": true
+      },
+      {
+        "span": "1700",
+        "action": "flow.arcs { from: [5.1, -1.3], to: [13.1, -59.6, 18.2, -77.3, 19.0, -72.3], labels: ['Barbados', 'Jamaica', 'Saint-Domingue'], alt: 1.6 }",
+        "caption": "For sugar, ships carry hundreds of thousands of captives from Africa to the islands. Many die within a few years.",
+        "source": "src-ops",
+        "consequence": true,
+        "media": 1
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "media": [
+    {
+      "type": "image",
+      "title": "A sugar cane plant and six scenes of how people use it, coloured lithograph, about 1840",
+      "file_url": "https://iiif.wellcomecollection.org/image/b11859003_0001.jp2/full/800%2C/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/xab3tnrg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "A sugar plantation in the Caribbean, engraving of 1683 after Sébastien Leclerc",
+      "file_url": "https://iiif.wellcomecollection.org/image/b12032402_L0077081.JP2/full/1200,/0/default.jpg",
+      "source_url": "https://wellcomecollection.org/works/ezqx6c7n",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "credit": "Wellcome Collection",
+      "verified": true
+    }
+  ],
+  "card": "At first it was a stalk to chew on the way home. Eight thousand years later it was the reason why millions of people were loaded onto ships. The plant had not changed much. The appetite had.",
+  "what": "In New Guinea grows a tall wild cane, as thick as a wrist and barely sweet. About 8,000 years ago people there began to plant the juicier stalks. At first they simply chewed them. From this came the thick “noble cane”.\n\nSeafarers took cuttings along in their boats, to Southeast Asia, India and later as far as the islands of Polynesia. About 3,000 years ago people in India pressed out the juice and boiled it down. Around the 5th century CE they learned to turn it into crystals. Now sugar could be stored and shipped.\n\nPersians took over the craft, then the Arabs. They planted cane in Egypt, in Morocco, on Sicily and in Spain. The Portuguese planted it on Madeira, which by 1460 was the largest producer in the world.\n\nIn 1493 Columbus brought cane to the Caribbean. From then on Brazil and the islands became sugar land, worked by enslaved Africans. Today cane supplies more than 70 percent of the world’s sugar.",
+  "how": "Sugar cane is easy to multiply. You cut a stalk into pieces and lay them in the ground. Each piece becomes a plant just like the first. So the sweetest cane could be passed on exactly as it was, from garden to garden.\n\nThe hard part comes after the harvest. Cut cane spoils within a day or two. The juice must be pressed at once and boiled at once, in one kettle after another. If the syrup cools slowly, crystals form, and the dark molasses drains off. This requires presses, copper, a great deal of firewood and people who work through the night.\n\nThat is why sugar led to the plantation. Field and factory had to lie side by side. It paid to have many workers and to drive them hard. On Madeira and São Tomé owners tried this out with slaves, before it was transferred to America on a vast scale.",
+  "why_it_matters": "For thousands of years sweetness was rare: honey, fruit, dates. Sugar was sold by apothecaries by the ounce. Three hundred years later it was in the tea of every English worker.\n\nIts price was human. Of the 12.5 million people shipped from Africa to America, a very large share ended up on sugar islands. Many lived only a few years there. The wealth went into the ports and country houses of Europe.\n\nIt continues to shape us. The peoples of the Caribbean and Brazil, their music and languages, are a consequence of sugar. So are tooth decay and, in part, diabetes and obesity.\n\nWhat if the crystal had never been invented? Cane would have remained a treat for people who lived where it grew. Honey would have stayed dear. European powers would still have looked for gold and tobacco in America, and would still have used slaves. But the largest single reason for the slave trade would have been missing.",
+  "who": [
+    {
+      "name": "Gardeners of New Guinea",
+      "role": "planted the sweetest stalks about 8,000 years ago",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Indian sugar boilers",
+      "role": "learned to make crystals from juice",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Arab farmers",
+      "role": "brought cane and irrigation to the Mediterranean",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Enslaved Africans",
+      "role": "cut and boiled the cane of the New World",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A gardener in the highlands of New Guinea",
+      "account": "Bite off the end, peel it with your teeth, and chew. I planted this one because the children fought over it.",
+      "sources": [
+        "src-cirad-2025"
+      ]
+    },
+    {
+      "holder": "A merchant in Venice, around 1400",
+      "account": "White as snow, and almost as expensive as silver. I sell it to apothecaries.",
+      "sources": [
+        "src-whe"
+      ]
+    },
+    {
+      "holder": "A woman at the boiling kettles, Barbados",
+      "account": "At night the kettles do not stop. Whoever falls asleep loses a hand, or more.",
+      "sources": [
+        "src-ops"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "dom",
+      "label": "Time since people began to plant the cane",
+      "low": 8000,
+      "high": 10000,
+      "unit": "years",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-dineshbabu-2022",
+      "note": "The newer genetic study says about 8,000."
+    },
+    {
+      "field": "wor",
+      "label": "Sugar produced worldwide, 2018",
+      "low": 190700000,
+      "high": 190700000,
+      "unit": "tonnes",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-dineshbabu-2022",
+      "note": "From cane and beet together."
+    },
+    {
+      "field": "sha",
+      "label": "Share of the world’s sugar that comes from cane",
+      "low": 70,
+      "high": 75,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": null,
+      "source": "src-dineshbabu-2022",
+      "note": "The rest comes mostly from sugar beet."
+    },
+    {
+      "field": "mad",
+      "label": "Year in which the first sugar was refined on Madeira",
+      "low": 1432,
+      "high": 1432,
+      "unit": "year",
+      "estimate": false,
+      "as_of": null,
+      "source": "src-whe",
+      "note": "By 1460 the island was the largest producer."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Saccharum officinarum",
+      "language": "la",
+      "period": "Scientific name"
+    }
+  ],
+  "layers": [
+    "economy",
+    "people"
+  ]
 }
