@@ -73,6 +73,9 @@ export function crowdOf(a, b) {
 // a dot's size in pixels: finer the more of them crowd a globe of this radius on the screen, so the busiest lands do not fill in solid
 export const crowdPx = (dots, radius) => 3 * Math.min(1.25, Math.max(0.4, ((2500 * (radius / 450) ** 2) / Math.max(1, dots)) ** 0.25));
 
+// and how firmly it is drawn: where the dots are at their finest and still touch, they let the land show through
+export const crowdDim = (dots, radius) => Math.min(1, Math.max(0.5, 1.6 * ((2500 * (radius / 450) ** 2) / Math.max(1, dots)) ** 0.25));
+
 // a city's ring in pixels across: ten times the people make it about twice as wide
 export const cityPx = n => Math.min(13, Math.max(2.5, 7 * (n / 1e6) ** 0.3));
 // how many cities show from a height: the largest from afar, and more as the camera comes in

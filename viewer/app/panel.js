@@ -225,9 +225,10 @@ function actions(r) {
     ${seq ? `<button id="play-seq">${icon('play')}<b>${steps ? 'Play the story' : deepTime?.scenes[r.id] ? 'Play the animation' : 'Play the route'}</b>${steps ? `<span>${steps} steps</span>` : ''}</button>` : ''}
     ${hasCauses(r) ? chainButton(-1, HAPPENS.has(r.kind) ? 'Why did it happen?' : 'What led to it?', r.id) : ''}${hasEffects(r) ? chainButton(1, 'What did it lead to?', r.id) : ''}
     <button id="p-mine" class="p-act" aria-pressed="${saved}" title="Save it to your own list, to play or share">${icon(saved ? 'saved' : 'save')}<span>${saved ? 'Saved' : 'Save'}</span></button>
-    <div class="p-more-wrap"><button id="p-more" class="p-act p-more" aria-label="More: copy link, Wikipedia, report a problem" aria-expanded="false" aria-controls="p-menu">${icon('more')}</button>
+    <div class="p-more-wrap"><button id="p-more" class="p-act p-more" aria-label="More: copy link or citation, Wikipedia, report a problem" aria-expanded="false" aria-controls="p-menu">${icon('more')}</button>
       <div id="p-menu" class="p-menu glass" hidden>
         <button id="p-share">Copy link</button>
+        <button id="p-cite">Copy citation</button>
         ${wiki ? `<a href="${esc(wiki)}" target="_blank" rel="noopener noreferrer">Wikipedia ↗<small>Further reading, not a source</small></a>` : ''}
         <a href="${esc(reportLink(r))}" target="_blank" rel="noopener noreferrer">Report a problem ↗</a>
       </div></div>
@@ -252,6 +253,8 @@ function wireActions(panel, r) {
     menu = panel.querySelector('#p-menu'),
     setMenu = open => {
       show(menu, open);
+      menu.classList.remove('left');
+      if (open) menu.classList.toggle('left', menu.getBoundingClientRect().right > panel.getBoundingClientRect().right - 8); // no room on the right: it opens the other way
       more.setAttribute('aria-expanded', open);
       if (open) menu.querySelector('button, a').focus({ preventScroll: true });
     };
@@ -266,6 +269,7 @@ function wireActions(panel, r) {
     if (!menu.hidden && !e.target.closest('.p-more-wrap')) setMenu(false);
   });
   panel.querySelector('#p-share').onclick = shareRecord;
+  panel.querySelector('#p-cite').onclick = e => copyFrom(e.currentTarget, citation(r));
 }
 // the biggest entries at the same place from any time, and a way to all of them
 const placeKm = r => Math.min(600, Math.max(150, (r.where.uncertainty_km || 0) * 2));
@@ -366,10 +370,27 @@ export function uncertaintyLine(r) {
   if (yrs >= 1) bits.push(`dates within about ${fmtSpan(yrs)}`);
   return bits.length ? `<small>${esc(bits.join(' · '))}</small>` : '';
 }
+// the plain page carries a preview for chat apps and search engines, and links on to the globe
+const pageOf = r => (LIVE ? location.href : new URL(`r/${r.id}.html`, location.href.split('#')[0]).href);
+// a reference to the entry for a paper or a handout. It names no author, because the entries are written by AI models
+export const citation = (r, url = pageOf(r), on = new Date()) =>
+  `“${r.title}.” Living Atlas, version ${r.record_version}, updated ${String(r.updated).slice(0, 10)}. ${url}. Accessed ${on.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
+// copy a text, and say so on the button pressed
+async function copyFrom(b, text) {
+  const was = (b.dataset.name ||= b.textContent);
+  try {
+    await navigator.clipboard.writeText(text);
+    b.textContent = 'Copied';
+  } catch {
+    prompt('Copy this', text);
+  }
+  setTimeout(() => {
+    if (b.isConnected) b.textContent = was;
+  }, 1600);
+}
 export async function shareRecord(e) {
-  // the plain page carries a preview for chat apps and search engines, and links on to the globe
   const r = state.openRec,
-    url = LIVE ? location.href : new URL(`r/${r.id}.html`, location.href.split('#')[0]).href,
+    url = pageOf(r),
     b = e.currentTarget;
   if (navigator.share && matchMedia('(pointer: coarse)').matches) {
     try {
@@ -377,15 +398,7 @@ export async function shareRecord(e) {
     } catch {}
     return;
   }
-  try {
-    await navigator.clipboard.writeText(url);
-    b.textContent = 'Link copied';
-  } catch {
-    prompt('Copy this link', url);
-  }
-  setTimeout(() => {
-    if (b.isConnected) b.textContent = 'Copy link';
-  }, 1600);
+  copyFrom(b, url);
 }
 // Cause and effect drawn on the globe (spec 11.8): an arc from each cause to its effect, for the open record's causal links
 export function causalArcs(r) {

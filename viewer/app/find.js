@@ -16,9 +16,29 @@ export function parseDate(q) {
   if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ga|billion(?: years(?: ago)?)?)$/))) return -m[1] * 1e9;
   if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ma|mya|million(?: years(?: ago)?)?)$/))) return -m[1] * 1e6;
   if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(ka|thousand(?: years(?: ago)?)?)$/))) return (m[1] < 100 ? 2000 : 0) - m[1] * 1e3; // 23 ka is 21,000 BCE
-  if ((m = q.match(/^(\d{1,5})\s*(bce|bc)$/))) return 1 - +m[1];
+  if ((m = q.match(/^(\d{1,7})\s*(bce|bc)$/))) return 1 - +m[1];
   if ((m = q.match(/^(?:(?:ad|ce)\s*)?(\d{1,4})(?:\s*(?:ad|ce))?$/))) return +m[1] <= NOW ? +m[1] : null;
   return null;
+}
+
+// What a person may type to go to a date: all of the above, and "18th century", "5th century BCE", "1960s", "2,500 years
+// ago", "c. 1500" or "today", as well as every date the way the strip writes it
+export function parseWhen(raw) {
+  const q = fold(raw)
+    .replace(/,/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^(?:c\.|ca\.?|circa|about|around|~|the|in)\s*(?=\d)/, '');
+  let m;
+  if (/^(today|now|present)$/.test(q)) return NOW;
+  if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(?:years? ago|ya|bp)$/))) return +m[1] < 1e5 ? NOW - m[1] : -m[1]; // older dates are too rough for the 2,000 years since to matter
+  if ((m = q.match(/^(\d+(?:\.\d+)?)\s*(kya|bya)$/))) return parseDate(`${m[1]} ${m[2] === 'kya' ? 'ka' : 'ga'}`);
+  if ((m = q.match(/^(\d{1,3})(?:st|nd|rd|th) (?:century|c\.?)(?: (bce|bc|ce|ad))?$/)) && +m[1] > 0) {
+    const y = /^b/.test(m[2] || '') ? 1 - m[1] * 100 : (m[1] - 1) * 100 + 1;
+    return y <= NOW ? y : null;
+  }
+  if ((m = q.match(/^(\d{2,3}0)s$/))) return +m[1] <= NOW ? +m[1] : null;
+  return parseDate(q);
 }
 
 // How well a name fits the query: the whole name, the phrase as whole words, the phrase as the start of a word (still

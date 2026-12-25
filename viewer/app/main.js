@@ -11,7 +11,7 @@ import { earthSoon } from './earth.js';
 import { NOW, clampT, windowAt } from './ages.js';
 import { domainOn, fmtYear, inWindow, minImportance } from './time.js';
 import { baseColor, colorOf, haloTexture, pinTexture, standsOut } from './badges.js';
-import { clusterPins, labelTexture, pinData, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
+import { clusterPins, labelTexture, pinData, pinName, pinSprites, placePinSprites, placed, visiblePins } from './pins.js';
 import { drawStrip, stepAge, stepBy, stopPlay, timer } from './strip.js';
 import { fetchSoon, kmBetween, openRecord, recordCache } from './panel.js';
 import { initTours, startTour } from './tours.js';
@@ -66,7 +66,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     sprite.raycast = function (r, hits) {
       if (this.visible) THREE.Sprite.prototype.raycast.call(this, r, hits);
     }; // no clicks on hidden pins
-    const lt = labelTexture(p.title || '');
+    const lt = labelTexture(pinName(p));
     const label = new THREE.Sprite(
       new THREE.SpriteMaterial({ map: lt.tex, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false }),
     );
@@ -84,7 +84,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
     const e = pinSprites.get(p.id);
     if (!e) return;
     e.p = p;
-    const lt = labelTexture(p.title || '');
+    const lt = labelTexture(pinName(p));
     if (e.label.material.map !== lt.tex) {
       e.label.material.map = lt.tex;
       e.label.userData = { w: lt.w, h: lt.h };
@@ -586,6 +586,12 @@ function buildLegend() {
       };
     });
 }
+// the layers chosen last time are chosen again on the next visit (the vital signs keep their own note in vitals.js)
+const LAYERS_KEY = 'atlas.layers';
+let layersKept = {};
+try {
+  layersKept = JSON.parse(localStorage.getItem(LAYERS_KEY) || '{}') || {};
+} catch {}
 setInterval(() => {
   if (state.realSun) updateSky();
 }, 60000); // the real Sun keeps moving while the page sits still
@@ -600,9 +606,19 @@ for (const [id, key] of [
   ['#vitals-toggle', 'vitals'],
   ['#fossils-toggle', 'fossils'],
 ]) {
+  if (key !== 'vitals' && typeof layersKept[key] === 'boolean') {
+    state[key] = layersKept[key];
+    $(id).setAttribute('aria-pressed', state[key]);
+  }
   $(id).onclick = () => {
     state[key] = !state[key];
     $(id).setAttribute('aria-pressed', state[key]);
+    if (key !== 'vitals') {
+      layersKept[key] = state[key];
+      try {
+        localStorage.setItem(LAYERS_KEY, JSON.stringify(layersKept));
+      } catch {}
+    }
     render();
     updateSky();
   };
@@ -673,6 +689,11 @@ export function globeAt(x, y) {
   return { lat: g.lat, lon: g.lng };
 }
 const globeEl = $('#globe');
+// The globe library keeps the pointer's last place after it has left the globe (or the finger has lifted), and goes on
+// naming whatever passes beneath it. Telling it the pointer is far away clears that name and the pin's hover.
+const forgetPointer = () => globeEl.querySelector('.scene-container')?.dispatchEvent(new PointerEvent('pointermove', { clientX: -9999, clientY: -9999 }));
+globeEl.addEventListener('pointerleave', e => e.pointerType !== 'touch' && forgetPointer());
+globeEl.addEventListener('pointerup', e => e.pointerType === 'touch' && setTimeout(forgetPointer, 120)); // once the tap has been answered
 globeEl.addEventListener('contextmenu', e => {
   e.preventDefault();
   const r = globe.renderer().domElement.getBoundingClientRect(),
@@ -852,7 +873,10 @@ export function openKeys() {
 keysCard.addEventListener('click', e => e.target === keysCard && keysCard.close()); // a click on the backdrop
 const typing = el => el?.closest?.('input, textarea, select, [contenteditable]');
 const onControl = el => el?.closest?.('button, a[href], summary, [role="button"], [role="tab"], [role="slider"]');
-const zoom = f => globe.pointOfView({ altitude: Math.min(6, Math.max(0.12, state.alt * f)) }, 300);
+// through the same eased zoom as the wheel, so presses add up and reach as close as it does
+const zoom = f => (zoomTarget = Math.min(ALT_MAX, Math.max(ALT_MIN, (zoomTarget ?? camAlt()) * f)));
+$('#zoom-in').onclick = () => zoom(1 / 1.6);
+$('#zoom-out').onclick = () => zoom(1.6);
 addEventListener('keydown', e => {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
   const el = document.activeElement;
@@ -864,7 +888,7 @@ addEventListener('keydown', e => {
   }
   if (state.film) return; // it has keys of its own
   if (k === ' ') {
-    if (onControl(el) || e.repeat) return;
+    if ((onControl(el) && el.id !== 'tape') || e.repeat) return; // the strip has no use for Space, and keeps the focus after a drag
     e.preventDefault();
     return $('#play').click();
   }
