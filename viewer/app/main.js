@@ -152,6 +152,7 @@ export const globe = Globe({ animateIn: true, rendererConfig: { antialias: PR < 
       `<div class="tip"><span class="d">${esc(a.label)}</span><b>${esc(a.title)}</b>${a.because ? `<p>${esc(a.because)}</p>` : ''}</div>`,
   )
   .onArcClick(a => pressQuiet() || a.game || goTo(a.id));
+globe.renderer().setPixelRatio(PR);
 window.Space.init(globe); // satellite Earth, clouds, stars, Sun and Moon (space.js)
 window.Fossils.init(globe, () => {
   render();
@@ -175,7 +176,6 @@ globe.controls().autoRotate = false;
 
 // Smooth zoom and drag: the stock wheel zoom jumps one step per notch, so we take over the wheel and ease the
 // camera altitude toward a target in log space every frame; rotation gets inertia from the controls' damping.
-globe.renderer().setPixelRatio(PR);
 const controls = globe.controls();
 controls.enableZoom = false;
 controls.enableDamping = true;

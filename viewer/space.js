@@ -259,7 +259,7 @@
             day = mix(day, c, early); water = mix(water, w, early);
             haze = mix(vec3(0.0), vec3(1.0, 0.55, 0.25), (1.0 - hadean) * (1.0 - proto)) * early;   // Archean orange haze
           }
-          vec3 night = texture2D(nightMap, vUv).rgb;
+          vec3 night = vec3(0.0); if (nightLights > 0.0) night = texture2D(nightMap, vUv).rgb;
           float sunNow = mix(ndl0, ndl, 0.85);
           vec3 dayCol = day * mix(0.16 + max(sunNow, 0.0), 0.5 + 0.5 * clamp((sunNow + 0.3) / 1.05, 0.0, 1.0), studio);   // in normal lighting the far edge eases to half, so the globe still looks round
           vec3 nightCol = day * nightFloor * vec3(0.72, 0.82, 1.0) + vec3(0.016, 0.034, 0.066) * water + night * vec3(1.0, 0.8, 0.52) * 1.7 * nightLights;
@@ -277,20 +277,29 @@
         }`,
     });
     globe.globeMaterial(earthMat);
-    const caps = globe.renderer().capabilities, aniso = caps.getMaxAnisotropy();
+    const caps = globe.renderer().capabilities, aniso = Math.min(8, caps.getMaxAnisotropy());   // sixteen looks no better here and costs the most where the globe is seen edge-on
     for (const k of ['dayMap', 'nightMap']) earthMat.uniforms[k].value.anisotropy = aniso;
     // The globe opens on the 4K day map (1.5 MB); the first time the camera comes in closer than altitude 1, a
     // desktop-class device swaps in the 8K Blue Marble (4 MB, ~130 MB of GPU memory), which only shows its detail up
     // close. Phones and small GPUs keep the 4K map; close-up detail comes from the Blue Marble tiles either way.
+    canPour = caps.isWebGL2 && typeof createImageBitmap === 'function';
     const strong = caps.maxTextureSize >= 8192 && !matchMedia('(pointer: coarse)').matches && (navigator.deviceMemory ?? 8) >= 4;
     if (strong) {
       const controls = globe.controls(), near = () => {
         if (globe.pointOfView().altitude >= 1) return;
         controls.removeEventListener('change', near);
-        loader.load('assets/earth-bluemarble-8k.jpg', t => { t.anisotropy = aniso; const old = earthMat.uniforms.dayMap.value; earthMat.uniforms.dayMap.value = t; old.dispose(); });
+        const show = t => { t.anisotropy = aniso; const old = earthMat.uniforms.dayMap.value; earthMat.uniforms.dayMap.value = t; old.dispose(); };
+        if (canPour) pictureOf('assets/earth-bluemarble-8k.jpg').then(im => pour([{ im, x: 0, y: 0 }], 8192, 4096, { mipmaps: true })).then(show, () => {});
+        else loader.load('assets/earth-bluemarble-8k.jpg', show);
       };
       controls.addEventListener('change', near);
     }
+
+    // a graphics card that was reset has lost the pictures poured into it, and three can't send them again: start from the first map
+    globe.renderer().domElement.addEventListener('webglcontextrestored', () => {
+      detailKey = detailTex = detailSpare = null; earthMat.uniforms.detailMix.value = 0;
+      loader.load('assets/earth-day.webp', t => { t.anisotropy = aniso; earthMat.uniforms.dayMap.value = t; });
+    });
 
     // Clouds: a translucent shell lit by the same sun
     // the cloud image (0.4 MB) loads the first time clouds are turned on; until then the shell is fully transparent
@@ -399,8 +408,9 @@
       const c = globe.camera(), d = c.position.length(), near = Math.max(0.1, Math.min((d - R) * 0.4, d * 0.02));
       if (Math.abs(near - shownNear) > shownNear * 0.02) { shownNear = near; c.near = near; c.updateProjectionMatrix(); }
     };
+    startPace();
     let last = performance.now();
-    (function spin(now) { const dt = (now - last) / 1000; last = now; clouds.rotation.y += dt * 0.004; fadeCosmos(dt); liftNight(); plateTick(dt); watchSpeed(dt); checkDetail(now); requestAnimationFrame(spin); })(last);
+    (function spin(now) { const dt = (now - last) / 1000; last = now; clouds.rotation.y += dt * 0.004; fadeCosmos(dt); liftNight(); plateTick(dt); keepPace(dt); checkDetail(now); requestAnimationFrame(spin); })(last);
   }
 
   // Normal lighting: a light just above and to the left of the camera, so all that's in view is lit, with enough angle to model the relief
@@ -423,18 +433,58 @@
 
   // ---------- detail imagery: NASA Blue Marble (21600 px) cut into 8 × 4 tiles of 45°; when zoomed in, the 2 × 2 tiles
   // around the view are composed into one texture and blended over the base map
-  const tileImgs = new Map(), DETAIL_ALT = 1.1;
-  let detailKey = null, detailTex = null, detailCanvas = null, lastDetailCheck = 0, lastPov = null;
-  const tileImg = (r, c) => {
-    const k = `${r}-${c}`;
-    if (!tileImgs.has(k)) tileImgs.set(k, new Promise(ok => { const i = new Image(); i.src = `assets/tiles/bm-${k}.jpg`; (i.decode ? i.decode() : new Promise((y, n) => { i.onload = y; i.onerror = n; })).then(() => ok(i), () => ok(null)); }));
-    return tileImgs.get(k);
-  };
+  const DETAIL_ALT = 1.1;
+  let detailKey = null, detailTex = null, detailSpare = null, detailCanvas = null, lastDetailCheck = 0, lastPov = null;
+  const tileUrl = (r, c) => `assets/tiles/bm-${r}-${c}.jpg`;
+  const tileImg = (r, c) => { const i = new Image(); i.src = tileUrl(r, c); return i.decode().then(() => i); };
+
+  // ---------- big pictures reach the graphics card a strip per frame. Handed over whole, one holds the page still for up to
+  // half a second. pictureOf decodes away from the main thread, upside down as WebGL wants it; pour copies the pictures
+  // into one texture (`into` reuses one of the same size) and resolves with it when all of it is there.
+  let canPour = false;
+  async function pictureOf(url, size) {
+    const res = await fetch(url); if (!res.ok) throw new Error(`${url}: ${res.status}`);
+    return createImageBitmap(await res.blob(), { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(size ? { resizeWidth: size, resizeHeight: size, resizeQuality: 'medium' } : {}) });
+  }
+  const STRIP_PIXELS = 2 ** 20;
+  async function pour(parts, width, height, { mipmaps = false, into = null } = {}) {
+    const r = globe.renderer(), gl = r.getContext(), T = gl.TEXTURE_2D, tex = into || new THREE.Texture();
+    if (!into) {
+      const raw = gl.createTexture(), props = r.properties.get(tex);
+      props.__webglInit = true; props.__webglTexture = raw;   // three draws with it and never uploads to it itself
+      tex.generateMipmaps = false; tex.flipY = false;
+      tex.addEventListener('dispose', () => gl.deleteTexture(raw));
+      r.state.bindTexture(T, raw);
+      gl.texStorage2D(T, mipmaps ? Math.floor(Math.log2(Math.max(width, height))) + 1 : 1, gl.RGBA8, width, height);
+      gl.texParameteri(T, gl.TEXTURE_MIN_FILTER, mipmaps ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(T, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(T, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(T, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (ext) gl.texParameteri(T, ext.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, r.capabilities.getMaxAnisotropy()));
+      r.state.unbindTexture();
+    }
+    const raw = r.properties.get(tex).__webglTexture;
+    for (const { im, x, y } of parts) {
+      const rows = Math.max(1, Math.floor(STRIP_PIXELS / im.width));
+      for (let at = 0; at < im.height; at += rows) {
+        await new Promise(requestAnimationFrame);
+        r.state.bindTexture(T, raw);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, at);
+        gl.texSubImage2D(T, 0, x, y + at, im.width, Math.min(rows, im.height - at), gl.RGBA, gl.UNSIGNED_BYTE, im);
+        gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
+        r.state.unbindTexture();
+      }
+      im.close();
+    }
+    if (mipmaps) { r.state.bindTexture(T, raw); gl.generateMipmap(T); r.state.unbindTexture(); }
+    return tex;
+  }
+
+  let pouring = false;
   function checkDetail(now) {
     if (now - lastDetailCheck < 300 || !earthMat) return; lastDetailCheck = now;
     const u = earthMat.uniforms, pov = globe.pointOfView();
     const want = pov.altitude < DETAIL_ALT;
-    const target = want && detailKey ? Math.min(1, (DETAIL_ALT - pov.altitude) / 0.35) : 0;
+    const target = want && detailKey && u.detailMap.value ? Math.min(1, (DETAIL_ALT - pov.altitude) / 0.35) : 0;
     u.detailMix.value += (target - u.detailMix.value) * 0.6;
     const moved = !lastPov || Math.abs(pov.lat - lastPov.lat) + Math.abs(pov.lng - lastPov.lng) > 0.6 || Math.abs(pov.altitude - lastPov.altitude) > 0.02;
     lastPov = pov;
@@ -443,20 +493,27 @@
     const key = `${r0}-${c0}`;
     if (key === detailKey || detailKey === 'loading:' + key) return;
     detailKey = 'loading:' + key;
-    Promise.all([[r0, c0], [r0, (c0 + 1) % 8], [r0 + 1, c0], [r0 + 1, (c0 + 1) % 8]].map(([r, c]) => tileImg(r, c))).then(imgs => {
-      if (detailKey !== 'loading:' + key) return;   // the view moved on
+    const cells = [[r0, c0], [r0, (c0 + 1) % 8], [r0 + 1, c0], [r0 + 1, (c0 + 1) % 8]], current = () => detailKey === 'loading:' + key;
+    const show = tex => { u.detailMap.value = tex; u.detailBounds.value.set(c0 / 8, 1 - (r0 + 2) / 4, 0.25, 0.5); detailKey = key; };
+    const failed = () => { if (current()) detailKey = null; };
+    if (canPour) {
+      // the new view is filled in out of sight and then swapped with the one showing
+      Promise.all(cells.map(([r, c]) => pictureOf(tileUrl(r, c), 2048))).then(async ims => {
+        if (!current() || pouring) { ims.forEach(im => im.close()); failed(); return; }   // the view moved on
+        pouring = true;
+        try { detailSpare = await pour(ims.map((im, i) => ({ im, x: (i % 2) * 2048, y: i < 2 ? 2048 : 0 })), 4096, 4096, { into: detailSpare }); } finally { pouring = false; }
+        if (current()) { const t = detailSpare; detailSpare = detailTex; detailTex = t; show(t); }
+      }).catch(failed);
+      return;
+    }
+    Promise.all(cells.map(([r, c]) => tileImg(r, c))).then(imgs => {
+      if (!current()) return;
       if (!detailCanvas) { detailCanvas = document.createElement('canvas'); detailCanvas.width = detailCanvas.height = 4096; }
       const g = detailCanvas.getContext('2d');
-      imgs.forEach((im, i) => im && g.drawImage(im, (i % 2) * 2048, Math.floor(i / 2) * 2048, 2048, 2048));
-      if (!detailTex) {
-        detailTex = new THREE.CanvasTexture(detailCanvas);
-        detailTex.anisotropy = globe.renderer().capabilities.getMaxAnisotropy(); detailTex.generateMipmaps = false; detailTex.minFilter = THREE.LinearFilter;
-        detailTex.wrapS = detailTex.wrapT = THREE.ClampToEdgeWrapping;
-        u.detailMap.value = detailTex;
-      } else detailTex.needsUpdate = true;
-      u.detailBounds.value.set(c0 / 8, 1 - (r0 + 2) / 4, 0.25, 0.5);
-      detailKey = key;
-    });
+      imgs.forEach((im, i) => g.drawImage(im, (i % 2) * 2048, Math.floor(i / 2) * 2048, 2048, 2048));
+      if (!detailTex) { detailTex = new THREE.CanvasTexture(detailCanvas); detailTex.generateMipmaps = false; detailTex.minFilter = THREE.LinearFilter; } else detailTex.needsUpdate = true;
+      show(detailTex);
+    }).catch(failed);
   }
 
   // What the moving land and the ground between its pieces have in common, so they read as one surface. Heights are real at 1 degree; anything finer is fractal detail, each
@@ -738,13 +795,47 @@
     plateTick(0);
   }
   // The boundaries exist only every 10 million years. Between those they glide with the surface, and they dim a little while time is moving, because each map's lines end up slightly off the next
-  const slowSamples = []; let lightened = false;
-  function watchSpeed(dt) {
-    if (lightened || paleoMa == null || document.visibilityState !== 'visible' || dt <= 0 || dt > 1) { slowSamples.length = 0; return; }
-    slowSamples.push(dt);
-    if (slowSamples.length < 60) return;
-    const middle = [...slowSamples].sort((a, b) => a - b)[30]; slowSamples.length = 0;
-    if (middle > 0.05) { lightened = true; const r = globe.renderer(); r.setPixelRatio(Math.min(1, r.getPixelRatio())); earthMat.uniforms.detail.value = landMat.uniforms.detail.value = 3; }
+  // ---------- keeping pace. Nearly all the work of a frame is per pixel, so when the globe can't keep up while it moves it is
+  // drawn with fewer pixels, and sharp again once it rests. `share` is how much of the full sharpness moving frames get; it is
+  // learned from the time between frames, and lowering that brings nothing (a 30 Hz screen, a busy processor) is taken back.
+  const SLOW = 1 / 45, FAST = 1 / 57, LEAST = 0.5, WINDOW = 20, REST = 250;
+  let full = 1, share = 1, ceiling = Infinity, floor = LEAST, judged = 0, before = null, quick = 0, stirred = 0, drawnAt = 0, seenCam = null, seenMa = null, moving = false, started = Infinity;
+  const paces = [];
+  const stir = () => { stirred = performance.now(); };
+  function startPace() {
+    // globe.gl draws through its composer, which empties the canvas before the renderer is called: a frame is skipped, or resized, here
+    const r = globe.renderer(), stage = globe.postProcessingComposer(), draw = stage.render;
+    full = r.getPixelRatio(); started = performance.now(); seenCam = globe.camera().position.clone();
+    stage.render = (...args) => {
+      const now = performance.now(), want = moving ? full * share : full;
+      // a slow machine at rest draws a few sharp frames a second: enough for what glows and pulses, and the page stays free
+      if (!moving && share < 1 && r.getPixelRatio() === want && now - drawnAt < 150) return;
+      if (r.getPixelRatio() !== want) {   // just before drawing: resizing empties the canvas
+        r.setPixelRatio(want); stars.material.uniforms.pr.value = Math.min(2, devicePixelRatio || 1) * want / full;
+      }
+      drawnAt = now;
+      draw.apply(stage, args);
+    };
+  }
+  function keepPace(dt) {
+    const at = globe.camera().position;
+    if (at.distanceToSquared(seenCam) > 1e-6 || seenMa !== paleoMa) { stir(); seenCam.copy(at); seenMa = paleoMa; }
+    const was = moving; moving = performance.now() - stirred < REST || !!window.Sequence?.playing;
+    // a globe at rest is timed too, until it is known to be slow: every sharp frame it draws holds up the rest of the page
+    if (moving !== was || (!moving && (share < 1 || performance.now() < started + 6000)) || document.visibilityState !== 'visible' || dt <= 0 || dt > 1) { paces.length = 0; return; }
+    paces.push(dt); if (paces.length < WINDOW) return;
+    const middle = paces.sort((a, b) => a - b)[WINDOW / 2]; paces.length = 0;
+    const now = performance.now(); if (now - judged > 30000) { ceiling = Infinity; floor = LEAST; }   // what was learned at one date or height is tried afresh at another
+    // a screen shows whole frames only, so one step down can seem to bring nothing: it is judged at the lowest share
+    if (before && middle > SLOW && share <= floor && middle > before.middle * 0.92) { share = floor = before.share; judged = now; before = null; return; }
+    if (middle > SLOW) {
+      quick = 0;
+      if (share > floor) { before ||= { share, middle }; ceiling = share; judged = now; share = Math.max(floor, share * (middle > 0.05 ? 0.6 : 0.8)); }
+      else if (middle > 0.04 && paleoMa != null) earthMat.uniforms.detail.value = landMat.uniforms.detail.value = 3;   // deep time's finest ground detail goes last
+    } else {
+      before = null;
+      if (middle < FAST && share < 1 && ++quick >= 6) { quick = 0; const up = Math.min(1, share * 1.15); if (up < ceiling) share = up; }
+    }
   }
   let plateMix = 0, plateRest = 1, plateLastMa = null, plateMoved = 0, plateWindow = 0, plateFast = false;
   function plateTick(dt) {
@@ -924,6 +1015,7 @@
 
   function update({ date, sunDate, sunMode: mode, nightLights, clouds: showClouds, zoomAlt }) {
     if (!globe) return;
+    stir();
     const when = date && !isNaN(date) ? date : new Date();
     sunMode = mode; earthMat.uniforms.studio.value = atmoMat.uniforms.studio.value = mode === 'real' ? 0 : 1;
     if (mode === 'real') { const s = subSolar(sunDate || when); setSun(dirOf(s.lat, s.lng)); }
@@ -935,5 +1027,5 @@
     cloudMat.uniforms.opacity.value = CLOUD_OPACITY * Math.min(1, Math.max(0, ((zoomAlt ?? 2) - 0.6) / 1.2)); // clear the view well before zooming in
   }
 
-  window.Space = { get morph() { return morph; }, get plateRotations() { return rotTex ? { texture: rotTex, count: morph.plates.length } : null; }, init, update, setPaleo, noEarth: year => -year / 1e6 > FIRST_SOLIDS, loadPaleo: () => loadMorph(), loadIceAge() { if (!navigator.connection?.saveData) { loadShelf(); loadIce(); } }, showPlateEdges(on) { if (on === plateShow) return; plateShow = on; if (paleoMa != null && landMat) setPlateLines(paleoMa); }, setSeaDrop, setIce, setClimate, platePos, PALEO_MAX, subSolar, subLunar, get debug() { return { sun, sunCore, moon, sunDir, stars, land }; } };
+  window.Space = { get morph() { return morph; }, get plateRotations() { return rotTex ? { texture: rotTex, count: morph.plates.length } : null; }, init, update, setPaleo, get pace() { return { share, moving }; }, noEarth: year => -year / 1e6 > FIRST_SOLIDS, loadPaleo: () => loadMorph(), loadIceAge() { if (!navigator.connection?.saveData) { loadShelf(); loadIce(); } }, showPlateEdges(on) { if (on === plateShow) return; plateShow = on; if (paleoMa != null && landMat) setPlateLines(paleoMa); }, setSeaDrop, setIce, setClimate, platePos, PALEO_MAX, subSolar, subLunar, get debug() { return { sun, sunCore, moon, sunDir, stars, land }; } };
 })();
