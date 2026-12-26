@@ -1,9 +1,10 @@
 Least sure:
-- Deaths: 14-15 million (historians) against 35 million killed and wounded (China's government). Refugee figure is an upper bound. No sound figure used for Chinese military dead, Japanese civilian dead, or Japan's total dead in China.
-- Unit 731 toll (over 3,000) rests on one review article.
-- Several sources are government or state media of the two parties; each is attributed. Chemical warfare appears only in China's official speech and is not in the prose.
-- Three Alls campaign and Henan famine are left out: no page opened.
+- Deaths differ widely: 14-20 million (historians), 35 million killed and wounded (China's government).
+- Chinese military dead (1.32 million) is the Nationalist government's own count, read from a table reproduced on a CUHK page; Communist losses are not clearly covered.
+- Three Alls (2.7 million, Himeta) is second-hand through one university paper.
+- Japanese ministry figures do not separate soldiers from civilians; no separate civilian figure found.
+- Unit 731 toll rests on one review article.
 
-Picture: CC BY 2.0, US Marine Corps official photo (Tientsin, not Nanjing).
+Picture: CC BY 2.0, US Marine Corps photo (Tientsin, not Nanjing).
 
-Editor call: Nanjing numbers, comfort women wording, and the Chinese Army's own Yellow River breach.
+Editor call: Nanjing numbers, comfort women wording, the Yellow River breach.
