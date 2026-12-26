@@ -1,12 +1,11 @@
 {
   "id": "1945-eniac",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "kind": "work",
-  "title": "ENIAC, an early general-purpose electronic computer",
-  "summary": "ENIAC was an all-electronic digital computer built at the University of Pennsylvania's Moore School for the US Army. Work began in 1943 and it was completed by February 1946. Designed for artillery range tables, it was used for hydrogen bomb calculations and ran far faster than electromechanical machines.",
+  "title": "ENIAC, the first general-purpose electronic computer",
+  "summary": "In the Second World War the US Army paid for ENIAC, a room-sized electronic computer built in Philadelphia. It did in seconds sums that took people hours, and six women worked out how to program it.",
   "when": {
     "start": {
       "year": 1943
@@ -15,22 +14,24 @@
       "year": 1955
     },
     "precision": "year",
-    "display": "1943–1955 (built 1943–1946; decommissioned 1955)",
+    "uncertainty": {
+      "start_minus_years": 0,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "Sources differ on whether the machine counts as finished in 1945 or at its public showing in February 1946."
+    },
+    "display": "1943–1955",
     "as_recorded": [
       {
-        "calendar": "as written",
-        "value": "work began in early 1943 on ENIAC",
-        "source": "src-ref1"
+        "calendar": "Gregorian",
+        "value": "may 17, 1943: contract to develop ENIAC signed",
+        "source": "src-chm-contract"
       },
       {
-        "calendar": "as written",
-        "value": "Completed by February 1946",
-        "source": "src-ref1"
-      },
-      {
-        "calendar": "as written",
-        "value": "it was decommissioned in 1955",
-        "source": "src-ref2"
+        "calendar": "Gregorian",
+        "value": "ran continuously until 1955",
+        "source": "src-chm-contract"
       }
     ]
   },
@@ -38,15 +39,17 @@
     "lat": 39.95222,
     "lon": -75.19111,
     "elevation_m": null,
-    "modern_name": "University of Pennsylvania, Moore School of Electrical Engineering",
-    "historical_name": "Moore School of Electrical Engineering, University of Pennsylvania",
+    "modern_name": "Moore School Building, University of Pennsylvania, Philadelphia, United States",
+    "historical_name": "Moore School of Electrical Engineering, University of Pennsylvania, Philadelphia, United States",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 1,
+    "uncertainty_km": 0.2,
     "coordinate_sources": [
-      "src-wikidata"
-    ]
+      "src-wikidata",
+      "src-osm"
+    ],
+    "historical_geography_source": "src-penn"
   },
   "regions": [
     "northern_america"
@@ -57,36 +60,195 @@
   "scale": "modern",
   "importance": {
     "score": 4,
-    "justification": "Described as the first programmable general-purpose electronic digital computer, a milestone in computing history."
+    "justification": "It was the first large general-purpose electronic computer and showed that such machines could work."
   },
   "confidence": "established",
   "audience_note": null,
-  "related": [],
+  "related": [
+    {
+      "id": "1939-world-war-ii",
+      "type": "caused_by",
+      "because": "The US Army's wartime need for firing tables led it to pay for the machine."
+    },
+    {
+      "id": "1942-manhattan-project",
+      "type": "related"
+    },
+    {
+      "id": "person-alan-turing",
+      "type": "contemporary"
+    },
+    {
+      "id": "1947-invention-of-the-transistor",
+      "type": "related"
+    },
+    {
+      "id": "1958-integrated-circuit",
+      "type": "related"
+    },
+    {
+      "id": "1971-intel-4004-microprocessor",
+      "type": "related"
+    },
+    {
+      "id": "1977-personal-computer",
+      "type": "related"
+    }
+  ],
   "sources": [
     {
-      "id": "src-ref1",
-      "url": "https://web.archive.org/web/20260109132628/https://www.britannica.com/technology/ENIAC",
-      "title": "ENIAC | History, Computer, Stands For, Machine, & Facts | Britannica",
-      "publisher": "Encyclopaedia Britannica",
-      "accessed": "2026-10-23",
+      "id": "src-penn",
+      "url": "https://www.seas.upenn.edu/about/history-heritage/eniac/",
+      "title": "Celebrating Penn Engineering History: ENIAC",
+      "publisher": "University of Pennsylvania School of Engineering and Applied Science",
+      "accessed": "2026-12-26",
       "class": "reference",
       "opened": true,
       "supports": [
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "why_it_matters",
+        "where",
+        "numbers",
+        "animation"
       ]
     },
     {
-      "id": "src-ref2",
-      "url": "https://web.archive.org/web/20120308160220/https://www.phy.ornl.gov/csep/ov/node10.html",
-      "title": "3.2 First Generation Electronic Computers (1937-1953)",
-      "publisher": "phy.ornl.gov",
-      "accessed": "2026-10-23",
+      "id": "src-aps",
+      "url": "https://www.aps.org/apsnews/2022/11/eniac-first-top-secret-program",
+      "title": "December 1945: The ENIAC Computer Runs Its First, Top-Secret Program",
+      "publisher": "American Physical Society",
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-patent",
+      "url": "https://patents.google.com/patent/US3120606A/en",
+      "title": "US Patent 3,120,606: Electronic numerical integrator and computer",
+      "publisher": "United States Patent Office (via Google Patents)",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ],
+      "date_published": "1964-02-04"
+    },
+    {
+      "id": "src-army",
+      "url": "https://www.army.mil/article/270930",
+      "title": "Army welcomes new supercomputers; honors pioneering women",
+      "publisher": "United States Army",
+      "accessed": "2026-12-26",
       "class": "government",
       "opened": true,
       "supports": [
-        "when.as_recorded",
-        "summary"
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-lanl",
+      "url": "https://www.lanl.gov/media/publications/national-security-science/1220-computing-on-the-mesa",
+      "title": "Computing on the Mesa",
+      "publisher": "Los Alamos National Laboratory",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-chm",
+      "url": "https://www.computerhistory.org/revolution/birth-of-the-computer/4/78",
+      "title": "ENIAC (Revolution exhibition)",
+      "publisher": "Computer History Museum",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-chm-contract",
+      "url": "https://www.computerhistory.org/tdih/may/17/",
+      "title": "US Army and University of Pennsylvania Sign Contract to Develop ENIAC",
+      "publisher": "Computer History Museum",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-chm-klari",
+      "url": "https://computerhistory.org/?p=24973",
+      "title": "There at the Creation",
+      "publisher": "Computer History Museum",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-edn",
+      "url": "https://www.edn.com/judge-declares-the-eniac-patent-invalid-october-19-1973/",
+      "title": "Judge declares the ENIAC patent invalid, October 19, 1973",
+      "publisher": "EDN",
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ency",
+      "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/atanasoff-john-vincent",
+      "title": "Atanasoff, John Vincent",
+      "publisher": "Encyclopedia.com",
+      "accessed": "2026-12-26",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-larson",
+      "url": "https://history.computer.org/larson.html",
+      "title": "Computer Pioneers: Earl R. Larson",
+      "publisher": "IEEE Computer Society",
+      "accessed": "2026-12-26",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
       ]
     },
     {
@@ -94,7 +256,19 @@
       "url": "https://www.wikidata.org/wiki/Q169399",
       "title": "Wikidata Q169399 (coordinates)",
       "publisher": "Wikidata",
-      "accessed": "2026-10-23",
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://www.openstreetmap.org/way/330138972",
+      "title": "Moore School Building",
+      "publisher": "OpenStreetMap",
+      "accessed": "2026-12-26",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -102,9 +276,9 @@
       ]
     }
   ],
-  "reviewer_note": "The sources disagree on completion: Britannica says completed by February 1946, while the ORNL page says 1945. The span 1943–1955 covers construction through decommissioning, and the place is given only as the University of Pennsylvania, so the location is inferred from the Moore School. (Drafted by the Wikipedia pipeline from Encyclopaedia Britannica, phy.ornl.gov; quotes machine-checked.)",
-  "author": "wiki-pipeline:claude-sonnet-5-5",
-  "updated": "2026-12-24",
+  "reviewer_note": "Who came first is disputed (Atanasoff court ruling); finishing date differs between 1945 and February 1946; the last-switched-off detail rests on a museum page.",
+  "author": "historian-agent:sonnet",
+  "updated": "2026-12-26",
   "published_at": "2026-10-23T14:56:09.743Z",
   "changelog": [
     {
@@ -116,41 +290,234 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 3,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 140,
     "beats": [
       {
-        "span": "1943",
-        "action": "marker.pin { at: [39.95222, -75.19111], label: 'Moore School, Philadelphia' }",
-        "caption": "Engineers at the University of Pennsylvania begin to build an electronic computer for the US Army.",
-        "source": "src-ref1",
+        "span": "1941-06",
+        "action": "marker.pin { at: [42.03, -93.65], label: 'Iowa State' }",
+        "caption": "In Iowa, physicist John Mauchly examines an electronic computer built by John Atanasoff and Clifford Berry.",
+        "source": "src-edn",
+        "consequence": false
+      },
+      {
+        "span": "1942",
+        "action": "marker.pin { at: [39.952, -75.191], label: 'Moore School' }",
+        "caption": "In Philadelphia, the Army hires women who studied mathematics to work out gun aiming sums by hand.",
+        "source": "src-aps",
         "consequence": false
       },
       {
         "span": "1943",
-        "action": "pulse { lat: 39.95, lon: -75.19, radius_km: 15, label: 'Tables for guns' }",
-        "caption": "It is meant to calculate firing tables for artillery.",
-        "source": "src-ref2",
+        "action": "numbers.counter { value: 18000, unit: 'vacuum tubes', lat: 39.952, lon: -75.191 }",
+        "caption": "The Army agrees to pay for Mauchly's idea. Mauchly, Eckert and engineers build ENIAC with 18,000 vacuum tubes.",
+        "source": "src-aps",
         "consequence": false
+      },
+      {
+        "span": "1945",
+        "action": "route.draw { points: [39.952, -75.191, 35.88, -106.3], labels: ['Philadelphia', 'Los Alamos'], alt: 0.9 }",
+        "caption": "John von Neumann brings word of ENIAC to Los Alamos, where scientists want to test a hydrogen bomb idea.",
+        "source": "src-lanl",
+        "consequence": false
+      },
+      {
+        "span": "1945-12-10",
+        "action": "flow.arcs { from: [35.88, -106.3], to: [39.952, -75.191], labels: ['ENIAC'], alt: 0.9 }",
+        "caption": "Los Alamos sends ENIAC its first real problem, which is secret. Six women help load it.",
+        "source": "src-aps",
+        "consequence": true
       },
       {
         "span": "1946-02",
-        "action": "pulse { lat: 39.95, lon: -75.19, radius_km: 60, label: 'Finished' }",
-        "caption": "By February 1946 it is complete. It is far faster than earlier machines with moving parts.",
-        "source": "src-ref1",
+        "action": "chart.bars { labels: ['By hand', 'ENIAC'], values: [43200, 30], unit: seconds, lat: 39.952, lon: -75.191 }",
+        "caption": "ENIAC is shown to the public. A ballistics sum needing 12 hours on a hand calculator takes 30 seconds.",
+        "source": "src-penn",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1947",
+        "action": "route.draw { points: [39.952, -75.191, 39.47, -76.13], labels: ['Moore School', 'Aberdeen'] }",
+        "caption": "ENIAC moves to Aberdeen Proving Ground in Maryland and goes on working for the Army.",
+        "source": "src-chm-contract",
+        "consequence": true
+      },
+      {
+        "span": "1948",
+        "action": "flow.arcs { from: [35.88, -106.3], to: [39.47, -76.13], labels: ['ENIAC'], alt: 0.9 }",
+        "caption": "Klári von Neumann works with Nick Metropolis of Los Alamos to set ENIAC up for their new code.",
+        "source": "src-chm-klari",
+        "consequence": true
+      },
+      {
+        "span": "1955",
+        "action": "marker.pin { at: [39.47, -76.13], label: 'Switched off' }",
+        "caption": "At Aberdeen, ENIAC's working life ends in 1955 after running there since 1947.",
+        "source": "src-chm-contract",
         "consequence": false
       },
       {
-        "span": "1950",
-        "action": "pulse { lat: 39.95, lon: -75.19, radius_km: 200, label: 'Hydrogen bomb' }",
-        "caption": "It also does calculations for the hydrogen bomb. It is switched off in 1955.",
-        "source": "src-ref2",
+        "span": "1973-10-19",
+        "action": "marker.pin { at: [44.98, -93.27], label: 'Minnesota court' }",
+        "caption": "A court in Minnesota rules that the ENIAC patent derives from Atanasoff's invention.",
+        "source": "src-edn",
         "consequence": true
+      },
+      {
+        "span": "2026",
+        "action": "sites.show { at: [39.9524, -75.1905], labels: ['Four ENIAC panels'] }",
+        "caption": "At the Moore School Building in Philadelphia, four of the original 40 panels are still on display.",
+        "source": "src-penn",
+        "consequence": false
       }
     ]
-  }
+  },
+  "card": "ENIAC filled a large room in Philadelphia with about 18,000 vacuum tubes. It was built to work out how to aim big guns. Its first real job was a secret problem from Los Alamos, and six women were its first programmers.",
+  "what": "ENIAC stands for Electronic Numerical Integrator and Computer. It was built for the US Army at the Moore School of Electrical Engineering, part of the University of Pennsylvania in Philadelphia. It did its sums with electricity alone, using vacuum tubes: glass tubes that switch electric current on and off. No moving parts slowed the arithmetic down.\n\nThe machine was huge. It filled a room about 9 by 15 metres (30 by 50 feet), weighed 30 tons and used about 18,000 vacuum tubes. To give it a new problem, people plugged in cables and set switches, which could take many days. About one tube failed every day or two.\n\nThe Army wanted it for firing tables, which tell gunners how to aim. The first real job, on 10 December 1945, was a secret problem from the Los Alamos weapons laboratory. It was probably about setting off a hydrogen bomb, a far stronger kind of nuclear weapon.\n\nSix women were the first programmers: Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman. When the public first saw the machine in February 1946, they were not mentioned.\n\nIn 1947 ENIAC moved to Aberdeen Proving Ground, an Army site in Maryland, where it ran until 1955. Sources differ on small dates: an Army article says it was finished in 1945, and it was shown to the public in February 1946.\n\nIts makers, John Mauchly and J. Presper Eckert, got a patent in 1964. In 1973 a US court struck it down, ruling that key ideas came from John Atanasoff, who had built a smaller electronic computer at Iowa State.",
+  "how": "Before ENIAC, people called computers did the Army's sums by hand. In 1942 the Army looked for women who had studied mathematics to do this at the Moore School. One path of one shell could take 40 hours to work out, and there was a backlog.\n\nJohn Mauchly, a physics teacher, proposed an all-electronic calculator in 1942. Mauchly had visited Atanasoff the year before and seen that computer. In 1943 the Army agreed to pay, and a contract was signed with the university. Mauchly supplied much of the vision. J. Presper Eckert was the engineer who solved the technical problems.\n\nThe biggest worry was that tubes would keep burning out. Eckert kept the machine reliable by running the tubes well below full power.\n\nThe six women first had to learn the machine from diagrams, because they were not yet allowed to see it. They broke each problem into small steps and worked out how to set them up on the cables and switches.",
+  "why_it_matters": "ENIAC showed that a large electronic computer could really be built, although many people had doubted computing machines. A ballistics sum that took 12 hours on a desk calculator took it 30 seconds. That made work possible that had been too slow to try, from weather prediction to nuclear weapons research.\n\nIt also shaped what came next. It led to a successor design called EDVAC. In 1947 and 1948 scientists used ENIAC for Monte Carlo calculations, which use random numbers to get answers to hard problems. Some of its programmers went on to write software for later computers. Recognition came late: all six joined a technology hall of fame in 1997.\n\nThe 1973 ruling also mattered for business. It struck down patents for which their owner, Sperry Rand, had been charging others royalties.\n\nWhat if the Army had not paid for Mauchly's idea? Atanasoff had already built an electronic machine, so the idea was in the air. But that machine solved only one kind of equation. A general-purpose computer might well have arrived later, though nobody can know how much later.",
+  "who": [
+    {
+      "name": "John Mauchly",
+      "role": "Physicist who proposed the machine and co-designed it",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "J. Presper Eckert",
+      "role": "Chief engineer and co-designer",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas and Ruth Lichterman",
+      "role": "The first six programmers",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "United States Army",
+      "role": "Paid for and used the machine, for its Ballistic Research Laboratory",
+      "type": "state",
+      "record_id": null
+    },
+    {
+      "name": "John Atanasoff and Clifford Berry",
+      "role": "Built an earlier electronic computer at Iowa State",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Klári von Neumann",
+      "role": "Coded Monte Carlo problems for ENIAC with Nick Metropolis",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "US District Judge Earl R. Larson (1973)",
+      "account": "Eckert and Mauchly did not first invent the electronic computer. They took that subject matter from John Atanasoff, so their patent could not stand.",
+      "sources": [
+        "src-larson",
+        "src-edn"
+      ]
+    },
+    {
+      "holder": "Mauchly and later defenders such as the writer Scott McCartney",
+      "account": "Mauchly denied that Atanasoff's machine shaped ENIAC, and McCartney's history takes a view contrary to the books that championed Atanasoff.",
+      "sources": [
+        "src-edn",
+        "src-ency"
+      ]
+    },
+    {
+      "holder": "University of Pennsylvania engineering school",
+      "account": "ENIAC was the first general-purpose electronic computer, built and run at the Moore School.",
+      "sources": [
+        "src-penn"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "vacuum_tubes",
+      "label": "Vacuum tubes",
+      "low": 18000,
+      "high": 18000,
+      "unit": "tubes",
+      "estimate": true,
+      "source": "src-penn",
+      "note": "Rounded figure."
+    },
+    {
+      "field": "weight",
+      "label": "Weight",
+      "low": 30,
+      "high": 30,
+      "unit": "tons",
+      "estimate": true,
+      "source": "src-penn",
+      "note": "The page does not say which kind of ton."
+    },
+    {
+      "field": "power",
+      "label": "Electric power used",
+      "low": 150,
+      "high": 150,
+      "unit": "kilowatts",
+      "estimate": true,
+      "source": "src-penn",
+      "note": "As given by the university."
+    },
+    {
+      "field": "trajectory_eniac",
+      "label": "Time for one ballistics calculation on ENIAC",
+      "low": 30,
+      "high": 30,
+      "unit": "seconds",
+      "estimate": true,
+      "source": "src-penn",
+      "note": "Against 12 hours on a hand calculator."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Electronic Numerical Integrator and Computer",
+      "language": "en",
+      "period": "1943–present"
+    },
+    {
+      "name": "Project PX",
+      "language": "en",
+      "period": "1940s"
+    }
+  ],
+  "layers": [
+    "science"
+  ],
+  "model": null,
+  "media": [
+    {
+      "type": "image",
+      "title": "Betty Jennings and Frances Bilas at ENIAC, preparing for the February 1946 demonstration",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Two_women_operating_ENIAC_%28full_resolution%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC_(full_resolution).jpg",
+      "license": "Public domain",
+      "license_url": "https://www.usa.gov/government-works",
+      "credit": "Unidentified U.S. Army photographer; ARL Technical Library",
+      "verified": true
+    }
+  ],
+  "parent_reconciliation": "The figures describe the machine itself and do not overlap with any figures of the parent war record."
 }
