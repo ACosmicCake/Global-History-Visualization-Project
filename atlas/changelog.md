@@ -3108,3 +3108,4 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-26 · 1919-fascism · enriched · established · Ethiopian war casualties rest on a Soviet estimate; the Addis Ababa range comes from a non-academic history site.
 2026-12-26 · 1920-radio-broadcasting · new · established · Least sure: priority claims for the first broadcast; most detail rests on EBSCO reference essays and is weighted to the United States, Britain.
 2026-12-26 · 1919-06-28-treaty-of-versailles · enriched · established · Territory share differs by source (13 vs about 10 percent); Shandong and Cologne pins stand for areas.
+2026-12-26 · 1915-04-24-armenian-genocide · enriched · established · Least sure of the death toll and how to present the Turkish position, taken from one 2014 government message; the pin marks only the first arrests.
