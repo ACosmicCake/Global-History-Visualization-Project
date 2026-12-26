@@ -1,0 +1,3 @@
+Least sure: several facts rest on short Encyclopedia.com entries. "Copts attacked" rests on one opinionated scholarly article (Pierce). Rabaa figures come via Human Rights Watch (an advocacy group), including the official counts it quotes; Hama estimates range widely. Membership of 500,000 is one source's figure.
+Picture: one CC BY-SA 3.0 own-work photo of Rabaa mosque; portraits found had unknown authors and were rejected.
+Editor call: how to frame violence by the Brotherhood and by states against it; Brotherhood's own view is given only through the UK review's quotation. Jamaat beat placed at Lahore per the source.
