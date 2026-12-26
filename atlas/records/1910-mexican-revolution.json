@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "needs_review",
   "id": "1910-mexican-revolution",
   "kind": "event",
   "title": "Mexican Revolution",
-  "summary": "The Mexican Revolution is dated to about 1910-1920. It began with Francisco Madero's call to arms on 20 November 1910; Díaz resigned the presidency by the end of May 1911 after the Treaty of Ciudad Juárez. The Constitutionalists later took control, save Villa and Zapata's strongholds, and the 1917 Constitution expressed the revolution's goals, including limits on private property.",
+  "summary": "From 1910, Mexicans rose against their long-time ruler and then fought each other for about ten years. Huge numbers died. The struggle produced the Constitution of 1917, with land reform and rights for workers.",
   "when": {
     "start": {
       "year": 1910,
@@ -20,43 +19,46 @@
       "start_minus_years": 0,
       "start_plus_years": 0,
       "end_minus_years": 0,
-      "end_plus_years": 0,
-      "note": "Start is the date Madero's call to arms was set to begin (6 p.m., 20 November 1910). End year 1920 is the Library of Congress's \"approximately 1910-1920\"; no opened page gives an end date."
+      "end_plus_years": 4,
+      "note": "1920 is the usual end; a Library of Congress page says the revolution was finally over only when Obregón's term ended in 1924."
     },
     "as_recorded": [
       {
         "calendar": "Gregorian",
-        "value": "the Mexican Revolution \"began\" on 20 November, 1910",
+        "value": "20 November 1910, the date Madero set for the rising",
         "source": "src-loc-madero"
       },
       {
         "calendar": "Gregorian",
-        "value": "during the Mexican Revolution, approximately 1910-1920",
-        "source": "src-loc-exhibit"
+        "value": "Carranza killed 21 May 1920; Obregón takes office 30 November 1920",
+        "source": "src-loc-obregon"
       }
     ],
-    "display": "1910-1920"
+    "display": "1910–1920"
   },
   "where": {
     "lat": 19.353773,
     "lon": -99.13589,
     "elevation_m": null,
     "modern_name": "Mexico (nationwide; pin at Mexico City)",
-    "historical_name": "Mexico (Díaz presidency, then provisional and revolutionary governments); pin at Mexico City",
+    "historical_name": "Mexico",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 700,
+    "uncertainty_km": 1500,
     "coordinate_sources": [
-      "src-wd-mexcity"
-    ]
+      "src-wd-mexcity",
+      "src-osm-mexcity"
+    ],
+    "historical_geography_source": "src-loc-porf"
   },
   "regions": [
     "latin_america_caribbean"
   ],
   "domains": [
     "wars_conflict",
-    "law_politics_rights"
+    "law_politics_rights",
+    "atrocity_injustice"
   ],
   "scale": "modern",
   "importance": {
@@ -64,8 +66,21 @@
     "justification": "The upheaval that ended the Díaz regime and produced the 1917 Constitution and land reform."
   },
   "confidence": "established",
-  "audience_note": "This record concerns a decade of civil war that harmed many civilians; the sources opened give no death toll, and none is stated here.",
+  "audience_note": "This entry covers civil war, mass death from violence, hunger and disease, a massacre of Chinese residents and the killing of women.",
   "related": [
+    {
+      "id": "1914-world-war-i",
+      "type": "contemporary"
+    },
+    {
+      "id": "1918-influenza-pandemic",
+      "type": "related"
+    },
+    {
+      "id": "1922-mexican-muralism-movement",
+      "type": "caused",
+      "because": "President Obregón commissioned muralists to paint the story of the revolution on public walls."
+    },
     {
       "id": "place-mexico-city",
       "type": "related"
@@ -75,72 +90,309 @@
       "type": "related"
     },
     {
-      "id": "1914-world-war-i",
-      "type": "contemporary"
+      "id": "1840-mexican-american-war",
+      "type": "related"
     }
   ],
   "sources": [
     {
       "id": "src-loc-madero",
       "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/rise-of-madero.html",
-      "title": "The Rise of Francisco Madero (The Mexican Revolution and the United States)",
+      "title": "The Rise of Francisco Madero",
       "publisher": "Library of Congress",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "archive",
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "what",
+        "how",
+        "animation"
       ]
     },
     {
-      "id": "src-loc-exhibit",
-      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/",
-      "title": "The Mexican Revolution and the United States",
+      "id": "src-loc-porf",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/mexico-during-the-porfiriato.html",
+      "title": "Mexico During the Porfiriato",
       "publisher": "Library of Congress",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "archive",
       "opened": true,
       "supports": [
-        "when"
+        "how",
+        "who",
+        "animation"
       ]
     },
     {
-      "id": "src-berkeley-clacs",
-      "url": "https://clacs.berkeley.edu/mexicos-centennials-promise-and-legacy-mexican-revolution",
-      "title": "Mexico's Centennials: The Promise and Legacy of the Mexican Revolution",
-      "publisher": "Center for Latin American Studies, University of California, Berkeley",
+      "id": "src-loc-presidency",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/madero-presidency-to-assassination.html",
+      "title": "The Presidency of Madero to his Assassination",
+      "publisher": "Library of Congress",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-loc-huerta",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/war-against-huerta.html",
+      "title": "The War Against Huerta",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "who"
+      ]
+    },
+    {
+      "id": "src-loc-veracruz",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/us-involvement-in-the-revolution.html",
+      "title": "U.S. Involvement in the Mexican Revolution",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-loc-wilson",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/wilson-to-veracruz.html",
+      "title": "From Woodrow Wilson's Inauguration to the Invasion of Veracruz",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-loc-conv",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/civil-war-conventionist-view.html",
+      "title": "Civil War: Conventionist Viewpoint",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "perspectives",
+        "media"
+      ]
+    },
+    {
+      "id": "src-loc-columbus",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/aguascalientes-to-pancho-villa.html",
+      "title": "From the Convention of Aguascalientes to Pancho Villa's Attack on Columbus, NM",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-loc-const",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/constitution-of-1917.html",
+      "title": "The Constitution of 1917",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-loc-women",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/viewpoints-on-women.html",
+      "title": "Viewpoints on Women in the Revolution",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "who"
+      ]
+    },
+    {
+      "id": "src-loc-obregon",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/obregons-vision-for-mexico.html",
+      "title": "Alvaro Obregon's Vision for Mexico",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "when",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-loc-end",
+      "url": "https://www.loc.gov/exhibits/mexican-revolution-and-the-united-states/end-of-the-revolution-and-its-consequences.html",
+      "title": "The End of the Revolution and its Consequences",
+      "publisher": "Library of Congress",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-mccaa",
+      "url": "https://users.pop.umn.edu/~rmccaa/missmill/mxrev.htm",
+      "title": "Missing millions: the human cost of the Mexican Revolution",
+      "publisher": "University of Minnesota Population Center",
+      "author": "Robert McCaa",
+      "date_published": "2001",
+      "accessed": "2026-12-26",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary"
+        "numbers",
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-ayala",
+      "url": "https://faculty.chass.ncsu.edu/slatta/hi216/documents/ayala.htm",
+      "title": "Plan of Ayala, 1911, by Emiliano Zapata (English translation)",
+      "publisher": "North Carolina State University (R. W. Slatta course page)",
+      "author": "Emiliano Zapata and others",
+      "date_published": "1911-11-25",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hnn",
+      "url": "https://hnn.us/article/180311",
+      "title": "Mexico Faces Up to Uneasy Anniversary of Chinese Massacre",
+      "publisher": "History News Network",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nara",
+      "url": "https://www.archives.gov/publications/prologue/1997/fall/mexican-punitive-expedition-1.html",
+      "title": "The United States Armed Forces and the Mexican Punitive Expedition (Prologue)",
+      "publisher": "U.S. National Archives",
+      "author": null,
+      "date_published": "1997",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "numbers",
+        "what"
       ]
     },
     {
       "id": "src-wd-mexcity",
       "url": "https://www.wikidata.org/wiki/Q1489",
-      "title": "Wikidata Q1489: Mexico City, 19.353773, -99.13589",
+      "title": "Wikidata Q1489: Mexico City",
       "publisher": "Wikidata",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-osm-mexcity",
+      "url": "https://nominatim.openstreetmap.org/search?q=Mexico+City&format=json&limit=1",
+      "title": "OpenStreetMap Nominatim: Ciudad de Mexico",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-commons-photo",
+      "url": "https://commons.wikimedia.org/wiki/File:Villa_y_zapata.jpg",
+      "title": "File: Villa y zapata.jpg",
+      "publisher": "Wikimedia Commons",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "media"
+      ]
     }
   ],
-  "reviewer_note": "A nationwide conflict, so the pin is Mexico City with a 700 km radius, not a battle site. End year 1920 rests on one approximate phrase from the LOC exhibit page. Díaz resignation timing is from the LOC page (\"by the end of the month\" after the 21 May 1911 convention). Least sure of the end date.",
-  "author": "historian-agent:o-s41",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure of the death figures (estimates differ widely) and the single-source Torreón count; beat pins for Zapata's and Carranza's deaths are approximate.",
+  "author": "historian-agent:sonnet-draft",
+  "updated": "2026-12-26",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -156,43 +408,305 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "Full entry written from the outline"
     }
   ],
   "published_at": "2026-10-22T10:06:18.378Z",
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
         "span": "1910-11-20",
-        "action": "marker.pin { at: [29.42, -98.49], label: 'Madero’s call, November 1910' }",
-        "caption": "Francisco Madero calls on Mexicans to rise against Porfirio Díaz, who has ruled for decades.",
+        "action": "marker.pin { at: [29.42, -98.49], label: 'Madero calls to arms' }",
+        "caption": "From exile in San Antonio, Texas, Francisco Madero calls on Mexicans to rise against President Díaz on 20 November.",
         "source": "src-loc-madero",
         "consequence": false
       },
       {
-        "span": "1911-05",
-        "action": "marker.pin { at: [31.74, -106.49], label: 'Ciudad Juárez, May 1911' }",
-        "caption": "Rebels take Ciudad Juárez, and Díaz resigns.",
-        "source": "src-loc-exhibit",
+        "span": "1911-05-13",
+        "action": "pulse { lat: 25.54, lon: -103.45, radius_km: 60, label: 'Torreón massacre' }",
+        "caption": "In Torreón, advancing rebels and local people murder 303 Chinese residents.",
+        "source": "src-hnn",
+        "consequence": true
+      },
+      {
+        "span": "1911-05-25",
+        "action": "marker.pin { at: [31.74, -106.49], label: 'Díaz resigns' }",
+        "caption": "Rebels win at Ciudad Juárez. A treaty signed there follows, and Díaz resigns on 25 May and leaves for Paris.",
+        "source": "src-loc-porf",
+        "consequence": true
+      },
+      {
+        "span": "1911-11",
+        "action": "marker.pin { at: [18.77, -98.98], label: 'Plan of Ayala' }",
+        "caption": "At Ayala, Zapata's movement demands that villages get back fields, timber and water that others have seized.",
+        "source": "src-ayala",
         "consequence": false
       },
       {
-        "span": "1915",
-        "action": "sites.show { at: [28.63, -106.07, 18.81, -98.95, 19.43, -99.13], labels: [Villa, Zapata, Constitutionalists] }",
-        "caption": "The winners fight one another. The Constitutionalists win, except where Villa and Zapata hold out.",
-        "source": "src-loc-exhibit",
+        "span": "1913-02",
+        "action": "marker.pin { at: [19.43, -99.13], label: 'Huerta takes power' }",
+        "caption": "General Victoriano Huerta takes control after President Madero and Vice President Pino Suárez are assassinated.",
+        "source": "src-loc-huerta",
+        "consequence": true
+      },
+      {
+        "span": "1913-03",
+        "action": "sites.show { at: [25.42, -101.0, 29.07, -110.95, 28.63, -106.07, 18.92, -99.23], labels: [Carranza, Sonora rebels, Villa, Zapata], alt: 0.55 }",
+        "caption": "Carranza, Obregón and Villa revolt against Huerta in the north, and Zapata fights him in the south.",
+        "source": "src-loc-huerta",
         "consequence": false
       },
       {
-        "span": "1917-02",
-        "action": "marker.pin { at: [20.59, -100.39], label: 'Querétaro, 1917' }",
-        "caption": "A new constitution sets down what the revolution was for. It puts limits on private property.",
-        "source": "src-berkeley-clacs",
+        "span": "1914-04-21",
+        "action": "marker.pin { at: [19.2, -96.13], label: 'US takes Veracruz' }",
+        "caption": "United States forces invade the port of Veracruz, which weakens Huerta. He resigns in July.",
+        "source": "src-loc-huerta",
+        "consequence": true
+      },
+      {
+        "span": "1914-12-04",
+        "action": "marker.pin { at: [19.26, -99.1], label: 'Villa meets Zapata' }",
+        "caption": "Villa and Zapata meet at Xochimilco, outside Mexico City. Both say they do not want to be president.",
+        "source": "src-loc-conv",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1915-04",
+        "action": "marker.pin { at: [20.52, -100.81], label: 'Battle of Celaya' }",
+        "caption": "At Celaya, Villa fails to beat Obregón, and his men begin to lose confidence.",
+        "source": "src-loc-conv",
+        "consequence": false
+      },
+      {
+        "span": "1916-03-09",
+        "action": "route.draw { points: [29.25, -107.41, 31.83, -107.64], labels: [Namiquipa, Columbus] }",
+        "caption": "Men whom Villa forced to join in Namiquipa attack Columbus, New Mexico, and the town is left badly burned.",
+        "source": "src-loc-columbus",
+        "consequence": false
+      },
+      {
+        "span": "1917-02-05",
+        "action": "marker.pin { at: [20.59, -100.39], label: 'New constitution' }",
+        "caption": "A constitution written at Querétaro is ratified, with land reform and labour rights.",
+        "source": "src-loc-const",
+        "consequence": true
+      },
+      {
+        "span": "1919-04-10",
+        "action": "marker.pin { at: [18.62, -98.99], label: 'Zapata killed' }",
+        "caption": "Zapata rides to meet a man he believes has changed sides, and is assassinated.",
+        "source": "src-loc-conv",
+        "consequence": false
+      },
+      {
+        "span": "1920-05-21",
+        "action": "marker.pin { at: [20.2, -97.9], label: 'Carranza killed' }",
+        "caption": "Fleeing a new uprising, President Carranza is attacked and killed in the mountains of Puebla.",
+        "source": "src-loc-obregon",
+        "consequence": false
+      },
+      {
+        "span": "2016",
+        "action": "marker.pin { at: [19.43, -99.13], label: 'Constitution in force' }",
+        "caption": "Almost a century later, the Constitution of 1917 is still in force in Mexico.",
+        "source": "src-loc-const",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "In 1910 Francisco Madero called Mexicans to rise against their long-time ruler, Porfirio Díaz. Díaz soon fell, but the rebels split over land and power, and fought for years. Great numbers of people died. The struggle produced the Constitution of 1917.",
+  "what": "The Mexican Revolution was about ten years of rebellion and civil war. It began when Francisco Madero, a rich landowner's son, called Mexicans to rise on 20 November 1910 against President Porfirio Díaz, who had held power for decades. Rebels took Ciudad Juárez, and Díaz resigned in May 1911.\n\nVictory did not bring peace. Emiliano Zapata, who fought for village land, turned against Madero. In 1913 General Victoriano Huerta took power after Madero and his vice president were assassinated. Venustiano Carranza, Pancho Villa, Álvaro Obregón and Zapata fought Huerta until he resigned in 1914. Then the winners fought each other. Carranza and Obregón defeated Villa. A new constitution followed in 1917, but the killing went on. Zapata was assassinated in 1919 and Carranza was killed in 1920.\n\nOrdinary people paid most. One historian, Robert McCaa, puts excess deaths, meaning deaths beyond what would normally happen, at about 1.4 million, both women and men. Hunger, disease and violence all killed. Estimates of the whole population loss, which also counts people who left and babies never born, run from 1.9 to 3.5 million.\n\nSome groups were targeted. In Torreón in 1911, rebels and local people murdered 303 Chinese residents. Women followed and fought in the armies, by choice or by force; after one defeat in 1917, Villa had about 90 women killed. The United States seized the port of Veracruz in 1914, and Villa raided the town of Columbus, New Mexico, in 1916.",
+  "how": "Díaz modernised Mexico with railways and foreign money, but at the cost of political freedom. Critics were jailed or killed, and votes were rigged. Large estates and companies swallowed village land, and many people became labourers.\n\nMadero ran against Díaz in 1910. Díaz had him jailed. Madero escaped to San Antonio, Texas, and wrote the Plan of San Luis Potosí, a call to arms. It asked for democracy but did not deal with land or workers' rights. Many different people joined anyway, including Yaqui, Mayo and Tarahumara Indigenous fighters.\n\nOnce Díaz was gone, their aims split. Zapata's Plan of Ayala demanded that stolen fields, woods and water go back to villages. Huerta's seizure of power united the rebels for a while. When he fell, Zapata and Villa stood on one side, and Carranza and Obregón on the other. Obregón beat Villa at Celaya in 1915, and the United States recognised Carranza's government that October. Carranza then called delegates to Querétaro to write a constitution.",
+  "why_it_matters": "The revolution gave Mexico the Constitution of 1917. It separated church and state, set up free public schooling without church control, and let the government return or share out land. It said the nation owns what lies under the ground. It gave workers an eight-hour day and the right to organise and strike. It was still in force almost a century later and served as a model for reforming constitutions elsewhere.\n\nIts promises were not all kept at once. President Obregón gave land to 400,000 people and opened rural schools, yet huge estates remained. Women who had fought got little: Carranza offered no pensions to female veterans. Mexico's painters were also hired to tell the story of the revolution on walls.\n\nWhat if Madero had not issued his call in 1910? Anger over land and rigged votes might well have broken out some other way. Nobody can know whether it would have produced the same constitution, or cost fewer lives.",
+  "who": [
+    {
+      "name": "Porfirio Díaz",
+      "role": "long-time president whom the revolution overthrew",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Francisco Madero",
+      "role": "began the revolt and became president; assassinated in 1913",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Emiliano Zapata",
+      "role": "leader from Morelos who fought for village land",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Pancho Villa",
+      "role": "leader of the Division of the North",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Victoriano Huerta",
+      "role": "general who seized power in 1913",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Venustiano Carranza",
+      "role": "First Chief of the Constitutionalists, later president",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Álvaro Obregón",
+      "role": "Constitutionalist general, president from 1920",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Soldaderas",
+      "role": "women who fought, cooked and followed the armies, by choice or force",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Yaqui, Mayo and Tarahumara fighters",
+      "role": "Indigenous people who joined the revolution, often expecting land",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Chinese residents of Torreón",
+      "role": "victims of a massacre in 1911",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Villa (in the presidential chair) and Zapata, Mexico City, December 1914",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Villa_y_zapata.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Villa_y_zapata.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "Agustín Víctor Casasola; via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Robert McCaa, historical demographer",
+      "account": "War was the root cause of the lost lives. Hunger, disease and epidemics did the killing, and the 1918 flu was so deadly because people were already weakened.",
+      "sources": [
+        "src-mccaa"
+      ]
+    },
+    {
+      "holder": "Loyo, a writer quoted by McCaa (1960)",
+      "account": "Of about two million lost, the smaller part belongs to the fighting and the larger part to the Spanish flu of 1918.",
+      "sources": [
+        "src-mccaa"
+      ]
+    },
+    {
+      "holder": "Emiliano Zapata's followers, 1911",
+      "account": "The revolution had to give villages back their land, water and timber at once, with weapons in hand if needed.",
+      "sources": [
+        "src-ayala"
+      ]
+    },
+    {
+      "holder": "Library of Congress exhibition",
+      "account": "Madero wanted political reform that would leave the social and economic order as it was. That left others' hopes unmet and led to new revolts.",
+      "sources": [
+        "src-loc-madero"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "population_loss",
+      "label": "Total population loss",
+      "low": 1900000,
+      "high": 3500000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1910 to 1921",
+      "source": "src-mccaa",
+      "note": "Range of published estimates, including emigration and births that never happened. McCaa favours 2.1 million."
+    },
+    {
+      "field": "excess_deaths",
+      "label": "Excess deaths",
+      "low": 1400000,
+      "high": 1500000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1910 to 1921",
+      "source": "src-mccaa",
+      "note": "McCaa's estimate: about 400,000 female and 700,000 male deaths among people alive in 1910, plus others. Not only battle deaths."
+    },
+    {
+      "field": "emigration",
+      "label": "War-driven emigration",
+      "low": 0,
+      "high": 200000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1910 to 1920",
+      "source": "src-mccaa",
+      "note": "McCaa's upper figure: probably no more than 200,000."
+    },
+    {
+      "field": "torreon_chinese",
+      "label": "Chinese residents murdered at Torreón",
+      "low": 303,
+      "high": 303,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "May 1911",
+      "source": "src-hnn",
+      "note": "Figure given by History News Network."
+    },
+    {
+      "field": "veracruz_mexicans",
+      "label": "Mexicans killed at Veracruz",
+      "low": 150,
+      "high": 150,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "April 1914",
+      "source": "src-loc-wilson",
+      "note": "A newspaper report of the time, as described by the Library of Congress; the same report gives four US dead."
+    },
+    {
+      "field": "columbus_americans",
+      "label": "Americans killed at Columbus",
+      "low": 18,
+      "high": 18,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "9 March 1916",
+      "source": "src-nara",
+      "note": "War Department total of soldiers and civilians; historians have given 15 to 18."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Revolución Mexicana",
+      "language": "es",
+      "transliteration": null,
+      "period": "1910–present"
+    }
+  ],
+  "layers": [
+    "wars"
+  ]
 }
