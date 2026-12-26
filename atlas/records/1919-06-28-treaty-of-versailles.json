@@ -1,12 +1,11 @@
 {
   "id": "1919-06-28-treaty-of-versailles",
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "kind": "event",
   "title": "Treaty of Versailles",
-  "summary": "The Treaty of Versailles was signed on 28 June 1919 at Versailles, closing the Paris Peace Conference, between the Allied and Associated Powers and Germany. Its 440 articles in 15 parts capped the German army at 100,000 men, cost Germany 13 percent of its territory and made it accept responsibility for the war. The treaty also established the League of Nations.",
+  "summary": "Signed on 28 June 1919, the Treaty of Versailles made peace between the Allied powers and Germany. It took land, colonies and most of the army from Germany, demanded payment for war damage and created the League of Nations.",
   "when": {
     "start": {
       "year": 1919,
@@ -49,11 +48,15 @@
     },
     "uncertainty_km": 0.5,
     "coordinate_sources": [
-      "src-osm-versailles"
-    ]
+      "src-osm-versailles",
+      "src-wd"
+    ],
+    "historical_geography_source": "src-tna-versailles"
   },
   "regions": [
-    "europe"
+    "europe",
+    "sub_saharan_africa",
+    "eastern_asia"
   ],
   "domains": [
     "law_politics_rights",
@@ -65,10 +68,25 @@
     "justification": "The peace settlement with Germany after the First World War, whose terms shaped interwar politics."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions war deaths and abuses under colonial rule.",
   "related": [
     {
       "id": "1914-world-war-i",
+      "type": "caused_by",
+      "because": "The treaty was the peace settlement with Germany that ended this war."
+    },
+    {
+      "id": "1920-league-of-nations",
+      "type": "caused",
+      "because": "The treaty contained the Covenant that founded the League."
+    },
+    {
+      "id": "1919-05-04-may-fourth-movement",
+      "type": "caused",
+      "because": "News that German rights in Shandong would go to Japan set off protests in China."
+    },
+    {
+      "id": "1923-weimar-hyperinflation",
       "type": "related"
     },
     {
@@ -82,6 +100,10 @@
     {
       "id": "1939-world-war-ii",
       "type": "related"
+    },
+    {
+      "id": "person-adolf-hitler",
+      "type": "related"
     }
   ],
   "sources": [
@@ -90,14 +112,15 @@
       "url": "https://www.nationalarchives.gov.uk/explore-the-collection/stories/the-treaty-of-versailles/",
       "title": "The Treaty of Versailles",
       "publisher": "The National Archives (UK)",
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "government",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary",
-        "where"
+        "what",
+        "how",
+        "who",
+        "animation"
       ]
     },
     {
@@ -117,11 +140,15 @@
       "url": "https://encyclopedia.ushmm.org/content/en/article/treaty-of-versailles",
       "title": "Treaty of Versailles",
       "publisher": "United States Holocaust Memorial Museum",
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "museum",
       "opened": true,
       "supports": [
-        "summary"
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "animation"
       ]
     },
     {
@@ -136,11 +163,155 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-state",
+      "url": "https://history.state.gov/milestones/1914-1920/paris-peace",
+      "title": "The Paris Peace Conference and the Treaty of Versailles",
+      "publisher": "Office of the Historian, US Department of State",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-avalon-covenant",
+      "url": "https://avalon.law.yale.edu/imt/parti.asp",
+      "title": "Treaty of Versailles, Part I: Covenant of the League of Nations",
+      "publisher": "Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-avalon-military",
+      "url": "https://avalon.law.yale.edu/imt/partv.asp",
+      "title": "Treaty of Versailles, Part V: Military, naval and air clauses",
+      "publisher": "Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-avalon-outside",
+      "url": "https://avalon.law.yale.edu/imt/partiv.asp",
+      "title": "Treaty of Versailles, Part IV: German rights and interests outside Germany",
+      "publisher": "Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-avalon-reparation",
+      "url": "https://avalon.law.yale.edu/imt/partviii.asp",
+      "title": "Treaty of Versailles, Part VIII: Reparation",
+      "publisher": "Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-frus-german",
+      "url": "https://history.state.gov/historicaldocuments/frus1919Parisv06/d89",
+      "title": "Observations of the German Delegation on the conditions of peace (29 May 1919)",
+      "publisher": "Foreign Relations of the United States, Office of the Historian",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-frus-allied",
+      "url": "https://history.state.gov/historicaldocuments/frus1919Parisv06/d93",
+      "title": "Reply of the Allied and Associated Powers to the German observations (16 June 1919)",
+      "publisher": "Foreign Relations of the United States, Office of the Historian",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-keynes",
+      "url": "https://www.gutenberg.org/files/15776/15776-h/15776-h.htm",
+      "title": "The Economic Consequences of the Peace",
+      "publisher": "Project Gutenberg (first published 1919)",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ],
+      "author": "John Maynard Keynes",
+      "date_published": "1919"
+    },
+    {
+      "id": "src-afe",
+      "url": "https://afe.easia.columbia.edu/special/china_1750_mayfourth.htm",
+      "title": "Before and After the May Fourth Movement",
+      "publisher": "Asia for Educators, Columbia University",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ungeneva",
+      "url": "https://www.ungeneva.org/en/about/league-of-nations/overview",
+      "title": "The League of Nations",
+      "publisher": "United Nations Office at Geneva",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd",
+      "url": "https://www.wikidata.org/wiki/Q2946",
+      "title": "Palace of Versailles (Q2946)",
+      "publisher": "Wikidata",
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.coordinate_sources"
+      ]
     }
   ],
-  "reviewer_note": "Pin is the Chateau de Versailles; the opened pages say only \"Done at Versailles\". The USHMM page gives 7 May 1919 for presentation of the treaty to Germany, not the signing, so it supports only the army and territory terms.",
-  "author": "historian-agent:o-s50",
-  "updated": "2026-12-24",
+  "reviewer_note": "Territory share differs by source (13 vs about 10 percent); Shandong and Cologne pins stand for areas.",
+  "author": "historian-agent:s-draft",
+  "updated": "2026-12-26",
   "published_at": "2026-10-22T10:40:17.639Z",
   "changelog": [
     {
@@ -157,42 +328,269 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 145,
     "beats": [
       {
-        "span": "1919-01",
-        "action": "flow.arcs { from: [51.51, -0.13, 41.9, 12.5, 38.9, -77.04], to: [48.86, 2.35], labels: ['Peace conference in Paris'] }",
-        "caption": "The winners of the First World War meet in Paris to decide the terms.",
-        "source": "src-nam-versailles",
-        "consequence": false
-      },
-      {
-        "span": "1919-06-28",
-        "action": "marker.pin { at: [48.8044252, 2.1202853], label: 'Versailles, 28 June 1919' }",
-        "caption": "Germany signs in the palace of Versailles. The treaty has 440 articles.",
-        "source": "src-tna-versailles",
-        "consequence": false
-      },
-      {
-        "span": "1919-07",
-        "action": "numbers.counter { value: 13, unit: per cent of its territory lost, lat: 51.5, lon: 11 }",
-        "caption": "Germany loses land and may keep an army of only 100,000 men. It must accept responsibility for the war.",
+        "span": "1918-11-11",
+        "action": "marker.pin { at: [49.427, 2.906], label: 'Armistice at Compiegne' }",
+        "caption": "German leaders sign an armistice, an agreement to stop fighting, in the forest of Compiègne.",
         "source": "src-ushmm-versailles",
         "consequence": false
       },
       {
-        "span": "1920-01",
-        "action": "marker.pin { at: [46.2, 6.15], label: 'League of Nations, Geneva' }",
-        "caption": "The same treaty creates the League of Nations, which is meant to prevent the next war.",
+        "span": "1919-01",
+        "action": "flow.arcs { from: [51.51, -0.13, 38.9, -77.04, 41.9, 12.5], to: [48.86, 2.35], labels: ['Paris'], alt: 1.2 }",
+        "caption": "In January a peace conference meets just outside Paris. Leaders of the United Kingdom, France, the United States and Italy dominate it.",
+        "source": "src-state",
+        "consequence": false
+      },
+      {
+        "span": "1919-05-07",
+        "action": "marker.pin { at: [48.8044252, 2.1202853], label: 'Versailles' }",
+        "caption": "At Versailles, the German delegation is handed the treaty for signature. Germany is held liable for massive war damage.",
+        "source": "src-ushmm-versailles",
+        "consequence": false
+      },
+      {
+        "span": "1919-06-16",
+        "action": "sites.show { at: [-6.8, 39.28, 4.05, 9.7, -22.56, 17.08], labels: ['German East Africa', 'Cameroons', 'South West Africa'], alt: 0.9 }",
+        "caption": "The Allies refuse to return colonies, citing cruel German rule in East Africa, the Cameroons and South West Africa.",
+        "source": "src-frus-allied",
+        "consequence": false
+      },
+      {
+        "span": "1919-06-28",
+        "action": "marker.pin { at: [48.8049, 2.1204], label: 'Signing, 28 June' }",
+        "caption": "At Versailles, Germany signs the treaty. It has 440 articles and sets up the League of Nations.",
         "source": "src-tna-versailles",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1919-06-28",
+        "action": "sites.show { at: [48.58, 7.75, 50.63, 6.04, 52.41, 16.93, 54.35, 18.65], labels: ['Alsace', 'Eupen', 'Poznan', 'Danzig'], alt: 0.5 }",
+        "caption": "Germany gives up Alsace and Lorraine to France, Eupen to Belgium and Poznan to Poland. Danzig becomes a Free City.",
+        "source": "src-ushmm-versailles",
+        "consequence": true,
+        "media": 1
+      },
+      {
+        "span": "1919-06-28",
+        "action": "marker.pin { at: [36.07, 120.38], label: 'Shandong rights' }",
+        "caption": "German rights in China go to Japan instead of back to China. Chinese anger had already burst into mass protest in May 1919.",
+        "source": "src-afe",
         "consequence": true
+      },
+      {
+        "span": "1919-06-28",
+        "action": "marker.pin { at: [50.94, 6.96], label: 'Rhineland' }",
+        "caption": "The Rhineland is to be demilitarised and occupied. The German army is limited to 100,000 men, and air forces are forbidden.",
+        "source": "src-ushmm-versailles",
+        "consequence": true
+      },
+      {
+        "span": "1920-03-19",
+        "action": "marker.pin { at: [38.9, -77.04], label: 'US Senate' }",
+        "caption": "The United States Senate fails to ratify the treaty. The United States never joins the League of Nations.",
+        "source": "src-state",
+        "consequence": true
+      },
+      {
+        "span": "1920-11-15",
+        "action": "marker.pin { at: [46.2265, 6.14], label: 'League in Geneva' }",
+        "caption": "In Geneva, 41 member states open the first Assembly of the League of Nations.",
+        "source": "src-ungeneva",
+        "consequence": true
+      },
+      {
+        "span": "1921",
+        "action": "numbers.counter { value: 132, unit: billion gold marks, lat: 50.94, lon: 6.96 }",
+        "caption": "A commission sets the reparations Germany must pay at 132 billion gold marks. Germans resent the harsh terms.",
+        "source": "src-state",
+        "consequence": true
+      },
+      {
+        "span": "2026",
+        "action": "marker.pin { at: [51.4813, -0.2795], label: 'British copy, Kew' }",
+        "caption": "Today The National Archives at Kew holds the authenticated British copy of the Treaty of Versailles.",
+        "source": "src-tna-versailles",
+        "consequence": false
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "At Versailles, near Paris, the winners of the First World War set the terms of peace with Germany. Germany lost 13 percent of its land and all its overseas colonies, and its army was capped at 100,000 men. Many Germans saw a dictated peace. The Allies called it a peace of justice.",
+  "what": "The Treaty of Versailles was the peace treaty between Germany and the victorious Allied and Associated Powers after the First World War. It was signed at Versailles, outside Paris, on 28 June 1919, five years after the assassination of Franz Ferdinand that had sparked the war. It has 440 articles in 15 parts.\n\nThe war had killed nearly ten million soldiers, and scholars suggest that up to thirteen million civilians died directly or indirectly because of it. Britain, France, the United States and Italy led the talks. Germany was not allowed to take part.\n\nGermany had to give back Alsace and Lorraine to France and hand other land to Belgium, Czechoslovakia and Poland. Danzig, a city with many Germans, became a Free City. In all, the US Holocaust Memorial Museum counts a loss of 13 percent of German territory and 10 percent of its people. The US State Department puts the loss in Europe at about 10 percent of prewar territory. Germany also gave up all its overseas possessions.\n\nThe army was limited to 100,000 men and air forces were banned. Germany accepted responsibility, with its allies, for the loss and damage caused by the war, and had to pay reparations (money and goods for war damage).\n\nThe treaty also set out the Covenant, or founding rules, of the League of Nations. German colonies became mandates: lands run by another power under the League. In East Asia, Germany's rights in Shandong went to Japan, not back to China, and Chinese crowds protested.\n\nPeople still disagree about whether the terms were fair. The German delegation said the German people could not bear them. The Allies replied that they were just. The British economist John Maynard Keynes argued that such a harsh peace was neither right nor workable. The National Archives at Kew keeps the authenticated British copy.",
+  "how": "Germany agreed to an armistice (a stop to the fighting) on 11 November 1918. Many German leaders believed the peace would follow US President Woodrow Wilson's Fourteen Points, a list of war aims that included the right of peoples to choose their own government.\n\nThe conference opened in January 1919. A Council of Four made the main decisions: David Lloyd George of Britain, Georges Clemenceau of France, Wilson, and Vittorio Orlando of Italy. France insisted on very large reparations and feared a German recovery and a new war.\n\nThe terms were presented to the German delegation at Versailles on 7 May. The delegation sent long written objections. On 16 June the Allies replied that the treaty must be accepted or rejected as it stood, and gave five days for an answer. Germany signed on 28 June.\n\nThe treaty left the final reparations bill to a commission. In 1921 it set the total at 132 billion gold marks.",
+  "why_it_matters": "The treaty redrew the map of Germany, moved its colonies to new rulers and tied the first worldwide League to the peace settlement. The United States Senate did not ratify it, so the United States made a separate peace with Germany in 1921 and never joined the League.\n\nIn Germany, the war guilt clause, the reparations and the military limits were widely resented. Calls to overturn the treaty helped radical right-wing parties, including Adolf Hitler's Nazi Party, win mainstream voters. The Holocaust Memorial Museum links the peace of 1919 to the Second World War twenty years later. It was one cause among others: hyperinflation by 1923 and the Great Depression also weakened the German republic.\n\nWhat if the Senate had approved the treaty, and the United States had joined the League? The League might have carried more weight. Nobody can know whether that would have kept the peace.",
+  "who": [
+    {
+      "name": "Woodrow Wilson",
+      "role": "US president, a leader of the talks and champion of the League",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Georges Clemenceau",
+      "role": "French premier who pressed for heavy reparations",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "David Lloyd George",
+      "role": "British leader in the Council of Four",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Vittorio Orlando",
+      "role": "Italian premier in the Council of Four",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Germany",
+      "role": "Defeated power that was kept out of the talks and had to accept the terms",
+      "type": "state",
+      "record_id": null
+    },
+    {
+      "name": "People of the German colonies",
+      "role": "Placed under new rulers as League mandates",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "China",
+      "role": "Saw German rights in Shandong passed to Japan",
+      "type": "state",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "German peace delegation, May 1919",
+      "account": "The demands broke the promise of a peace of justice and were more than the German people could bear.",
+      "sources": [
+        "src-frus-german"
+      ]
+    },
+    {
+      "holder": "Allied and Associated Powers, June 1919",
+      "account": "Germany's rulers had committed a great crime by making war, and the treaty was fundamentally a peace of justice.",
+      "sources": [
+        "src-frus-allied"
+      ]
+    },
+    {
+      "holder": "John Maynard Keynes, British economist, 1919",
+      "account": "A crushing, so-called Carthaginian peace was neither right nor possible, and the treaty did nothing to rebuild Europe's economy.",
+      "sources": [
+        "src-keynes"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "deaths_soldiers",
+      "label": "Soldiers who died in the war",
+      "low": 10000000,
+      "high": 10000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1918",
+      "source": "src-ushmm-versailles",
+      "note": "The page says nearly ten million."
+    },
+    {
+      "field": "deaths_civilians",
+      "label": "Civilian deaths linked to the war",
+      "low": 13000000,
+      "high": 13000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1918",
+      "source": "src-ushmm-versailles",
+      "note": "An upper figure: as many as thirteen million, direct and indirect. No official count was kept."
+    },
+    {
+      "field": "territory_lost",
+      "label": "German territory lost",
+      "low": 10,
+      "high": 13,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "1919",
+      "source": "src-ushmm-versailles",
+      "note": "13 percent (USHMM); about 10 percent of prewar territory in Europe (US State Department)."
+    },
+    {
+      "field": "army_cap",
+      "label": "Limit on the German army",
+      "low": 100000,
+      "high": 100000,
+      "unit": "men",
+      "estimate": false,
+      "as_of": "from 31 March 1920",
+      "source": "src-avalon-military",
+      "note": "Article 160."
+    },
+    {
+      "field": "reparations_total",
+      "label": "Reparations total set in 1921",
+      "low": 132000000000,
+      "high": 132000000000,
+      "unit": "gold marks",
+      "estimate": false,
+      "as_of": "1921",
+      "source": "src-state",
+      "note": "Set by commission, on top of an earlier payment required by the treaty."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Signing of Peace in the Hall of Mirrors, painting by William Orpen (1919)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/William_Orpen_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors%2C_Versailles.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:William_Orpen_-_The_Signing_of_Peace_in_the_Hall_of_Mirrors,_Versailles.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "William Orpen / Imperial War Museum Collections",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "German territorial losses after the First World War (map)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/German_losses_after_WWI.svg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:German_losses_after_WWI.svg",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "credit": "User:52 Pickup, based on a Dutch Wikipedia map",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Traité de Versailles",
+      "language": "fr",
+      "period": "1919 to present"
+    },
+    {
+      "name": "Versailler Vertrag",
+      "language": "de",
+      "period": "1919 to present"
+    }
+  ],
+  "layers": [
+    "wars"
+  ]
 }

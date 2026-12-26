@@ -1,14 +1,13 @@
 {
   "id": "-7my-formation-of-the-sahara",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "historian-agent:sonnet-sahara",
+  "updated": "2026-12-26",
   "kind": "process",
   "title": "Formation of the Sahara desert",
-  "summary": "During the Tortonian stage of the Late Miocene, about seven to eleven million years ago, the shrinkage of the ancient Tethys Sea weakened the African summer monsoon. This triggered progressive aridification across North Africa, initiating the formation of the modern Sahara desert. The transition created the largest hot desert on Earth, profoundly altering regional atmospheric circulation and continental ecosystems.",
+  "summary": "North Africa was once much greener. Climate models suggest a shrinking ancient ocean weakened the summer rains and let the Sahara form, 7 to 11 million years ago. Experts still disagree about its age.",
   "when": {
     "start": {
       "year": -11000000
@@ -22,21 +21,21 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Climate modeling dates the primary Tortonian aridification trigger to approximately 7 to 11 million years ago (Zhang et al. 2014); eolian sand dune deposits in northern Chad confirm desert conditions by approximately 7 Ma (Schuster et al. 2006)."
+      "note": "Climate models point to the Tortonian, about 7 to 11 million years ago (Zhang et al. 2014); dune deposits in northern Chad are dated to 7 million years (Schuster et al. 2006). An older view puts the desert at 2 to 3 million years, and the dune reading has been challenged."
     },
     "as_recorded": [
       {
         "calendar": "Ma",
-        "value": "Tortonian stage (∼7–11 Myr ago)",
-        "source": "src-nature-zhang2014"
+        "value": "Tortonian stage (∼7-11 Myr ago)",
+        "source": "src-zhang"
       },
       {
         "calendar": "years ago",
-        "value": "Tortonian stage (~7-11 million years ago)",
-        "source": "src-sciencedaily-sahara"
+        "value": "7,000,000-year-old eolian dune deposits",
+        "source": "src-schuster"
       }
     ],
-    "display": "c. 11–7 million years ago (Tortonian stage)"
+    "display": "c. 11–7 million years ago (onset disputed)"
   },
   "where": {
     "lat": 23.079722,
@@ -49,8 +48,18 @@
     },
     "uncertainty_km": 2500,
     "coordinate_sources": [
-      "src-wikidata-sahara"
-    ]
+      "src-wikidata-sahara",
+      "src-osm"
+    ],
+    "historical_geography_source": "src-larrasoana",
+    "paleo": {
+      "lat": 18.32,
+      "lon": 12.44,
+      "age_ma": 9,
+      "plate_model": "MERDITH2021",
+      "source": "src-gplates",
+      "note": "MULLER2019 gives 21.43 N, 10.55 E and PALEOMAP 22.81 N, 12.11 E: the models differ by a few degrees."
+    }
   },
   "regions": [
     "northern_africa"
@@ -63,7 +72,7 @@
     "score": 4,
     "justification": "Created the largest hot desert on Earth, profoundly altering African atmospheric circulation and terrestrial habitats."
   },
-  "confidence": "probable",
+  "confidence": "contested",
   "audience_note": null,
   "related": [
     {
@@ -77,39 +86,107 @@
     {
       "id": "species-sahelanthropus-tchadensis",
       "type": "related"
+    },
+    {
+      "id": "-23my-asian-monsoon",
+      "type": "related"
+    },
+    {
+      "id": "-20my-arabia-eurasia-collision",
+      "type": "related"
+    },
+    {
+      "id": "-8my-expansion-of-c4-grasslands",
+      "type": "related"
     }
   ],
   "sources": [
     {
-      "id": "src-nature-zhang2014",
-      "url": "https://www.nature.com/articles/nature13705",
-      "title": "Aridification of the Sahara desert caused by Tethys Sea shrinkage during the Late Miocene",
-      "publisher": "Nature (Springer Nature)",
-      "author": "Zhongshi Zhang, Gilles Ramstein, Mathieu Schuster, Camille Li, Camille Contoux, Qing Yan",
+      "id": "src-zhang",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:25230661%20AND%20SRC:MED&resultType=core&format=json",
+      "title": "Aridification of the Sahara desert caused by Tethys Sea shrinkage during the Late Miocene (abstract)",
+      "publisher": "Nature (abstract served by Europe PMC)",
+      "author": "Zhang Z, Ramstein G, Schuster M, Li C, Contoux C, Yan Q",
       "date_published": "2014-09-17",
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-schuster",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16469920%20AND%20SRC:MED&resultType=core&format=json",
+      "title": "The age of the Sahara desert (abstract)",
+      "publisher": "Science, AAAS (abstract served by Europe PMC)",
+      "author": "Schuster M, Duringer P, Ghienne JF, Vignaud P, Mackaye HT, Likius A, Brunet M",
+      "date_published": "2006-02-10",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-vignaud",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/nature00880%22&resultType=core&format=json",
+      "title": "Geology and palaeontology of the Upper Miocene Toros-Menalla hominid locality, Chad (abstract)",
+      "publisher": "Nature (abstract served by Europe PMC)",
+      "author": "Vignaud P, Duringer P, Mackaye HT, and others",
+      "date_published": "2002-07-11",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-larrasoana",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0076514",
+      "title": "Dynamics of Green Sahara Periods and Their Role in Hominin Evolution",
+      "publisher": "PLOS ONE",
+      "author": "Larrasoaña JC, Roberts AP, Rohling EJ",
+      "date_published": "2013-10-16",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation"
       ]
     },
     {
       "id": "src-sciencedaily-sahara",
       "url": "https://www.sciencedaily.com/releases/2014/09/140918091030.htm",
       "title": "Is Sahara Desert several million years older than previously thought?",
-      "publisher": "ScienceDaily",
+      "publisher": "ScienceDaily (press release from Uni Research)",
       "author": "Uni Research",
       "date_published": "2014-09-18",
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "journalism",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "animation"
       ]
     },
     {
@@ -119,44 +196,137 @@
       "publisher": "Wikidata",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://www.openstreetmap.org/node/9412354612",
+      "title": "OpenStreetMap: Sahara (desert node)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-gplates",
+      "url": "https://gws.gplates.org/reconstruct/reconstruct_points/?points=12.612222,23.079722&time=9&model=MERDITH2021",
+      "title": "GPlates Web Service reconstruction, MERDITH2021 model",
+      "publisher": "EarthByte Group, University of Sydney",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.paleo"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the exact onset date: climate models identify Tortonian Tethys shrinkage (~7–11 Ma), while eolian dune deposits in Chad confirm desert conditions by ~7 Ma.",
+  "reviewer_note": "Least sure of the age: dune reading is challenged, and the 7-11 million year window is a model result. Nature pages were unavailable, so abstracts come from Europe PMC.",
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 150,
     "beats": [
       {
-        "span": "c. 11 million years ago",
-        "action": "pulse { lat: 36, lon: 25, radius_km: 1800, label: 'The Tethys Sea shrinks' }",
-        "caption": "A great sea north of Africa is shrinking.",
-        "source": "src-nature-zhang2014",
-        "consequence": false
-      },
-      {
-        "span": "c. 9 million years ago",
-        "action": "flow.arcs { from: [2, 5], to: [15, 10], labels: ['The summer monsoon weakens'] }",
-        "caption": "With less warm water to the north, the African summer monsoon grows weaker.",
-        "source": "src-nature-zhang2014",
-        "consequence": false
-      },
-      {
-        "span": "c. 7 million years ago",
-        "action": "region.fill { lat: 23.08, lon: 12.61, radius_km: 2000, label: 'Sahara' }",
-        "caption": "North Africa dries out step by step. The largest hot desert on Earth begins to form.",
+        "span": "-11000000",
+        "action": "sites.show { at: [35, 18, 43, 34, 42, 50], labels: ['Mediterranean', 'Black Sea', 'Caspian Sea'], alt: 0.8 }",
+        "caption": "The Tethys is a giant ocean. The Mediterranean, Black and Caspian Seas are what will grow out of it.",
         "source": "src-sciencedaily-sahara",
+        "consequence": false
+      },
+      {
+        "span": "-11000000",
+        "action": "marker.pin { at: [20, 10], label: 'Green North Africa', alt: 0.7 }",
+        "caption": "In the models, North Africa starts as a lush land covered in plants all the time.",
+        "source": "src-sciencedaily-sahara",
+        "consequence": false
+      },
+      {
+        "span": "-10000000",
+        "action": "pulse { lat: 36, lon: 45, radius_km: 900, label: 'Tethys shrinks', alt: 0.8 }",
+        "caption": "Between about 7 and 11 million years ago, in the Tortonian stage, the Tethys shrinks.",
+        "source": "src-sciencedaily-sahara",
+        "consequence": false
+      },
+      {
+        "span": "-9500000",
+        "action": "flow.arcs { from: [0, 0], to: [18, 5, 18, 22], labels: ['Weak rain', 'Dry north'], alt: 0.9 }",
+        "caption": "The African summer monsoon, which carries rain north, is drastically weakened.",
+        "source": "src-zhang",
         "consequence": true
+      },
+      {
+        "span": "-9000000",
+        "action": "region.fill { lat: 23, lon: 12, radius_km: 1800, label: 'Desert spreads', alt: 0.9 }",
+        "caption": "Dry, desert conditions can now spread across North Africa.",
+        "source": "src-zhang",
+        "consequence": true
+      },
+      {
+        "span": "-8000000",
+        "action": "marker.pin { at: [34, 25], label: 'Mud on seabed', alt: 0.7 }",
+        "caption": "Dark layers in Mediterranean mud mark green Sahara periods: more than 230 since 8 million years ago.",
+        "source": "src-larrasoana",
+        "consequence": true
+      },
+      {
+        "span": "-7450000",
+        "action": "marker.pin { at: [16.25, 17.5], label: 'Grass in Chad', alt: 0.4 }",
+        "caption": "Teeth of mammals in northern Chad show that C4 grasses, typical of hot savannahs, grow there.",
+        "source": "src-larrasoana",
+        "consequence": false
+      },
+      {
+        "span": "-7000000",
+        "action": "region.fill { lat: 17, lon: 18, radius_km: 350, label: 'Sand dunes', alt: 0.4 }",
+        "caption": "In the northern Chad Basin, wind builds sand dunes: the oldest known sign of desert in the Sahara.",
+        "source": "src-schuster",
+        "consequence": true
+      },
+      {
+        "span": "-6500000",
+        "action": "sites.show { at: [16.25, 17.5], labels: ['Toros-Menalla'], alt: 0.4 }",
+        "caption": "Sahelanthropus, an early human relative, lives close to a lake but not far from sandy desert.",
+        "source": "src-vignaud",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "-2500000",
+        "action": "pulse { lat: 72, lon: -40, radius_km: 1500, label: 'Northern ice', alt: 1.1 }",
+        "caption": "Some 2 to 3 million years ago northern ice sheets appear, adding a new rhythm to the wet and dry swings.",
+        "source": "src-zhang",
+        "consequence": false
+      },
+      {
+        "span": "-6000",
+        "action": "sites.show { at: [22.8, 5.5, 21, 17, 23, 29, 20, -8], labels: ['People', 'live', 'across', 'it'], alt: 0.9 }",
+        "caption": "In the last green spell, after the Ice Age, people live across the entire Sahara.",
+        "source": "src-larrasoana",
+        "consequence": true
+      },
+      {
+        "span": "2013",
+        "action": "marker.pin { at: [23.08, 12.61], label: 'Sahara today', alt: 0.9 }",
+        "caption": "Today the Sahara is largely bare of plants, except in dry valleys, oases and mountains.",
+        "source": "src-larrasoana",
+        "consequence": true,
+        "media": 0
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
+    ]
   },
   "published_at": "2026-10-22T14:01:37.536Z",
   "changelog": [
@@ -169,6 +339,130 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 3,
+      "change": "Full entry"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "enriched"
     }
+  ],
+  "card": "The Sahara is a huge desert across North Africa. Sand dunes found in Chad show that desert existed there 7 million years ago. Yet the region did not stay dry: again and again it turned green, with grassland, lakes and later people.",
+  "what": "The Sahara is the largest hot desert region of North Africa. Its age has long been argued over. A common view held that it first appeared only 2 to 3 million years ago, when ice ages began in the far north.\n\nThen researchers working in the northern Chad Basin found sand dunes, built by wind, that are 7 million years old. They called these the oldest known sign of desert in the Sahara. Others have strongly challenged that reading. Fossils from the same part of Chad show animals that needed water and woodland, such as fish, crocodiles and monkeys, living beside a lake but not far from a sandy desert. Among them was Sahelanthropus, an early relative of humans.\n\nIn 2014 a team used computer climate models to find a cause. Their answer points to a time between about 7 and 11 million years ago. A great ocean called the Tethys was shrinking. This made the African summer monsoon, the seasonal wind that brings rain, much weaker.\n\nThe desert did not then stay the same. Records from sea mud and old lakes show many wet spells, called green Sahara periods, when grassland spread over most of the region. A 2013 study counted more than 230 of them over 8 million years. So this entry treats the date of the desert's birth as unsettled.",
+  "how": "The Tethys was an ancient ocean. The Mediterranean, Black and Caspian Seas are what became of it. North Africa gets much of its rain from the summer monsoon. In the models, the shrinking of the Tethys weakened that monsoon a great deal, so dry, desert conditions could spread.\n\nIt also made the monsoon more sensitive to slow, regular wobbles in the Earth's orbit. These change how much summer sunlight reaches the north. When they strengthened the monsoon, rain pushed north and plants followed. When they weakened it, the desert grew.\n\nAbout 2 to 3 million years ago, ice sheets in the Northern Hemisphere added a second rhythm, swinging with the ice ages and the warm times between them.",
+  "why_it_matters": "The Sahara shapes where plants, animals and people can live. Dry spells cut North Africa off and wet spells opened it. During green periods, animals that needed water or grassland could travel across the region along linked rivers and lakes. The 2013 study argues that this mattered for early humans, who lived in the Sahara again and again. In the most recent green spell, after the last Ice Age, people lived across the whole of it.\n\nThe 2014 team also suggests that the drying probably changed plants and animals in Africa and Asia, with a possible link to the appearance of early human relatives in North Africa. That link is not proven.\n\nWhat if the Tethys had not shrunk? In the models, the monsoon would have stayed much stronger and North Africa might have remained greener for longer. No one can know how life there would then have changed.",
+  "who": [
+    {
+      "name": "Sahelanthropus tchadensis",
+      "role": "Early human relative that lived in Chad near a lake and not far from sandy desert",
+      "type": "species",
+      "record_id": "species-sahelanthropus-tchadensis"
+    },
+    {
+      "name": "People of the last green Sahara",
+      "role": "Lived across the whole Sahara in the wet spell after the last Ice Age",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "dune_age",
+      "label": "Age of the oldest dune deposits reported",
+      "low": 7000000,
+      "high": 7000000,
+      "unit": "years",
+      "estimate": true,
+      "source": "src-schuster",
+      "note": "Dune deposits in the northern Chad Basin; the reading has been challenged."
+    },
+    {
+      "field": "onset_window",
+      "label": "Modelled window for the onset of desert conditions",
+      "low": 7000000,
+      "high": 11000000,
+      "unit": "years ago",
+      "estimate": true,
+      "source": "src-zhang",
+      "note": "From climate model experiments, not a measurement."
+    },
+    {
+      "field": "green_periods",
+      "label": "Green Sahara periods counted since 8 million years ago",
+      "low": 230,
+      "high": 230,
+      "unit": "periods",
+      "estimate": true,
+      "source": "src-larrasoana",
+      "note": "The study says over 230."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A widely held older view, as described by Zhang and colleagues",
+      "account": "The Sahara came into being only about 2 to 3 million years ago, when the Northern Hemisphere began to freeze over.",
+      "sources": [
+        "src-zhang"
+      ]
+    },
+    {
+      "holder": "Schuster and colleagues (2006)",
+      "account": "Wind-blown dunes 7 million years old in northern Chad show that desert existed by then. Other researchers have strongly challenged this reading.",
+      "sources": [
+        "src-schuster",
+        "src-zhang"
+      ]
+    },
+    {
+      "holder": "Zhang and colleagues (2014)",
+      "account": "Climate models point to 7 to 11 million years ago, when the shrinking Tethys weakened the African summer monsoon.",
+      "sources": [
+        "src-zhang"
+      ]
+    },
+    {
+      "holder": "Larrasoaña, Roberts and Rohling (2013)",
+      "account": "The region has not been a lasting desert: orbit-driven monsoons turned it green over and over, at least 230 times since 8 million years ago.",
+      "sources": [
+        "src-larrasoana"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Sahara seen from space",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Sahara_satellite_hires.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sahara_satellite_hires.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "NASA / Cropped from Image:Africa satellite plane.jpg.",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Replica of a Sahelanthropus tchadensis skull from Chad, on museum display",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Sahelanthropus_tchadensis_fossil_hominid_%28Upper_Miocene%2C_6-7_Ma%3B_Toros-Menalla%2C_Djurab_Desert%2C_northwest-central_Chad%2C_northern_Africa%29_%2815276786238%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sahelanthropus_tchadensis_fossil_hominid_(Upper_Miocene,_6-7_Ma;_Toros-Menalla,_Djurab_Desert,_northwest-central_Chad,_northern_Africa)_(15276786238).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "credit": "James St. John",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "الصحراء الكبرى",
+      "language": "ar",
+      "transliteration": "al-Ṣaḥrāʾ al-Kubrā",
+      "period": "present"
+    }
+  ],
+  "layers": [
+    "science"
   ]
 }
