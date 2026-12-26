@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 5,
+  "status": "published",
   "id": "person-alan-turing",
   "kind": "person",
   "title": "Alan Turing",
-  "summary": "Born in London on 23 June 1912, Turing described the abstract machine now named after him in a paper published in 1936. After war was declared in 1939 he worked full time at Bletchley Park on breaking Enigma, and his Hut 8 section deciphered naval messages. He later worked on early computers at the National Physical Laboratory and Manchester, and died at his home in Wilmslow, Cheshire, in June 1954.",
+  "summary": "British mathematician who described a universal computing machine in 1936, helped break German Enigma codes in the Second World War, designed an early computer, and was later convicted for a relationship with a man.",
   "when": {
     "start": {
       "year": 1912,
@@ -64,8 +63,10 @@
     },
     "uncertainty_km": 1,
     "coordinate_sources": [
-      "src-geonames-8468728"
-    ]
+      "src-geonames-8468728",
+      "src-osm-bletchley"
+    ],
+    "historical_geography_source": "src-kings-turing"
   },
   "regions": [
     "europe"
@@ -81,14 +82,26 @@
     "justification": "Mathematician whose 1936 paper and wartime codebreaking helped found computer science."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Discusses a conviction for homosexuality, forced hormone treatment and a death ruled suicide.",
   "related": [
     {
       "id": "1939-world-war-ii",
       "type": "related"
     },
     {
+      "id": "1939-battle-of-the-atlantic",
+      "type": "related"
+    },
+    {
       "id": "person-ada-lovelace",
+      "type": "related"
+    },
+    {
+      "id": "1956-dartmouth-artificial-intelligence",
+      "type": "related"
+    },
+    {
+      "id": "1977-personal-computer",
       "type": "related"
     }
   ],
@@ -100,14 +113,13 @@
       "publisher": "The Turing Digital Archive, King's College, Cambridge",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-23",
+      "accessed": "2026-12-26",
       "class": "archive",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary",
-        "where"
+        "where",
+        "what"
       ]
     },
     {
@@ -117,28 +129,13 @@
       "publisher": "MacTutor History of Mathematics, University of St Andrews",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-23",
+      "accessed": "2026-12-26",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary"
-      ]
-    },
-    {
-      "id": "src-smg-turing",
-      "url": "https://collection.sciencemuseumgroup.org.uk/people/cp37701/alan-turing",
-      "title": "Alan Turing",
-      "publisher": "Science Museum Group",
-      "author": null,
-      "date_published": null,
-      "accessed": "2026-10-23",
-      "class": "museum",
-      "opened": true,
-      "supports": [
-        "when.as_recorded",
-        "summary"
+        "what",
+        "animation"
       ]
     },
     {
@@ -146,13 +143,17 @@
       "url": "https://www.turing.org.uk/publications/dnb.html",
       "title": "Alan Turing - a short biography",
       "publisher": "Andrew Hodges, turing.org.uk",
-      "author": null,
+      "author": "Andrew Hodges",
       "date_published": null,
-      "accessed": "2026-10-23",
+      "accessed": "2026-12-26",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary"
+        "when",
+        "what",
+        "how",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -169,11 +170,132 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-osm-bletchley",
+      "url": "https://www.openstreetmap.org/way/235892598",
+      "title": "Bletchley Park (OpenStreetMap way 235892598)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-npl-turing",
+      "url": "https://www.npl.co.uk/famous-faces/alan-turing",
+      "title": "Alan Turing",
+      "publisher": "National Physical Laboratory",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gov-pardon",
+      "url": "https://www.gov.uk/government/news/royal-pardon-for-ww2-code-breaker-dr-alan-turing",
+      "title": "Royal pardon for WW2 code-breaker Dr Alan Turing",
+      "publisher": "Ministry of Justice (GOV.UK)",
+      "author": null,
+      "date_published": "2013-12-24",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gov-law",
+      "url": "https://www.gov.uk/government/news/thousands-officially-pardoned-under-turings-law",
+      "title": "Thousands officially pardoned under 'Turing's Law'",
+      "publisher": "Ministry of Justice (GOV.UK)",
+      "author": null,
+      "date_published": "2017-01-31",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sherborne",
+      "url": "https://oldshirburnian.org.uk/wp-content/uploads/2016/04/TURING-Alan-Mathison.pdf",
+      "title": "Alan Turing Archive, Sherborne School: Alan Mathison Turing",
+      "publisher": "Sherborne School Archives",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bbc-copeland",
+      "url": "https://www.bbc.com/news/science-environment-18561092",
+      "title": "Alan Turing: Inquest's suicide verdict 'not supportable'",
+      "publisher": "BBC News",
+      "author": "Roland Pease",
+      "date_published": "2012-06-26",
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "perspectives",
+        "what"
+      ]
+    },
+    {
+      "id": "src-paper-1936",
+      "url": "https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf",
+      "title": "On Computable Numbers, with an Application to the Entscheidungsproblem (scan of the 1936 paper)",
+      "publisher": "Proceedings of the London Mathematical Society (copy hosted by University of Virginia)",
+      "author": "A. M. Turing",
+      "date_published": "1936",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-paper-1950",
+      "url": "https://courses.cs.umbc.edu/471/papers/turing.pdf",
+      "title": "Computing Machinery and Intelligence",
+      "publisher": "Mind (copy hosted by University of Maryland, Baltimore County)",
+      "author": "A. M. Turing",
+      "date_published": "1950",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
     }
   ],
-  "reviewer_note": "Death date is disputed between 7 and 8 June 1954 across opened sources; I used 7 June. Bletchley Park coordinates are GeoNames' park point; the summary omits the cause of death.",
-  "author": "historian-agent:essentials-c",
-  "updated": "2026-12-24",
+  "reviewer_note": "Death date (7 or 8 June 1954) and manner (suicide or accident) are disputed; the two-year war-shortening figure is a government claim.",
+  "author": "historian-agent:sonnet-full",
+  "updated": "2026-12-26",
   "published_at": "2026-10-23T14:56:17.037Z",
   "changelog": [
     {
@@ -190,48 +312,235 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "Full entry"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "Full entry"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "Full entry"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 5,
+      "change": "enriched"
     }
   ],
   "animation": {
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "template": "directed",
+    "duration_s": 150,
     "beats": [
       {
         "span": "1912-06-23",
-        "action": "marker.pin { at: [51.51, -0.13], label: 'London' }",
-        "caption": "Alan Turing is born in London.",
+        "action": "marker.pin { at: [51.516, -0.176], label: 'Born in Paddington' }",
+        "caption": "Alan Turing is born on 23 June 1912 in a nursing home in Paddington, London.",
         "source": "src-hodges-turing",
         "consequence": false
       },
       {
         "span": "1936",
-        "action": "marker.pin { at: [52.2, 0.12], label: 'Turing machine' }",
-        "caption": "In 1936 he describes an abstract machine that is now named after him.",
+        "action": "marker.pin { at: [52.204, 0.117], label: 'Cambridge' }",
+        "caption": "At Cambridge, Turing writes On Computable Numbers, describing an abstract machine that follows rules on a tape.",
         "source": "src-mactutor-turing",
         "consequence": false
       },
       {
-        "span": "1939",
+        "span": "1936-09",
+        "action": "route.draw { points: [52.204, 0.117, 40.343, -74.655], labels: ['Cambridge', 'Princeton'], alt: 1.2 }",
+        "caption": "In September 1936 Turing arrives at Princeton University in the United States as a graduate student.",
+        "source": "src-hodges-turing",
+        "consequence": false
+      },
+      {
+        "span": "1939-07",
+        "action": "flow.arcs { from: [52.23, 21.01], to: [51.9965, -0.7426], labels: ['Bletchley Park'], alt: 0.55 }",
+        "caption": "In July 1939 Poland gives British codebreakers vital ideas about Enigma, the German cipher machine.",
+        "source": "src-hodges-turing",
+        "consequence": true
+      },
+      {
+        "span": "1939-09",
         "action": "marker.pin { at: [51.9965, -0.7426], label: 'Bletchley Park' }",
-        "caption": "When war is declared he goes to Bletchley Park to break Enigma. His Hut 8 reads naval messages.",
-        "source": "src-smg-turing",
+        "caption": "When war breaks out, Turing moves full time to Bletchley Park, the British codebreaking centre.",
+        "source": "src-hodges-turing",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1941",
+        "action": "flow.arcs { from: [52.0, -30.0], to: [51.9965, -0.7426], labels: ['Hut 8'], alt: 0.9 }",
+        "caption": "From mid-1941 Hut 8, Turing's section, regularly reads German naval messages, including those of U-boats.",
+        "source": "src-hodges-turing",
+        "consequence": true
+      },
+      {
+        "span": "1946",
+        "action": "marker.pin { at: [51.426, -0.344], label: 'Teddington' }",
+        "caption": "At the National Physical Laboratory, Turing produces his plans for the ACE computer in 1946.",
+        "source": "src-npl-turing",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "1948-10",
+        "action": "route.draw { points: [51.426, -0.344, 53.466, -2.234], labels: ['Teddington', 'Manchester'], alt: 0.4 }",
+        "caption": "In October 1948 Turing moves to Manchester University, where a computer has already run that June.",
+        "source": "src-hodges-turing",
         "consequence": false
       },
       {
-        "span": "1948",
-        "action": "marker.pin { at: [53.47, -2.23], label: 'Manchester' }",
-        "caption": "He works on early computers, at the National Physical Laboratory and in Manchester.",
-        "source": "src-mactutor-turing",
+        "span": "1950",
+        "action": "marker.pin { at: [53.328, -2.232], label: 'Wilmslow' }",
+        "caption": "Settled near Manchester, with a house in Wilmslow, Turing publishes Computing Machinery and Intelligence in the journal Mind in 1950.",
+        "source": "src-hodges-turing",
         "consequence": false
       },
       {
-        "span": "1954-06-07",
-        "action": "marker.pin { at: [53.33, -2.24], label: 'Wilmslow' }",
-        "caption": "He dies at his home in June 1954.",
-        "source": "src-kings-turing",
+        "span": "1952-03-31",
+        "action": "marker.pin { at: [53.302, -2.373], label: 'Knutsford court' }",
+        "caption": "In 1952, at Knutsford Quarter Sessions, Turing pleads guilty to gross indecency with a man. He is put on probation and must accept medical treatment.",
+        "source": "src-sherborne",
+        "consequence": true
+      },
+      {
+        "span": "1954-06",
+        "action": "marker.pin { at: [53.328, -2.232], label: 'Death at home' }",
+        "caption": "In June 1954 Turing dies of cyanide poisoning at home. The coroner rules suicide, though some argue accident.",
+        "source": "src-hodges-turing",
+        "consequence": true,
+        "media": 2
+      },
+      {
+        "span": "2013-12-24",
+        "action": "marker.pin { at: [51.501, -0.1247], label: 'Royal pardon' }",
+        "caption": "On 24 December 2013 the Queen grants Turing a pardon, after a request from Justice Secretary Chris Grayling.",
+        "source": "src-gov-pardon",
+        "consequence": true
+      },
+      {
+        "span": "2017-01-31",
+        "action": "pulse { lat: 54.0, lon: -2.0, radius_km: 350, label: 'Turing Law' }",
+        "caption": "In 2017 the law nicknamed Turing's Law pardons thousands of gay and bisexual men convicted of abolished offences.",
+        "source": "src-gov-law",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "Alan Turing showed in 1936 that one machine, given the right instructions, could do the work of any computing machine. In the Second World War he worked at Bletchley Park to read German messages sent with the Enigma cipher machine. In 1952 he was convicted for homosexual activity, then illegal, and took hormone injections instead of prison. He died of cyanide poisoning in 1954.",
+  "what": "Alan Turing was born in London on 23 June 1912. His father served in the Indian Civil Service, and as a child Alan lived with family friends in England. At Sherborne School he became close to an older pupil, Christopher Morcom, who died in 1930. Turing went to King's College, Cambridge, in 1931.\n\nIn 1936 he wrote a paper about what can be worked out by following fixed rules. To do this he imagined a simple machine that reads and writes symbols on a tape. It is now called a Turing machine. He then spent two years at Princeton in the United States and earned a doctorate.\n\nWhen Britain went to war in 1939, he moved full time to Bletchley Park, the secret codebreaking centre. Germany hid its messages with a cipher machine called Enigma. Building on Polish work, Turing and Gordon Welchman developed the Bombe, a machine that searched for Enigma settings. Turing's team, Hut 8, read German navy messages.\n\nAfter the war he planned a computer at the National Physical Laboratory, then moved to Manchester. In 1950 he asked whether machines can think. He also began to study how living things grow their shapes.\n\nIn 1952, in a court at Knutsford in Cheshire, he was convicted for a relationship with a man, which was then a crime. He lost his security clearance. He was found dead on 8 June 1954. The coroner ruled suicide, but some think it was an accident. Sources give 7 or 8 June as the day he died.",
+  "how": "Turing started from a question in mathematics: is there a fixed method that can decide whether any statement can be proved? To answer it he had to say exactly what a method is. His answer was a machine that follows a table of rules, one symbol at a time. He showed that one universal machine could copy any other if it was given that machine's instructions. That is the basic idea of a program.\n\nAt Bletchley, the Bombe tested possible Enigma settings, using a short piece of guessed text. Naval Enigma was harder. Progress needed captured material and statistical methods, and regular reading began in 1941. A change to the U-boat machine in 1942 shut the codebreakers out for a time.\n\nAfter the war Turing joined the two ideas: his universal machine and fast electronics. His 1946 design, the Automatic Computing Engine, put much of the work into programs instead of extra hardware. Building it was slow, and Manchester ran a working computer first, in June 1948.",
+  "why_it_matters": "Turing's 1936 paper became a foundation of the modern theory of computing. Its universal machine describes what a computer does: one device that can take on any well defined task when given the right program. His 1950 paper gave later thinkers a test to argue about, and his work on biology opened a new line of study.\n\nHis war work mattered too. In 2013 the British government said it helped end the war and save thousands of lives.\n\nHis treatment became a symbol of how the law punished gay men. The government apologised in 2009 and he was pardoned in 2013. In 2017 a law named after him pardoned thousands of men convicted of offences since abolished.\n\nWhat if Turing had not gone to Bletchley Park? Others, including Polish mathematicians and Welchman, worked on Enigma, so the codes might still have been broken. Nobody can know how much longer it would have taken.",
+  "who": [
+    {
+      "name": "Alan Turing",
+      "role": "mathematician and codebreaker",
+      "type": "person",
+      "record_id": "person-alan-turing"
+    },
+    {
+      "name": "Gordon Welchman",
+      "role": "helped develop the Bombe",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Polish mathematicians",
+      "role": "worked on Enigma first and passed on ideas in 1939",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Joan Clarke",
+      "role": "Bletchley colleague to whom Turing was briefly engaged",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gay and bisexual men",
+      "role": "convicted under laws now abolished; pardoned in 2017",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Andrew Hodges, Turing's biographer",
+      "account": "Holds that Turing most likely arranged his death so that his mother could believe it was an accident; the coroner ruled suicide.",
+      "sources": [
+        "src-hodges-turing"
+      ]
+    },
+    {
+      "holder": "Jack Copeland, Turing scholar (2012)",
+      "account": "Argues the inquest evidence does not support suicide and that an accident with cyanide is equally possible.",
+      "sources": [
+        "src-bbc-copeland"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "war_shortened",
+      "label": "Time by which breaking Enigma arguably shortened the war",
+      "low": 2,
+      "high": 2,
+      "unit": "years",
+      "estimate": true,
+      "source": "src-gov-pardon",
+      "note": "The government release says 'arguably' at least two years; it is a claim, not a measurement."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Alan Turing's office in Hut 8, Bletchley Park (modern display)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Alan_Turing%27s_office_in_Hut_8._%2842837274815%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alan_Turing%27s_office_in_Hut_8._(42837274815).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "Steve Elliott from UK / Alan Turing's office in Hut 8.",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The Pilot ACE computer in a museum",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Pilot_ACE_%28432823379%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pilot_ACE_(432823379).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "credit": "Cristiano Betta from London, UK / Pilot ACE",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Statue of Alan Turing, Sackville Gardens, Manchester",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Alan_Turing_Sackville_Gardens.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Sackville_Gardens.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "MrBauer24 / Own work",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Alan Mathison Turing",
+      "language": "en",
+      "transliteration": null,
+      "period": "1912–1954"
+    }
+  ],
+  "layers": [
+    "science",
+    "wars"
+  ]
 }
