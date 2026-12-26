@@ -1,3 +1,3 @@
-Least sure: several facts rest on short Encyclopedia.com entries. "Copts attacked" rests on one opinionated scholarly article (Pierce). Rabaa figures come via Human Rights Watch (an advocacy group), including the official counts it quotes; Hama estimates range widely. Membership of 500,000 is one source's figure.
-Picture: one CC BY-SA 3.0 own-work photo of Rabaa mosque; portraits found had unknown authors and were rejected.
-Editor call: how to frame violence by the Brotherhood and by states against it; Brotherhood's own view is given only through the UK review's quotation. Jamaat beat placed at Lahore per the source.
+Least sure: Copt casualty counts differ (USCIRF, a US government body: at least seven Copts; Human Rights Watch: at least three Copts and one Muslim verified). Rabaa figures come via Human Rights Watch; Hama estimates range widely. Several older dates rest on short Encyclopedia.com entries. The membership figure and the opinionated Pierce article were removed. The Copt coverage is mainly August 2013.
+Picture: one CC BY-SA 3.0 own-work photo of Rabaa mosque; portraits found had unknown authors.
+Editor call: framing of violence by the Brotherhood and by states against it; the Brotherhood's own view appears only through the UK review's quotation.
