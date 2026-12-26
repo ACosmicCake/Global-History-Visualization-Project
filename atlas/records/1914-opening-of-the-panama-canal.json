@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "needs_review",
   "id": "1914-opening-of-the-panama-canal",
   "kind": "event",
   "title": "Opening of the Panama Canal",
-  "summary": "The United States finished the Panama Canal on 15 August 1914, joining the Atlantic and Pacific oceans by an 80-kilometre waterway of two-lane locks. It followed the 1903 Hay-Bunau-Varilla Treaty, which granted a ten-mile-wide strip, and a French attempt that began in 1880 and failed with about 20,000 lives lost. Panama took over operation at noon on 31 December 1999.",
+  "summary": "In 1914 the United States completed a canal across Panama that joined the Atlantic and Pacific oceans. Thousands of workers, mostly from the Caribbean, built it, and many died. Panama took over the canal in 1999.",
   "when": {
     "start": {
       "year": 1914,
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 40,
     "coordinate_sources": [
-      "src-wd-panama"
-    ]
+      "src-wd-panama",
+      "src-osm"
+    ],
+    "historical_geography_source": "src-state-panama"
   },
   "regions": [
     "latin_america_caribbean"
@@ -58,7 +59,8 @@
   "domains": [
     "trade_exploration",
     "built_world",
-    "science_technology"
+    "science_technology",
+    "disease"
   ],
   "scale": "modern",
   "importance": {
@@ -66,19 +68,36 @@
     "justification": "The canal that joined the Atlantic and Pacific for shipping and shaped US-Panama relations for decades."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Describes many worker deaths, disease and racial segregation.",
   "related": [
-    {
-      "id": "-3my-closure-of-isthmus-of-panama",
-      "type": "related"
-    },
     {
       "id": "1869-opening-of-the-suez-canal",
       "type": "related"
     },
     {
+      "id": "-3my-closure-of-isthmus-of-panama",
+      "type": "related"
+    },
+    {
       "id": "1914-world-war-i",
       "type": "contemporary"
+    },
+    {
+      "id": "person-theodore-roosevelt",
+      "type": "related",
+      "title": "Theodore Roosevelt"
+    },
+    {
+      "id": "1903-panama-independence",
+      "type": "caused_by",
+      "title": "Independence of Panama",
+      "because": "The new republic signed the treaty that let the United States build the canal."
+    },
+    {
+      "id": "1977-torrijos-carter-treaties",
+      "type": "caused",
+      "title": "Torrijos-Carter Treaties",
+      "because": "Disputes over American control of the canal led to new treaties."
     }
   ],
   "sources": [
@@ -89,12 +108,14 @@
       "publisher": "Embassy of the Republic of Panama in the United States",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "government",
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "what",
+        "why_it_matters",
+        "animation"
       ]
     },
     {
@@ -104,12 +125,16 @@
       "publisher": "US Department of State, Office of the Historian",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-26",
       "class": "government",
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "what",
+        "how",
+        "numbers",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -125,11 +150,120 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://nominatim.openstreetmap.org/search?q=Panama+Canal&format=json&limit=1",
+      "title": "Panama Canal (Nominatim search result)",
+      "publisher": "OpenStreetMap (Nominatim gazetteer)",
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-acp",
+      "url": "https://pancanal.com/en/history-of-the-panama-canal/",
+      "title": "Learn about the history of the Panama Canal",
+      "publisher": "Autoridad del Canal de Panama",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-hay",
+      "url": "https://avalon.law.yale.edu/20th_century/pan001.asp",
+      "title": "Hay-Bunau-Varilla Treaty, 18 November 1903",
+      "publisher": "Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-state-carter",
+      "url": "https://history.state.gov/milestones/1977-1980/panama-canal",
+      "title": "The Panama Canal and the Torrijos-Carter Treaties",
+      "publisher": "Office of the Historian, US Department of State",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nara",
+      "url": "https://rediscovering-black-history.blogs.archives.gov/2014/11/18/a-callin-from-colon-photographs-of-black-employees-working-on-the-panama-canal",
+      "title": "A Callin from Colon: Photographs of Black Employees Working on the Panama Canal",
+      "publisher": "US National Archives",
+      "accessed": "2026-12-26",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "who",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-smithsonian",
+      "url": "https://www.smithsonianmag.com/history/how-panama-canal-took-huge-toll-on-contract-workers-who-built-it-180968822/",
+      "title": "How the Panama Canal Took a Huge Toll On the Contract Workers Who Built It",
+      "publisher": "Smithsonian Magazine",
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-lindahall",
+      "url": "https://lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/09-life-in-the-zone/people-dying-every-day",
+      "title": "People Dying Every Day",
+      "publisher": "Linda Hall Library",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pbs",
+      "url": "https://www.pbs.org/wgbh/americanexperience/features/panama-canal-working-panama-canal/",
+      "title": "Working on the Panama Canal",
+      "publisher": "PBS American Experience",
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Single point on the canal from Wikidata (9.12, -79.75); the waterway is about 80 km long so uncertainty is 40 km. The 15 August date is on the Embassy of Panama page only; the State page says 1914. The first transit by SS Ancon is not on an opened government page, so it is not claimed. Least sure of the exact date being corroborated by a second publisher.",
-  "author": "historian-agent:o-s41",
-  "updated": "2026-12-24",
+  "reviewer_note": "Death toll is the official figure and probably far too low; 15 August date rests on the Panama embassy page.",
+  "author": "historian-agent:s-draft",
+  "updated": "2026-12-26",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -149,46 +283,245 @@
   ],
   "published_at": "2026-10-22T10:06:19.064Z",
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 40,
+    "duration_s": 150,
     "beats": [
       {
         "span": "1880",
-        "action": "flow.arcs { from: [48.86, 2.35], to: [9.12, -79.75], labels: ['The French try first'] }",
-        "caption": "A French company begins to dig. It fails, and about 20,000 people lose their lives.",
-        "source": "src-embassy-panama",
+        "action": "marker.pin { at: [9.08, -79.68], label: 'French digging' }",
+        "caption": "A French company led by Ferdinand de Lesseps starts digging a canal across Panama.",
+        "source": "src-state-panama",
         "consequence": false
       },
       {
-        "span": "1903",
-        "action": "marker.pin { at: [9.12, -79.75], label: 'The Canal Zone' }",
-        "caption": "A treaty gives the United States a strip of land ten miles wide.",
+        "span": "1889",
+        "action": "numbers.counter { value: 20000, unit: lives lost, prefix: about, lat: 9.08, lon: -79.68 }",
+        "caption": "After nine years and about 20,000 deaths, malaria, yellow fever and other troubles leave the French bankrupt.",
+        "source": "src-state-panama",
+        "consequence": true
+      },
+      {
+        "span": "1903-11-03",
+        "action": "sites.show { at: [8.98, -79.52, 9.36, -79.9], labels: ['Panama City', 'Colon'], alt: 0.2 }",
+        "caption": "US warships go to Panama City and Colón, and Panama declares independence from Colombia.",
         "source": "src-state-panama",
         "consequence": false
+      },
+      {
+        "span": "1903-11-18",
+        "action": "marker.pin { at: [38.9, -77.04], label: 'Treaty in Washington' }",
+        "caption": "In Washington, a treaty gives the United States a ten-mile-wide zone across Panama.",
+        "source": "src-hay",
+        "consequence": false
+      },
+      {
+        "span": "1905",
+        "action": "marker.pin { at: [8.96, -79.55], label: 'Mosquito brigades' }",
+        "caption": "William Gorgas starts a campaign against yellow fever. Brigades fumigate houses and kill mosquito larvae.",
+        "source": "src-pbs",
+        "consequence": false
+      },
+      {
+        "span": "1907",
+        "action": "flow.arcs { from: [13.19, -59.54], to: [9.12, -79.75], labels: ['West Indian workers'], alt: 0.55 }",
+        "caption": "By 1907 there are 24,000 workers, more than three quarters from the West Indies, many from Barbados.",
+        "source": "src-pbs",
+        "consequence": false
+      },
+      {
+        "span": "1908-12-12",
+        "action": "marker.pin { at: [9.1, -79.69], label: 'Bas Obispo blast' }",
+        "caption": "At Bas Obispo, dynamite explodes early. It kills 26 men and wounds 49.",
+        "source": "src-lindahall",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1913-10",
+        "action": "marker.pin { at: [9.27, -79.92], label: 'Gatun Lake' }",
+        "caption": "With a landslide still blocking the channel, the chief engineer releases water from Gatun Lake to fill the canal.",
+        "source": "src-lindahall",
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1914-08-15",
-        "action": "route.draw { points: [9.35, -79.92, 9.12, -79.75, 8.93, -79.56], labels: [Atlantic, '80 kilometres', Pacific], alt: 0.12 }",
-        "caption": "The canal opens. Locks lift ships over the land from one ocean to the other.",
+        "action": "route.draw { points: [9.36, -79.92, 9.27, -79.92, 9.05, -79.65, 8.95, -79.56], labels: [Atlantic, '', '', Pacific], alt: 0.12 }",
+        "caption": "The United States finishes the canal. An 80-kilometre waterway now links the Atlantic and Pacific.",
         "source": "src-embassy-panama",
         "consequence": false
       },
       {
-        "span": "1915",
-        "action": "route.draw { points: [40.71, -74.01, 20, -73.8, 9.12, -79.75, 12, -90, 37.77, -122.42], labels: ['New York', '', Panama, '', 'San Francisco'] }",
-        "caption": "Ships no longer have to go around South America.",
-        "source": "src-state-panama",
-        "consequence": false
+        "span": "1964",
+        "action": "marker.pin { at: [8.96, -79.55], label: 'Flag riot' }",
+        "caption": "A riot over flying the Panamanian flag in the Canal Zone briefly breaks US-Panama relations.",
+        "source": "src-state-carter",
+        "consequence": true
       },
       {
         "span": "1999-12-31",
-        "action": "marker.pin { at: [9.12, -79.75], label: 'Noon, 31 December 1999' }",
-        "caption": "Panama takes the canal over.",
+        "action": "marker.pin { at: [8.98, -79.52], label: 'Panama takes over' }",
+        "caption": "At noon, Panama takes over full operation of the canal under the Torrijos-Carter Treaties of 1977.",
+        "source": "src-embassy-panama",
+        "consequence": true
+      },
+      {
+        "span": "2007-09",
+        "action": "route.draw { points: [9.29, -79.92, 9.12, -79.75, 9.0, -79.6], labels: [Atlantic, '', Pacific], alt: 0.12 }",
+        "caption": "Panama starts adding a third lane for bigger ships, doubling the capacity of the canal.",
         "source": "src-embassy-panama",
         "consequence": true
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "The Panama Canal is a waterway of about 80 kilometres with locks that lift ships over land. A French attempt failed, and the United States finished the job in 1914. Workers, mostly from the Caribbean, paid a heavy price. Panama has run it since 1999.",
+  "what": "The Panama Canal is a waterway about 80 kilometres long across one of the narrowest parts of the Americas. It joins the Atlantic and Pacific oceans. Locks (chambers with gates that work like water lifts) raise ships to Gatun Lake, 26 metres above sea level, and lower them again on the other side. The United States completed the canal in 1914. Panama's embassy gives 15 August as the date.\n\nA French effort came first. It was led by Ferdinand de Lesseps, the builder of the Suez Canal, and began digging in 1880. Malaria, yellow fever and money troubles defeated it. About 20,000 people lost their lives.\n\nIn 1903 the United States backed Panama's break from Colombia. A treaty then gave the United States control of a zone ten miles wide across the new country.\n\nBuilding took about ten years. Most workers were Black people from the West Indies, the Caribbean islands, and many came from Barbados. There were also workers from Spain and elsewhere. The official death toll of the United States period is 5,609, but many historians think the true number was several times higher. Disease, explosions, landslides and accidents all killed. Hundreds more, perhaps thousands, were permanently injured. Whole villages and forests were flooded to make Gatun Lake.\n\nPanamanians long argued over American control. Under treaties signed in 1977, Panama took over full control at noon on 31 December 1999.",
+  "how": "The United States first tried to agree terms with Colombia, which then ruled Panama. Colombia's congress rejected the deal. President Theodore Roosevelt sent warships, and Panama declared independence on 3 November 1903. Two weeks later, Philippe Bunau-Varilla, a French engineer acting for Panama, signed a treaty in Washington.\n\nThe Americans drained swamps and fought mosquitoes. A sanitation force led by William Gorgas screened patients, fumigated houses and poured oil on breeding water. A great dam on the Chagres River created Gatun Lake. Crews blasted and dug the Culebra Cut through the hills, where landslides kept filling it again. Workers were split into two pay classes. Skilled, mostly white workers were on the \"gold roll\". Mostly Black, unskilled workers were on the \"silver roll\".",
+  "why_it_matters": "The canal made a short cut between two oceans. By September 2010, one million ships had passed through it. Today it links ports around the world, and work to add a third lane for bigger ships began in 2007.\n\nIt was also a lesson in power. The United States held a zone that cut Panama in two, and many Panamanians questioned the treaty that allowed it. In 1964 a riot over flying the Panamanian flag briefly broke off relations. The 1977 treaties led to the handover of 1999.\n\nThe human cost fell heavily on Caribbean workers, who faced poor conditions, low pay and little help when injured.\n\nWhat if Colombia had accepted the first treaty? Panama might not have broken away when it did, and the canal zone might have had a different history. Nobody can know.",
+  "who": [
+    {
+      "name": "West Indian workers",
+      "role": "Made up most of the labour force, doing the hardest and most dangerous jobs",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "West Indian women",
+      "role": "Some followed the workers to the Canal Zone",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Ferdinand de Lesseps",
+      "role": "Led the French attempt",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Theodore Roosevelt",
+      "role": "US president who backed Panama and oversaw the project",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Philippe Bunau-Varilla",
+      "role": "French engineer who signed the 1903 treaty for Panama",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "William Gorgas",
+      "role": "Led the fight against yellow fever",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Republic of Panama",
+      "role": "Granted the zone in 1903 and took over the canal in 1999",
+      "type": "state",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "United States government at the time",
+      "account": "The canal showed American skill and economic power and was praised as a great foreign policy success.",
+      "sources": [
+        "src-state-panama"
+      ]
+    },
+    {
+      "holder": "Many Panamanians",
+      "account": "The 1903 treaty was doubtful: their envoy had not lived in Panama for seventeen years and lacked formal consent.",
+      "sources": [
+        "src-state-carter"
+      ]
+    },
+    {
+      "holder": "Historians of the workers, told in Smithsonian magazine",
+      "account": "Triumphant talk hid harsh conditions, segregation and thin compensation for mostly Caribbean workers.",
+      "sources": [
+        "src-smithsonian"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "deaths_french",
+      "label": "Lives lost in the French attempt",
+      "low": 20000,
+      "high": 20000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1889",
+      "source": "src-state-panama",
+      "note": "Approximately."
+    },
+    {
+      "field": "deaths_us",
+      "label": "Official deaths in the US period",
+      "low": 5609,
+      "high": 5609,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1914",
+      "source": "src-smithsonian",
+      "note": "Official figure; many historians think the real toll was several times higher."
+    },
+    {
+      "field": "workers",
+      "label": "Workers employed in construction",
+      "low": 40000,
+      "high": 57000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1914",
+      "source": "src-nara",
+      "note": "Panama Canal Authority figure of almost 57,000; Smithsonian magazine says more than 40,000."
+    },
+    {
+      "field": "length",
+      "label": "Length of the canal",
+      "low": 80,
+      "high": 80,
+      "unit": "kilometres",
+      "estimate": true,
+      "as_of": "today",
+      "source": "src-acp",
+      "note": "Approximate."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Canal de Panamá",
+      "language": "es",
+      "period": "1914 to present"
+    }
+  ],
+  "layers": [
+    "trade"
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Culebra Cut at Bas Obispo, looking south, 22 April 1912",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Culebra_Cut_at_Bas_Obispo_Looking_South_from_Panama_RR_Relocation_-_April_22%2C_1912_-_DPLA_-_6f3eac73e72eccba6cf5b0b80f919f0c.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Culebra_Cut_at_Bas_Obispo_Looking_South_from_Panama_RR_Relocation_-_April_22,_1912_-_DPLA_-_6f3eac73e72eccba6cf5b0b80f919f0c.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Panama Canal Company / US National Archives (identifier 100996108)",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Culebra Cut during construction, about 1910",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Culebra_Cut_-_Panama_Canal_LCCN2014696304.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Culebra_Cut_-_Panama_Canal_LCCN2014696304.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Bain News Service / Library of Congress",
+      "verified": true
+    }
+  ]
 }
