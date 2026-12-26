@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s40",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "historian-agent:sonnet-draft",
+  "updated": "2026-12-26",
   "id": "1917-balfour-declaration",
   "kind": "event",
   "title": "Balfour Declaration",
-  "summary": "On 2 November 1917 British foreign secretary Arthur Balfour wrote to Lord Rothschild, of the British Zionist Federation, that the government favoured a national home for the Jewish people in Palestine, provided the civil and religious rights of existing non-Jewish communities were protected. The letter did not explicitly promise a state. One encyclopedia says it gave the Zionist movement legitimacy and that, for the Arabs of Palestine, it came to symbolize British abandonment of Arab independence goals.",
+  "summary": "In a short letter of 2 November 1917, Britain backed a national home for the Jewish people in Palestine while saying other communities’ civil and religious rights must be protected. It shaped a conflict that continues.",
   "when": {
     "start": {
       "year": 1917
@@ -49,8 +48,10 @@
     },
     "uncertainty_km": 10,
     "coordinate_sources": [
-      "src-wd-london"
-    ]
+      "src-wd-london",
+      "src-geonames-london"
+    ],
+    "historical_geography_source": "src-ebsco-balfour"
   },
   "regions": [
     "europe",
@@ -63,36 +64,79 @@
   "scale": "event",
   "importance": {
     "score": 4,
-    "justification": "It was a British government statement on Palestine that shaped later Zionist and Arab relations with Britain."
+    "justification": "It was a British government pledge on Palestine that shaped Zionist and Arab relations with Britain and the conflict that followed."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "A contested subject with violence and mass displacement; views of different sides are credited to their holders.",
   "related": [
     {
       "id": "1914-world-war-i",
-      "type": "related"
+      "type": "caused_by",
+      "because": "Britain made the pledge during the war partly to win Jewish support for the Allies and to hold the Holy Land afterwards."
     },
     {
-      "id": "place-jerusalem",
+      "id": "1897-zionism",
+      "type": "caused_by",
+      "because": "Zionist leaders pressed the British government to back a Jewish national home."
+    },
+    {
+      "id": "1948-israeli-declaration-of-independence",
+      "type": "caused",
+      "because": "The pledge and the Mandate that carried it out let the Jewish national home grow into the basis for a state."
+    },
+    {
+      "id": "1916-sykes-picot-agreement",
       "type": "related"
     },
     {
       "id": "polity-ottoman-empire",
+      "type": "related"
+    },
+    {
+      "id": "1920-league-of-nations",
+      "type": "related"
+    },
+    {
+      "id": "1948-palestinian-nakba",
+      "type": "related"
+    },
+    {
+      "id": "1948-arab-israeli-conflict",
+      "type": "related"
+    },
+    {
+      "id": "place-jerusalem",
       "type": "related"
     }
   ],
   "perspectives": [
     {
       "holder": "Zionist leaders (as described by EBSCO)",
-      "account": "Official recognition by a major power lent legitimacy to the movement; Zionists read the letter expansively, expecting unlimited Jewish immigration.",
+      "account": "Recognition by a world power made their movement legitimate. They read the letter broadly and expected unlimited Jewish immigration.",
       "sources": [
         "src-ebsco-balfour"
       ]
     },
     {
-      "holder": "Many Arabs (as described by EBSCO)",
-      "account": "For the Arabs of Palestine the declaration came to symbolize British abandonment of Arab independence goals; cooperation between Arabs and Zionists ended in 1919.",
+      "holder": "Many Arabs (as described by EBSCO and a UN study)",
+      "account": "Britain had abandoned Arab independence. Palestinians objected that the national home denied their own right to self-government.",
       "sources": [
+        "src-ebsco-balfour",
+        "src-un-study"
+      ]
+    },
+    {
+      "holder": "British government, 1922",
+      "account": "The pledge did not mean that all Palestine would become a Jewish national home, or that the Arab people, language or culture would be made subordinate.",
+      "sources": [
+        "src-avalon-1922"
+      ]
+    },
+    {
+      "holder": "Edwin Montagu and other non-Zionist Jews",
+      "account": "Judaism was a faith, not a nationality, and a national home could put Jews elsewhere under suspicion.",
+      "sources": [
+        "src-un-study",
         "src-ebsco-balfour"
       ]
     }
@@ -108,7 +152,10 @@
       "opened": true,
       "supports": [
         "summary",
-        "when"
+        "when",
+        "what",
+        "animation",
+        "media"
       ]
     },
     {
@@ -123,7 +170,12 @@
       "supports": [
         "summary",
         "when",
-        "where"
+        "where",
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -137,10 +189,90 @@
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-un-study",
+      "url": "https://www.un.org/unispal/history2/origins-and-evolution-of-the-palestine-problem/part-i-1917-1947/",
+      "title": "The Origins and Evolution of the Palestine Problem, Part I: 1917-1947",
+      "publisher": "United Nations (UNISPAL)",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-un-nakba",
+      "url": "https://www.un.org/unispal/about-the-nakba/",
+      "title": "About the Nakba",
+      "publisher": "United Nations (The Question of Palestine)",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-avalon-mandate",
+      "url": "https://avalon.law.yale.edu/20th_century/palmanda.asp",
+      "title": "The Palestine Mandate",
+      "publisher": "The Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-avalon-1922",
+      "url": "https://avalon.law.yale.edu/20th_century/brwh1922.asp",
+      "title": "British White Paper of June 1922",
+      "publisher": "The Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-avalon-1939",
+      "url": "https://avalon.law.yale.edu/20th_century/brwh1939.asp",
+      "title": "British White Paper of 1939",
+      "publisher": "The Avalon Project, Yale Law School",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geonames-london",
+      "url": "https://www.geonames.org/2643743",
+      "title": "GeoNames: London (2643743)",
+      "publisher": "GeoNames",
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
     }
   ],
-  "reviewer_note": "Contested topic; perspectives attributed to the secondary source. Pin is London (where the letter was issued per EBSCO), uncertainty 10 km; no building is named by the pages opened.",
-  "published_at": "2026-10-22T09:57:10.244Z",
+  "reviewer_note": "Contested topic. Much of the detail rests on a UN study prepared for Palestinian-rights work; its counts and its legal view should be checked against a second scholarly source.",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -156,41 +288,233 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "new"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "1917-11-02",
-        "action": "marker.pin { at: [51.5072, -0.1275], label: 'London' }",
-        "caption": "The British foreign secretary Arthur Balfour writes a letter to Lord Rothschild.",
-        "source": "src-avalon-balfour",
+        "span": "1915-10",
+        "action": "marker.pin { at: [21.42, 39.83], label: 'Mecca' }",
+        "caption": "Britain’s official in Egypt, McMahon, writes to Sherif Husain of Mecca that Britain will support Arab independence, within limits.",
+        "source": "src-un-study",
+        "consequence": false
+      },
+      {
+        "span": "1916",
+        "action": "polity.show { names: [Ottoman Empire], as_of: 1916, label: 'Ottoman lands', keep: 0 }",
+        "caption": "Britain, France and Russia secretly agree on how to split Ottoman Arab lands into zones of influence.",
+        "source": "src-un-study",
+        "consequence": false
+      },
+      {
+        "span": "1917-02",
+        "action": "marker.pin { at: [51.5072, -0.1275], label: 'Zionists meet Sykes' }",
+        "caption": "In London, Zionists meet Sir Mark Sykes, who helps shape British policy in the Middle East.",
+        "source": "src-un-study",
         "consequence": false
       },
       {
         "span": "1917-11-02",
-        "action": "marker.pin { at: [31.8, 35.1], label: 'Palestine' }",
-        "caption": "The government favours a national home for the Jewish people in Palestine. It does not promise a state.",
+        "action": "pulse { lat: 31.78, lon: 35.22, radius_km: 120, label: 'A national home' }",
+        "caption": "Balfour writes that Britain favours a national home in Palestine for the Jewish people.",
         "source": "src-avalon-balfour",
-        "consequence": false
+        "consequence": true,
+        "media": 0
       },
       {
-        "span": "1917-11-02",
-        "action": "pulse { lat: 31.8, lon: 35.1, radius_km: 120, label: 'A condition' }",
-        "caption": "The civil and religious rights of the other communities must be protected.",
-        "source": "src-avalon-balfour",
-        "consequence": false
+        "span": "1917-12",
+        "action": "marker.pin { at: [31.78, 35.22], label: 'British occupation' }",
+        "caption": "From December 1917 Palestine is under British military occupation.",
+        "source": "src-un-study",
+        "consequence": true
       },
       {
-        "span": "1920",
-        "action": "pulse { lat: 31.8, lon: 35.1, radius_km: 600, label: 'Two meanings' }",
-        "caption": "It gives the Zionist movement standing. For the Arabs of Palestine it comes to mean that Britain has given up on Arab independence.",
-        "source": "src-ebsco-balfour",
+        "span": "1920-04",
+        "action": "marker.pin { at: [43.82, 7.78], label: 'San Remo' }",
+        "caption": "The Allies meet at San Remo and settle that Palestine goes to Britain.",
+        "source": "src-un-study",
+        "consequence": true
+      },
+      {
+        "span": "1922-07",
+        "action": "region.fill { lat: 31.6, lon: 35.0, radius_km: 120, label: 'The Mandate', keep: 0 }",
+        "caption": "The League of Nations writes the pledge into the Mandate, under which Britain runs Palestine.",
+        "source": "src-avalon-mandate",
+        "consequence": true
+      },
+      {
+        "span": "1929-08",
+        "action": "pulse { lat: 31.7767, lon: 35.2345, radius_km: 90, label: 'Western Wall clashes' }",
+        "caption": "A dispute over the Wailing Wall in Jerusalem sparks clashes. 220 people die and 520 are injured, Arabs and Jews.",
+        "source": "src-un-study",
+        "consequence": true
+      },
+      {
+        "span": "1936",
+        "action": "numbers.counter { range: [275, 1000], unit: people dead, lat: 32.05, lon: 34.75 }",
+        "caption": "A Palestinian strike and revolt begins. By its end in October, between 275 and 1,000 people are dead.",
+        "source": "src-un-study",
+        "consequence": true
+      },
+      {
+        "span": "1939-05",
+        "action": "marker.pin { at: [51.5072, -0.1275], label: 'White Paper' }",
+        "caption": "Britain limits Jewish immigration to 75,000 over five years.",
+        "source": "src-avalon-1939",
+        "consequence": true
+      },
+      {
+        "span": "1948",
+        "action": "sites.show { at: [32.08, 34.78, 31.78, 35.22], labels: ['Israel declared', 'War'] }",
+        "caption": "Israel declares independence. War follows, and more than half of the Palestinian population is permanently displaced.",
+        "source": "src-un-nakba",
+        "consequence": true
+      },
+      {
+        "span": "2023",
+        "action": "region.fill { lat: 32.5, lon: 36.5, radius_km: 500, label: 'Refugees today' }",
+        "caption": "More than 5 million Palestine refugees are scattered throughout the Middle East, says the UN relief agency.",
+        "source": "src-un-nakba",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "On 2 November 1917 Arthur Balfour, Britain’s foreign secretary, wrote to Lord Rothschild that the government favoured a national home for the Jewish people in Palestine. Zionists, who wanted a Jewish homeland there, welcomed it. Many Arabs saw it as Britain abandoning their hopes of independence.",
+  "what": "The Balfour Declaration is a short letter, with a pledge of 67 words, from the British foreign secretary, Arthur Balfour, to Lord Rothschild, president of the British Zionist Federation. It is dated 2 November 1917, during the First World War. Zionism was the movement for a Jewish homeland.\n\nThe pledge said the government viewed \"with favour\" a national home for the Jewish people in Palestine and would help to achieve it. It added two conditions. Nothing should harm the civil and religious rights of the \"existing non-Jewish communities\" there. Nothing should harm the rights or political status of Jews in other countries.\n\nIt did not promise a Jewish state, and it did not name the Arabs. A United Nations study says Arabs, Christian and Muslim, were more than 90 per cent of the people of Palestine and owned about 97 per cent of its land.\n\nPalestine then belonged to the Ottoman Empire. British forces occupied it in December 1917. In 1922 the League of Nations, an association of states set up after the war, wrote the pledge into the Mandate, the document that gave Britain the job of running Palestine.\n\nPeople still disagree about it. Britain later said Palestine had been left out of an earlier promise of Arab independence, but Palestinian and Arab leaders reject that. Violence between Arabs and Jews grew, with dead and injured on both sides, and the conflict it helped to start is still not over.",
+  "how": "Zionist leaders, above all the scientist Chaim Weizmann, built friendships with British politicians. In February 1917 Zionists met Sir Mark Sykes, an official who helped shape British Middle East policy, in London.\n\nBalfour and Prime Minister David Lloyd George had religious sympathy for the idea. British leaders also hoped to win Jewish support for the war, and they wanted to control the Holy Land afterwards.\n\nThe wording was argued over. A UN study counts six drafts, and says the United States agreed before the letter went out. A Zionist draft said Palestine should be \"reconstituted as the national home of the Jewish people\". The final text spoke only of a national home in Palestine.\n\nEdwin Montagu, the only Jewish member of the cabinet, opposed it strongly. He feared that it would make people question the loyalty of British Jews and cause trouble with Muslims in India.\n\nBritain had also made promises to Arabs. In 1915 Sir Henry McMahon wrote to Sherif Husain of Mecca about Arab independence. In 1916 Britain, France and Russia made the secret Sykes-Picot agreement to divide Ottoman Arab lands into zones of influence.",
+  "why_it_matters": "The letter turned a movement's hope into the policy of a great power. It gave Zionism standing, and Jewish immigration to Palestine rose under British rule. A UN study counts about 100,000 Jewish immigrants in the 1920s and about 232,000 legal ones in the 1930s.\n\nPalestinians resisted. Clashes in 1929 left 220 dead and 520 injured on both sides. A revolt began in 1936. In 1939 Britain limited Jewish immigration, when Jews in Europe badly needed refuge.\n\nIn 1948 Israel was declared. In the war that followed more than half of the Palestinians were permanently displaced. Palestinians call this the Nakba, or catastrophe.\n\nWhat if the letter had not been sent? Britain might still have taken Palestine and Zionists might still have come. But without a great power's written pledge, their movement would have had a weaker claim. Nobody can know how history would then have gone.",
+  "who": [
+    {
+      "name": "Arthur Balfour",
+      "role": "British foreign secretary who signed the letter",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Lord Rothschild",
+      "role": "President of the British Zionist Federation, who received it",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Chaim Weizmann",
+      "role": "Scientist and Zionist leader who pressed for the pledge",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Edwin Montagu",
+      "role": "Only Jewish cabinet member; opposed it",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Arabs of Palestine",
+      "role": "The large majority of the people, not named in the letter",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Jews",
+      "role": "Supporters and opponents of Zionism; settlers and residents in Palestine",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "arab_share",
+      "label": "Arab share of the people of Palestine in 1917",
+      "low": 90,
+      "high": 90,
+      "unit": "per cent",
+      "estimate": true,
+      "as_of": "1917",
+      "source": "src-un-study",
+      "note": "The UN study says over 90 per cent."
+    },
+    {
+      "field": "population_1922",
+      "label": "People in Palestine, 1922 census",
+      "low": 750000,
+      "high": 750000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1922",
+      "source": "src-un-study",
+      "note": "Officially estimated at about 750,000."
+    },
+    {
+      "field": "dead_1929",
+      "label": "Dead in the 1929 clashes, Arabs and Jews",
+      "low": 220,
+      "high": 220,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "August 1929",
+      "source": "src-un-study",
+      "note": "With 520 injured, on both sides."
+    },
+    {
+      "field": "dead_1936",
+      "label": "Dead in the 1936 strike and revolt",
+      "low": 275,
+      "high": 1000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "October 1936",
+      "source": "src-un-study",
+      "note": "Official count 275; a British Royal Commission estimated 1,000. Later years of the revolt add more."
+    },
+    {
+      "field": "refugees",
+      "label": "Palestine refugees today",
+      "low": 5000000,
+      "high": 5000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "about 2023",
+      "source": "src-un-nakba",
+      "note": "UNRWA says more than 5 million. These pages give no death figure for the 1948 war on either side."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Balfour Declaration, the signed letter of 2 November 1917",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Balfour_declaration_unmarked.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Balfour_declaration_unmarked.jpg",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "credit": "United Kingdom Government, signed by Arthur Balfour / British Library, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "وعد بلفور",
+      "language": "ar",
+      "transliteration": "Waʿd Balfūr",
+      "period": "Name in Arabic"
+    },
+    {
+      "name": "הצהרת בלפור",
+      "language": "he",
+      "transliteration": "Hatzharat Balfour",
+      "period": "Name in Hebrew"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "wars"
+  ],
+  "published_at": "2026-12-26T17:00:27.466Z"
 }

@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1919-fascism",
   "kind": "movement",
   "title": "Fascism as a movement",
-  "summary": "On 23 March 1919 Benito Mussolini founded the Fasci italiani di combattimento at a meeting of about fifty interventionists, former socialists, syndicalists, arditi and futurists in Milan's Piazza San Sepolcro. Its squads attacked unions, socialist cooperatives and opposition papers. In 1921 the movement became the National Fascist Party, and after the March on Rome in 1922 Mussolini ruled Italy as dictator until 1943. His was the first fully fledged fascist regime, a model for other movements across interwar Europe.",
+  "summary": "In Milan in 1919 Benito Mussolini founded a small nationalist movement. Its armed squads helped carry it to power in 1922. The dictatorship that followed inspired others, waged war, and persecuted people in Italy and Africa.",
   "when": {
     "start": {
       "year": 1919
@@ -27,11 +26,6 @@
         "calendar": "Gregorian",
         "value": "23 marzo 1919 diede vita ai Fasci italiani di combattimento, in una riunione che si svolse a Milano, in un palazzo di piazza S. Sepolcro",
         "source": "src-treccani-gentile"
-      },
-      {
-        "calendar": "Gregorian",
-        "value": "23 Mar 1919 Benito Mussolini creates the Fasci Italiani di Combattimento",
-        "source": "src-worldhistory-mussolini"
       }
     ],
     "display": "1919–1945"
@@ -47,16 +41,18 @@
     },
     "uncertainty_km": 1,
     "coordinate_sources": [
-      "src-wikidata-q3902322"
-    ]
+      "src-wikidata-q3902322",
+      "src-osm"
+    ],
+    "historical_geography_source": "src-treccani-gentile"
   },
   "regions": [
     "europe"
   ],
   "domains": [
     "law_politics_rights",
-    "civilizations_empires",
-    "wars_conflict"
+    "wars_conflict",
+    "atrocity_injustice"
   ],
   "scale": "modern",
   "importance": {
@@ -64,7 +60,7 @@
     "justification": "Created the first fascist regime and the model copied across interwar Europe, leading towards the Second World War (R3 D3 T2 L3)."
   },
   "confidence": "established",
-  "audience_note": "Mentions political violence by fascist squads.",
+  "audience_note": "Describes political violence, massacres, camps, poison gas and the deportation of Jews.",
   "related": [
     {
       "id": "person-benito-mussolini",
@@ -73,40 +69,132 @@
     {
       "id": "person-adolf-hitler",
       "type": "related"
+    },
+    {
+      "id": "1924-06-10-assassination-of-giacomo-matteotti",
+      "type": "has_part"
+    },
+    {
+      "id": "1935-10-03-second-italo-ethiopian-war",
+      "type": "caused",
+      "because": "The fascist regime chose to invade Ethiopia in 1935."
+    },
+    {
+      "id": "1937-02-19-yekatit-12-massacre",
+      "type": "has_part"
+    },
+    {
+      "id": "1939-world-war-ii",
+      "type": "related"
+    },
+    {
+      "id": "1941-the-holocaust",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 165,
     "beats": [
       {
         "span": "1919-03-23",
-        "action": "marker.pin { at: [45.462997, 9.185097], label: 'Milan, 23 March 1919' }",
-        "caption": "Benito Mussolini gathers about fifty people in a hall on a square in Milan and founds a movement.",
+        "action": "marker.pin { at: [45.463, 9.1852], label: 'Milan meeting' }",
+        "caption": "In a building on Piazza San Sepolcro in Milan, Mussolini and about fifty supporters found a fighting movement.",
+        "source": "src-treccani-gentile",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1921-04",
+        "action": "pulse { lat: 44.84, lon: 11.62, radius_km: 120, label: 'Squad raids' }",
+        "caption": "By April 1921, squad raids have driven hundreds of local officials and union organisers from their posts.",
+        "source": "src-saluppo",
+        "consequence": true
+      },
+      {
+        "span": "1921-11",
+        "action": "marker.pin { at: [41.89, 12.48], label: 'A party' }",
+        "caption": "At a congress in Rome in November, the movement turns into the National Fascist Party, squads included.",
         "source": "src-treccani-gentile",
         "consequence": false
       },
       {
-        "span": "1921",
-        "action": "region.fill { lat: 44.7, lon: 10.8, radius_km: 170, label: 'Squads' }",
-        "caption": "Its squads attack trade unions, cooperatives and newspapers. In 1921 it becomes a party.",
-        "source": "src-treccani-gentile",
-        "consequence": false
-      },
-      {
-        "span": "1922-10-28",
-        "action": "flow.arcs { from: [45.46, 9.19], to: [41.89, 12.51], labels: ['March on Rome'] }",
-        "caption": "After the March on Rome Mussolini takes power. He will rule as dictator until 1943.",
-        "source": "src-worldhistory-mussolini",
-        "consequence": false
-      },
-      {
-        "span": "1933",
-        "action": "sites.show { at: [41.89, 12.51, 52.52, 13.4, 40.42, -3.7, 48.21, 16.37], labels: [Italy, Germany, Spain, Austria] }",
-        "caption": "His regime is the first of its kind and a model for movements all over Europe.",
+        "span": "1922-10",
+        "action": "flow.arcs { from: [40.85, 14.27], to: [41.9, 12.48], labels: ['March on Rome'] }",
+        "caption": "After a rally in Naples the fascists March on Rome, and the king makes Mussolini prime minister.",
         "source": "src-treccani-gentile",
         "consequence": true
+      },
+      {
+        "span": "1923-11",
+        "action": "marker.pin { at: [48.14, 11.58], label: 'Munich copies', alt: 0.45 }",
+        "caption": "In Munich, Hitler takes the March on Rome as a model for a coup attempt that fails.",
+        "source": "src-ushmm-putsch",
+        "consequence": true
+      },
+      {
+        "span": "1924-06-10",
+        "action": "marker.pin { at: [41.912, 12.473], label: 'Matteotti seized' }",
+        "caption": "A fascist squad seizes the socialist deputy Giacomo Matteotti in Rome and murders him.",
+        "source": "src-turismoroma",
+        "consequence": true
+      },
+      {
+        "span": "1926",
+        "action": "polity.show { names: [Kingdom of Italy], as_of: 1926, label: 'One party', keep: 0 }",
+        "caption": "By the end of 1926 the regime has banned all parties, unions and associations that are not fascist.",
+        "source": "src-treccani-gentile",
+        "consequence": true
+      },
+      {
+        "span": "1930",
+        "action": "pulse { lat: 31.0, lon: 17.5, radius_km: 250, label: 'Desert camps', alt: 0.45 }",
+        "caption": "In Libya, the people of Cyrenaica are confined in camps in the Sirtica; an estimated 40,000 to 48,000 die.",
+        "source": "src-dipasquale",
+        "consequence": true
+      },
+      {
+        "span": "1935-10-03",
+        "action": "region.fill { lat: 11.0, lon: 39.0, radius_km: 500, label: 'Ethiopia invaded', alt: 0.55 }",
+        "caption": "Italian forces cross into Ethiopia. They use poison gas in the war that follows.",
+        "source": "src-sipri",
+        "consequence": true
+      },
+      {
+        "span": "1937-02",
+        "action": "marker.pin { at: [9.03, 38.75], label: 'Addis massacre' }",
+        "caption": "In Addis Ababa, Blackshirts and fascist civilians massacre Ethiopians over three days.",
+        "source": "src-hurst",
+        "consequence": true
+      },
+      {
+        "span": "1938",
+        "action": "marker.pin { at: [41.89, 12.48], label: 'Racial laws' }",
+        "caption": "The regime in Italy begins to pass laws against Jews.",
+        "source": "src-ushmm-italy",
+        "consequence": true
+      },
+      {
+        "span": "1943-10",
+        "action": "flow.arcs { from: [44.87, 10.9], to: [50.03, 19.18], labels: ['To Auschwitz'], alt: 0.5 }",
+        "caption": "Under German occupation, 4,733 Jews are deported from transit camps to Auschwitz; only 314 survive.",
+        "source": "src-ushmm-italy",
+        "consequence": true
+      },
+      {
+        "span": "1945-04",
+        "action": "marker.pin { at: [46.0, 9.21], label: 'Mussolini shot' }",
+        "caption": "Partisans catch Mussolini as he flees and shoot him at Giulino di Mezzegra.",
+        "source": "src-treccani-gentile",
+        "consequence": false
+      },
+      {
+        "span": "1974",
+        "action": "marker.pin { at: [41.9121, 12.4735], label: 'Matteotti monument' }",
+        "caption": "Italy had about 50,000 Jews in 1933, and thousands emigrated after the laws of 1938. In Rome, a monument to Matteotti now stands near the place where he was seized.",
+        "source": "src-turismoroma",
+        "consequence": false
       }
     ]
   },
@@ -118,32 +206,164 @@
       "publisher": "Istituto della Enciclopedia Italiana",
       "author": "Emilio Gentile",
       "date_published": "2012",
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-26",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "where",
-        "summary",
-        "animation"
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives"
       ]
     },
     {
-      "id": "src-worldhistory-mussolini",
-      "url": "https://www.worldhistory.org/Benito_Mussolini/",
-      "title": "Benito Mussolini: Founder of Fascism",
-      "publisher": "World History Encyclopedia",
-      "author": "Fabio Sappino",
-      "date_published": "2025-07-23",
-      "accessed": "2026-11-13",
+      "id": "src-ushmm-fascism",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/fascism-1",
+      "title": "Fascism",
+      "publisher": "United States Holocaust Memorial Museum",
+      "author": "USHMM",
+      "date_published": "2020s",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-ushmm-italy",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/italy",
+      "title": "Italy",
+      "publisher": "United States Holocaust Memorial Museum",
+      "author": "USHMM",
+      "date_published": "2020s",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-ushmm-putsch",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/beer-hall-putsch-munich-putsch",
+      "title": "Beer Hall Putsch (Munich Putsch)",
+      "publisher": "United States Holocaust Memorial Museum",
+      "author": "USHMM",
+      "date_published": "2020s",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-saluppo",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/ABFBA250CF47B328C76852572B74DCBF/S0960777319000390a.pdf/paramilitary-violence-and-fascism-imaginaries-and-practices-of-squadrismo-19191925.pdf",
+      "title": "Paramilitary Violence and Fascism: Imaginaries and Practices of Squadrismo, 1919-1925",
+      "publisher": "Cambridge University Press (Contemporary European History)",
+      "author": "Alessandro Saluppo",
+      "date_published": "2019",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-dipasquale",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FAFA1592C6350550622B210623CF57CE/S0020859018000299a.pdf/other_at_home_deportation_and_transportation_of_libyans_to_italy_during_the_colonial_era_19111943.pdf",
+      "title": "The \"Other\" at Home: Deportation and Transportation of Libyans to Italy during the Colonial Era (1911-1943)",
+      "publisher": "Cambridge University Press (International Review of Social History)",
+      "author": "Francesca Di Pasquale",
+      "date_published": "2018",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-sipri",
+      "url": "https://www.sipri.org/sites/default/files/Italo-Ethiopian-war.pdf",
+      "title": "The use of chemical weapons in the 1935-36 Italo-Ethiopian War",
+      "publisher": "Stockholm International Peace Research Institute",
+      "author": "Lina Grip and John Hart",
+      "date_published": "2009",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-hurst",
+      "url": "https://www.hurstpublishers.com/book/addis-ababa-massacre/",
+      "title": "The Addis Ababa Massacre (Ian Campbell), publisher description",
+      "publisher": "Hurst Publishers",
+      "author": "Hurst Publishers",
+      "date_published": "2017",
+      "accessed": "2026-12-26",
       "class": "reference",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "summary",
-        "animation"
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-doctrine",
+      "url": "https://sjsu.edu/faculty/wooda/2B-HUM/Readings/The-Doctrine-of-Fascism.pdf",
+      "title": "The Doctrine of Fascism",
+      "publisher": "San Jose State University (course reading)",
+      "author": "Benito Mussolini",
+      "date_published": "1932",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-dimitrov",
+      "url": "https://www.marxists.org/reference/archive/dimitrov/works/1935/08_02.htm",
+      "title": "The Fascist Offensive and the Tasks of the Communist International",
+      "publisher": "Marxists Internet Archive",
+      "author": "Georgi Dimitrov",
+      "date_published": "1935",
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-turismoroma",
+      "url": "https://www.turismoroma.it/en/places/monument-giacomo-matteotti",
+      "title": "Monument to Giacomo Matteotti",
+      "publisher": "Turismo Roma (City of Rome)",
+      "author": "Roma Capitale",
+      "date_published": "2020s",
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters"
       ]
     },
     {
@@ -160,11 +380,85 @@
         "where",
         "where.coordinate_sources"
       ]
+    },
+    {
+      "id": "src-foot",
+      "url": "https://research-information.bris.ac.uk/ws/files/319053231/A_micro_history_of_Fascist_violence_Squadristi_victims_and_perpetrators.pdf",
+      "title": "A micro-history of Fascist violence. Squadristi, victims and perpetrators",
+      "publisher": "Journal of Modern Italian Studies (University of Bristol repository)",
+      "author": "John Foot",
+      "date_published": "2022",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-witkowski",
+      "url": "https://www.cambridge.org/core/journals/modern-italy/article/fascism-on-trial-rodolfo-graziani-and-the-manipulation-of-historical-consciousness-in-postwar-italy/4DA73A10BC4D0B707D294F154460AA67",
+      "title": "Fascism on trial: Rodolfo Graziani and the manipulation of historical consciousness in postwar Italy",
+      "publisher": "Cambridge University Press (Modern Italy)",
+      "author": "Victoria Witkowski",
+      "date_published": "2025",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-tsww",
+      "url": "https://www.thesecondworldwar.org/interbellum/second-italo-ethiopian-war/atrocities-1/yekatit-12",
+      "title": "Yekatit 12",
+      "publisher": "TheSecondWorldWar.org",
+      "author": "TheSecondWorldWar.org",
+      "date_published": "2020s",
+      "accessed": "2026-12-26",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-ushmm-numbers",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/documenting-numbers-of-victims-of-the-holocaust-and-nazi-persecution",
+      "title": "Documenting Numbers of Victims of the Holocaust and Nazi Persecution",
+      "publisher": "United States Holocaust Memorial Museum",
+      "author": "USHMM",
+      "date_published": "2020s",
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://www.openstreetmap.org/way/172326974",
+      "title": "Piazza San Sepolcro, Milano",
+      "publisher": "OpenStreetMap",
+      "author": "OpenStreetMap contributors",
+      "date_published": "2026",
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
+      ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: summary rewritten from Treccani and WHE; Pin moved from Milan centre to Piazza San Sepolcro (Wikidata). End 1945 kept (Mussolini shot April 1945, WHE).",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Ethiopian war casualties rest on a Soviet estimate; the Addis Ababa range comes from a non-academic history site.",
+  "author": "historian-agent:sonnet-5-6",
+  "updated": "2026-12-26",
   "published_at": "2026-11-13T07:59:08.590Z",
   "changelog": [
     {
@@ -176,6 +470,179 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 3,
+      "change": "Expanded the outline into a full entry"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "Fascism began in Italy in 1919 as a small movement around Benito Mussolini. Armed squads beat and killed opponents, and in 1922 Mussolini became prime minister. His dictatorship inspired Hitler, conquered Ethiopia, passed laws against Jews and fell in the Second World War.",
+  "what": "Fascism is a far-right way of ruling. It puts the nation above the individual, and it rejects communism, socialism and liberal democracy. A single leader claims to speak for the whole nation.\n\nThe Italian movement began on 23 March 1919. Mussolini, a former socialist, gathered about fifty supporters of the First World War from the political left at a meeting in Milan. They founded the Fasci italiani di combattimento, meaning groups for combat.\n\nFrom 1920 armed squads in black shirts raided the offices of unions, cooperatives and socialist parties. They burned buildings, forced elected officials to resign, and beat and killed people. Historians have no reliable overall figure for the dead and injured. In 1921 the movement became the National Fascist Party. In October 1922 the king made Mussolini prime minister, and by the end of 1926 all other parties and unions were banned.\n\nThe regime used violence abroad as well. In Libya it held much of the people of Cyrenaica in camps; one study gives 40,000 to 48,000 deaths, another about 70,000. It invaded Ethiopia in 1935, used poison gas, and in February 1937 carried out a massacre in Addis Ababa. Estimates of its dead run from 1,400 to 30,000. From 1938 laws stripped Italian Jews of rights. After Germany occupied much of Italy in 1943, Germans deported thousands of Jews to camps.\n\nGermany's Nazi movement was also a form of fascism. Nazi Germany and its allies and collaborators murdered six million Jews and killed millions of other people. The entry on the Holocaust tells that story.\n\nMussolini lost power in July 1943. The Germans set him up again in the north. Partisans shot him in April 1945.\n\nPeople still argue about what fascism was: a new totalitarian creed, or a tool of big capital.",
+  "how": "Italy after the First World War was deeply divided. The fascists attacked the Socialists, calling this a fight against Bolshevism, and pressed Italy's claims to more land. In the countryside of the north and centre, squads organised \"punitive expeditions\". The police and local officials often did nothing or sympathised.\n\nMussolini did not fully control the squad leaders at first. In 1921 he made peace with the socialists, the squad chiefs rebelled, and he had to accept the squads as part of his new party. This gave the party its own private army.\n\nIn October 1922 the fascists organised a March on Rome. The king appointed Mussolini prime minister. Elections in 1924 took place amid intimidation. In June, squad killers murdered the socialist deputy Giacomo Matteotti. The scandal shook the government, but on 3 January 1925 Mussolini took responsibility for what fascism had done and moved to dictatorship. New laws from 1925 to 1927 ended parliamentary rule, and a special court tried antifascists.",
+  "why_it_matters": "Italian fascism was the first such movement to organise and stand for election. Its success inspired others across Europe. Adolf Hitler took the March on Rome as a model for his failed putsch of 1923. The British fascist leader Oswald Mosley met Mussolini, and Italy supported Francisco Franco in Spain.\n\nThe alliance with Nazi Germany drew Italy into the Second World War in 1940. German forces later deported 8,564 Jews from Italy, Italian-occupied France and the islands of Rhodes and Kos, and only about 1,000 returned. Italy had about 50,000 Jews in 1933, and thousands emigrated after the laws of 1938. In Rome, a monument of 1974 stands near the place where Matteotti was seized.\n\nWhat if the king had refused to appoint Mussolini in 1922? The movement might have stayed one violent party among many. But nobody can know whether it would have found another road to power.",
+  "who": [
+    {
+      "name": "Benito Mussolini",
+      "role": "founder of the movement and dictator",
+      "type": "person",
+      "record_id": "person-benito-mussolini"
+    },
+    {
+      "name": "Giacomo Matteotti",
+      "role": "socialist deputy murdered in 1924",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "King Victor Emmanuel III",
+      "role": "appointed Mussolini and later had him arrested",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Fascist squads",
+      "role": "attacked opponents",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Socialists, trade unionists and cooperative members",
+      "role": "targets of squad violence",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Libyans and Ethiopians",
+      "role": "victims of colonial war and repression",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Jews in Italy and Italian-ruled lands",
+      "role": "persecuted and deported",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "libya_deaths",
+      "label": "Libyan deaths in the Cyrenaica camps and repression",
+      "low": 40000,
+      "high": 70000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "camps of 1930 to 1934",
+      "source": "src-dipasquale",
+      "note": "One study gives 40,000 to 48,000 deaths in the camps, out of 100,000 to 120,000 prisoners; another about 70,000 from torture, starvation and disease."
+    },
+    {
+      "field": "addis_deaths",
+      "label": "Ethiopians killed in the Addis Ababa massacre",
+      "low": 1400,
+      "high": 30000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "February 1937",
+      "source": "src-hurst",
+      "note": "Ian Campbell estimates about 19,000; other estimates run from 1,400 to 6,000; Ethiopian sources reported 30,000."
+    },
+    {
+      "field": "ethiopia_war",
+      "label": "Ethiopian casualties in the 1935-36 war",
+      "low": 50000,
+      "high": 50000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1936",
+      "source": "src-sipri",
+      "note": "A Soviet estimate, with 15,000 of them from chemical weapons; casualties include wounded."
+    },
+    {
+      "field": "jews_deported",
+      "label": "Jews deported from Italy, Italian-occupied France, Rhodes and Kos",
+      "low": 8564,
+      "high": 8564,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1943 to 1945",
+      "source": "src-ushmm-italy",
+      "note": "1,009 returned."
+    },
+    {
+      "field": "jews_shot",
+      "label": "Jews shot by Germans in Italy proper",
+      "low": 196,
+      "high": 196,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1943 to 1945",
+      "source": "src-ushmm-italy",
+      "note": "About 100 more died in transit camps, prisons or police custody."
+    },
+    {
+      "field": "holocaust",
+      "label": "Jews murdered by Nazi Germany and its allies and collaborators",
+      "low": 6000000,
+      "high": 6000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "the Holocaust",
+      "source": "src-ushmm-numbers",
+      "note": "Millions of non-Jewish people were also killed."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Benito Mussolini, The Doctrine of Fascism, 1932",
+      "account": "He presents the fascist state as all-embracing and praises war over pacifism.",
+      "sources": [
+        "src-doctrine"
+      ]
+    },
+    {
+      "holder": "Georgi Dimitrov for the Communist International, 1935",
+      "account": "He calls fascism in power an open terrorist dictatorship serving finance capital.",
+      "sources": [
+        "src-dimitrov"
+      ]
+    },
+    {
+      "holder": "Emilio Gentile, historian",
+      "account": "He describes an armed party that built a totalitarian state and imposed its ideology like a political religion.",
+      "sources": [
+        "src-treccani-gentile"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Piazza San Sepolcro in Milan, where the movement was founded, photographed in 2019",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Veduta_di_piazza_San_Sepolcro%2C_Milano_con_la_chiesa.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Veduta_di_piazza_San_Sepolcro,_Milano_con_la_chiesa.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Paolobon140 / Own work",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "fascismo",
+      "language": "it",
+      "transliteration": "fascismo",
+      "period": "1919 to present"
+    }
+  ],
+  "layers": [
+    "wars"
+  ],
+  "model": null
 }
