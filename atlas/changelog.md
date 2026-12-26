@@ -3109,3 +3109,7 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-26 · 1920-radio-broadcasting · new · established · Least sure: priority claims for the first broadcast; most detail rests on EBSCO reference essays and is weighted to the United States, Britain.
 2026-12-26 · 1919-06-28-treaty-of-versailles · enriched · established · Territory share differs by source (13 vs about 10 percent); Shandong and Cologne pins stand for areas.
 2026-12-26 · 1915-04-24-armenian-genocide · enriched · established · Least sure of the death toll and how to present the Turkish position, taken from one 2014 government message; the pin marks only the first arrests.
+2026-12-26 · 1914-opening-of-the-panama-canal · enriched · established · Death toll is the official figure and probably far too low; 15 August date rests on the Panama embassy page.
+2026-12-26 · 1913-natives-land-act · enriched · established · Least sure of how quickly and widely evictions happened; no total exists in the pages used, and motives rest mainly on one reference article.
+2026-12-26 · -8my-expansion-of-c4-grasslands · enriched · probable · Least sure of the global dates: regions differ, and Pakistan ages vary slightly between studies (8.5 or 8 Ma onset). The cause is disputed. Cerling 1997 and Quade 1995 pages could not be opened.
+2026-12-26 · person-alan-turing · enriched · established · Death date (7 or 8 June 1954) and manner (suicide or accident) are disputed; the two-year war-shortening figure is a government claim.
