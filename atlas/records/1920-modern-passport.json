@@ -1,18 +1,19 @@
 {
   "id": "1920-modern-passport",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "needs_review",
   "kind": "process",
   "title": "The modern passport",
   "aliases": [
     {
       "name": "Passport",
-      "lang": "en"
+      "language": "en",
+      "transliteration": null,
+      "period": "1920 to the present"
     }
   ],
-  "summary": "Before 1914 people could cross most European frontiers without papers. The First World War brought border controls, and they stayed. In October 1920 the League of Nations met in Paris and agreed on a common form of passport, a 32-page booklet, because a mass of unlike documents was slowing travel and trade. Many delegates hoped to abolish passports altogether, and the idea was raised again in 1926 and 1947. States kept them, and today they carry chips and biometric data.",
+  "summary": "The First World War made passports a normal demand at borders. In 1920 a League of Nations meeting in Paris agreed a common booklet. Hopes of scrapping passports faded, and today many countries issue them with electronic chips.",
   "when": {
     "start": {
       "year": 1914
@@ -36,11 +37,11 @@
       },
       {
         "calendar": "Gregorian",
-        "value": "return to the regime which existed before 1914",
-        "source": "src-conv"
+        "value": "As of 1914, belligerent states like Germany and France",
+        "source": "src-untoday"
       }
     ],
-    "display": "1914 to the present (standard form 1920)"
+    "display": "1914 to the present (standard booklet 1920)"
   },
   "where": {
     "lat": 48.8535,
@@ -53,8 +54,10 @@
     },
     "uncertainty_km": 5,
     "coordinate_sources": [
-      "src-gnp"
-    ]
+      "src-gnp",
+      "src-osm"
+    ],
+    "historical_geography_source": "src-untoday"
   },
   "regions": [
     "europe",
@@ -67,62 +70,119 @@
   "scale": "modern",
   "importance": {
     "score": 4,
-    "justification": "Decides who may cross a border, and so shapes migration, travel and citizenship for everyone (R4 D2 T3 L2)."
+    "justification": "Decides who may cross a border, and so shapes travel, migration and refuge."
   },
   "confidence": "established",
   "audience_note": null,
   "related": [
     {
+      "id": "1914-world-war-i",
+      "type": "caused_by",
+      "because": "Wartime governments made passports compulsory to control movement, and kept the checks after the war."
+    },
+    {
       "id": "1920-league-of-nations",
       "type": "related"
     },
     {
-      "id": "1914-world-war-i",
+      "id": "1917-russian-revolution",
+      "type": "related"
+    },
+    {
+      "id": "1919-06-28-treaty-of-versailles",
+      "type": "related"
+    },
+    {
+      "id": "1951-refugees-and-the-right-to-asylum",
       "type": "related"
     },
     {
       "id": "1648-sovereign-state-system",
-      "type": "related"
+      "type": "related",
+      "title": "Sovereign state system"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 40,
+    "duration_s": 150,
     "beats": [
       {
-        "span": "1913",
-        "action": "region.fill { lat: 49, lon: 10, radius_km: 1300, label: 'Open frontiers' }",
-        "caption": "A traveller can cross most of Europe’s frontiers with little more than a train ticket.",
-        "source": "src-pc",
-        "consequence": false
-      },
-      {
         "span": "1914",
-        "action": "polity.show { names: [Austria-Hungary, German Empire, French Third Republic, Russian Empire], as_of: 1914 }",
-        "caption": "War closes the borders. Governments want to know who is coming in and who is getting out.",
-        "source": "src-pc",
+        "action": "sites.show { at: [48.8535, 2.3484, 52.52, 13.405], labels: [France, Germany], alt: 0.5 }",
+        "caption": "War begins, and states such as France and Germany are the first to make passports compulsory.",
+        "source": "src-untoday",
         "consequence": false
       },
       {
-        "span": "1920-10-21",
-        "action": "marker.pin { at: [48.8535, 2.3484], label: 'Passport conference, Paris' }",
-        "caption": "The League of Nations settles on one kind of passport, a booklet of 32 pages.",
-        "source": "src-pc",
-        "consequence": false
-      },
-      {
-        "span": "1926",
-        "action": "marker.pin { at: [46.20222, 6.14569], label: Geneva }",
-        "caption": "A Polish delegate asks the League to abolish passports. It is one of several attempts, and all fail.",
+        "span": "1915",
+        "action": "sites.show { at: [40.4168, -3.7038, 46.948, 7.4474, 55.6761, 12.5683], labels: [Spain, Switzerland, Denmark], alt: 0.7 }",
+        "caption": "Neutral states such as Spain, Denmark and Switzerland soon follow.",
         "source": "src-conv",
         "consequence": false
       },
       {
-        "span": "2001",
-        "action": "flow.arcs { from: [40.7128, -74.006], to: [51.50853, -0.12574, 48.8535, 2.3484, 19.07583, 72.8775, 35.68, 139.69, -33.87, 151.2], labels: ['', '', '', '', ''] }",
-        "caption": "After the attacks of 11 September 2001, states hurry to make passports that machines can read and that carry the holder’s face as data.",
-        "source": "src-pc",
+        "span": "1919",
+        "action": "marker.pin { at: [48.8049, 2.1204], label: 'Treaty of Versailles' }",
+        "caption": "The Treaty of Versailles sets up the League of Nations and asks members to keep travel free.",
+        "source": "src-conv",
+        "consequence": false
+      },
+      {
+        "span": "1920-10",
+        "action": "marker.pin { at: [48.8535, 2.3484], label: 'Passport conference' }",
+        "caption": "In Paris, the League meeting agrees one passport: a booklet of 32 pages.",
+        "source": "src-untoday",
+        "consequence": true
+      },
+      {
+        "span": "1921",
+        "action": "pulse { lat: 55.7558, lon: 37.6173, radius_km: 500, label: 'Citizenship revoked' }",
+        "caption": "The Bolsheviks cancel the citizenship of Russians living abroad, leaving these refugees stateless.",
+        "source": "src-untoday",
+        "consequence": true
+      },
+      {
+        "span": "1922",
+        "action": "marker.pin { at: [46.2022, 6.1457], label: 'Nansen certificate' }",
+        "caption": "In Geneva, Nansen wins agreement on an identity certificate that lets stateless people travel.",
+        "source": "src-untoday",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1923-04",
+        "action": "marker.pin { at: [38.8951, -77.0364], label: 'US State Department' }",
+        "caption": "In the United States, Doris Fleischman receives a passport that records the maiden name used in professional work.",
+        "source": "src-atlas",
+        "consequence": false
+      },
+      {
+        "span": "1924",
+        "action": "marker.pin { at: [41.9028, 12.4964], label: 'Rome conference' }",
+        "caption": "In Rome, a conference says the need for passports should end as soon as possible.",
+        "source": "src-conv",
+        "consequence": false
+      },
+      {
+        "span": "1926",
+        "action": "marker.pin { at: [46.2044, 6.1432], label: 'Geneva' }",
+        "caption": "In Geneva, Polish delegate Franciszek Sokal asks states to abolish passports, but they stay.",
+        "source": "src-conv",
+        "consequence": true
+      },
+      {
+        "span": "1938",
+        "action": "numbers.counter { value: 450000, unit: people }",
+        "caption": "About 450,000 refugees are said to use Nansen passports, issued until 1938.",
+        "source": "src-untoday",
+        "consequence": false
+      },
+      {
+        "span": "2019-06",
+        "action": "marker.pin { at: [45.5019, -73.5674], label: 'ICAO, Montreal' }",
+        "caption": "At the ICAO meetings in Montréal, passports are a world concern: 135 member states issue electronic ones.",
+        "source": "src-icao",
         "consequence": true
       }
     ]
@@ -135,12 +195,68 @@
       "publisher": "The Conversation",
       "author": "Speranta Dumitru",
       "date_published": "2016-09-27",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-26",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "summary",
         "when",
+        "what",
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-untoday",
+      "url": "https://untoday.org/the-worlds-most-travelled-document/",
+      "title": "The world’s most travelled document",
+      "publisher": "UN Today",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-soomro",
+      "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/9D47478763A0E03C1EAE1013DE649B84/S2044251323000693a.pdf/people-paper-and-power-the-birth-of-the-passport-in-international-law.pdf",
+      "title": "People, Paper and Power: The Birth of the Passport in International Law",
+      "publisher": "Asian Journal of International Law (Cambridge University Press)",
+      "author": "Anam Soomro",
+      "date_published": "2023-12-18",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-atlas",
+      "url": "https://www.atlasobscura.com/articles/us-passport-history-women",
+      "title": "The 1920s Women Who Fought For the Right to Travel Under Their Own Names",
+      "publisher": "Atlas Obscura",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "who",
         "animation"
       ]
     },
@@ -151,28 +267,27 @@
       "publisher": "Quartz",
       "author": null,
       "date_published": "2017-10-28",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-26",
       "class": "journalism",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "what",
         "animation"
       ]
     },
     {
-      "id": "src-pc",
-      "url": "https://www.passport-collector.com/modern-passport-history/",
-      "title": "Modern Passport History: From 1914 to Biometric Age",
-      "publisher": "Passport-collector.com",
-      "author": "Tom Topol",
-      "date_published": "2026",
-      "accessed": "2026-12-24",
-      "class": "reference",
+      "id": "src-icao",
+      "url": "https://www.icao.int/sites/default/files/sp-files/Meetings/a40/Documents/WP/wp_008_en.pdf",
+      "title": "ICAO Assembly 40th Session, working paper on the Traveller Identification Programme (A40-WP/8)",
+      "publisher": "International Civil Aviation Organization",
+      "author": null,
+      "date_published": "2019",
+      "accessed": "2026-12-26",
+      "class": "government",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "what",
+        "numbers",
         "animation"
       ]
     },
@@ -188,19 +303,167 @@
       "opened": true,
       "supports": [
         "where",
-        "animation"
+        "where.coordinate_sources"
+      ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://nominatim.openstreetmap.org/search?q=Paris,France&format=json&limit=1",
+      "title": "Paris (OpenStreetMap Nominatim)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "where.coordinate_sources"
       ]
     }
   ],
-  "reviewer_note": "Least sure of how open the frontiers of 1914 really were, since rules differed by country and many poor or non-European migrants met controls. The arcs of 2001 are schematic.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
-  "published_at": "2026-12-24T07:03:15.389Z",
+  "reviewer_note": "Least sure: whether the standard booklet dates from Paris 1920 or Rome 1924, and how open pre-1914 borders were for poor and non-European travellers.",
+  "author": "historian-agent:sonnet-draft",
+  "updated": "2026-12-26",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 2,
+      "change": "Full entry"
     }
+  ],
+  "card": "Before 1914 many people could travel widely with few papers, if they had the money. War brought compulsory passports. In 1920 states meeting in Paris agreed a shared design. Many hoped to abolish passports later, but that never happened. The rules did not treat every traveller alike.",
+  "what": "A passport is a paper from a government that says who you are and asks others to let you pass. Before the First World War, travellers in much of Europe could move with few papers if they could support themselves. There were exceptions, such as Russia and Turkey, and governments already tried to block many people from Asia from settling in white-ruled colonies.\n\nFrom 1914, states at war such as France and Germany made passports compulsory. Neutral states such as Spain, Denmark and Switzerland followed. Border officers soon faced documents of every shape and size.\n\nIn October 1920 the League of Nations, a new club of states, held a meeting in Paris. It agreed a booklet of 32 pages, written in French and at least one other language. Some historians place the settled standard at a later meeting in Rome in 1924.\n\nNot everyone could get an ordinary passport. In 1921 the new Soviet government stripped citizenship from Russians living abroad. The explorer Fridtjof Nansen, working for the League, won agreement in 1922 for an identity certificate for them, later called the Nansen passport. It was later opened to Armenians and others.\n\nMarried women faced their own limits. In the United States a wife was often listed on a husband's passport. In 1923 Doris Fleischman obtained one that also gave the name used at work, and in 1925 one in that name alone.\n\nBy 2019, 135 member states of the International Civil Aviation Organization (ICAO), the United Nations body for air travel, issued electronic passports.",
+  "how": "War made governments want to check who was coming and going. When peace came, they did not drop the checks. The League's founding treaty asked members to keep travel free, but worries about national security won.\n\nThe Paris meeting treated the muddle of documents as a barrier to trade and recovery. It called the full return of old freedoms a hope for later, and meanwhile fixed one format. It also decided to end exit visas and cut the cost of entry visas.\n\nLater meetings repeated the wish to abolish passports. In Geneva in 1926 the Polish delegate, Franciszek Sokal, asked for exactly that. By then most governments had adopted the common booklet, and some saw it as protection for their workers abroad. India's delegate, under instructions from the colonial office, sided with keeping passports and visas.",
+  "why_it_matters": "A common booklet made documents easier to read at a border. The United Nations magazine UN Today calls the standard a success that still shapes travel.\n\nThe passport also sorts people. The legal historian Anam Soomro argues that the League system ranked people by national origin and treated white and non-white travel differently. A British colonial explanation in 1926 said different rules suited different \"racial types\". People in India deeply resented the passport laws.\n\nFor refugees the Nansen paper mattered greatly. It let holders travel to another country and gave them a legal status. About 450,000 people are said to have used it, and 52 countries accepted it.\n\nWhat if the 1926 meeting had ended passports? Travel might have stayed freer, but states could have found other ways to control who entered. Nobody can know.",
+  "who": [
+    {
+      "name": "League of Nations",
+      "role": "Called the passport meetings",
+      "type": "group",
+      "record_id": "1920-league-of-nations"
+    },
+    {
+      "name": "Fridtjof Nansen",
+      "role": "First League refugee commissioner",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Franciszek Sokal",
+      "role": "Polish delegate who asked to abolish passports in 1926",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Doris Fleischman",
+      "role": "Fought to hold a passport in a maiden name",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ruth Hale",
+      "role": "Writer who fought for a passport under a maiden name",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Stateless refugees",
+      "role": "Russians, then Armenians and others, who used Nansen papers",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "People of colonised India",
+      "role": "Travelled under passport laws they resented",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Delegates who wanted passports abolished",
+      "account": "Passports were a passing war measure and a barrier between peoples; states should drop them when conditions allowed.",
+      "sources": [
+        "src-conv"
+      ]
+    },
+    {
+      "holder": "The Italian delegate in 1926",
+      "account": "Conditions had changed; a passport protected workers and their families abroad and helped them get permits to stay.",
+      "sources": [
+        "src-conv"
+      ]
+    },
+    {
+      "holder": "Anam Soomro, legal historian",
+      "account": "Making passports universal built a two-tier system that ranked travellers by origin and race.",
+      "sources": [
+        "src-soomro"
+      ]
+    },
+    {
+      "holder": "UN Today account",
+      "account": "The 1920 meeting succeeded in setting one size and format, which made border crossings easier.",
+      "sources": [
+        "src-untoday"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "pages",
+      "label": "Pages in the 1920 booklet",
+      "low": 32,
+      "high": 32,
+      "unit": "pages",
+      "estimate": false,
+      "as_of": "1920",
+      "source": "src-untoday",
+      "note": "Agreed in Paris."
+    },
+    {
+      "field": "nansen_users",
+      "label": "Refugees using Nansen passports",
+      "low": 450000,
+      "high": 450000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1938",
+      "source": "src-untoday",
+      "note": "The source says this is what is said; treat as rough."
+    },
+    {
+      "field": "epassport_states",
+      "label": "ICAO member states issuing electronic passports",
+      "low": 135,
+      "high": 135,
+      "unit": "states",
+      "estimate": false,
+      "as_of": "June 2019",
+      "source": "src-icao",
+      "note": "Latest figure found."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Nansen passport renewal stamps in refugees’ identity documents, shown at the National Library of Norway",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Nansen_passport_renewal_stamp_in_Norway_%28League_of_Nations_High_Commision_for_Refugees_Geneva_Resolution_1926%29_Anna_Plusnin_Certificate_of_Identity_1926-29_Ivan_Olianoff_1932._Nansenpass_Fridtjof_Nansen_%28Nasjonalbiblioteket%29_9144.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nansen_passport_renewal_stamp_in_Norway_(League_of_Nations_High_Commision_for_Refugees_Geneva_Resolution_1926)_Anna_Plusnin_Certificate_of_Identity_1926-29_Ivan_Olianoff_1932._Nansenpass_Fridtjof_Nansen_(Nasjonalbiblioteket)_9144.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Wolfmann, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "layers": [
+    "law",
+    "people"
   ]
 }
