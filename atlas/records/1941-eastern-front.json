@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "1941-eastern-front",
   "kind": "event",
   "title": "Eastern Front",
-  "summary": "The German-Soviet theatre of World War II began when Nazi Germany and its allies invaded the Soviet Union on 22 June 1941. After German advances stalled before Moscow, Soviet forces pushed back and took Berlin in spring 1945; Germany's forces in the east surrendered on 9 May 1945. It was the largest and deadliest theatre of the war.",
+  "summary": "Nazi Germany and its allies invaded the Soviet Union on 22 June 1941. The Soviet army drove them back and took Berlin in 1945. It was the largest and deadliest theatre of the Second World War.",
   "when": {
     "start": {
       "year": 1941
@@ -30,11 +29,6 @@
       },
       {
         "calendar": "Gregorian, as recorded",
-        "value": "June 22, 1941",
-        "source": "src-nww2"
-      },
-      {
-        "calendar": "Gregorian, as recorded",
         "value": "May 9, 1945",
         "source": "src-ushmm"
       }
@@ -52,14 +46,17 @@
     },
     "uncertainty_km": 1000,
     "coordinate_sources": [
-      "src-geonames"
-    ]
+      "src-geonames",
+      "src-wd"
+    ],
+    "historical_geography_source": "src-ushmm"
   },
   "regions": [
     "europe"
   ],
   "domains": [
-    "wars_conflict"
+    "wars_conflict",
+    "atrocity_injustice"
   ],
   "scale": "modern",
   "importance": {
@@ -67,18 +64,39 @@
     "justification": "Described by the US Holocaust Memorial Museum as the largest and deadliest theatre of World War II."
   },
   "confidence": "established",
-  "audience_note": "Includes mass killing of civilians, the shooting of Jews by Einsatzgruppen, and the deaths of Soviet prisoners of war.",
+  "audience_note": "Describes mass shootings of Jews and other civilians, starvation of prisoners and besieged people, deportations, sexual violence and expulsions.",
   "related": [
+    {
+      "id": "1939-world-war-ii",
+      "type": "part_of"
+    },
     {
       "id": "1941-battle-of-moscow",
       "type": "has_part"
     },
     {
-      "id": "1941-1945-soviet-prisoners-of-war-in-german-captivity",
+      "id": "1942-08-23-battle-of-stalingrad",
       "type": "has_part"
     },
     {
+      "id": "1943-battle-of-kursk",
+      "type": "has_part"
+    },
+    {
+      "id": "1941-1945-soviet-prisoners-of-war-in-german-captivity",
+      "type": "caused",
+      "because": "The invasion put millions of Soviet soldiers into German hands, where neglect and killing caused mass death."
+    },
+    {
       "id": "1941-the-holocaust",
+      "type": "related"
+    },
+    {
+      "id": "person-joseph-stalin",
+      "type": "related"
+    },
+    {
+      "id": "person-adolf-hitler",
       "type": "related"
     }
   ],
@@ -90,27 +108,190 @@
       "publisher": "United States Holocaust Memorial Museum",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-23",
+      "accessed": "2026-12-26",
       "class": "museum",
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "summary",
+        "card",
+        "what",
+        "how",
+        "why_it_matters",
+        "animation"
       ]
     },
     {
-      "id": "src-nww2",
-      "url": "https://www.nationalww2museum.org/war/articles/operation-barbarossa",
-      "title": "Operation Barbarossa: The Biggest of All Time",
-      "publisher": "The National WWII Museum",
-      "author": "Robert Citino",
-      "date_published": "2021-06-18",
-      "accessed": "2026-10-23",
+      "id": "src-inv",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/invasion-of-the-soviet-union-june-1941",
+      "title": "Invasion of the Soviet Union, June 1941",
+      "publisher": "United States Holocaust Memorial Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
       "class": "museum",
       "opened": true,
       "supports": [
-        "when",
-        "summary"
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pow",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-persecution-of-soviet-prisoners-of-war",
+      "title": "Nazi Persecution of Soviet Prisoners of War",
+      "publisher": "United States Holocaust Memorial Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-ez",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/einsatzgruppen",
+      "title": "Einsatzgruppen",
+      "publisher": "United States Holocaust Memorial Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pact",
+      "url": "https://avalon.law.yale.edu/20th_century/nonagres.asp",
+      "title": "Treaty of Nonaggression Between Germany and the USSR, 23 August 1939",
+      "publisher": "Avalon Project, Yale Law School",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-molotov",
+      "url": "https://sourcebooks.web.fordham.edu/mod/1941molotov.asp",
+      "title": "Molotov's broadcast on the outbreak of war, 22 June 1941",
+      "publisher": "Internet Modern History Sourcebook, Fordham University",
+      "author": "Vyacheslav Molotov",
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "perspectives",
+        "what"
+      ]
+    },
+    {
+      "id": "src-hitler",
+      "url": "https://research.calvin.edu/german-propaganda-archive/hitler4.htm",
+      "title": "Hitler's proclamation on the invasion of the Soviet Union, 22 June 1941",
+      "publisher": "German Propaganda Archive, Calvin University",
+      "author": "Adolf Hitler",
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-harrison",
+      "url": "https://warwick.ac.uk/fac/soc/economics/research/centres/cage/manage/publications/332-2017_harrison.pdf",
+      "title": "Counting the Soviet Union's War Dead: Still 26-27 Million",
+      "publisher": "CAGE, University of Warwick",
+      "author": "Mark Harrison",
+      "date_published": "2017",
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "numbers",
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-msu-len",
+      "url": "https://soviethistory.msu.edu/1943/900-days/",
+      "title": "The Siege of Leningrad",
+      "publisher": "Seventeen Moments in Soviet History, Michigan State University",
+      "author": "James von Geldern",
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-msu-dep",
+      "url": "https://soviethistory.msu.edu/1943/deportation-of-minorities/",
+      "title": "Mass Deportation of National Minorities",
+      "publisher": "Seventeen Moments in Soviet History, Michigan State University",
+      "author": "James von Geldern",
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bpb",
+      "url": "https://www.bpb.de/themen/nationalsozialismus-zweiter-weltkrieg/der-zweite-weltkrieg/202284/kriegsfolgen/",
+      "title": "Kriegsfolgen (consequences of the war)",
+      "publisher": "Bundeszentrale für politische Bildung",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dhm",
+      "url": "https://www.dhm.de/lemo/kapitel/der-zweite-weltkrieg/kriegsverlauf/ostfront.html",
+      "title": "Ostfront (Eastern Front)",
+      "publisher": "Deutsches Historisches Museum (LeMO)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers"
       ]
     },
     {
@@ -127,11 +308,26 @@
         "where.lat",
         "where.lon"
       ]
+    },
+    {
+      "id": "src-wd",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q649.json",
+      "title": "Moscow (Q649)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-26",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where.lat",
+        "where.lon"
+      ]
     }
   ],
-  "reviewer_note": "Pin is a proxy at Moscow with 1000 km uncertainty; the front has no single location. Start and end dates from USHMM; no source gave an alternative end.",
+  "reviewer_note": "Casualty figures are estimates with wide ranges; 8.7 million military dead and the German expulsion toll are disputed.",
   "author": "historian-agent:claude-api-sonnet-5-5",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "published_at": "2026-10-23T03:50:00.417Z",
   "changelog": [
     {
@@ -148,48 +344,311 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-26",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "template": "directed",
+    "duration_s": 165,
     "beats": [
       {
+        "span": "1939-08-23",
+        "action": "marker.pin { at: [55.75, 37.62], label: 'Pact signed' }",
+        "caption": "In Moscow, Germany and the Soviet Union sign a treaty promising not to attack each other.",
+        "source": "src-pact",
+        "consequence": false
+      },
+      {
         "span": "1941-06-22",
-        "action": "flow.arcs { from: [52.2, 21], to: [59.94, 30.31, 55.75, 37.62, 50.45, 30.52], labels: ['Leningrad', 'Moscow', 'Kyiv'] }",
-        "caption": "Nazi Germany and its allies invade the Soviet Union.",
+        "action": "flow.arcs { from: [52.2, 21], to: [59.94, 30.31, 55.75, 37.62, 50.45, 30.52], labels: ['Leningrad', 'Moscow', 'Kyiv'], alt: 0.55 }",
+        "caption": "Germany and its allies break the treaty and attack the Soviet Union, from the Baltic Sea to the Black Sea.",
+        "source": "src-inv",
+        "consequence": false
+      },
+      {
+        "span": "1941-09",
+        "action": "region.fill { lat: 59.94, lon: 30.31, radius_km: 60, label: 'Leningrad' }",
+        "caption": "German forces besiege Leningrad. By one estimate, about 800,000 people starve to death.",
+        "source": "src-msu-len",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1941-09",
+        "action": "marker.pin { at: [50.47, 30.45], label: 'Babyn Yar' }",
+        "caption": "At Babyn Yar outside Kyiv, German units and Ukrainian auxiliaries shoot 33,771 Jews in two days.",
+        "source": "src-ez",
+        "consequence": true
+      },
+      {
+        "span": "1941-12-06",
+        "action": "flow.arcs { from: [56.1, 39], to: [55.9, 35], labels: ['Counterattack'] }",
+        "caption": "A Soviet counterattack drives the Germans back from Moscow.",
+        "source": "src-inv",
+        "consequence": false
+      },
+      {
+        "span": "1942",
+        "action": "marker.pin { at: [52.93, 9.96], label: 'Wietzendorf camp' }",
+        "caption": "At camps like Wietzendorf, Germany lets Soviet prisoners perish. About 3.3 million are dead by the end of the war.",
+        "source": "src-pow",
+        "consequence": true
+      },
+      {
+        "span": "1942",
+        "action": "route.draw { points: [49.99, 36.23, 49, 40, 48.71, 44.51], labels: ['Kharkiv', '', 'Stalingrad'], alt: 0.4 }",
+        "caption": "In summer 1942, Germany and its allies drive toward Stalingrad on the Volga and the Caucasus oil fields.",
         "source": "src-ushmm",
         "consequence": false
       },
       {
-        "span": "1941-12",
-        "action": "marker.pin { at: [55.752, 37.6178], label: 'Moscow' }",
-        "caption": "The German advance stalls before Moscow.",
-        "source": "src-nww2",
+        "span": "1943-02-02",
+        "action": "pulse { lat: 48.71, lon: 44.51, radius_km: 120, label: 'German surrender' }",
+        "caption": "Surrounded at Stalingrad, the surviving German soldiers surrender in early 1943.",
+        "source": "src-ushmm",
+        "consequence": true
+      },
+      {
+        "span": "1943-07",
+        "action": "marker.pin { at: [51.73, 36.19], label: 'Kursk' }",
+        "caption": "At Kursk, Germany launches one more major offensive. It fails, and its forces steadily retreat.",
+        "source": "src-ushmm",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "1944-02",
+        "action": "flow.arcs { from: [43.32, 45.69], to: [44.8, 65.5], labels: ['Chechens deported'], alt: 0.55 }",
+        "caption": "Soviet NKVD troops deport most Chechens and Ingush to Kazakhstan. Many die on the way.",
+        "source": "src-msu-dep",
+        "consequence": true
+      },
+      {
+        "span": "1944-08",
+        "action": "route.draw { points: [53.9, 30.33, 53.9, 27.56, 54.7, 20.5], labels: ['Belarus', '', 'East Prussia'] }",
+        "caption": "In summer 1944 the Red Army retakes Belarus, and by August it crosses into East Prussia.",
+        "source": "src-ushmm",
         "consequence": false
       },
       {
-        "span": "1943",
-        "action": "flow.arcs { from: [51.7, 36.2, 48.7, 44.5], to: [52.52, 13.4], labels: ['Soviet advance'] }",
-        "caption": "Soviet forces push back, year after year.",
-        "source": "src-nww2",
-        "consequence": false
+        "span": "1945-05-02",
+        "action": "flow.arcs { from: [52.35, 14.55, 51.56, 13.0], to: [52.52, 13.4], labels: ['Berlin'] }",
+        "caption": "Soviet forces encircle Berlin, which surrenders on 2 May. German forces in the east surrender on 9 May.",
+        "source": "src-ushmm",
+        "consequence": true
       },
       {
         "span": "1945-05",
-        "action": "marker.pin { at: [52.52, 13.4], label: 'Berlin' }",
-        "caption": "In spring 1945 they take Berlin. German forces in the east surrender on 9 May.",
-        "source": "src-ushmm",
-        "consequence": false
+        "action": "flow.arcs { from: [54.7, 20.5, 51.1, 17.03], to: [52.1, 10.5], labels: ['Germans uprooted'], alt: 0.4 }",
+        "caption": "Millions of Germans flee or are driven from the east. At least 600,000 die between 1944 and 1950.",
+        "source": "src-bpb",
+        "consequence": true
       },
       {
-        "span": "1945-05-09",
-        "action": "pulse { lat: 52, lon: 32, radius_km: 1500, label: 'Largest and deadliest' }",
-        "caption": "It was the largest and deadliest theatre of the war.",
-        "source": "src-nww2",
+        "span": "1955",
+        "action": "flow.arcs { from: [55.75, 37.62], to: [52.52, 13.4], labels: ['Last prisoners'], alt: 0.55 }",
+        "caption": "In 1955 and 1956, the last German prisoners of war return from Soviet captivity.",
+        "source": "src-bpb",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "In June 1941 Germany and its allies attacked the Soviet Union. Germany waged a war of annihilation that killed millions of civilians and prisoners. The Red Army fought back from Moscow and Stalingrad to Berlin. German forces in the east surrendered on 9 May 1945.",
+  "what": "The Eastern Front was the war between Germany and the Soviet Union, a communist dictatorship ruled by Joseph Stalin. It began on 22 June 1941, when more than three million German soldiers, joined by troops from allied states, attacked from the Baltic Sea to the Black Sea. It became the largest and deadliest theatre of the Second World War.\n\nGermany did not only fight the Soviet army. Its leaders planned a war of annihilation, meaning a war meant to destroy whole peoples. They expected tens of millions of civilians to starve. Special SS and police units called Einsatzgruppen, helped by the army and local collaborators, shot Jews, Roma, Communists and other civilians. Soviet prisoners were starved, shot or worked to death. In besieged Leningrad hunger killed hundreds of thousands. Ukraine and Belarus were hit especially hard.\n\nSoviet power also harmed its own people and others. Retreating soldiers could be shot by the secret police. In 1941 at least 400,000 Volga Germans were sent east, and in 1943 and 1944 about a million Chechens, Ingush, Crimean Tatars and others were deported as alleged collaborators. As the Red Army entered Germany, many women were raped, and millions of Germans fled or were later driven from their homes. German prisoners died in large numbers in Soviet camps.\n\nA leading estimate puts Soviet war dead at 26 to 27 million, soldiers and civilians together, though one historian has argued for 42 million. More than 3.8 million Germans died on this front. Romania, Hungary, Italy, Finland, Slovakia and Croatia also sent troops; their losses are not counted here.",
+  "how": "In August 1939 Germany and the Soviet Union signed a treaty promising not to attack each other. A secret part divided eastern Europe between them. In December 1940 Hitler, who had long wanted \"living space\" for Germans in the east, ordered a plan of invasion, code-named Barbarossa.\n\nThe attack of June 1941 took the Soviets almost completely by surprise, and millions of their soldiers were surrounded. But the German army could not win quickly. It outran its supply lines and was not equipped for winter. In December 1941 a Soviet counterattack drove it back from Moscow. Factories moved east built more weapons, and Britain and the United States sent supplies.\n\nIn 1942 Germany struck south toward Stalingrad and the oil of the Caucasus. The Red Army surrounded its Sixth Army there, and the last troops surrendered in early 1943. After a failed German attack at Kursk that July, the Germans mostly retreated until Berlin fell.",
+  "why_it_matters": "Germany's fighting and losses in the east left it open to Allied invasions of Italy and France, and helped bring about its total defeat. More people fought and died on this front than in all other campaigns of the war combined.\n\nThe human cost reshaped many countries. Jews were murdered in mass shootings on Soviet soil, the start of the Nazis' systematic killing of Europe's Jews. Villages were burned and their people murdered. After the war, between 12 and 14 million Germans and people of German descent were uprooted between 1944 and 1950, and new population transfers moved Poles and Ukrainians too. Some German prisoners came home only in 1955 and 1956.\n\nWhat if Germany had not invaded the Soviet Union in 1941? Nobody can know how the war would have gone. It would have lacked the front where most of the fighting and dying took place, and the peoples of the east might have been spared this campaign of destruction.",
+  "who": [
+    {
+      "name": "Adolf Hitler",
+      "role": "German dictator who ordered the invasion",
+      "type": "person",
+      "record_id": "person-adolf-hitler"
+    },
+    {
+      "name": "Joseph Stalin",
+      "role": "Soviet dictator during the war",
+      "type": "person",
+      "record_id": "person-joseph-stalin"
+    },
+    {
+      "name": "German armed forces",
+      "role": "Invaded and occupied; instructed to ignore rules protecting civilians",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Red Army",
+      "role": "Soviet army that stopped the invasion and took Berlin",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Einsatzgruppen",
+      "role": "SS and police units that carried out mass shootings",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Jews, Roma and Soviet civilians",
+      "role": "Targets of mass shooting and occupation violence",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "numbers": [
+    {
+      "field": "deaths_soviet",
+      "label": "Soviet war dead, military and civilian",
+      "low": 26000000,
+      "high": 27000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "end of the war",
+      "source": "src-harrison",
+      "note": "Excess deaths; includes hunger and disease. A rival estimate of 42 million is rejected by this author."
+    },
+    {
+      "field": "deaths_soviet_military",
+      "label": "Soviet military dead",
+      "low": 8700000,
+      "high": 8700000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "end of the war",
+      "source": "src-harrison",
+      "note": "Figure of Krivosheev and colleagues (1993); Ivlev argues for far more."
+    },
+    {
+      "field": "deaths_german_east",
+      "label": "Germans who died on the Eastern Front",
+      "low": 3800000,
+      "high": 3800000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "end of the war",
+      "source": "src-dhm",
+      "note": "Given as \"over 3.8 million\"."
+    },
+    {
+      "field": "deaths_soviet_pow",
+      "label": "Soviet prisoners dead in German hands",
+      "low": 3300000,
+      "high": 3300000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "end of the war",
+      "source": "src-pow",
+      "note": "About 57 percent of some 5.7 million captured."
+    },
+    {
+      "field": "deaths_jews_shot",
+      "label": "Jews and other Holocaust victims killed by shooting or gas vans on Soviet territory",
+      "low": 1500000,
+      "high": 2000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "end of the war",
+      "source": "src-ez",
+      "note": "Source says at least 1.5 million and possibly more than 2 million."
+    },
+    {
+      "field": "deaths_leningrad",
+      "label": "Starvation deaths in the siege of Leningrad",
+      "low": 800000,
+      "high": 800000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "January 1944",
+      "source": "src-msu-len",
+      "note": "Plus as many as 200,000 killed by bombing or in defence; other estimates differ."
+    },
+    {
+      "field": "deaths_german_pow",
+      "label": "German prisoners dead in Soviet captivity",
+      "low": 500000,
+      "high": 1000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1956",
+      "source": "src-bpb",
+      "note": "At least half a million; some calculations reach a million."
+    },
+    {
+      "field": "deaths_german_expulsion",
+      "label": "Germans dead in flight and expulsion",
+      "low": 600000,
+      "high": 1000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1950",
+      "source": "src-bpb",
+      "note": "At least 600,000, possibly well over a million; covers Germans from all of eastern and south-eastern Europe."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Germany's government at the time",
+      "account": "Hitler presented the invasion as a defence, pointing to Soviet divisions massed on the border and reported violations of it.",
+      "sources": [
+        "src-hitler"
+      ]
+    },
+    {
+      "holder": "The Soviet government at the time",
+      "account": "Molotov told citizens the attack was unprovoked and treacherous, breaking a non-aggression treaty that the Soviet side had kept.",
+      "sources": [
+        "src-molotov"
+      ]
+    },
+    {
+      "holder": "Historian Mark Harrison",
+      "account": "The best estimate of Soviet war dead remains 26 to 27 million; he rejects a claim of 42 million by Igor Ivlev as resting on flawed counting.",
+      "sources": [
+        "src-harrison"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Leningrad residents draw water from a broken pipe during the siege, January 1942",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/RIAN_archive_35_Leningradians_taking_water.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RIAN_archive_35_Leningradians_taking_water.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Vsevolod Tarasevich / RIA Novosti archive, image #35",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "German infantry in a destroyed village in Russia, 21 June 1943",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Bundesarchiv_Bild_101I-022-2924-36%2C_Russland%2C_Infanterie_in_zerst%C3%B6rtem_Ort.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_101I-022-2924-36,_Russland,_Infanterie_in_zerst%C3%B6rtem_Ort.jpg",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "credit": "Bundesarchiv, Bild 101I-022-2924-36 / Kipper",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Ostfront",
+      "language": "de",
+      "period": "1941–1945"
+    },
+    {
+      "name": "German-Soviet theatre of war",
+      "language": "en",
+      "period": "1941–1945"
+    }
+  ],
+  "layers": [
+    "wars"
+  ],
+  "parent_reconciliation": "These figures cover only the German-Soviet war and form part of the worldwide dead of the Second World War. Several overlap, so they must not be added together."
 }

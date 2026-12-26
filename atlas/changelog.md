@@ -3088,3 +3088,12 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-25 · 1947-discovery-of-the-dead-sea-scrolls · new · established · Accounts of the first find differ (discovery spring 1947, yet EBSCO puts the Bethlehem sale early in 1947); manuscript totals are 800 to 900 and the biblical share 25 to 33 percent.
 2026-12-25 · 1947-general-agreement-on-tariffs-and-trade · enriched · established · How much GATT itself raised trade is disputed; the WTO pages are the institution writing its own history.
 2026-12-25 · 1948-israeli-declaration-of-independence · enriched · established · Contested subject: check the wording on expulsion and flight, the Nakba, invasion versus intervention, and the refugee figures.
+2026-12-26 · 1861-unification-of-italy · new · established · Casualty figures are partial; the Pontelandolfo death toll is disputed and rests on a small journal article.
+2026-12-26 · 1922-discovery-of-insulin · enriched · established · The priority dispute (Zülzer, Paulescu) and the exact experiment dates rest on a few sources.
+2026-12-26 · 1923-founding-of-the-turkish-republic · new · established · Izmir death estimates disagree widely; genocide terms are credited to their users; the Kolluoğlu PDF is a third-party copy of a journal article.
+2026-12-26 · 1928-islamism-muslim-brotherhood · enriched · established · Several facts rest on Encyclopedia.com entries; casualty figures for Hama and Rabaa vary widely; perspectives on violence are sharply disputed.
+2026-12-26 · 1937-second-sino-japanese-war · enriched · established · Casualty figures differ widely; several rest on one estimate or a government's own count, and no separate figure for Japanese civilian dead was found.
+2026-12-26 · 1938-persian-gulf-oil · enriched · established · Burgan date rests on one trade-article passage reprinted by Scientific American; the camp segregation account is from one historian, set against the company magazine.
+2026-12-26 · 1941-eastern-front · enriched · established · Casualty figures are estimates with wide ranges; 8.7 million military dead and the German expulsion toll are disputed.
+2026-12-26 · 1942-08-23-battle-of-stalingrad · enriched · established · Loss figures differ widely by source and definition; start date is disputed; whether civilians were largely evacuated is disputed.
+2026-12-26 · 1945-eniac · enriched · established · Who came first is disputed (Atanasoff court ruling); finishing date differs between 1945 and February 1946; the last-switched-off detail rests on a museum page.
