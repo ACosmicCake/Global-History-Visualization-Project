@@ -1,16 +1,15 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "confidence": "established",
-  "audience_note": null,
-  "author": "historian-agent:o-s49",
-  "updated": "2026-12-24",
+  "audience_note": "Describes drowning, killing of stranded troops and beheading.",
+  "author": "historian-agent:full-salamis",
+  "updated": "2026-12-30",
   "id": "-0479-battle-of-salamis",
   "kind": "event",
   "title": "Battle of Salamis",
-  "summary": "In September 480 BCE the allied Greek fleet defeated the Persian navy in the strait of Salamis, opposite Athens. Livius says at least a third of the Persian ships were defeated by nightfall and that Xerxes recalled his army, a serious setback but not a disaster; the Greeks and Persians met again at Plataea in 479 BCE.",
+  "summary": "In late September 480 BCE, Greek allies defeated the larger Persian fleet of King Xerxes in the narrow strait of Salamis, near Athens. Xerxes went home. The army he left behind was beaten the next year.",
   "when": {
     "start": {
       "year": -479
@@ -24,35 +23,44 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Livius gives 29 September; World History Encyclopedia gives September only."
+      "note": "The year is agreed. The day is not: 29 September (Livius), probably 23 September (EBSCO), with 20 and 28 September also proposed (Warfare History Network)."
     },
     "as_recorded": [
       {
         "calendar": "BCE (Livius.org)",
-        "value": "29 September (480 BCE)",
+        "value": "29 September 480",
         "source": "src-livius-salamis"
       },
       {
-        "calendar": "BCE (World History Encyclopedia)",
-        "value": "September 480 BCE",
-        "source": "src-whe-salamis"
+        "calendar": "BCE (EBSCO)",
+        "value": "probably September 23, 480 B.C.E.",
+        "source": "src-ebsco-salamis"
+      },
+      {
+        "calendar": "BC (Warfare History Network)",
+        "value": "September 23, others September 20, and a few September 28",
+        "source": "src-warfare"
       }
     ],
-    "display": "29 September 480 BCE"
+    "display": "late September 480 BCE"
   },
   "where": {
-    "lat": 37.9383706,
-    "lon": 23.5083736,
+    "lat": 37.94051,
+    "lon": 23.58786,
     "elevation_m": null,
-    "modern_name": "Strait of Salamis, between Salamis island and Attica, Greece (point is the island centroid)",
-    "historical_name": "Strait of Salamis, opposite Athens, Saronic Gulf",
+    "modern_name": "Psyttaleia island, in the strait between Salamis and the mainland, Greece",
+    "historical_name": "Strait of Salamis, off Attica, near Athens",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 12,
+    "uncertainty_km": 5,
     "coordinate_sources": [
-      "src-osm-salamis"
-    ]
+      "src-gn-psyttaleia",
+      "src-gn-salamis-island"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-iranica-salamis"
   },
   "regions": [
     "europe"
@@ -63,12 +71,24 @@
   "scale": "event",
   "importance": {
     "score": 4,
-    "justification": "Decisive Greek naval victory over the Persian fleet in Xerxes' invasion."
+    "justification": "A sea victory that left Persian success in Greece dependent on its army and helped Athens rise as a naval power."
   },
   "related": [
     {
+      "id": "-0499-greco-persian-wars",
+      "type": "part_of"
+    },
+    {
       "id": "-0507-classical-athens",
       "type": "part_of"
+    },
+    {
+      "id": "-0480-battle-of-thermopylae",
+      "type": "related"
+    },
+    {
+      "id": "-0479-battle-of-plataea",
+      "type": "related"
     },
     {
       "id": "-0482-laurion-silver-and-the-themistoclean-fleet",
@@ -77,55 +97,443 @@
     {
       "id": "-0489-battle-of-marathon",
       "type": "related"
+    },
+    {
+      "id": "-0477-delian-league",
+      "type": "related"
+    },
+    {
+      "id": "polity-achaemenid-empire",
+      "type": "related"
     }
   ],
   "sources": [
     {
       "id": "src-livius-salamis",
       "url": "https://www.livius.org/articles/battle/salamis-480-bce/",
-      "title": "Battle of Salamis (480 BCE)",
+      "title": "Salamis (480 BCE)",
       "publisher": "Livius.org",
-      "author": "Livius.org",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "author": "Jona Lendering",
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "animation"
       ]
     },
     {
-      "id": "src-whe-salamis",
-      "url": "https://www.worldhistory.org/Battle_of_Salamis/",
-      "title": "Battle of Salamis",
-      "publisher": "World History Encyclopedia",
-      "author": "Mark Cartwright",
-      "date_published": "2013-05-05",
-      "accessed": "2026-10-22",
+      "id": "src-livius-themistocles",
+      "url": "https://www.livius.org/articles/person/themistocles/",
+      "title": "Themistocles",
+      "publisher": "Livius.org",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-salamis",
+      "url": "https://www.iranicaonline.org/articles/salamis",
+      "title": "Salamis",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Christopher J. Tuplin",
+      "date_published": "2006",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "where",
+        "what",
+        "card",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-greece",
+      "url": "https://www.iranicaonline.org/articles/greece-i",
+      "title": "Greece i. Greco-Persian political relations",
+      "publisher": "Encyclopaedia Iranica",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-herodotus-8",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/8b*.html",
+      "title": "Histories, Book 8, chapters 40-96 (Loeb translation)",
+      "publisher": "LacusCurtius, University of Chicago",
+      "author": "Herodotus",
+      "date_published": "1925",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "who",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-aeschylus",
+      "url": "https://classics.mit.edu/Aeschylus/persians.html",
+      "title": "The Persians",
+      "publisher": "The Internet Classics Archive, MIT",
+      "author": "Aeschylus",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-warfare",
+      "url": "https://warfarehistorynetwork.com/article/the-battle-of-thermopylae-and-the-battle-of-salamis/",
+      "title": "The Battle of Thermopylae and the Battle of Salamis",
+      "publisher": "Warfare History Network",
+      "author": "Eric Niderost",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-ebsco-xerxes",
+      "url": "https://www.ebsco.com/research-starters/history/xerxes-i",
+      "title": "Xerxes I (Research Starters)",
+      "publisher": "EBSCO Information Services",
+      "author": "Iraj Bashiri",
+      "date_published": "2024",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-herodotus-7",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/7B*.html",
+      "title": "Histories, Book 7 (Loeb translation)",
+      "publisher": "LacusCurtius, University of Chicago",
+      "author": "Herodotus",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "who"
+      ]
+    },
+    {
+      "id": "src-ebsco-salamis",
+      "url": "https://www.ebsco.com/research-starters/military-history-and-science/battle-salamis",
+      "title": "Battle of Salamis (Research Starters)",
+      "publisher": "EBSCO Information Services",
+      "author": "Eric Niderost",
+      "date_published": "2019",
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "numbers"
       ]
     },
     {
-      "id": "src-osm-salamis",
-      "url": "https://nominatim.openstreetmap.org/search?q=Salamina+island+Greece&format=json&limit=1",
-      "title": "OpenStreetMap Nominatim: Salamis island, relation 957707 (37.9383706, 23.5083736)",
-      "publisher": "OpenStreetMap contributors",
-      "author": "OpenStreetMap contributors",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "id": "src-ebsco-persians",
+      "url": "https://www.ebsco.com/research-starters/literature-and-writing/persians-aeschylus",
+      "title": "The Persians by Aeschylus (Research Starters)",
+      "publisher": "EBSCO Information Services",
+      "author": "John M. Lawless",
+      "date_published": "2022",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-rosenbloom",
+      "url": "https://classicalstudies.org/annual-meeting/172rosenbloom",
+      "title": "Naval service and political power in classical Athens (abstract)",
+      "publisher": "Society for Classical Studies",
+      "author": "David Rosenbloom",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "perspectives",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-ambelaki",
+      "url": "https://www.archaeology.wiki/blog/2017/03/17/underwater-surveys-straits-salamis/",
+      "title": "Underwater surveys in the straits of Salamis",
+      "publisher": "Archaeology Wiki",
+      "author": null,
+      "date_published": "2017",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-psyttaleia",
+      "url": "https://www.geonames.org/254454/nisida-psyttaleia.html",
+      "title": "Nisida Psyttaleia",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where"
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-salamis-island",
+      "url": "https://www.geonames.org/254143/nisi-salamina.html",
+      "title": "Nisi Salamina",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-lavrio",
+      "url": "https://www.geonames.org/258543/lavrio.html",
+      "title": "Lavrio",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-sardis",
+      "url": "https://www.geonames.org/9986360/sardis-church.html",
+      "title": "Sardis",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-abydos",
+      "url": "https://www.geonames.org/11395741/abydos.html",
+      "title": "Abydos",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-thermopylae",
+      "url": "https://www.geonames.org/252944/thermopylae.html",
+      "title": "Thermopylae",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-artemisio",
+      "url": "https://www.geonames.org/264551/artemisio.html",
+      "title": "Artemisio",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-troizina",
+      "url": "https://www.geonames.org/252573/troizina.html",
+      "title": "Troizina",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-acropolis",
+      "url": "https://www.geonames.org/265409/acropolis.html",
+      "title": "Acropolis",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-faliro",
+      "url": "https://www.geonames.org/256075/palaio-faliro.html",
+      "title": "Palaio Faliro",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-aigaleo",
+      "url": "https://www.geonames.org/7326406/oros-aigaleo.html",
+      "title": "Oros Aigaleo",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-larisa",
+      "url": "https://www.geonames.org/258576/larisa.html",
+      "title": "Larisa",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-plataies",
+      "url": "https://www.geonames.org/255093/plataies.html",
+      "title": "Plataies",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-athens",
+      "url": "https://www.geonames.org/264371/athens.html",
+      "title": "Athens",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-ampelakia",
+      "url": "https://www.geonames.org/265240/ampelakia.html",
+      "title": "Ampelakia",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "Point is the centroid of Salamis island from OSM; the battle was in the strait on its east side, so uncertainty is 12 km. A separate stub, -0480-battle-of-salamis (created from the Laurion record), duplicates this event under a different id; the orchestrator may want to merge or redirect it. WHE gives Saronic Gulf; Livius gives the strait of Salamis.",
+  "reviewer_note": "Least sure: the exact day, the true size of both fleets, where the ships were deployed and whether the Themistocles message happened.",
   "published_at": "2026-10-22T10:33:51.905Z",
   "changelog": [
     {
@@ -137,41 +545,244 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 3,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 165,
     "beats": [
       {
+        "span": "0482 BCE",
+        "action": "marker.pin { at: [37.71445, 24.05647], label: 'Laurion silver' }",
+        "caption": "Around 483/482 BCE silver is found near Laurion. Themistocles proposes that Athens spend the money on warships.",
+        "source": "src-livius-themistocles",
+        "consequence": false
+      },
+      {
         "span": "0480 BCE",
-        "action": "pulse { lat: 37.92, lon: 23.6, radius_km: 30, label: 'Persian fleet' }",
-        "caption": "In September the Persian fleet moves into the narrow strait between Salamis and the mainland.",
+        "action": "route.draw { points: [38.48856, 28.04041, 40.19586, 26.40933], labels: ['Sardis', 'Hellespont'], alt: 0.3 }",
+        "caption": "In spring King Xerxes of Persia gathers a huge army at Sardis and sets out for Europe to invade Greece.",
+        "source": "src-ebsco-xerxes",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "sites.show { at: [38.8, 22.53333, 39.00963, 23.22804], labels: ['Thermopylae', 'Artemisium'], alt: 0.15 }",
+        "caption": "The Persians win at the pass of Thermopylae. The sea fights off Artemisium are inconclusive, and Salamis comes next.",
+        "source": "src-iranica-salamis",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "marker.pin { at: [37.49727, 23.36295], label: 'Troezen' }",
+        "caption": "A decree, probably genuine in its main text, tells Athenians to settle their families in Troezen and fight the Persian invader.",
+        "source": "src-livius-themistocles",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "pulse { lat: 37.97168, lon: 23.72572, radius_km: 6, label: 'Athens taken' }",
+        "caption": "Xerxes takes Athens and his army destroys the city. The people have been evacuated, and the Greeks plan to fight at Salamis.",
+        "source": "src-iranica-greece",
+        "consequence": true
+      },
+      {
+        "span": "0480 BCE",
+        "action": "marker.pin { at: [37.94183, 23.50433], label: 'Greek fleet' }",
+        "caption": "The Greek navy stays at Salamis, opposite Athens. The Persians need to drive it out so their food ships can follow the army.",
         "source": "src-livius-salamis",
         "consequence": false
       },
       {
         "span": "0480 BCE",
-        "action": "marker.pin { at: [37.9384, 23.5084], label: 'Strait of Salamis' }",
-        "caption": "The allied Greek fleet meets it there. King Xerxes is with the Persian army.",
-        "source": "src-whe-salamis",
+        "action": "route.draw { points: [37.94183, 23.50433, 37.92812, 23.70105], labels: ['Salamis', 'Phaleron'], alt: 0.1 }",
+        "caption": "Herodotus says Themistocles sends word that the Greeks are about to leave, to lure the Persians in. The story may not be true.",
+        "source": "src-livius-salamis",
         "consequence": false
       },
       {
         "span": "0480 BCE",
-        "action": "numbers.counter { value: 33, unit: per cent of the Persian ships beaten, at least, lat: 37.95, lon: 23.55 }",
-        "caption": "By nightfall at least a third of the Persian ships are defeated.",
-        "source": "src-livius-salamis",
+        "action": "route.draw { points: [37.92812, 23.70105, 37.94051, 23.58786], labels: ['Phaleron', 'Psyttaleia'], alt: 0.1 }",
+        "caption": "During the night the Persian fleet moves from Phaleron closer to the Greeks. Exactly where its ships go is still debated.",
+        "source": "src-iranica-salamis",
         "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "marker.pin { at: [37.99661, 23.62481], label: 'Xerxes watches' }",
+        "caption": "Xerxes chooses to view the fighting from Mount Aegaleos, with scribes ready to write down the details.",
+        "source": "src-iranica-salamis",
+        "consequence": false
+      },
+      {
+        "span": "0480 BCE",
+        "action": "pulse { lat: 37.94051, lon: 23.58786, radius_km: 3, label: 'The strait' }",
+        "caption": "At dawn, on 29 September by one dating, Persian ships in the narrow strait are attacked on their flank. By nightfall at least a third are defeated.",
+        "source": "src-livius-salamis",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "0480 BCE",
+        "action": "route.draw { points: [37.97168, 23.72572, 39.62847, 22.42112, 40.19586, 26.40933], labels: ['Athens', 'Thessaly', 'Hellespont'], alt: 0.4 }",
+        "caption": "Xerxes retreats and goes home. He leaves an army in Greece under his commander Mardonius to fight on.",
+        "source": "src-ebsco-salamis",
+        "consequence": true
       },
       {
         "span": "0479 BCE",
-        "action": "marker.pin { at: [38.22, 23.27], label: 'Plataea' }",
-        "caption": "Xerxes calls his army back. It is a serious setback, not the end: they fight again at Plataea in 479 BCE.",
+        "action": "marker.pin { at: [38.21357, 23.2675], label: 'Plataea' }",
+        "caption": "The real decision comes a year later. Mardonius has too few troops and is defeated by a united Greek army at Plataea.",
         "source": "src-livius-salamis",
         "consequence": true
+      },
+      {
+        "span": "0478 BCE",
+        "action": "marker.pin { at: [37.98376, 23.72784], label: 'Athens leads' }",
+        "caption": "Athens founds the Attic-Delian League, an alliance that makes it the leading power in the Aegean Sea for decades.",
+        "source": "src-iranica-greece",
+        "consequence": true
+      },
+      {
+        "span": "2016",
+        "action": "marker.pin { at: [37.95055, 23.52803], label: 'Ambelaki Bay' }",
+        "caption": "Greek teams survey Ambelaki Bay on Salamis. They map sunken harbour works where part of the Greek fleet gathered before the battle.",
+        "source": "src-ambelaki",
+        "consequence": false
       }
     ]
-  }
+  },
+  "provisional": false,
+  "card": "In 480 BCE a smaller Greek fleet met the navy of the Persian king Xerxes in narrow water off Salamis, near Athens. There the Persians could not use their greater numbers. They suffered a rout, and Xerxes soon went home.",
+  "what": "Salamis is an island about 9 km west of Athens. In late September 480 BCE a fleet of Greek allies fought the navy of the Persian king Xerxes in the narrow water between the island and the mainland.\n\nThe Persians had just broken through the pass of Thermopylae, and the sea fights at Artemisium had settled nothing. Athenians sent their families to Troezen, Aegina and Salamis, and Xerxes took their city. A Spartan, Eurybiades, commanded the Greek fleet, but Athens supplied by far the most ships, 180 by the count of the Greek historian Herodotus.\n\nHerodotus says the Athenian leader Themistocles sent Sicinnus, a member of his household, to tell the Persians that the Greeks were about to flee. The Persian ships moved in by night. Artemisia, a widow who ruled Halicarnassus and commanded ships for Xerxes, had advised him not to fight at sea.\n\nThe battle was a rout. Many Persians drowned or were killed as they struggled ashore, and Persian troops on the islet of Psyttaleia were slaughtered. Xerxes's brother Ariabignes died. Artemisia escaped by ramming a ship on her own side. Herodotus says that Xerxes had some Phoenicians beheaded after they accused Ionian Greeks of treason.\n\nSources disagree on the day, naming dates from 20 to 29 September. The ancient fleet numbers are doubted too. Herodotus and the playwright Aeschylus give the Persians a thousand ships or more. Modern estimates run from about 650 to 800.",
+  "how": "The Greek fleet was new in part. After silver was found near Laurion, Themistocles persuaded Athens to spend it on warships, rowed largely by poorer people.\n\nAt Salamis the allies argued. Many captains wanted to pull back to the Isthmus of Corinth, where a wall was being built. Themistocles argued that their fewer ships had the better chance in narrow water. Herodotus says he also threatened to take the Athenians away to Italy, and Eurybiades agreed to stay.\n\nThe Persians then closed the passages during the night, so the Greeks could not slip away. In the morning the narrow strait took away the advantage of the larger fleet. There was room to ram, but not for Persian numbers and experience to count. Herodotus says the Greeks fought in good order while the Persian side fell into confusion. Ships pressing forward from behind ran into their own ships as these tried to flee.\n\nNo ancient account is complete or clear. Scholars still argue about where each fleet was and how it moved.",
+  "why_it_matters": "The defeat did not end the invasion. It did make Persian success depend on the army left in Greece under Mardonius. That army was beaten at Plataea the next year. One historian calls Salamis a serious setback for Persia, but not a disaster.\n\nAthens rose fast. In 478 BCE it founded the Delian League, an alliance that made it the leading power in the Aegean Sea. Some historians link the new navy, rowed by poorer citizens, to a stronger democracy. Others dispute that the link was so direct.\n\nThe battle was also remembered on stage. Aeschylus wrote The Persians, a tragedy first performed in 472 BCE. It tells of the defeat from the Persian court. On Salamis, archaeologists point to monuments of victory and a burial mound for Greek warriors.\n\nWhat if the Greeks had lost? The fleet might have broken up, leaving southern Greece open. Nobody can know what would have followed for Athens or its democracy.",
+  "who": [
+    {
+      "name": "Themistocles",
+      "role": "Athenian leader who pushed to fight in the strait",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Eurybiades",
+      "role": "Spartan commander of the Greek fleet",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Xerxes I",
+      "role": "Persian king who watched the battle",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Artemisia of Halicarnassus",
+      "role": "woman ruler who commanded ships for Persia and advised against battle",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Sicinnus",
+      "role": "member of Themistocles household said to have carried the message",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Athenian families",
+      "role": "sent away from the city before it was taken",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Phoenician, Egyptian, Ionian and other crews",
+      "role": "sailed in the Persian fleet",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The sea battle at Salamis, painted in 1868 (artist impression)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Kaulbach%2C_Wilhelm_von_-_Die_Seeschlacht_bei_Salamis_-_1868.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kaulbach,_Wilhelm_von_-_Die_Seeschlacht_bei_Salamis_-_1868.JPG",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Wilhelm von Kaulbach, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Christopher J. Tuplin, Encyclopaedia Iranica",
+      "account": "Salamis was a real turning point in Persian and Greek history.",
+      "sources": [
+        "src-iranica-salamis"
+      ]
+    },
+    {
+      "holder": "Livius.org and Iranica on the war as a whole",
+      "account": "It was a serious setback but no disaster. The decision came at Plataea, a victory one Iranica author ranks above Salamis.",
+      "sources": [
+        "src-livius-salamis",
+        "src-iranica-greece"
+      ]
+    },
+    {
+      "holder": "Livius.org on Themistocles",
+      "account": "Relying on poor citizens as rowers made Athenian democracy more radical.",
+      "sources": [
+        "src-livius-themistocles"
+      ]
+    },
+    {
+      "holder": "David Rosenbloom",
+      "account": "Citizen naval service should not be treated as a direct cause of popular political power.",
+      "sources": [
+        "src-rosenbloom"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "greek_ships",
+      "label": "Greek warships",
+      "low": 300,
+      "high": 400,
+      "unit": "ships",
+      "estimate": true,
+      "as_of": "battle, 480 BCE",
+      "source": "src-iranica-greece",
+      "note": "Ancient counts differ: about 300 (EBSCO), 378 (Herodotus), about 400 (Iranica, citing Herodotus and Thucydides)."
+    },
+    {
+      "field": "persian_ships",
+      "label": "Persian warships",
+      "low": 650,
+      "high": 1207,
+      "unit": "ships",
+      "estimate": true,
+      "as_of": "480 BCE",
+      "source": "src-warfare",
+      "note": "Ancient figures of 1,000 or more are doubted. Modern estimates: 650 to 800. 1,207 is the figure of Herodotus for the fleet at the start of the campaign."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Naval Battle of Salamis",
+      "language": "en",
+      "period": "modern"
+    }
+  ],
+  "layers": [
+    "wars"
+  ],
+  "parent_reconciliation": "The ship counts here are for this battle only. The parent records give the wider war; no parent figure is being split."
 }
