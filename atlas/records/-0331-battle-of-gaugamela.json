@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "id": "-0331-battle-of-gaugamela",
   "kind": "event",
   "title": "Battle of Gaugamela",
-  "summary": "On 1 October 331 BCE Alexander of Macedon defeated the Persian army of Darius III at Gaugamela, also called the Battle of Arbela. Darius fled and the Persian line broke. Sources describe Alexander as then holding Babylon, Persepolis and Susa, while Darius was later deposed and killed by his nobles.",
+  "summary": "On 1 October 331 BCE Alexander of Macedon beat the Persian king Darius III on a plain in northern Iraq. Darius fled, Babylon gave up, and by early 330 BCE Alexander held Persepolis.",
   "when": {
     "start": {
       "year": -330
@@ -20,49 +19,62 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Both sources give the same day."
+      "note": "The date is fixed by the Babylonian astronomical diary, which records a lunar eclipse 11 days before the battle."
     },
     "as_recorded": [
       {
-        "calendar": "Gregorian (BCE)",
-        "value": "October 1, 331 B.C.E.",
-        "source": "src-ebsco-gaugamela"
+        "calendar": "Julian, BCE",
+        "value": "1 October 331 B.C.E.",
+        "source": "src-iranica"
       },
       {
-        "calendar": "Gregorian (BCE)",
-        "value": "1st October 331 BCE",
-        "source": "src-whe-gaugamela"
+        "calendar": "Babylonian",
+        "value": "the twenty-fourth of the month Ululu, year 5 of Darius",
+        "source": "src-diary"
       }
     ],
     "display": "1 October 331 BCE"
   },
   "where": {
-    "lat": 36.6247222,
-    "lon": 43.4377778,
+    "lat": 36.5932,
+    "lon": 43.48104,
     "elevation_m": null,
-    "modern_name": "Gaugamela battlefield, Nineveh Governorate, Iraq (PROXY pin; exact site uncertain)",
-    "historical_name": "Gaugamela, Persian Empire",
+    "modern_name": "Plain near Tell Gomel (Tall Jumal), northern Iraq",
+    "historical_name": "Gaugamela, Persian (Achaemenid) Empire",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 100,
+    "uncertainty_km": 70,
     "coordinate_sources": [
-      "src-osm-gaugamela"
-    ]
+      "src-geo-jumal",
+      "src-osm-jumal"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-terra"
   },
   "regions": [
     "western_asia"
   ],
   "domains": [
-    "wars_conflict"
+    "wars_conflict",
+    "civilizations_empires"
   ],
   "scale": "civilization",
   "importance": {
     "score": 4,
-    "justification": "Both sources present the victory as giving Alexander control of the Persian heartland."
+    "justification": "The defeat opened Babylon, Susa and Persepolis to Alexander and ended the last great Persian royal army."
   },
   "confidence": "established",
   "related": [
+    {
+      "id": "-0333-battle-of-issus",
+      "type": "related"
+    },
+    {
+      "id": "-0333-conquests-of-alexander",
+      "type": "part_of"
+    },
     {
       "id": "person-alexander-the-great",
       "type": "related"
@@ -72,63 +84,287 @@
       "type": "related"
     },
     {
+      "id": "place-babylon",
+      "type": "related"
+    },
+    {
       "id": "place-persepolis",
       "type": "caused",
-      "because": "EBSCO states Persian provinces including Babylonia and Persepolis fell to Alexander after the battle."
+      "because": "With the royal army broken, Alexander went on to take and burn the palace city."
+    },
+    {
+      "id": "-2000-babylonian-astronomy-and-mathematics",
+      "type": "related"
     }
   ],
   "sources": [
     {
-      "id": "src-ebsco-gaugamela",
-      "url": "https://www.ebsco.com/research-starters/history/battle-gaugamela",
-      "title": "Battle of Gaugamela",
-      "publisher": "EBSCO Research Starters",
+      "id": "src-diary",
+      "url": "https://www.livius.org/sources/content/oriental-varia/a-contemporary-account-of-the-battle-of-gaugamela",
+      "title": "A Contemporary Account of the Battle of Gaugamela (Babylonian Astronomical Diary, with notes)",
+      "publisher": "Livius.org",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "reference",
+      "accessed": "2026-12-30",
+      "class": "primary",
       "opened": true,
       "supports": [
         "when",
-        "summary",
-        "where"
+        "what",
+        "why_it_matters",
+        "animation",
+        "perspectives"
       ]
     },
     {
-      "id": "src-whe-gaugamela",
-      "url": "https://www.worldhistory.org/Battle_of_Gaugamela/",
-      "title": "Battle of Gaugamela",
-      "publisher": "World History Encyclopedia",
-      "author": null,
+      "id": "src-arrian",
+      "url": "https://gutenberg.org/cache/epub/46976/pg46976-images.html",
+      "title": "The Anabasis of Alexander, book 3 (translated by E. J. Chinnock)",
+      "publisher": "Project Gutenberg",
+      "author": "Arrian of Nicomedia",
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-diodorus",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/17C*.html",
+      "title": "Library of History, book 17",
+      "publisher": "LacusCurtius (University of Chicago)",
+      "author": "Diodorus of Sicily",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-iranica",
+      "url": "https://www.iranicaonline.org/articles/gaugamela-",
+      "title": "Gaugamela",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Ernst Badian",
+      "date_published": "2000",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-livius",
+      "url": "https://www.livius.org/articles/battle/gaugamela-331-bce",
+      "title": "Gaugamela (331 BCE)",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "other",
       "opened": true,
       "supports": [
-        "when",
-        "summary",
-        "where"
+        "how",
+        "animation",
+        "perspectives"
       ]
     },
     {
-      "id": "src-osm-gaugamela",
-      "url": "https://nominatim.openstreetmap.org/search?q=Gaugamela&format=json&limit=3",
-      "title": "OpenStreetMap Nominatim result for Gaugamela",
-      "publisher": "OpenStreetMap contributors",
+      "id": "src-ebsco",
+      "url": "https://www.ebsco.com/research-starters/history/battle-gaugamela",
+      "title": "Battle of Gaugamela",
+      "publisher": "EBSCO Research Starters",
+      "author": "Samuel K. Eddy; Jeffrey L. Buller",
+      "date_published": "2022",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-terra",
+      "url": "https://www.terradininive.com/il-progetto-gaugamela/?lang=en",
+      "title": "The Gaugamela Project",
+      "publisher": "Land of Nineveh Archaeological Project, University of Udine",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "where",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-geo-jumal",
+      "url": "https://www.geonames.org/6999621/tall-jumal.html",
+      "title": "Tall Jumal",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-osm-jumal",
+      "url": "https://www.openstreetmap.org/node/2488233065",
+      "title": "Tall Jumal village node",
+      "publisher": "OpenStreetMap contributors",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-geo-issus",
+      "url": "https://www.geonames.org/311058/issus.html",
+      "title": "Issus",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-tyre",
+      "url": "https://www.geonames.org/267008/tyre.html",
+      "title": "Tyre",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-babylon",
+      "url": "https://www.geonames.org/98228/babylon.html",
+      "title": "Babylon",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-erbil",
+      "url": "https://www.geonames.org/95446/erbil.html",
+      "title": "Erbil",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-jarabulus",
+      "url": "https://www.geonames.org/169179/jarabulus.html",
+      "title": "Jarabulus",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-mosuldam",
+      "url": "https://www.geonames.org/7046693/sadd-al-mawsil.html",
+      "title": "Mosul Dam",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-hamadan",
+      "url": "https://www.geonames.org/132144/hamadan.html",
+      "title": "Hamadan",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-persepolis",
+      "url": "https://www.geonames.org/110836/persepolis.html",
+      "title": "Persepolis",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "PROXY PIN: the sources say the site is near Tel Gomel (World History Encyclopedia: \"thought to be\"), in northern Iraq; the pin is an OpenStreetMap node labelled as the Gaugamela battlefield, not a surveyed site, hence a 100 km uncertainty. No coordinate was computed. EBSCO says Darius II in one place at Issus; the Key Figures list names Darius III.",
-  "audience_note": null,
-  "author": "historian-agent:o-s109",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the site (the pin is Tall Jumal village; Badian disputes it) and the diary text, read in the Livius translation where key words are restored in gaps.",
+  "audience_note": "Describes a battle with heavy loss of life.",
+  "author": "historian-agent:gaugamela",
+  "updated": "2026-12-30",
   "published_at": "2026-10-22T19:01:01.547Z",
   "changelog": [
     {
@@ -145,42 +381,304 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
-        "span": "-0331-09",
-        "action": "flow.arcs { from: [31.2, 29.9], to: [36.6247, 43.4378], labels: ['Alexander marches east'] }",
-        "caption": "Alexander of Macedon comes from Egypt into the heart of the Persian empire.",
-        "source": "src-whe-gaugamela",
+        "span": "0333 BCE",
+        "action": "marker.pin { at: [36.93333, 36.21667], label: 'Issus' }",
+        "caption": "At the town of Issus, Alexander defeats the Persian king Darius. Darius survives and later gathers another large army.",
+        "source": "src-ebsco",
         "consequence": false
       },
       {
-        "span": "-0331-10-01",
-        "action": "marker.pin { at: [36.6247222, 43.4377778], label: 'Gaugamela, 1 October' }",
-        "caption": "King Darius III waits for him on the plain of Gaugamela.",
-        "source": "src-whe-gaugamela",
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [33.27333, 35.19389], label: 'Tyre' }",
+        "caption": "In summer, Alexander moves east from Tyre to meet Darius again.",
+        "source": "src-iranica",
         "consequence": false
       },
       {
-        "span": "-0331-10-02",
-        "action": "pulse { lat: 36.6247222, lon: 43.4377778, radius_km: 80, label: 'Darius flees' }",
-        "caption": "Darius flees, and the Persian line breaks.",
-        "source": "src-ebsco-gaugamela",
+        "span": "0331 BCE",
+        "action": "route.draw { points: [32.54083, 44.42417, 36.19117, 44.00943], labels: ['Babylon', 'Arbela'] }",
+        "caption": "Darius leads troops from the central and eastern provinces north from Babylon, through Arbela.",
+        "source": "src-iranica",
         "consequence": false
       },
       {
-        "span": "-0330",
-        "action": "route.draw { points: [36.62, 43.44, 32.54, 44.42, 32.19, 48.26, 29.93, 52.89], labels: ['', Babylon, Susa, Persepolis] }",
-        "caption": "Babylon, Susa and Persepolis fall to Alexander. Darius is deposed and killed by his own nobles.",
-        "source": "src-ebsco-gaugamela",
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [36.8175, 38.01111], label: 'Thapsacus crossing' }",
+        "caption": "Alexander crosses the Euphrates at Thapsacus. Mazaeus, sent by Darius with a small force, watches him.",
+        "source": "src-iranica",
+        "consequence": false
+      },
+      {
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [36.63084, 42.82288], label: 'Tigris crossing' }",
+        "caption": "On 18 September the Macedonians reach the Tigris. The Persians guarding the ford pull back after a brief skirmish.",
+        "source": "src-livius",
+        "consequence": false
+      },
+      {
+        "span": "0331 BCE",
+        "action": "pulse { lat: 32.54083, lon: 44.42417, radius_km: 60, label: 'Lunar eclipse' }",
+        "caption": "On 20 September the Moon is totally eclipsed. Temple officials in Babylon keep a diary of such signs and events.",
+        "source": "src-diary",
+        "consequence": false
+      },
+      {
+        "span": "0331 BCE",
+        "action": "sites.show { at: [36.5932, 43.48104], labels: ['Gaugamela'] }",
+        "caption": "Darius waits on a wide plain he has flattened for his scythed chariots and horsemen. The battle comes on 1 October.",
+        "source": "src-iranica",
+        "consequence": false
+      },
+      {
+        "span": "0331 BCE",
+        "action": "pulse { lat: 36.5932, lon: 43.48104, radius_km: 15, label: 'Chariots charge' }",
+        "caption": "Scythed chariots rush the Macedonian centre. Soldiers with arrows and javelins shoot down most of the horses.",
+        "source": "src-ebsco",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [36.5932, 43.48104], label: 'Darius flees' }",
+        "caption": "Alexander charges into a gap in the Persian line. Darius turns to flee, and the line crumples.",
+        "source": "src-ebsco",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [36.19117, 44.00943], label: 'Arbela' }",
+        "caption": "Alexander reaches Arbela but does not find Darius there. He captures the money, chariot, spear and bow.",
+        "source": "src-arrian",
         "consequence": true
+      },
+      {
+        "span": "0331 BCE",
+        "action": "route.draw { points: [36.5932, 43.48104, 34.79922, 48.51456], labels: ['', 'Ecbatana'], alt: 0.4 }",
+        "caption": "Darius escapes to Ecbatana with a small force, leaving his other capitals to the victor.",
+        "source": "src-iranica",
+        "consequence": true
+      },
+      {
+        "span": "0331 BCE",
+        "action": "marker.pin { at: [32.54083, 44.42417], label: 'Babylon' }",
+        "caption": "Alexander, called king of the world, enters Babylon. His order had promised: \"Into your houses I shall not enter.\"",
+        "source": "src-diary",
+        "consequence": true
+      },
+      {
+        "span": "0330 BCE",
+        "action": "marker.pin { at: [29.93509, 52.89065], label: 'Persepolis' }",
+        "caption": "By January, Alexander has taken Persepolis as well.",
+        "source": "src-iranica",
+        "consequence": true
+      },
+      {
+        "span": "2021",
+        "action": "marker.pin { at: [36.5932, 43.48104], label: 'Tell Gomel survey' }",
+        "caption": "Researchers from Poland, working with an Italian mission, survey near Tell Gomel, where their team places the battlefield.",
+        "source": "src-terra",
+        "consequence": false
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "On 1 October 331 BCE two armies met on a plain that the Persians had levelled. Alexander charged into a gap in the Persian line and Darius fled. Ancient writers give huge army numbers that cannot be trusted. A Babylonian sky diary, written by temple officials, tells the story from the other side.",
+  "what": "The Battle of Gaugamela was fought on 1 October 331 BCE between Alexander of Macedon and Darius III, king of Persia. It is also called the Battle of Arbela, after a town that is now Erbil in northern Iraq.\n\nAlexander had already beaten Darius at Issus in 333 BCE. Darius escaped and gathered a new army from the central and eastern parts of his empire. He chose a wide, flat plain and had the ground levelled for his horsemen and war chariots. Some chariots carried blades, called scythes.\n\nAlexander had about 40,000 foot soldiers and 7,000 horsemen. The size of the Persian army is unknown. Ancient writers give from 200,000 to a million foot soldiers. One modern historian, Ernst Badian, calls these figures worthless.\n\nIn the fighting Alexander charged into a gap near the Persian centre, and Darius fled. Persian and Indian troops broke through to the Macedonian camp, but plundered it instead of attacking from behind. On the other wing the Macedonian general Parmenio was hard pressed.\n\nThe accounts disagree about how the Persian army broke. Arrian, a later Greek writer, says Darius was the first to turn and run. A Babylonian diary from the time says that the king's troops deserted him.\n\nThe exact battlefield has long been argued over. A Polish and Italian research team places it near the mound of Tell Gomel. Badian thought the site could not be recovered.",
+  "how": "In summer 331 BCE Alexander moved east from Tyre. He crossed the Euphrates and marched north and east, where food was easier to find and the heat was less fierce. Darius let him cross both the Euphrates and the Tigris with little resistance, and waited on ground of his own choosing.\n\nOn 20 September the Moon was totally eclipsed. The historian Jona Lendering argues that Babylonian experts would have read this as a sign that the king was doomed, and that fear spread in the Persian army.\n\nAt the battle Alexander kept a second line of foot soldiers behind the first, to guard against being surrounded. He moved toward his right. Darius sent his chariots forward, but javelins and arrows brought down most of the horses. As Persian horsemen rode to the flank, a gap opened. Alexander drove a wedge of horsemen into it while his packed foot soldiers attacked in front. Lendering warns that dust hid much of the fighting, and that nobody really knows what happened.",
+  "why_it_matters": "The victory broke the last great army of the Persian king. Darius fled to Ecbatana and left his other capitals open. Babylon surrendered, Susa handed over its treasury, and by January 330 BCE Alexander had taken Persepolis. Its royal palace was later burned.\n\nDarius never recovered. He was deposed and killed by his own nobles in 330 BCE. A Persian satrap, or governor, named Bessus then claimed the throne, but he was caught and executed.\n\nBabylonia surrendered without a fight. There, an order from Alexander promised that his men would not enter people's houses. Mazaeus, who had commanded Persian troops, was made governor there.\n\nWhat if Darius had held his line that day? Alexander might have had to retreat far from home, and the Persian Empire might have lasted longer. Nobody can know. Darius had lost before, at Issus, and still raised another army.",
+  "who": [
+    {
+      "name": "Alexander of Macedon",
+      "role": "king who led the invading army and won",
+      "type": "person",
+      "record_id": "person-alexander-the-great"
+    },
+    {
+      "name": "Darius III",
+      "role": "Persian king who commanded from the centre and fled",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Parmenio",
+      "role": "Macedonian general who held the left wing",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Mazaeus",
+      "role": "commander for Darius who later surrendered Babylon",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Bessus",
+      "role": "governor of Bactria who commanded Persian horsemen",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Babylonian temple officials",
+      "role": "kept the day-by-day diary that records the battle",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Alexander Mosaic from Pompeii, a later picture often linked to Issus or Gaugamela",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Battle_of_Issus_mosaic_-_Museo_Archeologico_Nazionale_-_Naples_2013-05-16_16-25-06_BW.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Battle_of_Issus_mosaic_-_Museo_Archeologico_Nazionale_-_Naples_2013-05-16_16-25-06_BW.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Berthold Werner, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The battle as imagined in an engraving of 1696, with Darius in flight",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/The_battle_at_Arbela_%28Gaugamela%29_between_Alexander_and_Darius%2C_who_is_in_flight_%281696%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_battle_at_Arbela_(Gaugamela)_between_Alexander_and_Darius,_who_is_in_flight_(1696).jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown engraver, 1696, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Arrian, a later Greek writer",
+      "account": "Darius, long afraid, was the first to turn and flee.",
+      "sources": [
+        "src-arrian"
+      ]
+    },
+    {
+      "holder": "The Babylonian astronomical diary",
+      "account": "The king's troops deserted him and went to their cities.",
+      "sources": [
+        "src-diary"
+      ]
+    },
+    {
+      "holder": "Gaugamela Project researchers",
+      "account": "The battlefield was in the western Navkur Plain near Tell Gomel, and they see no doubt about it.",
+      "sources": [
+        "src-terra"
+      ]
+    },
+    {
+      "holder": "Ernst Badian, Encyclopaedia Iranica, 2000",
+      "account": "The exact site cannot be recovered; the ancient writers seem to place it south of Jabal Maqlub.",
+      "sources": [
+        "src-iranica"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "persian_infantry",
+      "label": "Persian foot soldiers, ancient claims",
+      "low": 200000,
+      "high": 1000000,
+      "unit": "soldiers",
+      "estimate": true,
+      "as_of": "1 October 331 BCE",
+      "source": "src-iranica",
+      "note": "Range across ancient writers. Badian calls these figures worthless."
+    },
+    {
+      "field": "persian_cavalry",
+      "label": "Persian horsemen, ancient claims",
+      "low": 40000,
+      "high": 200000,
+      "unit": "horsemen",
+      "estimate": true,
+      "as_of": "1 October 331 BCE",
+      "source": "src-iranica",
+      "note": "Range across ancient writers; doubted."
+    },
+    {
+      "field": "persian_army_modern",
+      "label": "Persian army, a much lower modern figure",
+      "low": 50000,
+      "high": 50000,
+      "unit": "soldiers",
+      "estimate": true,
+      "as_of": "1 October 331 BCE",
+      "source": "src-ebsco",
+      "note": "EBSCO says more than 50,000. An estimate, not a count."
+    },
+    {
+      "field": "macedonian_infantry",
+      "label": "Alexander foot soldiers",
+      "low": 40000,
+      "high": 40000,
+      "unit": "soldiers",
+      "estimate": true,
+      "as_of": "1 October 331 BCE",
+      "source": "src-arrian",
+      "note": "About 40,000."
+    },
+    {
+      "field": "macedonian_cavalry",
+      "label": "Alexander horsemen",
+      "low": 7000,
+      "high": 7000,
+      "unit": "horsemen",
+      "estimate": true,
+      "as_of": "1 October 331 BCE",
+      "source": "src-arrian",
+      "note": "Also given by EBSCO."
+    },
+    {
+      "field": "persian_dead",
+      "label": "Persian dead, ancient claims",
+      "low": 90000,
+      "high": 300000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1 October 331 BCE",
+      "source": "src-diodorus",
+      "note": "Diodorus says over 90,000; Arrian reports a claim of about 300,000. Neither can be checked."
+    },
+    {
+      "field": "macedonian_dead",
+      "label": "Macedonian dead, ancient claims",
+      "low": 100,
+      "high": 500,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "1 October 331 BCE",
+      "source": "src-arrian",
+      "note": "Arrian gives about 100; Diodorus about 500."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Battle of Arbela",
+      "language": "en",
+      "transliteration": null,
+      "period": "since antiquity"
+    }
+  ],
+  "layers": [
+    "wars",
+    "civilizations"
+  ],
+  "parent_reconciliation": "Battle figures only; they are separate from the army that crossed to Asia in 334 BCE in the parent record on the conquests."
 }
