@@ -1,62 +1,68 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "id": "-7000-dairying-and-lactase-persistence",
   "kind": "process",
   "title": "Dairying and lactase persistence",
-  "summary": "Fat residues in ancient pots show people milking domestic animals in north-west Anatolia by the seventh millennium BCE, and milk use was widespread in Europe from the Neolithic on. Early farmers mostly could not digest milk sugar as adults. Lactase persistence, the ability to do so, became the most strongly selected single-gene trait of the last 10,000 years in Europe and parts of Africa, the Middle East and South Asia. Its main European variant began to be favoured about 7,500 years ago between the central Balkans and central Europe.",
+  "summary": "People milked animals thousands of years before most adults could digest milk well. Later, gene versions that keep the milk-digesting enzyme working spread strongly among some peoples in Europe, Africa and Asia.",
   "when": {
     "start": {
-      "year": -7000
+      "year": -8500
     },
     "end": {
-      "year": -5500
+      "year": 2022
     },
     "precision": "millennium",
     "uncertainty": {
-      "start_minus_years": 0,
-      "start_plus_years": 1000,
+      "start_minus_years": 500,
+      "start_plus_years": 1500,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Earliest milk residues in the 7th millennium BCE (Evershed et al. 2022); selection for the -13,910*T allele from about 7,500 years ago (Itan et al. 2009). Both continue later."
+      "note": "Herd ages point to dairy management in the 9th millennium BCE; the earliest pottery residues are of the 7th millennium BCE. The process continues."
     },
     "as_recorded": [
       {
-        "calendar": "BCE, organic residue analysis of pottery fats",
-        "value": "earliest organic residue-based evidence of dairying locates to 7 th millennium BCE northwest Anatolia",
+        "calendar": "BCE, herd age profiles",
+        "value": "dairy management was concurrent with the domestication of caprines in south west Asia in the 9th millennium BCE",
         "source": "src-evershed2022"
       },
       {
-        "calendar": "Years ago, Bayesian inference on ancient DNA and allele frequencies",
-        "value": "−13,910*T allele first underwent selection among dairying farmers around 7,500 years ago",
-        "source": "src-itan2009"
+        "calendar": "BCE, organic residue analysis of pottery fats",
+        "value": "earliest organic residue-based evidence of dairying locates to 7th millennium BCE northwest Anatolia",
+        "source": "src-evershed2022"
       }
     ],
-    "display": "7th millennium BCE – c. 5500 BCE (onset)"
+    "display": "9th millennium BCE to today"
   },
   "where": {
     "lat": 40.2666,
     "lon": 29.6021,
     "elevation_m": 230,
-    "modern_name": "Northwestern Anatolia (stand-in pin at Barcın Höyük, Bursa Province, Turkey; early dairying spread across Europe)",
-    "historical_name": "Northwestern Anatolia during the Early Neolithic (no recorded polities)",
+    "modern_name": "North-west Anatolia, Turkey (pin near Barcın, Bursa Province, standing for a process seen across several continents)",
+    "historical_name": "North-west Anatolia in the early farming period (no recorded states)",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 250,
     "coordinate_sources": [
-      "src-wd-barcin"
-    ]
+      "src-wd-barcin",
+      "src-gn-barcin"
+    ],
+    "historical_geography_source": "src-evershed2022",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "western_asia",
-    "europe"
+    "europe",
+    "sub_saharan_africa",
+    "central_asia",
+    "northern_africa"
   ],
   "domains": [
-    "science_technology",
-    "human_evolution_migration"
+    "human_evolution_migration",
+    "science_technology"
   ],
   "scale": "prehistory",
   "importance": {
@@ -69,7 +75,7 @@
     {
       "id": "-8500-domestication-of-cattle-sheep-and-goats",
       "type": "caused_by",
-      "because": "The domestication of ruminants provided the milk supply that initiated dairy technology and subsequent selection for lactase persistence."
+      "because": "Herding sheep, goats and cattle provided the milk that dairying, and later selection for lactase persistence, depended on."
     },
     {
       "id": "-7050-neolithic-spread-into-europe",
@@ -78,39 +84,122 @@
     {
       "id": "-10000-neolithic-revolution",
       "type": "part_of"
+    },
+    {
+      "id": "-5000-cattle-herding-in-africa",
+      "type": "related"
+    },
+    {
+      "id": "-3000-indo-european-migrations",
+      "type": "related"
+    },
+    {
+      "id": "-1500-steppe-pastoral-nomadism",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
+        "span": "8500 BCE",
+        "action": "region.fill { lat: 37, lon: 41, radius_km: 500, label: 'Herds kept for milk' }",
+        "caption": "In south-west Asia, the ages at which sheep and goats die suggest herders manage them for milk.",
+        "source": "src-evershed2022",
+        "consequence": false
+      },
+      {
         "span": "6500 BCE",
-        "action": "marker.pin { at: [40.2666, 29.6021], label: 'Barcın Höyük, Anatolia' }",
-        "caption": "Traces of fat in old pots show that people here already milk their animals.",
+        "action": "pulse { lat: 40.2666, lon: 29.6021, radius_km: 120, label: 'Milk fats in pots' }",
+        "caption": "In north-west Anatolia, fats in pottery give the earliest residue evidence of dairying, where cattle bones are common.",
         "source": "src-evershed2022",
         "consequence": false
       },
       {
         "span": "5500 BCE",
-        "action": "region.fill { lat: 46.5, lon: 18, radius_km: 450, label: 'A new gene is favoured' }",
-        "caption": "Most adults cannot digest milk sugar. Between the Balkans and central Europe a variant that lets them do so starts to spread.",
+        "action": "region.fill { lat: 46, lon: 19, radius_km: 450, label: 'Trait favoured' }",
+        "caption": "Modelling suggests that among dairy farmers between the central Balkans and central Europe, adult milk digestion begins to be favoured.",
         "source": "src-itan2009",
+        "consequence": true
+      },
+      {
+        "span": "5200 BCE",
+        "action": "marker.pin { at: [24.8833, 10.3333], label: 'Takarkori, Libya' }",
+        "caption": "At the Takarkori rock shelter in Libya, herders of the green Sahara process dairy fats in pottery.",
+        "source": "src-dunne2012",
+        "consequence": false
+      },
+      {
+        "span": "4000 BCE",
+        "action": "marker.pin { at: [19.3833, 30.4833], label: 'Kadruka, Sudan' }",
+        "caption": "At Kadruka in Sudan, milk protein in hardened tooth plaque shows that a person consumed cow or sheep milk.",
+        "source": "src-bleasdale",
+        "consequence": false
+      },
+      {
+        "span": "3500 BCE",
+        "action": "region.fill { lat: 53.5, lon: -4, radius_km: 450, label: 'Skilled dairy farmers' }",
+        "caption": "Across the British Isles and Ireland, Neolithic people are accomplished dairy farmers.",
+        "source": "src-evershed2022",
         "consequence": false
       },
       {
         "span": "3000 BCE",
-        "action": "region.fill { lat: 50, lon: 10, radius_km: 1400, label: 'Milk across Europe' }",
-        "caption": "Milk is used widely in Neolithic Europe long before most adults can digest it well.",
-        "source": "src-evershed2022",
+        "action": "sites.show { at: [47.397, 40.1667], labels: ['Krivyanskiy, steppe'] }",
+        "caption": "At Krivyanskiy on the western steppe, herders consume horse milk. Researchers argue that dairying helps steppe peoples spread.",
+        "source": "src-wilkin",
+        "consequence": true
+      },
+      {
+        "span": "2700 BCE",
+        "action": "marker.pin { at: [30.9722, 46.0306], label: 'Tell al-Ubaid' }",
+        "caption": "On a temple at Tell al-'Ubaid in Iraq, a Sumerian frieze shows cows being milked and dairy products being made.",
+        "source": "src-commons-ubaid",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1700 BCE",
+        "action": "region.fill { lat: 48, lon: 68, radius_km: 700, label: 'Early Asian case' }",
+        "caption": "A person in Kazakhstan carries the Eurasian gene version for milk digestion, the earliest reliable case in Asia in one study.",
+        "source": "src-segurel",
         "consequence": false
       },
       {
-        "span": "2000",
-        "action": "sites.show { at: [52, 5, 2, 36, 25, 45, 28, 75], labels: [Europe, 'East Africa', 'Middle East', 'South Asia'] }",
-        "caption": "In parts of four regions this became the most strongly selected single-gene trait of the last 10,000 years.",
-        "source": "src-evershed2022",
+        "span": "1300 BCE",
+        "action": "marker.pin { at: [-0.4383, 36.2417], label: 'Lake Elmenteita' }",
+        "caption": "Near Lake Elmenteita in Kenya, a person from a herding people consumes milk but carries none of the gene versions linked to digesting it.",
+        "source": "src-bleasdale",
+        "consequence": false
+      },
+      {
+        "span": "1200 BCE",
+        "action": "chart.bars { labels: ['Battle dead', 'People today'], values: [12.5, 90], unit: percent, lat: 53.899, lon: 13.035 }",
+        "caption": "By Germany's Tollense river, about one in eight battle dead tested have the trait. In the area today, about 90 percent do.",
+        "source": "src-mainz",
+        "consequence": true
+      },
+      {
+        "span": "2014",
+        "action": "sites.show { at: [-6, 35, 0.5, 37.5, 15.5, 32.5], labels: ['Tanzania', 'Kenya', 'Sudan'] }",
+        "caption": "A study in Kenya, Tanzania and Sudan finds that natural selection has favoured several gene versions for milk digestion among African peoples.",
+        "source": "src-penn",
+        "consequence": true
+      },
+      {
+        "span": "2020",
+        "action": "region.fill { lat: 47, lon: 90, radius_km: 1100, label: 'Dairy without genes' }",
+        "caption": "Mongol and Kazakh herders rely on dairy foods, yet only about 12 to 30 percent can digest lactose as adults.",
+        "source": "src-segurel",
+        "consequence": true
+      },
+      {
+        "span": "2022",
+        "action": "sites.show { at: [52, 5, 3, 37, 25, 45, 28, 75], labels: ['Europe', 'Africa', 'Middle East', 'South Asia'] }",
+        "caption": "About one third of adults worldwide are now lactase persistent, in various milk-drinking groups in Europe, Asia, the Middle East and Africa.",
+        "source": "src-bristol",
         "consequence": true
       }
     ]
@@ -118,55 +207,290 @@
   "sources": [
     {
       "id": "src-evershed2022",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7615474/",
-      "title": "Dairying, diseases and the evolution of lactase persistence in Europe (Nature 608:336–345)",
-      "publisher": "Nature (Springer Nature, via PubMed Central)",
-      "author": "Richard P. Evershed, George Davey-Smith, Mélanie Roffet-Salque, et al.",
-      "date_published": "2022-07-27",
-      "accessed": "2026-11-13",
+      "url": "https://research-information.bris.ac.uk/ws/files/315226014/Dairying_disease_and_LP_full_paper_Revisions_final.pdf",
+      "title": "Dairying, diseases and the evolution of lactase persistence in Europe (accepted manuscript; Nature 608:336-345)",
+      "publisher": "University of Bristol research portal",
+      "author": "Richard P. Evershed et al.",
+      "date_published": "2022",
+      "accessed": "2026-12-30",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "where",
-        "summary",
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation",
+        "where"
+      ]
+    },
+    {
+      "id": "src-bristol",
+      "url": "https://www.bristol.ac.uk/news/2022/july/genetic-dairystudy.html",
+      "title": "Famine and disease drove the evolution of lactose tolerance in Europe",
+      "publisher": "University of Bristol",
+      "author": null,
+      "date_published": "2022-07-27",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers",
         "animation"
       ]
     },
     {
       "id": "src-itan2009",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2722739/",
-      "title": "The Origins of Lactase Persistence in Europe (PLoS Computational Biology 5:e1000491)",
-      "publisher": "PLoS Computational Biology (Public Library of Science, via PubMed Central)",
-      "author": "Yuval Itan, Adam Powell, Mark A. Beaumont, Joachim Burger, Mark G. Thomas",
-      "date_published": "2009-08-28",
-      "accessed": "2026-11-13",
+      "url": "https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1000491",
+      "title": "The Origins of Lactase Persistence in Europe",
+      "publisher": "PLOS Computational Biology",
+      "author": "Yuval Itan et al.",
+      "date_published": "2009",
+      "accessed": "2026-12-30",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "when",
-        "summary",
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dunne2012",
+      "url": "https://www.nature.com/articles/nature11186",
+      "title": "First dairying in green Saharan Africa in the fifth millennium BC",
+      "publisher": "Nature",
+      "author": "Julie Dunne et al.",
+      "date_published": "2012",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-bleasdale",
+      "url": "https://www.nature.com/articles/s41467-020-20682-3",
+      "title": "Ancient proteins provide evidence of dairy consumption in eastern Africa",
+      "publisher": "Nature Communications",
+      "author": "Madeleine Bleasdale et al.",
+      "date_published": "2021",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wilkin",
+      "url": "https://www.nature.com/articles/s41586-021-03798-4",
+      "title": "Dairying enabled Early Bronze Age Yamnaya steppe expansions",
+      "publisher": "Nature",
+      "author": "Shevan Wilkin et al.",
+      "date_published": "2021",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-segurel",
+      "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3000742",
+      "title": "Why and when was lactase persistence selected for? Insights from Central Asian herders and ancient DNA",
+      "publisher": "PLOS Biology",
+      "author": "Laure Segurel et al.",
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mainz",
+      "url": "https://press.uni-mainz.de/lactose-tolerance-spread-throughout-europe-in-only-a-few-thousand-years/",
+      "title": "Lactose tolerance spread throughout Europe in only a few thousand years",
+      "publisher": "Johannes Gutenberg University Mainz",
+      "author": null,
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-penn",
+      "url": "https://www.sciencedaily.com/releases/2014/03/140313123133.htm",
+      "title": "Africans' ability to digest milk linked to spread of cattle raising",
+      "publisher": "ScienceDaily (University of Pennsylvania release)",
+      "author": null,
+      "date_published": "2014-03-13",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-commons-ubaid",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&prop=imageinfo&iiprop=extmetadata&format=json&titles=File:Sumerian_scene,_milking_cows_and_making_dairy_products._From_the_facade_of_the_Temple_of_Ninhursag_at_Tell_al-%27Ubaid,_Iraq,_2800-2600_BCE._Iraq_Museum.jpg",
+      "title": "Sumerian scene, milking cows and making dairy products (photograph and description)",
+      "publisher": "Wikimedia Commons",
+      "author": "Osama Shukir Muhammed Amin",
+      "date_published": "2019",
+      "accessed": "2026-12-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
         "animation"
       ]
     },
     {
       "id": "src-wd-barcin",
       "url": "https://www.wikidata.org/wiki/Special:EntityData/Q6099594.json",
-      "title": "Wikidata entry for Barcın Höyük archaeological site (Q6099594)",
+      "title": "Wikidata: Barcın Höyük (Q6099594)",
       "publisher": "Wikidata",
-      "author": "Wikidata contributors",
-      "date_published": "2026",
-      "accessed": "2026-11-13",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-gn-barcin",
+      "url": "https://www.geonames.org/750289/barcin.html",
+      "title": "GeoNames search: Barcın",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd-tak",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q124881312.json",
+      "title": "Wikidata: Takarkori (Q124881312)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-kadruka",
+      "url": "https://www.geonames.org/373145/kadruka.html",
+      "title": "GeoNames search: Kadruka",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-kriv",
+      "url": "https://www.geonames.org/540797/krivyanskaya.html",
+      "title": "GeoNames search: Krivyanskaya",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd-ubaid",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1317854.json",
+      "title": "Wikidata: Tell al-'Ubaid (Q1317854)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-elm",
+      "url": "https://www.geonames.org/198571/lake-elmenteita.html",
+      "title": "GeoNames search: Lake Elmenteita",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-tol",
+      "url": "https://www.geonames.org/2821942/tollense.html",
+      "title": "GeoNames search: Tollense river",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: end -1500 unsourced, so the record marks the onset; famine-resilience claim softened (Evershed et al. favour famine and disease as selective factors, but this is not stated in the summary). Barcin Hoyuk is a stand-in pin in north-west Anatolia (Wikidata).",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the cause of selection is disputed; first-detection dates differ between studies; the Krivyanskiy pin uses a village gazetteer point; the frieze caption rests on a Commons description.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "published_at": "2026-11-13T07:59:23.813Z",
   "changelog": [
     {
@@ -178,6 +502,163 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 3,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "Babies digest milk, but most people lose much of that ability as they grow up. Early herders used milk anyway. Over thousands of years, a genetic trait that lets adults digest it, called lactase persistence, became common in some places. Scientists still argue about why.",
+  "what": "Milk contains a sugar called lactose. To digest it, the gut needs an enzyme, a helper protein, called lactase. Almost all babies make it, but most people make much less after they are weaned. Lactase persistence means the body goes on making it in adult life. It is passed on in the genes.\n\nDairying came first. The ages at which sheep and goats died suggest that herders in south-west Asia managed them for milk in the 9th millennium BCE (9000 to 8001 BCE). Fats left in pottery show dairying in north-west Anatolia, now in Turkey, in the 7th millennium BCE. First farmers then carried dairy skills into Europe. Saharan cattle herders were processing dairy fats by the fifth millennium BCE.\n\nMost or all early farmers in Europe could not digest lactose as adults. The main European gene version appears in ancient remains around 4700 to 4600 BCE by one study. Another study gives the earliest reliable case as a person in Ukraine about 4000 BCE. The trait was still scarce in the Bronze Age and became much more common afterwards.\n\nDifferent gene versions for the same trait spread in Africa and Arabia. Many milk-using peoples, including most herders of Central Asia, never became mostly lactase persistent.\n\nToday about one third of adults in the world are lactase persistent.",
+  "how": "Natural selection did the work. People who carried the trait had, on average, more children who survived, so it became more common with each generation.\n\nWhy it helped is disputed. A lactase non-persistent person who drinks a lot of fresh milk may get cramps and diarrhoea. In a healthy person this is mostly unpleasant. A 2022 study led by Richard Evershed and colleagues argues that in famine or disease it could kill. Hungry people would drink more unfermented milk just when their bodies could least cope.\n\nOthers stress milk as an energy-rich and fairly clean drink, especially for young children. Another idea is that milk helped northern people get calcium when weak sunlight left them short of vitamin D. It does not easily explain strong selection in sunnier lands.\n\nPeople also adapted without new genes. Fermented foods such as yoghurt are easier to digest than plain milk. Gut bacteria may help too.",
+  "why_it_matters": "Milk from living animals gave herders a food they could get again and again without killing the animal. In dry lands it turned scarce grazing into a portable, renewable food. Researchers studying the steppe, the great grasslands of western Eurasia, argue that dairying helped herders there spread across huge distances in the Bronze Age.\n\nThe trait is also one of the clearest examples of culture changing biology. In Europe and many African, Middle Eastern and South Asian groups, no other single-gene trait has been selected so strongly in the last 10,000 years.\n\nIt still shapes daily life. Around Germany's Tollense valley about 90 percent of people now have the trait, against about one in eight of the Bronze Age battle dead tested there.\n\nWhat if people had never milked animals? A gene for digesting fresh milk as adults would probably have brought little advantage without a supply of it. Nobody can know how diets or populations would have differed.",
+  "who": [
+    {
+      "name": "Early farmers of Anatolia and Europe",
+      "role": "used milk long before most adults could digest it well",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Saharan and eastern African herders",
+      "role": "milked animals; several gene versions later spread among African peoples",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Western steppe herders",
+      "role": "took up dairying widely in the Early Bronze Age",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Central Asian herders",
+      "role": "rely on dairy although most are not lactase persistent",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Richard Evershed",
+      "role": "led the 2022 study linking the trait to famine and disease",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Sumerian frieze of milking and dairy work from Tell al-'Ubaid, Iraq Museum",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Sumerian_scene%2C_milking_cows_and_making_dairy_products._From_the_facade_of_the_Temple_of_Ninhursag_at_Tell_al-%27Ubaid%2C_Iraq%2C_2800-2600_BCE._Iraq_Museum.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sumerian_scene,_milking_cows_and_making_dairy_products._From_the_facade_of_the_Temple_of_Ninhursag_at_Tell_al-%27Ubaid,_Iraq,_2800-2600_BCE._Iraq_Museum.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Osama Shukir Muhammed Amin FRCP(Glasg), via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Richard Evershed and colleagues (2022)",
+      "account": "Famine and disease, more than the amount of milk used, explain why the trait was favoured in Europe.",
+      "sources": [
+        "src-evershed2022"
+      ]
+    },
+    {
+      "holder": "Yuval Itan and colleagues (2009)",
+      "account": "The trait and dairying evolved together, starting among cattle-keeping farmers between the central Balkans and central Europe.",
+      "sources": [
+        "src-itan2009"
+      ]
+    },
+    {
+      "holder": "Joachim Burger (2020)",
+      "account": "Milk was an energy-rich, fairly clean drink that may have helped young children survive shortages.",
+      "sources": [
+        "src-mainz"
+      ]
+    },
+    {
+      "holder": "Laure Segurel and colleagues (2020)",
+      "account": "Central Asian herders show that people can adapt to milk through fermentation and perhaps gut bacteria, without the gene.",
+      "sources": [
+        "src-segurel"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "residues",
+      "label": "Pottery fat residues mapped across Europe",
+      "low": 7000,
+      "high": 7000,
+      "unit": "residues",
+      "estimate": true,
+      "as_of": "2022",
+      "source": "src-evershed2022",
+      "note": "About 7,000, from more than 550 sites."
+    },
+    {
+      "field": "lp_world",
+      "label": "Adults worldwide who are lactase persistent",
+      "low": 33,
+      "high": 33,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "2022",
+      "source": "src-bristol",
+      "note": "Given as around one third."
+    },
+    {
+      "field": "lp_tollense",
+      "label": "Tollense battle dead with the trait",
+      "low": 12.5,
+      "high": 12.5,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "about 1200 BCE",
+      "source": "src-mainz",
+      "note": "Given as about one in eight."
+    },
+    {
+      "field": "advantage",
+      "label": "Extra chance of surviving to have children, per generation",
+      "low": 6,
+      "high": 6,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "last 3,000 years",
+      "source": "src-mainz",
+      "note": "Calculated by the Tollense study for Central Europe."
+    },
+    {
+      "field": "lp_mongol_kazakh",
+      "label": "Lactase persistence among Mongol and Kazakh herders",
+      "low": 12,
+      "high": 30,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "modern",
+      "source": "src-segurel",
+      "note": "Range of observed frequencies."
+    }
+  ],
+  "layers": [
+    "science"
+  ],
+  "aliases": [
+    {
+      "name": "Lactose tolerance",
+      "language": "en",
+      "period": "modern"
+    },
+    {
+      "name": "Lactase persistence",
+      "language": "en",
+      "period": "modern"
+    }
+  ],
+  "parent_reconciliation": "The figures here concern milk use and lactase persistence only; they are not parts of any total in the Neolithic Revolution entry."
 }
