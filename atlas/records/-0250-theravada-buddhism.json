@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "id": "-0250-theravada-buddhism",
   "kind": "movement",
   "title": "Theravada Buddhism",
-  "summary": "Theravada traces itself to the third century BCE, when the Mauryan emperor Ashoka called a Buddhist council at Pataliputra and supported missions abroad; his son Mahinda and daughter Sanghamitta are credited with bringing Theravada and its canon to Sri Lanka. It holds the Pali canon as its highest scripture and Pali as its sacred language. In the twelfth century Sri Lanka's Mahavihara lineage became the model of orthodoxy, sought out by monks from mainland Southeast Asia. It is now the main Buddhism of Sri Lanka, Myanmar, Thailand, Laos and Cambodia.",
+  "summary": "Theravada, the Buddhism of Sri Lanka and much of mainland Southeast Asia, keeps its scriptures in Pali. Its own chronicles trace it to missions in Ashoka's time. Its order of nuns died out and was revived in 1996.",
   "when": {
     "start": {
       "year": -249
@@ -20,7 +19,7 @@
       "start_plus_years": 25,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Traditional establishment dated to the Third Buddhist Council during the reign of Mauryan Emperor Ashoka (c. 268-232 BCE) and Mahinda's mission to Sri Lanka in the third century BCE."
+      "note": "The start is the traditional date of Mahinda's mission to Sri Lanka (249 BCE; Geiger reckons 246). The school traces itself further back."
     },
     "as_recorded": [
       {
@@ -30,30 +29,34 @@
       },
       {
         "calendar": "BCE",
-        "value": "third Buddhist council at Pataliputra",
-        "source": "src-uw-mauryans"
+        "value": "249 BCE",
+        "source": "src-lineage"
       },
       {
         "calendar": "BCE",
-        "value": "reign of Asoka (ruling ca. 268-232 BCE)",
-        "source": "src-uw-mauryans"
+        "value": "250 BCE (according to Theravada Buddhist tradition)",
+        "source": "src-councils"
       }
     ],
-    "display": "c. 250 BCE – present (third century BCE)"
+    "display": "third century BCE to the present"
   },
   "where": {
-    "lat": 8.3122,
-    "lon": 80.4131,
-    "elevation_m": 81,
-    "modern_name": "Anuradhapura, Sri Lanka (stand-in pin for the Sri Lankan centre of early Theravada)",
-    "historical_name": "Anuradhapura (Mahavihara), Kingdom of Anuradhapura",
+    "lat": 8.31223,
+    "lon": 80.41306,
+    "elevation_m": null,
+    "modern_name": "Anuradhapura, Sri Lanka",
+    "historical_name": "Anuradhapura, early capital and monastic centre in Sri Lanka",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 300,
+    "uncertainty_km": 5,
     "coordinate_sources": [
-      "src-geonames-anuradhapura"
-    ]
+      "src-geonames-anuradhapura",
+      "src-anuradhapura"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-anuradhapura"
   },
   "regions": [
     "southern_asia",
@@ -85,99 +88,565 @@
     },
     {
       "id": "person-ashoka",
-      "type": "related",
-      "because": "Ashoka called the third Buddhist council at Pataliputra and supported missionaries, including his son Mahinda, who brought Buddhism to Sri Lanka (UW Silk Road; Encyclopedia of Religion)."
+      "type": "related"
+    },
+    {
+      "id": "-0258-edicts-of-ashoka",
+      "type": "related"
+    },
+    {
+      "id": "person-siddhartha-gautama",
+      "type": "related"
+    },
+    {
+      "id": "place-bagan-temple-plain",
+      "type": "related"
+    },
+    {
+      "id": "place-sukhothai-historical-park",
+      "type": "related"
+    },
+    {
+      "id": "place-sarnath",
+      "type": "related"
     }
   ],
   "sources": [
     {
       "id": "src-encyclopedia-theravada",
       "url": "https://www.encyclopedia.com/philosophy-and-religion/eastern-religions/buddhism/theravada",
-      "title": "Theravada (Encyclopedia of Religion)",
-      "publisher": "Gale / Macmillan Reference USA",
-      "author": "Encyclopedia of Religion",
-      "date_published": "2018-05-23",
-      "accessed": "2026-11-13",
+      "title": "Theravada (Encyclopedia of Buddhism)",
+      "publisher": "Encyclopedia.com (Macmillan Reference USA)",
+      "author": "Kate Crosby",
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary",
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "numbers",
         "animation"
+      ]
+    },
+    {
+      "id": "src-mhv",
+      "url": "https://archive.org/stream/mahavamsagreatch00geigrich/mahavamsagreatch00geigrich_djvu.txt",
+      "title": "The Mahavamsa, or the Great Chronicle of Ceylon",
+      "publisher": "Internet Archive (Pali Text Society translation)",
+      "author": "Wilhelm Geiger (translator)",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives",
+        "animation",
+        "who"
+      ]
+    },
+    {
+      "id": "src-edicts",
+      "url": "https://www.accesstoinsight.org/lib/authors/dhammika/wheel386.html",
+      "title": "The Edicts of King Asoka",
+      "publisher": "Access to Insight (Buddhist Publication Society)",
+      "author": "Ven. S. Dhammika (translator)",
+      "date_published": "1993",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what"
       ]
     },
     {
       "id": "src-uw-mauryans",
       "url": "https://depts.washington.edu/silkroad/exhibit/mauryans/essay.html",
       "title": "The Mauryan Empire (Silk Road Seattle)",
-      "publisher": "University of Washington, Walter Chapin Simpson Center for the Humanities",
+      "publisher": "University of Washington",
       "author": "Jason Neelis",
-      "date_published": "2002",
-      "accessed": "2026-11-13",
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary",
+        "what"
+      ]
+    },
+    {
+      "id": "src-councils",
+      "url": "https://www.ebsco.com/research-starters/religion-and-philosophy/buddhist-councils",
+      "title": "Buddhist councils",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "when",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-lineage",
+      "url": "https://studybuddhism.com/en/advanced-studies/history-culture/buddhism-in-southeast-asia/history-of-the-theravada-ordination-lineages",
+      "title": "History of the Theravada Ordination Lineages",
+      "publisher": "Study Buddhism (Berzin Archives)",
+      "author": "Alexander Berzin",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-therigatha",
+      "url": "https://www.ebsco.com/research-starters/literature-and-writing/therigatha",
+      "title": "Therigatha",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "who"
+      ]
+    },
+    {
+      "id": "src-theri-intro",
+      "url": "https://www.dhammatalks.org/suttas/KN/Thag/introduction.html",
+      "title": "Introduction to the Theragatha and Therigatha",
+      "publisher": "dhammatalks.org",
+      "author": "Thanissaro Bhikkhu",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-aluvihare",
+      "url": "https://www.sundaytimes.lk/190106/news/tripitaka-declared-a-national-heritage-history-is-made-again-at-aluvihare-temple-328710.html",
+      "title": "Tripitaka declared a national heritage",
+      "publisher": "The Sunday Times (Sri Lanka)",
+      "author": null,
+      "date_published": "2019",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "how",
+        "where"
+      ]
+    },
+    {
+      "id": "src-gornall",
+      "url": "https://uclpress.co.uk/?p=41253",
+      "title": "Rewriting Buddhism: Pali Literature and Monastic Reform in Sri Lanka, 1157–1270 (book description)",
+      "publisher": "UCL Press",
+      "author": "Alastair Gornall",
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-polonnaruwa",
+      "url": "https://whc.unesco.org/en/list/201/",
+      "title": "Ancient City of Polonnaruwa",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-anuradhapura",
+      "url": "https://whc.unesco.org/en/list/200/",
+      "title": "Sacred City of Anuradhapura",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where",
+        "what"
+      ]
+    },
+    {
+      "id": "src-kalyani",
+      "url": "https://archive.org/stream/in.ernet.dli.2015.283425/2015.283425.The-Kalyani_djvu.txt",
+      "title": "The Kalyani Inscriptions erected by King Dhammaceti at Pegu in 1476 A.D.",
+      "publisher": "Internet Archive (Government Press translation)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-kuthodaw",
+      "url": "https://media.unesco.org/sites/default/files/webform/mow001/myanmar_kuthodaw.pdf",
+      "title": "Kuthodaw Inscription Shrines (Memory of the World nomination)",
+      "publisher": "UNESCO",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-name",
+      "url": "https://www.buddhismuskunde.uni-hamburg.de/pdf/5-personen/analayo/nametheravada.pdf",
+      "title": "The Name Theravada in an Eighteenth-Century Inscription",
+      "publisher": "University of Hamburg (copy of a journal article)",
+      "author": "Bhikkhu Analayo",
+      "date_published": "2023",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nuns",
+      "url": "https://www.buddhistinquiry.org/article/full-ordination-for-nuns-restored-in-sri-lanka/",
+      "title": "Full Ordination for Nuns Restored in Sri Lanka",
+      "publisher": "Barre Center for Buddhist Studies",
+      "author": "Ani Jutima",
+      "date_published": "2002",
+      "accessed": "2026-12-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
         "animation"
       ]
     },
     {
       "id": "src-geonames-anuradhapura",
-      "url": "https://www.geonames.org/1251081",
-      "title": "Anuradhapura (GeoNames 1251081)",
+      "url": "https://www.geonames.org/1251081/anuradhapura.html",
+      "title": "Anuradhapura",
       "publisher": "GeoNames",
-      "author": "GeoNames",
-      "date_published": "2024",
-      "accessed": "2026-11-13",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where",
-        "where.coordinate_sources"
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-patna",
+      "url": "https://www.geonames.org/1260086/patna.html",
+      "title": "Patna",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-tamluk",
+      "url": "https://www.geonames.org/1255046/tamluk.html",
+      "title": "Tamluk",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-matale",
+      "url": "https://www.geonames.org/1235855/matale.html",
+      "title": "Matale",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-pagan",
+      "url": "https://www.geonames.org/12509471/old-bagan.html",
+      "title": "Old Bagan",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-polonnaruwa",
+      "url": "https://www.geonames.org/1229901/polonnaruwa.html",
+      "title": "Polonnaruwa",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-sukhothai",
+      "url": "https://www.geonames.org/1150533/sukhothai.html",
+      "title": "Sukhothai",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-bago",
+      "url": "https://www.geonames.org/1300466/bago.html",
+      "title": "Bago",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-kelaniya",
+      "url": "https://www.geonames.org/1240622/kelaniya.html",
+      "title": "Kelaniya",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-mandalay",
+      "url": "https://www.geonames.org/1311874/mandalay.html",
+      "title": "Mandalay",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-colombo",
+      "url": "https://www.geonames.org/1248991/colombo.html",
+      "title": "Colombo",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-yangon",
+      "url": "https://www.geonames.org/1298824/yangon.html",
+      "title": "Yangon",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-sarnath",
+      "url": "https://www.geonames.org/1257137/sarnath.html",
+      "title": "Sarnath",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
   "animation": {
-    "template": "process",
     "spec_version": 1,
-    "duration_s": 32,
+    "template": "directed",
+    "duration_s": 156,
     "beats": [
       {
-        "span": "-0249",
-        "action": "marker.pin { at: [25.61, 85.14], label: 'Pataliputra' }",
-        "caption": "Emperor Ashoka calls a council of monks in his capital and supports missions abroad.",
-        "source": "src-uw-mauryans",
+        "span": "0250 BCE",
+        "action": "marker.pin { at: [25.59408, 85.13563], label: 'Pataliputra' }",
+        "caption": "By Theravada tradition, about 250 BCE, in Ashoka's reign, over a thousand monks meet at Pataliputra to correct mistaken teachings.",
+        "source": "src-councils",
         "consequence": false
       },
       {
-        "span": "-0246",
-        "action": "flow.arcs { from: [25.61, 85.14], to: [8.3122, 80.4131], labels: ['Mahinda and Sanghamitta'] }",
-        "caption": "His son Mahinda and daughter Sanghamitta are said to have brought the teaching to Sri Lanka.",
-        "source": "src-encyclopedia-theravada",
+        "span": "0249 BCE",
+        "action": "route.draw { points: [25.59408, 85.13563, 8.31223, 80.41306], labels: ['Pataliputra', 'Anuradhapura'], alt: 0.6 }",
+        "caption": "In 249 BCE Ashoka's son Mahinda reaches Sri Lanka, tradition says, and the island's first monks are ordained.",
+        "source": "src-lineage",
         "consequence": false
       },
       {
-        "span": "1150",
-        "action": "flow.arcs { from: [8.3122, 80.4131], to: [21.17, 94.86, 17, 99.8, 13.41, 103.87], labels: [Myanmar, Thailand, Cambodia] }",
-        "caption": "In the 12th century monks from Southeast Asia look to Sri Lanka for the true tradition.",
-        "source": "src-encyclopedia-theravada",
+        "span": "0240 BCE",
+        "action": "route.draw { points: [22.30083, 87.92593, 8.31223, 80.41306], labels: ['Tamalitti port', 'Anuradhapura'], alt: 0.6 }",
+        "caption": "In 240 BCE, by this account, Ashoka's daughter Sanghamitta arrives in Sri Lanka and starts the line of Theravada nuns.",
+        "source": "src-lineage",
+        "consequence": true
+      },
+      {
+        "span": "0089 BCE",
+        "action": "marker.pin { at: [7.4698, 80.6217], label: 'Matale' }",
+        "caption": "In the reign of King Vattagamani, about 89 to 77 BCE, verses of Buddhist nuns are first written down in Pali in Sri Lanka.",
+        "source": "src-therigatha",
+        "consequence": true
+      },
+      {
+        "span": "1050",
+        "action": "marker.pin { at: [8.31223, 80.41306], label: 'Anuradhapura' }",
+        "caption": "By 1050, after Tamil invasion and Chola rule, the line of Theravada nuns in Sri Lanka has ended.",
+        "source": "src-lineage",
+        "consequence": true
+      },
+      {
+        "span": "1070",
+        "action": "route.draw { points: [21.17163, 94.85856, 7.93965, 81.00274], labels: ['Pagan', 'Polonnaruwa'], alt: 0.7 }",
+        "caption": "After the Cholas' defeat in 1070, monks invited from Pagan restore men's ordination at the new capital, Polonnaruwa. Nuns' ordination is not restored.",
+        "source": "src-lineage",
+        "consequence": true
+      },
+      {
+        "span": "1165",
+        "action": "flow.arcs { from: [7.93965, 81.00274], to: [21.17163, 94.85856, 17.00778, 99.823], labels: ['Pagan', 'Sukhothai'], alt: 0.7 }",
+        "caption": "In 1165, under Parakramabahu I, Sri Lanka's monks are purified and united. This era of reform shapes Theravada in Southeast Asia.",
+        "source": "src-gornall",
+        "consequence": true
+      },
+      {
+        "span": "1476",
+        "action": "route.draw { points: [17.33521, 96.48135, 6.9553, 79.922], labels: ['Pegu', 'Kalyani river'], alt: 0.7 }",
+        "caption": "Around 1476 King Dhammaceti of Pegu sends monks to Ceylon, to be ordained again on the Kalyani river near Colombo.",
+        "source": "src-kalyani",
         "consequence": false
       },
       {
-        "span": "2000",
-        "action": "sites.show { at: [7.5, 80.7, 21, 96, 15.5, 101, 18.5, 103, 12.5, 105], labels: ['Sri Lanka', Myanmar, Thailand, Laos, Cambodia] }",
-        "caption": "It is the main form of Buddhism in five countries. Its scriptures are in Pali.",
-        "source": "src-encyclopedia-theravada",
+        "span": "1868",
+        "action": "chart.bars { labels: ['Discourses', 'Monastic rules', 'Higher teaching'], values: [410, 111, 208], unit: slabs, lat: 21.97473, lon: 96.08359 }",
+        "caption": "By 1868 at Mandalay, King Mindon has the scriptures on 729 stone slabs: discourses, monastic rules and higher teaching.",
+        "source": "src-kuthodaw",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1950",
+        "action": "marker.pin { at: [6.93548, 79.84868], label: 'Colombo' }",
+        "caption": "In 1950 in Colombo the World Fellowship of Buddhists is founded. It adopts the name Theravada in place of the insulting Hinayana.",
+        "source": "src-name",
+        "consequence": true
+      },
+      {
+        "span": "1954-05",
+        "action": "marker.pin { at: [16.80528, 96.15611], label: 'Yangon' }",
+        "caption": "From May 1954 to May 1956 the sixth council meets in Yangon, with monks from several nations, to review the scriptures.",
+        "source": "src-councils",
+        "consequence": false
+      },
+      {
+        "span": "1996",
+        "action": "marker.pin { at: [25.38092, 83.02452], label: 'Sarnath' }",
+        "caption": "In 1996 at Sarnath, Korean monks and nuns ordain Sri Lankan women. An order of nuns lost for centuries returns.",
+        "source": "src-nuns",
         "consequence": true
       }
     ]
   },
-  "reviewer_note": "Coordinator review 2026-11-13: Ashoka link changed from caused_by to related with sourced reasons; Ruwanwelisaya link dropped. Anuradhapura is a stand-in pin: the opened pages do not place the Mahavihara there. Summary rewritten from the Encyclopedia of Religion and UW Silk Road.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the 249 and 240 BCE arrival dates (tradition, from a popular reference), the weak sources for the 1050 and 1996 beats, and how recent the name's wide use is (scholars disagree).",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "published_at": "2026-11-13T16:00:12.246Z",
   "changelog": [
     {
@@ -189,6 +658,154 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 3,
+      "change": "enriched"
+    }
+  ],
+  "card": "Theravada means teaching of the elders. Today it is the main Buddhism of Sri Lanka, Myanmar, Thailand, Laos and Cambodia. Its chronicles say Ashoka's son Mahinda and daughter Sanghamitta brought it to Sri Lanka. The wide use of its name is modern.",
+  "what": "Theravada means teaching of the elders. It is the main Buddhism of Sri Lanka, Myanmar, Thailand, Laos and Cambodia. Its highest scriptures are a collection in Pali, an old Indian language that it treats as sacred.\n\nThe tradition's own story runs like this. The emperor Ashoka, who ruled much of India in the third century BCE, helped purify the community of monks. His son Mahinda and daughter Sanghamitta joined it. Mahinda took the teaching to Sri Lanka, and the chronicle says he flew there. Sanghamitta followed with a branch of the tree under which the Buddha awoke, and she ordained the island's first nuns.\n\nHow much of this happened is harder to say. The fullest account here, a chronicle called the Mahavamsa, was written around the start of the sixth century CE. Ashoka's own carved orders speak of monks and nuns, and say his teaching reached Sri Lanka. They do not mention Mahinda or Sanghamitta. Dates differ too: one reckoning puts Mahinda's arrival in 249 BCE, another in 246.\n\nWomen are part of this history from early on. The Therigatha, poems attributed to early Buddhist nuns, is in the Pali canon. It is the oldest surviving text showing women's spiritual experiences.\n\nThe name has its own history. Old Pali texts use the word theravada, but its wide use for this whole branch of Buddhism is modern. In 1950 the World Fellowship of Buddhists adopted it to replace Hinayana, \"lesser vehicle\", an insulting label. Scholars disagree about how new the usage was.",
+  "how": "At first monks passed the teachings on by memory. In the reign of King Vattagamani, about 89 to 77 BCE, they wrote them down in books, fearing that the true doctrine might be lost. A Sri Lankan tradition places this at Aluvihare, near Matale.\n\nThe community also depended on ordination, the ceremony that makes someone a full monk or nun, handed on by those already ordained. When a line broke, it had to be brought in from elsewhere. War broke both lines in Sri Lanka in the eleventh century. Monks were brought back, from Burma by one account and from Siam (Thailand) by another. Nuns were not. In Thailand and Cambodia there seem never to have been fully ordained nuns, and women there take fewer vows.\n\nKings mattered. In 1165, under Parakramabahu I, Sri Lanka's monks were purified and united. The group based at the Mahavihara monastery became the model of correct practice, and many monks from mainland Southeast Asia sought ordination in its line. In 1476 a king of Pegu, in today's Myanmar, sent monks to Sri Lanka to be ordained again.\n\nScripture was protected too. King Mindon had it cut into 729 stone slabs at Mandalay, finished in 1868. A council in Yangon from 1954 to 1956, with monks from several nations, reviewed it again.",
+  "why_it_matters": "Theravada has an estimated 100 million followers. It has shaped kingship, learning and village life: monks have advised rulers and taught, especially before state schools, and in many villages the temple is the most important building.\n\nIt is not one unchanging thing. There are several ordination lines, local spirits have become protectors of Buddhism, and in Southeast Asia it long lived alongside other kinds of Buddhism. Its chronicles present it as the original Buddhism. Historians note that those chronicles favour one Sri Lankan monastery and seem to have hidden other local traditions.\n\nThe status of women is still unsettled. In 1996 Korean monks and nuns ordained Sri Lankan women at Sarnath in India, bringing back full ordination after about a thousand years. Religious authorities had strongly opposed even discussing it. One account dates the official revival to 1998. By 2002 there were over 200 fully ordained nuns.\n\nWhat if the monks had not written the teachings down in the first century BCE? Memory might still have carried them, but war and hunger could have cost much of what we can read today. Nobody can know.",
+  "who": [
+    {
+      "name": "Ashoka",
+      "role": "Indian emperor under whom, tradition says, the missions were sent",
+      "type": "person",
+      "record_id": "person-ashoka"
+    },
+    {
+      "name": "Mahinda",
+      "role": "his son, credited with bringing the teaching to Sri Lanka",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Sanghamitta",
+      "role": "his daughter, credited with founding the island's order of nuns",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Early Buddhist nuns",
+      "role": "authors, by tradition, of the Therigatha poems",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Vattagamani",
+      "role": "Sri Lankan king in whose reign the scriptures were written down",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Parakramabahu I",
+      "role": "Sri Lankan king under whom the monks were united",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Mindon",
+      "role": "Burmese king who had the scriptures cut in stone",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The tradition's commentaries and chronicles",
+      "account": "Theravada is the original Buddhism, and its orthodoxy was defended under Ashoka against heretics.",
+      "sources": [
+        "src-encyclopedia-theravada"
+      ]
+    },
+    {
+      "holder": "Historians' caution (Kate Crosby)",
+      "account": "The chronicles stress one monastery and seem to have hidden local traditions. Archaeology suggests Buddhism reached new regions piecemeal.",
+      "sources": [
+        "src-encyclopedia-theravada"
+      ]
+    },
+    {
+      "holder": "Wilhelm Geiger, translator of the Mahavamsa",
+      "account": "The silence of Ashoka's edicts about Mahinda and Sanghamitta does not by itself disprove the story.",
+      "sources": [
+        "src-mhv"
+      ]
+    },
+    {
+      "holder": "Bhikkhu Analayo, on the name",
+      "account": "The name is older than some scholars say, appearing in a Burmese inscription of 1761, and its users' choice deserves respect.",
+      "sources": [
+        "src-name"
+      ]
+    },
+    {
+      "holder": "L. S. Cousins, on the name",
+      "account": "The old word was only fairly recently adopted as a collective name for this tradition.",
+      "sources": [
+        "src-name"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "followers",
+      "label": "Theravada Buddhists worldwide",
+      "low": 100000000,
+      "high": 100000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "early 21st century",
+      "source": "src-encyclopedia-theravada",
+      "note": "A rounded estimate in a reference article; no count year is given."
+    },
+    {
+      "field": "stone_slabs",
+      "label": "Slabs carrying the scriptures at Mandalay",
+      "low": 729,
+      "high": 729,
+      "unit": "stone slabs",
+      "estimate": false,
+      "as_of": "1868",
+      "source": "src-kuthodaw",
+      "note": "410 hold discourses, 111 monastic rules and 208 higher teaching."
+    },
+    {
+      "field": "nuns",
+      "label": "Fully ordained nuns in the revived order",
+      "low": 200,
+      "high": 200,
+      "unit": "nuns",
+      "estimate": true,
+      "as_of": "2002",
+      "source": "src-nuns",
+      "note": "The source says over 200."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "One of the Pali scripture slabs at Kuthodaw Pagoda, Mandalay",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Tipitaka_Kyauksa._Kuthodaw_Pagoda%2C_Mandalay%2C_Myanmar.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tipitaka_Kyauksa._Kuthodaw_Pagoda,_Mandalay,_Myanmar.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Wagaung, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "layers": [
+    "religion"
+  ],
+  "aliases": [
+    {
+      "name": "Theravāda",
+      "language": "pi",
+      "period": "modern"
     }
   ]
 }
