@@ -1,12 +1,11 @@
 {
   "id": "-0814-founding-of-carthage",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "kind": "event",
   "title": "Founding of Carthage",
-  "summary": "By tradition, Phoenician settlers from Tyre founded Carthage on the coast of North Africa in 814 BCE. Later accounts name Elissa, a Tyrian princess better known as Dido, as the founder, but the story is legendary. Carthage began as a minor port and was a major centre of trade by the 4th century BCE.",
+  "summary": "Carthage, in today's Tunisia, was settled from the Phoenician city of Tyre. Ancient writers give 814 BCE and a legend of Princess Elissa, or Dido. Radiocarbon dates show people there in the ninth century BCE.",
   "when": {
     "start": {
       "year": -813
@@ -16,18 +15,27 @@
     },
     "precision": "year",
     "uncertainty": {
-      "note": "814 BCE is the traditional date (astronomical -813). World History Encyclopedia says the founder's historicity has been challenged but the founding dates to about this time; the account is legendary."
+      "start_minus_years": 112,
+      "start_plus_years": 54,
+      "end_minus_years": 112,
+      "end_plus_years": 54,
+      "note": "814 BCE (astronomical -813) is the traditional date. The range shown runs from the oldest radiocarbon result on Byrsa hill (926 BCE) to the c. 760 BCE limit once drawn from Greek pottery."
     },
     "as_recorded": [
       {
-        "calendar": "BCE, traditional",
-        "value": "founded c. 814 BCE by the legendary Phoenician queen Dido",
-        "source": "src-wh-carthage"
+        "calendar": "Greek Olympiads (Timaeus, reported by Dionysius)",
+        "value": "in the thirty-eighth year before the first Olympiad",
+        "source": "src-dionysius"
       },
       {
         "calendar": "BCE, tradition",
-        "value": "according to tradition, Carthage was founded in 814 BCE by a Phoenician princess named Elissa",
+        "value": "according to tradition, Carthage was founded in 814 BCE",
         "source": "src-livius-found"
+      },
+      {
+        "calendar": "radiocarbon, calibrated (2 sigma)",
+        "value": "926 BCE and 821 BCE",
+        "source": "src-astarte"
       }
     ],
     "display": "814 BCE (traditional)"
@@ -37,14 +45,16 @@
     "lon": 10.323056,
     "elevation_m": null,
     "modern_name": "Carthage, Tunis Governorate, Tunisia",
-    "historical_name": "Carthage, a colony of Tyre on the North African coast; the settlement was on the hill later called Byrsa",
+    "historical_name": "Kart hadasht (new city), a Phoenician colony of Tyre near modern Tunis",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 2,
     "coordinate_sources": [
-      "src-pleiades-carthage"
-    ]
+      "src-pleiades-carthage",
+      "src-gn-byrsa"
+    ],
+    "historical_geography_source": "src-livius-carthage"
   },
   "regions": [
     "northern_africa"
@@ -62,6 +72,10 @@
   "audience_note": null,
   "related": [
     {
+      "id": "-1099-phoenician-trading-network",
+      "type": "part_of"
+    },
+    {
       "id": "-0263-punic-wars",
       "type": "related"
     },
@@ -72,88 +86,413 @@
     {
       "id": "0439-vandal-capture-of-carthage",
       "type": "related"
+    },
+    {
+      "id": "-0508-rise-of-rome",
+      "type": "related"
     }
   ],
   "sources": [
-    {
-      "id": "src-wh-carthage",
-      "url": "https://www.worldhistory.org/carthage/",
-      "title": "Carthage",
-      "publisher": "World History Encyclopedia",
-      "author": "World History Encyclopedia",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
-      "class": "reference",
-      "opened": true,
-      "supports": [
-        "when",
-        "where",
-        "summary",
-        "animation"
-      ]
-    },
     {
       "id": "src-livius-found",
       "url": "https://livius.org/sources/content/the-founding-of-carthage",
       "title": "Pompeius Trogus on the Founding of Carthage",
       "publisher": "Livius.org",
-      "author": "Livius.org",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "author": "Justin, translated by John Selby Watson",
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "primary",
       "opened": true,
       "supports": [
+        "what",
+        "how",
         "when",
-        "summary",
+        "animation",
+        "perspectives",
+        "who"
+      ]
+    },
+    {
+      "id": "src-livius-carthage",
+      "url": "https://www.livius.org/articles/place/carthage/",
+      "title": "Punic Carthage",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-dionysius",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/1D*.html",
+      "title": "Roman Antiquities, Book 1",
+      "publisher": "LacusCurtius, University of Chicago",
+      "author": "Dionysius of Halicarnassus",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "when",
         "animation"
+      ]
+    },
+    {
+      "id": "src-josephus",
+      "url": "https://www.gutenberg.org/cache/epub/2849/pg2849-images.html",
+      "title": "Against Apion",
+      "publisher": "Project Gutenberg",
+      "author": "Flavius Josephus, translated by William Whiston",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-astarte",
+      "url": "https://open.rstfen.cnr.it/index.php/rsf/article/download/26/5/143",
+      "title": "New Pottery Contexts and Radiocarbon Data from Early Layers on the Byrsa Hill (Carthage)",
+      "publisher": "Rivista di Studi Fenici (CNR, Italy)",
+      "author": "Boutheina Maraoui Telmini and Frerich Schön",
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "when",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-gil",
+      "url": "https://www.ub.edu/ipoa/wp-content/uploads/2025/12/20252Gil-Orduna.pdf",
+      "title": "An Approach to the Early Phoenician Colonization Trade (10-8th centuries BC) through the Storage Jars",
+      "publisher": "Aula Orientalis (University of Barcelona)",
+      "author": "Enrique Gil Orduna",
+      "date_published": "2025",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-birmassouda",
+      "url": "https://whitelevy.fas.harvard.edu/bir-massouda-excavations-carthage-dermech.md",
+      "title": "Bir Massouda Excavations: Carthage - Dermech",
+      "publisher": "Shelby White and Leon Levy Program, Harvard University",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dna",
+      "url": "https://reich.hms.harvard.edu/sites/reich.hms.harvard.edu/files/inline-files/2025_Nature_Ringbauer_Punic.pdf",
+      "title": "Punic people were genetically diverse with almost no Levantine ancestors",
+      "publisher": "Nature (copy on the Reich Lab, Harvard, site)",
+      "author": "Harald Ringbauer and colleagues",
+      "date_published": "2025",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-unesco-carthage",
+      "url": "https://whc.unesco.org/en/list/37",
+      "title": "Archaeological Site of Carthage",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-virgil",
+      "url": "https://www.gutenberg.org/cache/epub/228/pg228-images.html",
+      "title": "The Aeneid",
+      "publisher": "Project Gutenberg",
+      "author": "Virgil, translated by John Dryden",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what"
       ]
     },
     {
       "id": "src-pleiades-carthage",
       "url": "https://pleiades.stoa.org/places/314921/json",
-      "title": "Pleiades gazetteer entry for Carthage (coordinates)",
-      "publisher": "Pleiades gazetteer (ISAW, New York University)",
-      "author": "Pleiades gazetteer (ISAW, New York University)",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "title": "Carthage (coordinates)",
+      "publisher": "Pleiades gazetteer",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-gn-byrsa",
+      "url": "https://www.geonames.org/11903990/carthage-byrsa.html",
+      "title": "Carthage Byrsa",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-tyre",
+      "url": "https://www.geonames.org/267008/tyre.html",
+      "title": "Tyre",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-utica",
+      "url": "https://www.geonames.org/2464204/utica.html",
+      "title": "Utica",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-dermech",
+      "url": "https://www.geonames.org/12087795/carthage-dermech.html",
+      "title": "Carthage Dermech",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-sardinia",
+      "url": "https://www.geonames.org/2523228/sardegna.html",
+      "title": "Sardegna",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-cyprus",
+      "url": "https://www.geonames.org/146670/cyprus.html",
+      "title": "Cyprus",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-cadiz",
+      "url": "https://www.geonames.org/2520600/cadiz.html",
+      "title": "Cadiz",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-rome",
+      "url": "https://www.geonames.org/3169070/rome.html",
+      "title": "Rome",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-babylon",
+      "url": "https://www.geonames.org/98228/babylon.html",
+      "title": "Babylon",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 140,
     "beats": [
       {
-        "span": "-0815",
-        "action": "flow.arcs { from: [33.27333, 35.19389], to: [36.853056, 10.323056], labels: ['Elissa sails west'] }",
-        "caption": "Tradition tells of Elissa, a princess of Tyre also called Dido, who leads settlers across the sea.",
+        "span": "0926 BCE",
+        "action": "marker.pin { at: [36.85888, 10.32461], label: 'Byrsa hill' }",
+        "caption": "A fox bone with cut marks shows people on Byrsa hill. Radiocarbon dating puts it between 926 and 821 BCE.",
+        "source": "src-astarte",
+        "consequence": false
+      },
+      {
+        "span": "0825 BCE",
+        "action": "marker.pin { at: [36.85008, 10.32551], label: 'Bir Massouda' }",
+        "caption": "At Bir Massouda, people leave material in the lowest layer, dated from the last quarter of the ninth century to the early eighth.",
+        "source": "src-astarte",
+        "consequence": false
+      },
+      {
+        "span": "0814 BCE",
+        "action": "route.draw { points: [33.27333, 35.19389, 36.853056, 10.323056], labels: [Tyre, Carthage], alt: 0.9 }",
+        "caption": "In the legend, Princess Elissa flees Tyre by ship after her brother, King Pygmalion, murders her husband.",
         "source": "src-livius-found",
         "consequence": false
       },
       {
-        "span": "-0814",
-        "action": "marker.pin { at: [36.853056, 10.323056], label: 'Carthage' }",
-        "caption": "She may have as much land as an ox hide covers. In the legend she cuts it into thin strips and rings a whole hill.",
+        "span": "0814 BCE",
+        "action": "marker.pin { at: [37.06667, 10.06667], label: 'Utica' }",
+        "caption": "The story says envoys from Utica, an older Tyrian settlement, bring gifts and urge the newcomers to build a city.",
         "source": "src-livius-found",
         "consequence": false
       },
       {
-        "span": "350 BCE",
-        "action": "pulse { lat: 36.853056, lon: 10.323056, radius_km: 1200, label: 'A great port' }",
-        "caption": "It begins as a minor harbour. By the 4th century BCE it is a major centre of trade.",
-        "source": "src-wh-carthage",
+        "span": "0814 BCE",
+        "action": "marker.pin { at: [36.853056, 10.323056], label: 'Ox-hide land' }",
+        "caption": "Elissa bargains for as much ground as an ox hide covers. She has it cut into thin strips to claim more.",
+        "source": "src-livius-found",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "0814 BCE",
+        "action": "sites.show { at: [36.853056, 10.323056, 41.89193, 12.51133], labels: [Carthage, Rome], alt: 0.4 }",
+        "caption": "The Greek historian Timaeus dates the founding of Carthage and of Rome to the same year.",
+        "source": "src-dionysius",
+        "consequence": false
+      },
+      {
+        "span": "0798 BCE",
+        "action": "flow.arcs { from: [40.0, 9.0, 35.00304, 32.98791, 36.52672, -6.2891], to: [36.853056, 10.323056], labels: [Byrsa], alt: 1.2 }",
+        "caption": "In the early eighth century BCE, pottery on Byrsa shows links with places such as Sardinia, Cyprus and Spain.",
+        "source": "src-astarte",
         "consequence": true
+      },
+      {
+        "span": "0585 BCE",
+        "action": "flow.arcs { from: [32.54083, 44.42417], to: [33.27333, 35.19389], labels: [Tyre], alt: 0.4 }",
+        "caption": "The Babylonian king Nebuchadnezzar captures Tyre, which can no longer send help to Phoenician colonies.",
+        "source": "src-livius-carthage",
+        "consequence": false
+      },
+      {
+        "span": "0585 BCE",
+        "action": "flow.arcs { from: [36.853056, 10.323056], to: [40.0, 9.0, 36.52672, -6.2891], labels: [Sardinia, Andalusia], alt: 0.9 }",
+        "caption": "Carthage becomes leader of a loose empire of coastal cities, reaching Sardinia and Andalusia.",
+        "source": "src-livius-carthage",
+        "consequence": true
+      },
+      {
+        "span": "0146 BCE",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [36.853056, 10.323056], labels: [Carthage], alt: 0.4 }",
+        "caption": "Rome destroys Carthage. A second, Roman city later rises on its ruins.",
+        "source": "src-unesco-carthage",
+        "consequence": true
+      },
+      {
+        "span": "2013",
+        "action": "marker.pin { at: [36.85888, 10.32461], label: 'Rue Astarte dig' }",
+        "caption": "Excavators on Byrsa hill report the oldest set of layers and pottery found in Carthage so far.",
+        "source": "src-astarte",
+        "consequence": false,
+        "media": 1
       }
     ]
   },
-  "reviewer_note": "Least sure: the date is traditional and the founder legendary; the record marks it contested. Livius adds that Carthage was founded seventy-two years before Rome. 813 vs 814 BCE variants (Timaeus) were not on the opened pages. Pleiades point is a representative site point.",
-  "author": "historian-agent:o-s55",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the founding date (legend and radiocarbon only roughly agree; calibration plateau); beat 2 reports Bir Massouda as summarised by later excavators; place pins for Sardinia and Cyprus are island points.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "published_at": "2026-10-22T11:13:34.397Z",
   "changelog": [
     {
@@ -165,6 +504,146 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 3,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "A legend says Princess Elissa fled from Tyre and founded Carthage on the North African coast. An ancient Greek historian dated the founding to 814 or 813 BCE. Excavations have not confirmed the traditional date. Radiocarbon dating does show people living there around that time.",
+  "what": "Carthage stood close to modern Tunis. Its first settlers were people from Tyre, a Phoenician port in today's Lebanon. The Phoenicians called the place Kart hadasht, \"new city\", because it was younger than nearby Utica.\n\nTwo kinds of story survive, and they should be kept apart. The first is legend. The Roman writer Justin tells how Princess Elissa fled Tyre after her brother, King Pygmalion, killed her husband. She won land on a hill by cutting an ox hide into thin strips. Later a local king demanded to marry her, and she killed herself with a sword on a pyre. The Roman poet Virgil tied her to the Trojan hero Aeneas and called her Dido. This is a story, not an excavated fact.\n\nAncient writers also gave dates. Timaeus, a Greek historian from Sicily, put the founding in 814 or 813 BCE. Justin suggested 825. The Jewish historian Josephus quoted a list of Tyre's kings in which Pygmalion's sister builds Carthage in the seventh year of his reign.\n\nThe second kind of evidence is archaeology. Radiocarbon dating estimates the age of remains such as bones. Bones from the oldest layers give dates in the ninth and eighth centuries BCE. Pottery had long suggested a start no earlier than about 760 BCE. Experts still differ: the radiocarbon method is blurry between about 800 and 400 BCE, and some dispute the early dates.",
+  "how": "In Justin's telling, the move begins with a family quarrel. Pygmalion wants the hidden gold of Elissa's husband, a priest, and murders him. Elissa gathers leading citizens who also hate the king and slips away by sea. On the African coast, local people welcome the chance to trade. She agrees to pay a yearly rent for the ground, and more people settle around the newcomers.\n\nHistorians read this with care. The writer Jona Lendering thinks the founders were more likely merchants and farmers than refugees. Lendering also notes that a woman founding a powerful city is too unusual an idea to be simple invention.\n\nThe place itself helped. Carthage could control trade between the eastern and western Mediterranean, and it had good farmland. Pottery from an early layer on Byrsa hill shows that the town already seems to have been well linked with Sardinia, Libya, Cyprus, Spain, Greece and the Levant, the eastern shore of the Mediterranean.\n\nIt seems that at first a governor sent from Tyre ruled the colony. Later the citizens wanted some independence, and Carthage had its own kings. In the sixth century BCE two officials chosen each year, called suffetes, replaced them.",
+  "why_it_matters": "Carthage did not stay a colony. After the Babylonian king Nebuchadnezzar captured Tyre around 585 BCE, Tyre could no longer send help west. Carthage became leader of a loose empire of coastal cities. UNESCO, the United Nations body for culture, says it grew into a great trading empire covering much of the Mediterranean.\n\nIt later fought long wars with Rome. Rome destroyed the city in 146 BCE, and a Roman Carthage later rose on the ruins.\n\nThe people changed too. A study of ancient DNA found that people in western Phoenician towns, between the sixth and second centuries BCE, had very little ancestry from the Levant. The culture travelled further than the families did.\n\nWhat if settlers from Tyre had not built a town here? Another harbour might have led the western Phoenicians, or none might have. Rome's rise could have taken a different road, but nobody can know which.",
+  "who": [
+    {
+      "name": "Settlers from Tyre",
+      "role": "first Phoenician inhabitants of the town",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Elissa (Dido)",
+      "role": "legendary princess said to have founded the city",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Pygmalion",
+      "role": "king of Tyre and Elissa's brother in the legend",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "People of the African coast",
+      "role": "traded with the newcomers and, in the story, took rent for the land",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Timaeus",
+      "role": "Greek historian who dated the founding",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Justin's Roman retelling (legend)",
+      "account": "Elissa flees a murderous brother and founds the city by wit and agreement with local people.",
+      "sources": [
+        "src-livius-found"
+      ]
+    },
+    {
+      "holder": "Menander of Ephesus, quoted by Josephus",
+      "account": "Tyre's king lists put the founding by Pygmalion's sister 143 years and eight months after Solomon's temple was built.",
+      "sources": [
+        "src-josephus"
+      ]
+    },
+    {
+      "holder": "Jona Lendering, Livius.org",
+      "account": "Radiocarbon puts the oldest finds in the last quarter of the ninth century, so the old dates are no longer contradicted.",
+      "sources": [
+        "src-livius-carthage"
+      ]
+    },
+    {
+      "holder": "Boutheina Maraoui Telmini and Frerich Schön, excavators",
+      "account": "Their oldest sequence belongs to the first half of the eighth century, perhaps reaching the late ninth; it cannot yet be tied reliably to 814.",
+      "sources": [
+        "src-astarte"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "fox_bone_date",
+      "label": "Radiocarbon date of the oldest sample at Rue Astarté",
+      "low": 821,
+      "high": 926,
+      "unit": "years BCE",
+      "estimate": true,
+      "as_of": "published 2020",
+      "source": "src-astarte",
+      "note": "Calibrated 2 sigma range for one cut fox bone; 821 is the later end."
+    },
+    {
+      "field": "astarte_samples",
+      "label": "Animal bones radiocarbon dated from the Rue Astarté sequence",
+      "low": 3,
+      "high": 3,
+      "unit": "bone samples",
+      "estimate": false,
+      "as_of": "published 2020",
+      "source": "src-astarte",
+      "note": "One each of cattle, horse and fox."
+    },
+    {
+      "field": "temple_to_carthage",
+      "label": "Time from Solomon's temple to the founding, in Tyrian lists",
+      "low": 143,
+      "high": 143,
+      "unit": "years",
+      "estimate": true,
+      "as_of": "first century CE retelling",
+      "source": "src-josephus",
+      "note": "Plus eight months; an ancient calculation."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Dido building Carthage, an imagined scene painted by J.M.W. Turner in 1815",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Dido_building_Carthage_-_JMW_Turner.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dido_building_Carthage_-_JMW_Turner.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "J.M.W. Turner (1815), via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Ruins of the Punic quarter on Byrsa hill, Carthage",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Quartier_Punique.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Quartier_Punique.JPG",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "BishkekRocks (assumed author), via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Kart hadasht",
+      "language": "phn",
+      "period": "ancient"
+    }
+  ],
+  "layers": [
+    "trade",
+    "built_world"
+  ],
+  "parent_reconciliation": "Part of the Phoenician trading network record; the figures here concern only Carthage and are not added into the parent."
 }
