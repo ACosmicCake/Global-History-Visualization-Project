@@ -1,22 +1,23 @@
 {
   "id": "-1600-mycenaean-greece",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "kind": "polity",
   "title": "Mycenaean Greece",
   "aliases": [
     {
       "name": "Mycenaean civilisation",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     },
     {
       "name": "Mycenaeans",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     }
   ],
-  "summary": "Mycenaean Greece was the Late Bronze Age culture of the Greek mainland, about 1600 to 1100 BCE. Warrior elites ruled from strongholds such as Mycenae, Tiryns, Pylos and Thebes, buried their dead with great wealth and traded across the Mediterranean. They took over Knossos on Crete, and their palace scribes used the Linear B script to write an early form of Greek. The palaces were destroyed in the late 13th century BCE, for reasons still debated. Later Greeks remembered this world in the Homeric epics.",
+  "summary": "Mycenaean Greece was a Bronze Age civilisation of about 1600 to 1100 BCE. Its people built great citadels such as Mycenae and Tiryns, wrote an early form of Greek, and traded across the Mediterranean. Later Greeks remembered it in Homer's poems.",
   "when": {
     "start": {
       "year": -1599
@@ -30,35 +31,39 @@
       "start_plus_years": 50,
       "end_minus_years": 50,
       "end_plus_years": 50,
-      "note": "The Met gives about 1600 to 1100 BCE; World History Encyclopedia starts at about 1700 BCE."
+      "note": "UNESCO gives 1600 to 1100 BC; a Smith College teaching page puts the start around 1700 BCE and the end of recovery by 1050 BCE."
     },
     "as_recorded": [
       {
-        "calendar": "B.C.",
-        "value": "the term applied to the art and culture of Greece from ca. 1600 to 1100 B.C.",
-        "source": "src-met"
+        "calendar": "BC",
+        "value": "spread around the Mediterranean world between 1600 and 1100 BC",
+        "source": "src-unesco"
       },
       {
         "calendar": "BCE",
-        "value": "(c. 1700-1100 BCE), peaking from the 15th to the 13th century BCE",
-        "source": "src-whe"
+        "value": "appeared around 1700 BCE",
+        "source": "src-smith"
       }
     ],
     "display": "c. 1600–1100 BCE"
   },
   "where": {
-    "lat": 37.7292,
-    "lon": 22.7565,
+    "lat": 37.7308,
+    "lon": 22.7561,
     "elevation_m": null,
     "modern_name": "Mycenae, Argolis, Greece (stand-in pin for the Greek mainland)",
-    "historical_name": "Mycenae, seat of Agamemnon in Greek tradition",
+    "historical_name": "Mycenae, a leading palace centre of the Mycenaean world",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 200,
     "coordinate_sources": [
-      "src-mapcarta"
-    ]
+      "src-topo-myc",
+      "src-unesco-maps"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-nom"
   },
   "regions": [
     "europe"
@@ -90,59 +95,128 @@
     {
       "id": "-1600-minoan-eruption-of-thera",
       "type": "contemporary"
+    },
+    {
+      "id": "place-troy",
+      "type": "related"
+    },
+    {
+      "id": "person-heinrich-schliemann",
+      "type": "related"
+    },
+    {
+      "id": "-3300-bronze-age",
+      "type": "part_of"
+    },
+    {
+      "id": "-0800-ancient-greek-civilization",
+      "type": "related"
+    },
+    {
+      "id": "place-troy",
+      "type": "related"
+    },
+    {
+      "id": "person-heinrich-schliemann",
+      "type": "related"
+    },
+    {
+      "id": "-3300-bronze-age",
+      "type": "part_of"
+    },
+    {
+      "id": "-0800-ancient-greek-civilization",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "region",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 56,
+    "duration_s": 156,
     "beats": [
       {
-        "span": "1550 BCE",
-        "action": "marker.pin { at: [37.7292, 22.7565], label: Mycenae }",
-        "caption": "At Mycenae the dead of the Shaft Graves are buried with extraordinary wealth.",
-        "source": "src-met",
+        "span": "2000 BCE",
+        "action": "flow.arcs { from: [35.2978, 25.1631], to: [37.027, 21.695], labels: [Peloponnese], alt: 0.5 }",
+        "caption": "Minoan culture from Crete is felt strongly in the Aegean, including the coasts of the Peloponnese in southern Greece.",
+        "source": "src-d769",
         "consequence": false
       },
       {
-        "span": "1450 BCE",
-        "action": "flow.arcs { from: [37.7292, 22.7565], to: [35.2978, 25.1631], labels: [Knossos], alt: 0.35 }",
-        "caption": "Mycenaeans establish themselves on Crete, above all at Knossos.",
-        "source": "src-whe",
+        "span": "1600 BCE",
+        "action": "marker.pin { at: [37.7308, 22.7561], label: 'Shaft graves' }",
+        "caption": "At Mycenae people bury their dead in deep shaft graves with gold, silver, amber and ivory.",
+        "source": "src-d16",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1500 BCE",
+        "action": "marker.pin { at: [37.027, 21.695], label: 'Griffin Warrior' }",
+        "caption": "At Pylos a warrior is buried with four gold rings, weapons and more than 2,000 objects.",
+        "source": "src-uc",
         "consequence": false
       },
       {
-        "span": "1400 BCE",
-        "action": "flow.arcs { from: [37.7292, 22.7565], to: [37.6, 14, 35.1, 33.2, 26.8, 30.8], labels: [Sicily, Cyprus, Egypt], alt: 0.8 }",
-        "caption": "Mycenaean goods travel the Mediterranean, as far as Sicily, Cyprus and Egypt.",
-        "source": "src-whe",
+        "span": "1470 BCE",
+        "action": "route.draw { points: [37.7308, 22.7561, 35.2978, 25.1631], labels: [Mainland, Knossos], alt: 0.5 }",
+        "caption": "Destruction sweeps Crete, but the palace at Knossos stays in use. Many scholars argue that Greek speakers from the mainland now rule it.",
+        "source": "src-d769",
+        "consequence": true
+      },
+      {
+        "span": "1350 BCE",
+        "action": "polity.show { names: [Mycenaean Greece], as_of: -1350 }",
+        "caption": "At Mycenae builders begin massive walls around the palace, the first of three stages.",
+        "source": "src-nom",
         "consequence": false
       },
       {
         "span": "1300 BCE",
-        "action": "polity.show { names: [Mycenaean Greece], as_of: -1300 }",
-        "caption": "Strongholds such as Mycenae, Tiryns and Thebes dominate the mainland.",
-        "source": "src-met",
+        "action": "route.draw { points: [36.1327, 29.6827, 37.7308, 22.7561], labels: [Shipwreck, Mycenae], alt: 0.55 }",
+        "caption": "A ship carrying copper, tin and two high-ranking Mycenaeans sinks off what is now Turkey. Mycenae is its likeliest destination.",
+        "source": "src-pulak",
         "consequence": false
       },
       {
         "span": "1250 BCE",
-        "action": "marker.pin { at: [37.027, 21.695], label: 'Palace of Nestor, Pylos' }",
-        "caption": "Palace scribes keep records in Linear B, writing an early form of Greek.",
-        "source": "src-met",
-        "consequence": false
+        "action": "marker.pin { at: [37.7308, 22.7561], label: 'Bigger walls' }",
+        "caption": "Builders at Mycenae carry out a second stage of the massive walls around the palace.",
+        "source": "src-nom",
+        "consequence": false,
+        "media": 1
       },
       {
         "span": "1200 BCE",
-        "action": "scene.dim { level: 0.35 }",
-        "caption": "A wave of destruction strikes the palaces. Invasion, disaster, unrest and climate are all proposed causes.",
-        "source": "src-whe",
+        "action": "pulse { lat: 37.027, lon: 21.695, radius_km: 20, label: 'Pylos burns' }",
+        "caption": "Around this time fire destroys the palace at Pylos, which is never rebuilt. Fire also destroys much of Mycenae.",
+        "source": "src-d28",
+        "consequence": true
+      },
+      {
+        "span": "1050 BCE",
+        "action": "region.fill { lat: 37.5, lon: 22.4, radius_km: 110, label: 'Villages remain' }",
+        "caption": "Attempts to revive the wrecked palaces fail. Their settlements are now no more advanced than the villages around them.",
+        "source": "src-smith",
+        "consequence": true
+      },
+      {
+        "span": "1876",
+        "action": "marker.pin { at: [37.7308, 22.7561], label: 'Schliemann digs' }",
+        "caption": "Heinrich Schliemann uncovers Mycenae, the city that Homer's poems give to King Agamemnon.",
+        "source": "src-nom",
         "consequence": false
       },
       {
-        "span": "1100 BCE",
-        "action": "marker.pin { at: [37.7292, 22.7565], label: 'Remembered by Homer' }",
-        "caption": "The Mycenaean world ends, but lives on in the Iliad and the Odyssey.",
+        "span": "1952",
+        "action": "sites.show { at: [35.2978, 25.1631, 37.027, 21.695], labels: [Knossos, Pylos], alt: 0.5 }",
+        "caption": "Michael Ventris shows that the Linear B tablets, found at places like Knossos and Pylos, are written in Greek.",
+        "source": "src-cam",
+        "consequence": true
+      },
+      {
+        "span": "1999",
+        "action": "marker.pin { at: [37.59919, 22.79958], label: 'World Heritage' }",
+        "caption": "UNESCO lists the ruins of Mycenae and Tiryns as a World Heritage Site.",
         "source": "src-unesco",
         "consequence": true
       }
@@ -150,61 +224,49 @@
   },
   "sources": [
     {
-      "id": "src-met",
-      "url": "https://www.metmuseum.org/en/essays/mycenaean-civilization",
-      "title": "Mycenaean Civilization",
-      "publisher": "The Metropolitan Museum of Art",
-      "author": "Colette Hemingway and Seán Hemingway",
-      "date_published": "2003-10",
-      "accessed": "2026-12-24",
-      "class": "museum",
-      "opened": true,
-      "supports": [
-        "summary",
-        "when",
-        "animation"
-      ]
-    },
-    {
-      "id": "src-whe",
-      "url": "https://www.worldhistory.org/Mycenaean_Civilization/",
-      "title": "Mycenaean Civilization",
-      "publisher": "World History Encyclopedia",
-      "author": "Mark Cartwright",
-      "date_published": "2019-10-02",
-      "accessed": "2026-12-24",
-      "class": "reference",
-      "opened": true,
-      "supports": [
-        "summary",
-        "when",
-        "animation"
-      ]
-    },
-    {
       "id": "src-unesco",
       "url": "https://whc.unesco.org/en/list/941",
       "title": "Archaeological Sites of Mycenae and Tiryns",
       "publisher": "UNESCO World Heritage Centre",
-      "author": "UNESCO World Heritage Centre",
+      "author": null,
       "date_published": "1999",
-      "accessed": "2026-12-24",
-      "class": "reference",
+      "accessed": "2026-12-30",
+      "class": "government",
       "opened": true,
       "supports": [
         "summary",
         "when",
+        "what",
+        "why_it_matters",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-nom",
+      "url": "https://whc.unesco.org/document/154640",
+      "title": "Mycenae and Tiryns: World Heritage nomination and ICOMOS evaluation",
+      "publisher": "ICOMOS (via UNESCO)",
+      "author": null,
+      "date_published": "1999",
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where",
+        "what",
+        "why_it_matters",
         "animation"
       ]
     },
     {
-      "id": "src-mapcarta",
-      "url": "https://mapcarta.com/Mycenae",
-      "title": "Mycenae",
-      "publisher": "Mapcarta",
-      "author": "Mapcarta",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "id": "src-unesco-maps",
+      "url": "https://whc.unesco.org/en/list/941/maps",
+      "title": "Mycenae and Tiryns: maps",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -212,13 +274,201 @@
       ]
     },
     {
+      "id": "src-d16",
+      "url": "https://sites.dartmouth.edu/aegean-prehistory/?p=788",
+      "title": "Lesson 16: The Shaft Graves",
+      "publisher": "Dartmouth College, Aegean Prehistoric Archaeology",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-d769",
+      "url": "https://sites.dartmouth.edu/aegean-prehistory/?p=769",
+      "title": "Aegean Prehistoric Archaeology: Minoan expansion and the Mycenaeans at Knossos",
+      "publisher": "Dartmouth College, Aegean Prehistoric Archaeology",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-d28",
+      "url": "https://sites.dartmouth.edu/aegean-prehistory/lessons/lesson-28-narrative",
+      "title": "Lesson 28: The collapse of Mycenaean palatial civilization",
+      "publisher": "Dartmouth College, Aegean Prehistoric Archaeology",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-uc",
+      "url": "https://magazine.uc.edu/editors_picks/recent_features/griffinwarrior.html",
+      "title": "Secrets of the Griffin Warrior",
+      "publisher": "University of Cincinnati",
+      "author": "Rachel Richardson",
+      "date_published": "2017-01-06",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-cam",
+      "url": "https://www.cam.ac.uk/research/news/cracking-the-code-the-decipherment-of-linear-b-60-years-on",
+      "title": "Cracking the code: the decipherment of Linear B 60 years on",
+      "publisher": "University of Cambridge",
+      "author": null,
+      "date_published": "2012-10-13",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dna",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5565772",
+      "title": "Genetic origins of the Minoans and Mycenaeans",
+      "publisher": "Nature (via PubMed Central)",
+      "author": "Iosif Lazaridis and colleagues",
+      "date_published": "2017",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how"
+      ]
+    },
+    {
+      "id": "src-plos",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0189447",
+      "title": "Late Bronze Age climate change and the destruction of the Mycenaean Palace of Nestor at Pylos",
+      "publisher": "PLOS ONE",
+      "author": "Martin Finné and colleagues",
+      "date_published": "2017",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-pulak",
+      "url": "https://cgs.la.psu.edu/wp-content/uploads/sites/27/2020/12/Pulak-2008-Reading.pdf",
+      "title": "The Uluburun Shipwreck and Late Bronze Age Trade",
+      "publisher": "The Metropolitan Museum of Art and Yale University Press (course copy at Penn State)",
+      "author": "Cemal Pulak",
+      "date_published": "2008",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-bmcr",
+      "url": "https://bmcr.brynmawr.edu/?p=36632",
+      "title": "Review of Olsen, Women in Mycenaean Greece",
+      "publisher": "Bryn Mawr Classical Review",
+      "author": null,
+      "date_published": "2015",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "who",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-kelder",
+      "url": "https://www.sidestone.com/books/from-lugalgal-to-wanax",
+      "title": "From LUGAL.GAL to Wanax: kingship and political organisation in the Late Bronze Age Aegean",
+      "publisher": "Sidestone Press",
+      "author": "J. M. Kelder and W. J. I. Waal (editors)",
+      "date_published": "2019",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-smith",
+      "url": "https://www.science.smith.edu/climatelit/decline-of-the-mycenaean-civilization-1250-1050-bce/",
+      "title": "Decline of the Mycenaean Civilization (1250-1050 BCE)",
+      "publisher": "Smith College, Climate in Arts and History",
+      "author": null,
+      "date_published": "2023-03-03",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-topo-myc",
+      "url": "https://topostext.org/place/377228PMyk",
+      "title": "Mycenae (Argolid)",
+      "publisher": "ToposText",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
       "id": "src-pylos",
       "url": "https://topostext.org/place/370217XNes",
       "title": "Pylos/Palace of Nestor (Messenia)",
       "publisher": "ToposText",
-      "author": "ToposText",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -231,26 +481,214 @@
       "url": "https://topostext.org/place/353252PKno",
       "title": "Knossos (Crete)",
       "publisher": "ToposText",
-      "author": "ToposText",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where",
         "animation"
       ]
+    },
+    {
+      "id": "src-geo-ulu",
+      "url": "https://www.geonames.org/298450/ulu-burun.html",
+      "title": "Ulu Burun",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-tir",
+      "url": "https://www.geonames.org/408652/tiryns.html",
+      "title": "Tiryns",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the start date (about 1600 or 1700 BCE) and of the causes of the collapse, which are debated. Trade arrows end at rough regional points, not at sourced find spots.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the causes of the collapse, the Knossos takeover, and whether the 1050 BCE end of resettlement (a teaching page) is firm. Arrows are schematic.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "published_at": "2026-12-24T05:57:45.904Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "From about 1600 BCE, rich rulers rose on the Greek mainland. Their people built huge stone walls, ran palaces and wrote an early form of Greek in a script called Linear B. Around 1200 BCE the palaces fell, and experts still argue about why.",
+  "what": "Mycenaean Greece was a civilisation of the late Bronze Age, the time when bronze was the main metal for tools and weapons. It takes its name from Mycenae, a citadel (walled stronghold) in the northeast of the Peloponnese, the southern peninsula of Greece.\n\nIts beginnings show in rich burials. At Mycenae the dead went into deep shaft graves with gold, silver, amber and ivory. At Pylos, around 1500 BCE, a man now called the Griffin Warrior was buried with more than 2,000 objects.\n\nPalaces later served as centres of government and economy. At Pylos a ruler called the wanax headed a system of officials, and clerks kept records on clay tablets. They wrote in Linear B, a script for an early form of Greek. Slavery was widely practised. Many low-status women workers at Pylos were probably enslaved.\n\nThe Mycenaeans reached far. Their goods have been found from Italy to the lands of the eastern Mediterranean.\n\nAround 1200 BCE fire destroyed major centres, and the palace at Pylos was never rebuilt. Life went on, but the palace system did not return. Dates for the start differ: many sources give about 1600 BCE, while some put it around 1700 BCE. Experts also disagree on whether the mainland had one great kingdom or several separate states.",
+  "how": "These people had deep local roots. A study of ancient DNA found that Mycenaeans and Minoans, the people of Bronze Age Crete, were closely related. Both drew most of their ancestry from early farmers of western Anatolia (now Turkey) and the Aegean. The Mycenaeans also had some ancestry linked to eastern Europe and Siberia.\n\nCrete shaped them. Its Minoan culture was felt strongly along the coasts of the Peloponnese. Many fine objects in the Mycenae graves were made by Cretans or in their style. Later, many scholars think, mainlanders took control of the palace at Knossos on Crete.\n\nPower rested on farming, craft and trade. The palaces could gather goods and put workers to use. A ship wrecked off Turkey around 1300 BCE carried copper and tin, the two metals that make bronze, and two Mycenaeans of high rank seem to have been aboard.\n\nWhy the palaces fell is still debated. Ideas include invaders, revolts, earthquakes, drought and broken trade routes. A cave record near Pylos shows a short dry spell some decades before the palace burned, but no clear drought at the time of the fire. It does show drier weather afterwards, which may have made recovery harder.",
+  "why_it_matters": "The Linear B tablets hold the first evidence of the Greek language. When they were read in 1952, they added about 500 years to what was known about Greek.\n\nLater Greeks looked back on this world. Homer's poems, the Iliad and the Odyssey, are tied to Mycenae and Tiryns, and they shaped European art and literature for more than 3,000 years. UNESCO, the United Nations body for culture, says Mycenaean culture played a vital part in the growth of classical Greek culture. It lists both citadels as World Heritage Sites.\n\nThe fall also matters. It shows that a society with palaces, writing and wide trade can lose its central government and not get it back.\n\nWhat if Linear B had never been read? The walls, tombs and gold would still stand out. But we would know far less about who did the work, what they were given and what language they spoke. Nobody can say whether another find would have filled that gap.",
+  "who": [
+    {
+      "name": "Mycenaeans",
+      "role": "built the citadels and palaces and spoke an early form of Greek",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "The wanax",
+      "role": "ruler who headed the palace system",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Women workers of Pylos",
+      "role": "low-status labourers listed on the tablets, probably enslaved",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Minoans",
+      "role": "people of Crete whose culture shaped the mainland",
+      "type": "population",
+      "record_id": null
+    },
+    {
+      "name": "Heinrich Schliemann",
+      "role": "excavator who revealed Mycenae in 1876",
+      "type": "person",
+      "record_id": "person-heinrich-schliemann"
+    },
+    {
+      "name": "Michael Ventris",
+      "role": "architect who deciphered Linear B in 1952",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Alice Kober",
+      "role": "scholar whose earlier work Ventris built on",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Gold death mask from Shaft Grave V at Mycenae, known as the Mask of Agamemnon",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/MaskOfAgamemnon.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MaskOfAgamemnon.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "credit": "Xuan Che, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The Lion Gate at Mycenae",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Lions-Gate-Mycenae.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lions-Gate-Mycenae.jpg",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "credit": "Andreas Trepte, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Scholars who see a mainland takeover of Crete",
+      "account": "Greek-speaking mainlanders took over Knossos and brought their language into the palace offices.",
+      "sources": [
+        "src-d769"
+      ]
+    },
+    {
+      "holder": "Scholars who see local change at Knossos",
+      "account": "The new ways on Crete came from local elites changing how they showed who they were, more than from incoming mainlanders.",
+      "sources": [
+        "src-bmcr"
+      ]
+    },
+    {
+      "holder": "Most specialists on the Hittite texts, as summed up by Sidestone Press",
+      "account": "The land of Ahhiyawa was part or all of the Mycenaean world, and Hittites twice called its ruler a Great King.",
+      "sources": [
+        "src-kelder"
+      ]
+    },
+    {
+      "holder": "The prevailing view of Mycenaean politics, as reported by the same book",
+      "account": "The Mycenaean world was a patchwork of independent states, each with its own king.",
+      "sources": [
+        "src-kelder"
+      ]
+    },
+    {
+      "holder": "Those who stress invasion",
+      "account": "Burned centres and lost population are enough to point to attackers from outside, though not all archaeologists accept this.",
+      "sources": [
+        "src-d28"
+      ]
+    },
+    {
+      "holder": "Finné and colleagues, climate researchers",
+      "account": "Drought did not clearly coincide with the burning of Pylos, and no single cause explains the collapse.",
+      "sources": [
+        "src-plos"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "tomb_objects",
+      "label": "Objects in the Griffin Warrior grave",
+      "low": 2000,
+      "high": 2000,
+      "unit": "objects",
+      "estimate": true,
+      "as_of": "2017",
+      "source": "src-uc",
+      "note": "The university says more than 2,000."
+    },
+    {
+      "field": "copper_ingots",
+      "label": "Copper ingots of the flat rectangular kind on the Uluburun ship",
+      "low": 354,
+      "high": 354,
+      "unit": "ingots",
+      "estimate": false,
+      "as_of": "2008",
+      "source": "src-pulak",
+      "note": "About 10 tons of copper from Cyprus."
+    },
+    {
+      "field": "wall_thickness",
+      "label": "Greatest thickness of the Tiryns walls",
+      "low": 8,
+      "high": 8,
+      "unit": "m",
+      "estimate": true,
+      "as_of": "today",
+      "source": "src-unesco",
+      "note": "UNESCO says up to 8 m thick."
+    }
+  ],
+  "layers": [
+    "civilizations"
+  ],
+  "model": null,
+  "parent_reconciliation": "The counts here (one grave, one ship, one wall) are single examples and are not parts of any total in the Bronze Age record."
 }
