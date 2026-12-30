@@ -1,12 +1,11 @@
 {
   "id": "-0400-daodejing",
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "work",
-  "title": "Daodejing (Laozi)",
-  "summary": "The Daodejing is a short Chinese text of 81 chapters, traditionally credited to the sage Laozi. The Stanford Encyclopedia says sayings were consolidated in the fourth century BCE and the text probably reached a stable form by the mid-third century BCE. Its oldest known manuscript, on bamboo slips, was found in 1993 in a tomb at Guodian, Hubei.",
+  "title": "Daodejing",
+  "summary": "The Daodejing is a short Chinese book about the Dao, the Way. It grew from collected sayings, was credited to the sage Laozi, and has been copied, explained and translated for more than two thousand years.",
   "when": {
     "start": {
       "year": -399
@@ -16,40 +15,43 @@
     },
     "precision": "century",
     "uncertainty": {
-      "note": "Range runs from the fourth century BCE consolidation to the mid-third century BCE stable form. The traditional attribution to the sixth or early fifth century BCE is called unlikely if a single author is assumed."
+      "start_minus_years": 100,
+      "start_plus_years": 50,
+      "end_minus_years": 0,
+      "end_plus_years": 0,
+      "note": "The range is a scholarly estimate: consolidation in the 4th century BCE, a stable form by the mid-3rd century BCE. Some sayings may be older; tradition puts a single author in the 6th or early 5th century BCE."
     },
     "as_recorded": [
       {
         "calendar": "BCE",
         "value": "gradually came to be consolidated during the fourth century B.C.E.",
-        "source": "src-sep-laozi"
+        "source": "src-sep"
       },
       {
         "calendar": "BCE",
         "value": "By the middle of the third century B.C.E., the Laozi probably had reached a relatively stable form.",
-        "source": "src-sep-laozi"
-      },
-      {
-        "calendar": "BCE",
-        "value": "Compiled around the third century bce",
-        "source": "src-enc-daodejing"
+        "source": "src-sep"
       }
     ],
-    "display": "4th to mid-3rd century BCE (traditionally 6th–5th century BCE)"
+    "display": "4th to mid-3rd century BCE (tradition: 6th–5th century BCE)"
   },
   "where": {
-    "lat": 31.0336111,
-    "lon": 112.2047222,
+    "lat": 31.03361,
+    "lon": 112.20472,
     "elevation_m": null,
-    "modern_name": "Guodian, Jingmen, Hubei, China (find site of the oldest manuscript; place of composition unknown)",
-    "historical_name": "Guodian tomb area near Jingmen, Hubei; the Chu region in the Warring States period (find site only)",
+    "modern_name": "Guodian, Jingmen, Hubei, China (find site of the oldest known copy; place of composition unknown)",
+    "historical_name": "Near the old capital of the state of Chu (find site only)",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 40,
     "coordinate_sources": [
-      "src-geonames-jingmen"
-    ]
+      "src-geo-jingmen",
+      "src-sep"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-sep"
   },
   "regions": [
     "eastern_asia"
@@ -67,62 +69,324 @@
   "audience_note": null,
   "related": [
     {
+      "id": "person-laozi",
+      "type": "related"
+    },
+    {
+      "id": "-0400-daoism",
+      "type": "related"
+    },
+    {
       "id": "person-confucius",
+      "type": "related"
+    },
+    {
+      "id": "polity-zhou-dynasty",
+      "type": "contemporary"
+    },
+    {
+      "id": "polity-han-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "polity-tang-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "0629-xuanzang-journey-to-india",
       "type": "related"
     }
   ],
   "sources": [
     {
-      "id": "src-sep-laozi",
+      "id": "src-sep",
       "url": "https://plato.stanford.edu/entries/laozi/",
       "title": "Laozi",
       "publisher": "Stanford Encyclopedia of Philosophy",
-      "author": "Stanford Encyclopedia of Philosophy",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "author": "Alan Chan",
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
         "where",
-        "summary"
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "numbers",
+        "animation"
       ]
     },
     {
-      "id": "src-enc-daodejing",
-      "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/dao-de-jing",
-      "title": "Dao De Jing",
-      "publisher": "Encyclopedia.com",
-      "author": "Encyclopedia.com",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "id": "src-iep",
+      "url": "https://iep.utm.edu/laozi/",
+      "title": "Laozi (Lao-tzu)",
+      "publisher": "Internet Encyclopedia of Philosophy",
+      "author": "Ronnie Littlejohn",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-kirkland",
+      "url": "https://www.religion.uga.edu/sites/default/files/inline-files/guodian.pdf",
+      "title": "The \"Laozi\" Debris from Guodian",
+      "publisher": "University of Georgia",
+      "author": "Russell Kirkland",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-zhang",
+      "url": "https://digital.lib.washington.edu/bitstreams/6fedf61b-44b6-4c3a-b94d-beb471edd360/download",
+      "title": "Forming the Image of Cheng Xuanying (MA thesis)",
+      "publisher": "University of Washington",
+      "author": "Shuheng Zhang",
+      "date_published": "2018",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-legge",
+      "url": "https://standardebooks.org/ebooks/laozi/tao-te-ching/james-legge/text/translators-preface",
+      "title": "Preface by James Legge to the Tao Te Ching",
+      "publisher": "Standard Ebooks",
+      "author": "James Legge",
+      "date_published": "1890",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-julien",
+      "url": "https://www.mdpi.com/2077-1444/13/8/724",
+      "title": "Challenge and Revolution: Stanislas Julien's Translation of the Daodejing",
+      "publisher": "Religions (MDPI)",
+      "author": "Can Zhang and Pan Xie",
+      "date_published": "2022",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cd",
+      "url": "https://www.chinadaily.com.cn/a/202408/15/WS66bd6bb8a3104e74fddba1d5.html",
+      "title": "Sinologist bringing fresh attention to Lao Tzu's masterpiece in Latin",
+      "publisher": "China Daily",
+      "author": "Yang Cheng",
+      "date_published": "2024-08-15",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wy",
+      "url": "https://www.ebsco.com/research-starters/history/weiyang-palace/",
+      "title": "Weiyang Palace",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
-        "when.as_recorded",
-        "summary"
+        "animation"
       ]
     },
     {
-      "id": "src-geonames-jingmen",
-      "url": "https://www.geonames.org/search.html?q=Jingmen&country=CN",
-      "title": "Jingmen, Hubei, China",
+      "id": "src-zhou",
+      "url": "https://www.ebsco.com/research-starters/politics-and-government/zhou-dynasty/",
+      "title": "Zhou Dynasty",
+      "publisher": "EBSCO Research Starters",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-jingmen",
+      "url": "https://www.geonames.org/1805611/jingmen.html",
+      "title": "Jingmen",
       "publisher": "GeoNames",
-      "author": "GeoNames",
-      "date_published": "n.d.",
-      "accessed": "2026-10-22",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where",
-        "where.coordinate_sources"
+        "where.coordinate_sources",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-luoyang",
+      "url": "https://www.geonames.org/1801792/luoyang.html",
+      "title": "Luoyang",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-mawang",
+      "url": "https://www.geonames.org/1800980/mawangdui.html",
+      "title": "Mawangdui",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-xian",
+      "url": "https://www.geonames.org/1790630/xi-an.html",
+      "title": "Xi'an",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-dunhuang",
+      "url": "https://www.geonames.org/1529531/dunhuang.html",
+      "title": "Dunhuang",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-guwahati",
+      "url": "https://www.geonames.org/1271476/guwahati.html",
+      "title": "Guwahati",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-london",
+      "url": "https://www.geonames.org/2643743/london.html",
+      "title": "London",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-paris",
+      "url": "https://www.geonames.org/2988507/paris.html",
+      "title": "Paris",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-beijing",
+      "url": "https://www.geonames.org/1816670/beijing.html",
+      "title": "Beijing",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-geo-tianjin",
+      "url": "https://www.geonames.org/1792947/tianjin.html",
+      "title": "Tianjin",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "Least sure: the place. Neither source says where the text was composed; the pin is the Guodian tomb in Jingmen (SEP says Guodian, Jingmen city, Hubei), located only by the Jingmen city centre, so 40 km. Dates are scholarly estimates, and the two sources differ (fourth vs third century BCE).",
-  "author": "historian-agent:o-s70",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the dates of formation; the Xuanzang debate comes from a Buddhist account read through a master's thesis; the pin is the Guodian find, not a place of writing.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "published_at": "2026-10-22T13:10:29.174Z",
   "changelog": [
     {
@@ -139,41 +403,259 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 156,
     "beats": [
       {
         "span": "0350 BCE",
-        "action": "pulse { lat: 33.9, lon: 115.5, radius_km: 400, label: 'Sayings collected' }",
-        "caption": "Sayings credited to Laozi are brought together in the fourth century BCE.",
-        "source": "src-sep-laozi",
+        "action": "marker.pin { at: [34.67345, 112.43684], label: 'Zhou power fades' }",
+        "caption": "While Zhou power declines and states fight, collections of sayings credited to Laozi spread and are gradually brought together.",
+        "source": "src-sep",
         "consequence": false
       },
       {
         "span": "0300 BCE",
-        "action": "marker.pin { at: [31.0336, 112.2047], label: 'Tomb at Guodian' }",
-        "caption": "Someone is buried at Guodian with a copy written on slips of bamboo. It was found in 1993.",
-        "source": "src-sep-laozi",
+        "action": "marker.pin { at: [31.03361, 112.20472], label: 'Guodian tomb' }",
+        "caption": "A tomb at Guodian, closed around 300 BCE, holds bamboo slips with parts of the book. They are the oldest copies known.",
+        "source": "src-sep",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "0168 BCE",
+        "action": "pulse { lat: 28.21667, lon: 113.0, radius_km: 40, label: 'Silk copies' }",
+        "caption": "At Mawangdui, near Changsha, a tomb is sealed with two silk copies. Both put today's chapter 38 first.",
+        "source": "src-sep",
         "consequence": false
       },
       {
-        "span": "0250 BCE",
-        "action": "numbers.counter { value: 81, unit: short chapters, lat: 31.03, lon: 112.2 }",
-        "caption": "By the middle of the third century BCE the text is probably settled.",
-        "source": "src-sep-laozi",
+        "span": "0156 BCE",
+        "action": "marker.pin { at: [34.25833, 108.92861], label: 'Han court' }",
+        "caption": "Empress Dowager Dou studies the book closely. Later sources say her son, Emperor Jing, makes it an official classic.",
+        "source": "src-sep",
+        "consequence": true
+      },
+      {
+        "span": "0500",
+        "action": "route.draw { points: [40.16667, 94.68333, 51.50853, -0.12574], labels: ['Dunhuang', 'British Library'], alt: 1.2 }",
+        "caption": "Around 500 a scribe probably copies the Xiang'er commentary. Found among the Dunhuang manuscripts, the copy is now in the British Library.",
+        "source": "src-sep",
         "consequence": false
       },
       {
-        "span": "1993",
-        "action": "pulse { lat: 32, lon: 112, radius_km: 2500, label: 'The Way' }",
-        "caption": "The bamboo slips are the oldest manuscript of it that is known.",
-        "source": "src-sep-laozi",
+        "span": "0647",
+        "action": "route.draw { points: [26.1844, 91.7458, 34.25833, 108.92861], labels: ['Eastern India', 'Changan'], alt: 0.8 }",
+        "caption": "A Tang envoy returns, reporting that a king in eastern India wants the Laozi in Sanskrit. Emperor Taizong orders it translated.",
+        "source": "src-zhang",
+        "consequence": true
+      },
+      {
+        "span": "0647",
+        "action": "sites.show { at: [34.25833, 108.92861], labels: ['A word fight'] }",
+        "caption": "Xuanzang renders dao as marga, Sanskrit for path. Daoist priests object, but he finishes the translation his way.",
+        "source": "src-zhang",
+        "consequence": false
+      },
+      {
+        "span": "1788-01-10",
+        "action": "marker.pin { at: [51.50853, -0.12574], label: 'Royal Society' }",
+        "caption": "Matthew Raper presents a Latin translation to the Royal Society. Its makers aim to show the ancient Chinese knew of the Trinity.",
+        "source": "src-legge",
+        "consequence": true
+      },
+      {
+        "span": "1842",
+        "action": "marker.pin { at: [48.85341, 2.3488], label: 'French translation' }",
+        "caption": "Stanislas Julien publishes the first complete French translation, leaning on Chinese commentaries and challenging Christian readings.",
+        "source": "src-julien",
+        "consequence": true
+      },
+      {
+        "span": "1973",
+        "action": "pulse { lat: 28.21667, lon: 113.0, radius_km: 200, label: 'Silk recovered' }",
+        "caption": "The Mawangdui silk copies come to light. Before this, readers mainly used versions handed down with commentaries.",
+        "source": "src-sep",
+        "consequence": true
+      },
+      {
+        "span": "2009-01",
+        "action": "marker.pin { at: [39.9075, 116.39723], label: 'Peking University' }",
+        "caption": "Peking University reportedly receives bamboo slips from overseas with a nearly complete Laozi. Most scholars accept them; some doubt them.",
+        "source": "src-sep",
+        "consequence": false
+      },
+      {
+        "span": "2024",
+        "action": "marker.pin { at: [39.14222, 117.17667], label: 'Nankai University' }",
+        "caption": "A bibliography by a Nankai University scholar now covers 2,052 translations of the book in 97 languages.",
+        "source": "src-cd",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "The Daodejing is a short book of 81 chapters about the Way and how to live and rule by it. It probably grew from collections of sayings and settled by the mid-third century BCE. Copies dug from tombs show older forms. Readers have used it for government, self-cultivation, religion and philosophy.",
+  "what": "The Daodejing, also called the Laozi after the sage said to have written it, means roughly the classic of the Way (dao) and virtue (de). It has 81 short chapters, and much of it is in rhyme. Chapter 1 opens: \"The Way that can be spoken of is not the constant Way.\" The text praises wuwei (not forcing things) and ziran (naturalness). It likes water, the valley, the mother and the infant as pictures of quiet strength.\n\nWho wrote it is unsure. Tradition says one man, Lao Dan, in the sixth or early fifth century BCE. Many scholars instead see the work of many hands: sayings that were gathered, rearranged and settled by the mid-third century BCE.\n\nOld copies support the idea of change. Bamboo slips from a tomb at Guodian, closed around 300 BCE, match only part of today's book. Two silk copies from Mawangdui hold all of its chapters but put the second half first. The version most people read came down with the commentaries of Wang Bi (226–249 CE) and of Heshang Gong, a legendary teacher.\n\nPeople read it in very different ways. Some find advice for a ruler. Others find a guide to long life, a religious scripture, mysticism or a philosophy of living. A commentary called Xiang'er read it for members of an early Daoist church.\n\nIt travelled far. It was turned into Sanskrit in the seventh century, into Latin by the eighteenth, and into French in 1842. One catalogue counts 2,052 translations in 97 languages.",
+  "how": "Sayings credited to Laozi were probably being written down from the second half of the fifth century BCE, perhaps after being passed on by word of mouth. Different collections grew and competed. This happened while the Zhou kings were losing power and war between states was increasing.\n\nThen the book gained standing. A work by the thinker Han Fei has two chapters explaining it, the earliest commentary that survives. Under the Han dynasty it became a \"classic\" (jing). Empress Dowager Dou, wife of one emperor and mother of the next, studied it closely.\n\nCommentaries carried it on. Each read the same short lines in its own way, from government and health to the nature of being. Copyists also changed words, by choice or by mistake. In the Tang dynasty, under Emperor Xuanzong, the 81-chapter text was standardized.",
+  "why_it_matters": "The book is a founding text of Daoism, in its philosophy and its religion. Its ideas reached beyond China: Daoist beliefs and practices helped shape Korean and Japanese culture, and Daoism is a living tradition among Chinese communities in Southeast Asia and beyond.\n\nIt also became a test of how ideas cross languages. In 647 the monk Xuanzang and Daoist priests argued over how to put the word dao into Sanskrit. Some Jesuit missionaries later read Christian teachings into it. In 1842 Stanislas Julien tried to read it through Chinese commentaries instead.\n\nFinds in the ground changed what readers know. The tomb copies show wording and chapter order that the handed-down book had lost or changed.\n\nWhat if no copy had been buried at Guodian or Mawangdui? Readers would depend much more on versions passed down with commentaries. The early growth of the book would be far harder to see. Nobody can know which guesses about it would have won.",
+  "who": [
+    {
+      "name": "Unknown compilers",
+      "role": "gathered and arranged the sayings",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Laozi",
+      "role": "traditional author, whose existence is disputed",
+      "type": "person",
+      "record_id": "person-laozi"
+    },
+    {
+      "name": "Empress Dowager Dou",
+      "role": "dedicated student of the book at the Han court",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Wang Bi",
+      "role": "wrote an influential commentary",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Xuanzang",
+      "role": "Buddhist monk who translated it into Sanskrit",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Cheng Xuanying",
+      "role": "Daoist who disputed Xuanzang's wording",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Stanislas Julien",
+      "role": "made the first complete published French translation",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Bamboo slips from Guodian with part of the Laozi",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Guodian-laozi.kopi.png",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Guodian-laozi.kopi.png",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown ancient scribe; image via Wikimedia Commons (from Harvard Gazette)",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Liu Xiaogan",
+      "account": "The rhymes are closer to the old Classic of Poetry than to later verse, so the traditional early date should stand.",
+      "sources": [
+        "src-sep"
+      ]
+    },
+    {
+      "holder": "William Baxter",
+      "account": "Wider language evidence puts the bulk of the book in the mid or early fourth century BCE.",
+      "sources": [
+        "src-sep"
+      ]
+    },
+    {
+      "holder": "Russell Kirkland",
+      "account": "It is hard to tell whether the Guodian slips are an early core that later grew, or pieces of a fuller book.",
+      "sources": [
+        "src-kirkland"
+      ]
+    },
+    {
+      "holder": "Political readers, such as D. C. Lau and Michael LaFargue",
+      "account": "The book is above all about bringing peace and order, and speaks to rulers.",
+      "sources": [
+        "src-sep"
+      ]
+    },
+    {
+      "holder": "Victor Mair",
+      "account": "The book is mystical and owes a debt to Indian mysticism; Benjamin Schwartz calls it purely Chinese.",
+      "sources": [
+        "src-sep"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "chapters",
+      "label": "Chapters in today's book",
+      "low": 81,
+      "high": 81,
+      "unit": "chapters",
+      "estimate": false,
+      "as_of": "current editions",
+      "source": "src-sep",
+      "note": "Older versions divide the text differently; the Peking University slips have 77."
+    },
+    {
+      "field": "guodian",
+      "label": "Guodian text that matches the book",
+      "low": 2000,
+      "high": 2000,
+      "unit": "Chinese characters",
+      "estimate": true,
+      "as_of": "tomb excavated 1993",
+      "source": "src-sep",
+      "note": "About 2,000 characters on the Guodian slips match the Laozi."
+    },
+    {
+      "field": "translations",
+      "label": "Translations counted",
+      "low": 2052,
+      "high": 2052,
+      "unit": "translations",
+      "estimate": false,
+      "as_of": "2024",
+      "source": "src-cd",
+      "note": "Misha Tadd's bibliography, covering 97 languages."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "道德經",
+      "language": "zh",
+      "transliteration": "Daodejing",
+      "period": "since the Han era"
+    },
+    {
+      "name": "Laozi",
+      "language": "zh",
+      "period": "ancient to present"
+    },
+    {
+      "name": "Tao Te Ching",
+      "language": "en",
+      "period": "modern"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "religion",
+    "art"
+  ]
 }
