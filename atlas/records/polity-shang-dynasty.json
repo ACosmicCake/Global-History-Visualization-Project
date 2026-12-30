@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "tier": "full",
+  "status": "published",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "id": "polity-shang-dynasty",
   "kind": "polity",
   "title": "Shang dynasty",
-  "summary": "The Shang dynasty ruled in the Yellow River region of China from about 1600 to 1046 BCE. Its late capital at Yin, near modern Anyang, is confirmed by oracle bone inscriptions and excavation as the first site of a capital in Chinese history. Those inscriptions, used in divination, are the earliest known mature writing in China. Shang foundries cast bronze on a large scale. King Wu of Zhou overthrew the dynasty at the Battle of Muye in 1046 BCE.",
+  "summary": "Kings of the Shang dynasty ruled in China's Yellow River region from about 1600 to 1046 BCE. They cast great bronzes, asked their ancestors questions on cracked bones, and sacrificed many people. The Zhou overthrew them.",
   "when": {
     "start": {
       "year": -1599
@@ -19,39 +19,47 @@
     "precision": "decade",
     "uncertainty": {
       "start_minus_years": 50,
-      "start_plus_years": 50,
+      "start_plus_years": 100,
       "end_minus_years": 5,
-      "end_plus_years": 5,
-      "note": "World History Encyclopedia dates the full Shang dynasty c. 1600–1046 BCE; UNESCO dates the late Shang capital at Yin Xu to 1300–1046 BC."
+      "end_plus_years": 25,
+      "note": "The start of about 1600 BCE comes from later tradition. The end is usually put at 1046 or 1045 BCE; one account gives a carbon-dated window of 1050 to 1020 BCE."
     },
     "as_recorded": [
       {
-        "calendar": "BCE (World History Encyclopedia)",
-        "value": "c. 1600-1046 BCE",
-        "source": "src-whe-shang"
+        "calendar": "BCE",
+        "value": "The Shang Dynasty, 1600 to 1050 BCE",
+        "source": "src-spice"
       },
       {
-        "calendar": "BC (UNESCO World Heritage Centre)",
+        "calendar": "BC",
         "value": "late Shang Dynasty (1300 - 1046 BC)",
         "source": "src-unesco-yinxu"
+      },
+      {
+        "calendar": "BC",
+        "value": "the Zhou conquest of the Shang in c. 1045 BC",
+        "source": "src-rawson"
       }
     ],
     "display": "c. 1600–1046 BCE"
   },
   "where": {
     "lat": 36.1225,
-    "lon": 114.31861111,
+    "lon": 114.3186,
     "elevation_m": null,
-    "modern_name": "Yinxu, near Anyang, Henan, China (archaeological site of the late Shang capital Yin; the kingdom spanned the middle and lower Yellow River valley)",
-    "historical_name": "Yin (Dayi Shang), capital of the late Shang dynasty",
+    "modern_name": "Yinxu, near Anyang, Henan, China",
+    "historical_name": "Yin, last capital of the Shang dynasty",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 15,
+    "uncertainty_km": 2,
     "coordinate_sources": [
-      "src-unesco-yinxu",
+      "src-unesco-map",
       "src-wikidata-yinxu"
-    ]
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-unesco-yinxu"
   },
   "regions": [
     "eastern_asia"
@@ -59,85 +67,44 @@
   "domains": [
     "civilizations_empires",
     "art_music_literature",
-    "science_technology"
+    "science_technology",
+    "atrocity_injustice"
   ],
   "scale": "civilization",
   "importance": {
     "score": 4,
-    "justification": "Left China's earliest known mature writing and its first confirmed capital site, during a high point of its Bronze Age."
+    "justification": "Left China's oldest known writing and a major Bronze Age state."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Describes human sacrifice, including mass killing of war captives, and human skulls.",
   "related": [
     {
       "id": "-1219-shang-oracle-bone-inscriptions",
-      "type": "related"
+      "type": "has_part"
     },
     {
       "id": "polity-zhou-dynasty",
+      "type": "caused",
+      "because": "Conquering the Shang put the Zhou in power, and they justified it with the Mandate of Heaven."
+    },
+    {
+      "id": "-2000-chariot",
       "type": "related"
     },
     {
-      "id": "polity-qin-dynasty",
-      "type": "related"
+      "id": "-3300-bronze-age",
+      "type": "part_of"
     },
     {
-      "id": "polity-han-dynasty",
+      "id": "-1200-late-bronze-age-collapse",
+      "type": "contemporary"
+    },
+    {
+      "id": "-3300-invention-of-writing",
       "type": "related"
     }
   ],
-  "sources": [
-    {
-      "id": "src-whe-shang",
-      "url": "https://www.worldhistory.org/Shang_Dynasty/",
-      "title": "Shang Dynasty",
-      "publisher": "World History Encyclopedia",
-      "author": "Emily Mark",
-      "date_published": "2016-01-26",
-      "accessed": "2026-11-04",
-      "class": "reference",
-      "opened": true,
-      "supports": [
-        "when",
-        "when.as_recorded",
-        "summary",
-        "animation"
-      ]
-    },
-    {
-      "id": "src-unesco-yinxu",
-      "url": "https://whc.unesco.org/en/list/1114/",
-      "title": "Yin Xu",
-      "publisher": "UNESCO World Heritage Centre",
-      "author": "UNESCO",
-      "date_published": "2006",
-      "accessed": "2026-11-04",
-      "class": "government",
-      "opened": true,
-      "supports": [
-        "when",
-        "when.as_recorded",
-        "where",
-        "where.coordinate_sources"
-      ]
-    },
-    {
-      "id": "src-wikidata-yinxu",
-      "url": "https://www.wikidata.org/wiki/Q464904",
-      "title": "Yinxu (Wikidata Q464904)",
-      "publisher": "Wikidata (Wikimedia Foundation)",
-      "author": "Wikidata contributors",
-      "date_published": "n.d.",
-      "accessed": "2026-11-04",
-      "class": "dataset",
-      "opened": true,
-      "supports": [
-        "where",
-        "where.coordinate_sources"
-      ]
-    }
-  ],
-  "reviewer_note": "The start date is traditional and less certain than the late Shang period at Anyang. The earlier Xia dynasty is debated, so the summary does not call the Shang the first dynasty.",
+  "reviewer_note": "Least sure: the Zhengzhou link to the Shang, the 13,000 sacrifice estimate (from a news report), and several beat years, which are rounded.",
   "published_at": "2026-11-04T16:35:20.064Z",
   "changelog": [
     {
@@ -154,41 +121,625 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 4,
+      "change": "enriched"
     }
   ],
+  "card": "Shang kings ruled part of the Yellow River region for more than five centuries. Their late capital, near today's Anyang, has left royal tombs, bronze vessels and the oldest known Chinese writing. It has also left the remains of thousands of people killed as sacrifices. Around 1046 BCE the Zhou conquered them.",
+  "what": "The Shang were a line of kings in China during the Bronze Age, when bronze was the metal of power. Later tradition says that Cheng Tang founded the dynasty around 1600 BCE after overthrowing the Xia, an earlier dynasty that no writing from its own time confirms. There were 29 or 30 Shang kings.\n\nArchaeologists have found a great walled city at Zhengzhou, dated to about 1509 to 1315 BCE. Many call it an early Shang capital. Its style, called Erligang, spread as far south as the Yangtze River. No writing from that time says who ruled it, so some experts question the link with the Shang.\n\nLater the kings moved between capitals. The last was Yin, near modern Anyang. From about 1300 BCE it held palaces, ancestral temples and royal tombs. Here diviners, people who read signs for the king, cracked ox bones and turtle shells with heat and carved questions on them. These oracle bones are the main written source for the period.\n\nThe king fought many wars. Captives were put to work or killed in rituals for ancestors and gods. One estimate counts more than 13,000 people sacrificed at Yin over about 200 years.\n\nAround 1046 or 1045 BCE, King Wu of Zhou defeated the Shang. The Zhou said Heaven had turned against a drunken, cruel Shang king. That is the winners' account.",
+  "how": "Power rested on ritual, war and bronze. The king consulted his ancestors and made sacrifices to them. Officials from noble families, usually related to him, helped him rule. He could send out armies of as many as 13,000 men.\n\nBronze needs copper. Tests show that copper in bronzes from the Panlongcheng site and from a royal tomb at Yin matches ore from Tonglushan, near the Yangtze. Founders poured the metal into clay molds made in pieces. Most Shang bronzes are vessels for food and wine used in rituals.\n\nWar also depended on horses and chariots. They seem to have reached China from the north and west, and Yin's chariot drivers may have come from the same areas.\n\nWomen of the royal house could hold real power. Fu Hao, a consort (wife) of King Wu Ding, led troops and presided over sacrifices, according to the oracle bones.",
+  "why_it_matters": "The oracle bones are the oldest known form of Chinese writing, and the script used today follows principles that the Shang had already developed. Before the bones were understood, many scholars doubted that the dynasty had existed at all.\n\nThe Zhou also built their claim to rule on the Shang fall. They said Heaven gives power to a ruler and can take it away, an idea called the Mandate of Heaven.\n\nThe Shang were not alone. At Sanxingdui in Sichuan, another Bronze Age people made very different bronzes and left no writing. The Shang are far better known partly because they wrote.\n\nWhat if farmers, scholars and diggers had never noticed the writing on old bones? The Shang might still be known mainly from books written long afterwards, and many people might treat them as legend. Excavation would still have found cities and tombs, but we could hardly know the names, worries and wars of the people who lived there.",
+  "who": [
+    {
+      "name": "Cheng Tang",
+      "role": "founder of the dynasty in later tradition",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Wu Ding",
+      "role": "Shang king of the oracle bone age",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Fu Hao",
+      "role": "royal consort who led troops and presided over sacrifices",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "War captives, including Qiang people",
+      "role": "enslaved and killed as sacrifices",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "King Wu of Zhou",
+      "role": "conquered the Shang",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Shang oracle bone held by the British Library",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Chinese_oracle_bone_%2816th-10th_C_BC%29_-_BL_Or._7694.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chinese_oracle_bone_(16th-10th_C_BC)_-_BL_Or._7694.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "British Library, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Bronze jia (a ritual vessel) inscribed with Fu Hao's name",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/20260520_Bronze_Rectangular_Jia_with_Inscriptions_of_Fu_Hao_01.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:20260520_Bronze_Rectangular_Jia_with_Inscriptions_of_Fu_Hao_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Windmemories, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Reconstruction of Fu Hao's tomb at Yinxu",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Fu_Hao_Tomb_and_Statue%2C_c._1200_BC%2C_Reign_of_King_Wu_Ding%2C_Shang_Dynasty.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Fu_Hao_Tomb_and_Statue,_c._1200_BC,_Reign_of_King_Wu_Ding,_Shang_Dynasty.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "Gary Todd, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Kyle Steinke, historian of the Erligang culture",
+      "account": "No writing from Zhengzhou's time names its rulers, so calling Erligang Shang may distort how its remains are read.",
+      "sources": [
+        "src-princeton"
+      ]
+    },
+    {
+      "holder": "Researchers studying the Zhengzhou skulls",
+      "account": "Zhengzhou's walls, palaces and workshops show that it was an early capital of the Shang dynasty.",
+      "sources": [
+        "src-pmc"
+      ]
+    },
+    {
+      "holder": "Christina Cheung and colleagues",
+      "account": "Captives lived at Yin for at least a few years and were probably used as laborers before being killed; many scholars had held they were not.",
+      "sources": [
+        "src-live"
+      ]
+    },
+    {
+      "holder": "The Zhou conquerors",
+      "account": "The last Shang king sank into drink and cruelty, so Heaven withdrew its mandate and destroyed the Shang.",
+      "sources": [
+        "src-zhou-texts",
+        "src-spice"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "sacrificed_yinxu",
+      "label": "People sacrificed at Yinxu",
+      "low": 13000,
+      "high": 13000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "over about 200 years",
+      "source": "src-live",
+      "note": "An estimate; the source says more than 13,000."
+    },
+    {
+      "field": "skulls_zhengzhou",
+      "label": "Skulls in the Zhengzhou ditch",
+      "low": 100,
+      "high": 100,
+      "unit": "skulls",
+      "estimate": true,
+      "as_of": "excavated 1974",
+      "source": "src-pmc",
+      "note": "About one hundred."
+    },
+    {
+      "field": "fu_hao_bronzes",
+      "label": "Bronze objects in Fu Hao's tomb",
+      "low": 468,
+      "high": 468,
+      "unit": "objects",
+      "estimate": false,
+      "as_of": "excavated tomb",
+      "source": "src-uw",
+      "note": "Count given by the University of Washington page."
+    },
+    {
+      "field": "fu_hao_dead",
+      "label": "People buried around Fu Hao",
+      "low": 16,
+      "high": 16,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "excavated tomb",
+      "source": "src-uw",
+      "note": "Skeletons along the edges of the pit."
+    },
+    {
+      "field": "army",
+      "label": "Largest armies",
+      "low": 13000,
+      "high": 13000,
+      "unit": "men",
+      "estimate": true,
+      "as_of": "late Shang inscriptions",
+      "source": "src-spice",
+      "note": "The source says as many as 13,000."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "商",
+      "language": "zh",
+      "transliteration": "Shang",
+      "period": "ancient to present"
+    },
+    {
+      "name": "Yin",
+      "language": "zh",
+      "period": "late Shang"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "civilizations"
+  ],
+  "parent_reconciliation": "The Bronze Age record is a world period; these figures are specific to the Shang and are not part of any parent total.",
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "duration_s": 160,
     "beats": [
       {
         "span": "1600 BCE",
-        "action": "region.fill { lat: 35, lon: 113.5, radius_km: 300, label: 'Shang' }",
-        "caption": "The Shang dynasty rules along the Yellow River.",
-        "source": "src-whe-shang",
+        "action": "polity.show { names: [Shang Dynasty], as_of: -1599, label: 'Shang' }",
+        "caption": "Later tradition says Cheng Tang overthrows the Xia around 1600 BCE and founds the Shang dynasty.",
+        "source": "src-spice",
+        "consequence": false
+      },
+      {
+        "span": "1500 BCE",
+        "action": "marker.pin { at: [34.745, 113.683], label: 'Zhengzhou' }",
+        "caption": "A great walled city with palaces and workshops stands at Zhengzhou. Researchers call it an early Shang capital.",
+        "source": "src-pmc",
+        "consequence": false
+      },
+      {
+        "span": "1450 BCE",
+        "action": "pulse { lat: 34.75, lon: 113.683, radius_km: 20, label: 'Skull ditch' }",
+        "caption": "A ditch in the palace area holds about one hundred human skulls. An isotope study reads them as prisoners of war.",
+        "source": "src-pmc",
+        "consequence": true
+      },
+      {
+        "span": "1400 BCE",
+        "action": "flow.arcs { from: [34.745, 113.683], to: [30.694, 114.266], labels: ['Panlongcheng'], alt: 0.45 }",
+        "caption": "Zhengzhou style reaches Panlongcheng on the Yangtze River, about 500 km to the south.",
+        "source": "src-liu",
+        "consequence": false
+      },
+      {
+        "span": "1300 BCE",
+        "action": "marker.pin { at: [36.1225, 114.3186], label: 'Yin' }",
+        "caption": "The late Shang kings rule from Yin, near today's Anyang, with royal tombs and palaces.",
+        "source": "src-unesco-yinxu",
+        "consequence": true
+      },
+      {
+        "span": "1250 BCE",
+        "action": "route.draw { points: [30.084, 114.938, 36.1225, 114.3186], labels: ['Tonglushan copper', 'Yin'], alt: 0.55 }",
+        "caption": "Copper in bronzes from Fu Hao's tomb at Yin matches ore mined at Tonglushan, near the Yangtze.",
+        "source": "src-mine",
         "consequence": false
       },
       {
         "span": "1250 BCE",
-        "action": "marker.pin { at: [36.1225, 114.3186], label: 'Yin, near Anyang' }",
-        "caption": "Its late capital is Yin. Excavations have confirmed the city.",
-        "source": "src-unesco-yinxu",
+        "action": "flow.arcs { from: [46, 105], to: [36.1225, 114.3186], labels: ['Yin'], alt: 0.8 }",
+        "caption": "Horse-drawn chariots reach Yin. A study traces their likely origin to peoples of the Mongolian Plateau.",
+        "source": "src-rawson",
+        "consequence": false
+      },
+      {
+        "span": "1250 BCE",
+        "action": "marker.pin { at: [36.127, 114.314], label: 'Fu Hao tomb' }",
+        "caption": "Fu Hao, a royal consort who led troops, is buried at Yin with bronzes, jade and 16 people.",
+        "source": "src-uw",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "1200 BCE",
+        "action": "sites.show { at: [30.994, 104.199], labels: ['Sanxingdui'] }",
+        "caption": "At Sanxingdui in Sichuan, contemporaries of the Shang make huge bronze masks but leave no writing.",
+        "source": "src-oregon",
         "consequence": false
       },
       {
         "span": "1200 BCE",
-        "action": "pulse { lat: 36.12, lon: 114.32, radius_km: 40, label: 'Oracle bones' }",
-        "caption": "Diviners cut questions into bone. This is the earliest mature writing known in China.",
-        "source": "src-unesco-yinxu",
-        "consequence": false
+        "action": "pulse { lat: 36.1225, lon: 114.3186, radius_km: 30, label: 'Sacrificial pits' }",
+        "caption": "Scientists estimate that over about 200 years more than 13,000 people are sacrificed at Yinxu.",
+        "source": "src-live",
+        "consequence": true
       },
       {
         "span": "1046 BCE",
-        "action": "flow.arcs { from: [34.2, 108.7], to: [35.4, 114], labels: ['King Wu of Zhou'] }",
-        "caption": "King Wu of Zhou defeats the Shang at the Battle of Muye.",
-        "source": "src-whe-shang",
+        "action": "route.draw { points: [34.258, 108.929, 36.1225, 114.3186], labels: ['Zhou', 'Shang'], alt: 0.55 }",
+        "caption": "King Wu of Zhou defeats the Shang king's army at the Battle of Muye.",
+        "source": "src-cgtn",
         "consequence": true
+      },
+      {
+        "span": "1899",
+        "action": "marker.pin { at: [39.907, 116.397], label: 'Beijing' }",
+        "caption": "In 1899 inscribed bones reach the scholar Wang Yirong in Beijing, who notices that the marks look like ancient writing.",
+        "source": "src-pop",
+        "consequence": false
+      },
+      {
+        "span": "2006",
+        "action": "marker.pin { at: [36.1225, 114.3186], label: 'Yin Xu' }",
+        "caption": "UNESCO lists Yin Xu as World Heritage. Its oracle bones record one of the oldest writing systems.",
+        "source": "src-unesco-yinxu",
+        "consequence": true,
+        "media": 0
       }
     ]
-  }
+  },
+  "sources": [
+    {
+      "id": "src-spice",
+      "url": "https://spice.fsi.stanford.edu/docs/the_shang_dynasty_1600_to_1050_bce",
+      "title": "The Shang Dynasty, 1600 to 1050 BCE",
+      "publisher": "SPICE, Stanford University",
+      "author": "Selena Lai and Waka Takahashi Brown",
+      "date_published": "2006",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco-yinxu",
+      "url": "https://whc.unesco.org/en/list/1114/",
+      "title": "Yin Xu",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": "2006",
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco-map",
+      "url": "https://whc.unesco.org/en/list/1114/maps/",
+      "title": "Yin Xu: maps and coordinates",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-wikidata-yinxu",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q464904.json",
+      "title": "Yinxu (Q464904)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-pmc",
+      "url": "https://www.mdpi.com/2073-4425/13/11/2077",
+      "title": "Evidence from the stable isotopes of a human skull ditch in the early Shang capital",
+      "publisher": "Genes (MDPI)",
+      "author": null,
+      "date_published": "2022",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-liu",
+      "url": "https://link.springer.com/article/10.1007/s10963-019-09137-w",
+      "title": "Panlongcheng, Zhengzhou and the Movement of Metal in Early Bronze Age China",
+      "publisher": "Journal of World Prehistory (Springer)",
+      "author": "Ruiliang Liu and others",
+      "date_published": "2019",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-princeton",
+      "url": "https://assets.press.princeton.edu/chapters/p10122.pdf",
+      "title": "Art and Archaeology of the Erligang Civilization: preface",
+      "publisher": "Princeton University Press",
+      "author": "Kyle Steinke",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-uw",
+      "url": "https://depts.washington.edu/chinaciv/archae/tfuhmain.htm",
+      "title": "Shang Tomb of Fu Hao",
+      "publisher": "University of Washington",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-eno",
+      "url": "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/ac332ce5-d855-4042-9785-911c9fc4acc6/content",
+      "title": "Shang Society (class text readings)",
+      "publisher": "Indiana University ScholarWorks",
+      "author": "Robert Eno",
+      "date_published": "2010",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "what"
+      ]
+    },
+    {
+      "id": "src-zhou-texts",
+      "url": "https://scholarworks.iu.edu/iuswrrest/api/core/bitstreams/0b73023a-bc00-4e10-8656-753292abf2e2/content",
+      "title": "Inscriptional Records of the Western Zhou",
+      "publisher": "Indiana University ScholarWorks",
+      "author": "Robert Eno (translator)",
+      "date_published": "2012",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-rawson",
+      "url": "https://link.springer.com/article/10.1007/s10963-021-09161-9",
+      "title": "Seeking Horses: Allies, Clients and Exchanges in the Zhou Period",
+      "publisher": "Journal of World Prehistory (Springer)",
+      "author": "Jessica Rawson, Limin Huan and William Taylor",
+      "date_published": "2021",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mine",
+      "url": "https://english.henan.gov.cn/2026/06-17/3366825.html",
+      "title": "Buried mine rewrites the past",
+      "publisher": "Henan Provincial Government (China Daily article)",
+      "author": null,
+      "date_published": "2026",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-live",
+      "url": "https://www.livescience.com/59513-ancient-china-human-sacrifice-revealed.html",
+      "title": "Ancient human sacrifice victims faced slavery before death",
+      "publisher": "Live Science",
+      "author": null,
+      "date_published": "2017",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-oregon",
+      "url": "https://darkwing.uoregon.edu/~inaasim/Early%20China/Hist%20387_3.htm",
+      "title": "Contemporaries of the Shang",
+      "publisher": "University of Oregon",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cgtn",
+      "url": "https://news.cgtn.com/news/3445544d356b7a6333566d54/index.html",
+      "title": "What does the inscription on Li's gui tell us?",
+      "publisher": "CGTN",
+      "author": null,
+      "date_published": "2018",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "when",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pop",
+      "url": "https://popular-archaeology.com/article/yin-the-lost-city-of-kings",
+      "title": "Yin, the Lost City of Kings",
+      "publisher": "Popular Archaeology",
+      "author": "James Kensington",
+      "date_published": "2024",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd-pan",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q217684.json",
+      "title": "Panlongcheng (Q217684)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd-ton",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q576097.json",
+      "title": "Tonglushan Mine Site (Q576097)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sanx",
+      "url": "https://whc.unesco.org/en/tentativelists/5816/",
+      "title": "Archaeological Sites of the Ancient Shu State",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-xian",
+      "url": "https://www.geonames.org/1790630/xi-an.html",
+      "title": "Xi'an",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-mn",
+      "url": "https://www.geonames.org/2029969/mongolia.html",
+      "title": "Mongolia",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-bj",
+      "url": "https://www.geonames.org/1816670/beijing.html",
+      "title": "Beijing",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    }
+  ]
 }
