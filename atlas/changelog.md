@@ -3115,3 +3115,7 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-26 · person-alan-turing · enriched · established · Death date (7 or 8 June 1954) and manner (suicide or accident) are disputed; the two-year war-shortening figure is a government claim.
 2026-12-26 · 1910-mexican-revolution · enriched · established · Least sure of the death figures (estimates differ widely) and the single-source Torreón count; beat pins for Zapata's and Carranza's deaths are approximate.
 2026-12-26 · 1911-xinhai-revolution · new · established · Death figures come from two foreign writers of the time (Keyte, Dingle); a modern scholarly count should check them.
+2026-12-30 · 1917-balfour-declaration · enriched · established · Contested topic. Much of the detail rests on a UN study prepared for Palestinian-rights work; its counts and its legal view should be checked against a second scholarly source.
+2026-12-30 · 1910-mexican-revolution · enriched · established · Least sure of the death figures (estimates differ widely) and the single-source Torreón count; beat pins for Zapata's and Carranza's deaths are approximate.
+2026-12-30 · 1911-xinhai-revolution · enriched · established · Death figures come from two foreign writers of the time (Keyte, Dingle); a modern scholarly count should check them.
+2026-12-30 · -7my-formation-of-the-sahara · enriched · contested · Least sure of the age: dune reading is challenged, and the 7-11 million year window is a model result. Nature pages were unavailable, so abstracts come from Europe PMC.
