@@ -1,33 +1,36 @@
 {
   "id": "-1200-the-celts",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "kind": "process",
   "title": "The Celts",
   "aliases": [
     {
       "name": "Celtic peoples",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     },
     {
       "name": "Gauls",
-      "lang": "en"
+      "language": "en",
+      "period": "Roman and modern use"
     },
     {
-      "name": "Hallstatt culture",
-      "lang": "en"
+      "name": "Galatians",
+      "language": "en",
+      "period": "from the third century BCE"
     },
     {
-      "name": "La Tène culture",
-      "lang": "en"
+      "name": "Keltoi",
+      "language": "grc",
+      "period": "from the late sixth century BCE"
     }
   ],
-  "summary": "The Celts were peoples of ancient Europe linked by related languages and styles of art. Archaeologists trace their culture to the Hallstatt culture, named after a site in Upper Austria and at its height in the 8th to 6th centuries BCE, and to the La Tène culture that followed about 450 BCE. Celtic groups sacked Rome in 390 BCE, raided Delphi in 279 BCE and settled in Asia Minor as the Galatians. Julius Caesar conquered Gaul in the 50s BCE. Celtic languages survive in Ireland, Scotland, Wales and Brittany.",
+  "summary": "“Celts” is a name Greek writers used for some western peoples, and that scholars now use for related languages and an Iron Age art style. These overlap but are not the same thing. Celtic languages are still spoken today.",
   "when": {
     "start": {
-      "year": -1199
+      "year": -1299
     },
     "end": {
       "year": -49
@@ -35,33 +38,42 @@
     "precision": "century",
     "uncertainty": {
       "start_minus_years": 100,
-      "start_plus_years": 400,
-      "end_minus_years": 50,
+      "start_plus_years": 700,
+      "end_minus_years": 0,
       "end_plus_years": 100,
-      "note": "Runs from the start of the Hallstatt culture to the end of La Tène. EBSCO begins a distinct Celtic culture only about 800 BCE; Celtic peoples and languages continue afterwards."
+      "note": "Starts with the Urnfield culture, where one account places Celtic origins; the name is recorded only from the late sixth century BCE. Ends with the close of La Tène around 50 BCE. Celtic languages continue."
     },
     "as_recorded": [
       {
         "calendar": "BCE",
-        "value": "famously sacked Rome in 390 BCE",
-        "source": "src-whe"
+        "value": "Urnfield Culture (Late Bronze Age; 1300-800/750 BCE)",
+        "source": "src-livius"
+      },
+      {
+        "calendar": "BCE",
+        "value": "first mentioned in Greek sources from the late sixth century BC",
+        "source": "src-gretzinger"
       }
     ],
-    "display": "c. 1200 – c. 50 BCE (languages survive)"
+    "display": "c. 1300 to 50 BCE (languages survive)"
   },
   "where": {
-    "lat": 47.562233,
-    "lon": 13.649262,
+    "lat": 47.56231,
+    "lon": 13.64912,
     "elevation_m": null,
     "modern_name": "Hallstatt, Upper Austria (site that names the culture; the Celts lived across much of Europe)",
-    "historical_name": "Hallstatt culture area",
+    "historical_name": "Hallstatt, a salt-mining community north of the Alps",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 5,
     "coordinate_sources": [
-      "src-hall"
-    ]
+      "src-gn-hallstatt",
+      "src-unesco"
+    ],
+    "historical_geography_source": "src-unesco",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "europe",
@@ -77,7 +89,7 @@
     "justification": "Shaped the languages, art and settlement of much of Europe before Rome, with living languages today (R3 D3 T3 L2)."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "This entry mentions mass killing and enslavement in Rome's conquest of Gaul.",
   "related": [
     {
       "id": "-1200-iron-age",
@@ -85,110 +97,371 @@
     },
     {
       "id": "-0052-battle-of-alesia",
-      "type": "related"
+      "type": "has_part"
     },
     {
       "id": "person-julius-caesar",
       "type": "related"
+    },
+    {
+      "id": "polity-roman-republic",
+      "type": "contemporary"
+    },
+    {
+      "id": "-0800-etruscan-civilization",
+      "type": "contemporary"
+    },
+    {
+      "id": "-3000-indo-european-migrations",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 56,
+    "duration_s": 170,
     "beats": [
       {
-        "span": "700 BCE",
-        "action": "region.fill { lat: 47.56, lon: 13.65, radius_km: 350, label: 'Hallstatt culture' }",
-        "caption": "The Hallstatt culture, named after a site in Austria, is at its height.",
-        "source": "src-whe",
+        "span": "1300 BCE",
+        "action": "region.fill { lat: 48.8, lon: 10, radius_km: 450, label: 'Urnfield lands', alt: 0.5 }",
+        "caption": "One account traces the Celts to the region of the Late Bronze Age Urnfield culture, from about 1300 BCE.",
+        "source": "src-livius",
         "consequence": false
+      },
+      {
+        "span": "800 BCE",
+        "action": "marker.pin { at: [47.56231, 13.64912], label: 'Hallstatt' }",
+        "caption": "At Hallstatt in the eighth century BCE, people mine salt underground and trade widely across Europe.",
+        "source": "src-unesco",
+        "consequence": false
+      },
+      {
+        "span": "600 BCE",
+        "action": "marker.pin { at: [46.01008, 8.96004], label: 'Lugano' }",
+        "caption": "Around Lugano, people write Lepontic, an early Celtic language, from about the sixth century BCE or slightly earlier.",
+        "source": "src-stifter",
+        "consequence": false
+      },
+      {
+        "span": "500 BCE",
+        "action": "marker.pin { at: [43.29695, 5.38107], label: 'Massilia' }",
+        "caption": "Greek writers speak of Celts, a name that apparently first means the people just north of Massilia.",
+        "source": "src-livius",
+        "consequence": false
+      },
+      {
+        "span": "500 BCE",
+        "action": "sites.show { at: [48.88629, 9.00036, 48.90525, 9.13502], labels: ['Hochdorf', 'Asperg'] }",
+        "caption": "DNA links two rich burials at Hochdorf and Asperg: probably a man and his sister's son.",
+        "source": "src-gretzinger",
+        "consequence": false
+      },
+      {
+        "span": "470 BCE",
+        "action": "marker.pin { at: [47.90624, 4.54231], label: 'Vix' }",
+        "caption": "At Vix, around 470 to 460 BCE, a woman is buried with jewellery and a huge Greek bronze vessel.",
+        "source": "src-vix",
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "450 BCE",
-        "action": "region.fill { lat: 47, lon: 7.05, radius_km: 500, label: 'La Tène culture' }",
-        "caption": "The La Tène culture follows, named after a site on Lake Neuchâtel in Switzerland.",
-        "source": "src-whe",
+        "action": "marker.pin { at: [47.00697, 7.02042], label: 'La Tène' }",
+        "caption": "The later Iron Age culture, La Tène, is named after this site on Lake Neuchâtel.",
+        "source": "src-swissinfo",
         "consequence": false
       },
       {
-        "span": "390 BCE",
-        "action": "flow.arcs { from: [47, 7.05], to: [41.89193, 12.51133], labels: ['Rome sacked'] }",
-        "caption": "Brennus, chief of the Gallic Senones, sacks Rome.",
-        "source": "src-whe",
-        "consequence": false
+        "span": "387 BCE",
+        "action": "pulse { lat: 41.89193, lon: 12.51133, radius_km: 60, label: 'Rome sacked' }",
+        "caption": "A group of Senones, who have moved into Italy, defeats a Roman army and sacks Rome.",
+        "source": "src-livius",
+        "consequence": true
       },
       {
         "span": "279 BCE",
-        "action": "route.draw { points: [44.8, 20.5, 38.4811, 22.5029, 39.92, 32.85], labels: ['', Delphi, Galatia] }",
-        "caption": "Other Celts raid Delphi and move on into Asia Minor.",
-        "source": "src-ebsco",
+        "action": "route.draw { points: [42.15387, 24.75001, 40.76169, 22.52637, 38.47942, 22.49357], labels: ['Thrace', 'Macedonia', 'Delphi'] }",
+        "caption": "Celtic warriors invade Thrace and Macedonia and reach Delphi in Greece.",
+        "source": "src-livius",
         "consequence": false
       },
       {
-        "span": "270 BCE",
-        "action": "polity.show { names: [Galatia], as_of: -270 }",
-        "caption": "There they set up a small state and become known as Galatians.",
-        "source": "src-ebsco",
+        "span": "275 BCE",
+        "action": "marker.pin { at: [39.91987, 32.85427], label: 'Ancyra' }",
+        "caption": "In central Anatolia, King Antiochus defeats the Galatians in 275 BCE. Their main settlement is Ancyra.",
+        "source": "src-livius",
+        "consequence": true
+      },
+      {
+        "span": "241 BCE",
+        "action": "marker.pin { at: [39.13212, 27.18412], label: 'Pergamon' }",
+        "caption": "Attalus of Pergamon defeats the Galatians. Artworks such as the Dying Gaul commemorate the victory.",
+        "source": "src-livius",
+        "consequence": true,
+        "media": 1
+      },
+      {
+        "span": "100 BCE",
+        "action": "marker.pin { at: [50.77788, -2.19762], label: 'Winterborne Kingston' }",
+        "caption": "In southern Britain, from about 100 BCE, one Durotrigian community traces kinship through mothers; husbands move in.",
+        "source": "src-cassidy",
         "consequence": false
       },
       {
         "span": "52 BCE",
-        "action": "marker.pin { at: [47.5367, 4.49], label: Alesia }",
-        "caption": "Julius Caesar defeats Vercingetorix at Alesia, and Gaul falls to Rome.",
-        "source": "src-ebsco",
-        "consequence": false
+        "action": "marker.pin { at: [47.53785, 4.48595], label: 'Alesia' }",
+        "caption": "Julius Caesar besieges Vercingetorix at Alesia. The Gallic relief attack fails, and Gaul passes under Roman rule.",
+        "source": "src-alesia",
+        "consequence": true
       },
       {
-        "span": "0100",
-        "action": "sites.show { points: [53.3, -8, 57, -4.5, 52.3, -3.8, 48.2, -3], labels: [Ireland, Scotland, Wales, Brittany] }",
-        "caption": "Celtic speech holds on along the western edge of Europe, where it is still spoken.",
-        "source": "src-ebsco",
+        "span": "2021",
+        "action": "marker.pin { at: [53.14126, -4.27016], label: 'Caernarfon, Gwynedd' }",
+        "caption": "Welsh lives on. In the 2021 census, 64.4% of people in Gwynedd say they can speak it.",
+        "source": "src-wales",
         "consequence": true
       }
     ]
   },
   "sources": [
     {
-      "id": "src-whe",
-      "url": "https://www.worldhistory.org/celt/",
-      "title": "Ancient Celts",
-      "publisher": "World History Encyclopedia",
-      "author": "Mark Cartwright",
-      "date_published": "2021-04-01",
-      "accessed": "2026-12-24",
-      "class": "reference",
-      "opened": true,
-      "supports": [
-        "summary",
-        "when",
-        "animation"
-      ]
-    },
-    {
-      "id": "src-ebsco",
-      "url": "https://www.ebsco.com/research-starters/diplomacy-and-international-relations/celts",
+      "id": "src-livius",
+      "url": "https://www.livius.org/articles/people/celts/",
       "title": "Celts",
-      "publisher": "EBSCO Research Starters",
-      "author": "Joseph P. Byrne",
-      "date_published": "2022",
-      "accessed": "2026-12-24",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": "2018",
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
+        "what",
+        "how",
         "when",
+        "perspectives",
         "animation"
       ]
     },
     {
-      "id": "src-hall",
-      "url": "https://www.latlong.net/place/hallstatt-austria-275.html",
-      "title": "Hallstatt, Austria",
-      "publisher": "LatLong.net",
-      "author": "LatLong.net",
+      "id": "src-gretzinger",
+      "url": "https://www.nature.com/articles/s41562-024-01888-7",
+      "title": "Evidence for dynastic succession among early Celtic elites in Central Europe",
+      "publisher": "Nature Human Behaviour",
+      "author": "Joscha Gretzinger et al.",
+      "date_published": "2024",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "when",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco",
+      "url": "https://whc.unesco.org/en/list/806/",
+      "title": "Hallstatt-Dachstein / Salzkammergut Cultural Landscape",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": "UNESCO",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-stifter",
+      "url": "https://mural.maynoothuniversity.ie/id/eprint/14948/1/DS-Cisalpine-Celtic-2020.pdf",
+      "title": "Cisalpine Celtic",
+      "publisher": "Maynooth University",
+      "author": "David Stifter",
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-swissinfo",
+      "url": "https://www.swissinfo.ch/eng/culture/unearthing-la-t%C3%A8ne-s-celtic-mysteries/5776464",
+      "title": "Unearthing La Tène's Celtic mysteries",
+      "publisher": "SWI swissinfo.ch",
+      "author": "Simon Bradley",
+      "date_published": "2007",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-vix",
+      "url": "https://musee-vix.fr/en/visite-collection/7",
+      "title": "The discovery of the Vix Treasure",
+      "publisher": "Musée du Pays Châtillonnais",
+      "author": "Musée du Pays Châtillonnais",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "who",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-caesar",
+      "url": "https://classics.mit.edu/Caesar/gallic.1.1.html",
+      "title": "The Gallic Wars, Book 1",
+      "publisher": "MIT Internet Classics Archive",
+      "author": "Julius Caesar, translated by W. A. McDevitte and W. S. Bohn",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-diodorus",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/5B*.html",
+      "title": "Library of History, Book 5",
+      "publisher": "LacusCurtius, University of Chicago",
+      "author": "Diodorus Siculus, translated by C. H. Oldfather",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how"
+      ]
+    },
+    {
+      "id": "src-bmcr",
+      "url": "https://bmcr.brynmawr.edu/2011/2011.09.57/",
+      "title": "Review of Celtic from the West",
+      "publisher": "Bryn Mawr Classical Review",
+      "author": "Bryn Mawr Classical Review",
+      "date_published": "2011",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "perspectives",
+        "what"
+      ]
+    },
+    {
+      "id": "src-patterson",
+      "url": "https://www.nature.com/articles/s41586-021-04287-4",
+      "title": "Large-scale migration into Britain during the Middle to Late Bronze Age",
+      "publisher": "Nature",
+      "author": "Nick Patterson et al.",
+      "date_published": "2021",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "perspectives",
+        "what"
+      ]
+    },
+    {
+      "id": "src-cassidy",
+      "url": "https://www.nature.com/articles/s41586-024-08409-6",
+      "title": "Continental influx and pervasive matrilocality in Iron Age Britain",
+      "publisher": "Nature",
+      "author": "Lara M. Cassidy et al.",
+      "date_published": "2025",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-alesia",
+      "url": "https://www.livius.org/articles/battle/alesia-52-bce/",
+      "title": "Alesia (52 BCE)",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": "2015",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-plutarch",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Caesar*.html",
+      "title": "The Life of Julius Caesar",
+      "publisher": "LacusCurtius, University of Chicago",
+      "author": "Plutarch, translated by Bernadotte Perrin",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-wales",
+      "url": "https://www.gov.wales/welsh-language-wales-census-2021-html",
+      "title": "Welsh language in Wales (Census 2021)",
+      "publisher": "Welsh Government",
+      "author": "Welsh Government",
+      "date_published": "2022",
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cso",
+      "url": "https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/educationandirishlanguage/",
+      "title": "Census of Population 2022: Education and Irish Language",
+      "publisher": "Central Statistics Office Ireland",
+      "author": "CSO",
+      "date_published": "2023-05-30",
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-gn-hallstatt",
+      "url": "https://www.geonames.org/2776943/hallstatt.html",
+      "title": "Hallstatt",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -197,30 +470,366 @@
       ]
     },
     {
-      "id": "src-delphi",
-      "url": "https://mapcarta.com/Delphi",
+      "id": "src-gn-0",
+      "url": "https://www.geonames.org/2659836/lugano.html",
+      "title": "Lugano",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-1",
+      "url": "https://www.geonames.org/2995469/marseille.html",
+      "title": "Marseille",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-2",
+      "url": "https://www.geonames.org/2903288/hochdorf.html",
+      "title": "Hochdorf",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-3",
+      "url": "https://www.geonames.org/2955068/asperg.html",
+      "title": "Asperg",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-4",
+      "url": "https://www.geonames.org/2967800/vix.html",
+      "title": "Vix",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-5",
+      "url": "https://www.geonames.org/2660011/la-tene.html",
+      "title": "La Tène",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-6",
+      "url": "https://www.geonames.org/3169070/rome.html",
+      "title": "Rome",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-7",
+      "url": "https://www.geonames.org/728193/plovdiv.html",
+      "title": "Plovdiv (Thrace)",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-8",
+      "url": "https://www.geonames.org/734726/pella.html",
+      "title": "Pella (Macedonia)",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-9",
+      "url": "https://www.geonames.org/263219/delphi.html",
       "title": "Delphi",
-      "publisher": "Mapcarta",
-      "author": "Mapcarta",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-10",
+      "url": "https://www.geonames.org/323786/ankara.html",
+      "title": "Ankara",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-11",
+      "url": "https://www.geonames.org/9587350/pergamon.html",
+      "title": "Pergamon",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-12",
+      "url": "https://www.geonames.org/2633801/winterborne-kingston.html",
+      "title": "Winterborne Kingston",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-13",
+      "url": "https://www.geonames.org/3038193/alise-sainte-reine.html",
+      "title": "Alise-Sainte-Reine",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-14",
+      "url": "https://www.geonames.org/2654092/caernarfon.html",
+      "title": "Caernarfon",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
         "animation"
       ]
     }
   ],
-  "reviewer_note": "Least sure of who should be called Celtic: scholars disagree over how far language, art and identity overlapped. The culture areas are rough circles, and the raiders’ starting points and route to Delphi are schematic.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Who counts as Celtic, and where Celtic began, are disputed. The Urnfield circle and the route to Delphi are schematic; the ancient casualty figures cannot be checked.",
+  "author": "historian-agent:claude-sonnet-5-6",
+  "updated": "2026-12-30",
   "published_at": "2026-12-24T06:20:29.462Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "From about 800 BCE, rich communities north of the Alps traded widely and buried some people with great treasure. Greek writers spoke of Celts. Warriors from this world later sacked Rome and reached Turkey. Rome conquered Gaul, but Celtic languages survive.",
+  "what": "The word \"Celts\" can mean three different things. Greek writers used it for people in the west, first apparently for those just north of Massilia, today's Marseille. Archaeologists often use it for the La Tène culture. A \"culture\" here means a shared set of objects and styles that are dug up, not a nation. Language experts use it for a family of related languages.\n\nNorth of the Alps, two such cultures stand out: Hallstatt, from about 800 to 450 BCE, and La Tène, from about 450 BCE until Roman times. Hallstatt is a salt-mining town in Austria. La Tène is a spot on Lake Neuchâtel in Switzerland.\n\nSome groups moved. Gauls, as the Romans called many of them, settled in northern Italy and sacked Rome. Others reached Delphi in Greece, and some settled in central Turkey as the Galatians.\n\nRome fought back over centuries. In the 50s BCE Julius Caesar conquered Gaul, today's France and nearby lands. His war brought mass killing and enslavement.\n\nExperts disagree about where all this began. Some look to the lands north of the Alps, some to several centres at once, and some to the Atlantic coast. Ancient writers did not call the people of Britain Celts, although the languages there belonged to the Celtic family.",
+  "how": "Metals and salt helped make some communities rich. North of the Alps there were iron, copper, tin and salt, and the people who worked the mines traded their goods for textiles, food, furs and slaves. Another view stresses that the Hallstatt leaders were middlemen between Greek and Italian buyers in the south and suppliers in the north.\n\nThe richest dead lay under large mounds with wagons, gold and drinking sets, some from Greek and Italian lands. People could be traded too: the Greek writer Diodorus says Italian merchants got an enslaved person for one jar of wine from Gauls. DNA from southern Germany links two of the richest men, probably an uncle and his sister's son.\n\nIn the fifth century BCE groups began to move, and bands of warriors also fought for pay. Not everyone who became \"Celtic\" had migrated: some communities seem to have taken up Celtic ways themselves.\n\nRome then took the Celtic lands piece by piece: the Po plain, southern France, the rest of Gaul, and under Augustus the lands north of the Alps, finishing by 9 BCE.",
+  "why_it_matters": "Celtic-speaking peoples once linked a very wide region, from Spain and the British Isles to Turkey. Much of that speech gave way, but not all. In the 2021 census about 538,300 people in Wales said they could speak Welsh. In Ireland's 2022 census about 1.87 million said they could speak Irish, though one in four of them never used it.\n\nThe story also shows how careful we must be with old names. Most of what Greek and Roman authors wrote came from outsiders with their own prejudices. Digs and ancient DNA add other views. In parts of Britain, for example, families were built around mothers, and husbands often moved in.\n\nWhat if Rome had not conquered Gaul? Gaulish towns were already growing into early states with coins and officials. They might have gone on developing in their own way. Nobody can know which languages would be spoken in France today.",
+  "who": [
+    {
+      "name": "Celtic-speaking peoples",
+      "role": "spread across much of Europe and into Turkey",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "The woman buried at Vix",
+      "role": "laid on a wagon box with rich goods",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Galatians",
+      "role": "warriors who settled in central Turkey",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Vercingetorix",
+      "role": "led the united Gallic revolt of 52 BCE",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Julius Caesar",
+      "role": "Roman general who conquered Gaul",
+      "type": "person",
+      "record_id": "person-julius-caesar"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The Alpine and central European view",
+      "account": "The Celts took shape in the lands of the Urnfield and Hallstatt cultures, and La Tène grew from them.",
+      "sources": [
+        "src-livius"
+      ]
+    },
+    {
+      "holder": "Barry Cunliffe and John Koch, 'Celtic from the West'",
+      "account": "Celtic languages emerged along the Atlantic coast in the Bronze Age. A reviewer found this unproven.",
+      "sources": [
+        "src-bmcr"
+      ]
+    },
+    {
+      "holder": "Newer many-centre models",
+      "account": "Celtic culture arose in several places across a wide area between the Atlantic coast and southwestern Germany.",
+      "sources": [
+        "src-gretzinger"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "gauls_killed",
+      "label": "Killed in Caesar's Gallic War, as Plutarch tells it",
+      "low": 1000000,
+      "high": 1000000,
+      "unit": "people",
+      "estimate": true,
+      "source": "src-plutarch",
+      "note": "An ancient writer's round figure, it cannot be checked."
+    },
+    {
+      "field": "gauls_enslaved",
+      "label": "Captured or sold as slaves, ancient figure",
+      "low": 1000000,
+      "high": 1000000,
+      "unit": "people",
+      "estimate": true,
+      "source": "src-alesia",
+      "note": "Livius repeats that about a million were sold as slaves; Plutarch says as many were taken prisoner. Not verifiable."
+    },
+    {
+      "field": "siege_works",
+      "label": "Length of Roman fortifications around Alesia",
+      "low": 15,
+      "high": 15,
+      "unit": "km",
+      "estimate": true,
+      "source": "src-alesia",
+      "note": "The inner ring around the town."
+    },
+    {
+      "field": "welsh_speakers",
+      "label": "People in Wales able to speak Welsh",
+      "low": 538300,
+      "high": 538300,
+      "unit": "people",
+      "estimate": true,
+      "source": "src-wales",
+      "note": "Aged three or over, self-reported, 17.8% of residents.",
+      "as_of": "2021"
+    },
+    {
+      "field": "irish_speakers",
+      "label": "People in Ireland who said they could speak Irish",
+      "low": 1873997,
+      "high": 1873997,
+      "unit": "people",
+      "estimate": false,
+      "source": "src-cso",
+      "note": "Self-reported; one in four of them never spoke it.",
+      "as_of": "2022"
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Vix krater, a huge bronze wine vessel from a woman's grave",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Vix_krater.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vix_krater.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "WikiRigaou, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The Dying Gaul, a Roman marble copy of a Greek work",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Dying_gaul.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dying_gaul.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "credit": "antmoose, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "layers": []
 }
