@@ -1,12 +1,11 @@
 {
   "id": "-13ka-megafaunal-extinction-in-the-americas",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "kind": "event",
   "title": "Late Pleistocene megafaunal extinction in the Americas",
-  "summary": "During the terminal Pleistocene, more than thirty-five genera of large mammals vanished from North America and over fifty from South America, including mammoths, mastodons, ground sloths, saber-toothed cats, and dire wolves. High-precision dating demonstrates a concentrated extinction window between roughly 13,800 and 11,400 calibrated years ago, culminating around 12,900 years ago. This catastrophic biotic turnover permanently transformed Western Hemisphere ecosystems and was driven by interacting pressures from abrupt climate warming, fire-driven vegetation shifts, and human hunting.",
+  "summary": "Near the end of the Ice Age, mammoths, giant ground sloths, saber-toothed cats and many other large mammals vanished from the Americas. People, a fast-changing climate and fire are all suspects, and experts still disagree.",
   "when": {
     "start": {
       "year": -11850
@@ -15,33 +14,39 @@
       "year": -9450
     },
     "precision": "millennium",
+    "uncertainty": {
+      "start_minus_years": 1000,
+      "start_plus_years": 0,
+      "end_minus_years": 0,
+      "end_plus_years": 7000,
+      "note": "The main mainland window is about 13,800 to 11,400 years ago. One lake record shows decline starting by up to 14,800 years ago; some island populations lasted until the mid-Holocene."
+    },
     "as_recorded": [
       {
-        "calendar": "Radiocarbon, calibrated years BP (approximate calendar years)",
-        "value": "synchronous event that took place 12,000–10,000 radiocarbon years B.P. (≈13,800–11,400 calendar years B.P.)",
+        "calendar": "Radiocarbon years BP, with calendar equivalent",
+        "value": "12,000–10,000 radiocarbon years B.P. (≈13,800–11,400 calendar years B.P.)",
         "source": "src-faith-surovell-2009"
-      },
-      {
-        "calendar": "Thousands of years ago (ka)",
-        "value": "abrupt disappearance of Ice Age megafauna",
-        "source": "src-nhm-la-brea"
       }
     ],
-    "display": "c. 13,800–11,400 cal BP (12,000–10,000 14C yr BP; peak collapse c. 12.9 ka)"
+    "display": "mainly about 13,800 to 11,400 years ago"
   },
   "where": {
-    "lat": 34.0522,
-    "lon": -118.2437,
-    "elevation_m": 50,
-    "modern_name": "Rancho La Brea (La Brea Tar Pits), Los Angeles, California, United States (reference asphalt deposit and type locality for Late Pleistocene mammalian extirpation)",
-    "historical_name": "Rancho La Brea asphalt seeps and coastal coastal sage scrub plain, southern California, North America",
+    "lat": 34.0631,
+    "lon": -118.3558,
+    "elevation_m": 60,
+    "modern_name": "La Brea Tar Pits, Los Angeles, California, United States (a key fossil site for a loss that spanned both continents)",
+    "historical_name": "Rancho La Brea asphalt seeps, southern California",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 3000,
     "coordinate_sources": [
-      "src-geonames"
-    ]
+      "src-geonames",
+      "src-wikidata"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-tarpits"
   },
   "regions": [
     "northern_america",
@@ -56,7 +61,7 @@
     "score": 4,
     "justification": "The Late Pleistocene extinction eliminated the Western Hemisphere's megafauna, restructuring terrestrial trophic networks, plant communities, and human subsistence patterns across the Americas."
   },
-  "confidence": "established",
+  "confidence": "contested",
   "audience_note": null,
   "related": [
     {
@@ -68,7 +73,15 @@
       "type": "contemporary"
     },
     {
+      "id": "-10950-younger-dryas",
+      "type": "contemporary"
+    },
+    {
       "id": "-26ka-last-glacial-maximum",
+      "type": "related"
+    },
+    {
+      "id": "-23ka-white-sands-human-footprints",
       "type": "related"
     },
     {
@@ -76,7 +89,15 @@
       "type": "contemporary"
     },
     {
-      "id": "-23ka-white-sands-human-footprints",
+      "id": "-45ka-australian-megafauna-extinction",
+      "type": "related"
+    },
+    {
+      "id": "-50000-late-quaternary-megafauna-extinction",
+      "type": "part_of"
+    },
+    {
+      "id": "-4000-wrangel-island-mammoths",
       "type": "related"
     }
   ],
@@ -84,55 +105,319 @@
     {
       "id": "src-faith-surovell-2009",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2791611/",
-      "title": "Synchronous extinction of North America's Pleistocene mammals (PNAS 106:20641–20645)",
-      "publisher": "Proceedings of the National Academy of Sciences of the USA (via PubMed Central)",
-      "author": "J. Tyler Faith, Todd A. Surovell",
-      "date_published": "2009-12-08",
-      "accessed": "2026-10-22",
-      "class": "scholarly",
+      "title": "Synchronous extinction of North America's Pleistocene mammals",
+      "publisher": "PNAS, via PubMed Central",
+      "author": "J. Tyler Faith and Todd A. Surovell",
+      "date_published": "2009",
+      "accessed": "2026-12-30",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary"
-      ]
+        "what",
+        "numbers"
+      ],
+      "class": "scholarly"
     },
     {
       "id": "src-nhm-la-brea",
       "url": "https://nhm.org/press/new-study-scientists-la-brea-tar-pits-finds-extinction-ice-age-mammals-southern-california",
-      "title": "New Study by Scientists at La Brea Tar Pits Finds Extinction of Ice Age Mammals in Southern California Linked to Climate Change, Humans, and Fire",
-      "publisher": "Natural History Museum of Los Angeles County",
-      "author": "Natural History Museum of Los Angeles County",
-      "date_published": "2023-08-17",
-      "accessed": "2026-10-22",
-      "class": "museum",
+      "title": "New study by scientists at La Brea Tar Pits on the extinction of Ice Age mammals",
+      "publisher": "Natural History Museums of Los Angeles County",
+      "author": null,
+      "date_published": "2023",
+      "accessed": "2026-12-30",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "where.historical_name",
-        "summary"
-      ]
+        "what",
+        "how",
+        "perspectives",
+        "animation",
+        "where"
+      ],
+      "class": "museum"
     },
     {
-      "id": "src-geonames",
-      "url": "https://www.geonames.org/5368361",
-      "title": "GeoNames gazetteer entry for Los Angeles, United States (5368361)",
-      "publisher": "GeoNames",
-      "author": "GeoNames",
-      "date_published": "2024",
-      "accessed": "2026-10-22",
-      "class": "dataset",
+      "id": "src-tarpits",
+      "url": "https://tarpits.org/research-collections/tar-pits-collections",
+      "title": "Tar Pits Collections",
+      "publisher": "La Brea Tar Pits",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "opened": true,
       "supports": [
         "where",
-        "where.coordinate_sources"
-      ]
+        "animation",
+        "why_it_matters"
+      ],
+      "class": "museum"
+    },
+    {
+      "id": "src-geonames",
+      "url": "https://www.geonames.org/search.html?q=La+Brea+Tar+Pits&country=US",
+      "title": "GeoNames search: La Brea Tar Pits",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "where"
+      ],
+      "class": "dataset"
+    },
+    {
+      "id": "src-wikidata",
+      "url": "https://www.wikidata.org/wiki/Q1147168",
+      "title": "La Brea Tar Pits (Q1147168)",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "where"
+      ],
+      "class": "dataset"
+    },
+    {
+      "id": "src-meltzer",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7682371/",
+      "title": "Overkill, glacial history, and the extinction of North America's Ice Age megafauna",
+      "publisher": "PNAS, via PubMed Central",
+      "author": "David J. Meltzer",
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives",
+        "numbers"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-prates",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8041891/",
+      "title": "Late Pleistocene South American megafaunal extinctions associated with rise of Fishtail points and human population",
+      "publisher": "Nature Communications, via PubMed Central",
+      "author": "Luciano Prates and S. Ivan Perez",
+      "date_published": "2021",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives",
+        "numbers",
+        "animation"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-stewart",
+      "url": "https://www.nature.com/articles/s41467-021-21201-8",
+      "title": "Climate change, not human population growth, correlates with Late Quaternary megafauna declines in North America",
+      "publisher": "Nature Communications",
+      "author": "Mathew Stewart and colleagues",
+      "date_published": "2021",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-gill",
+      "url": "https://news.wisc.edu/after-mastodons-and-mammoths-a-transformed-landscape/",
+      "title": "After mastodons and mammoths, a transformed landscape",
+      "publisher": "University of Wisconsin-Madison News",
+      "author": "Terry Devitt",
+      "date_published": "2009",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation"
+      ],
+      "class": "other"
+    },
+    {
+      "id": "src-fin",
+      "url": "https://www.sciencedaily.com/releases/2014/07/140714152431.htm",
+      "title": "Bones of elephant ancestor unearthed: meet the gomphothere",
+      "publisher": "ScienceDaily (University of Arizona release)",
+      "author": null,
+      "date_published": "2014",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ],
+      "class": "journalism"
+    },
+    {
+      "id": "src-waters",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4394292/",
+      "title": "Late Pleistocene horse and camel hunting at the southern margin of the ice-free corridor",
+      "publisher": "PNAS, via PubMed Central",
+      "author": "Michael R. Waters and colleagues",
+      "date_published": "2015",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers",
+        "animation"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-uaf",
+      "url": "https://uaf.edu/news/study-reveals-mammoth-as-key-food-source-for-ancient-americans.php",
+      "title": "Study reveals mammoth as key food source for ancient Americans",
+      "publisher": "University of Alaska Fairbanks",
+      "author": null,
+      "date_published": "2024",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ],
+      "class": "other"
+    },
+    {
+      "id": "src-anzick",
+      "url": "https://www.nature.com/articles/nature13025",
+      "title": "The genome of a Late Pleistocene human from a Clovis burial site in western Montana",
+      "publisher": "Nature",
+      "author": "Morten Rasmussen and colleagues",
+      "date_published": "2014",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "who"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-fire",
+      "url": "https://www.whoi.edu/cms/files/firestone07pnas_279008.pdf",
+      "title": "Evidence for an extraterrestrial impact 12,900 years ago (PNAS paper)",
+      "publisher": "PNAS, copy hosted by Woods Hole Oceanographic Institution",
+      "author": "R. B. Firestone and colleagues",
+      "date_published": "2007",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "animation"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-conicet",
+      "url": "https://www.conicet.gov.ar/new-evidence-on-the-extinction-of-giant-mammals-in-america/",
+      "title": "New evidence on the extinction of giant mammals in America",
+      "publisher": "CONICET (Argentina)",
+      "author": null,
+      "date_published": "2019",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ],
+      "class": "government"
+    },
+    {
+      "id": "src-white",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5916513/",
+      "title": "Footprints preserve terminal Pleistocene hunt? Human-sloth interactions in North America",
+      "publisher": "Science Advances, via PubMed Central",
+      "author": "David Bustos and colleagues",
+      "date_published": "2018",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-steadman",
+      "url": "https://archive.news.ufl.edu/articles/2005/08/study-shows-big-game-hunters-not-climate-change-killed-off-sloths.html",
+      "title": "Study shows big game hunters, not climate change, killed off sloths",
+      "publisher": "University of Florida News",
+      "author": null,
+      "date_published": "2005",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ],
+      "class": "other"
+    },
+    {
+      "id": "src-graham",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4995940/",
+      "title": "Timing and causes of mid-Holocene mammoth extinction on St. Paul Island, Alaska",
+      "publisher": "PNAS, via PubMed Central",
+      "author": "Russell W. Graham and colleagues",
+      "date_published": "2016",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ],
+      "class": "scholarly"
+    },
+    {
+      "id": "src-doughty",
+      "url": "https://www.sciencedaily.com/releases/2013/08/130813222701.htm",
+      "title": "Extinctions of large animals sever the Earth's nutrient arteries",
+      "publisher": "ScienceDaily (University of Oxford release)",
+      "author": null,
+      "date_published": "2013",
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ],
+      "class": "journalism"
+    },
+    {
+      "id": "src-deloria",
+      "url": "https://www.iaa.uni-rostock.de/forschung/laufende-forschungsprojekte/american-antiquities-prof-mackenthun/project/agents/vine-deloria-1",
+      "title": "Vine Deloria",
+      "publisher": "University of Rostock, American Antiquities project",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ],
+      "class": "other"
     }
   ],
-  "reviewer_note": "Least sure of the relative weights of human hunting versus climate-driven fire regimes in causing the synchrony across North and South America.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the causes, the true timing of 19 North American genera, the approximate coordinates of El Fin del Mundo, Campo Laborde and Anzick, and the Deloria summary (a university project page).",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "published_at": "2026-10-22T07:35:30.353Z",
   "changelog": [
     {
@@ -144,35 +429,259 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 3,
+      "change": "enriched"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 24,
+    "duration_s": 168,
     "beats": [
       {
-        "span": "12000 BCE",
-        "action": "marker.pin { at: [34.0522, -118.2437], label: 'La Brea Tar Pits' }",
-        "caption": "Mammoths, ground sloths, sabre-toothed cats and dire wolves live in the Americas. Many sink into the tar at La Brea.",
+        "span": "13000 BCE",
+        "action": "marker.pin { at: [34.0631, -118.3558], label: 'La Brea' }",
+        "caption": "At La Brea, saber-toothed cats, dire wolves, giant sloths and mammoths roam, and some are trapped in asphalt seeps.",
         "source": "src-nhm-la-brea",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "12800 BCE",
+        "action": "pulse { lat: 41.623, lon: -85.212, radius_km: 60, label: 'Dung spores fade' }",
+        "caption": "At Appleman Lake, Indiana, spores from dung fungus grow scarce. The big plant eaters are declining.",
+        "source": "src-gill",
+        "consequence": true
+      },
+      {
+        "span": "11440 BCE",
+        "action": "marker.pin { at: [29.7, -111.6], label: 'Gomphothere hunt' }",
+        "caption": "At El Fin del Mundo in Sonora, Clovis people likely hunt and eat gomphotheres, relatives of elephants.",
+        "source": "src-fin",
+        "consequence": false
+      },
+      {
+        "span": "11350 BCE",
+        "action": "sites.show { at: [49.31, -113.23], labels: ['Horse and camel'] }",
+        "caption": "At Wallys Beach in Canada, hunters attack and butcher seven horses and one camel near a river crossing.",
+        "source": "src-waters",
+        "consequence": false
+      },
+      {
+        "span": "11050 BCE",
+        "action": "marker.pin { at: [45.99, -110.66], label: 'Mammoth diet' }",
+        "caption": "In Montana a Clovis child is buried. Its bones later show that its mother ate mostly mammoth and other large animals.",
+        "source": "src-uaf",
         "consequence": false
       },
       {
         "span": "10950 BCE",
-        "action": "numbers.counter { value: 35, prefix: more than, unit: genera lost in North America, lat: 42, lon: -100, alt: 1.3 }",
-        "caption": "The losses peak around 12,900 years ago, within a fairly short time.",
-        "source": "src-faith-surovell-2009",
+        "action": "pulse { lat: 33.668, lon: -117.34, radius_km: 120, label: 'Drought and fire' }",
+        "caption": "Near Lake Elsinore, warming, drought and huge fires, possibly started by people, remake the land. La Brea loses its giants.",
+        "source": "src-nhm-la-brea",
+        "consequence": true
+      },
+      {
+        "span": "10950 BCE",
+        "action": "marker.pin { at: [31.5705, -110.1793], label: 'Black layer' }",
+        "caption": "At Murray Springs, Arizona, mammoth bones lie just beneath a dark black layer of soil.",
+        "source": "src-fire",
         "consequence": false
       },
       {
-        "span": "9450 BCE",
-        "action": "numbers.counter { value: 50, prefix: more than, unit: genera lost in South America, lat: -20, lon: -60, alt: 1.3 }",
-        "caption": "Rapid warming, fires that changed the plants, and human hunters probably worked together.",
-        "source": "src-nhm-la-brea",
+        "span": "10650 BCE",
+        "action": "marker.pin { at: [-36.9, -60.32], label: 'Sloth butchered' }",
+        "caption": "Near Olavarria in Argentina, hunters kill and butcher a giant ground sloth with stone tools.",
+        "source": "src-conicet",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "9650 BCE",
+        "action": "sites.show { at: [-36, -62, -50, -70, -15, -72], labels: ['Pampas', 'Patagonia', 'Andes'], alt: 0.9 }",
+        "caption": "In the Pampas, Patagonia and the Andes, the big animals dwindle as hunters spread their Fishtail spear points.",
+        "source": "src-prates",
         "consequence": true
+      },
+      {
+        "span": "9450 BCE",
+        "action": "chart.bars { labels: [North America, South America], values: [37, 40], unit: genera, lat: 10, lon: -85, alt: 1.3 }",
+        "caption": "By now North America has lost 37 genera of large mammals, and South America more than 40.",
+        "source": "src-prates",
+        "consequence": true
+      },
+      {
+        "span": "3650 BCE",
+        "action": "marker.pin { at: [57.18, -170.29], label: 'Last island mammoths' }",
+        "caption": "On St. Paul Island, Alaska, the last mammoths die as rising seas and drier weather leave little fresh water.",
+        "source": "src-graham",
+        "consequence": true
+      },
+      {
+        "span": "2450 BCE",
+        "action": "sites.show { at: [21.8, -79.0, 19.0, -71.0], labels: ['Cuba', 'Hispaniola'] }",
+        "caption": "Ground sloths last on West Indian islands such as Cuba and Hispaniola until about 4,400 years ago, when people arrive.",
+        "source": "src-steadman",
+        "consequence": false
+      },
+      {
+        "span": "2013",
+        "action": "region.fill { lat: -4, lon: -63, radius_km: 900, label: 'Poorer soils' }",
+        "caption": "A model suggests the lost animals still matter: across the Amazon, the spread of phosphorus dropped by 98 percent.",
+        "source": "src-doughty",
+        "consequence": true
+      },
+      {
+        "span": "2026",
+        "action": "marker.pin { at: [34.0631, -118.3558], label: 'Fossils today' }",
+        "caption": "La Brea still preserves these animals. At the last census, in 1992, its collection exceeded 3.5 million specimens.",
+        "source": "src-tarpits",
+        "consequence": false
       }
-    ],
-    "generated": "template from summary (atlas/tools/animate.mjs)"
-  }
+    ]
+  },
+  "card": "North America lost about 35 genera (groups of related species) of mostly large mammals at the end of the Ice Age. South America lost more than 40. Hunters had arrived, the climate was changing fast and fires spread. Experts still argue over which mattered most.",
+  "what": "Near the end of the Ice Age the Americas held mammoths, mastodons (elephant relatives), giant ground sloths, horses, camels and saber-toothed cats. Then they disappeared. North America lost about 35 to 38 genera of mostly large mammals. A genus is a group of closely related species. South America lost more than 40 genera of large animals.\n\nThe timing is still being worked out. In North America, 16 genera can be shown to have lasted until between about 13,800 and 11,400 years ago. The other 19 may have gone then too, or earlier. At Appleman Lake in Indiana, spores of a fungus that grows from dung show big animals declining between 14,800 and 13,700 years ago.\n\nPeople were there to see it. At sites in North and South America, hunters killed or butchered horses, camels and a giant ground sloth, and likely hunted gomphotheres (another elephant relative). In New Mexico, fossil footprints show people following, and perhaps hunting, a sloth. The people of the Clovis culture, known for their distinctive stone points, lived in this period. The genome of a Clovis child found in Montana shows that many Native Americans today descend from its people.\n\nThe losses did not all happen at once. Woolly mammoths lived on St. Paul Island, off Alaska, until about 5,600 years ago. Sloths survived on Caribbean islands until about 4,400 years ago, around when people arrived.\n\nExperts disagree about the cause. Some blame hunting, some the changing climate, and many a mix of the two, sometimes with fire.",
+  "how": "The Ice Age was ending. In North America the climate and the plant cover were changing sharply. In southern California, the land slowly warmed and dried, then a 200-year drought and huge fires changed the vegetation. Researchers at La Brea think people may have started those fires.\n\nHunting is the second suspect. Clovis people appeared about 13,400 years ago. A chemical study of one Clovis mother's diet found that she ate mostly mammoth and other large animals. In South America, a 2021 study found that the big animals declined just after a new kind of stone spear point, the Fishtail point, spread. Its authors see hunting as the main cause.\n\nOthers doubt this. The archaeologist David Meltzer points out that there is no sign that Clovis hunters preyed on 33 of the 38 lost North American genera. Only 18 are known to have still been alive when those hunters arrived. A 2021 study of radiocarbon dates found that megafauna declines followed falling temperatures, not human numbers.\n\nA further idea is that a comet or similar object exploded over North America about 12,900 years ago. Later studies of lake mud in Indiana and of the La Brea fossils reject it.",
+  "why_it_matters": "The loss changed how land in the Americas works. At Appleman Lake, once the big plant eaters declined, broadleaved trees spread and wildfires later increased. At La Brea, fire-adapted shrubland called chaparral appeared.\n\nThe effects may still be with us. Big animals carry nutrients far in their dung and bodies. One model estimates that the extinctions cut the spread of phosphorus, a nutrient plants need, across the Amazon by 98 percent.\n\nThe question also matters for today. It asks how large animals respond when the climate shifts and people press on them at the same time. The fossils at La Brea are one of the richest places to study it.\n\nWhat if the climate had stayed steady while people arrived? Or what if people had not come during the warming? Some of these animals might have lasted longer, as mammoths did on an island without people. That island population still died out when fresh water ran short, so nobody can know.",
+  "who": [
+    {
+      "name": "Clovis people",
+      "role": "hunted large animals in North America",
+      "type": "group",
+      "record_id": "-13ka-clovis-complex"
+    },
+    {
+      "name": "Hunters of the Pampas",
+      "role": "killed and butchered a giant ground sloth in what is now Argentina",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Large mammals of the Americas",
+      "role": "the animals that disappeared",
+      "type": "population",
+      "record_id": null
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Luciano Prates and S. Ivan Perez, 2021",
+      "account": "In South America, human hunting was the main factor in the decline, with other causes helping.",
+      "sources": [
+        "src-prates"
+      ]
+    },
+    {
+      "holder": "Mathew Stewart and colleagues, 2021",
+      "account": "In North America, declines track falling temperatures; radiocarbon data show no lasting link with human numbers.",
+      "sources": [
+        "src-stewart"
+      ]
+    },
+    {
+      "holder": "Researchers at La Brea Tar Pits, 2023",
+      "account": "In southern California, warming, drought and fires, possibly set by people, wiped out the large animals.",
+      "sources": [
+        "src-nhm-la-brea"
+      ]
+    },
+    {
+      "holder": "R. B. Firestone and colleagues, 2007",
+      "account": "Objects from space exploded over North America about 12,900 years ago and helped cause the extinctions.",
+      "sources": [
+        "src-fire"
+      ]
+    },
+    {
+      "holder": "Vine Deloria Jr., Standing Rock Sioux historian",
+      "account": "His 1997 book Red Earth, White Lies attacked the idea that early people overhunted these animals.",
+      "sources": [
+        "src-deloria"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "genera_lost_north_america",
+      "label": "Mammal genera lost in North America",
+      "low": 35,
+      "high": 38,
+      "unit": "genera",
+      "estimate": true,
+      "as_of": "end of the Pleistocene",
+      "source": "src-meltzer",
+      "note": "Meltzer counts 38, mostly large; Faith and Surovell count 35."
+    },
+    {
+      "field": "genera_lost_south_america",
+      "label": "Large mammal genera lost in South America",
+      "low": 40,
+      "high": 40,
+      "unit": "genera",
+      "estimate": true,
+      "as_of": "end of the Pleistocene",
+      "source": "src-prates",
+      "note": "Given as over 40 genera, or 82 percent of megafaunal species."
+    },
+    {
+      "field": "genera_hunted",
+      "label": "Lost North American genera with evidence of hunting",
+      "low": 6,
+      "high": 6,
+      "unit": "genera",
+      "estimate": false,
+      "as_of": "2015",
+      "source": "src-waters",
+      "note": "6 of 36 genera in this count. Meltzer finds no evidence for Clovis predation on 33 of 38."
+    },
+    {
+      "field": "amazon_phosphorus",
+      "label": "Modelled drop in phosphorus spread across the Amazon",
+      "low": 98,
+      "high": 98,
+      "unit": "percent",
+      "estimate": true,
+      "as_of": "2013 study",
+      "source": "src-doughty",
+      "note": "Result of a mathematical model."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Artist reconstruction of the Rancho La Brea tar pool, by Charles R. Knight, 1921",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/La_Brea_Tar_Pits.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:La_Brea_Tar_Pits.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Charles Robert Knight, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Skeleton of the giant ground sloth Megatherium americanum, Natural History Museum, London",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Megatherium_americanum_Skeleton_NHM.JPG",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Megatherium_americanum_Skeleton_NHM.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Ballista (English Wikipedia user), via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "layers": [
+    "life"
+  ],
+  "aliases": [
+    {
+      "name": "Quaternary extinction in the Americas",
+      "language": "en",
+      "period": "modern"
+    }
+  ],
+  "parent_reconciliation": "The parent record gives 34 of 47 North American large mammal genera lost (72 percent, from another dataset); the studies used here count 35 to 38 genera, including a few small animals."
 }
