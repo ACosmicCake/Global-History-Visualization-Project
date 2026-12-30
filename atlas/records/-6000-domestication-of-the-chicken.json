@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "id": "-6000-domestication-of-the-chicken",
   "kind": "process",
   "title": "Domestication of the chicken",
-  "summary": "Chickens descend mainly from the red junglefowl subspecies Gallus gallus spadiceus of south-western China, Thailand and Myanmar. A genetic split is estimated at about 9,500 years ago, but the first unambiguous domestic chicken bones come from Neolithic Ban Non Wat in Thailand, about 1650 to 1250 BCE. Their appearance with rice and millet farming suggests stored grain drew junglefowl into human settlements. Chickens reached China, South Asia and Mesopotamia in the late second millennium BCE and Mediterranean Europe by about 800 BCE; they are now the most numerous domestic animal.",
+  "summary": "Chickens come mainly from the red junglefowl, a wild bird of Asia. The clearest early sign of people keeping them is from Ban Non Wat in Thailand, about 1650 to 1250 BCE. They are now the most numerous domestic animal.",
   "when": {
     "start": {
       "year": -1649
@@ -20,7 +19,7 @@
       "start_plus_years": 400,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Peters et al. 2022: first unambiguous domestic chickens at Ban Non Wat, c. 1650-1250 BCE; in Ethiopia and Mediterranean Europe by c. 800 BCE. Wang et al. 2020 estimate a genetic split from G. g. spadiceus about 9500 +/- 3300 years ago, which need not mark domestication."
+      "note": "Peters et al. 2022 put the first unambiguous domestic chickens at Ban Non Wat, c. 1650-1250 BCE, with arrival in Ethiopia and Mediterranean Europe by c. 800 BCE (start of spread; end year). Genomes give a lineage split about 9500 +/- 3300 years ago, which need not mark domestication; Yunnan finds may be older."
     },
     "as_recorded": [
       {
@@ -46,37 +45,61 @@
     "lon": 102.2689,
     "elevation_m": 155,
     "modern_name": "Ban Non Wat, Nakhon Ratchasima Province, Thailand (earliest securely identified domestic chicken remains; domestication centred in Southeast Asia)",
-    "historical_name": "Mun River valley, Khorat Plateau, Southeast Asia during the Neolithic (no recorded polities or historical names)",
+    "historical_name": "Neolithic Ban Non Wat, central Thailand (no recorded ancient name)",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 300,
     "coordinate_sources": [
-      "src-wd-bannonwat"
-    ]
+      "src-wd-bannonwat",
+      "src-gn-bannonwat"
+    ],
+    "historical_geography_source": "src-peters2022"
   },
   "regions": [
     "south_eastern_asia"
   ],
   "domains": [
     "science_technology",
-    "human_evolution_migration"
+    "human_evolution_migration",
+    "trade_exploration"
   ],
   "scale": "prehistory",
   "importance": {
     "score": 4,
     "justification": "Produced the most numerous domestic animal, a staple food across the world (R4 D2 T4 L2)."
   },
-  "confidence": "established",
+  "confidence": "contested",
   "audience_note": null,
   "related": [
     {
-      "id": "-8500-domestication-of-cattle-sheep-and-goats",
-      "type": "related"
+      "id": "-2000-spread-of-rice-farming-in-southeast-asia",
+      "type": "caused_by",
+      "because": "Rice and millet fields and stored grain probably drew red junglefowl into villages."
     },
     {
       "id": "-10000-neolithic-revolution",
       "type": "part_of"
+    },
+    {
+      "id": "-7450-rice-domestication-lower-yangtze",
+      "type": "related"
+    },
+    {
+      "id": "-1300-lapita-expansion",
+      "type": "related"
+    },
+    {
+      "id": "-8500-domestication-of-the-pig",
+      "type": "related"
+    },
+    {
+      "id": "-15000-domestication-of-the-dog",
+      "type": "related"
+    },
+    {
+      "id": "-8500-domestication-of-cattle-sheep-and-goats",
+      "type": "related"
     },
     {
       "id": "-2200-domestication-of-the-horse",
@@ -84,36 +107,107 @@
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 168,
     "beats": [
       {
-        "span": "1700 BCE",
-        "action": "region.fill { lat: 20, lon: 100, radius_km: 700, label: 'Red junglefowl' }",
-        "caption": "A wild bird lives in the forests of southwestern China, Thailand and Myanmar.",
+        "span": "7500 BCE",
+        "action": "region.fill { lat: 18.79038, lon: 98.98468, radius_km: 600, label: 'Red junglefowl', alt: 0.5 }",
+        "caption": "In southwestern China, northern Thailand and Myanmar lives a red junglefowl. Genomes suggest the chicken line split from it about 9500 years ago, give or take 3300.",
         "source": "src-wang2020",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "2500 BCE",
+        "action": "flow.arcs { from: [30.58333, 114.26667], to: [25.71779, 101.86133, 15.26844, 102.27625], labels: ['Yunnan', 'Thailand'], alt: 0.55 }",
+        "caption": "Communities growing rice and millet spread from the Yangtze valley into southern China, and on into Southeast Asia.",
+        "source": "src-peters2022",
+        "consequence": false
+      },
+      {
+        "span": "2194 BCE",
+        "action": "marker.pin { at: [25.71779, 101.86133], label: 'Dadunzi bone' }",
+        "caption": "At Dadunzi in Yunnan, one bone is called possibly domestic. It may be very old, but no one has dated the bone itself.",
+        "source": "src-dong2026",
         "consequence": false
       },
       {
         "span": "1650 BCE",
-        "action": "marker.pin { at: [15.2744, 102.2689], label: 'Ban Non Wat' }",
-        "caption": "Stored rice and millet draw it to the villages. The first certain chicken bones come from Ban Non Wat in Thailand.",
-        "source": "src-peters2022",
+        "action": "marker.pin { at: [15.26844, 102.27625], label: 'Ban Non Wat' }",
+        "caption": "At Ban Non Wat in Thailand, over 95% of bird bones are Gallus, the chicken group, many of them young. This is the clearest early sign of chicken keeping.",
+        "source": "src-dong2026",
+        "consequence": true
+      },
+      {
+        "span": "1500 BCE",
+        "action": "marker.pin { at: [19.51667, 74.7], label: 'Daimabad', alt: 0.55 }",
+        "caption": "At Daimabad in India, Gallus bones suddenly become common. Researchers have read them, in this farming setting, as domestic chickens.",
+        "source": "src-dong2026",
         "consequence": false
       },
       {
-        "span": "1100 BCE",
-        "action": "flow.arcs { from: [15.27, 102.27], to: [34, 112, 24, 80, 33, 44], labels: [China, 'South Asia', Mesopotamia] }",
-        "caption": "By the end of the second millennium BCE people keep chickens in much of Asia.",
-        "source": "src-peters2022",
+        "span": "1320 BCE",
+        "action": "marker.pin { at: [36.096, 114.38278], label: 'Shang China', alt: 0.55 }",
+        "caption": "Chickens live at Late Shang sites on the Central Plains of China. In northern China they become food and are also placed in burials.",
+        "source": "src-dong2026",
+        "consequence": true
+      },
+      {
+        "span": "1200 BCE",
+        "action": "marker.pin { at: [33.34058, 44.40088], label: 'Mesopotamia', alt: 0.55 }",
+        "caption": "In Mesopotamia, pictures of the bird appear by about 1200 BCE. Its bones turn up only now and then in the following centuries.",
+        "source": "src-dong2026",
         "consequence": false
       },
       {
-        "span": "800 BCE",
-        "action": "flow.arcs { from: [33, 44], to: [40, 15], labels: ['Mediterranean'] }",
-        "caption": "They reach the Mediterranean by about 800 BCE. No domestic animal is more numerous today.",
-        "source": "src-peters2022",
+        "span": "1120 BCE",
+        "action": "marker.pin { at: [-17.78333, 168.38333], label: 'Teouma', alt: 1.2 }",
+        "caption": "At Teouma in Vanuatu, chicken bones are directly dated to 1120 to 800 BCE. The birds have travelled far out into the Pacific.",
+        "source": "src-dong2026",
+        "consequence": true
+      },
+      {
+        "span": "0820 BCE",
+        "action": "marker.pin { at: [14.68333, 39.66667], label: 'Mezber' }",
+        "caption": "At Mezber in Ethiopia, people eat chicken. The bones lie in household food waste and carry cut marks and human tooth marks.",
+        "source": "src-dong2026",
+        "consequence": true
+      },
+      {
+        "span": "0750 BCE",
+        "action": "marker.pin { at: [42.71924, 12.11249], label: 'Orvieto' }",
+        "caption": "Bones from the Etruscan sites of Orvieto and Forcello in Italy are Europe's earliest secure chickens. Their dates may reach into the eighth century BCE.",
+        "source": "src-dong2026",
+        "consequence": false
+      },
+      {
+        "span": "0450 BCE",
+        "action": "marker.pin { at: [39.77026, 64.43069], label: 'Eggs', alt: 0.55 }",
+        "caption": "Around Bukhara in Central Asia, at places such as Paykend, people leave eggshells. Hens may no longer lay in just one season.",
+        "source": "src-central-asia2024",
+        "consequence": true
+      },
+      {
+        "span": "0350 BCE",
+        "action": "region.fill { lat: 51.06513, lon: -1.3187, radius_km: 150, label: 'Honoured birds' }",
+        "caption": "In Iron Age Britain, some chickens are buried whole and unbutchered. A healed broken leg suggests that people may care for one bird.",
+        "source": "src-dong2026",
+        "consequence": false
+      },
+      {
+        "span": "1240",
+        "action": "marker.pin { at: [19.54814, -155.66494], label: 'Hawaii', alt: 1.2 }",
+        "caption": "Chickens are in Hawaii, where early remains date to about 1240 to 1500 CE. Their DNA matches the group typical of early Polynesian chickens.",
+        "source": "src-dong2026",
+        "consequence": true
+      },
+      {
+        "span": "2024",
+        "action": "flow.arcs { from: [15.26844, 102.27625], to: [33.34058, 44.40088, 14.68333, 39.66667, 42.71924, 12.11249, 19.54814, -155.66494], labels: ['Iraq', 'Ethiopia', 'Italy', 'Hawaii'], alt: 1.2 }",
+        "caption": "About 27.68 billion chickens are alive in 2024, more than any other domestic animal. Their main wild ancestry leads back to southwestern China and Southeast Asia.",
+        "source": "src-dong2026",
         "consequence": true
       }
     ]
@@ -126,14 +220,17 @@
       "publisher": "Proceedings of the National Academy of Sciences of the USA (via PubMed Central)",
       "author": "Joris Peters, Ophélie Lebrasseur, Evan K. Irving-Pease, et al.",
       "date_published": "2022-06-06",
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-30",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "where",
-        "summary",
-        "animation"
+        "what",
+        "how",
+        "why_it_matters",
+        "animation",
+        "perspectives",
+        "numbers"
       ]
     },
     {
@@ -143,12 +240,108 @@
       "publisher": "Cell Research (Springer Nature, via PubMed Central)",
       "author": "Ming-Shan Wang, Mukesh Thakur, Min-Sheng Peng, et al.",
       "date_published": "2020-06-25",
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-30",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "summary"
+        "what",
+        "how",
+        "animation",
+        "perspectives",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-dong2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13799151/",
+      "title": "The Origin, Dispersal, and Post-Domestication Evolution of Domestic Chickens (Animals 16:3656)",
+      "publisher": "Animals (MDPI, via PubMed Central)",
+      "author": "Yihang Dong, Lei Tan, Yong Zhang and others",
+      "date_published": "2026-11-18",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation",
+        "perspectives",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-best2022",
+      "url": "https://www.cambridge.org/core/journals/antiquity/article/redefining-the-timing-and-circumstances-of-the-chickens-introduction-to-europe-and-northwest-africa/0797DAA570D51D988B0514C37C2EC534",
+      "title": "Redefining the timing and circumstances of the chicken's introduction to Europe and north-west Africa (Antiquity 96)",
+      "publisher": "Antiquity (Cambridge University Press)",
+      "author": "Julia Best, Sean Doherty, Ian Armit and others",
+      "date_published": "2022-06-07",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-exeter2022",
+      "url": "https://www.eurekalert.org/news-releases/954776",
+      "title": "Major new international research reveals new evidence about when, where, and how chickens were domesticated",
+      "publisher": "EurekAlert! (research news release)",
+      "author": null,
+      "date_published": "2022",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-central-asia2024",
+      "url": "https://www.nature.com/articles/s41467-024-46093-2",
+      "title": "Archaeological and molecular evidence for ancient chickens in Central Asia",
+      "publisher": "Nature Communications",
+      "author": "Carli Peters, Robert N. Spengler III and others",
+      "date_published": "2024",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-xiang-reply",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4413271/",
+      "title": "Reply to Peng et al.: Archaeological contexts should not be ignored for early chicken domestication (PNAS 112:E1972)",
+      "publisher": "PNAS (China Agricultural University authors, via PubMed Central)",
+      "author": null,
+      "date_published": "2015-03-20",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-lawal2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7014787/",
+      "title": "The wild species genome ancestry of domestic chickens (BMC Biology)",
+      "publisher": "BMC Biology (via PubMed Central)",
+      "author": "Raman Akinyanju Lawal and others",
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how"
       ]
     },
     {
@@ -158,17 +351,200 @@
       "publisher": "Wikidata",
       "author": "Wikidata contributors",
       "date_published": "2026",
-      "accessed": "2026-11-13",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-gn-bannonwat",
+      "url": "https://www.geonames.org/1614788/ban-non-wat.html",
+      "title": "GeoNames: Ban Non Wat",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-chiangmai",
+      "url": "https://www.geonames.org/1153671/chiang-mai.html",
+      "title": "GeoNames: Chiang Mai",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-wuhan",
+      "url": "https://www.geonames.org/1791247/wuhan.html",
+      "title": "GeoNames: Wuhan",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-yuanmou",
+      "url": "https://www.geonames.org/1786062/yuanmou-county.html",
+      "title": "GeoNames: Yuanmou County",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd-daimabad",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q5209403.json",
+      "title": "Wikidata: Daimabad",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-anyang",
+      "url": "https://www.geonames.org/1785294/anyang.html",
+      "title": "GeoNames: Anyang",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-baghdad",
+      "url": "https://www.geonames.org/98182/baghdad.html",
+      "title": "GeoNames: Baghdad",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-teouma",
+      "url": "https://www.geonames.org/2134592/teouma.html",
+      "title": "GeoNames: Teouma",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd-mezber",
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q141659860.json",
+      "title": "Wikidata: Mezber",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-orvieto",
+      "url": "https://www.geonames.org/3171874/orvieto.html",
+      "title": "GeoNames: Orvieto",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-bukhara",
+      "url": "https://www.geonames.org/1217662/bukhara.html",
+      "title": "GeoNames: Bukhara",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-winchester",
+      "url": "https://www.geonames.org/2633858/winchester.html",
+      "title": "GeoNames: Winchester",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-hawaii",
+      "url": "https://www.geonames.org/5855799/island-of-hawai-i.html",
+      "title": "GeoNames: Island of Hawaii",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: dates reset to the archaeological evidence (c. 1650 BCE start, c. 800 BCE spread to the Mediterranean); the record id keeps its queue form. Summary rewritten from Peters et al. 2022 and Wang et al. 2020.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the start date (Ban Non Wat bones are not directly dated and cannot be told from wild junglefowl by shape; Yunnan may be older), and whether Italian finds belong to the 8th or the 6th-5th century BCE.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-30",
   "published_at": "2026-11-13T07:59:22.050Z",
   "changelog": [
     {
@@ -180,6 +556,131 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 3,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "A forest bird of Southeast Asia became the chicken. Farm villages growing rice and millet probably drew it in. The clearest early evidence comes from Ban Non Wat in Thailand. From there chickens travelled to China, Europe, Africa and the Pacific, at first often as something special rather than everyday food.",
+  "what": "A domestic animal is one that people keep and breed. Chickens come mainly from one kind of red junglefowl, a wild bird that today lives in southwestern China, northern Thailand and Myanmar. Its scientific name is Gallus gallus spadiceus. As chickens spread, they also bred with other junglefowl.\n\nWhen people first kept chickens is still argued over. Older studies put it up to 10,000 years ago, in China, Southeast Asia or India. In 2022 a team checked chicken remains from more than 600 sites in 89 countries. It found no clear domestic chickens before about 1650 to 1250 BCE, at Ban Non Wat in central Thailand. Even there, the bones look much like wild ones and still need direct dating. Bones from Yunnan in China might be older, but they are not yet checked.\n\nFrom about 1500 BCE chickens show up farther away: in India, China, Mesopotamia and the Pacific islands. They reached Ethiopia and Mediterranean Europe in the first millennium BCE.\n\nPeople did not always keep them for meat. In much of Europe, early chickens were buried whole, sometimes beside people. Regular eating came centuries later. Elsewhere, as in Ethiopia and China, they became food early. In Central Asia, piles of eggshell show that eggs were a common food by the last centuries BCE.\n\nToday chickens are the most numerous domestic animal, about 27.68 billion birds in 2024.",
+  "how": "The leading explanation is that farming drew the birds in. Red junglefowl eat rice grains. Farmers in mainland Southeast Asia cleared forest to grow rice and millet, leaving fields, resting land and scrub. Junglefowl do well in such places. Stored grain and food waste may have acted like a magnet.\n\nOver many generations, life near people would have changed the birds. Those that laid more eggs did no worse, and males that fought less over territory could live side by side. At some point people moved from having birds around to keeping them and controlling their breeding. Nobody knows exactly when.\n\nThe mixing did not stop. In India, chickens picked up ancestry from the local red junglefowl. Yellow skin probably came from a different wild bird, the grey junglefowl.\n\nOnce tame, chickens could live mainly on cereal grain, so farmers of wheat and barley could keep them too. Traders and seafarers carried them. Greek and Phoenician sea trade may have spread them around the Mediterranean.",
+  "why_it_matters": "Chickens are now a major source of meat and eggs around the world. People have kept them in very different ways. Some honoured them, buried them with care or set them apart from food. Others ate them soon after they arrived. In Britain, chickens were not eaten regularly until the third century CE, mostly in towns and at army sites.\n\nThe story also shows how history gets corrected. Many bones once called early chickens turned out to be other birds, such as pheasants, or younger bones that had slipped into older soil layers. When researchers radiocarbon dated 23 bones from supposedly early sites in Europe and northwest Africa, three quarters proved younger than expected.\n\nThe answer may change again as more bones are dated, above all in Southeast Asia and Yunnan.\n\nWhat if rice and millet farmers had never settled where the junglefowl lived? The birds might have stayed in the forest, or people might have tamed them later or in another way. Nobody can know.",
+  "who": [
+    {
+      "name": "Red junglefowl",
+      "role": "the main wild ancestor",
+      "type": "species",
+      "record_id": null
+    },
+    {
+      "name": "Rice and millet farmers of Southeast Asia",
+      "role": "their fields and grain probably drew the birds into villages",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Pacific island voyagers",
+      "role": "people with whom chickens reached remote islands such as Hawaii",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Joris Peters and colleagues",
+      "role": "re-checked chicken remains worldwide in 2022",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "A male red junglefowl in Kaeng Krachan National Park, Thailand (a modern wild bird)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Red_Junglefowl_%28male%29_-_Thailand.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Red_Junglefowl_(male)_-_Thailand.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "Francesco Veronesi from Italy, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "numbers": [
+    {
+      "field": "chickens_alive",
+      "label": "Chickens in the world",
+      "low": 27.68,
+      "high": 27.68,
+      "unit": "billion birds",
+      "estimate": true,
+      "as_of": "2024",
+      "source": "src-dong2026",
+      "note": "Figure quoted in the 2026 review."
+    },
+    {
+      "field": "lineage_split",
+      "label": "Years since the chicken line split from the wild subspecies",
+      "low": 6200,
+      "high": 12800,
+      "unit": "years ago",
+      "estimate": true,
+      "as_of": "2020 genome study",
+      "source": "src-wang2020",
+      "note": "9500 +/- 3300 years. It is not the date of domestication."
+    },
+    {
+      "field": "sites_checked",
+      "label": "Archaeological sites re-checked",
+      "low": 600,
+      "high": 600,
+      "unit": "sites",
+      "estimate": true,
+      "as_of": "2022",
+      "source": "src-peters2022",
+      "note": "About 600 sites in 89 countries."
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Joris Peters and colleagues (2022)",
+      "account": "Unambiguous domestic chickens appear late, about 1650 to 1250 BCE in central Thailand, and were not domesticated in the Indus Valley or northern China.",
+      "sources": [
+        "src-peters2022"
+      ]
+    },
+    {
+      "holder": "Authors of the northern China study (2015 reply)",
+      "account": "Ancient DNA from northern China shows that chicken domestication would have been possible there in the early Holocene, thousands of years earlier.",
+      "sources": [
+        "src-xiang-reply"
+      ]
+    },
+    {
+      "holder": "Ming-Shan Wang and colleagues (2020 genome study)",
+      "account": "All domestic chickens came first from one subspecies of red junglefowl; the two lines split about 9500 years ago, give or take 3300.",
+      "sources": [
+        "src-wang2020"
+      ]
+    },
+    {
+      "holder": "Yihang Dong and colleagues (2026 review)",
+      "account": "Ban Non Wat is the clearest early case, but Yunnan may prove older, and the Thai Neolithic bones still need direct dating.",
+      "sources": [
+        "src-dong2026"
+      ]
+    }
+  ],
+  "provisional": false,
+  "aliases": [
+    {
+      "name": "Gallus gallus domesticus",
+      "language": "la",
+      "period": "modern"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "science"
+  ],
+  "parent_reconciliation": null
 }
