@@ -1,54 +1,65 @@
 {
   "id": "-0800-etruscan-civilization",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "kind": "polity",
   "title": "Etruscan civilisation",
   "aliases": [
     {
-      "name": "Etruscans",
-      "lang": "en"
+      "name": "Rasenna",
+      "language": "ett",
+      "period": "ancient"
+    },
+    {
+      "name": "Tyrrhenians",
+      "language": "en",
+      "period": "ancient Greek usage"
+    },
+    {
+      "name": "Tusci",
+      "language": "la",
+      "period": "Roman"
     },
     {
       "name": "Etruria",
-      "lang": "en"
+      "language": "la",
+      "period": "ancient"
     }
   ],
-  "summary": "The Etruscans flourished in central Italy between the 8th and 3rd centuries BCE. Cities such as Tarquinia, Cerveteri and Veii grew rich on local iron and fine metalwork, and buried their dead in rock-cut tombs, some of them painted. Tradition made some of Rome's early kings men from Tarquinia. Beaten at sea by Syracuse at Cumae in 474 BCE, the cities fell to Rome one by one from Veii onward. Rome absorbed them, keeping their divination and other customs.",
+  "summary": "The Etruscans built the first cities in central Italy from about 900 BCE. They traded metals, buried their dead in painted tombs and passed customs to Rome, which conquered their cities one by one.",
   "when": {
     "start": {
-      "year": -799
+      "year": -899
     },
     "end": {
       "year": -263
     },
     "precision": "century",
     "uncertainty": {
-      "start_minus_years": 100,
-      "start_plus_years": 50,
-      "end_minus_years": 10,
+      "start_minus_years": 50,
+      "start_plus_years": 150,
+      "end_minus_years": 0,
       "end_plus_years": 200,
-      "note": "World History Encyclopedia gives the 8th to 3rd century BCE; UNESCO dates the two great cemeteries from the 9th to the 1st century BCE. The end is set at the sack of Volsinii in 264 BCE."
+      "note": "The culture grew out of earlier local Iron Age people, so there is no sharp start. UNESCO gives the cemeteries from the 9th century BCE. The end marks the last Roman-Etruscan war in 264 BCE; Etruscan customs lasted much longer."
     },
     "as_recorded": [
       {
         "calendar": "BCE",
-        "value": "flourished in central Italy between the 8th and 3rd century BCE",
-        "source": "src-whe"
+        "value": "from people associated with the late Bronze Age (Proto-)Villanovan culture around 900 years BCE",
+        "source": "src-dna"
       },
       {
         "calendar": "BCE",
-        "value": "the battle at Cumae in 474 BCE",
-        "source": "src-whe"
+        "value": "a series of Roman-Etruscan Wars, which ended in 264 BCE",
+        "source": "src-dna"
       }
     ],
-    "display": "8th–3rd century BCE"
+    "display": "about 900 to 264 BCE"
   },
   "where": {
-    "lat": 42.2588,
-    "lon": 11.8016,
+    "lat": 42.25419,
+    "lon": 11.75657,
     "elevation_m": null,
     "modern_name": "Tarquinia, Lazio, Italy (stand-in pin for Etruria, central Italy)",
     "historical_name": "Tarquinii, a leading city of Etruria",
@@ -57,8 +68,12 @@
     },
     "uncertainty_km": 120,
     "coordinate_sources": [
-      "src-tarquinia"
-    ]
+      "src-gn-tarquinia",
+      "src-gn-cerveteri"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-strabo"
   },
   "regions": [
     "europe"
@@ -78,79 +93,137 @@
     {
       "id": "polity-roman-republic",
       "type": "related"
+    },
+    {
+      "id": "-0508-rise-of-rome",
+      "type": "related"
+    },
+    {
+      "id": "-0800-greek-alphabet-and-its-heirs",
+      "type": "related"
+    },
+    {
+      "id": "-0814-founding-of-carthage",
+      "type": "related"
+    },
+    {
+      "id": "-0300-latin-and-the-romance-languages",
+      "type": "related"
+    },
+    {
+      "id": "-1099-phoenician-trading-network",
+      "type": "contemporary"
     }
   ],
   "animation": {
-    "template": "region",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 56,
+    "duration_s": 155,
     "beats": [
       {
-        "span": "750 BCE",
-        "action": "polity.show { names: [Etruscans], as_of: -700 }",
-        "caption": "Etruscan cities grow up in central Italy, rich in iron and skilled in metalwork.",
-        "source": "src-whe",
+        "span": "0900 BCE",
+        "action": "region.fill { lat: 42.719, lon: 12.112, radius_km: 110, label: 'Etruria' }",
+        "caption": "In Iron Age Etruria, people live in oval houses with timber roofs. They put the ashes of their dead in urns shaped like small houses.",
+        "source": "src-libre",
         "consequence": false
       },
       {
-        "span": "600 BCE",
-        "action": "sites.show { at: [42.2588, 11.8016, 41.9987, 12.0994], labels: [Tarquinia, Cerveteri], alt: 0.3 }",
-        "caption": "At Cerveteri and Tarquinia the dead lie in rock-cut tombs; some 200 at Tarquinia are painted.",
+        "span": "0750 BCE",
+        "action": "polity.show { names: [Etruscans], as_of: -700, label: 'Etruscans', alt: 0.3 }",
+        "caption": "The Etruscans trade their natural resources with other Mediterranean peoples and grow very rich. Their tombs become more and more splendid.",
+        "source": "src-libre",
+        "consequence": true
+      },
+      {
+        "span": "0650 BCE",
+        "action": "marker.pin { at: [42.25419, 11.75657], label: 'Painted tombs' }",
+        "caption": "At Tarquinia, people cut graves into the rock. Some have painted walls, the earliest from the seventh century BCE.",
         "source": "src-unesco",
         "consequence": false
       },
       {
-        "span": "540 BCE",
-        "action": "region.fill { lat: 42.1, lon: 9.6, radius_km: 120, label: 'Battle of Alalia' }",
-        "caption": "Etruscans fight the Battle of Alalia, also called the Battle of the Sardinian Sea.",
-        "source": "src-whe",
+        "span": "0600 BCE",
+        "action": "route.draw { points: [42.81233, 10.31297, 42.98948, 10.49154], labels: [Elba, Populonia], alt: 0.12 }",
+        "caption": "Furnaces at Populonia begin to smelt iron. Much of the iron worked there comes from ore mined on the island of Elba.",
+        "source": "src-plos",
         "consequence": false
       },
       {
-        "span": "474 BCE",
-        "action": "polity.show { names: [Etruscans], as_of: -500 }",
-        "caption": "Syracuse defeats the Etruscans at sea near Cumae.",
-        "source": "src-whe",
+        "span": "0540 BCE",
+        "action": "route.draw { points: [41.9908, 12.09082, 42.10431, 9.51265], labels: [Caere, Aleria], alt: 0.3 }",
+        "caption": "A joint Etruscan and Carthaginian fleet fights Greeks from Phocaea at Aleria, in Corsica.",
+        "source": "src-museo",
         "consequence": false
       },
       {
-        "span": "396 BCE",
-        "action": "marker.pin { at: [42.0233, 12.3897], label: Veii }",
-        "caption": "Rome captures Veii after a ten-year attack.",
-        "source": "src-whe",
+        "span": "0520 BCE",
+        "action": "marker.pin { at: [41.9908, 12.09082], label: 'Cerveteri' }",
+        "caption": "Artists at Cerveteri shape clay coffins where husband and wife recline together as equals at a banquet.",
+        "source": "src-lumen",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "0500 BCE",
+        "action": "marker.pin { at: [42.02413, 11.94836], label: 'Gold tablets' }",
+        "caption": "At Pyrgi, the port of Caere, the ruler Thefarie Velianas records a gift to a goddess on gold, in Etruscan and Phoenician.",
+        "source": "src-hist",
         "consequence": false
       },
       {
-        "span": "264 BCE",
-        "action": "marker.pin { at: [42.7225, 12.1198], label: Volsinii }",
-        "caption": "Romans sack Volsinii and move its people away.",
-        "source": "src-whe",
+        "span": "0474 BCE",
+        "action": "route.draw { points: [37.07542, 15.28664, 40.84953, 14.05126], labels: [Syracuse, Cumae], alt: 0.5 }",
+        "caption": "Hieron of Syracuse answers a call from the Greeks at Cumae and defeats the Etruscans in a sea battle.",
+        "source": "src-gac",
+        "consequence": true
+      },
+      {
+        "span": "0396 BCE",
+        "action": "marker.pin { at: [42.0237, 12.40086], label: 'Veii falls' }",
+        "caption": "Veii, ten miles from Rome, falls to the Romans after more than three hundred years of alliance and war.",
+        "source": "src-utp",
+        "consequence": true
+      },
+      {
+        "span": "0264 BCE",
+        "action": "route.draw { points: [42.71924, 12.11249, 42.64326, 11.98514], labels: [Volsinii, New Volsinii], alt: 0.12 }",
+        "caption": "Rome defeats Volsinii and destroys it. The surviving citizens are moved to a new town on Lake Bolsena.",
+        "source": "src-unitus",
+        "consequence": true
+      },
+      {
+        "span": "0200 BCE",
+        "action": "marker.pin { at: [43.1122, 12.38878], label: 'Linen book' }",
+        "caption": "Probably near Perugia, between about 200 and 150 BCE, someone writes an Etruscan ritual text on linen. It later wraps an Egyptian mummy.",
+        "source": "src-linen",
         "consequence": false
       },
       {
-        "span": "200 BCE",
-        "action": "marker.pin { at: [41.89193, 12.51133], label: Rome }",
-        "caption": "Etruria becomes Roman, but Rome keeps Etruscan divination and other customs.",
-        "source": "src-whe",
+        "span": "2004",
+        "action": "sites.show { at: [42.25419, 11.75657, 41.9908, 12.09082], labels: [Tarquinia, Cerveteri], alt: 0.2 }",
+        "caption": "The great cemeteries of Tarquinia and Cerveteri join the World Heritage List. Thousands of tombs still survive there.",
+        "source": "src-unesco",
         "consequence": true
       }
     ]
   },
   "sources": [
     {
-      "id": "src-whe",
-      "url": "https://www.worldhistory.org/Etruscan_Civilization/",
-      "title": "Etruscan Civilization",
-      "publisher": "World History Encyclopedia",
-      "author": "Mark Cartwright",
-      "date_published": "2017-02-24",
-      "accessed": "2026-12-24",
-      "class": "reference",
+      "id": "src-dna",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462907",
+      "title": "The origin and legacy of the Etruscans through a 2000-year archeogenomic time transect",
+      "publisher": "Science Advances (AAAS), via PubMed Central",
+      "author": "Cosimo Posth and colleagues",
+      "date_published": "2021",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
-        "animation"
+        "what",
+        "why_it_matters",
+        "perspectives",
+        "numbers",
+        "when"
       ]
     },
     {
@@ -160,23 +233,311 @@
       "publisher": "UNESCO World Heritage Centre",
       "author": "UNESCO World Heritage Centre",
       "date_published": "2004",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation",
+        "numbers",
+        "when"
+      ]
+    },
+    {
+      "id": "src-libre",
+      "url": "https://human.libretexts.org/Bookshelves/Art/SmartHistory_of_Art/02%3A_Ancient_Mediterranean/2.07%3A_Etruscan",
+      "title": "Etruscan (Smarthistory of Art, chapter 2.07)",
+      "publisher": "LibreTexts",
+      "author": "Smarthistory",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
         "summary",
-        "when",
+        "what",
+        "how",
+        "why_it_matters",
         "animation"
       ]
     },
     {
-      "id": "src-tarquinia",
-      "url": "https://topostext.org/place/423118UTar",
-      "title": "Tarquinii (Etruria) - Tarquinia",
-      "publisher": "ToposText",
-      "author": "ToposText",
+      "id": "src-plos",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0241133",
+      "title": "The furnace and the goat: a model of fuelwood for iron smelting on Elba Island",
+      "publisher": "PLOS ONE",
+      "author": "Fabian Becker and colleagues",
+      "date_published": "2020",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-museo",
+      "url": "https://museoetru.it/masterpieces/lamine-doro-da-pyrgi",
+      "title": "Pyrgi Tablets",
+      "publisher": "Museo Nazionale Etrusco di Villa Giulia",
+      "author": "Museo Nazionale Etrusco di Villa Giulia",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-hist",
+      "url": "https://historyofinformation.com/detail.php?id=4211",
+      "title": "The Pyrgi Tablets: bilingual Etruscan and Phoenician text inscribed in gold",
+      "publisher": "HistoryofInformation.com",
+      "author": "Jeremy Norman",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-lumen",
+      "url": "https://courses.lumenlearning.com/suny-arthistory1/chapter/sarcophagus-of-the-spouses/",
+      "title": "Sarcophagus of the Spouses",
+      "publisher": "Lumen Learning",
+      "author": "Laurel Taylor",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation",
+        "media"
+      ]
+    },
+    {
+      "id": "src-har",
+      "url": "https://fdz.bib.uni-mannheim.de/cynisca/items/show/5",
+      "title": "Athenaeus, Deipnosophistae 12.517d-e (Theopompus on Etruscan women)",
+      "publisher": "Cynisca, University of Mannheim",
+      "author": "Cynisca project",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-sart",
+      "url": "https://bmcr.brynmawr.edu/?p=24116",
+      "title": "Review: Seianti Hanunia Tlesnasa, the story of an Etruscan noblewoman",
+      "publisher": "Bryn Mawr Classical Review",
+      "author": "Bryn Mawr Classical Review",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "who"
+      ]
+    },
+    {
+      "id": "src-gac",
+      "url": "https://artsandculture.google.com/asset/bronze-helmet/EQHfuQ_tP99Mvw",
+      "title": "Bronze helmet (British Museum 1823,0610.1)",
+      "publisher": "British Museum, on Google Arts & Culture",
+      "author": "British Museum, on Google Arts & Culture",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "who",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-diod",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Diodorus_Siculus/11C*.html",
+      "title": "Library of History, book 11",
+      "publisher": "LacusCurtius (University of Chicago)",
+      "author": "Diodorus Siculus",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how"
+      ]
+    },
+    {
+      "id": "src-herod",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Herodotus/1C*.html",
+      "title": "Histories, book 1",
+      "publisher": "LacusCurtius (University of Chicago)",
+      "author": "Herodotus",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-dion",
+      "url": "https://penelope.uchicago.edu/Thayer/e/roman/texts/dionysius_of_halicarnassus/1b%2A.html",
+      "title": "Roman Antiquities, book 1",
+      "publisher": "LacusCurtius (University of Chicago)",
+      "author": "Dionysius of Halicarnassus",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-strabo",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/5B*.html",
+      "title": "Geography, book 5, chapter 2",
+      "publisher": "LacusCurtius (University of Chicago)",
+      "author": "Strabo",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-utp",
+      "url": "https://utpress.utexas.edu/9781477317259/veii/",
+      "title": "Veii (Cities and Communities of the Etruscans)",
+      "publisher": "University of Texas Press",
+      "author": "Jacopo Tabolli and Orlando Cerasuolo (editors)",
+      "date_published": "2019",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-livy",
+      "url": "https://fgh.perseids.org/read/latinLit/phi0914/phi001/perseus-eng3/5.21.9-5.22.8",
+      "title": "From the Founding of the City, book 5 (sections 21 to 22)",
+      "publisher": "Perseids Project",
+      "author": "Livy",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "who",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-zon",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/10*.html",
+      "title": "Roman History, fragments of book 10 (with Zonaras)",
+      "publisher": "LacusCurtius (University of Chicago)",
+      "author": "Cassius Dio and Zonaras",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "who",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-unitus",
+      "url": "https://www.unitus.it/en/departments/distu/research/progetti-di-ricerca-distu/bolsena-project-archaeological-investigations-in-the-roman-municipium-volsinii-bolsena/",
+      "title": "Bolsena Project: archaeological investigations in the Roman municipium Volsinii",
+      "publisher": "Università degli Studi della Tuscia",
+      "author": "Salvatore De Vincenzo",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-linen",
+      "url": "https://bmcr.brynmawr.edu/?p=26159",
+      "title": "Review: Liber Linteus Zagrabiensis, the Linen Book of Zagreb",
+      "publisher": "Bryn Mawr Classical Review",
+      "author": "Bryn Mawr Classical Review",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-natgeo",
+      "url": "https://www.nationalgeographic.com/history/history-magazine/article/what-was-the-mystery-message-written-on-the-mummys-wrappings",
+      "title": "What was the mystery message written on the mummy’s wrappings?",
+      "publisher": "National Geographic",
+      "author": "Marina Escolano-Poveda",
+      "date_published": "2022-05-19",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "how"
+      ]
+    },
+    {
+      "id": "src-gn-tarquinia",
+      "url": "https://www.geonames.org/3165919/tarquinia.html",
+      "title": "Tarquinia",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -185,13 +546,13 @@
       ]
     },
     {
-      "id": "src-caere",
-      "url": "https://topostext.org/place/420121UAgy",
-      "title": "Agylla/Caere (Italy) - Cerveteri",
-      "publisher": "ToposText",
-      "author": "ToposText",
+      "id": "src-gn-cerveteri",
+      "url": "https://www.geonames.org/3178999/cerveteri.html",
+      "title": "Cerveteri",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -200,13 +561,13 @@
       ]
     },
     {
-      "id": "src-veii",
-      "url": "https://topostext.org/place/420124UVei",
-      "title": "Veii (Italy) - Isola Farnese",
-      "publisher": "ToposText",
-      "author": "ToposText",
+      "id": "src-gn-populonia",
+      "url": "https://www.geonames.org/3170169/populonia.html",
+      "title": "Populonia",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -215,13 +576,133 @@
       ]
     },
     {
-      "id": "src-vols",
-      "url": "https://topostext.org/place/427121UVol",
-      "title": "Volsinii (Etruria) - Orvieto?",
-      "publisher": "ToposText",
-      "author": "ToposText",
+      "id": "src-gn-elba",
+      "url": "https://www.geonames.org/3170094/portoferraio.html",
+      "title": "Portoferraio (Elba)",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-aleria",
+      "url": "https://www.geonames.org/3038225/aleria.html",
+      "title": "Aleria",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-pyrgi",
+      "url": "https://www.geonames.org/3167364/santa-severa.html",
+      "title": "Santa Severa (ancient Pyrgi)",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-syracuse",
+      "url": "https://www.geonames.org/2523083/siracusa.html",
+      "title": "Siracusa",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-cumae",
+      "url": "https://www.geonames.org/3177706/cumae.html",
+      "title": "Cumae",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-veii",
+      "url": "https://www.geonames.org/12023112/veio.html",
+      "title": "Veio",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-orvieto",
+      "url": "https://www.geonames.org/3171874/orvieto.html",
+      "title": "Orvieto",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-bolsena",
+      "url": "https://www.geonames.org/3181917/bolsena.html",
+      "title": "Bolsena",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-perugia",
+      "url": "https://www.geonames.org/3171180/perugia.html",
+      "title": "Perugia",
+      "publisher": "GeoNames",
+      "author": "GeoNames",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -230,15 +711,160 @@
       ]
     }
   ],
-  "reviewer_note": "Least sure of the span: sources start the culture between the 9th and 8th century BCE and end it between the 3rd and 1st. Origins of the Etruscans and their language are not covered. The Alalia circle is a rough sea area off eastern Corsica, not a sourced point; Volsinii is pinned at Orvieto, which ToposText marks as probable.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure of the dates of early steps (0900, 0600 BCE are period dates, not events) and of the Volsinii and Veii stories, which rest on later Roman-side writers. The museum picture is the Villa Giulia twin of the Cerveteri sarcophagus.",
+  "author": "historian-agent:claude-sonnet-5-6",
+  "updated": "2026-12-30",
   "published_at": "2026-12-24T05:57:45.711Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "North of Rome, the Etruscans built rich cities that governed themselves. They traded across the Mediterranean, wrote in their own language and carved tombs like houses. Rome conquered them step by step, ending in 264 BCE, but kept much of what they taught.",
+  "what": "The Etruscans lived in Etruria, a region of central Italy that covers parts of today's Tuscany, Lazio and Umbria. Their culture grew from the early Iron Age people of the area. The Romans called them Etruscans, the Greeks called them Tyrrhenians, and they called themselves Rasenna.\n\nThey did not form one kingdom. They lived in separate city-states, such as Tarquinia, Cerveteri, which was then called Caere, and Veii. Their language was not related to most others in Europe, and people still do not understand it fully. No Etruscan history books survive.\n\nMuch of what we know comes from their tombs. At Tarquinia about 200 rock-cut graves have painted walls. At Cerveteri the cemetery is laid out like a town, with streets and small squares.\n\nWomen were more visible than in Greece or early Rome. Upper-class women went to banquets and public events. One, Seianti Hanunia Tlesnasa of Chiusi, is still known by name, coffin and skeleton. Such freedom shocked their Greek neighbours.\n\nThe Etruscans were strong at sea, but in 474 BCE Syracuse beat their fleet off Cumae. Rome took Veii in 396 BCE and finished its wars against the Etruscans in 264 BCE. Their customs and religion lasted for centuries after that.\n\nWhere they came from was argued even in ancient times. Some said Lydia, in what is now Turkey. A 2021 study of ancient DNA points instead to local roots.",
+  "how": "Metal helped make the Etruscans rich. Iron ore from the island of Elba was smelted at Populonia, on the coast. From about 750 BCE they traded their natural resources around the Mediterranean, and their tombs grew far grander. Trade with Greeks also brought new gods and an alphabet, which the Etruscans adapted to their own language.\n\nTheir fleets made allies and enemies. Around 540 BCE Etruscans and Carthaginians fought Greeks from Phocaea near Corsica. The Greeks won, but lost so many ships that they left the island. The people of Caere then stoned many captured Greeks to death.\n\nEach city could be attacked alone. Veii, only ten miles from Rome, had been its partner and rival for over three hundred years. The Roman writer Livy says the last siege took ten years, and ended when soldiers tunnelled into the citadel. Free people who survived were sold as slaves.\n\nAt Volsinii, an ancient account says, former servants took over the city. The old citizens asked Rome for help. Rome starved the city into surrender, destroyed it and moved people elsewhere.",
+  "why_it_matters": "The Etruscans created the first city life in the western Mediterranean, and much of it passed to Rome. The ancient geographer Strabo reports that Rome took from Tarquinia the fasces, bundles of rods carried as a sign of power. He adds sacred rites, divination (reading signs from the gods) and public music. One man from Tarquinia became a king of Rome.\n\nThe alphabet is another gift. The Etruscans took it from Greeks and taught it to the Romans. An Etruscan word for mask may also lie behind the English word \"person\".\n\nMuch was lost. The Roman emperor Claudius wrote twenty books of Etruscan history, and none survive. The longest Etruscan text we have lasted by accident, cut into strips to wrap an Egyptian mummy.\n\nWhat if Rome had not had the Etruscans as neighbours? Its rituals, signs of office and perhaps its writing might have looked different. Romans could have learned letters straight from Greeks, so nobody can know how different.",
+  "who": [
+    {
+      "name": "The Etruscans (Rasenna)",
+      "role": "built the city-states of Etruria",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Seianti Hanunia Tlesnasa",
+      "role": "noblewoman of Chiusi, known from her coffin and skeleton",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Thefarie Velianas",
+      "role": "ruler of Caere who dedicated a shrine at Pyrgi",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hieron of Syracuse",
+      "role": "defeated the Etruscan fleet off Cumae",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Marcus Furius Camillus",
+      "role": "Roman commander who took Veii",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Servants of Volsinii",
+      "role": "won freedom and power before Rome crushed the city",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Sarcophagus of the Spouses, National Etruscan Museum, Rome",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Villa_Giulia_-_Sarcofago_degli_sposi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Villa_Giulia_-_Sarcofago_degli_sposi.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "credit": "Gerard M, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Ancient Greek storytellers, including Herodotus",
+      "account": "The Tyrrhenians came from Lydia, in what is now Turkey, after a famine, led by a prince called Tyrrhenus.",
+      "sources": [
+        "src-strabo",
+        "src-dion",
+        "src-dna"
+      ]
+    },
+    {
+      "holder": "Dionysius of Halicarnassus and most archaeologists today",
+      "account": "They were native to Italy. A 2021 DNA study found no sign of a recent arrival from the Near East, though their non-Indo-European language remains a puzzle.",
+      "sources": [
+        "src-dion",
+        "src-dna"
+      ]
+    },
+    {
+      "holder": "The Greek historian Theopompus",
+      "account": "He wrote that Etruscan men shared women in common, and that women exercised naked and drank freely. It is a shocked outsider's picture, not an Etruscan one.",
+      "sources": [
+        "src-har"
+      ]
+    },
+    {
+      "holder": "Modern reading of Etruscan art",
+      "account": "Paintings and sculpture show upper-class women taking part in banquets and public life beside men, much more than in Greece or Rome.",
+      "sources": [
+        "src-lumen"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "painted_tombs",
+      "label": "Painted tombs at Tarquinia",
+      "low": 200,
+      "high": 200,
+      "unit": "tombs",
+      "estimate": true,
+      "source": "src-unesco",
+      "note": "Among about 6,000 graves cut in the rock."
+    },
+    {
+      "field": "graves",
+      "label": "Rock-cut graves at Tarquinia",
+      "low": 6000,
+      "high": 6000,
+      "unit": "graves",
+      "estimate": true,
+      "source": "src-unesco",
+      "note": "The Monterozzi cemetery."
+    },
+    {
+      "field": "dna",
+      "label": "People whose DNA was studied",
+      "low": 82,
+      "high": 82,
+      "unit": "people",
+      "estimate": false,
+      "source": "src-dna",
+      "note": "They lived between 800 BCE and 1000 CE, in Etruria and southern Italy."
+    },
+    {
+      "field": "linen_words",
+      "label": "Words in the surviving linen book",
+      "low": 1330,
+      "high": 1330,
+      "unit": "words",
+      "estimate": true,
+      "source": "src-linen",
+      "note": "The longest surviving Etruscan text."
+    },
+    {
+      "field": "siege",
+      "label": "Length of the siege of Veii in Roman tradition",
+      "low": 10,
+      "high": 10,
+      "unit": "years",
+      "estimate": true,
+      "source": "src-livy",
+      "note": "Livy tells it as a tradition and doubts some details."
+    }
+  ],
+  "layers": []
 }
