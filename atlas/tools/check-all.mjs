@@ -43,7 +43,7 @@ for (const c of JSON.parse(fs.readFileSync(path.resolve(ROOT, 'causes.json'), 'u
   if (c.source && !/^https:\/\//.test(c.source)) fails.push(`${name}: the source is not an https link`);
   pairs.add(key);
 }
-// the 4/5 list: each topic once, and a rating that adds up to the score it claims
+// the list of top topics: each topic once, and a rating that gives the score it claims
 const planIds = new Set();
 for (const p of JSON.parse(fs.readFileSync(path.resolve(ROOT, 'plan-4-5.json'), 'utf8'))) {
   if (planIds.has(p.id)) fails.push(`plan-4-5.json: ${p.id} is listed twice`);

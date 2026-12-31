@@ -76,7 +76,7 @@ function build() {
     }
     // the big stories by name, never cut off and never over one another: to the right of their date, else to its left
     const taken = [];
-    for (const p of state.pins.filter(p => p.importance === 5 && p.start >= a.from && p.start < a.to).sort((p, q) => !!p.outline - !!q.outline || p.start - q.start)) {
+    for (const p of state.pins.filter(p => p.importance >= 5 && p.start >= a.from && p.start < a.to).sort((p, q) => q.importance - p.importance || !!p.outline - !!q.outline || p.start - q.start)) {
       const x = X(p.start),
         name = shortTitle(p.title),
         w = nameWidth(name),

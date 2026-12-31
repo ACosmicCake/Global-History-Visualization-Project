@@ -4,7 +4,9 @@
 
 It does not measure fame, drama, age, how well it is documented, or moral worth. A low score never says that the people involved mattered less.
 
-Every record gets four ratings from 0 to 4. They add up to a total from 0 to 16, and the total sets the 1–5 score.
+Every record gets four ratings from 0 to 4. They add up to a total from 0 to 16, and the total sets a score from 1 to 5.
+
+The atlas is moving to a six-level method, described under "The six-level method" below. It applies already to every entry whose rating has a `level`, which includes all entries that stood at 4 or 5 on 31 December 2026. The total still sets the score of the others.
 
 ## The four ratings
 
@@ -82,6 +84,55 @@ Every record gets four ratings from 0 to 4. They add up to a total from 0 to 16,
 
 `node atlas/tools/importance.mjs --audit` lists what breaks these rules or needs a second look.
 
+## The six-level method
+
+The question behind every score: **if this had not happened, how different would later life on Earth or human society be, for how many, how deeply and for how long?** Judge consequences, not fame, drama, age, beauty, documentation or moral worth.
+
+### The fame rule (it overrides everything else)
+Fame never raises a score, and obscurity never lowers one. This holds at every level, including 6. For each entry, imagine that nobody today had heard of it, and that you knew only its consequences. Would you give the same level? If not, change it. Two warning signs: a well-known person, building or battle whose consequence sentence is mostly about being admired or remembered; and an unfamiliar subject from a region you know less about, where you were about to go low without naming a reason. Do not use words such as famous, iconic, celebrated or well known as a reason.
+
+### Step 1. Write the consequence
+One plain sentence: what was different afterwards, and for whom.
+
+### Step 2. Four ratings, each 0 to 4
+- **R, reach** (against the world of the time): 0 one site; 1 a city or district; 2 a country, people or large province; 3 a major world region; 4 several continents, most of humanity, or life on Earth.
+- **D, depth**: 0 symbolic or scholarly only; 1 minor or short-lived; 2 changed an institution, field, art or many lives; 3 reordered a society, economy, belief system or state, or killed or displaced a large share of a population; 4 remade how people live, catastrophic death for a civilization, or a mass extinction or change of climate state.
+- **T, time the consequences lasted** (not how long the object survived): 0 under 10 years; 1 decades; 2 a century or more; 3 several centuries; 4 millennia, or still shaping the world in a major way after several centuries. Subjects under 25 years old: at most 2. Under 150 years old: 3 only if still major today with no sign of ending. For deep time, ask how long life or climate stayed changed.
+- **B, built on it**: 0 nothing later depends on it; 1 local things only; 2 one country or field; 3 many later developments; 4 later world history, or the history of life, cannot be told without it. Do NOT consider here whether it would have happened anyway.
+
+### Step 3. Would it have happened anyway?
+Answer `no`, `later` or `soon` (someone or something else would have done the same within about a generation). `soon` is a reason to choose the lower level when you hesitate between two. For natural events answer `no`.
+
+### Step 4. Choose the level by comparing with the benchmarks
+Compare the entry with the benchmarks. It must matter at least about as much as benchmarks of its own level and clearly less than those of the level above. This comparison decides the level; the four ratings explain it. As a guide, totals 0-3 suggest level 1, 4-6 level 2, 7-9 level 3, 10-12 level 4, 13 or more level 5. If your level differs from the guide, look again before you settle.
+
+| Level | Meaning | Benchmarks |
+|---|---|---|
+| 6 | Cornerstone. Everything after it, for life or for humanity, rests on it. Very rare: about 40 entries in an atlas of 2,600 | Origin of life; Cambrian explosion; farming (the Neolithic revolution); invention of writing; Industrial Revolution |
+| 5 | Changed the course of the world, across major regions and for a very long time | Rise of flowering plants; Roman Empire; Black Death; abolition of slavery; germ theory of disease |
+| 4 | Shaped a major region or a whole field for generations | Late Devonian extinction; Mali Empire; Khmer Empire; Magna Carta; container shipping |
+| 3 | Changed a country, a people or a field | Eruption of Thera; Battle of Adwa; Treaty of Waitangi; the 1880s-90s rinderpest epidemic among Africa's cattle |
+| 2 | Changed a city, a province or a specialism | Chavin de Huantar; Zheng He's voyages; Victorian gold rush; Battle of Midway |
+| 1 | A telling moment with small consequences of its own | Chauvet cave paintings; Rhind papyrus; Dresden Codex; Sydney Opera House |
+
+### Rules
+- A part (battle, treaty, stage) is rated for what it added beyond the whole, and never above the whole.
+- People: what would differ without this person, not the size of events around them.
+- Places: what the place itself did or made possible. Works and discoveries: the change they caused.
+- All regions on equal terms. Thin records are not evidence of small consequences.
+- Being admired, visited or remembered is not a consequence. Changing what people did, made or believed is.
+- Being first earns nothing by itself.
+
+### Labels (they never change the level)
+- `toll`: mass death or suffering is central to it.
+- `window`: teaches us much about the past, though it changed little itself.
+
+### Who rates
+
+- Two raters score each entry separately, without seeing its current score. A third settles a disagreement, and the middle level counts.
+- An entry reaches level 6 only if its rating is 6 and at least one of two further judges, comparing it with the benchmarks in pairs, agrees.
+- A single writer or reviewer never gives level 6.
+
 ## Where the ratings live
 
-Ratings are in `atlas/importance.json`: `{ "<id>": { "r": 0, "d": 0, "t": 0, "l": 0, "why": "..." } }`. `why` is optional on older ratings. Topics not yet written keep theirs in `atlas/plan-4-5.json`. `node atlas/tools/importance.mjs` sets each record's `importance.score` from those ratings. Records rank by total. New records are rated on these terms when they are reviewed, and a draft's own score is replaced.
+Ratings are in `atlas/importance.json`: `{ "<id>": { "r": 0, "d": 0, "t": 0, "l": 0, "why": "..." } }`. `why` is optional on older ratings. A rating made with the six-level method has `b` (built on it) in place of `l`, and a `level` from 1 to 6 that is the score; `anyway` and `labels` are kept where given. The benchmarks keep their older numbers beside their `level`. Topics not yet written keep theirs in `atlas/plan-4-5.json`. `node atlas/tools/importance.mjs` sets each record's `importance.score` from those ratings. Records rank by total. New records are rated on these terms when they are reviewed, and a draft's own score is replaced.

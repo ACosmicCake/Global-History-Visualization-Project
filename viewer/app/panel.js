@@ -131,7 +131,7 @@ async function renderRecord(card, body) {
     <div class="p-body">
       ${r.status === 'outline' ? '<div class="outline-note">A short record: a summary drawn from the sources below.</div>' : ''}
       ${actions(r)}
-      <p class="p-status">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' (provisional)' : ''} · importance ${esc(r.importance?.score)} of 5 · ${(r.sources || []).length} source${(r.sources || []).length === 1 ? '' : 's'}</p>
+      <p class="p-status">${esc(CONF_LABEL[r.confidence] || r.confidence)}${r.provisional ? ' (provisional)' : ''} · importance ${esc(r.importance?.score)} of 6 · ${(r.sources || []).length} source${(r.sources || []).length === 1 ? '' : 's'}</p>
       ${r.audience_note ? `<div class="warn">${esc(r.audience_note)}</div>` : ''}
       ${r.card ? `<p class="lede">${esc(r.card)}</p>` : ''}
       ${r.status === 'outline' ? `<section><h3>Summary</h3><div class="prose">${paras(r.summary)}</div></section>` : ''}

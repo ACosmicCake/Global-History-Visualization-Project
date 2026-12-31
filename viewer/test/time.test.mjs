@@ -65,7 +65,10 @@ test('minImportance: a crowded date thins the least important, never past the fi
   assert.equal(time.minImportance(), 1);
   state.pins = [...at(200, 1), ...at(200, 2), ...at(100, 3), ...at(20, 5)];
   assert.equal(time.minImportance(), 3);
-  state.impOff.add(5); state.impOff.add(4); state.impOff.add(3);
+  state.pins.push(...at(300, 6));
+  assert.equal(time.minImportance(), 6);
+  state.pins.length -= 300;
+  state.impOff.add(6); state.impOff.add(5); state.impOff.add(4); state.impOff.add(3);
   assert.equal(time.minImportance(), 2);
 });
 

@@ -19,3 +19,12 @@ Changes the project owner made to `spec.md`. Where an amendment and the spec dif
 - `atlas/IMPORTANCE.md` defines the score: four ratings (reach, depth, time, leverage) add up to a total that sets the 1–5 score. Ratings are kept in `atlas/importance.json`, and `atlas/tools/importance.mjs` applies them. This replaces the guidance in spec section 4; a 5 still means visible from space.
 - Zoom thinning uses the score alone. It no longer lowers records by Wikipedia coverage.
 - Directed sequences made before this amendment stay on their records even where the new score is below 4.
+
+## A3 — A sixth level of importance (2026-12-31)
+
+**Decision (project owner):** importance runs from 1 to 6. Fame never raises or lowers a score.
+
+- Level 6 is for the few entries that everything after them rests on. Separate raters choose the level by comparing with benchmark entries (`atlas/IMPORTANCE.md`, "The six-level method").
+- All 865 entries that stood at 4 or 5 were rated again; 233 changed. Entries at 1 to 3 keep the older method until they are rated again.
+- Directed sequences stay on records that fell below 4 (`atlas/directed-kept.json`).
+- Wherever the spec says "importance 5" or "4–5", read "5 or 6" and "4–6".

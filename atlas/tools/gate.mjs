@@ -1,6 +1,8 @@
 // Quality gate (spec section 10). Usage: node atlas/tools/gate.mjs <id> [<id> ...] | --all
 // Exit code 0 when every record passes. Prints FAIL lines (blocking) and WARN lines (advisory).
-import { ENUMS, SCHEMA_VERSION, allIds, exists, load, words } from './lib.mjs';
+import { ENUMS, SCHEMA_VERSION, allIds, exists, load, readJSON, words } from './lib.mjs';
+
+const DIRECTED_KEPT = readJSON('directed-kept.json', []);
 
 // Wikipedia and its mirrors are maps to sources, never sources (spec 5.2)
 const WIKI = /wikipedia.org|wikiwand.com|handwiki.org|dbpedia.org|wiki2.org|everybodywiki.com|alchetron.com|justapedia.org|wikizero|wikimili.com|baike\.baidu\.com|baike\.com|fandom\.com|erenow\.(org|net|com)|libgen|z-lib|annas-archive|pdfdrive|vdoc\.pub|dokumen\.pub|newworldencyclopedia.org|infogalactic|everipedia|academic\.ru|en-academic\.com|ancient-origins\.net/i;   // wikis, mirrors, pirated book copies
@@ -30,8 +32,8 @@ export function gate(rec) {
   F(ENUMS.kind.includes(rec.kind), 'bad kind');
   F(ENUMS.scale.includes(rec.scale), 'bad scale');
   F(ENUMS.confidence.includes(rec.confidence), 'bad confidence');
-  F(rec.importance && [1, 2, 3, 4, 5].includes(rec.importance.score) && isStr(rec.importance.justification),
-    'importance needs score 1-5 and justification');
+  F(rec.importance && [1, 2, 3, 4, 5, 6].includes(rec.importance.score) && isStr(rec.importance.justification),
+    'importance needs score 1-6 and justification');
 
   // --- reading depths
   W(words(rec.summary) <= 45, `summary is ${words(rec.summary)} words (target ≤ 45)`);
@@ -135,9 +137,8 @@ export function gate(rec) {
   // --- animation
   const a = rec.animation || {};
   F(ENUMS.template.includes(a.template), 'animation.template bad');
-  // Directed sequences made before the rescoring of amendment A2 stay, whatever the new score.
-  const DIRECTED_BEFORE_A2 = ['0250-classic-maya-period', '1368-ming-great-wall', '1945-08-09-nagasaki-bombing', '1953-cuban-revolution', '1990-end-of-apartheid', 'place-cusco', 'place-giza-pyramids', 'place-tenochtitlan', 'place-troy'];
-  if (a.template === 'directed' && !DIRECTED_BEFORE_A2.includes(rec.id)) F(rec.importance && rec.importance.score >= 4, 'directed sequences only for importance 4-5');
+  // Directed sequences made before a rescoring (amendments A2 and A3) stay, whatever the new score.
+  if (a.template === 'directed' && !DIRECTED_KEPT.includes(rec.id)) F(rec.importance && rec.importance.score >= 4, 'directed sequences only for importance 4-6');
   F(Array.isArray(a.beats) && a.beats.length >= 2, 'animation needs ≥ 2 beats');
   for (const b of a.beats || []) F(isStr(b.span) && isStr(b.action) && isStr(b.caption) && refOk(b.source), `beat "${(b.caption || '').slice(0, 30)}": span, action, caption, source id`);
   F((a.beats || []).some(b => b.consequence === true), 'no beat flagged consequence: true');
@@ -191,7 +192,7 @@ function outlineGate(rec, F, W, fail, warn) {
   F(ENUMS.kind.includes(rec.kind), 'bad kind');
   F(ENUMS.scale.includes(rec.scale), 'bad scale');
   F(ENUMS.confidence.includes(rec.confidence), 'bad confidence');
-  F(rec.importance && [1, 2, 3, 4, 5].includes(rec.importance.score) && isStr(rec.importance.justification), 'importance needs score 1-5 and justification');
+  F(rec.importance && [1, 2, 3, 4, 5, 6].includes(rec.importance.score) && isStr(rec.importance.justification), 'importance needs score 1-6 and justification');
   F(words(rec.summary) >= 15 && words(rec.summary) <= 90, `summary is ${words(rec.summary)} words (15-90)`);
   const srcs = Array.isArray(rec.sources) ? rec.sources : [], ids = new Set(srcs.map(s => s.id));
   F(srcs.length >= 2, 'outline needs ≥ 2 opened sources');
@@ -221,7 +222,7 @@ function outlineGate(rec, F, W, fail, warn) {
   W(Array.isArray(rec.related) && rec.related.length > 0, 'no related links yet');
   if (rec.animation) { // optional at outline stage (OUTLINE_BRIEF.md); when present it must be sourced and stand alone
     const a = rec.animation, beats = Array.isArray(a.beats) ? a.beats : [];
-    F(ENUMS.template.includes(a.template) && a.template !== 'directed', 'outline animation.template bad (directed is for importance 4-5 full records)');
+    F(ENUMS.template.includes(a.template) && a.template !== 'directed', 'outline animation.template bad (directed is for importance 4-6 full records)');
     F(beats.length >= 1 && beats.every(b => isStr(b.span) && isStr(b.action) && isStr(b.caption) && ids.has(b.source)), 'every beat needs span, action, caption and a source id');
     F(beats.every(b => words(b.caption) <= 30), 'outline beat captions must be under 30 words');
     W(beats.some(b => b.consequence === true), 'no beat flagged consequence');

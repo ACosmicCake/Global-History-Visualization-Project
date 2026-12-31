@@ -34,7 +34,7 @@ export function visiblePins() {
 
 // Sprite size in screen pixels. Importance sets how loud a pin is: large markers for 5s, medium for 4s, small dots for the rest, which become markers as the camera closes in. The camera height eases
 // it (a little larger close in), and the hovered and selected pins grow. Sprites keep a constant pixel size, so pins stay crisp at every zoom.
-export const PIN_SIZE = { 5: 38, 4: 26 },
+export const PIN_SIZE = { 6: 46, 5: 38, 4: 26 },
   DOT_SIZE = { 3: 20, 2: 17, 1: 15 };
 export function pinPx(p, alt, big) {
   const near = 1 - Math.min(1, Math.max(0, (Math.log(alt) - Math.log(0.08)) / (Math.log(3) - Math.log(0.08)))); // 0 far .. 1 close
@@ -77,7 +77,7 @@ export function drawLabel(text) {
 export const labelMin = () => {
   const a = state.alt;
   return a > 1.9 ? 5 : a >= CLOSE_AT[3] ? 4 : a >= CLOSE_AT[2] ? 3 : a >= CLOSE_AT[1] ? 2 : 1;
-}; // 5s are always named, 4s when there's room, the rest as they come to stand out, or on hover
+}; // 5s and 6s are always named, 4s when there's room, the rest as they come to stand out, or on hover
 
 export const pinSprites = new Map(); // id -> { group, sprite, halo, label, p }
 export const pinData = new Map(); // id -> the datum object handed to globe.gl (kept stable between renders)
