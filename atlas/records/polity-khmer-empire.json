@@ -1,15 +1,14 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "audience_note": null,
-  "author": "historian-agent:o-s75",
-  "updated": "2026-12-24",
+  "author": "historian-agent:polity-khmer-empire",
+  "updated": "2026-12-31",
   "id": "polity-khmer-empire",
   "kind": "polity",
   "title": "Khmer Empire",
-  "summary": "Southeast Asian state dated from 802 CE, when Jayavarman II took the title chakravartin, to 1431, when the Thai kingdom of Ayutthaya took Angkor. Angkor served as its capital for the following centuries; at its peak the empire covered much of what is now Cambodia, Thailand, Laos and southern Vietnam.",
+  "summary": "A kingdom centred on Angkor, in today's Cambodia, ruled much of mainland Southeast Asia from the 9th century. It built huge temples and waterworks. Its end is debated; 1431 is the traditional date for leaving Angkor.",
   "when": {
     "start": {
       "year": 802
@@ -19,47 +18,50 @@
     },
     "precision": "year",
     "uncertainty": {
-      "note": "Conventional start and end dates from World History Encyclopedia; UNESCO places the Khmer capitals at Angkor between the 9th and the 15th century."
+      "start_minus_years": 32,
+      "start_plus_years": 20,
+      "end_minus_years": 100,
+      "end_plus_years": 0,
+      "note": "802 comes from later inscriptions, and Vickery reports evidence that Jayavarman II was king or active earlier. 1431 is the traditional date; sediment shows decline from the early 14th century."
     },
     "as_recorded": [
       {
-        "calendar": "CE",
-        "value": "lasting from 802 CE to 1431 CE",
-        "source": "src-whe-khmer"
+        "calendar": "Saka era / CE",
+        "value": "724 (śaka)/AD 802",
+        "source": "src-vickery"
       },
       {
-        "calendar": "CE",
-        "value": "In 802 CE he took the title chakravartin",
-        "source": "src-whe-khmer"
-      },
-      {
-        "calendar": "CE",
-        "value": "from the 9th to the 15th century",
-        "source": "src-unesco-668"
+        "calendar": "CE (chronicle tradition)",
+        "value": "moved the capital to Bassan in Srei Santhor in 1431",
+        "source": "src-nab"
       }
     ],
-    "display": "802–1431"
+    "display": "802–1431 (both dates conventional)"
   },
   "where": {
-    "lat": 13.4388888889,
-    "lon": 103.8677777778,
+    "lat": 13.44062,
+    "lon": 103.85898,
     "elevation_m": null,
-    "modern_name": "Angkor, Cambodia (capital pinned: Angkor, named as capital by World History Encyclopedia; UNESCO point within the 400 km2 Angkor Archaeological Park)",
-    "historical_name": "Angkor, capital of the Khmer Empire",
+    "modern_name": "Angkor Thom, Siem Reap province, Cambodia",
+    "historical_name": "Angkor (Yashodharapura), capital of the Khmer Empire",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 10,
     "coordinate_sources": [
-      "src-unesco-xml",
-      "src-unesco-668"
-    ]
+      "src-gn-thom",
+      "src-gn-wat"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-icomos"
   },
   "regions": [
     "south_eastern_asia"
   ],
   "domains": [
-    "civilizations_empires"
+    "civilizations_empires",
+    "built_world"
   ],
   "scale": "civilization",
   "importance": {
@@ -71,50 +73,399 @@
     {
       "id": "place-angkor-wat",
       "type": "related"
+    },
+    {
+      "id": "place-bayon-temple",
+      "type": "related"
+    },
+    {
+      "id": "person-jayavarman-vii",
+      "type": "related"
+    },
+    {
+      "id": "polity-funan-and-oc-eo",
+      "type": "related"
+    },
+    {
+      "id": "0100-indianization-of-southeast-asia",
+      "type": "related"
+    },
+    {
+      "id": "1250-tai-migrations-into-mainland-southeast-asia",
+      "type": "related"
+    },
+    {
+      "id": "1351-ayutthaya-kingdom",
+      "type": "related"
     }
   ],
   "sources": [
     {
-      "id": "src-whe-khmer",
-      "url": "https://www.worldhistory.org/Khmer_Empire/",
-      "title": "Khmer Empire",
-      "publisher": "World History Encyclopedia",
-      "author": "Rodrigo Quijada Plubins",
-      "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "reference",
+      "id": "src-icomos",
+      "url": "https://whc.unesco.org/archive/advisory_body_evaluation/668.pdf",
+      "title": "Angkor (Cambodia), No. 668: advisory body evaluation",
+      "publisher": "ICOMOS, published by the UNESCO World Heritage Centre",
+      "author": "ICOMOS",
+      "date_published": "1992",
+      "accessed": "2026-12-31",
+      "class": "government",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "summary",
-        "where"
+        "what",
+        "how",
+        "animation.beats",
+        "when"
       ]
     },
     {
-      "id": "src-unesco-668",
+      "id": "src-vickery",
+      "url": "http://michaelvickery.org/vickery2004legend.pdf",
+      "title": "A legend concerning Jayavarman II",
+      "publisher": "Michael Vickery (author site)",
+      "author": "Michael Vickery",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation.beats",
+        "when.uncertainty"
+      ]
+    },
+    {
+      "id": "src-smith",
+      "url": "https://www.smithsonianmag.com/history/lost-city-cambodia-180958508",
+      "title": "The Lost City of Cambodia",
+      "publisher": "Smithsonian Magazine",
+      "author": "Joshua Hammer",
+      "date_published": "2016-04",
+      "accessed": "2026-12-31",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation.beats",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-mahen",
+      "url": "https://www.cambridge.org/core/journals/antiquity/article/mahendraparvata-an-early-angkorperiod-capital-defined-through-airborne-laser-scanning-at-phnom-kulen/CAC3E93D6046CC27D862C1E333FD0713",
+      "title": "Mahendraparvata: an early Angkor-period capital defined through airborne laser scanning at Phnom Kulen",
+      "publisher": "Antiquity (Cambridge University Press)",
+      "author": "Jean-Baptiste Chevance, Damian Evans and others",
+      "date_published": "2019-10-15",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-kohker",
+      "url": "https://whc.unesco.org/en/list/1667",
+      "title": "Koh Ker: Archaeological Site of Ancient Lingapura or Chok Gargyar",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation.beats"
+      ]
+    },
+    {
+      "id": "src-sedov",
+      "url": "https://cdn.angkordatabase.asia/libs/docs/publications/angkor-society-and-state/l-a-sedov-angkor-society-and-state-in-The-Early-State-Claessen-Skalnik-Mouton-1978_2024-06-12-041610_puuo.pdf",
+      "title": "Angkor: Society and State, in The Early State",
+      "publisher": "Mouton (copy hosted by Angkor Database)",
+      "author": "Leonid A. Sedov",
+      "date_published": "1978",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "card",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-guide",
+      "url": "https://www.theangkorguide.com/text/part-two/small-circuit/taprohm.htm",
+      "title": "Ta Prohm (guide text on the temple and its 1186 stele)",
+      "publisher": "The Angkor Guide",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "animation.beats",
+        "who"
+      ]
+    },
+    {
+      "id": "src-cpa",
+      "url": "https://www.cpamedia.com/article.php?pg=archive&acid=120518151929&aiid=141215120947",
+      "title": "A 13th Century Chinese Visitor to Angkor",
+      "publisher": "CPA Media",
+      "author": "Andrew Forbes",
+      "date_published": "2012",
+      "accessed": "2026-12-31",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "how",
+        "who",
+        "animation.beats",
+        "card"
+      ]
+    },
+    {
+      "id": "src-nla",
+      "url": "https://www.library.gov.au/learn/digital-classroom/angkorkhmer-empire-802-1431/way-life-khmer-empire",
+      "title": "The way of life in the Khmer Empire",
+      "publisher": "National Library of Australia",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "how",
+        "who",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-syd",
+      "url": "https://www.eurekalert.org/news-releases/787484",
+      "title": "New research casts doubt on cause of Angkor's collapse",
+      "publisher": "University of Sydney (EurekAlert)",
+      "author": null,
+      "date_published": "2019-02-25",
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation.beats",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-buck",
+      "url": "https://jsis.washington.edu/wordpress/wp-content/uploads/sites/7/2020/05/Climate-as-Contributing-Factor-Demise-Angkor.pdf",
+      "title": "Climate as a contributing factor in the demise of Angkor, Cambodia",
+      "publisher": "PNAS (copy on University of Washington site)",
+      "author": "Brendan M. Buckley and others",
+      "date_published": "2010-04-13",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "perspectives",
+        "animation.beats",
+        "card"
+      ]
+    },
+    {
+      "id": "src-nab",
+      "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/3410/1/Post_Angkor_Period_en_027_036.pdf",
+      "title": "Post-Angkor period report: Longvek, site overview",
+      "publisher": "Nara National Research Institute for Cultural Properties",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "when",
+        "animation.beats"
+      ]
+    },
+    {
+      "id": "src-nhim",
+      "url": "https://www.yosothor.org/uploads/images/Udaya/Udaya_pdf/Udaya-Yosothor/No-15-2020/ARTICLES/02-02_Nhim_Sotheavin_Udaya15_2021.pdf",
+      "title": "Considerations Regarding the Fall of Longvek",
+      "publisher": "Udaya, Journal of Khmer Studies",
+      "author": "Nhim Sotheavin",
+      "date_published": "2021",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation.beats",
+        "who"
+      ]
+    },
+    {
+      "id": "src-668",
       "url": "https://whc.unesco.org/en/list/668",
       "title": "Angkor",
       "publisher": "UNESCO World Heritage Centre",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
       "class": "government",
       "opened": true,
       "supports": [
-        "where",
-        "summary",
-        "when.as_recorded"
+        "what",
+        "why_it_matters",
+        "numbers"
       ]
     },
     {
-      "id": "src-unesco-xml",
-      "url": "https://whc.unesco.org/en/list/xml/",
-      "title": "UNESCO World Heritage List, full dataset (XML) with site coordinates",
-      "publisher": "UNESCO World Heritage Centre (XML dataset)",
+      "id": "src-ayut",
+      "url": "https://whc.unesco.org/en/list/576",
+      "title": "Historic City of Ayutthaya",
+      "publisher": "UNESCO World Heritage Centre",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-guimet",
+      "url": "https://www.guimet.fr/en/our-collections/southeast-asia/portrait-king-jayavarman-vii",
+      "title": "Portrait of King Jayavarman VII",
+      "publisher": "Musée national des arts asiatiques Guimet",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation.beats"
+      ]
+    },
+    {
+      "id": "src-gn-kulen",
+      "url": "https://www.geonames.org/1830453/phnum-kulen.html",
+      "title": "Phnum Kulen (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-bakheng",
+      "url": "https://www.geonames.org/11559411/phnum-bakheng.html",
+      "title": "Phnum Bakheng (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-kohker",
+      "url": "https://www.geonames.org/1828000/kaoh-ker.html",
+      "title": "Kaoh Ker (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-wat",
+      "url": "https://www.geonames.org/1831948/angkor-wat.html",
+      "title": "Angkor Wat (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-thom",
+      "url": "https://www.geonames.org/1831949/prasat-angkor-thum.html",
+      "title": "Prasat Angkor Thum (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-prohm",
+      "url": "https://www.geonames.org/8224690/ta-prohm.html",
+      "title": "Ta Prohm (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-krom",
+      "url": "https://www.geonames.org/1830527/phnum-kraom.html",
+      "title": "Phnum Kraom (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-pp",
+      "url": "https://www.geonames.org/1821306/phnom-penh.html",
+      "title": "Phnom Penh (place record)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -122,7 +473,7 @@
       ]
     }
   ],
-  "reviewer_note": "Pinned at Angkor as the capital WHE names for the empire after 802; UNESCO says the park holds the remains of different capitals, so earlier capital sites are not pinned. UNESCO's point is not Angkor Wat itself (about 3 km away on the existing Angkor Wat record).",
+  "reviewer_note": "Least sure: the meaning of 802 and 1431, how far the 79,365 temple servants were unfree, and the thin secondary source for the Ta Prohm stele figures.",
   "published_at": "2026-10-22T14:07:25.711Z",
   "changelog": [
     {
@@ -139,41 +490,277 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "template": "directed",
+    "duration_s": 156,
     "beats": [
       {
         "span": "0802",
-        "action": "marker.pin { at: [13.56, 104.1], label: 'Jayavarman II' }",
-        "caption": "Jayavarman II takes the title of universal ruler. The Khmer Empire counts from this year.",
-        "source": "src-whe-khmer",
+        "action": "marker.pin { at: [13.58302, 104.07061], label: 'Phnom Kulen' }",
+        "caption": "Later inscriptions give 802 for the reign of Jayavarman II, linked to Mount Mahendra, today Phnom Kulen.",
+        "source": "src-vickery",
         "consequence": false
       },
       {
-        "span": "1150",
-        "action": "marker.pin { at: [13.4125, 103.867], label: 'Angkor' }",
-        "caption": "Angkor is the capital for centuries.",
-        "source": "src-unesco-668",
+        "span": "0900",
+        "action": "marker.pin { at: [13.42374, 103.85615], label: 'Phnom Bakheng' }",
+        "caption": "Around 900, the new capital of Yashovarman has its state temple on Phnom Bakheng and a huge reservoir.",
+        "source": "src-icomos",
+        "consequence": false
+      },
+      {
+        "span": "0928",
+        "action": "marker.pin { at: [13.78911, 104.5378], label: 'Koh Ker' }",
+        "caption": "From 928 to 944, Koh Ker, away to the north-east, is the only capital.",
+        "source": "src-kohker",
+        "consequence": false
+      },
+      {
+        "span": "1113",
+        "action": "marker.pin { at: [13.41237, 103.86661], label: 'Angkor Wat' }",
+        "caption": "Suryavarman II, king from 1113, has Angkor Wat built, a temple for the god Vishnu.",
+        "source": "src-icomos",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1177",
+        "action": "pulse { lat: 13.44062, lon: 103.85898, radius_km: 8, label: 'Cham sack' }",
+        "caption": "In 1177 the Cham attack and sack Angkor.",
+        "source": "src-icomos",
+        "consequence": true
+      },
+      {
+        "span": "1186",
+        "action": "marker.pin { at: [13.43445, 103.88904], label: 'Ta Prohm' }",
+        "caption": "A stone of 1186 says 79,365 people from 3,140 villages are in the service of the Ta Prohm temple.",
+        "source": "src-guide",
         "consequence": false
       },
       {
         "span": "1200",
         "action": "polity.show { names: [Khmer Empire], as_of: 1200, label: 'Khmer Empire', keep: 0 }",
-        "caption": "At its peak it covers much of what is now Cambodia, Thailand, Laos and southern Vietnam.",
-        "source": "src-whe-khmer",
+        "caption": "From the 800s into the 1300s the Khmer kingdom holds sway over large parts of mainland Southeast Asia.",
+        "source": "src-buck",
         "consequence": false
       },
       {
-        "span": "1431",
-        "action": "flow.arcs { from: [14.35, 100.56], to: [13.41, 103.87], labels: ['Ayutthaya'] }",
-        "caption": "The Thai kingdom of Ayutthaya takes Angkor.",
-        "source": "src-whe-khmer",
+        "span": "1296",
+        "action": "marker.pin { at: [13.44062, 103.85898], label: 'Angkor markets' }",
+        "caption": "Zhou Daguan, a Chinese envoy visiting in 1296 and 1297, sees women running the markets and many slaves.",
+        "source": "src-cpa",
+        "consequence": false
+      },
+      {
+        "span": "1300",
+        "action": "pulse { lat: 13.44062, lon: 103.85898, radius_km: 3, label: 'Quieter centre' }",
+        "caption": "In the early 1300s, mud from the Angkor Thom moat shows land use in the city centre starting to decline.",
+        "source": "src-syd",
         "consequence": true
+      },
+      {
+        "span": "1350",
+        "action": "marker.pin { at: [13.2857, 103.81375], label: 'Choked canal' }",
+        "caption": "Tree rings show severe mid-1300s drought. Later in the century, sand fills a main canal running toward Phnom Krom.",
+        "source": "src-buck",
+        "consequence": true
+      },
+      {
+        "span": "1431",
+        "action": "route.draw { points: [13.44062, 103.85898, 11.56245, 104.91601], labels: ['Angkor', 'Phnom Penh'] }",
+        "caption": "By chronicle tradition, Ayutthaya invades, and in 1431 King Ponhea Yat leaves Angkor for Bassan, later moving the capital to Phnom Penh.",
+        "source": "src-nab",
+        "consequence": true
+      },
+      {
+        "span": "1546",
+        "action": "marker.pin { at: [13.41237, 103.86661], label: 'Angkor Wat repairs' }",
+        "caption": "King Ang Chan returns to Angkor, and in 1546 work begins to restore a gallery of Angkor Wat.",
+        "source": "src-nhim",
+        "consequence": true
+      },
+      {
+        "span": "2012",
+        "action": "marker.pin { at: [13.58302, 104.07061], label: 'Laser survey' }",
+        "caption": "In 2012 laser scans from a helicopter reveal reservoirs, canals and streets hidden under the forest of Phnom Kulen.",
+        "source": "src-smith",
+        "consequence": false
       }
     ]
-  }
+  },
+  "card": "From the 9th century Khmer kings ruled a large part of mainland Southeast Asia. Around their capital, Angkor, people built temples, reservoirs and canals. Inscriptions also show many people bound to serve temples. The city declined over a long time, and experts still argue why.",
+  "what": "The Khmer are the main people of Cambodia. Their empire is usually counted from 802 CE, when King Jayavarman II is said to have ruled from a mountain now called Phnom Kulen. That date comes from inscriptions carved long afterwards. The fullest story of a ceremony there is on a stone of 1052, which gives no date for it. The historian Michael Vickery doubts that we know what it really marks.\n\nAbout half a century later Yashovarman founded a lasting capital, later called Angkor. Kings sometimes moved away: from 928 to 944 Koh Ker was the capital. Later kings added great works. Suryavarman II began the temple of Angkor Wat after 1113. In 1177 the Cham sacked Angkor. Jayavarman VII, who became king in 1181, built a walled capital, Angkor Thom, and made Mahayana Buddhism the state religion.\n\nThe Khmer held sway far beyond today's Cambodia, across large parts of mainland Southeast Asia. New states grew to the west, among them Ayutthaya in today's Thailand.\n\nThe traditional story says that Ayutthaya took Angkor in 1431 and that King Ponhea Yat moved away, later to Phnom Penh. Research shows a slower change. Land use inside Angkor Thom was falling more than a century earlier, and long droughts and floods damaged the waterworks. Angkor was not forgotten: King Ang Chan returned in the 16th century, and repairs at Angkor Wat began in 1546.",
+  "how": "Water and rice fed the capital. Engineers led river water into very large reservoirs, called barays, and spread it through canals and dikes. This helped farmers manage wet and dry seasons. By the late 12th century the network covered nearly 1,000 square kilometres.\n\nTemples organised much of life. Inscriptions hold long lists of people called slaves. Temple fields were worked by people called khnum, whom the historian Leonid Sedov places between slaves and serfs: they could be sold and inherited. At small temples run by noble families, Sedov estimated, the temple consumed about 60 percent of the rice its khnum grew. A stele (an inscribed stone slab) of 1186 says 3,140 villages and 79,365 people served one great temple, Ta Prohm. Sedov counts about 6,000 khnum belonging to the temple itself; other communities also helped supply it.\n\nA Chinese envoy, Zhou Daguan, visited in 1296 and 1297. He described a king who held two audiences a day, markets run by women, and slaves, many reportedly taken from hill peoples. His is the only eyewitness account that survives, and he saw Angkor as an outsider.",
+  "why_it_matters": "Angkor still stands. UNESCO, the United Nations body for culture, calls it one of the most important archaeological sites in South-East Asia. Its park covers some 400 square kilometres and holds the remains of several Khmer capitals, including Angkor Wat and the Bayon temple.\n\nThe story also keeps changing. Lasers flown over the forest, a method called lidar, have revealed streets, ponds, dams and canals that were hidden under trees. They show that the Khmer built cities, not only temples.\n\nThe empire's fading also left room for others. UNESCO says Ayutthaya extended its power to fill the gap left by the fall of Angkor. For people today, Angkor is a warning too: a city that depended on a large, linked water system was exposed when the weather swung between drought and flood.\n\nWhat if the droughts and floods had not come? Angkor might have kept its waterworks longer. But rival states, sea trade and choices by its own leaders also mattered, so nobody can say it would have survived.",
+  "layers": [
+    "civilizations_empires"
+  ],
+  "who": [
+    {
+      "name": "Jayavarman II",
+      "role": "king counted as the founder",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Yashovarman",
+      "role": "founded the lasting capital later called Angkor",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Suryavarman II",
+      "role": "began Angkor Wat",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jayavarman VII",
+      "role": "rebuilt after the Cham sack and built Angkor Thom",
+      "type": "person",
+      "record_id": "person-jayavarman-vii"
+    },
+    {
+      "name": "Temple workers (khnum)",
+      "role": "people bound to serve temples and grow their rice",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Women traders of Angkor",
+      "role": "ran the daily markets, as Zhou Daguan saw them",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Zhou Daguan",
+      "role": "Chinese envoy who described Angkor",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ponhea Yat",
+      "role": "king who left Angkor, by chronicle tradition",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Ang Chan",
+      "role": "16th-century king who returned to Angkor",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Kambujadesa",
+      "language": "sa",
+      "transliteration": "Kambujadeśa",
+      "period": "used in Angkor-period inscriptions"
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The usual telling of the founding",
+      "account": "In 802 Jayavarman II was consecrated on Phnom Kulen as king, which starts the Khmer Empire.",
+      "sources": [
+        "src-smith"
+      ]
+    },
+    {
+      "holder": "Historian Michael Vickery",
+      "account": "The date is found only in later records, the fullest story gives no date, and what 802 means is unknown.",
+      "sources": [
+        "src-vickery"
+      ]
+    },
+    {
+      "holder": "Traditional account of the end",
+      "account": "Ayutthaya attacked and took Angkor in 1431, and the king moved the capital away.",
+      "sources": [
+        "src-nab",
+        "src-smith"
+      ]
+    },
+    {
+      "holder": "Sediment research led by Dan Penny",
+      "account": "Activity in the centre faded gradually for over a century; the elite had left before the waterworks failed.",
+      "sources": [
+        "src-syd"
+      ]
+    },
+    {
+      "holder": "Tree-ring research led by Brendan Buckley",
+      "account": "Long droughts and violent monsoon years damaged water supply and farming, alongside political and economic pressures.",
+      "sources": [
+        "src-buck"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "people",
+      "label": "People serving Ta Prohm temple",
+      "low": 79365,
+      "high": 79365,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "1186",
+      "source": "src-guide",
+      "note": "Figure given on the temple stele; \"involved in the service\", not a count of slaves."
+    },
+    {
+      "field": "villages",
+      "label": "Villages serving Ta Prohm temple",
+      "low": 3140,
+      "high": 3140,
+      "unit": "villages",
+      "estimate": false,
+      "as_of": "1186",
+      "source": "src-guide",
+      "note": "From the same stele."
+    },
+    {
+      "field": "water_system",
+      "label": "Area of the Angkor water system",
+      "low": 1000,
+      "high": 1000,
+      "unit": "square kilometres",
+      "estimate": true,
+      "as_of": "end of the 12th century",
+      "source": "src-buck",
+      "note": "The source says nearly 1,000."
+    },
+    {
+      "field": "park",
+      "label": "Angkor Archaeological Park today",
+      "low": 400,
+      "high": 400,
+      "unit": "square kilometres",
+      "estimate": true,
+      "as_of": "present",
+      "source": "src-668",
+      "note": "UNESCO says some 400 km2, including forest."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Angkor Wat seen from the air, 2007",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Angkor_Wat_aerial_view.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Angkor_Wat_aerial_view.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "credit": "Steve Jurvetson from Menlo Park, USA / https://www.flickr.com/photos/44124348109@N01/2164840851",
+      "verified": true
+    }
+  ]
 }

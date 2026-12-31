@@ -1,54 +1,57 @@
 {
   "id": "0900-persianate-world",
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 4,
+  "status": "published",
   "kind": "process",
   "title": "Persian as a language of courts and literature across Asia",
-  "summary": "New Persian first appears as a literary language in the late ninth century at the court of the Samanids, whose capital Bukhara and Samarkand became centres of Persian art and letters. By the eleventh century it was a language of literature, administration and science, and Ferdowsi's Shahnameh became Iran's national epic. Carried by Turkic, Mongol and Indian dynasties into Central Asia and North India, Persian language and culture shaped Islamic civilisation from Anatolia to the fringes of China until the nineteenth century.",
+  "summary": "New Persian, written in Arabic script, grew up in northeast Iran and Central Asia. Courts, poets and clerks then used it from Anatolia to Bengal for centuries, until other languages replaced it, in British India in the 1830s.",
   "when": {
     "start": {
-      "year": 900
+      "year": 850
     },
     "end": {
       "year": 1850
     },
     "precision": "century",
     "uncertainty": {
-      "start_minus_years": 50,
+      "start_minus_years": 100,
       "start_plus_years": 50,
-      "end_minus_years": 50,
+      "end_minus_years": 20,
       "end_plus_years": 50,
-      "note": "Iranica: the oldest known Persian poets are recorded at the Samanid court in the late 9th century, and Persian culture led Islamic civilisation from the 11th up until the 19th century."
+      "note": "Court poets are recorded from the second half of the 9th century; a New Persian inscription may be older (usually dated 751-52). In India the official role ended in the 1830s, but Persian writing and teaching went on."
     },
     "as_recorded": [
       {
         "calendar": "Gregorian",
-        "value": "The oldest known Persian poets are recorded in the second half of the 9th century at the Samanid court",
+        "value": "The oldest known Persian poets are recorded in the second half of the 9th century",
         "source": "src-iranica-early-new-persian"
       },
       {
         "calendar": "Gregorian",
-        "value": "cities of Bukhara (the Samanid capital) and Samarkand became centers of Persian art and literature",
-        "source": "src-encyclopedia-samanid"
+        "value": "the official language of the empire from 1582 to 1835",
+        "source": "src-iranica-india"
       }
     ],
-    "display": "c. 900 – 19th century"
+    "display": "c. 850 to the 19th century"
   },
   "where": {
     "lat": 39.77472,
     "lon": 64.42861,
     "elevation_m": null,
-    "modern_name": "Bukhara, Uzbekistan (Samanid capital and early focal center of the New Persian literary renaissance)",
-    "historical_name": "Bukhara, Samanid State",
+    "modern_name": "Bukhara, Uzbekistan",
+    "historical_name": "Bukhara, seat of the Samanid court",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 50,
     "coordinate_sources": [
-      "src-unesco-bukhara"
-    ]
+      "src-unesco-bukhara",
+      "src-gn-bukhara"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-iranica-early-new-persian"
   },
   "regions": [
     "central_asia",
@@ -62,7 +65,7 @@
   "scale": "civilization",
   "importance": {
     "score": 4,
-    "justification": "Made Persian the shared language of courts and literature across much of Asia for nearly a millennium (R4 D3 T4 L2)."
+    "justification": "For many centuries a shared language of courts, literature and government across much of Asia."
   },
   "confidence": "established",
   "audience_note": null,
@@ -82,39 +85,123 @@
     {
       "id": "polity-timurid-empire",
       "type": "related"
+    },
+    {
+      "id": "1206-delhi-sultanate",
+      "type": "related"
+    },
+    {
+      "id": "person-akbar",
+      "type": "related"
+    },
+    {
+      "id": "polity-ottoman-empire",
+      "type": "related"
+    },
+    {
+      "id": "1389-hafez-divan",
+      "type": "contemporary"
+    },
+    {
+      "id": "person-rumi",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 32,
+    "duration_s": 165,
     "beats": [
       {
-        "span": "0890",
-        "action": "marker.pin { at: [39.77472, 64.42861], label: 'Bukhara' }",
-        "caption": "At the court of the Samanids in Bukhara poets write in a new form of Persian.",
-        "source": "src-encyclopedia-samanid",
-        "consequence": false
-      },
-      {
-        "span": "1010",
-        "action": "marker.pin { at: [36.49, 59.52], label: 'Ferdowsi' }",
-        "caption": "Ferdowsi’s Shahnameh becomes the national epic of Iran.",
+        "span": "0651",
+        "action": "region.fill { lat: 36.48372, lon: 59.51882, radius_km: 450, label: 'Khorasan' }",
+        "caption": "After 651 Arab armies conquer Khorasan. There the spoken Persian slowly becomes New Persian, written in Arabic script.",
         "source": "src-iranica-early-new-persian",
         "consequence": false
       },
       {
-        "span": "1300",
-        "action": "flow.arcs { from: [39.77472, 64.42861], to: [28.6, 77.2, 37.87, 32.48, 38.07, 46.29], labels: [Delhi, Anatolia, Tabriz] }",
-        "caption": "Turkic, Mongol and Indian rulers all use Persian for poetry and for government.",
-        "source": "src-encyclopedia-samanid",
+        "span": "0914",
+        "action": "marker.pin { at: [39.77472, 64.42861], label: 'Rudaki in Bukhara' }",
+        "caption": "Nasr II begins his reign. At his court in Bukhara the poet Rudaki becomes his praise singer and companion.",
+        "source": "src-iranica-rudaki",
         "consequence": false
       },
       {
-        "span": "1800",
-        "action": "region.fill { lat: 35, lon: 58, radius_km: 2400, label: 'The Persianate world' }",
-        "caption": "From Anatolia to the edge of China it shapes culture until the 19th century.",
-        "source": "src-iranica-early-new-persian",
+        "span": "1010-03",
+        "action": "marker.pin { at: [36.48372, 59.51882], label: 'Shahnameh finished' }",
+        "caption": "Firdawsi of Tus finishes the Shahnameh. The painting shown was made for a copy some five centuries later.",
+        "source": "src-iranica-ferdowsi",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "1076",
+        "action": "marker.pin { at: [31.558, 74.35071], label: 'Poet in Lahore' }",
+        "caption": "Persian poetry has reached India. In Lahore the poet Masud Sad Salman writes praise for the Ghaznavid governor.",
+        "source": "src-iranica-masud",
+        "consequence": false
+      },
+      {
+        "span": "1206",
+        "action": "flow.arcs { from: [39.77472, 64.42861, 29.61031, 52.53113], to: [28.65195, 77.23149], labels: ['Delhi'], alt: 0.6 }",
+        "caption": "The Delhi Sultanate is founded. Its generous rulers draw poets and scholars from Persia and Central Asia.",
+        "source": "src-iranica-india",
+        "consequence": false
+      },
+      {
+        "span": "1353",
+        "action": "marker.pin { at: [29.61031, 52.53113], label: 'Jahan Malik Khatun' }",
+        "caption": "In Shiraz, by one account, the princess poet Jahan Malik Khatun loses the men of her family. She is imprisoned, then exiled.",
+        "source": "src-jahan",
+        "consequence": false
+      },
+      {
+        "span": "1469",
+        "action": "marker.pin { at: [34.34817, 62.19967], label: 'Herat court' }",
+        "caption": "Sultan Husayn takes the throne in Herat in 1469. His court backs the Persian poet Jami and also Navai, who champions Turkish.",
+        "source": "src-iranica-chaghatay",
+        "consequence": false
+      },
+      {
+        "span": "1514",
+        "action": "flow.arcs { from: [38.08, 46.2919], to: [41.01384, 28.94966], labels: ['Istanbul'], alt: 0.55 }",
+        "caption": "Selim I captures Tabriz and brings artists and scholars to Istanbul. The Ottoman sultan writes his own poetry in Persian.",
+        "source": "src-selim",
+        "consequence": false
+      },
+      {
+        "span": "1582",
+        "action": "polity.show { names: ['Mughal Empire'], as_of: 1582, label: 'Persian is official' }",
+        "caption": "Under Akbar, Persian becomes the official language of the Mughal Empire. Hindu clerks study it and serve in government.",
+        "source": "src-iranica-india",
+        "consequence": true
+      },
+      {
+        "span": "1670-05-04",
+        "action": "marker.pin { at: [25.44478, 81.84322], label: 'A Hindu scribe' }",
+        "caption": "Nik Rai is born in Allahabad. This Hindu scribe later tells the story of his own life in Persian.",
+        "source": "src-alam",
+        "consequence": false
+      },
+      {
+        "span": "1837",
+        "action": "chart.bars { labels: ['Keep Persian', 'Local languages', 'Urdu', 'English'], values: [30, 24, 5, 4], unit: officers, lat: 22.56263, lon: 88.36304 }",
+        "caption": "In Bengal 63 officers are consulted: 30 favour keeping Persian, 24 local languages, 5 Urdu or Hindustani and 4 English.",
+        "source": "src-allahabad",
+        "consequence": false
+      },
+      {
+        "span": "1837",
+        "action": "marker.pin { at: [27.18333, 78.01667], label: 'Urdu in courts' }",
+        "caption": "An act of 1837 lets the government drop Persian. In the North-Western Provinces, Urdu becomes the new court language.",
+        "source": "src-allahabad",
+        "consequence": true
+      },
+      {
+        "span": "1974",
+        "action": "marker.pin { at: [41.85003, -87.65005], label: 'Persianate in print' }",
+        "caption": "A Chicago press publishes Hodgson's The Venture of Islam. It puts the word Persianate into print.",
+        "source": "src-dabashi",
         "consequence": true
       }
     ]
@@ -123,43 +210,239 @@
     {
       "id": "src-iranica-early-new-persian",
       "url": "https://www.iranicaonline.org/articles/persian-language-1-early-new-persian/",
-      "title": "PERSIAN LANGUAGE i. Early New Persian",
-      "publisher": "Encyclopædia Iranica Foundation",
-      "author": "Bo Utas",
-      "date_published": "2024-10-20",
-      "accessed": "2026-11-13",
+      "title": "Persian language i. Early New Persian",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Ludwig Paul",
+      "date_published": "2000-01-01",
+      "accessed": "2026-12-31",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "where",
-        "summary",
+        "what",
+        "how",
         "animation"
       ]
     },
     {
-      "id": "src-encyclopedia-samanid",
-      "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/samanid",
-      "title": "Samanid",
-      "publisher": "The Columbia Encyclopedia (via Encyclopedia.com)",
-      "author": "The Columbia Encyclopedia",
-      "date_published": "2024",
-      "accessed": "2026-11-13",
-      "class": "reference",
+      "id": "src-iranica-rudaki",
+      "url": "https://www.iranicaonline.org/articles/rudaki/",
+      "title": "Rudaki",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Michele Epinette",
+      "date_published": "2022-09-14",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-ferdowsi",
+      "url": "https://www.iranicaonline.org/articles/ferdowsi-i",
+      "title": "Ferdowsi i. Life",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Djalal Khaleghi-Motlagh",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-masud",
+      "url": "https://iranicaonline.org/articles/masud-sad-salman",
+      "title": "Mas'ud-e Sa'd-e Salman",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Sunil Sharma",
+      "date_published": "2008-07-28",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-india",
+      "url": "https://iranicaonline.org/articles/india-xiv",
+      "title": "India xiv. Persian literature",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Mario Casari",
+      "date_published": "2004-12-15",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "where",
-        "summary",
+        "what",
+        "why_it_matters",
         "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-historiography",
+      "url": "https://www.iranicaonline.org/articles/india-xvi-indo-persian-historiography",
+      "title": "India xvi. Indo-Persian historiography",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Stephen F. Dale",
+      "date_published": "2004-12-15",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-iranica-anatolia",
+      "url": "https://iranicaonline.org/articles/persian-authors-1",
+      "title": "Persian authors of Asia Minor",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Tahsin Yazici",
+      "date_published": "2000-01-01",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-iranica-chaghatay",
+      "url": "https://iranicaonline.org/articles/chaghatay-language-and-literature",
+      "title": "Chaghatay language and literature",
+      "publisher": "Encyclopaedia Iranica",
+      "author": "Gerhard Doerfer",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-jahan",
+      "url": "https://poets.iranicaonline.org/article/jahan-malik-khatun-poetry-life-and-mediaeval-reception/",
+      "title": "Jahan Malik Khatun: poetry, life and mediaeval reception",
+      "publisher": "Women Poets Iranica",
+      "author": "Zhinia Noorian",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-selim",
+      "url": "https://www.ioa.uni-bonn.de/isl/de/bilder-und-dateien/czygan-christiane-2021_masters-of-the-pen.pdf/@@download/file/CZYGAN,%20Christiane_Masters%20of%20the%20Pen.pdf",
+      "title": "Masters of the Pen: the divans of Selimi and Muhibbi",
+      "publisher": "University of Bonn (author's chapter copy)",
+      "author": "Christiane Czygan",
+      "date_published": "2021",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-alam",
+      "url": "https://franpritchett.com/00islamlinks/txt_alam_subramanyam_munshi.pdf",
+      "title": "The Making of a Munshi",
+      "publisher": "Comparative Studies of South Asia, Africa and the Middle East (copy hosted by Frances Pritchett)",
+      "author": "Muzaffar Alam and Sanjay Subrahmanyam",
+      "date_published": "2004",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-allahabad",
+      "url": "https://www.allahabadhighcourt.in/event/EmergenceEnglishUrduCourtLanguageUChandra.html",
+      "title": "Emergence of English and Urdu as Court Language",
+      "publisher": "High Court of Judicature at Allahabad",
+      "author": "Umesh Chandra",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-shah",
+      "url": "https://eprints.lse.ac.uk/116618/",
+      "title": "Reordering languages: Persian and the colonial state in India, c.1820-1873",
+      "publisher": "LSE Research Online",
+      "author": "Zahra Shah",
+      "date_published": "2024",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-dabashi",
+      "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/A11DC7FBB9517088C606985BFE1080AA/S0030812924000324a.pdf/persianate-words-and-worlds-introduction-to-the-persianate.pdf",
+      "title": "Persianate Words and Worlds: Introduction to 'The Persianate'",
+      "publisher": "PMLA (Cambridge University Press)",
+      "author": "Pardis Dabashi",
+      "date_published": "2024",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-kia",
+      "url": "https://sites.asit.columbia.edu/wp-content/uploads/sites/6/2018/09/After-the-Persianate.pdf",
+      "title": "After the Persianate",
+      "publisher": "Comparative Studies of South Asia, Africa and the Middle East",
+      "author": "Mana Kia and Afshin Marashi",
+      "date_published": "2016",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "perspectives"
       ]
     },
     {
       "id": "src-unesco-bukhara",
       "url": "https://whc.unesco.org/en/list/602/",
-      "title": "Historic Centre of Bukhara (World Heritage List no. 602)",
+      "title": "Historic Centre of Bukhara",
       "publisher": "UNESCO World Heritage Centre",
       "author": "UNESCO",
       "date_published": "1993",
@@ -167,14 +450,225 @@
       "class": "government",
       "opened": true,
       "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-bukhara",
+      "url": "https://www.geonames.org/1217662/bukhara.html",
+      "title": "Bukhara",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
         "where",
-        "where.coordinate_sources"
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-tus",
+      "url": "https://www.geonames.org/112465/tus-e-sofla.html",
+      "title": "Tus-e Sofla",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-lahore",
+      "url": "https://www.geonames.org/1172451/lahore.html",
+      "title": "Lahore",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-delhi",
+      "url": "https://www.geonames.org/1273294/delhi.html",
+      "title": "Delhi",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-shiraz",
+      "url": "https://www.geonames.org/115019/shiraz.html",
+      "title": "Shiraz",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-herat",
+      "url": "https://www.geonames.org/1140026/herat.html",
+      "title": "Herat",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-tabriz",
+      "url": "https://www.geonames.org/113646/tabriz.html",
+      "title": "Tabriz",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-istanbul",
+      "url": "https://www.geonames.org/745044/istanbul.html",
+      "title": "Istanbul",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-allahabad",
+      "url": "https://www.geonames.org/1278994/prayagraj.html",
+      "title": "Prayagraj (Allahabad)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-kolkata",
+      "url": "https://www.geonames.org/1275004/kolkata.html",
+      "title": "Kolkata",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-agra",
+      "url": "https://www.geonames.org/1279259/agra.html",
+      "title": "Agra",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-chicago",
+      "url": "https://www.geonames.org/4887398/chicago.html",
+      "title": "Chicago",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-husayn",
+      "url": "https://iranicaonline.org/articles/hosayn-bayqara",
+      "title": "Hosayn Bayqara",
+      "publisher": "Encyclopaedia Iranica",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-iranica-newpersian",
+      "url": "https://www.iranicaonline.org/?p=9671",
+      "title": "Persian language: New Persian",
+      "publisher": "Encyclopaedia Iranica",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-13: relaunched record, checked against Iranica, Columbia Encyclopedia and UNESCO. End 1857 was not on the opened pages and is now the 19th century (Iranica); Rudaki and the colonial-era claim dropped. UNESCO gives N39 46 29 E64 25 43 for Bukhara, now used.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: the end date (1835 in Iranica, an 1837 act in the Allahabad High Court essay); the 1837 officer counts rest on that one essay; the 1470 beat joins Husayn's reign start with his patronage.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-31",
   "published_at": "2026-11-13T16:00:20.099Z",
   "changelog": [
     {
@@ -191,6 +685,137 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 4,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "Persian became a language that rulers, poets and clerks of many peoples chose to use. Turkic, Mongol and Indian dynasties took it up, and many Hindus built careers on it. In British India it lost its official place in the 1830s. Historians now often call this wide world \"Persianate\".",
+  "what": "New Persian is the form of Persian that developed after the Arab conquest of Iran, mostly written in Arabic script. Jews, Christians, Manicheans and Zoroastrians also wrote it, some in their own scripts. Among the oldest surviving pieces is a short inscription in Afghanistan, usually dated 751–52, though one scholar dated it to about 1300.\n\nIts first great home was the court of the Samanid dynasty, which ruled northeast Iran. In Bukhara the poet Rudaki praised the ruler Nasr II. Firdawsi finished the Shahnameh, a long poem about Iran's kings and heroes, in 1010.\n\nTurkic rulers kept the habit. The Ghaznavids carried Persian poetry to Lahore, and it later flourished at Delhi. It also spread to Anatolia, to Herat and to the Ottoman court. In India the Mughal emperor Akbar made it the official language in 1582. Many Hindus became munshis, meaning secretaries and clerks, and wrote in Persian.\n\nWomen wrote in it too. In fourteenth-century Shiraz the princess Jahan Malik Khatun left a large collection of poems. At the Mughal court Gulbadan Begum wrote the Humayun-nama, a Persian account that tells of the Mughal ruling family.\n\nIn British India the end came in steps. One account dates the change from Persian to English to 1835. Another shows that an act of 1837 opened the way, and that courts turned to Urdu or regional languages. Persian stayed on in some government schools and colleges.\n\nThe word \"Persianate\" is modern. The historian Marshall Hodgson coined it in the late 1960s. Scholars still argue about how united that world really was.",
+  "how": "Persian already had a foothold. Under the Sasanians, Iran's last rulers before Islam, it had spread into Khorasan in the northeast. After the Arab conquest, the spoken Persian there slowly became a written language again, now in Arabic script.\n\nCourts did much of the work. Poets at the Samanid court competed with praise poems, and were well rewarded. Old Iranian stories were collected, and history and science books were translated from Arabic. Later dynasties of Turkic origin continued this support. Poets and scholars often moved from court to court in search of patrons.\n\nGovernment mattered as much as poetry. In Mughal India, orders, contracts and village papers were written in Persian. A good command of it could open a career, so Kayastha and Khatri Hindus, two groups with strong scribal traditions, studied it in large numbers.\n\nForce played a part too. The Ottoman sultan Selim I took artists and scholars from Tabriz to Istanbul after capturing the city in 1514, and one account says he took some by force.",
+  "why_it_matters": "For centuries Persian let people of different faiths and mother tongues share stories, forms of poetry and ways of running a state. It left marks on other languages. Chaghatay, a Turkic literary language of Central Asia, took in many Persian words, and Persian contributed greatly to the birth of Urdu.\n\nThe sharing had limits. Some Persian histories looked down on Afghans. Poets and writers also built literatures in other languages, and the Chaghatay poet Ali-Shir Navai argued that Turkish was superior to Persian.\n\nThe word \"Persianate\" helps historians look past today's national borders. Some scholars warn that it can make this world seem more united than it was.\n\nWhat if the Samanid court had not supported Persian poets and translators? Persian was still spoken, so it might have been written elsewhere, as at the court of Sistan. Nobody can know whether it would have travelled so far.",
+  "who": [
+    {
+      "name": "Rudaki",
+      "role": "court poet of the Samanids in Bukhara",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Firdawsi",
+      "role": "poet of the Shahnameh",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jahan Malik Khatun",
+      "role": "princess and poet of Shiraz",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gulbadan Begum",
+      "role": "author of the Humayun-nama, written in Persian",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Akbar",
+      "role": "made Persian the official language of the Mughal Empire",
+      "type": "person",
+      "record_id": "person-akbar"
+    },
+    {
+      "name": "Kayastha and Khatri munshis",
+      "role": "Hindu secretaries and clerks who worked and wrote in Persian",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Marshall Hodgson",
+      "role": "historian who coined the word Persianate",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Court of Gayumars, a Shahnameh painting of the 1520s",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/The_Court_of_Gayumars.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Court_of_Gayumars.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Attributed to Sultan Muhammad, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Marshall Hodgson, as summarised by Pardis Dabashi",
+      "account": "From the 15th to the 19th century, a region from the Balkans to Bengal shared a flourishing of politics and literature shaped by Islam and court cultures.",
+      "sources": [
+        "src-dabashi"
+      ]
+    },
+    {
+      "holder": "Mana Kia and Afshin Marashi",
+      "account": "Hodgson explained the older Persianate world more convincingly than its end in the 19th and 20th centuries.",
+      "sources": [
+        "src-kia"
+      ]
+    },
+    {
+      "holder": "Scholars in a 2024 PMLA feature, as introduced by Pardis Dabashi",
+      "account": "The unity had deep lines of division, and literature in this world was not only in Persian.",
+      "sources": [
+        "src-dabashi"
+      ]
+    },
+    {
+      "holder": "Zahra Shah",
+      "account": "Persian did not simply vanish under colonial rule: it lasted in government schools and colleges in the 19th century.",
+      "sources": [
+        "src-shah"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "consulted_bengal",
+      "label": "Bengal officers consulted on court language",
+      "low": 63,
+      "high": 63,
+      "unit": "officers",
+      "estimate": false,
+      "as_of": "about 1837",
+      "source": "src-allahabad",
+      "note": "30 favoured keeping Persian, 24 local languages, 5 Urdu or Hindustani, 4 English."
+    },
+    {
+      "field": "nwp_for",
+      "label": "Officers in the North-Western Provinces for Hindustani instead of Persian",
+      "low": 33,
+      "high": 33,
+      "unit": "officers",
+      "estimate": false,
+      "as_of": "about 1837",
+      "source": "src-allahabad",
+      "note": "29 opposed the change."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Persianate world",
+      "language": "en",
+      "period": "modern scholarship"
+    }
+  ],
+  "layers": [
+    "art"
+  ],
+  "model": null
 }
