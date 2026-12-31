@@ -3256,3 +3256,4 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-31 · 0938-dai-viet-independence · enriched · established · Least sure: battle tactics and dates rest on chronicles written centuries later; the Khuc family's fall is 923 or 930; the exact battle spot on the river is not fixed.
 2026-12-31 · 0900-toltec-civilization · enriched · contested · Least sure: Chichen Itza chronology and contact, and how far Toltec power reached. The 1100 population is one reference estimate. Sources say little about women's lives.
 2026-12-31 · polity-holy-roman-empire · enriched · established · The start date and the first use of the full name are disputed. Jewish history rests on few sources, and the Prague expulsion of 1744 on a short reference entry.
+2026-12-31 · 778 records · corrected · rescored against atlas/IMPORTANCE.md; ratings in atlas/importance.json
