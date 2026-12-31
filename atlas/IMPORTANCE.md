@@ -71,6 +71,17 @@ Every record gets four ratings from 0 to 4. They add up to a total from 0 to 16,
 13. **Check parts and peers.** After rating, compare each record with its whole (rule 4) and with similar subjects in other regions (rule 3), and correct any inconsistency in the ratings themselves.
 14. **When unsure.** Choose the lower rating, unless thin evidence is the only reason for doubt; then use the middle rating and say so in the review notes.
 
+## How to rate, step by step
+
+1. **Write the consequence first.** One plain sentence on what was different afterwards, and for whom. If it can't be written, the rating is not ready. Store it as `why` beside the four numbers.
+2. **Rate one column at a time** across several subjects, not one subject at a time. This stops a strong impression in one rating from lifting the other three.
+3. **T counts consequences, not survival.** A building that still stands, or a text that is still read by scholars, does not reach T 4 for that alone. Ask how long people's lives, power or environment stayed different because of it. For deep time, ask how long life or climate stayed changed.
+4. **Compare with two neighbours:** one of the same kind in another region, and one from a very different era.
+5. **Rate twice near a line.** A total of 9, 10, 12 or 13 is one point from a different score. A second rater, who has not seen the first rating, rates it again. If the two scores differ, settle it by naming the rating in dispute and the source that decides it. Do not average.
+6. **Never give a score without its ratings.** A 4/5 or 5/5 label with no R, D, T and L is a guess.
+
+`node atlas/tools/importance.mjs --audit` lists what breaks these rules or needs a second look.
+
 ## Where the ratings live
 
-Ratings are in `atlas/importance.json`: `{ "<id>": { "r": 0, "d": 0, "t": 0, "l": 0 } }`. `node atlas/tools/importance.mjs` sets each record's `importance.score` from those ratings. Records rank by total. New records are rated on these terms when they are reviewed, and a draft's own score is replaced.
+Ratings are in `atlas/importance.json`: `{ "<id>": { "r": 0, "d": 0, "t": 0, "l": 0, "why": "..." } }`. `why` is optional on older ratings. Topics not yet written keep theirs in `atlas/plan-4-5.json`. `node atlas/tools/importance.mjs` sets each record's `importance.score` from those ratings. Records rank by total. New records are rated on these terms when they are reviewed, and a draft's own score is replaced.
