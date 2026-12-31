@@ -62,7 +62,7 @@ fs.appendFileSync(path.join(ROOT, 'changelog.md'), line, 'utf8');
 const q = readJSON('queue.json', { items: [] });
 if (outline) { // an outline stays in the queue as an upgrade target
   let it = q.items.find(i => i.id === id);
-  if (!it) { it = { id, title: rec.title, kind: rec.kind, region: rec.regions[0], year: rec.when.start.year, domain: rec.domains[0], significance: 20 * rec.importance.score, demand: 50, availability: 70, added: today() }; q.items.push(it); }
+  if (!it) { it = { id, title: rec.title, kind: rec.kind, region: rec.regions[0], year: rec.when.start.year, domain: rec.domains[0], significance: Math.min(100, 20 * rec.importance.score), demand: 50, availability: 70, added: today() }; q.items.push(it); }
   Object.assign(it, { source: 'enrichment', method: 'upgrade-outline', status: 'open', claimed_by: null, outlined: today() });
 } else for (const it of q.items) if (it.id === id && it.status !== 'done') { it.status = 'done'; it.done = today(); it.claimed_by = null; }
 for (const s of stubs) if (!q.items.some(i => i.id === s))

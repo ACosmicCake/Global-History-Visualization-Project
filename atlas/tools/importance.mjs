@@ -7,10 +7,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, allRecords, readJSON, save, today, acquireLock } from './lib.mjs';
 
-export const totalOf = ({ r, d, t, l }) => r + d + t + l;
+// b (built on it) takes the place of l (leverage) in the six-level method
+export const totalOf = ({ r, d, t, l, b }) => r + d + t + (b ?? l);
 
 // Ratings a person should look at again. It judges nothing itself: it applies the rules of IMPORTANCE.md that can be
-// checked from the data (rules 4 and 11, a missing rating) and finds totals one point from the 3/4 and 4/5 lines.
+// checked from the data (rules 4 and 11, a missing rating) and finds totals one point from the 3/4 and 4/5 lines
+// (only for ratings scored by their total; the others were given a level by separate raters).
 export function audit(recs, ratings, plan = []) {
   const planned = new Map(plan.map(p => [p.id, p])), of = id => ratings[id] || planned.get(id)?.rating;
   const year = x => x.when?.start?.year, byId = new Map(recs.map(x => [x.id, x]));
@@ -21,15 +23,19 @@ export function audit(recs, ratings, plan = []) {
     if (year(x) >= 2001 && v.t > 2) out.recentTime.push(x.id);
     for (const l of x.related || []) {
       const w = l.type === 'part_of' && byId.has(l.id) && of(l.id);
-      if (w && totalOf(v) > totalOf(w)) out.partOverWhole.push(`${x.id} (${totalOf(v)}) is part of ${l.id} (${totalOf(w)})`);
+      const [a, b] = v.level && w?.level ? [v.level, w.level] : w ? [totalOf(v), totalOf(w)] : [0, 0];
+      if (a > b) out.partOverWhole.push(`${x.id} (${a}) is part of ${l.id} (${b})`);
     }
-    if ([9, 10, 12, 13].includes(totalOf(v))) out.borderline.push(x.id);
+    if (!v.level && [9, 10, 12, 13].includes(totalOf(v))) out.borderline.push(x.id);
     if (scoreOf(v) >= 4 && !v.why && !planned.get(x.id)?.why) out.noReason.push(x.id);
   }
   return out;
 }
 
-export function scoreOf({ r, d, t, l }) {
+// A level chosen by separate raters against the benchmarks is the score. Without one, the total decides, up to 5: level 6 is
+// never reached by a total.
+export function scoreOf({ r, d, t, l, level }) {
+  if (level) return level;
   const total = r + d + t + l;
   if (total >= 13) return r >= 3 && l >= 3 ? 5 : 4;
   if (total >= 10) return 4;

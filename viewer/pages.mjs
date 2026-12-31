@@ -73,7 +73,7 @@ export function recordPage(pub, titles) {
   const rel = (pub.related || []).filter(x => titles.has(x.id));
   const wiki = pub.wiki?.title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(pub.wiki.title.replace(/ /g, '_'))}` : null;
   const body = `<article>
-<p class="kicker">${esc(pub.kind)} · ${esc(pub.confidence)} · importance ${esc(pub.importance?.score)}/5</p>
+<p class="kicker">${esc(pub.kind)} · ${esc(pub.confidence)} · importance ${esc(pub.importance?.score)}/6</p>
 <h1>${esc(pub.title)}</h1>
 <p class="when">${esc(pub.when?.display)}</p>
 <p class="where">${esc(pub.where?.historical_name)}</p>

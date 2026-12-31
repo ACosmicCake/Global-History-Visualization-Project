@@ -61,15 +61,15 @@ function crowd() {
     key = `${w.from}|${w.to}|${state.pins.length}|${[...state.topics]}|${state.any}|${[...state.impOff]}|${[...state.regions]}|${[...state.kinds]}`;
   if (key === crowdKey) return crowdFloor;
   crowdKey = key;
-  const n = [0, 0, 0, 0, 0, 0];
+  const n = [0, 0, 0, 0, 0, 0, 0];
   for (const p of state.pins) if (p.lat != null && !p.global && domainOn(p) && dated(p, w)) n[p.importance || 0]++;
   let m = 1,
     above = n.reduce((a, b) => a + b, 0);
-  while (m < 5 && above > CROWD()) above -= n[m++];
+  while (m < 6 && above > CROWD()) above -= n[m++];
   return (crowdFloor = m);
 }
 export function minImportance() {
-  let top = 5;
+  let top = 6;
   while (top > 1 && state.impOff.has(top)) top--;
   // every date at once is thinned by height too, so coming closer brings out the smaller ones
   const a = state.alt,

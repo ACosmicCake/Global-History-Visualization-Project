@@ -3243,3 +3243,4 @@ One line per publish: `date · id · new|enriched|corrected · confidence · lea
 2026-12-31 · polity-carolingian-empire · enriched · established · The Verden figure rests on Frankish royal annals alone. Fontenoy sources differ on how decisive it was. The Elbe pin marks the river mouth, not the exact districts emptied.
 2026-12-31 · 0800-sufism · enriched · established · Least sure of: reliance on Encyclopedia.com's collected articles for much of the story; Rumi's death place is implied by the pin, not quoted; Africa before 1800 is thin.
 2026-12-31 · 0800-medieval-agricultural-revolution · enriched · contested · Least sure: the start date (no agreement); White is read from a course web copy of his 1967 chapter; the Annappes beat's 'later one doubts it' summarises Verhulst as reported by Devroey and Nissen. Evidence is mostly from England and the Rhineland.
+2026-12-31 · 233 records · corrected · rescored against atlas/IMPORTANCE.md; ratings in atlas/importance.json

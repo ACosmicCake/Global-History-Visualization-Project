@@ -564,14 +564,14 @@ function buildLegend() {
         };
       });
   }
-  // importance levels: each switches its pins on or off (5 = most important); "Only" keeps just that level
+  // importance levels: each switches its pins on or off (6 = most important); "Only" keeps just that level
   const lv = {};
   for (const p of state.pins) lv[p.importance || 0] = (lv[p.importance || 0] || 0) + 1;
-  $('#imp-levels').innerHTML = [5, 4, 3, 2, 1]
+  $('#imp-levels').innerHTML = [6, 5, 4, 3, 2, 1]
     .filter(l => lv[l])
     .map(
       l =>
-        `<button data-l="${l}" aria-pressed="${!state.impOff.has(l)}" title="Importance ${l} of 5: click to show or hide; double-click to show only this level"><span class="dots">${'●'.repeat(l)}${'○'.repeat(5 - l)}</span><span class="n">${lv[l].toLocaleString()}</span></button>`,
+        `<button data-l="${l}" aria-pressed="${!state.impOff.has(l)}" title="Importance ${l} of 6: click to show or hide; double-click to show only this level"><span class="dots">${'●'.repeat(l)}${'○'.repeat(6 - l)}</span><span class="n">${lv[l].toLocaleString()}</span></button>`,
     )
     .join('');
   $('#imp-levels')
@@ -585,8 +585,8 @@ function buildLegend() {
       };
       b.ondblclick = () => {
         // only this level, or everything again if it already was the only one
-        const only = [1, 2, 3, 4, 5].every(x => x === l || state.impOff.has(x)) && !state.impOff.has(l);
-        state.impOff = new Set(only ? [] : [1, 2, 3, 4, 5].filter(x => x !== l));
+        const only = [1, 2, 3, 4, 5, 6].every(x => x === l || state.impOff.has(x)) && !state.impOff.has(l);
+        state.impOff = new Set(only ? [] : [1, 2, 3, 4, 5, 6].filter(x => x !== l));
         buildLegend();
         render();
       };

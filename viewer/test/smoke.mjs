@@ -104,8 +104,8 @@ async function run(name, opts, budget) {
   check(await soon(() => window.atlas.state.pins.filter(p => p.summary).length > 2000), 'tooltip teasers arrive at the first pointer move');
 
   // a full record with sources: chosen from the data, so the test does not depend on one record's id
-  const id = await page.evaluate(() => window.atlas.state.pins.find(p => !p.outline && p.importance === 5 && p.lat != null && !p.global)?.id);
-  check(!!id, `a full importance-5 record exists (${id})`);
+  const id = await page.evaluate(() => window.atlas.state.pins.find(p => !p.outline && p.importance >= 5 && p.lat != null && !p.global)?.id);
+  check(!!id, `a full record of importance 5 or 6 exists (${id})`);
   await page.evaluate(id => window.atlas.goTo(id), id);
   check(await soon(() => { const p = document.querySelector('#panel'); return p && !p.hidden && p.querySelector('h2')?.textContent.trim() && p.querySelectorAll('.srcs li').length > 0; }),
     'goTo opens a panel with a title and sources');
