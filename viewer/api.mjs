@@ -68,9 +68,14 @@ export function published() {
       catch (e) { if (process.env.CI) throw new Error(`${f}: ${e.message}`); console.error(`skipped ${f}: ${e.message}`); r = null; }
       seen = { at, r }; parsed.set(f, seen); recordsVersion++;
     }
-    if (seen.r && (seen.r.status === 'published' || seen.r.status === 'outline')) out.push(seen.r);
+    if (seen.r && (seen.r.status === 'published' || seen.r.status === 'outline') && !seen.r.merged_into) out.push(seen.r);
   }
   return out;
+}
+// Ids folded into another entry (atlas/tools/merge.mjs). They have no pin of their own; their old address opens that entry.
+export function mergedIds(recs = published()) {
+  const live = new Set(recs.map(r => r.id));
+  return [...parsed.values()].filter(s => s.r?.merged_into && live.has(s.r.merged_into)).map(s => s.r.id);
 }
 
 // The pin list in its compact form (pins-format.js): common values left out, and no teasers, which load after the
@@ -185,11 +190,12 @@ export function visitorNote(r) {
 // One record as visitors see it, with its English Wikipedia article attached (atlas/tools/wiki.mjs link): further
 // reading, never one of its sources. Internal bookkeeping (changelog, author, parent_reconciliation, reviewer_note)
 // stays out. Returns null for an unknown id or a record that is not published.
-export function recordPayload(id, links = readLinks(), index = liveLinkIndex()) {
+export function recordPayload(id, links = readLinks(), index = liveLinkIndex(), merged = false) {
   if (!/^-?[a-z0-9-]+$/.test(id)) return null;
   const p = path.join(RECORDS, `${id}.json`);
   if (!fs.existsSync(p)) return null;
   const r = JSON.parse(fs.readFileSync(p, 'utf8'));
+  if (r.merged_into) return merged ? null : recordPayload(r.merged_into, links, index, true); // one step, so never a loop
   if (r.status !== 'published' && r.status !== 'outline') return null;
   const { changelog, author, parent_reconciliation, reviewer_note, ...pub } = r;
   pub.visitor_note = visitorNote(r);

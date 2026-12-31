@@ -89,6 +89,12 @@ async function renderRecord(card, body) {
     flash(`“${id}” is not published yet.`);
     return;
   }
+  if (r.id !== id) {
+    // an old link to an entry folded into another: go on as if that other entry had been opened
+    card.id = r.id;
+    recordCache.set(r.id, Promise.resolve(r));
+    return renderRecord(card, body);
+  }
   const first = !card.rec;
   card.rec = r;
   state.selected = id;
