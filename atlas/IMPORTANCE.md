@@ -6,7 +6,7 @@ It does not measure fame, drama, age, how well it is documented, or moral worth.
 
 Every record gets four ratings from 0 to 4. They add up to a total from 0 to 16, and the total sets a score from 1 to 5.
 
-The atlas is moving to a six-level method, described under "The six-level method" below. It applies already to every entry whose rating has a `level`, which includes all entries that stood at 4 or 5 on 31 December 2026. The total still sets the score of the others.
+The atlas is moving to a six-level method, described under "The six-level method" below. Every entry that was live on 31 December 2026 has been rated with it and has a `level`. For newer entries without a `level`, the total sets the score until they are rated the same way.
 
 ## The four ratings
 
@@ -131,6 +131,7 @@ Compare the entry with the benchmarks. It must matter at least about as much as 
 
 - Two raters score each entry separately, without seeing its current score. A third settles a disagreement, and the middle level counts.
 - An entry reaches level 6 only if its rating is 6 and at least one of two further judges, comparing it with the benchmarks in pairs, agrees.
+- **Mix large and small entries in every list.** A rater scores an entry about a third of a level higher among small ones, and lower among large ones. A change to a score counts only if a rater working from a mixed list agrees.
 - A single writer or reviewer never gives level 6.
 
 ## Where the ratings live

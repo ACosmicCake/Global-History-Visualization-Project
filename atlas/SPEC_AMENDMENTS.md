@@ -25,6 +25,6 @@ Changes the project owner made to `spec.md`. Where an amendment and the spec dif
 **Decision (project owner):** importance runs from 1 to 6. Fame never raises or lowers a score.
 
 - Level 6 is for the few entries that everything after them rests on. Separate raters choose the level by comparing with benchmark entries (`atlas/IMPORTANCE.md`, "The six-level method").
-- All 865 entries that stood at 4 or 5 were rated again; 233 changed. Entries at 1 to 3 keep the older method until they are rated again.
+- All 865 entries that stood at 4 or 5 were rated again; 233 changed. The 1,802 entries at 1 to 3 were then rated in the same way; 739 changed. A recheck with large and small entries mixed undid 39 of the first changes.
 - Directed sequences stay on records that fell below 4 (`atlas/directed-kept.json`).
 - Wherever the spec says "importance 5" or "4–5", read "5 or 6" and "4–6".
