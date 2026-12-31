@@ -1,22 +1,24 @@
 {
   "id": "0726-byzantine-iconoclasm",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "kind": "process",
   "title": "Byzantine iconoclasm",
   "aliases": [
     {
       "name": "Iconoclastic controversy",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     },
     {
-      "name": "Iconoclasm",
-      "lang": "en"
+      "name": "Iconomachy",
+      "language": "grc",
+      "transliteration": "iconomachy",
+      "period": "Byzantine"
     }
   ],
-  "summary": "Between 726 and 843 the Byzantine Empire fought over whether Christians could venerate images of Christ and the saints. Emperor Leo III banned icons, and his son Constantine V had a council condemn them in 754. Icons were destroyed or plastered over and some of their defenders tortured or killed. The empress Irene restored them at the Council of Nicaea in 787, a second ban followed in 815, and the empress Theodora ended it on 11 March 843. The quarrel helped to divide the churches of East and West.",
+  "summary": "From the 720s to 843 the Byzantine Empire fought over holy pictures. Some emperors banned honouring images of Christ and the saints. Two empresses, Irene and Theodora, brought them back. The winners wrote most of the story.",
   "when": {
     "start": {
       "year": 726
@@ -27,16 +29,16 @@
     "precision": "year",
     "uncertainty": {
       "start_minus_years": 0,
-      "start_plus_years": 4,
+      "start_plus_years": 28,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Two periods, 726–787 and 815–843. Leo III reaffirmed the ban in 730."
+      "note": "726 is the traditional start; 730 is also given, and some historians see firm imperial image-breaking only under Constantine V, whose council met in 754."
     },
     "as_recorded": [
       {
         "calendar": "CE",
-        "value": "during the years 726–87 and 815–43",
-        "source": "src-met"
+        "value": "DATE 726-843",
+        "source": "src-ebsco"
       }
     ],
     "display": "726–787 and 815–843"
@@ -52,8 +54,10 @@
     },
     "uncertainty_km": 2,
     "coordinate_sources": [
-      "src-hs"
-    ]
+      "src-hs",
+      "src-gn-hs"
+    ],
+    "historical_geography_source": "src-free"
   },
   "regions": [
     "europe",
@@ -66,14 +70,14 @@
   "scale": "civilization",
   "importance": {
     "score": 4,
-    "justification": "Settled how Orthodox Christianity uses images and widened the gap between Constantinople and Rome (R2 D3 T3 L3)."
+    "justification": "Settled how Orthodox Christianity uses images and strained the link between Constantinople and Rome (R2 D3 T3 L3)."
   },
   "confidence": "established",
-  "audience_note": "Mentions torture and executions.",
+  "audience_note": "Mentions torture and killing.",
   "related": [
     {
       "id": "polity-byzantine-empire",
-      "type": "related"
+      "type": "part_of"
     },
     {
       "id": "0330-eastern-orthodox-christianity",
@@ -82,72 +86,176 @@
     {
       "id": "0325-council-of-nicaea",
       "type": "related"
+    },
+    {
+      "id": "1054-east-west-schism",
+      "type": "related"
+    },
+    {
+      "id": "place-hagia-sophia",
+      "type": "related"
+    },
+    {
+      "id": "0632-early-muslim-conquests",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 156,
     "beats": [
       {
-        "span": "726",
-        "action": "pulse { lat: 41.00864, lon: 28.9802, radius_km: 60, label: Constantinople }",
-        "caption": "Leo III has the image of Jesus removed from the palace entrance and bans the worship of icons.",
-        "source": "src-ebsco",
+        "span": "0726",
+        "action": "marker.pin { at: [36.40572, 25.45682], label: 'Eruption at Thera' }",
+        "caption": "A volcano erupts in the sea at Thera. Theophanes, a chronicler hostile to Leo III, says the emperor reads it as God's anger over icons.",
+        "source": "src-doom",
         "consequence": false
       },
       {
-        "span": "731",
-        "action": "flow.arcs { from: [41.89193, 12.51133], to: [41.00864, 28.9802], labels: ['Rome condemns the ban'] }",
-        "caption": "Pope Gregory III condemns iconoclasm. The emperor moves Dalmatia from Rome’s church to Constantinople’s.",
-        "source": "src-ebsco",
+        "span": "0726",
+        "action": "marker.pin { at: [41.0086, 28.98], label: 'Palace gate story' }",
+        "caption": "Tradition says Leo III removes Christ's icon from the Chalke Gate in Constantinople. Scholars now find little evidence for that story.",
+        "source": "src-free",
         "consequence": false
       },
       {
-        "span": "754",
-        "action": "polity.show { names: [Byzantine Empire], as_of: 754, label: 'Icons condemned' }",
-        "caption": "Constantine V’s council condemns icons. Across the empire they are destroyed or plastered over, and monks are persecuted.",
+        "span": "0731",
+        "action": "flow.arcs { from: [41.89193, 12.51133], to: [41.0086, 28.98], labels: ['Constantinople'], alt: 0.6 }",
+        "caption": "Pope Gregory III condemns iconoclasm. One account says the emperor answers by moving Dalmatia from Rome's church to that of Constantinople.",
         "source": "src-ebsco",
-        "consequence": false
+        "consequence": true
       },
       {
-        "span": "787",
-        "action": "marker.pin { at: [40.429, 29.7195], label: 'Council of Nicaea' }",
-        "caption": "Under the empress Irene, a church council at Nicaea restores the icons.",
-        "source": "src-ebsco",
-        "consequence": false
+        "span": "0740",
+        "action": "marker.pin { at: [41.00973, 28.98103], label: 'Hagia Eirene cross' }",
+        "caption": "An earthquake in 740 damages Hagia Eirene. Constantine V later rebuilds the church. The plain cross in its apse shows what image-breakers chose instead of holy figures.",
+        "source": "src-free",
+        "consequence": false,
+        "media": 1
       },
       {
-        "span": "815",
+        "span": "0754",
+        "action": "polity.show { names: [Byzantine Empire], as_of: 754, label: 'Images condemned', keep: 0 }",
+        "caption": "At a palace in Hieria, a suburb of Constantinople, a council called by Constantine V rejects religious images.",
+        "source": "src-free",
+        "consequence": true
+      },
+      {
+        "span": "0754",
+        "action": "flow.arcs { from: [41.0086, 28.98], to: [35.00304, 32.98791, 37.62304, 13.93457], labels: ['Cyprus', 'Sicily'], alt: 0.7 }",
+        "caption": "After the council monks are persecuted. Thousands are said to flee, to places such as Cyprus, southern Italy and Sicily.",
+        "source": "src-ebsco",
+        "consequence": true
+      },
+      {
+        "span": "0766",
+        "action": "marker.pin { at: [41.0086, 28.98], label: 'Crosses for saints' }",
+        "caption": "Between 766 and 769, Patriarch Niketas is said to remove pictures of Christ and saints from rooms at Hagia Sophia. Crosses remain.",
+        "source": "src-free",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "0787",
+        "action": "marker.pin { at: [40.42861, 29.72111], label: 'Nicaea' }",
+        "caption": "Under the empress Irene and her son, a council at Nicaea restores holy images. They may be honoured, but true worship is for God alone.",
+        "source": "src-787",
+        "consequence": true
+      },
+      {
+        "span": "0815",
         "action": "polity.show { names: [Byzantine Empire], as_of: 815, label: 'Second ban', keep: 0 }",
-        "caption": "Leo V condemns icons again.",
+        "caption": "Leo V orders church icons raised out of reach. Abbot Theodore the Studite leads an icon procession in protest and is exiled.",
+        "source": "src-oca9",
+        "consequence": false
+      },
+      {
+        "span": "0838",
+        "action": "marker.pin { at: [39.01617, 31.28418], label: 'Amorium sacked' }",
+        "caption": "Arab forces sack Amorium, in Anatolia. Such blows argue against the idea that Christ favours the image-breakers.",
         "source": "src-ebsco",
         "consequence": false
       },
       {
-        "span": "843-03-11",
-        "action": "marker.pin { at: [41.00864, 28.9802], label: 'Icons return' }",
-        "caption": "The empress Theodora restores icons for good. The day is still kept as the Feast of Orthodoxy.",
-        "source": "src-ebsco",
+        "span": "0843-03-11",
+        "action": "pulse { lat: 41.0086, lon: 28.98, radius_km: 20, label: 'Icons return' }",
+        "caption": "The empress Theodora, ruling for her young son, restores the icons. A great procession of holy images marks 11 March 843.",
+        "source": "src-oca9",
+        "consequence": true
+      },
+      {
+        "span": "0867",
+        "action": "marker.pin { at: [41.0086, 28.98], label: 'Virgin returns' }",
+        "caption": "A new mosaic of the Virgin and Child fills the apse of Hagia Sophia. Its inscription, now partly destroyed, says the fallen images are set up again.",
+        "source": "src-free",
         "consequence": true
       }
     ]
   },
   "sources": [
     {
-      "id": "src-met",
-      "url": "https://www.metmuseum.org/essays/icons-and-iconoclasm-in-byzantium",
-      "title": "Icons and Iconoclasm in Byzantium",
-      "publisher": "The Metropolitan Museum of Art",
-      "author": "Sarah T. Brooks",
-      "date_published": "2009-08-01",
-      "accessed": "2026-12-24",
+      "id": "src-bh",
+      "url": "https://assets.cambridge.org/97805214/30937/excerpt/9780521430937_excerpt.pdf",
+      "title": "Byzantium in the Iconoclast Era c. 680–850: A History (excerpt)",
+      "publisher": "Cambridge University Press",
+      "author": "Leslie Brubaker and John Haldon",
+      "date_published": "2011",
+      "accessed": "2026-12-31",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
-        "animation"
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-754",
+      "url": "https://sourcebooks.web.fordham.edu/source/icono-cncl754.asp",
+      "title": "Iconoclastic Council, 754: epitome of the definition",
+      "publisher": "Fordham University, Internet Medieval Sourcebook",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-787",
+      "url": "https://sourcebooks.web.fordham.edu/source/nicea2-dec.asp",
+      "title": "Decree of the Second Council of Nicaea, 787",
+      "publisher": "Fordham University, Internet Medieval Sourcebook",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-john",
+      "url": "https://sourcebooks.web.fordham.edu/source/johndam-icons.asp",
+      "title": "John of Damascus: In Defense of Icons",
+      "publisher": "Fordham University, Internet Medieval Sourcebook",
+      "author": "John of Damascus",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
       ]
     },
     {
@@ -155,14 +263,83 @@
       "url": "https://www.ebsco.com/research-starters/history/iconoclastic-controversy",
       "title": "Iconoclastic Controversy",
       "publisher": "EBSCO Research Starters",
-      "author": "EBSCO",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": "Lawrence N. Langer",
+      "date_published": "2022",
+      "accessed": "2026-12-31",
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
         "when",
+        "what",
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-oca8",
+      "url": "https://oca.org/orthodoxy/the-orthodox-faith/church-history/seventh-century/iconoclasm",
+      "title": "The Orthodox Faith, volume III: Iconoclasm",
+      "publisher": "Orthodox Church in America",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-oca9",
+      "url": "https://www.oca.org/orthodoxy/the-orthodox-faith/church-history/ninth-century/the-end-of-iconoclasm",
+      "title": "The Orthodox Faith, volume III: The End of Iconoclasm",
+      "publisher": "Orthodox Church in America",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-free",
+      "url": "https://human.libretexts.org/Bookshelves/Art/Introduction_to_Art_History_I_(Myers)/14:_Medieval_II-_Contested_Empires/14.03:_Byzantium_from_the_End_of_Iconoclasm_to_the_Latin_Conquest",
+      "title": "Byzantium from the End of Iconoclasm to the Latin Conquest",
+      "publisher": "Humanities LibreTexts",
+      "author": "Evan Freeman and others",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "animation",
+        "where"
+      ]
+    },
+    {
+      "id": "src-doom",
+      "url": "https://journals.wichita.edu/index.php/ff/article/download/89/96",
+      "title": "Volcanoes and Heresies: Historiographical Perspectives on the Byzantine Iconoclastic Controversy",
+      "publisher": "Wichita State University (Fairmount Folio)",
+      "author": "Erin Doom",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "how",
+        "what",
         "animation"
       ]
     },
@@ -172,8 +349,128 @@
       "title": "Hagia Sophia church (Constantinople)",
       "publisher": "ToposText",
       "author": "ToposText",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-hs",
+      "url": "https://www.geonames.org/6947665/hagia-sophia.html",
+      "title": "Hagia Sophia (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-ei",
+      "url": "https://www.geonames.org/12324238/hagia-irene.html",
+      "title": "Hagia Irene (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-th",
+      "url": "https://www.geonames.org/252919/santorini-island.html",
+      "title": "Santorini Island (Thera) (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-ro",
+      "url": "https://www.geonames.org/3169070/rome.html",
+      "title": "Rome (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-iz",
+      "url": "https://www.geonames.org/745026/iznik.html",
+      "title": "İznik (Nicaea) (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-am",
+      "url": "https://www.geonames.org/12122306/amorion-amorium.html",
+      "title": "Amorium (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-cy",
+      "url": "https://www.geonames.org/146670/cyprus.html",
+      "title": "Cyprus (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-si",
+      "url": "https://www.geonames.org/2523118/sicily.html",
+      "title": "Sicily (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -182,15 +479,145 @@
       ]
     }
   ],
-  "reviewer_note": "Least sure of why the ban began, which scholars still dispute. The number of victims is not given in the sources opened.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure of what Leo III actually did in 726–730, how severe the persecution under Constantine V was, and when Dalmatia changed church.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-31",
   "published_at": "2026-12-24T06:37:06.944Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "Could Christians honour a picture of Christ? Byzantine emperors and churchmen fought over this for more than a century. A council condemned such images in 754, and another restored them in 787. A second ban began in 815. In 843 the empress Theodora ended it.",
+  "what": "An icon is a holy picture of Christ, Mary or a saint. Iconoclasm means the breaking of images. It is the modern name for a long struggle in the Byzantine Empire, the eastern Roman Empire.\n\nThe usual story starts in 726, when the emperor Leo III is said to have removed an image of Christ from the palace gate in Constantinople and banned honouring icons. Historians now doubt much of this. There is little good evidence for it. Leslie Brubaker and John Haldon argue that Leo was not really an image-breaker in the later sense.\n\nHis son Constantine V certainly was. His council of bishops condemned religious images in 754. Some pictures were replaced with plain crosses, and monks who resisted were punished. How many suffered is disputed.\n\nThe empress Irene, ruling for her young son, held a council at Nicaea in 787 that restored the images. In 815 the emperor Leo V banned them again. In 843 another empress, Theodora, also ruling for a young son, brought them back for good.\n\nMost accounts were written by the winners, who loved icons. Almost everything the other side wrote is lost, or survives only as quotations inside attacks on it. Brubaker and Haldon find no reliable evidence of mass popular opposition to the 754 rulings, or of massive persecution. The Orthodox Church in America, by contrast, says hundreds of Christians, mostly monks, were jailed, tortured and even killed.",
+  "how": "The empire had lost huge lands to Arab armies. Many Byzantines believed God was punishing them for worshipping idols. A chronicler who opposed Leo says a volcanic eruption near the island of Thera in 726 convinced the emperor of this. Historians have offered many other explanations, and none is agreed.\n\nThe argument was about Christ. The bishops of 754 said a painter could not show Christ without either claiming to paint God or splitting his human side from his divine side. John of Damascus, a monk living under Muslim rule, had already defended images before that council. He wrote that God had become a human being who could be seen, and so could be pictured.\n\nEmperors could push their view through councils of bishops. When the ruler changed, a new council could reverse the decision. War mattered too. Brubaker and Haldon argue that Leo V returned to the ban in 815 because earlier image-breaking emperors had been remembered as winners in battle. Later defeats turned that argument against the image-breakers.",
+  "why_it_matters": "The result still shapes Orthodox Christianity. The Orthodox Church celebrates the return of the icons every year, on the first Sunday of Lent. The council of 787 drew a line that lasted: people may honour an image, but worship belongs to God alone. Brubaker and Haldon argue that this council set up an official cult of images for the first time.\n\nThe quarrel also strained the link with Rome. Popes rejected the emperors' claim to decide such matters. One account says Leo III answered by moving Dalmatia, a land on the Adriatic coast, from Rome's church to that of Constantinople. Another says the quarrel deepened the divide between the churches of East and West.\n\nArt changed as well. Only a handful of icons survive from before the struggle.\n\nWhat if the image-breakers had won? Orthodox churches might have been decorated with crosses and patterns instead of holy faces. Nobody can know whether that would have lasted, since devotion to icons was strong and rulers could change their minds.",
+  "who": [
+    {
+      "name": "Leo III",
+      "role": "emperor traditionally blamed for starting the ban",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Constantine V",
+      "role": "emperor whose council condemned images in 754",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Irene",
+      "role": "empress who restored the images in 787",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Theodora",
+      "role": "empress who restored the images in 843",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Leo V",
+      "role": "emperor who renewed the ban in 815",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "John of Damascus",
+      "role": "monk who wrote a defence of images",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Theodore the Studite",
+      "role": "abbot who defied the second ban",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Monks who defended icons",
+      "role": "some were jailed, tortured or killed",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "provisional": false,
+  "media": [
+    {
+      "type": "image",
+      "title": "Image-breakers paint over a picture of Christ: the winners' view, from the 9th-century Chludov Psalter",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Clasm_Chludov.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Clasm_Chludov.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "unknown Byzantinian / [1], [2]",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The mosaic cross in the apse of Hagia Eirene, Istanbul",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Istanbul_Hagia_Eirene_Apse_in_2016_08_0990.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Istanbul_Hagia_Eirene_Apse_in_2016_08_0990.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Dosseman / Own work",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The bishops of the council of 754",
+      "account": "Painting Christ either claims to show God or splits his human nature from his divine nature; venerating images is a new idolatry.",
+      "sources": [
+        "src-754"
+      ]
+    },
+    {
+      "holder": "Defenders of icons, such as John of Damascus and the council of 787",
+      "account": "God became a visible human being, so he can be pictured. Images may be honoured, while true worship is for God alone.",
+      "sources": [
+        "src-john",
+        "src-787"
+      ]
+    },
+    {
+      "holder": "The Orthodox Church in America",
+      "account": "The image-breakers viciously persecuted those who refused the 754 council; hundreds were jailed, tortured and even killed.",
+      "sources": [
+        "src-oca8"
+      ]
+    },
+    {
+      "holder": "Historians Leslie Brubaker and John Haldon",
+      "account": "The winners shaped the story. There is no reliable evidence of massive persecution, and Irene was more an opportunist than a devoted image lover.",
+      "sources": [
+        "src-bh"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "bishops_754",
+      "label": "Bishops at the council of 754",
+      "low": 338,
+      "high": 338,
+      "unit": "bishops",
+      "estimate": false,
+      "as_of": "754",
+      "source": "src-754",
+      "note": "The number the council gives for itself in its definition."
+    }
+  ],
+  "layers": [
+    "religion"
+  ],
+  "parent_reconciliation": "The one figure, bishops at the council of 754, is not part of any number in the Byzantine Empire record."
 }
