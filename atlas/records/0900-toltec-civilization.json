@@ -1,26 +1,28 @@
 {
   "id": "0900-toltec-civilization",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "kind": "polity",
   "title": "Toltec civilisation",
   "aliases": [
     {
       "name": "Toltecs",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     },
     {
       "name": "Tollan",
-      "lang": "en"
+      "language": "nah",
+      "period": "Nahuatl name of the city"
     },
     {
       "name": "Tula",
-      "lang": "en"
+      "language": "es",
+      "period": "modern"
     }
   ],
-  "summary": "The Toltecs dominated central Mexico from about 950 until the mid-12th century from their capital, Tula, or Tollan, in today's Hidalgo. The city spread over some 14 square kilometres, and columns carved as warriors stood atop one of its pyramids. Its merchants dealt in shells, green stones, feathers and cacao. It closely resembles Chichén Itzá in Yucatán, but whether a Toltec empire existed is disputed. Tula was abandoned in the 12th century. The Aztecs claimed descent from the Toltecs and saw their time as a golden age.",
+  "summary": "From their city of Tula, the Toltecs dominated central Mexico from about 950 to 1150. Aztecs later remembered them as matchless masters. Archaeology shows a large, busy city, but their empire, their king Quetzalcoatl and their ties to Chichen Itza are debated.",
   "when": {
     "start": {
       "year": 950
@@ -34,13 +36,13 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 50,
-      "note": "World History Encyclopedia gives about 900 to 1150; Diehl gives about 950 to 1150 or 1200."
+      "note": "Diehl gives 950 to 1150 or 1200. The excavators' Tollan phase begins about 900 and ends about 1150; people lived at Tula from about 400."
     },
     "as_recorded": [
       {
         "calendar": "CE",
-        "value": "flourished in ancient central Mexico between the 10th and mid-12th centuries",
-        "source": "src-whe"
+        "value": "dominated central Mexico in the years 950–1150/1200",
+        "source": "src-diehl"
       }
     ],
     "display": "c. 950–1150"
@@ -54,10 +56,14 @@
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 20,
+    "uncertainty_km": 1,
     "coordinate_sources": [
-      "src-wondermondo"
-    ]
+      "src-wondermondo",
+      "src-gn-tula"
+    ],
+    "historical_geography_source": "src-diehl",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "latin_america_caribbean"
@@ -72,7 +78,7 @@
     "justification": "Leading power of central Mexico after Teotihuacan and the model the Aztecs claimed for their own rule."
   },
   "confidence": "contested",
-  "audience_note": null,
+  "audience_note": "Mentions human sacrifice, including of children.",
   "related": [
     {
       "id": "place-teotihuacan",
@@ -83,105 +89,319 @@
       "type": "related"
     },
     {
+      "id": "place-tenochtitlan",
+      "type": "related"
+    },
+    {
       "id": "1428-aztec-triple-alliance",
+      "type": "related"
+    },
+    {
+      "id": "0800-terminal-classic-maya-collapse",
+      "type": "related"
+    },
+    {
+      "id": "0250-classic-maya-period",
       "type": "related"
     }
   ],
   "animation": {
-    "template": "region",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 165,
     "beats": [
       {
-        "span": "900",
-        "action": "marker.pin { at: [20.0637, -99.3411], label: 'Tula (Tollan)' }",
-        "caption": "At Tula, home to migrants from many places, the great centre takes shape.",
-        "source": "src-inah",
+        "span": "0400",
+        "action": "marker.pin { at: [20.0637, -99.3411], label: 'Tula begins' }",
+        "caption": "Around 400, people begin settling at Tula, at the place later called Tula Chico, while the city of Teotihuacan controls much of the region.",
+        "source": "src-rev",
+        "consequence": false
+      },
+      {
+        "span": "0900",
+        "action": "sites.show { at: [20.0637, -99.3411], labels: ['Tula Grande'] }",
+        "caption": "From about 900, Tula grows fast. Around this time or soon after, builders start a grand new centre, Tula Grande.",
+        "source": "src-rev",
+        "consequence": false
+      },
+      {
+        "span": "0900",
+        "action": "route.draw { points: [15.31576, -92.72617, 20.0637, -99.3411], labels: ['Soconusco', 'Tula'], alt: 0.55 }",
+        "caption": "Between 900 and 1200, a hard, shiny pottery made in Soconusco, Chiapas, reaches Tula.",
+        "source": "src-plumb",
+        "consequence": false
+      },
+      {
+        "span": "0930",
+        "action": "route.draw { points: [20.0637, -99.3411, 20.68274, -88.56865], labels: ['Tula', 'Chichen Itza'], alt: 0.6 }",
+        "caption": "Two researchers argue that a group from Tula reaches Chichen Itza around 930. Some experts deny any direct contact.",
+        "source": "src-scielo",
+        "consequence": true
+      },
+      {
+        "span": "0950",
+        "action": "region.fill { lat: 20.0637, lon: -99.3411, radius_km: 120, label: 'Toltec heartland' }",
+        "caption": "From about 950, the Toltecs dominate central Mexico. Experts disagree on whether they ruled an empire.",
+        "source": "src-diehl",
         "consequence": false
       },
       {
         "span": "1000",
-        "action": "polity.show { names: [Toltec], as_of: 1000 }",
-        "caption": "Tula reaches its height, spread over some 14 square kilometres.",
-        "source": "src-whe",
-        "consequence": false
-      },
-      {
-        "span": "1050",
-        "action": "numbers.counter { range: [30000, 40000], unit: people in Tula, lat: 20.0637, lon: -99.3411 }",
-        "caption": "Between 30,000 and 40,000 people live there, by one estimate.",
-        "source": "src-whe",
+        "action": "pulse { lat: 20.0637, lon: -99.3411, radius_km: 6, label: 'Crowded neighbourhoods' }",
+        "caption": "Richer and ordinary families live side by side. Some rather ordinary homes hold prized goods.",
+        "source": "src-rev",
         "consequence": false
       },
       {
         "span": "1100",
-        "action": "flow.arcs { from: [20.0637, -99.3411], to: [20.682739, -88.568654], labels: ['Chichén Itzá'] }",
-        "caption": "Its centre closely resembles distant Chichén Itzá; how the two were linked is disputed.",
-        "source": "src-whe",
+        "action": "numbers.counter { value: 35000, prefix: at least, unit: people, lat: 20.0637, lon: -99.3411 }",
+        "caption": "By 1100, one estimate says, at least 35,000 people live in Tula, a city of almost 6 square miles.",
+        "source": "src-tula",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1149",
+        "action": "region.fill { lat: 20.0637, lon: -99.3411, radius_km: 200, label: 'Drought' }",
+        "caption": "A tree-ring study finds severe drought in central Mexico from 1149 to 1167, and links it to Toltec decline.",
+        "source": "src-rev",
         "consequence": false
       },
       {
         "span": "1150",
-        "action": "pulse { lat: 20.0637, lon: -99.3411, radius_km: 60 }",
-        "caption": "Tula is abandoned. Its buildings show signs of violent destruction.",
-        "source": "src-whe",
+        "action": "pulse { lat: 20.0637, lon: -99.3411, radius_km: 40, label: 'City abandoned' }",
+        "caption": "Around 1150, the great age of Tula ends and the city is abandoned.",
+        "source": "src-rev",
+        "consequence": true
+      },
+      {
+        "span": "1175",
+        "action": "marker.pin { at: [20.0637, -99.3411], label: 'Burnt Palace' }",
+        "caption": "Burned plaster from a great hall, the Burnt Palace, dates to between about 1140 and 1175. Who set the fire is unknown.",
+        "source": "src-rev",
+        "consequence": true
+      },
+      {
+        "span": "1350",
+        "action": "flow.arcs { from: [20.0637, -99.3411], to: [19.43500, -99.13140], labels: ['Tenochtitlan'] }",
+        "caption": "Between about 1350 and 1520, Aztecs bury dead and offerings in the ruins of Tula. They carry objects off to Tenochtitlan.",
+        "source": "src-rev",
+        "consequence": true
+      },
+      {
+        "span": "1540",
+        "action": "marker.pin { at: [20.0637, -99.3411], label: 'Toltec marvels' }",
+        "caption": "In the 1540s or so, a Nahuatl text in Bernardino de Sahagún's great book praises the Toltecs as wise, their works perfect.",
+        "source": "src-toltec-text",
+        "consequence": true
+      },
+      {
+        "span": "1570",
+        "action": "marker.pin { at: [20.0637, -99.3411], label: 'Quetzalcoatl story' }",
+        "caption": "A story written about 1570 says King Quetzalcoatl leaves Tula, goes to the sea and sets himself on fire.",
+        "source": "src-quetzal-text",
         "consequence": false
       },
       {
-        "span": "1428",
-        "action": "marker.pin { at: [19.435, -99.131], label: 'Tenochtitlan' }",
-        "caption": "Aztec rulers later claim Toltec descent and remember a golden era.",
-        "source": "src-whe",
+        "span": "2021",
+        "action": "marker.pin { at: [20.0637, -99.3411], label: 'Tula today' }",
+        "caption": "Archaeologists publishing 68 radiocarbon dates judge that these ruins are the Tollan of which the Aztecs spoke.",
+        "source": "src-rev",
         "consequence": true
       }
     ]
   },
   "sources": [
     {
-      "id": "src-whe",
-      "url": "https://www.worldhistory.org/Toltec_Civilization/",
-      "title": "Toltec Civilization",
-      "publisher": "World History Encyclopedia",
-      "author": "Mark Cartwright",
-      "date_published": "2018-04-27",
-      "accessed": "2026-12-24",
-      "class": "reference",
+      "id": "src-rev",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/B82102468C38BAF62DB2E2FE72D72D9D/S095653612000022Xa.pdf/revised-chronology-and-settlement-history-of-tula-and-the-tula-region.pdf",
+      "title": "Revised chronology and settlement history of Tula and the Tula region",
+      "publisher": "Ancient Mesoamerica (Cambridge University Press)",
+      "author": "Dan M. Healan, Robert H. Cobean and Robert T. Bowsher",
+      "date_published": "2021",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary",
         "when",
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
         "animation"
+      ]
+    },
+    {
+      "id": "src-chico",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2CBA1F4D8AED485AF85D8E833F680608/S0956536120000139a.pdf/recent_investigations_at_tula_chico_tula_hidalgo.pdf",
+      "title": "Recent investigations at Tula Chico, Tula, Hidalgo",
+      "publisher": "Ancient Mesoamerica (Cambridge University Press)",
+      "author": "Robert H. Cobean, Dan M. Healan and María Elena Suárez",
+      "date_published": "2021",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how"
       ]
     },
     {
       "id": "src-diehl",
-      "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/toltecs",
+      "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/toltecs",
       "title": "Toltecs",
       "publisher": "Encyclopedia of Latin American History and Culture (Encyclopedia.com)",
       "author": "Richard A. Diehl",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "reference",
       "opened": true,
       "supports": [
         "summary",
         "when",
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
         "animation"
       ]
     },
     {
-      "id": "src-inah",
-      "url": "https://lugares.inah.gob.mx/en/inicio/buscar/1736-tula.html",
+      "id": "src-tula",
+      "url": "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/tula",
       "title": "Tula",
-      "publisher": "Instituto Nacional de Antropología e Historia",
-      "author": "INAH",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "publisher": "Encyclopedia of Latin American History and Culture (Encyclopedia.com)",
+      "author": "Richard A. Diehl",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-famsi",
+      "url": "https://www.famsi.org/research/pohl/sites/tula.html",
+      "title": "John Pohl's Mesoamerica: Tula",
+      "publisher": "Foundation for the Advancement of Mesoamerican Studies (FAMSI)",
+      "author": "John Pohl",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-plumb",
+      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/DEFB817744CAB82B39E84A13EF207805/S1045663519000245a.pdf/all-that-glitters-is-not-plumbate-diffusion-and-imitation-of-plumbate-pottery-during-the-early-postclassic-period-ad-900-1200-at-the-malpais-of-zacapu-michoacan-mexico.pdf",
+      "title": "All that glitters is not Plumbate",
+      "publisher": "Latin American Antiquity (Cambridge University Press)",
+      "author": null,
+      "date_published": "2019",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-scielo",
+      "url": "https://www.scielo.org.mx/scielo.php?script=sci_arttext&pid=S0185-25742024000100077",
+      "title": "No tan imposible: la llegada de los toltecas de Tula a Chichén Itzá",
+      "publisher": "Estudios de Cultura Maya (UNAM, via SciELO)",
+      "author": "Péter Bíró and Eduardo Pérez de Heredia Puente",
+      "date_published": "2024",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-jordan",
+      "url": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/from-tula-chico-to-chichen-itza-implications-of-the-epiclassic-sculpture-of-tula-for-the-nature-and-timing-of-tulachichen-contact/B3DD643B5243372A9D2DC96646D1B8E8",
+      "title": "From Tula Chico to Chichén Itzá (abstract)",
+      "publisher": "Latin American Antiquity (Cambridge University Press)",
+      "author": "Keith Jordan",
+      "date_published": "2017",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-ed4",
+      "url": "https://www.cambridge.org/core/journals/ancient-mesoamerica/article/edificio-4-tula-grande-architecture-occupation-and-abandonment/17CBB80F09A47C110AC2F451B9F13087",
+      "title": "Edificio 4, Tula Grande: architecture, occupation, and abandonment (abstract)",
+      "publisher": "Ancient Mesoamerica (Cambridge University Press)",
+      "author": "Fernando Báez Urincho",
+      "date_published": "2021",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-unesco",
+      "url": "https://whc.unesco.org/en/list/483",
+      "title": "Pre-Hispanic City of Chichen-Itza",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "government",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "what",
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-toltec-text",
+      "url": "https://pages.ucsd.edu/~dkjordan/nahuatl/aztecfolio/AztecFolio02-Toltec.html",
+      "title": "The wonderful Toltecs (Florentine Codex, Book 10), translated",
+      "publisher": "University of California San Diego",
+      "author": "Sahagún's informants; translated by D. K. Jordan",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-quetzal-text",
+      "url": "https://pages.ucsd.edu/~dkjordan/nahuatl/aztecfolio/AztecFolio01-Quetzal.html",
+      "title": "The death of Quetzalcoatl (Anales de Cuauhtitlan), translated",
+      "publisher": "University of California San Diego",
+      "author": "Translated by D. K. Jordan",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
         "animation"
       ]
     },
@@ -190,18 +410,60 @@
       "url": "https://www.wondermondo.com/tula-mexico/",
       "title": "Tula, Mexico",
       "publisher": "Wondermondo",
-      "author": "Wondermondo",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-tula",
+      "url": "https://www.geonames.org/12277265/zona-arqueologica-de-tula.html",
+      "title": "Zona Arqueológica de Tula",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where"
       ]
+    },
+    {
+      "id": "src-gn-templo",
+      "url": "https://www.geonames.org/6957086/templo-mayor.html",
+      "title": "Templo Mayor",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-soco",
+      "url": "https://www.geonames.org/3516612/soconusco.html",
+      "title": "Soconusco, Chiapas",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
     }
   ],
-  "reviewer_note": "Least sure of the extent of Toltec rule: Diehl reports that archaeologists disagree whether an empire existed. Accounts come mostly from Aztec and colonial texts that idealise the Toltecs. The border drawn is the Cliopatria dataset estimate.",
-  "author": "historian-agent:claude-opus-5-6",
+  "reviewer_note": "Least sure: Chichen Itza chronology and contact, and how far Toltec power reached. The 1100 population is one reference estimate. Sources say little about women's lives.",
+  "author": "historian-agent:claude-sonnet",
   "updated": "2026-12-31",
   "published_at": "2026-12-24T05:57:46.099Z",
   "changelog": [
@@ -214,6 +476,153 @@
       "date": "2026-12-31",
       "version": 2,
       "change": "corrected"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 3,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "On a ridge in Hidalgo stand giant stone warriors, left by the city of Tula. Its people, the Toltecs, dominated central Mexico from about 950 to 1150. Centuries later the Aztecs called them perfect craftworkers and claimed them as ancestors. Sorting what archaeologists find from what those stories say is still a challenge.",
+  "what": "The Toltecs were a people who dominated central Mexico from about 950 to 1150 or 1200. Their capital was Tula, also called Tollan, on a ridge above the Tula River in today's state of Hidalgo. Our knowledge of them comes from two very different places.\n\nThe first is archaeology, the study of what people left in the ground. It shows a large city with pyramids, ball courts and halls of columns around a wide plaza. Carved stone warriors, called atlantes, once held up a temple roof on one pyramid. Houses with flat roofs often stood in groups around courtyards. Many residents were artisans, and merchants brought in seashells, green stones, feathers and cacao. One dig also found as many as 49 sacrificed people, most of them children, buried before a set of homes was built.\n\nThe second is what people wrote after the Spanish conquest, centuries after Tula fell. In these accounts the Toltecs are wise, matchless craftworkers. Their ruler Quetzalcoatl shares his name with the Feathered Serpent god. One story says he refused human sacrifice, was tricked into getting drunk, left Tula and burned himself by the sea. The accounts contradict one another so much that a clear Toltec history is hard to rebuild.\n\nExperts still argue over three things. Was there a Toltec empire? Was Quetzalcoatl a real king, a legend or a mix? And why does Chichen Itza, a Maya city far off in Yucatan, look so much like Tula? A conquest, a small group of newcomers and a style that began mostly with the Maya have all been proposed.",
+  "how": "Tula grew out of an older world. People began to settle there around 400, when the great city of Teotihuacan controlled much of the region. The early centre, now called Tula Chico, was one of many settlements in the region, including ten large ones on hilltops. According to one account, the Toltecs were a mix of small migrant groups, including refugees from Teotihuacan and farmers moving south. Most likely they mainly spoke Nahuatl, though others, such as Otomi speakers, lived there too.\n\nPower then moved to a new centre, Tula Grande, and the city grew quickly. Excavators think it may have joined together communities that had ruled themselves.\n\nIts people farmed maize, beans and squash in dry country, using irrigation where they could. Workshops made pottery, figurines and blades of obsidian, a natural glass. Traders brought luxury goods from far away, including shiny pottery from Soconusco on the Pacific side of Chiapas.\n\nThe great age of the city ended around 1150. Stories speak of famine and civil war, but archaeologists have not been able to confirm them. A tree-ring study points to a long drought. Great buildings at the centre were burned, and nobody knows by whom.",
+  "why_it_matters": "Tula became a model for later rulers. The Aztecs proudly claimed the Toltecs as their ancestors. They dug in the ruins, buried their dead there and took sculptures away. In their capital, Tenochtitlan, they copied Tula's art and architecture. At least one part of one building there, the House of Eagles, was built in the image of a building at Tula.\n\nThis pride also shaped history writing. The Toltec specialist Richard Diehl argues that the Aztecs inflated real achievements into a story that justified their own power. Readers therefore have to ask of each claim whether it comes from the ground or from a later story.\n\nThe likeness between Tula and Chichen Itza matters too. It shows that central Mexico and the Maya lands were connected in some close way, even though experts disagree about how.\n\nWhat if Tula had not been built? The Aztecs might have looked to another ancient city, such as Teotihuacan, to support their claims. Ties between central Mexico and Yucatan might have taken another form. Nobody can know.",
+  "who": [
+    {
+      "name": "The people of Tula",
+      "role": "farmers, artisans and traders of mixed origins",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Quetzalcoatl",
+      "role": "priest-king of Tula in later stories; how much is historical is disputed",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Quetzalpetlatl",
+      "role": "Quetzalcoatl's sister in one story, a woman devoted to penance",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The Aztecs",
+      "role": "later claimed Toltec ancestry and dug in the ruins",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Jorge Acosta",
+      "role": "archaeologist who excavated and restored Tula Grande",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Nahuatl speakers recorded in the Florentine Codex",
+      "account": "The Toltecs were wise people whose houses and works were perfect and marvellous.",
+      "sources": [
+        "src-toltec-text"
+      ]
+    },
+    {
+      "holder": "Richard Diehl, archaeologist",
+      "account": "The evidence suggests a Toltec empire of unknown size, but the Aztecs exaggerated Toltec greatness to justify their own status.",
+      "sources": [
+        "src-diehl"
+      ]
+    },
+    {
+      "holder": "Péter Bíró and Eduardo Pérez de Heredia",
+      "account": "A group from Tula, perhaps a military one, reached Chichen Itza around 930, but Tula was not an empire.",
+      "sources": [
+        "src-scielo"
+      ]
+    },
+    {
+      "holder": "Some archaeologists and art historians, as reported by Keith Jordan",
+      "account": "The so-called Toltec style appeared at Chichen Itza first, so most shared features began with the Maya.",
+      "sources": [
+        "src-jordan"
+      ]
+    },
+    {
+      "holder": "Keith Jordan, art historian",
+      "account": "Carvings at Tula's early centre are older, so Tula played an active part and at least some shared images appeared there first.",
+      "sources": [
+        "src-jordan"
+      ]
+    },
+    {
+      "holder": "Dan Healan and colleagues, excavators",
+      "account": "The finds make it hard to doubt that Tula is the Tollan of the Aztecs, though Susan Gillespie has argued against that identification.",
+      "sources": [
+        "src-rev"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "population",
+      "label": "People in Tula",
+      "low": 30000,
+      "high": 35000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "about 1100 (the higher figure)",
+      "source": "src-tula",
+      "note": "Diehl says at least 35,000 by 1100; Pohl (FAMSI) says over 30,000 without a year."
+    },
+    {
+      "field": "area",
+      "label": "Area of the Tollan phase city",
+      "low": 13,
+      "high": 16,
+      "unit": "km2",
+      "estimate": true,
+      "as_of": "Tollan phase, about 900 to 1150",
+      "source": "src-rev",
+      "note": "First survey about 13 km2, later revised to about 16 km2; newer digs suggest several km2 more."
+    },
+    {
+      "field": "sacrificed",
+      "label": "People sacrificed at one neighbourhood deposit",
+      "low": 49,
+      "high": 49,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "before a residential compound was built",
+      "source": "src-rev",
+      "note": "The source says as many as 49, most of them children."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Stone warrior columns (atlantes) and pillars on a pyramid at Tula",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Atlantes_de_Tula_Hidalgo.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlantes_de_Tula_Hidalgo.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Rafael Aparicio, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Heads of two of the Tula warrior columns",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Los_Atlantes_de_Tula.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Los_Atlantes_de_Tula.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Crancket, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "layers": [
+    "civilizations_empires"
+  ],
+  "model": null
 }
