@@ -1,11 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "audience_note": null,
-  "author": "historian-agent:o-s30",
-  "updated": "2026-12-24",
+  "record_version": 3,
+  "status": "published",
+  "audience_note": "Mentions untouchability and the burning of widows (sati).",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-31",
   "changelog": [
     {
       "date": "2026-10-22",
@@ -16,15 +15,20 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 3,
+      "change": "enriched"
     }
   ],
   "id": "polity-gupta-empire",
   "kind": "polity",
   "title": "Gupta Empire",
-  "summary": "The Gupta Empire dominated northern India from about 320 CE, when Chandragupta I became its first sovereign ruler. At its height it stretched across northern, central and parts of southern India, with Pataliputra, near modern Patna, as Samudragupta's capital. It is remembered as a Golden Age; Hun invasions ended it, around 550 CE by one reckoning and 500 CE by another.",
+  "summary": "The Gupta family ruled much of northern India from about 320 CE to about 550. Their age is often called golden for its poetry, art and science. Some historians reject that, pointing to caste and the lowered place of women.",
   "when": {
     "start": {
-      "year": 320
+      "year": 319
     },
     "end": {
       "year": 550
@@ -32,16 +36,16 @@
     "precision": "decade",
     "uncertainty": {
       "start_minus_years": 0,
-      "start_plus_years": 0,
+      "start_plus_years": 2,
       "end_minus_years": 50,
       "end_plus_years": 0,
-      "note": "World History Encyclopedia gives c. 320-550 CE; the Columbia timeline gives 320-500 CE and dates the Hun invasions ca. 455-528 CE. End year 550 is the WHE figure; 500 is the lower bound."
+      "note": "NIOS dates the Gupta era from 319; Columbia gives 320-500 CE; EBSCO gives about 321 to 550 CE."
     },
     "as_recorded": [
       {
         "calendar": "CE",
-        "value": "between c. 320 and 550 CE",
-        "source": "src-whe-gupta"
+        "value": "from approximately 321 to 550 CE",
+        "source": "src-harper"
       },
       {
         "calendar": "CE",
@@ -49,27 +53,34 @@
         "source": "src-columbia-gupta"
       }
     ],
-    "display": "c. 320-550 CE"
+    "display": "c. 320–550 CE"
   },
   "where": {
-    "lat": 25.61,
-    "lon": 85.141389,
+    "lat": 25.59408,
+    "lon": 85.13563,
     "elevation_m": null,
-    "modern_name": "Patna, Bihar, India (near ancient Pataliputra)",
-    "historical_name": "Pataliputra, capital of the Gupta Empire under Samudragupta",
+    "modern_name": "Patna, Bihar, India (ancient Pataliputra)",
+    "historical_name": "Pataliputra, Gupta Empire",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
+      "src-g-patna",
       "src-wikidata-patna"
-    ]
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-allahabad-intro"
   },
   "regions": [
     "southern_asia"
   ],
   "domains": [
-    "civilizations_empires"
+    "civilizations_empires",
+    "religion_philosophy",
+    "science_technology",
+    "art_music_literature"
   ],
   "scale": "civilization",
   "importance": {
@@ -81,24 +92,230 @@
     {
       "id": "polity-maurya-empire",
       "type": "related"
+    },
+    {
+      "id": "0375-iron-pillar-of-delhi",
+      "type": "related"
+    },
+    {
+      "id": "0399-faxian-pilgrimage-to-india",
+      "type": "related"
+    },
+    {
+      "id": "0400-kalidasa-shakuntala",
+      "type": "related"
+    },
+    {
+      "id": "0427-nalanda",
+      "type": "related"
+    },
+    {
+      "id": "person-aryabhata",
+      "type": "related"
+    },
+    {
+      "id": "place-ajanta-caves",
+      "type": "related"
+    },
+    {
+      "id": "-0400-sanskrit-as-a-classical-language",
+      "type": "related"
     }
   ],
   "sources": [
     {
-      "id": "src-whe-gupta",
-      "url": "https://www.worldhistory.org/Gupta_Empire/",
-      "title": "Gupta Empire",
-      "publisher": "World History Encyclopedia",
-      "author": null,
-      "date_published": null,
-      "accessed": "2026-10-22",
+      "id": "src-harper",
+      "url": "https://ebsco.com/research-starters/history/gupta-dynasty",
+      "title": "Gupta Dynasty (Research Starter)",
+      "publisher": "EBSCO",
+      "author": "Katherine Anne Harper",
+      "date_published": "2022",
+      "accessed": "2026-12-31",
       "class": "reference",
       "opened": true,
       "supports": [
-        "when",
-        "when.as_recorded",
-        "summary",
-        "where.historical_name"
+        "what",
+        "how",
+        "why_it_matters",
+        "animation",
+        "perspectives",
+        "when"
+      ]
+    },
+    {
+      "id": "src-helweg",
+      "url": "https://ebsco.com/research-starters/history/gupta-emperors",
+      "title": "Gupta Emperors (Research Starter)",
+      "publisher": "EBSCO",
+      "author": "Arthur W. Helweg",
+      "date_published": "2022",
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-nios",
+      "url": "https://digital.nios.ac.in/content/315en/315_History_Eng_Lesson7.pdf",
+      "title": "The Guptas and Their Successors (Senior Secondary History, lesson 7)",
+      "publisher": "National Institute of Open Schooling, India",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers",
+        "who"
+      ]
+    },
+    {
+      "id": "src-ignou",
+      "url": "https://egyankosh.ac.in/bitstream/123456789/20161/1/Unit-33.pdf",
+      "title": "Unit 33: Economy, Society and Polity: Guptas",
+      "publisher": "Indira Gandhi National Open University (eGyanKosh)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "perspectives",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-veluthat",
+      "url": "https://sabrangindia.in/myth-gupta-empire-golden-age-india/",
+      "title": "The myth of the Gupta Empire as the Golden Age for India",
+      "publisher": "SabrangIndia",
+      "author": "Kesavan Veluthat",
+      "date_published": "1997",
+      "accessed": "2026-12-31",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-faxian",
+      "url": "https://gutenberg.org/cache/epub/2124/pg2124-images.html",
+      "title": "A Record of Buddhistic Kingdoms (translated by James Legge)",
+      "publisher": "Project Gutenberg",
+      "author": "Faxian",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-faxian-life",
+      "url": "https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/faxian",
+      "title": "Faxian",
+      "publisher": "Encyclopedia.com",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-allahabad",
+      "url": "https://whatisindia.com/inscriptions/earlyguptakings/theguptainscriptions15.html",
+      "title": "Allahabad pillar inscription of Samudragupta, translation (Corpus Inscriptionum Indicarum, Early Gupta inscriptions)",
+      "publisher": "The Indian Analyst (whatisindia.com)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-allahabad-note",
+      "url": "https://whatisindia.com/inscriptions/earlyguptakings/theguptainscriptions16.html",
+      "title": "Allahabad pillar inscription of Samudragupta, translation notes (Corpus Inscriptionum Indicarum)",
+      "publisher": "The Indian Analyst (whatisindia.com)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-allahabad-intro",
+      "url": "https://whatisindia.com/inscriptions/earlyguptakings/theguptainscriptions4.html",
+      "title": "Allahabad pillar inscription of Samudragupta, editor introduction (Corpus Inscriptionum Indicarum)",
+      "publisher": "The Indian Analyst (whatisindia.com)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what"
+      ]
+    },
+    {
+      "id": "src-vakataka",
+      "url": "https://whatisindia.com/inscriptions/vakataka/themainbranch3.html",
+      "title": "The Vakatakas: the main branch (Corpus Inscriptionum Indicarum, volume 5)",
+      "publisher": "The Indian Analyst (whatisindia.com)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "where"
+      ]
+    },
+    {
+      "id": "src-lumen",
+      "url": "https://courses.lumenlearning.com/suny-hccc-worldcivilization/chapter/decline-of-the-gupta-empire/",
+      "title": "Decline of the Gupta Empire",
+      "publisher": "Lumen Learning",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "when"
       ]
     },
     {
@@ -108,66 +325,502 @@
       "publisher": "Asia for Educators, Columbia University",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary"
+        "when.as_recorded"
+      ]
+    },
+    {
+      "id": "src-standrews",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/",
+      "title": "Aryabhata the Elder",
+      "publisher": "MacTutor, University of St Andrews",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pillar",
+      "url": "https://home.iitk.ac.in/~bala/journalpaper/journal/journalpaper_17.pdf",
+      "title": "On the corrosion resistance of the Delhi iron pillar",
+      "publisher": "Corrosion Science (Elsevier), copy at IIT Kanpur",
+      "author": "R. Balasubramaniam",
+      "date_published": "2000",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "why_it_matters",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-g-patna",
+      "url": "https://www.geonames.org/1260086/patna.html",
+      "title": "Patna",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
       ]
     },
     {
       "id": "src-wikidata-patna",
       "url": "https://www.wikidata.org/wiki/Q80484",
-      "title": "Wikidata item Q80484 (Patna), coordinate location (P625)",
+      "title": "Wikidata item Q80484 (Patna), coordinate location",
       "publisher": "Wikidata",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "reference",
+      "accessed": "2026-12-31",
+      "class": "dataset",
       "opened": true,
       "supports": [
-        "where.lat",
-        "where.lon"
+        "where"
+      ]
+    },
+    {
+      "id": "src-g-prayagraj",
+      "url": "https://www.geonames.org/1278994/prayagraj.html",
+      "title": "Prayagraj (Allahabad)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-kanchi",
+      "url": "https://www.geonames.org/1268159/kanchipuram.html",
+      "title": "Kanchipuram",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-ujjain",
+      "url": "https://www.geonames.org/1253914/ujjain.html",
+      "title": "Ujjain",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-udayagiri",
+      "url": "https://www.geonames.org/10495807/udayagiri.html",
+      "title": "Udayagiri, near Vidisha",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-mathura",
+      "url": "https://www.geonames.org/1263364/mathura.html",
+      "title": "Mathura",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-nagardhan",
+      "url": "https://nominatim.openstreetmap.org/search?q=Nagardhan&format=json&limit=1",
+      "title": "Nagardhan (OpenStreetMap search)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-balkh",
+      "url": "https://www.geonames.org/1147288/balkh.html",
+      "title": "Balkh (ancient Bactria region)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-eran",
+      "url": "https://www.geonames.org/6990600/eran.html",
+      "title": "Eran",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-thanesar",
+      "url": "https://www.geonames.org/12682407/thanesar.html",
+      "title": "Thanesar",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-kannauj",
+      "url": "https://www.geonames.org/1268011/kannauj.html",
+      "title": "Kannauj",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-valabhi",
+      "url": "https://www.geonames.org/1253512/valabhipur.html",
+      "title": "Valabhipur",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd-pillar",
+      "url": "https://www.wikidata.org/wiki/Q543419",
+      "title": "Wikidata item Q543419 (Iron pillar of Delhi), coordinate location",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "End date varies (550 vs 500 CE). The pin is modern Patna, not an excavated Pataliputra site; the empire's extent is much larger than a point.",
+  "reviewer_note": "Least sure: beat dates that rest on one source (395 is a conjecture; 405 for the regency is approximate), and that the coin photo is the Chandragupta I type (picture not viewed).",
   "published_at": "2026-10-22T08:21:36.863Z",
   "animation": {
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "template": "directed",
+    "duration_s": 168,
     "beats": [
       {
-        "span": "0320",
-        "action": "marker.pin { at: [25.61, 85.141389], label: 'Pataliputra' }",
-        "caption": "Chandragupta I becomes the first sovereign ruler of the Gupta line.",
-        "source": "src-whe-gupta",
+        "span": "0319",
+        "action": "marker.pin { at: [25.59408, 85.13563], label: 'Pataliputra' }",
+        "caption": "Chandragupta I comes to the throne, and the Gupta era is counted from about this year. Marriage to the Licchavi princess Kumaradevi brings prestige.",
+        "source": "src-nios",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "0335",
+        "action": "route.draw { points: [25.59408, 85.13563, 12.83515, 79.70006], labels: ['Pataliputra', 'Kanchi'], alt: 0.6 }",
+        "caption": "Samudragupta takes the throne. In his reign he campaigns south as far as Kanchi, then puts the beaten kings back on their thrones for tribute.",
+        "source": "src-nios",
         "consequence": false
       },
       {
-        "span": "0400",
-        "action": "polity.show { names: [Gupta Empire], as_of: 400, label: 'Gupta Empire', keep: 0 }",
-        "caption": "The empire stretches across northern and central India, and into parts of the south.",
-        "source": "src-whe-gupta",
+        "span": "0350",
+        "action": "polity.show { names: [Gupta Empire], as_of: 350, label: 'Gupta Empire', keep: 0, alt: 0.8 }",
+        "caption": "His pillar inscription, now at Allahabad, boasts that he wiped out many northern kings and made the forest kings his servants.",
+        "source": "src-allahabad",
+        "consequence": true
+      },
+      {
+        "span": "0395",
+        "action": "route.draw { points: [25.59408, 85.13563, 23.18239, 75.77643], labels: ['Pataliputra', 'Ujjain'], alt: 0.55 }",
+        "caption": "By one estimate, Chandragupta II now fights the Western Kshatrapas. He takes Malwa and probably makes Ujjain a second capital.",
+        "source": "src-vakataka",
+        "consequence": true
+      },
+      {
+        "span": "0401",
+        "action": "marker.pin { at: [23.53809, 77.77279], label: 'Udayagiri caves' }",
+        "caption": "An inscription puts Chandragupta II at Udayagiri. Cave temples there give Hindu deities a grand new form in stone.",
+        "source": "src-harper",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "0403",
+        "action": "marker.pin { at: [27.5035, 77.67215], label: 'Mathura' }",
+        "caption": "The Chinese monk Faxian says that south of Mathura, Chandalas must live apart and strike wood to warn others as they enter town.",
+        "source": "src-faxian",
+        "consequence": true
+      },
+      {
+        "span": "0405",
+        "action": "marker.pin { at: [25.59408, 85.13563], label: 'Faxian at Pataliputra' }",
+        "caption": "Faxian stays at Pataliputra. In the rich towns of this region, he says, Vaisya families fund houses giving poor and sick people food, medicine and doctors.",
+        "source": "src-faxian",
         "consequence": false
       },
       {
-        "span": "0450",
-        "action": "pulse { lat: 25.6, lon: 82, radius_km: 700, label: 'Golden Age' }",
-        "caption": "It is remembered as a Golden Age.",
-        "source": "src-columbia-gupta",
+        "span": "0405",
+        "action": "flow.arcs { from: [25.59408, 85.13563], to: [21.34243, 79.31663], labels: ['Nandivardhana'], alt: 0.5 }",
+        "caption": "Around 405, by one estimate, Chandragupta II's daughter Prabhavatigupta, newly widowed, runs the Vakataka kingdom from Nandivardhana for her young son.",
+        "source": "src-vakataka",
         "consequence": false
       },
       {
-        "span": "0500",
-        "action": "flow.arcs { from: [34.5, 69], to: [27, 79], labels: ['Huns'] }",
-        "caption": "Invasions by the Huns bring it down, between about 500 and 550.",
-        "source": "src-columbia-gupta",
+        "span": "0455",
+        "action": "polity.show { names: [Gupta Empire, White Huns], as_of: 455, label: 'Huns at the gates', keep: 0, alt: 1.0 }",
+        "caption": "Skandagupta takes the throne and beats a Huna, or Hun, invasion. The wars drain the treasury, and his coins lose value.",
+        "source": "src-lumen",
+        "consequence": true
+      },
+      {
+        "span": "0485",
+        "action": "flow.arcs { from: [36.75, 67.0], to: [24.09198, 78.17139], labels: ['Eran'], keep: 0, alt: 0.9 }",
+        "caption": "By one account, Hunas now hold eastern Malwa. Their ruler Toramana later conquers as far as Eran.",
+        "source": "src-nios",
+        "consequence": true
+      },
+      {
+        "span": "0499",
+        "action": "marker.pin { at: [25.59408, 85.13563], label: 'Aryabhata writes' }",
+        "caption": "Aryabhata finishes his book on mathematics and astronomy. He works at Kusumapura, probably near Pataliputra.",
+        "source": "src-standrews",
+        "consequence": false
+      },
+      {
+        "span": "0510",
+        "action": "marker.pin { at: [24.09198, 78.17139], label: 'Eran inscription' }",
+        "caption": "An inscription at Eran gives the first such record of sati, in which a widow is burned after her husband dies.",
+        "source": "src-nios",
+        "consequence": true
+      },
+      {
+        "span": "0550",
+        "action": "sites.show { at: [30.00942, 76.82453, 27.05524, 79.9188, 21.88868, 71.87935], labels: ['Thanesar', 'Kanauj', 'Valabhi'], alt: 0.7 }",
+        "caption": "As the empire breaks up, new ruling houses rise, among them those of Thanesar, Kanauj and Valabhi.",
+        "source": "src-nios",
+        "consequence": true
+      },
+      {
+        "span": "2000",
+        "action": "marker.pin { at: [28.524656, 77.185069], label: 'Iron pillar' }",
+        "caption": "The iron pillar at Delhi still stands. A study in 2000 says it was made under Chandragupta II and explains why it resists rust so well.",
+        "source": "src-pillar",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "From about 320 CE, the Gupta kings built an empire from the Ganges valley outwards. Poets, sculptors and astronomers did famous work in their time. Yet people called untouchables were forced to live apart, and women's standing fell. Invasions by the Hunas, or Huns, helped break the empire by about 550.",
+  "what": "The Gupta Empire was a kingdom that grew to rule much of northern India. Chandragupta I began its rise around 320 CE. His capital was Pataliputra, now Patna.\n\nHis son Samudragupta conquered widely. A long text in his praise is carved on a pillar at Allahabad. It boasts of northern kings wiped out, southern kings captured and freed, and gifts that included young women. Under Chandragupta II, who came to the throne around 375 to 380 (sources differ by a few years), the empire reached the western coast. Many places were ruled by local kings who accepted the Gupta king as overlord and still ran their own lands.\n\nThe age is famous for the poet Kalidasa, for Hindu temples and sculpture, and for work in mathematics and astronomy. It is often called India's golden age. Others disagree. The historian Kesavan Veluthat argued that the praise leans on the kings' own inscriptions, and that peasants and women grew worse off.\n\nSociety was ranked by birth. Brahmins, the priestly group, stood highest and received gifts of land. Groups called untouchables, such as the Chandalas, were kept outside the ranking. Women's position declined. A few royal women held real power: Prabhavatigupta, a Gupta princess, governed a neighbouring kingdom for her young son.\n\nHunas from Central Asia attacked in the fifth century. The empire broke into smaller kingdoms and was gone by about 550. One university timeline dates its end earlier, to about 500.",
+  "how": "The first Guptas grew by marriage and war. Chandragupta I married Kumaradevi of the powerful Licchavi clan, and gold coins show the two together. Samudragupta annexed lands between the Ganges and Yamuna rivers. Farther off he often asked only for tribute and obedience.\n\nChandragupta II used marriage too. He gave his daughter to a prince of the Vakatakas, who ruled in the Deccan, the plateau of southern India. He also defeated the rulers of western India, which brought trade routes and ports.\n\nLand tax was the main income. Writers of the time said the king should claim one sixth of the crop, and the king could also demand unpaid labour. Kings and officials gave land to Brahmins, who spread the idea of a society divided by rank.\n\nThe fall had several causes. Wars against the Hunas drained money. Weaker kings followed Skandagupta, gold coins contained less gold, and attacks came from several sides.",
+  "why_it_matters": "Later rulers in India took the Guptas, above all Chandragupta II, as a model of good Hindu kingship, according to the art historian Katherine Anne Harper. Sanskrit became the main official language, and Gupta-age art became a standard by which later Indian art was judged. The iron pillar now in Delhi still draws study because it resists rust so well.\n\nThe label \"golden age\" matters too. In Veluthat's account, Indian nationalists fighting British rule built it up to lift spirits. Court writing was meant mainly for a small elite. That was not the world of a Chandala shunned at the market.\n\nWhat if the Hunas had never invaded? The empire might have lasted longer. But money troubles, weak successors and strong local rulers were also at work, so nobody can say it would have survived.",
+  "who": [
+    {
+      "name": "Chandragupta I",
+      "role": "began the rise of the dynasty",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Samudragupta",
+      "role": "conquered widely",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Chandragupta II",
+      "role": "took western India; ruled at the height",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Prabhavatigupta",
+      "role": "Gupta princess who governed the Vakataka kingdom as regent",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Skandagupta",
+      "role": "fought off a Huna invasion",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Chandalas",
+      "role": "a group treated as untouchable",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Hunas",
+      "role": "Central Asian invaders",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Kalidasa",
+      "role": "poet and dramatist of the age",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Gupta gold coin showing Chandragupta's marriage",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Gupta_era_gold_Coin_showing_the_Marriage_of_Chandragupta%2C_National_Museum%2C_New_Delhi.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gupta_era_gold_Coin_showing_the_Marriage_of_Chandragupta,_National_Museum,_New_Delhi.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Nomu420, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The Varaha relief in the Udayagiri caves",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/005_Varaha_Relief_%2832851921924%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:005_Varaha_Relief_(32851921924).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "credit": "Photo Dharma from Sadao, Thailand, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Katherine Anne Harper, art historian",
+      "account": "This was India's golden age, when arts and literature flourished under enlightened kings.",
+      "sources": [
+        "src-harper"
+      ]
+    },
+    {
+      "holder": "Kesavan Veluthat, historian",
+      "account": "The golden age idea does not hold: it rests on royal boasts, while peasants were tied down and women faced more hardship.",
+      "sources": [
+        "src-veluthat"
+      ]
+    },
+    {
+      "holder": "IGNOU university course unit",
+      "account": "Untouchable groups lived in misery and women's position declined, though a few such as Prabhavatigupta held real power.",
+      "sources": [
+        "src-ignou"
+      ]
+    },
+    {
+      "holder": "Arthur W. Helweg, EBSCO",
+      "account": "The dynasty is considered the greatest in Indian history, though some digs suggest the time before it may have been materially richer.",
+      "sources": [
+        "src-helweg"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "southern_kings",
+      "label": "Southern kings captured and released",
+      "low": 12,
+      "high": 12,
+      "unit": "kings",
+      "estimate": false,
+      "as_of": "Samudragupta's reign",
+      "source": "src-nios",
+      "note": "The number in the king's own praise inscription, as counted by the lesson."
+    },
+    {
+      "field": "land_revenue_share",
+      "label": "Share of the crop a king should claim",
+      "low": 16.7,
+      "high": 16.7,
+      "unit": "percent of produce",
+      "estimate": true,
+      "as_of": "Gupta period",
+      "source": "src-ignou",
+      "note": "One sixth, the share that Kalidasa and a law book of the time say a king should claim."
+    },
+    {
+      "field": "monks_pataliputra",
+      "label": "Monks in two monasteries at Pataliputra",
+      "low": 600,
+      "high": 700,
+      "unit": "monks",
+      "estimate": true,
+      "as_of": "Faxian's visit, about 405",
+      "source": "src-faxian",
+      "note": "Faxian's own report for the two monasteries together."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Gupta Dynasty",
+      "language": "en",
+      "period": "modern"
+    }
+  ],
+  "model": null,
+  "layers": [
+    "civilizations_empires"
+  ]
 }
