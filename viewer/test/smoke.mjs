@@ -274,7 +274,8 @@ async function run(name, opts, budget) {
   await page.waitForTimeout(400);
   if (city) await page.click('.b-all');
   // a marker stands on its point, above its place, and its head is what opens it
-  const head = await page.evaluate(async () => {
+  // (looked for over a few places, as which markers stand clear of the others depends on the records)
+  const findHead = () => page.evaluate(async () => {
     const { pinSprites, pinBoxes } = await import('./app/pins.js'), g = window.atlas.globe, el = g.renderer().domElement, r = el.getBoundingClientRect();
     for (const { p, sprite } of pinSprites.values()) {
       if (p.cluster || p.importance < 4 || !sprite.visible) continue;
@@ -285,6 +286,11 @@ async function run(name, opts, budget) {
       if ([[0, 0], [0, -26], [0, 26], [-26, 0], [26, 0]].every(([dx, dy]) => document.elementFromPoint(x + r.left + dx, y + r.top + dy) === el)) return { id: p.id, x: x + r.left, y: y + r.top };
     }
   });
+  let head;
+  for (const view of [null, { lat: 30, lng: 78 }, { lat: 38, lng: -90 }, { lat: 5, lng: 20 }, { lat: 35, lng: 115 }]) {
+    if (view) { await page.evaluate(v => window.atlas.globe.pointOfView({ ...v, altitude: 0.9 }, 0), view); await page.waitForTimeout(700); }
+    if ((head = await findHead())) break;
+  }
   if (head) {
     if (!phone) { await page.mouse.move(head.x - 1, head.y); await page.waitForTimeout(300); }
     await (phone ? page.touchscreen.tap(head.x, head.y) : page.mouse.click(head.x, head.y));
