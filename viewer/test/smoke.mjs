@@ -400,8 +400,8 @@ async function run(name, opts, budget) {
   check(/^Stop 2 /.test(await step()) && await page.evaluate(() => !window.__said.length), 'pausing the tour quiets it');
   await page.click('.step[aria-current="true"] .s-more');
   // the caption comes from the entry itself, so rewriting the entry does not break the check
-  const first = JSON.parse(fs.readFileSync(new URL('../../atlas/records/0300-ghana-empire.json', import.meta.url), 'utf8')).animation.beats[0].caption;
-  check(await saying('^' + first.slice(0, 40).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'a story is read aloud');
+  const opening = JSON.parse(fs.readFileSync(new URL('../../atlas/records/0300-ghana-empire.json', import.meta.url), 'utf8')).animation.beats[0].caption;
+  check(await saying('^' + opening.slice(0, 40).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'a story is read aloud');
   await page.waitForTimeout(12000);
   check(/^Step 1 /.test(await step()), 'the story waits for the voice');
   await page.evaluate(() => window.__spoken());
