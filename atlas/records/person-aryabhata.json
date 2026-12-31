@@ -1,14 +1,13 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s54",
-  "updated": "2026-12-24",
+  "record_version": 3,
+  "status": "published",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-31",
   "id": "person-aryabhata",
   "kind": "person",
   "title": "Aryabhata",
-  "summary": "Aryabhata, listed by MacTutor with birth in 476 and an uncertain birthplace, wrote the 118-verse Aryabhatiya at Kusumapura (now Patna) and finished it in 499, aged 23. The treatise covers arithmetic, algebra, trigonometry and astronomy, including an explanation of eclipses and the view that the Earth rotates.",
+  "summary": "Aryabhata finished a short Sanskrit book in 499, aged 23. It gave rules for mathematics, explained eclipses and said the Earth turns. Later scholars studied it, translated it and argued with it.",
   "when": {
     "start": {
       "year": 476
@@ -22,7 +21,7 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "MacTutor lists birth 476 and death 550; the Aryabhatiya was finished in 499. Schools Observatory gives no death year."
+      "note": "MacTutor gives birth 476 and death 550; only the birth year and the 499 date of the book rest on his own statement as reported. The death year is from MacTutor alone."
     },
     "as_recorded": [
       {
@@ -46,21 +45,25 @@
         "source": "src-schools"
       }
     ],
-    "display": "476–550 (Aryabhatiya finished 499)"
+    "display": "476 to about 550 (Aryabhatiya finished 499)"
   },
   "where": {
     "lat": 25.6093239,
     "lon": 85.1235252,
     "elevation_m": null,
     "modern_name": "Patna, Bihar, India",
-    "historical_name": "Kusumapura, Gupta empire (Pataliputra was the capital)",
+    "historical_name": "Kusumapura, Gupta empire, thought to be close to Pataliputra",
     "geometry": {
       "type": "point"
     },
     "uncertainty_km": 25,
     "coordinate_sources": [
+      "src-g-patna",
       "src-osm"
-    ]
+    ],
+    "historical_geography_source": "src-mactutor",
+    "body": null,
+    "paleo": null
   },
   "regions": [
     "southern_asia"
@@ -80,6 +83,22 @@
     {
       "id": "polity-gupta-empire",
       "type": "related"
+    },
+    {
+      "id": "0500-positional-numerals-and-zero",
+      "type": "related"
+    },
+    {
+      "id": "person-brahmagupta",
+      "type": "related"
+    },
+    {
+      "id": "person-al-biruni",
+      "type": "related"
+    },
+    {
+      "id": "person-madhava-of-sangamagrama",
+      "type": "related"
     }
   ],
   "sources": [
@@ -90,13 +109,16 @@
       "publisher": "MacTutor History of Mathematics, University of St Andrews",
       "author": "J J O'Connor and E F Robertson",
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "when.as_recorded",
-        "summary"
+        "what",
+        "how",
+        "numbers",
+        "perspectives",
+        "animation"
       ]
     },
     {
@@ -106,12 +128,120 @@
       "publisher": "Schools' Observatory",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
       "class": "reference",
       "opened": true,
       "supports": [
-        "when.as_recorded",
-        "summary"
+        "how",
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-zero",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Zero/",
+      "title": "A history of Zero",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "author": "J J O'Connor and E F Robertson",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-biruni",
+      "url": "https://www.gutenberg.org/cache/epub/79672/pg79672-images.html",
+      "title": "Alberuni's India, volume 1 (translated by Edward C. Sachau)",
+      "publisher": "Project Gutenberg",
+      "author": "al-Biruni",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dsb",
+      "url": "https://mathshistory.st-andrews.ac.uk/DSB/Aryabhata_I.pdf",
+      "title": "Aryabhata I (Dictionary of Scientific Biography)",
+      "publisher": "Charles Scribner's Sons (copy at MacTutor)",
+      "author": "David Pingree",
+      "date_published": "2008",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-brahmagupta",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Brahmagupta/",
+      "title": "Brahmagupta",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "author": "J J O'Connor and E F Robertson",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "what"
+      ]
+    },
+    {
+      "id": "src-bhaskara",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bhaskara_I/",
+      "title": "Bhaskara I",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "author": "J J O'Connor and E F Robertson",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-paramesvara",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Paramesvara/",
+      "title": "Paramesvara",
+      "publisher": "MacTutor History of Mathematics, University of St Andrews",
+      "author": "J J O'Connor and E F Robertson",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-isro",
+      "url": "https://www.isro.gov.in/aryabhata_1.html",
+      "title": "Aryabhata",
+      "publisher": "Indian Space Research Organisation",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "card",
+        "why_it_matters",
+        "animation"
       ]
     },
     {
@@ -125,12 +255,123 @@
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
-        "where.coordinate_sources"
+        "where"
+      ]
+    },
+    {
+      "id": "src-g-patna",
+      "url": "https://www.geonames.org/1260086/patna.html",
+      "title": "Patna",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-g-bhinmal",
+      "url": "https://www.geonames.org/1275920/bhinmal.html",
+      "title": "Bhinmal",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-nizamabad",
+      "url": "https://www.geonames.org/1261258/nizamabad.html",
+      "title": "Nizamabad",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-ghazni",
+      "url": "https://www.geonames.org/1141269/ghazni.html",
+      "title": "Ghazni",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-kolkata",
+      "url": "https://www.geonames.org/1275004/kolkata.html",
+      "title": "Kolkata",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-chicago",
+      "url": "https://www.geonames.org/4887398/chicago.html",
+      "title": "Chicago",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-kapustin",
+      "url": "https://www.geonames.org/552999/kapustin-yar.html",
+      "title": "Kapustin Yar",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm-alathiyur",
+      "url": "https://nominatim.openstreetmap.org/search?q=Alathiyur,+Malappuram&format=json&limit=3",
+      "title": "Alathiyur (OpenStreetMap search)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "Birthplace is uncertain (MacTutor says Kusumapura is far from certain; Schools Observatory mentions Ashmaka). Death year 550 is from MacTutor only. The two sources give different values for pi, so none is stated.",
+  "reviewer_note": "Least sure: modern Alathiyur as Paramesvara's Alattur (matches the latitude MacTutor gives); Asmaka school for Bhaskara I is a deduction; death year 550 rests on MacTutor alone.",
   "published_at": "2026-10-22T11:03:01.333Z",
   "changelog": [
     {
@@ -142,34 +383,240 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 3,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 24,
+    "duration_s": 150,
     "beats": [
       {
-        "span": "0499",
-        "action": "marker.pin { at: [25.6093, 85.1235], label: 'Kusumapura' }",
-        "caption": "Aryabhata finishes his great book at Kusumapura, now Patna. He is 23.",
+        "span": "0476",
+        "action": "marker.pin { at: [25.59408, 85.13563], label: 'Born 476' }",
+        "caption": "Aryabhata is born in 476. His birthplace may be Kusumapura, near today's Patna, but that is far from certain.",
         "source": "src-mactutor",
         "consequence": false
       },
       {
         "span": "0499",
-        "action": "numbers.counter { value: 118, unit: verses in the Aryabhatiya, lat: 25.6, lon: 85.1 }",
-        "caption": "It covers arithmetic, algebra, trigonometry and astronomy.",
+        "action": "numbers.counter { value: 118, unit: verses, lat: 25.59408, lon: 85.13563 }",
+        "caption": "At 23, Aryabhata finishes the Aryabhatiya at Kusumapura. Its 118 verses sum up mathematics and astronomy.",
         "source": "src-mactutor",
-        "consequence": false
+        "consequence": false,
+        "media": 0
       },
       {
-        "span": "0500",
-        "action": "pulse { lat: 25.6, lon: 85.1, radius_km: 1500, label: 'The Earth turns' }",
-        "caption": "He explains eclipses, and he holds that Earth rotates.",
+        "span": "0499",
+        "action": "pulse { lat: 25.59408, lon: 85.13563, radius_km: 900, label: 'Earth turns' }",
+        "caption": "In the book, written in 499, he says the Earth spins. So the still stars seem to move, like a riverbank seen from a boat.",
         "source": "src-schools",
+        "consequence": true
+      },
+      {
+        "span": "0499",
+        "action": "scene.dim {}",
+        "caption": "His book of 499 explains eclipses of the Sun and Moon. A common belief had blamed a demon called Rahu.",
+        "source": "src-mactutor",
+        "consequence": false
+      },
+      {
+        "span": "0628",
+        "action": "marker.pin { at: [24.99944, 72.27141], label: 'Bhillamala' }",
+        "caption": "In 628, at Bhillamala, now Bhinmal, Brahmagupta writes a major astronomy book. He believes that the Earth stands still.",
+        "source": "src-brahmagupta",
+        "consequence": true
+      },
+      {
+        "span": "0629",
+        "action": "sites.show { at: [18.67154, 78.0988], labels: ['Asmaka school'] }",
+        "caption": "In 629 Bhaskara I writes a commentary on the book. He probably works among Aryabhata's followers in Asmaka.",
+        "source": "src-bhaskara",
+        "consequence": true
+      },
+      {
+        "span": "1030",
+        "action": "flow.arcs { from: [24.99944, 72.27141], to: [33.55391, 68.42096], labels: ['Ghazni'], alt: 0.5 }",
+        "caption": "About 1030 al-Biruni, who has served at Ghazni, reports Aryabhata's idea. A turning Earth explains the sky just as well, he says, yet he rejects it.",
+        "source": "src-biruni",
+        "consequence": true
+      },
+      {
+        "span": "1400",
+        "action": "marker.pin { at: [10.86082, 75.93703], label: 'Alattur, Kerala' }",
+        "caption": "Between 1400 and 1450 Paramesvara writes a commentary on the book, which scholars in south India study especially closely.",
+        "source": "src-dsb",
+        "consequence": false
+      },
+      {
+        "span": "1926",
+        "action": "marker.pin { at: [22.56263, 88.36304], label: 'Calcutta journal' }",
+        "caption": "In 1926 B. Datta shows that al-Biruni's two different Aryabhatas are really one and the same person.",
+        "source": "src-mactutor",
+        "consequence": false
+      },
+      {
+        "span": "1930",
+        "action": "marker.pin { at: [41.85003, -87.65005], label: 'English translation' }",
+        "caption": "In 1930 W. E. Clark's complete English translation of the book appears in Chicago.",
+        "source": "src-dsb",
+        "consequence": false
+      },
+      {
+        "span": "1975",
+        "action": "marker.pin { at: [48.58175, 45.74481], label: 'Kapustin Yar' }",
+        "caption": "On April 19, 1975, a Soviet rocket from Kapustin Yar launches India's first satellite, named Aryabhata.",
+        "source": "src-isro",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "Born in 476, Aryabhata finished the Aryabhatiya in 499 at Kusumapura, probably near today's Patna. Its 118 verses cover mathematics and the sky. He held that the Earth spins, which many later astronomers rejected. In 1975 India named its first satellite after him.",
+  "what": "Aryabhata was an Indian mathematician and astronomer, born in 476 CE. Very little is known about his life. He worked at Kusumapura, probably near Pataliputra, now Patna, which was then the capital of the Gupta empire. Where he was born is uncertain. Some propose south India and others Bengal.\n\nIn 499, aged 23, he finished the Aryabhatiya. It is a small book of 118 verses on mathematics and astronomy, and it states its rules without proofs. It gives a way to find pi close to 3.1416, a table of sines (numbers used to work with triangles and angles) and methods for solving equations. Some rules are wrong. Most historians say his volumes for a sphere and a pyramid are mistaken, though one scholar reads the verses differently.\n\nIn astronomy he said that the sky seems to turn because the Earth spins. He explained that the Moon and planets shine by reflected sunlight, and that shadows cause eclipses.\n\nHe did not invent zero. MacTutor, a history of mathematics website, says nobody simply invented it. It says his number system, which used letters to write large numbers, had no zero, though it did use place value. One scholar, Georges Ifrah, argues that he very likely knew a zero sign all the same.\n\nMany later thinkers would not accept a turning Earth. Brahmagupta, who held that the Earth stands still, attacked Aryabhata harshly on several points. Later commentators mostly changed the wording of the book to remove the idea. The same website gives his death as 550.",
+  "how": "Aryabhata wrote in verse, which made rules easier to learn and remember. His letter code turned syllables into numbers and could reach very large ones. After a short introduction come sections on mathematics, on reckoning time and on the sphere of the sky.\n\nTo picture a spinning Earth, he used a boat. A person in a moving boat sees things on the bank slide backward. In the same way, he wrote, the still stars seem to move west to someone on the equator.\n\nFor the circle he gave a recipe: a circle 20,000 across is about 62,832 around. He built his sine table in steps of 3 degrees 45 minutes. He also found a way to solve equations whose answers must be whole numbers, a problem that came up in working out the cycles of the planets. The method breaks a hard problem into smaller and smaller ones.",
+  "why_it_matters": "Other scholars built on the book. Bhaskara I wrote a commentary on it in 629. Around 800 the work was translated into Arabic. About 1030 the scholar al-Biruni discussed Aryabhata's ideas in his book on India, though he knew them partly through other writers. He judged that a turning Earth could explain what astronomers see just as well, but rejected it for other reasons.\n\nThe argument shows science as a quarrel. Critics asked why birds could still find their nests on a moving Earth. Aryabhata's followers kept his idea alive long enough for Brahmagupta to answer it in writing.\n\nHis name is still used. India's first satellite, launched in 1975, was called Aryabhata.\n\nWhat if Aryabhata's book had been lost, like his other writing? Later scholars might still have found some of these rules another way. But the commentators and critics would have had a different book to argue with. Nobody can know how Indian astronomy would then have run.",
+  "who": [
+    {
+      "name": "Aryabhata",
+      "role": "wrote the Aryabhatiya",
+      "type": "person",
+      "record_id": "person-aryabhata"
+    },
+    {
+      "name": "Bhaskara I",
+      "role": "wrote a commentary on the book in 629",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Brahmagupta",
+      "role": "astronomer who attacked Aryabhata's views",
+      "type": "person",
+      "record_id": "person-brahmagupta"
+    },
+    {
+      "name": "Al-Biruni",
+      "role": "discussed Aryabhata in his book on India",
+      "type": "person",
+      "record_id": "person-al-biruni"
+    },
+    {
+      "name": "Paramesvara",
+      "role": "wrote a commentary on the book in the 1400s",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Modern statue of Aryabhata (an artist's idea of him)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/a/af/2064_aryabhata-crp.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:2064_aryabhata-crp.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Own work (uploader's statement), via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Aryabhata's followers, as quoted by Brahmagupta",
+      "account": "The Earth moves and the sky rests.",
+      "sources": [
+        "src-biruni"
+      ]
+    },
+    {
+      "holder": "Brahmagupta, following Varahamihira",
+      "account": "If the Earth turned, a bird flying off to the west could not get back to its nest.",
+      "sources": [
+        "src-biruni"
+      ]
+    },
+    {
+      "holder": "Al-Biruni",
+      "account": "A turning Earth fits what astronomers see just as well, but other reasons make it impossible.",
+      "sources": [
+        "src-biruni"
+      ]
+    },
+    {
+      "holder": "Later commentators, as described by MacTutor",
+      "account": "They could not accept a spinning Earth, and most changed the text to take the idea out.",
+      "sources": [
+        "src-mactutor"
+      ]
+    },
+    {
+      "holder": "Georges Ifrah, as reported by MacTutor",
+      "account": "Aryabhata very likely knew the zero sign, because his number code and root methods need place values.",
+      "sources": [
+        "src-mactutor"
+      ]
+    },
+    {
+      "holder": "MacTutor history of zero",
+      "account": "Aryabhata's number system was positional but had no zero.",
+      "sources": [
+        "src-zero"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "verses",
+      "label": "Verses in the Aryabhatiya",
+      "low": 118,
+      "high": 118,
+      "unit": "verses",
+      "estimate": false,
+      "as_of": "the surviving book",
+      "source": "src-mactutor",
+      "note": "MacTutor gives 118. Its own account puts 13 verses, not 10, in the opening section."
+    },
+    {
+      "field": "age",
+      "label": "Age when the book was finished",
+      "low": 23,
+      "high": 23,
+      "unit": "years",
+      "estimate": false,
+      "as_of": "499 CE",
+      "source": "src-mactutor",
+      "note": "From his own statement, as reported."
+    },
+    {
+      "field": "pi",
+      "label": "Circle rule: around divided by across",
+      "low": 3.1416,
+      "high": 3.1416,
+      "unit": "ratio (no unit)",
+      "estimate": true,
+      "as_of": "499 CE",
+      "source": "src-mactutor",
+      "note": "From 62,832 around for 20,000 across. He called it approximate."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Aryabhata I",
+      "language": "en",
+      "period": "modern"
+    },
+    {
+      "name": "Aryabhata the Elder",
+      "language": "en",
+      "period": "modern"
+    }
+  ],
+  "provisional": false,
+  "model": null,
+  "layers": [
+    "science_technology"
+  ]
 }

@@ -191,6 +191,12 @@ test('recordPayload strips internal fields and adds the visitor note, links and 
   assert.ok(pub.related.some(x => x.id === '1776-declaration-of-independence' && x.type === 'mentioned_in'));
 });
 
+test('an entry folded into another is not live, and its old id opens the other entry', () => {
+  assert.ok(!api.published().some(r => r.id === '1067-old-hastings'));
+  assert.deepEqual(api.mergedIds(), ['1067-old-hastings']);
+  assert.equal(api.recordPayload('1067-old-hastings', {}, new Map()).id, '1066-battle-of-hastings');
+});
+
 test('recordPayload rejects unsafe ids, unknown ids and records that are not live', () => {
   const index = new Map();
   for (const id of ['../x', '..%2Fx', 'a/b', 'A-Upper', '', '1066-battle-of-hastings.json']) assert.equal(api.recordPayload(id, {}, index), null, id);

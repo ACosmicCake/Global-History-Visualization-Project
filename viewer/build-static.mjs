@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, causesPayload, linkIndex, readLinks } from './api.mjs';
+import { published, pinsPayload, teasersPayload, recordPayload, searchPayload, causesPayload, linkIndex, mergedIds, readLinks } from './api.mjs';
 import pinsFormat from './pins-format.js';
 import { recordPage, browsePage, coveragePage, sitemap, robots, recentPayload, feed } from './pages.mjs';
 import { execFileSync } from 'node:child_process';
@@ -34,6 +34,11 @@ for (const r of recs) {
   const pub = recordPayload(r.id, links, index);
   fs.writeFileSync(path.join(OUT, 'api', 'record', `${r.id}.json`), JSON.stringify(pub));
   fs.writeFileSync(path.join(OUT, 'r', `${r.id}.html`), recordPage(pub, titles));
+}
+for (const id of mergedIds(recs)) { // the old address of an entry folded into another shows that other entry
+  const pub = recordPayload(id, links, index);
+  fs.writeFileSync(path.join(OUT, 'api', 'record', `${id}.json`), JSON.stringify(pub));
+  fs.writeFileSync(path.join(OUT, 'r', `${id}.html`), recordPage(pub, titles));
 }
 const recent = recentPayload(recs);
 fs.writeFileSync(path.join(OUT, 'api', 'recent.json'), JSON.stringify(recent));

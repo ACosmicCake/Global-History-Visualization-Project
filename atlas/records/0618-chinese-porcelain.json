@@ -1,67 +1,74 @@
 {
   "id": "0618-chinese-porcelain",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "kind": "process",
   "title": "Chinese porcelain",
   "aliases": [
     {
       "name": "Porcelain",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     },
     {
       "name": "China (ceramics)",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     },
     {
       "name": "Blue-and-white porcelain",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     },
     {
       "name": "Jingdezhen porcelain",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     }
   ],
-  "summary": "Porcelain is a hard, white, translucent pottery made with kaolin clay and fired at very high heat. Chinese potters made early forms more than 3,000 years ago, and the fine white kind appeared in the Tang dynasty. Jingdezhen became the great centre. Under the Yuan its potters painted in cobalt blue brought from Iran, and Ming and Qing kilns sold blue-and-white across Asia and to Europe. Europeans could not make hard-paste porcelain until Johann Friedrich Böttger’s work at Meissen in 1708.",
+  "summary": "Porcelain is a hard, white pottery fired at very high heat. It grew out of older Chinese wares over many centuries, and experts disagree about when it began. Jingdezhen made it a treasure sought across Asia, Africa and Europe.",
   "when": {
     "start": {
       "year": 618
     },
     "end": {
-      "year": 1708
+      "year": 2026
     },
     "precision": "century",
     "uncertainty": {
-      "start_minus_years": 0,
-      "start_plus_years": 100,
+      "start_minus_years": 600,
+      "start_plus_years": 0,
       "end_minus_years": 0,
-      "end_plus_years": 10,
-      "note": "From the Tang dynasty, when translucent white porcelain appeared, to the first European hard-paste porcelain; proto-porcelain is much older and production continues."
+      "end_plus_years": 0,
+      "note": "The start marks the Tang dynasty, when one museum account places white translucent porcelain. Proto-porcelain is far older, some Eastern Han wares are counted as porcelain by some, and scholars differ about early white porcelain. Production continues."
     },
     "as_recorded": [
       {
         "calendar": "CE",
-        "value": "emperors of the Tang Dynasty (618-907 CE)",
-        "source": "src-whe"
+        "value": "the Tang (tahng) dynasty (618–907)",
+        "source": "src-si"
       }
     ],
-    "display": "from the Tang dynasty (618–907); made in Europe from 1708"
+    "display": "proto-porcelain from the Bronze Age; white porcelain by about 600; still made today"
   },
   "where": {
-    "lat": 29.3544,
-    "lon": 117.2099,
+    "lat": 29.2972,
+    "lon": 117.2019,
     "elevation_m": null,
-    "modern_name": "Jingdezhen, Jiangxi, China (pin at neighbouring Fuliang)",
-    "historical_name": "Jingdezhen",
+    "modern_name": "Jingdezhen, Jiangxi, China",
+    "historical_name": "Jingdezhen, named in 1004 under the Song dynasty",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 15,
+    "uncertainty_km": 3,
     "coordinate_sources": [
-      "src-ful"
-    ]
+      "src-maps",
+      "src-g-jdz"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-dossier"
   },
   "regions": [
     "eastern_asia",
@@ -81,7 +88,35 @@
   "audience_note": null,
   "related": [
     {
+      "id": "-18000-invention-of-pottery",
+      "type": "related"
+    },
+    {
+      "id": "polity-tang-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "polity-song-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "1271-yuan-dynasty",
+      "type": "related"
+    },
+    {
       "id": "polity-ming-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "polity-qing-dynasty",
+      "type": "related"
+    },
+    {
+      "id": "polity-abbasid-caliphate",
+      "type": "related"
+    },
+    {
+      "id": "0100-indian-ocean-trade-network",
       "type": "related"
     },
     {
@@ -90,143 +125,381 @@
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 168,
     "beats": [
       {
-        "span": "0700",
-        "action": "marker.pin { at: [29.3544, 117.2099], label: Jingdezhen }",
-        "caption": "In the Tang dynasty white, translucent porcelain appears. Jingdezhen makes wares for the emperors.",
-        "source": "src-whe",
+        "span": "1600 BCE",
+        "action": "marker.pin { at: [30.8703, 120.0933], label: 'Proto-porcelain kiln' }",
+        "caption": "At Piaoshan in Huzhou, potters fire proto-porcelain, an early forerunner. It is the earliest Chinese kiln of its kind known to researchers in 2015.",
+        "source": "src-plos-p",
         "consequence": false
       },
       {
-        "span": "1330",
-        "action": "flow.arcs { from: [33.5, 52.5], to: [29.3544, 117.2099], labels: ['Cobalt from Iran'] }",
-        "caption": "Under the Yuan, potters paint in cobalt blue brought along the Silk Road.",
+        "span": "0025",
+        "action": "pulse { lat: 30.0024, lon: 120.5786, radius_km: 40, label: 'Better technique' }",
+        "caption": "Under the Eastern Han dynasty, potters improve their technique. The road from proto-porcelain to porcelain is long and gradual.",
+        "source": "src-si",
+        "consequence": false
+      },
+      {
+        "span": "0595",
+        "action": "sites.show { at: [36.096, 114.3828], labels: ['Anyang tombs'] }",
+        "caption": "Around the time of Zhang Sheng's tomb, dated 595, white porcelain is buried at Anyang. Scholars differ over when it first appeared.",
+        "source": "src-sinica",
+        "consequence": false
+      },
+      {
+        "span": "0826",
+        "action": "flow.arcs { from: [37.0622, 114.4927], to: [-2.8333, 107.9167], labels: ['Belitung wreck'], alt: 1.2 }",
+        "caption": "Around 826 a ship sinks off Belitung island. It carries about 300 white wares from northern China, the finest from the Xing kilns in Hebei.",
+        "source": "src-intro",
+        "consequence": true
+      },
+      {
+        "span": "1004",
+        "action": "marker.pin { at: [29.2864, 117.2433], label: 'Hutian kiln' }",
+        "caption": "Jingdezhen is named after the Jingde era of the Song dynasty. The Hutian kiln becomes its main producer of bluish-white porcelain.",
+        "source": "src-dossier",
+        "consequence": false
+      },
+      {
+        "span": "1278",
+        "action": "pulse { lat: 29.2972, lon: 117.2019, radius_km: 6, label: 'Porcelain bureau' }",
+        "caption": "The Yuan government sets up the Fuliang Porcelain Bureau at Jingdezhen to run production.",
+        "source": "src-dossier",
+        "consequence": false,
+        "media": 0
+      },
+      {
+        "span": "1402",
+        "action": "marker.pin { at: [29.2972, 117.2019], label: 'Imperial factory' }",
+        "caption": "China's World Heritage nomination dates the Ming imperial porcelain factory at Jingdezhen to 1402. It makes wares for the court.",
+        "source": "src-dossier",
+        "consequence": false
+      },
+      {
+        "span": "1403",
+        "action": "flow.arcs { from: [32.0, 53.0], to: [29.2972, 117.2019], labels: ['Cobalt from Persia'], alt: 1.2 }",
+        "caption": "In the Yongle reign, from 1403, court wares flourish. The cobalt for imperial blue-and-white comes from Persia or Iran along the Silk Road.",
         "source": "src-soth",
         "consequence": false
       },
       {
-        "span": "1420",
-        "action": "polity.show { names: [Ming Dynasty], as_of: 1420 }",
-        "caption": "The Ming court places huge orders, and blue-and-white leads China’s exports.",
-        "source": "src-whe",
-        "consequence": false
+        "span": "1528",
+        "action": "marker.pin { at: [29.555, 117.2924], label: 'Workers and owners' }",
+        "caption": "Fighting over pay between pottery workers and kiln owners from Fuliang turns deadly, a county history records.",
+        "source": "src-ras",
+        "consequence": true
       },
       {
-        "span": "1520",
-        "action": "flow.arcs { from: [29.3544, 117.2099], to: [38.7251, -9.1498], labels: [Lisbon] }",
-        "caption": "Chinese potters make wares to Portuguese order. On one ewer the royal arms are upside down.",
-        "source": "src-met",
-        "consequence": false
-      },
-      {
-        "span": "1600",
-        "action": "flow.arcs { from: [29.3544, 117.2099], to: [14.5958, 120.9772], labels: [Manila] }",
-        "caption": "Spanish silver from the Americas pays for porcelain by way of Manila.",
-        "source": "src-whe",
-        "consequence": false
+        "span": "1603",
+        "action": "route.draw { points: [1.2897, 103.8501, 52.374, 4.8897], labels: ['Seized off Singapore', 'Amsterdam'], alt: 1.6 }",
+        "caption": "A Dutch commander seizes the Portuguese ship Santa Catarina off Singapore. Its porcelain, 60 tons of it, goes on to Amsterdam.",
+        "source": "src-apollo",
+        "consequence": true
       },
       {
         "span": "1708",
-        "action": "marker.pin { at: [51.164703, 13.496017], label: Meissen }",
-        "caption": "At Meissen Johann Friedrich Böttger makes Europe’s first hard-paste porcelain.",
-        "source": "src-hku",
+        "action": "marker.pin { at: [51.1616, 13.4737], label: 'Meissen' }",
+        "caption": "Böttger's work succeeds: the first European hard porcelain is fired. A factory opens at Meissen in 1710.",
+        "source": "src-meissen",
+        "consequence": true
+      },
+      {
+        "span": "1712",
+        "action": "sites.show { at: [29.2972, 117.2019], labels: ['3000 furnaces'] }",
+        "caption": "Père d'Entrecolles, a Jesuit missionary, writes that Jingdezhen has 3,000 porcelain furnaces.",
+        "source": "src-dent",
+        "consequence": false
+      },
+      {
+        "span": "1952",
+        "action": "marker.pin { at: [29.4867, 117.5092], label: 'Gaoling mine' }",
+        "caption": "Kaolin digging stops at Gaoling, the village whose name gave the world the word kaolin.",
+        "source": "src-dossier",
+        "consequence": false
+      },
+      {
+        "span": "2026",
+        "action": "sites.show { at: [29.2972, 117.2019, 29.2864, 117.2433, 29.4867, 117.5092, 29.5625, 117.5847, 29.5844, 117.1708], labels: ['Old town', 'Hutian kiln', 'Gaoling clay', 'Porcelain stone', 'Kiln firewood'] }",
+        "caption": "UNESCO lists Jingdezhen's porcelain sites as World Heritage. Five parts show the work, from raw materials to the kilns of the town.",
+        "source": "src-u1765",
         "consequence": true
       }
     ]
   },
   "sources": [
     {
-      "id": "src-whe",
-      "url": "https://worldhistory.org/Ming_Porcelain",
-      "title": "Ming Porcelain",
-      "publisher": "World History Encyclopedia",
-      "author": "Mark Cartwright",
-      "date_published": "2019-02-04",
-      "accessed": "2026-12-24",
-      "class": "reference",
-      "opened": true,
-      "supports": [
-        "summary",
-        "when",
-        "animation"
-      ]
-    },
-    {
       "id": "src-si",
       "url": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/videos/porcelain",
-      "title": "Teaching China with the Smithsonian: Porcelain",
+      "title": "Porcelain",
       "publisher": "Smithsonian National Museum of Asian Art",
-      "author": "Smithsonian Institution",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
-      "class": "scholarly",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "museum",
       "opened": true,
       "supports": [
-        "summary",
+        "what",
         "when",
         "animation"
       ]
     },
     {
-      "id": "src-met",
-      "url": "https://www.metmuseum.org/essays/east-and-west-chinese-export-porcelain",
-      "title": "East and West: Chinese Export Porcelain",
-      "publisher": "The Metropolitan Museum of Art",
-      "author": "Alice Cooney Frelinghuysen and Jeffrey H. Munger",
-      "date_published": "2003-10",
-      "accessed": "2026-12-24",
+      "id": "src-plos-p",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0139970",
+      "title": "The Earliest Chinese Proto-Porcelain Excavated from Kiln Sites: An Elemental Analysis",
+      "publisher": "PLOS ONE",
+      "author": "Li Y. et al.",
+      "date_published": "2015",
+      "accessed": "2026-12-31",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "animation",
+        "what"
+      ]
+    },
+    {
+      "id": "src-jar",
+      "url": "https://journal.hep.com.cn/jar/EN/10.2738/AR.2026.0007",
+      "title": "The Origins and Regional Development of Proto-Porcelain and the Emergence of Mature Celadon",
+      "publisher": "Higher Education Press (journal.hep.com.cn)",
+      "author": null,
+      "date_published": "2026",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-krahl",
+      "url": "https://asia-archive.si.edu/wp-content/uploads/2017/10/13Krahl.pdf",
+      "title": "Green Wares of Southern China",
+      "publisher": "Smithsonian Institution",
+      "author": "Regina Krahl",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-sinica",
+      "url": "https://museum.sinica.edu.tw/en/exhibitions/45/",
+      "title": "Of Celadon and White: Porcelain Unearthed at the Sui-Tang Period Tombs in Anyang",
+      "publisher": "Academia Sinica, Museum of the Institute of History and Philology",
+      "author": null,
+      "date_published": "2016",
+      "accessed": "2026-12-31",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-intro",
+      "url": "https://archive.asia.si.edu/Shipwrecked/downloads/01Intro.pdf",
+      "title": "Shipwrecked: Tang Treasures and Monsoon Winds (selections)",
+      "publisher": "Smithsonian Institution",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "animation",
+        "numbers",
+        "how"
+      ]
+    },
+    {
+      "id": "src-hallett",
+      "url": "https://asia-archive.si.edu/wp-content/uploads/2017/10/05Hallett.pdf",
+      "title": "Essay on Abbasid ceramics and Chinese imports",
+      "publisher": "Smithsonian Institution",
+      "author": "Jessica Hallett",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-dossier",
+      "url": "https://whc.unesco.org/document/219527",
+      "title": "Jingdezhen Handicraft Porcelain Industry Sites: nomination dossier",
+      "publisher": "National Cultural Heritage Administration of China (via UNESCO)",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "where",
         "animation"
+      ]
+    },
+    {
+      "id": "src-maps",
+      "url": "https://whc.unesco.org/en/list/1765/maps/",
+      "title": "Jingdezhen Handicraft Porcelain Industry Sites: maps",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-u1765",
+      "url": "https://whc.unesco.org/en/list/1765",
+      "title": "Jingdezhen Handicraft Porcelain Industry Sites",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": "2026",
+      "accessed": "2026-12-31",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-vam",
+      "url": "https://www.vam.ac.uk/articles/chinese-blue-and-white-ceramics",
+      "title": "Chinese blue-and-white ceramics",
+      "publisher": "Victoria and Albert Museum",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
       ]
     },
     {
       "id": "src-soth",
       "url": "https://sothebys.com/en/articles/a-short-history-of-chinese-imperial-porcelain",
       "title": "A Short History of Chinese Imperial Porcelain",
-      "publisher": "Sotheby’s",
+      "publisher": "Sotheby's",
       "author": "Denise Tsui",
       "date_published": "2025-04-17",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-31",
       "class": "journalism",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "how",
         "animation"
       ]
     },
     {
-      "id": "src-hku",
-      "url": "https://digitalpub.umag.hku.hk/objectifying-china/6_european_porcelain/",
-      "title": "Objectifying China: European Porcelain",
-      "publisher": "University Museum and Art Gallery, University of Hong Kong",
-      "author": "University Museum and Art Gallery",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "id": "src-ras",
+      "url": "https://resolve.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/social-and-economic-factors-in-the-chinese-porcelain-industry-in-jingdezhen-during-the-late-ming-and-early-qing-period-ca-16201683/25D04FB482A6F9C6F033EA62B50E0430",
+      "title": "Social and economic factors in the Chinese porcelain industry in Jingdezhen, ca. 1620–1683",
+      "publisher": "Journal of the Royal Asiatic Society (Cambridge University Press)",
+      "author": "Hsu Wen-Chin",
+      "date_published": "1988",
+      "accessed": "2026-12-31",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "what",
         "animation"
       ]
     },
     {
-      "id": "src-ful",
-      "url": "https://mapcarta.com/Fuliang",
-      "title": "Fuliang",
-      "publisher": "Mapcarta",
-      "author": "Mapcarta",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "id": "src-apollo",
+      "url": "https://apollo-magazine.com/how-asian-luxury-goods-found-their-way-into-dutch-golden-age-paintings/",
+      "title": "How Asian luxury goods found their way into Dutch Golden Age paintings",
+      "publisher": "Apollo",
+      "author": "Timothy Brook",
+      "date_published": "2016-01-11",
+      "accessed": "2026-12-31",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-meissen",
+      "url": "https://www.meissen.com/net/geschichte",
+      "title": "History",
+      "publisher": "Meissen Porcelain Manufactory",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-dent",
+      "url": "https://gotheborg.com/letters/letters_first.shtml",
+      "title": "The first letter from Père d'Entrecolles, 1 September 1712 (English translation)",
+      "publisher": "Gotheborg.com",
+      "author": "Père d'Entrecolles",
+      "date_published": "1712",
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "animation",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-eloc",
+      "url": "https://gotheborg.com/glossary/peredentrecolles.shtml",
+      "title": "Père d'Entrecolles",
+      "publisher": "Gotheborg.com",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-g-jdz",
+      "url": "https://www.geonames.org/1805680/jingdezhen.html",
+      "title": "Jingdezhen",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -235,30 +508,293 @@
       ]
     },
     {
-      "id": "src-mei",
-      "url": "https://www.latlong.net/place/meissen-germany-8987.html",
-      "title": "Meissen, Germany",
-      "publisher": "LatLong.net",
-      "author": "LatLong.net",
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "id": "src-g-huz",
+      "url": "https://www.geonames.org/1806535/huzhou.html",
+      "title": "Huzhou",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-sx",
+      "url": "https://www.geonames.org/1795855/shaoxing.html",
+      "title": "Shaoxing",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-ay",
+      "url": "https://www.geonames.org/1785294/anyang.html",
+      "title": "Anyang",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-xt",
+      "url": "https://www.geonames.org/1788927/xingtai.html",
+      "title": "Xingtai",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-bl",
+      "url": "https://www.geonames.org/1649280/pulau-belitung.html",
+      "title": "Pulau Belitung",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-ir",
+      "url": "https://www.geonames.org/130758/islamic-republic-of-iran.html",
+      "title": "Iran",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-ful",
+      "url": "https://www.geonames.org/1909612/fuliang-xian.html",
+      "title": "Fuliang Xian",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-sg",
+      "url": "https://www.geonames.org/1880252/singapore.html",
+      "title": "Singapore",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-am",
+      "url": "https://www.geonames.org/2759794/amsterdam.html",
+      "title": "Amsterdam",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-me",
+      "url": "https://www.geonames.org/2872155/meissen.html",
+      "title": "Meissen",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
         "animation"
       ]
     }
   ],
-  "reviewer_note": "Least sure of when porcelain began, since definitions differ. The years 700, 1330, 1420 and 1600 only place beats within the periods the sources name. The pin is Fuliang, a county of Jingdezhen; the Iranian point is central Iran, not a mine.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure: where porcelain begins (criteria differ); the 1528 fight rests on a footnote citing a county gazetteer; the Han beat pin (Shaoxing) is a representative southern kiln region. No source found on women workers.",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-31",
   "published_at": "2026-12-24T06:20:30.413Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 2,
+      "change": "enriched"
     }
+  ],
+  "card": "Chinese potters worked for many centuries toward a hard, white, often see-through pottery. Experts disagree about which wares first deserve the name porcelain. The town of Jingdezhen became the great centre. Its blue-and-white pieces travelled across the world, and others tried to copy them.",
+  "what": "Porcelain is a hard, fine pottery that does not soak up water. It is usually white, and light can often pass through it. It is fired in a kiln, a potter's oven, at above 1260 degrees Celsius. The finest kinds contain kaolin, a soft white clay.\n\nIt had no single inventor and no single starting date. Potters were making proto-porcelain, an early glazed forerunner, by the Bronze Age. A glaze is a glassy coating. Under the Eastern Han dynasty (25 to 220), some wares from Shangyu, in eastern China, had the features of porcelain, according to some experts. Others set the line differently. One museum account says the white, translucent porcelain we know came with the Tang dynasty (618 to 907). Scholars also differ about when northern potters first made white porcelain, though they generally agree it existed under the Sui, just before the Tang.\n\nJingdezhen, in Jiangxi province, became the most famous centre. Its potters learned to mix porcelain stone with kaolin. In the Yuan dynasty they began painting with cobalt under the glaze, which gives blue-and-white porcelain. Imperial courts set up offices and a factory there to supply them.\n\nMuch of the work was for buyers far away. Chinese wares reached Iraq, Japan, Southeast Asia, Africa and Europe. Potters elsewhere tried to copy them. In Germany, Johann Friedrich Böttger's team made European hard porcelain in 1708.\n\nBehind the fine pieces stood crowds of workers. They dug clay, supplied firewood, painted and tended fires. A county history records deadly fighting in 1528 between pottery workers and kiln owners over pay.",
+  "how": "Heat came first. The right stony material could become dense and watertight only in wood-burning kilns that passed 1200 degrees. Potters in southern China built such kilns in the Bronze Age. Ash falling on hot pots left a natural glaze, and they learned to make glazes on purpose.\n\nMaterials mattered too. Between the 10th and 13th centuries, Jingdezhen developed a two-part recipe of porcelain stone and kaolin clay. The word kaolin comes from Gaoling, a village northeast of the town where the clay was mined.\n\nWork was divided into many steps. Around 1712 a French missionary, Père d'Entrecolles, was told that one piece passed through the hands of seventy workers.\n\nTrade and courts paid for it. In 826 or soon after, a ship bound for western markets carried a small, prized load of about 300 white wares from northern China. Later, Yuan blue-and-white was often made for the Middle East. In the early 1400s, the cobalt for imperial blue-and-white came from Persia. The early Ming court controlled the trade strictly and threw away flawed imperial pieces. In the 1600s, Dutch merchants carried huge amounts to Europe.",
+  "why_it_matters": "Porcelain changed what people far from China wanted on their tables, and what their potters tried to make. In Iraq under the Abbasid caliphs, potters had no kaolin, so they invented a white glaze with tin in it to imitate Chinese wares. That glaze was a forerunner of the tin glaze later used in Europe. Porcelain making spread to Korea and then Japan. Chinese blue-and-white was also copied from Samarkand to Cairo.\n\nIn Europe the secret became a prize. The Meissen works in Germany guarded its method closely. D'Entrecolles's letters, written in 1712 and 1722, gave Europeans a detailed account of how Jingdezhen did it, after Meissen had already found its own way.\n\nIn 2026 the United Nations body UNESCO added Jingdezhen's old porcelain sites to the World Heritage List.\n\nWhat if Chinese potters had never made porcelain? Potters in Iraq and Europe might not have chased that white, hard surface in the same way. Nobody can know which wares people would have prized instead.",
+  "who": [
+    {
+      "name": "Potters and workers of Jingdezhen",
+      "role": "dug, shaped, painted and fired the wares",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Chinese imperial courts",
+      "role": "ordered wares and ran official production",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Iraqi potters",
+      "role": "copied Chinese wares with their own materials",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Johann Friedrich Böttger",
+      "role": "made European hard porcelain with colleagues",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Père d'Entrecolles",
+      "role": "French Jesuit who described the work at Jingdezhen",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Yuan blue-and-white jar from Jingdezhen, in the Shanghai Museum",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Yuan_Underglaze_Blue_Jingdezhen_Porcelain_Jar.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yuan_Underglaze_Blue_Jingdezhen_Porcelain_Jar.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "Gary Lee Todd, Ph.D., via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The David Vases, a blue-and-white pair dated 1351, in the British Museum",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/The_David_Vases%2C_1351.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_David_Vases,_1351.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "BabelStone, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "provisional": false,
+  "perspectives": [
+    {
+      "holder": "Researchers who count some Eastern Han wares",
+      "account": "Some Eastern Han pieces from Shangyu had already reached the technical features of porcelain, though this depends on the test used.",
+      "sources": [
+        "src-jar"
+      ]
+    },
+    {
+      "holder": "Smithsonian museum teaching account",
+      "account": "Proto-porcelain is Bronze Age, but the white, translucent porcelain we know came with the Tang dynasty.",
+      "sources": [
+        "src-si"
+      ]
+    },
+    {
+      "holder": "Academia Sinica museum",
+      "account": "Scholars differ about when and where white porcelain began, but generally agree it existed by the Sui dynasty.",
+      "sources": [
+        "src-sinica"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "firing_temperature",
+      "label": "Kiln temperature for porcelain",
+      "low": 1260,
+      "high": 1260,
+      "unit": "degrees Celsius",
+      "estimate": false,
+      "as_of": "general",
+      "source": "src-si",
+      "note": "Given as 'above' this figure, for porcelain today and in general."
+    },
+    {
+      "field": "belitung_white_wares",
+      "label": "White wares on the Belitung ship",
+      "low": 300,
+      "high": 300,
+      "unit": "pieces",
+      "estimate": true,
+      "as_of": "wreck of about 826",
+      "source": "src-intro",
+      "note": "About 300, from northern China."
+    },
+    {
+      "field": "santa_catarina_porcelain",
+      "label": "Porcelain on the Santa Catarina",
+      "low": 60,
+      "high": 60,
+      "unit": "tons",
+      "estimate": true,
+      "as_of": "1603",
+      "source": "src-apollo",
+      "note": "Cargo seized off Singapore."
+    },
+    {
+      "field": "furnaces",
+      "label": "Porcelain furnaces at Jingdezhen",
+      "low": 3000,
+      "high": 3000,
+      "unit": "furnaces",
+      "estimate": true,
+      "as_of": "1712",
+      "source": "src-dent",
+      "note": "One observer's figure."
+    }
+  ],
+  "model": null,
+  "layers": [
+    "trade",
+    "art"
   ]
 }
