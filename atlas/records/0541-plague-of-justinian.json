@@ -1,20 +1,19 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 3,
-  "tier": "outline",
-  "status": "outline",
-  "author": "historian-agent:o-s54",
-  "updated": "2026-12-24",
+  "record_version": 4,
+  "status": "published",
+  "author": "historian-agent:claude-sonnet",
+  "updated": "2026-12-31",
   "id": "0541-plague-of-justinian",
   "kind": "event",
   "title": "Plague of Justinian",
-  "summary": "Procopius placed the start of the plague at Pelusium in Egypt, from where it spread to Alexandria, Palestine and, in 542, Constantinople. Procopius reported nearly 10,000 deaths a day in the capital, which modern historians put nearer 5,000. Maximalist estimates cited in a modelling study run to a quarter to half of the Eastern Roman Empire, or 15 to 100 million people.",
+  "summary": "A plague that broke out in Egypt in 541 hit Constantinople the next year and kept returning for about two centuries. Historians sharply disagree over how many it killed.",
   "when": {
     "start": {
       "year": 541
     },
     "end": {
-      "year": 542
+      "year": 544
     },
     "precision": "year",
     "uncertainty": {
@@ -22,35 +21,39 @@
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "World History Encyclopedia titles the outbreak 541-542 CE and says it lasted until 750 CE; the PMC study dates the first pandemic c. 541-750 CE."
+      "note": "541-544 is the first outbreak; later waves of the same pandemic are dated to about 750."
     },
     "as_recorded": [
       {
         "calendar": "CE",
-        "value": "Justinian's Plague (541-542 CE)",
-        "source": "src-whe"
+        "value": "the Justinianic Plague (541–544)",
+        "source": "src-keller"
       },
       {
         "calendar": "CE",
-        "value": "c. 541–750 CE",
-        "source": "src-pmc"
+        "value": "summer of 541 AD",
+        "source": "src-little"
       }
     ],
-    "display": "541–542 (first outbreak)"
+    "display": "541–544 (first outbreak); returns until about 750"
   },
   "where": {
-    "lat": 31.0427961,
-    "lon": 32.540289,
+    "lat": 31.0426,
+    "lon": 32.54,
     "elevation_m": null,
     "modern_name": "Pelusium (Tell el-Farama), Egypt",
     "historical_name": "Pelusium, Eastern Roman Empire (Egypt)",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 5,
+    "uncertainty_km": 1,
     "coordinate_sources": [
+      "src-gn-pel",
       "src-osm"
-    ]
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-little"
   },
   "regions": [
     "northern_africa",
@@ -66,10 +69,18 @@
     "justification": "A pandemic described as destroying much of the population of the Near East and weakening the empire."
   },
   "confidence": "contested",
-  "audience_note": "Describes mass mortality; death-toll estimates are contested and differ widely by source.",
+  "audience_note": "Describes mass death, including of children, and the disposal of bodies. Death-toll estimates are sharply disputed.",
   "related": [
     {
+      "id": "person-justinian-i",
+      "type": "related"
+    },
+    {
       "id": "polity-eastern-roman-empire",
+      "type": "related"
+    },
+    {
+      "id": "polity-sasanian-empire",
       "type": "related"
     },
     {
@@ -79,57 +90,353 @@
     {
       "id": "-0429-plague-of-athens",
       "type": "related"
+    },
+    {
+      "id": "0165-antonine-plague",
+      "type": "related"
     }
   ],
   "sources": [
     {
-      "id": "src-whe",
-      "url": "https://www.worldhistory.org/article/782/justinians-plague-541-542-ce/",
-      "title": "Justinian's Plague (541-542 CE)",
-      "publisher": "World History Encyclopedia",
-      "author": "John Horgan",
+      "id": "src-proc",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Procopius/Wars/2F*.html",
+      "title": "Procopius, Persian Wars II.22-23 (Loeb translation, 1914)",
+      "publisher": "LacusCurtius (University of Chicago)",
+      "author": "Procopius of Caesarea",
+      "date_published": "1914",
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers",
+        "perspectives",
+        "who"
+      ]
+    },
+    {
+      "id": "src-john",
+      "url": "https://www.plu.edu/studyaway/wp-content/uploads/sites/222/2020/09/john-of-ephesus-for-glst.pdf",
+      "title": "The story of the plague (John of Ephesus, preserved in the Pseudo-Dionysius of Tel-Mahre chronicle)",
+      "publisher": "Pacific Lutheran University (course reading)",
+      "author": "John of Ephesus",
       "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "reference",
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "numbers",
+        "who",
+        "audience_note"
+      ]
+    },
+    {
+      "id": "src-little",
+      "url": "https://assets.cambridge.org/97805218/46394/excerpt/9780521846394_excerpt.pdf",
+      "title": "Life and afterlife of the first plague pandemic (excerpt from Plague and the End of Antiquity)",
+      "publisher": "Cambridge University Press",
+      "author": "Lester K. Little",
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
         "where",
-        "summary"
+        "what",
+        "how",
+        "why_it_matters",
+        "animation",
+        "who"
       ]
     },
     {
-      "id": "src-pmc",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7192389/",
-      "title": "Modeling the Justinianic Plague: Comparing hypothesized transmission routes",
-      "publisher": "PubMed Central (US National Library of Medicine)",
-      "author": null,
+      "id": "src-evag",
+      "url": "https://tertullian.org/fathers/evagrius_4_book4.htm",
+      "title": "Evagrius Scholasticus, Ecclesiastical History, Book 4 (Walford translation)",
+      "publisher": "The Tertullian Project",
+      "author": "Evagrius Scholasticus",
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "who"
+      ]
+    },
+    {
+      "id": "src-mord",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6926030/",
+      "title": "The Justinianic Plague: An inconsequential pandemic?",
+      "publisher": "PNAS (via PubMed Central)",
+      "author": "Lee Mordechai, Merle Eisenberg and others",
+      "date_published": "2019-12-02",
+      "accessed": "2026-12-31",
       "class": "scholarly",
       "opened": true,
       "supports": [
-        "when.as_recorded",
-        "summary"
+        "what",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation"
       ]
     },
     {
-      "id": "src-osm",
-      "url": "https://nominatim.openstreetmap.org/search?q=Pelusium&format=json&limit=1",
-      "title": "Pelusium (Tell el-Farama)",
-      "publisher": "OpenStreetMap (Nominatim)",
+      "id": "src-cam",
+      "url": "https://www.cam.ac.uk/research/news/justinianic-plague-was-nothing-like-flu-and-may-have-hit-england-before-constantinople",
+      "title": "Justinianic Plague was nothing like flu and may have hit England before Constantinople",
+      "publisher": "University of Cambridge",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "how",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-keller",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6589673/",
+      "title": "Ancient Yersinia pestis genomes from across Western Europe reveal early diversification during the First Pandemic (541-750)",
+      "publisher": "PNAS (via PubMed Central)",
+      "author": "Marcel Keller and others",
+      "date_published": "2019",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-mpg",
+      "url": "https://www.shh.mpg.de/1332424/plague-pandemic",
+      "title": "Details of first historically recorded plague pandemic revealed by ancient genomes",
+      "publisher": "Max Planck Institute of Geoanthropology",
+      "author": null,
+      "date_published": "2019-06-04",
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-usf",
+      "url": "https://www.usf.edu/health/news/2025/usf-research-rewrites-origins-of-first-pandemic.aspx",
+      "title": "USF, FAU researchers solve 1,500-year-old mystery: the bacterium behind the first pandemic",
+      "publisher": "University of South Florida",
+      "author": "Cody R. Hawley",
+      "date_published": "2025-08-27",
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sd",
+      "url": "https://www.sciencedaily.com/releases/2026/04/260423031540.htm",
+      "title": "Ancient mass grave reveals how a pandemic wiped out a city 1,500 years ago",
+      "publisher": "ScienceDaily (University of South Florida release)",
+      "author": null,
+      "date_published": "2026-04",
+      "accessed": "2026-12-31",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-pel",
+      "url": "https://www.geonames.org/350867/tall-al-faramah.html",
+      "title": "Tall al Faramah (Pelusium)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
       "class": "dataset",
       "opened": true,
       "supports": [
         "where",
-        "where.coordinate_sources"
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-gaza",
+      "url": "https://www.geonames.org/281133/gaza.html",
+      "title": "Gaza",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-alex",
+      "url": "https://www.geonames.org/361058/alexandria.html",
+      "title": "Alexandria",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-ist",
+      "url": "https://www.geonames.org/745044/istanbul.html",
+      "title": "Istanbul",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-ant",
+      "url": "https://www.geonames.org/323779/antakya.html",
+      "title": "Antakya (Antioch)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-arl",
+      "url": "https://www.geonames.org/3036938/arles.html",
+      "title": "Arles",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-rome",
+      "url": "https://www.geonames.org/3169070/rome.html",
+      "title": "Rome",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-camb",
+      "url": "https://www.geonames.org/2653941/cambridge.html",
+      "title": "Cambridge",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-mars",
+      "url": "https://www.geonames.org/2995469/marseille.html",
+      "title": "Marseille",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-cte",
+      "url": "https://www.geonames.org/90287/ctesiphon.html",
+      "title": "Ctesiphon",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-jer",
+      "url": "https://www.geonames.org/248875/jarash.html",
+      "title": "Jarash (Jerash)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-osm",
+      "url": "https://www.openstreetmap.org/relation/17326099",
+      "title": "Castrum of Pelusium; Pelusium (relation 17326099)",
+      "publisher": "OpenStreetMap",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
       ]
     }
   ],
-  "reviewer_note": "No dated route found for Pelusium, Alexandria and Palestine, so no path animation. Death tolls are attributed ranges and disputed. Pelusium pin from Procopius via World History Encyclopedia; PMC page text did not show Pelusium.",
+  "reviewer_note": "Least sure: the death toll (sharply disputed); daily and total counts are ancient writers' figures. The John of Ephesus text is read from a university course copy of a published translation.",
   "published_at": "2026-10-22T11:03:03.484Z",
   "changelog": [
     {
@@ -146,48 +453,280 @@
       "date": "2026-12-24",
       "version": 3,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 4,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "duration_s": 156,
     "beats": [
       {
         "span": "0541",
-        "action": "marker.pin { at: [31.0428, 32.5403], label: 'Pelusium' }",
-        "caption": "The historian Procopius says that the plague begins at Pelusium in Egypt.",
-        "source": "src-whe",
+        "action": "marker.pin { at: [31.0426, 32.54], label: 'Pelusium' }",
+        "caption": "In summer a deadly disease breaks out in Pelusium, an Egyptian port on the edge of the Nile delta.",
+        "source": "src-little",
         "consequence": false
       },
       {
         "span": "0541",
-        "action": "flow.arcs { from: [31.04, 32.54], to: [31.2, 29.9, 31.8, 35.1], labels: ['Alexandria', 'Palestine'] }",
-        "caption": "It spreads to Alexandria and to Palestine.",
-        "source": "src-whe",
+        "action": "flow.arcs { from: [31.0426, 32.54], to: [31.5016, 34.4667, 31.2018, 29.9158], labels: ['Gaza', 'Alexandria'], alt: 0.3 }",
+        "caption": "It quickly spreads along the coast, east to Gaza and west to Alexandria.",
+        "source": "src-little",
         "consequence": false
       },
       {
         "span": "0542",
-        "action": "flow.arcs { from: [31.04, 32.54], to: [41.01, 28.98], labels: ['Constantinople'] }",
-        "caption": "In 542 it reaches the capital, Constantinople.",
-        "source": "src-whe",
-        "consequence": false
+        "action": "flow.arcs { from: [31.0426, 32.54], to: [41.0138, 28.9497], labels: ['Constantinople'], alt: 0.55 }",
+        "caption": "By spring it reaches Constantinople, the capital of the Roman Empire.",
+        "source": "src-little",
+        "consequence": true
       },
       {
         "span": "0542",
-        "action": "numbers.counter { range: [5000, 10000], unit: deaths a day in the city, lat: 41.01, lon: 28.98 }",
-        "caption": "Procopius reports nearly 10,000 deaths a day. Modern historians think it was closer to 5,000.",
-        "source": "src-whe",
+        "action": "numbers.counter { value: 10000, prefix: over, unit: deaths a day says Procopius, lat: 41.0138, lon: 28.9497 }",
+        "caption": "Procopius, who is there, reports that deaths eventually pass ten thousand each day.",
+        "source": "src-little",
+        "consequence": true
+      },
+      {
+        "span": "0542",
+        "action": "marker.pin { at: [36.2066, 36.1572], label: 'Antioch' }",
+        "caption": "The plague arrives in Antioch. Evagrius, then six years old, catches it and survives.",
+        "source": "src-little",
         "consequence": false
       },
       {
         "span": "0543",
-        "action": "polity.show { names: [Eastern Roman Empire], as_of: 543, label: 'Eastern Roman Empire', keep: 0 }",
-        "caption": "The highest estimates say that a quarter to half of the people in the empire died.",
-        "source": "src-pmc",
+        "action": "marker.pin { at: [43.6768, 4.6303], label: 'Arles' }",
+        "caption": "Plague reaches Gaul in the Rhone valley. Gregory of Tours writes that it depopulates the province of Arles.",
+        "source": "src-little",
+        "consequence": false
+      },
+      {
+        "span": "0543",
+        "action": "marker.pin { at: [41.8919, 12.5113], label: 'Rome' }",
+        "caption": "For Rome in 543, Mordechai and colleagues find only one line of direct evidence: a great pestilence ravages Italy.",
+        "source": "src-mord",
+        "consequence": false
+      },
+      {
+        "span": "0544",
+        "action": "marker.pin { at: [41.0138, 28.9497], label: 'Constantinople' }",
+        "caption": "Justinian tries to control prices and wages, as workers try to gain from labour shortages.",
+        "source": "src-cam",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "0544",
+        "action": "marker.pin { at: [52.2, 0.1167], label: 'Cambridge' }",
+        "caption": "DNA from a burial at Edix Hill, near Cambridge, probably belongs to Britain's first outbreak, perhaps in 544. Peter Sarris thinks it may be even earlier.",
+        "source": "src-keller",
+        "consequence": false
+      },
+      {
+        "span": "0558",
+        "action": "pulse { lat: 41.0138, lon: 28.9497, radius_km: 120, label: 'Plague returns' }",
+        "caption": "The plague sweeps Constantinople again, destroying a vast number of people.",
+        "source": "src-little",
+        "consequence": true
+      },
+      {
+        "span": "0588",
+        "action": "marker.pin { at: [43.297, 5.3811], label: 'Marseille' }",
+        "caption": "Gregory of Tours says a ship from Spain brings infection to Marseille. Soon the whole town is ablaze with it.",
+        "source": "src-little",
+        "consequence": true
+      },
+      {
+        "span": "0628",
+        "action": "marker.pin { at: [33.0833, 44.5833], label: 'Ctesiphon' }",
+        "caption": "Later Arabic sources tell of a plague in 627–628 that devastates Sasanian Iraq, killing its ruler and many people in Ctesiphon.",
+        "source": "src-little",
+        "consequence": true
+      },
+      {
+        "span": "2025",
+        "action": "sites.show { at: [32.2808, 35.8993], labels: ['Jerash'] }",
+        "caption": "Researchers report plague DNA from teeth in a mass grave at Jerash, from people who lived between 550 and 660.",
+        "source": "src-usf",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "In 541 plague broke out in the Egyptian port of Pelusium. By spring 542 it was killing people in Constantinople, Justinian's capital. It returned again and again for about two centuries. Ancient DNA has identified the germ, but historians still argue over how many died and how much it changed.",
+  "what": "In the summer of 541 a deadly disease broke out in Pelusium, an Egyptian port at the edge of the Nile delta. It spread to Gaza and Alexandria, and by spring 542 it had reached Constantinople, capital of the Eastern Roman (Byzantine) Empire. The emperor was Justinian, and the outbreak carries his name.\n\nThe historian Procopius was in the city. He described sudden fever, then swellings in the groin, armpit or beside the ears. He said the outbreak there lasted four months and that deaths passed 10,000 a day. Justinian fell ill too, and recovered. The church writer John of Ephesus saw whole households die and bodies thrown into great pits.\n\nThe disease reached Italy and Gaul (roughly today's France), and it kept coming back for about two centuries, until around 750.\n\nAncient DNA, genetic material recovered from old bones and teeth, shows that the germ was Yersinia pestis, the plague bacterium. It has been found in early medieval graves in Britain, France, Germany and Spain. In 2025 a team also reported it from a mass grave at Jerash in Jordan.\n\nHow many died is sharply disputed. Historians often called \"maximalists\" estimate 15 to 100 million deaths, or 25 to 60 percent of the people of the Late Roman Empire. Lee Mordechai, Merle Eisenberg and their colleagues argue that papyri, coins, inscriptions and pollen show no population collapse. Peter Sarris replies that they underrate both the genetic finds and the written accounts.",
+  "how": "Plague is caused by a bacterium. It most often reaches people through the bite of a rat flea. It collects in a lymph node, a small gland, which swells into a painful lump called a bubo.\n\nWhere this outbreak came from is less certain. Procopius traced its start to Pelusium and saw it move from the coast inland. Evagrius, a writer from Antioch, recorded a report that it came from Aethiopia. Genetic studies suggest that the branch of the germ behind it split off in Central Asia. Sarris suggests it may have reached the Mediterranean by way of the Red Sea.\n\nIn Constantinople, John of Ephesus says, it struck the poor in the streets first, and then people of every rank. Burial broke down. Procopius writes that enslaved people were left without masters and households stood empty. Justinian had soldiers and money given out, and an official named Theodorus organised burials. When the tombs were full, trenches were dug, and then corpses were piled into the towers of the walls at Sycae (modern Galata).",
+  "why_it_matters": "The plague did not strike once and leave. It returned to Constantinople in 558. Evagrius says it visited Antioch four times and that he lost his wife, several children and other relatives to it.\n\nWhat it changed is argued over. Sarris reads Justinian's emergency laws on banks, prices and wages, and lighter coins, as signs of a state under real strain. Mordechai and Eisenberg find no clear effect in laws, coins or documents. They conclude that the plague did not play a major part in transforming the Mediterranean world or Europe.\n\nThe germ is still with us. Plague is now rare, but it continues to circulate around the world.\n\nWhat if the plague had not arrived in 541? Many people who died would have lived longer, and families like that of Evagrius would have been spared those losses. Whether the empire's later history would have been very different is exactly what historians dispute, and nobody can know.",
+  "provisional": false,
+  "who": [
+    {
+      "name": "Justinian I",
+      "role": "emperor at the time; caught the plague and recovered",
+      "type": "person",
+      "record_id": "person-justinian-i"
+    },
+    {
+      "name": "Procopius of Caesarea",
+      "role": "historian who watched the outbreak in Constantinople",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "John of Ephesus",
+      "role": "Syriac church writer who described the dead in the capital",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Evagrius",
+      "role": "caught the plague as a child and later lost family to it",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Theodorus",
+      "role": "official who organised burials with the emperor's money and his own",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "The poor and the enslaved of Constantinople",
+      "role": "among those hit; the poor fell first, enslaved people were left without masters",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Yersinia pestis",
+      "role": "the bacterium that causes plague",
+      "type": "species",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Emperor Justinian, mosaic in the church of San Vitale, Ravenna",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_%28Ravenna%29.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mosaic_of_Justinianus_I_-_Basilica_San_Vitale_(Ravenna).jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "Petar Milošević, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "\"Maximalist\" historians, as summed up by their critics",
+      "account": "The plague killed tens of millions and helped end the ancient world.",
+      "sources": [
+        "src-mord"
+      ]
+    },
+    {
+      "holder": "Lee Mordechai, Merle Eisenberg and colleagues, 2019",
+      "account": "The evidence does not show a population collapse, and earlier estimates of death and disruption are exaggerated.",
+      "sources": [
+        "src-mord"
+      ]
+    },
+    {
+      "holder": "Peter Sarris, historian at Cambridge",
+      "account": "Plague sceptics downplay the genetic finds and misread the written sources; the strain on the state was real.",
+      "sources": [
+        "src-cam"
+      ]
+    },
+    {
+      "holder": "Procopius, a witness in the 540s",
+      "account": "A pestilence that came near to wiping out the whole human race.",
+      "sources": [
+        "src-proc"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "deaths_maximalist",
+      "label": "Deaths, maximalist estimates",
+      "low": 15000000,
+      "high": 100000000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "whole pandemic, about 541-750",
+      "source": "src-mord",
+      "note": "Range as reported by Mordechai and others, who reject it."
+    },
+    {
+      "field": "share_maximalist",
+      "label": "Share of population dead, maximalist estimates",
+      "low": 25,
+      "high": 60,
+      "unit": "percent of the Late Roman Empire's population",
+      "estimate": true,
+      "as_of": "whole pandemic",
+      "source": "src-mord",
+      "note": "An alternative way the same estimates are put; disputed."
+    },
+    {
+      "field": "share_mpg",
+      "label": "A lower published estimate of the toll",
+      "low": 25,
+      "high": 25,
+      "unit": "percent of the Roman world's population (upper limit)",
+      "estimate": true,
+      "as_of": "pandemic",
+      "source": "src-mpg",
+      "note": "Max Planck release: up to 25%."
+    },
+    {
+      "field": "daily_deaths",
+      "label": "Deaths a day in Constantinople, per Procopius",
+      "low": 5000,
+      "high": 10000,
+      "unit": "people per day",
+      "estimate": true,
+      "as_of": "peak in Constantinople, 542",
+      "source": "src-proc",
+      "note": "He gives 5,000, then 10,000 and still more. An ancient writer's figure, not a measured count."
+    },
+    {
+      "field": "dead_john",
+      "label": "Dead taken from the streets of Constantinople, per John of Ephesus",
+      "low": 230000,
+      "high": 300000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "first outbreak in the capital",
+      "source": "src-john",
+      "note": "He says counting stopped at 230,000 and that over 300,000 were removed from the streets. Not independently checked."
+    },
+    {
+      "field": "duration_city",
+      "label": "Length of the first outbreak in Constantinople",
+      "low": 4,
+      "high": 4,
+      "unit": "months",
+      "estimate": false,
+      "as_of": "542",
+      "source": "src-proc",
+      "note": "Worst for about three of them."
+    }
+  ],
+  "model": null,
+  "layers": [
+    "disease"
+  ],
+  "aliases": [
+    {
+      "name": "Justinianic Plague",
+      "language": "en",
+      "period": "modern"
+    }
+  ]
 }
