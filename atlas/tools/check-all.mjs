@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { ROOT, RECORDS } from './lib.mjs';
 import { gate } from './gate.mjs';
 import { lintSequence } from './sequences.mjs';
+import { scoreOf } from './importance.mjs';
 
 const fails = [], recs = [];
 for (const f of fs.readdirSync(RECORDS).filter(x => x.endsWith('.json'))) {
@@ -41,6 +42,13 @@ for (const c of JSON.parse(fs.readFileSync(path.resolve(ROOT, 'causes.json'), 'u
   if (String(c.because || '').trim().split(/\s+/).length < 6) fails.push(`${name}: needs a reason of at least 6 words`);
   if (c.source && !/^https:\/\//.test(c.source)) fails.push(`${name}: the source is not an https link`);
   pairs.add(key);
+}
+// the 4/5 list: each topic once, and a rating that adds up to the score it claims
+const planIds = new Set();
+for (const p of JSON.parse(fs.readFileSync(path.resolve(ROOT, 'plan-4-5.json'), 'utf8'))) {
+  if (planIds.has(p.id)) fails.push(`plan-4-5.json: ${p.id} is listed twice`);
+  planIds.add(p.id);
+  if (p.rating && scoreOf(p.rating) !== p.score) fails.push(`plan-4-5.json: ${p.id} is scored ${p.score}, but its rating gives ${scoreOf(p.rating)}`);
 }
 const deep = JSON.parse(fs.readFileSync(path.join(VIEWER, 'deeptime.json'), 'utf8'));
 for (const id of Object.keys(deep.scenes)) if (!liveIds.has(id)) fails.push(`deeptime scene: unknown record ${id}`);
