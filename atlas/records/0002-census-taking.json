@@ -1,18 +1,18 @@
 {
   "id": "0002-census-taking",
   "schema_version": "1.0.0",
-  "record_version": 1,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 2,
+  "status": "published",
   "kind": "process",
   "title": "Census taking",
   "aliases": [
     {
       "name": "Census",
-      "lang": "en"
+      "language": "en",
+      "period": "modern"
     }
   ],
-  "summary": "Governments have counted their people for thousands of years, mainly to tax them and to raise armies. A census is said to have been taken in Babylon around 3800 BCE. The oldest results that survive come from Han China in 2 CE, which counted about 57 million people. The Inca kept such records on knotted strings. In New France in 1666 Jean Talon recorded every settler by name. The United States began its national census in 1790.",
+  "summary": "Governments have long counted people to tax them, raise armies and plan. Censuses have been taken in Rome, Han China and the Inca Andes. Such lists have also been used to control, expel and kill.",
   "when": {
     "start": {
       "year": 2
@@ -22,11 +22,11 @@
     },
     "precision": "year",
     "uncertainty": {
-      "start_minus_years": 3800,
+      "start_minus_years": 3801,
       "start_plus_years": 0,
       "end_minus_years": 0,
       "end_plus_years": 0,
-      "note": "Dated from the oldest census whose results survive. Earlier counts, such as one in Babylonia, are reported but their results are lost."
+      "note": "Starts at the detailed Han count of 2 CE. Counts are reported much earlier, from 3800 BCE, and Roman totals from before 2 CE also survive."
     },
     "as_recorded": [
       {
@@ -35,7 +35,7 @@
         "source": "src-prb"
       }
     ],
-    "display": "2 CE (oldest surviving results) to the present"
+    "display": "Ancient times to the present; Han China’s count dates to 2 CE"
   },
   "where": {
     "lat": 34.25833,
@@ -48,8 +48,10 @@
     },
     "uncertainty_km": 15,
     "coordinate_sources": [
-      "src-xa"
-    ]
+      "src-xa",
+      "src-wd"
+    ],
+    "historical_geography_source": "src-prb"
   },
   "regions": [
     "eastern_asia",
@@ -78,54 +80,128 @@
     {
       "id": "1450-inca-khipu",
       "type": "related"
+    },
+    {
+      "id": "person-augustus",
+      "type": "related"
+    },
+    {
+      "id": "1662-graunt-birth-of-statistics",
+      "type": "related"
+    },
+    {
+      "id": "1941-the-holocaust",
+      "type": "related"
+    },
+    {
+      "id": "1994-rwandan-genocide",
+      "type": "related"
     }
   ],
   "animation": {
-    "template": "process",
+    "template": "directed",
     "spec_version": 1,
-    "duration_s": 48,
+    "duration_s": 168,
     "beats": [
       {
-        "span": "-3799",
-        "action": "pulse { lat: 32.54, lon: 44.42, radius_km: 250, label: Babylonia }",
-        "caption": "A census is reported in Babylonia almost six thousand years ago. Its results are lost.",
+        "span": "3800 BCE",
+        "action": "marker.pin { at: [32.542, 44.421], label: 'Babylon' }",
+        "caption": "One often-cited date puts the first known census in Babylonia. It counts livestock, butter, honey, milk, wool and vegetables.",
         "source": "src-prb",
         "consequence": false
       },
       {
-        "span": "2",
-        "action": "polity.show { names: [Han Dynasty], as_of: 1, label: 'Han China counts its people', keep: 0 }",
-        "caption": "The Han dynasty counts about 57 million people. No older census has left its results.",
-        "source": "src-hoi",
+        "span": "28 BCE",
+        "action": "marker.pin { at: [41.89193, 12.51133], label: 'Rome' }",
+        "caption": "Augustus counts Roman citizens and records 4,063,000. Historians still question who such totals include.",
+        "source": "src-csun",
         "consequence": false
       },
       {
+        "span": "2",
+        "action": "polity.show { names: [Han Dynasty], as_of: 2, label: 'Han China', keep: 0 }",
+        "caption": "Han China records 57.7 million people living in 12.4 million households.",
+        "source": "src-prb",
+        "consequence": false
+      },
+      {
+        "span": "6",
+        "action": "region.fill { lat: 31.76904, lon: 35.21633, radius_km: 80, label: 'Judea' }",
+        "caption": "Rome counts property in Judea to tax it. Judas the Galilean calls this a step into slavery and urges revolt.",
+        "source": "src-judas",
+        "consequence": true
+      },
+      {
         "span": "1400",
-        "action": "marker.pin { at: [-13.53188, -71.96701], label: 'Inca knotted strings' }",
-        "caption": "The Inca keep their count in knots on cords of llama or alpaca hair.",
+        "action": "marker.pin { at: [-13.53188, -71.96701], label: 'Inca knot records' }",
+        "caption": "The Inca record census data by knotting cords of llama or alpaca hair.",
         "source": "src-prb",
         "consequence": false
       },
       {
         "span": "1666",
-        "action": "numbers.counter { value: 3215, unit: settlers in New France, lat: 46.81, lon: -71.21 }",
-        "caption": "Jean Talon goes from door to door and writes down name, age, trade and marriage. Only people of European descent are listed.",
-        "source": "src-sc",
+        "action": "marker.pin { at: [46.81228, -71.21454], label: 'New France' }",
+        "caption": "Jean Talon’s census takers list colonists by name, age and work. Nearby Indigenous communities are left out.",
+        "source": "src-cah",
         "consequence": false
+      },
+      {
+        "span": "1670",
+        "action": "marker.pin { at: [-8.58333, -77.91667], label: 'Santa Valley' }",
+        "caption": "Spanish officials record 132 people who owe tribute. Researchers later match this census to six knotted khipus.",
+        "source": "src-gaz",
+        "consequence": false,
+        "media": 0
       },
       {
         "span": "1790",
-        "action": "pulse { lat: 39.948611, lon: -75.15, radius_km: 500, label: 'United States' }",
-        "caption": "The United States sends out riders for its first census.",
-        "source": "src-prb",
-        "consequence": false
-      },
-      {
-        "span": "2010",
-        "action": "polity.show { names: [\"People's Republic of China\"], as_of: 2010, keep: 0 }",
-        "caption": "China counts the largest population ever recorded in one census until then. Modern states plan schools, taxes and votes by such numbers.",
+        "action": "polity.show { names: [United States of America], as_of: 1790, keep: 0 }",
+        "caption": "The first U.S. census shares out seats in the House. Enslaved people are counted, but only three-fifths of their number goes toward each state's share.",
         "source": "src-prb",
         "consequence": true
+      },
+      {
+        "span": "1890",
+        "action": "chart.bars { labels: [Hollerith, Rival one, Rival two], values: [5.5, 44.5, 55.5], unit: hours, lat: 38.89511, lon: -77.03637 }",
+        "caption": "Herman Hollerith wins the 1890 census contract. In the test, he prepares data in 5.5 hours; rivals need 44.5 and 55.5.",
+        "source": "src-holl",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "1937-01",
+        "action": "marker.pin { at: [55.75204, 37.61781], label: 'Soviet census' }",
+        "caption": "The USSR counts its people, then suppresses the results. Officials who organised the census are arrested, and some are executed.",
+        "source": "src-cam",
+        "consequence": true
+      },
+      {
+        "span": "1941",
+        "action": "region.fill { lat: 52.25, lon: 5.75, radius_km: 120, label: 'Netherlands' }",
+        "caption": "Dutch officials adapt a population register to list Jews and Roma. It helps Nazi occupiers arrest them for deportation to death camps.",
+        "source": "src-sel",
+        "consequence": true
+      },
+      {
+        "span": "1942",
+        "action": "marker.pin { at: [37.77493, -122.41942], label: 'San Francisco' }",
+        "caption": "The Census Bureau gives the army figures on Japanese Americans and sends an expert to San Francisco to help remove them.",
+        "source": "src-sel",
+        "consequence": true
+      },
+      {
+        "span": "2014",
+        "action": "marker.pin { at: [20.14624, 92.89835], label: 'Sittwe' }",
+        "caption": "After violence in Sittwe, Myanmar’s authorities refuse to accept Rohingya as an answer in the census.",
+        "source": "src-unfpa",
+        "consequence": true
+      },
+      {
+        "span": "2026",
+        "action": "polity.show { names: [Republic of India], as_of: 2024, label: 'India counts again', keep: 0 }",
+        "caption": "India begins its first digital census. Homes are listed from April to September 2026, with most people due to be counted in 2027.",
+        "source": "src-pib",
+        "consequence": false
       }
     ]
   },
@@ -136,13 +212,16 @@
       "title": "Milestones and Moments in Global Census History",
       "publisher": "Population Reference Bureau",
       "author": null,
-      "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "date_published": "2019-09-04",
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
         "summary",
-        "when",
+        "card",
+        "what",
+        "why_it_matters",
+        "numbers",
         "animation"
       ]
     },
@@ -153,56 +232,630 @@
       "publisher": "HistoryofInformation.com",
       "author": "Jeremy Norman",
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "what",
+        "numbers",
+        "when"
+      ]
+    },
+    {
+      "id": "src-han",
+      "url": "https://ediss.sub.uni-hamburg.de/bitstream/ediss/9747/1/The%20Basic%20Unit%20of%20an%20Empire_Studies%20of%20the%20Household%20System%20in%20Early%20Imperial%20China%20%28ca.%203rd-1st%20century%20BCE%29.pdf",
+      "title": "The Basic Unit of an Empire: Studies of the Household System in Early Imperial China",
+      "publisher": "University of Hamburg (doctoral dissertation)",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how"
+      ]
+    },
+    {
+      "id": "src-rg",
+      "url": "https://lexundria.com/aug_anc/8/ship",
+      "title": "The Deeds of the Divine Augustus, section 8 (translated by F. W. Shipley)",
+      "publisher": "Lexundria",
+      "author": "Augustus",
+      "date_published": "14 CE",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-csun",
+      "url": "https://www.csun.edu/~hcfll004/romancensus.html",
+      "title": "Roman Census Figures",
+      "publisher": "California State University, Northridge",
+      "author": "John Paul Adams",
+      "date_published": "2010-01-26",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "perspectives",
         "animation"
       ]
     },
     {
-      "id": "src-sc",
-      "url": "https://www150.statcan.gc.ca/n1/pub/98-187-x/4064814-eng.htm",
-      "title": "Jean Talon: 1625–1694 (the first census of New France)",
-      "publisher": "Statistics Canada",
+      "id": "src-judas",
+      "url": "https://www.livius.org/articles/religion/messiah/messianic-claimant-4-judas-the-galilean/",
+      "title": "Messianic claimants (4): Judas the Galilean, with passages from Josephus",
+      "publisher": "Livius.org",
+      "author": "Jona Lendering",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "who",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cah",
+      "url": "https://canadashistory.ca/explore/business-industry/making-it-count",
+      "title": "Canada's First Census",
+      "publisher": "Canada's History Society",
       "author": null,
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "who",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gaz",
+      "url": "https://news.harvard.edu/gazette/story/2017/08/a-students-mines-voices-from-the-incan-past",
+      "title": "A student mines voices from the Incan past",
+      "publisher": "Harvard Gazette",
+      "author": null,
+      "date_published": "2017-08",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gac",
+      "url": "https://artsandculture.google.com/story/TwURueXdUOqKzA",
+      "title": "Khipus and Written Documents",
+      "publisher": "Museo de Arte de Lima, on Google Arts & Culture",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "museum",
+      "opened": true,
+      "supports": [
+        "what"
+      ]
+    },
+    {
+      "id": "src-nara",
+      "url": "https://www.archives.gov/founding-docs/constitution-transcript",
+      "title": "The Constitution of the United States: A Transcription",
+      "publisher": "US National Archives",
+      "author": null,
+      "date_published": "1787",
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-holl",
+      "url": "https://www.census.gov/about/history/bureau-history/census-innovations/technology/hollerith-machine.html",
+      "title": "The Hollerith Machine",
+      "publisher": "US Census Bureau",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
       "class": "government",
       "opened": true,
       "supports": [
-        "summary",
-        "when",
+        "what",
+        "how",
+        "who",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-cam",
+      "url": "https://www.cambridge.org/core/product/C37F4BFCE57A94A5D0B087F882DD64A9",
+      "title": "The 1937 census and the limits of Stalinist rule (abstract)",
+      "publisher": "The Historical Journal, Cambridge University Press",
+      "author": "Catherine Merridale",
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-sel",
+      "url": "https://jlgodwin.github.io/CSDE502-Sp23/Readings/Week%204/SeltzerAnderson2001.pdf",
+      "title": "The Dark Side of Numbers: The Role of Population Data Systems in Human Rights Abuses",
+      "publisher": "Social Research (Johns Hopkins University Press), course copy",
+      "author": "William Seltzer and Margo Anderson",
+      "date_published": "2001",
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-eur",
+      "url": "https://www.eurekalert.org/news-releases/729520",
+      "title": "Study finds Census reported Japanese Americans to US security agencies",
+      "publisher": "University of Wisconsin-Milwaukee, via EurekAlert!",
+      "author": null,
+      "date_published": "2007-03-30",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-sci",
+      "url": "https://www.scientificamerican.com/article/confirmed-the-us-census-b/",
+      "title": "Confirmed: The U.S. Census Bureau Gave Up Names of Japanese-Americans in WW II",
+      "publisher": "Scientific American",
+      "author": "JR Minkel",
+      "date_published": "2007-03-30",
+      "accessed": "2026-12-30",
+      "class": "journalism",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-unfpa",
+      "url": "https://myanmar.unfpa.org/en/node/12868",
+      "title": "Observers Report Myanmar Census Ran Smoothly, Except in Rakhine State",
+      "publisher": "United Nations Population Fund (UNFPA)",
+      "author": null,
+      "date_published": "2014",
+      "accessed": "2026-12-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "what",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pib",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2255461",
+      "title": "Census 2027: India's First Digital Enumeration Exercise",
+      "publisher": "Press Information Bureau, Government of India",
+      "author": null,
+      "date_published": "2026",
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "what",
+        "why_it_matters",
+        "perspectives",
         "animation"
       ]
     },
     {
       "id": "src-xa",
-      "url": "https://www.geonames.org/1790630",
-      "title": "Xi’an (GeoNames 1790630)",
+      "url": "https://www.geonames.org/1790630/xi-an.html",
+      "title": "Xi'an (GeoNames 1790630)",
       "publisher": "GeoNames",
-      "author": "GeoNames",
+      "author": null,
       "date_published": "n.d.",
-      "accessed": "2026-12-24",
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where",
+        "where"
+      ]
+    },
+    {
+      "id": "src-g-jer",
+      "url": "https://www.geonames.org/281184/jerusalem.html",
+      "title": "Jerusalem (GeoNames 281184)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
         "animation"
+      ]
+    },
+    {
+      "id": "src-g-rome",
+      "url": "https://www.geonames.org/3169070/rome.html",
+      "title": "Rome (GeoNames 3169070)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-cus",
+      "url": "https://www.geonames.org/3941584/cusco.html",
+      "title": "Cusco (GeoNames 3941584)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-que",
+      "url": "https://www.geonames.org/6325494/quebec.html",
+      "title": "Quebec (GeoNames 6325494)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-cor",
+      "url": "https://www.geonames.org/3697794/corongo.html",
+      "title": "Corongo (GeoNames 3697794)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-was",
+      "url": "https://www.geonames.org/4140963/washington.html",
+      "title": "Washington (GeoNames 4140963)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-mos",
+      "url": "https://www.geonames.org/524901/moscow.html",
+      "title": "Moscow (GeoNames 524901)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-nl",
+      "url": "https://www.geonames.org/2750405/the-netherlands.html",
+      "title": "Netherlands (GeoNames 2750405)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-sf",
+      "url": "https://www.geonames.org/5391959/san-francisco.html",
+      "title": "San Francisco (GeoNames 5391959)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-sit",
+      "url": "https://www.geonames.org/1295765/sittwe.html",
+      "title": "Sittwe (GeoNames 1295765)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-g-bab",
+      "url": "https://whc.unesco.org/en/list/278/",
+      "title": "Babylon",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-wd",
+      "url": "https://www.wikidata.org/wiki/Q5826",
+      "title": "Wikidata item Q5826 (Xi'an), coordinate location",
+      "publisher": "Wikidata",
+      "author": null,
+      "date_published": "n.d.",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
       ]
     }
   ],
-  "reviewer_note": "Least sure of the Babylonian date, which is widely repeated on thin evidence. The Han figure differs slightly between accounts. The people already living in New France before the French came were left out of the count of 1666.",
-  "author": "historian-agent:claude-opus-5-6",
-  "updated": "2026-12-24",
+  "reviewer_note": "Least sure of the Babylonian date (one summary source) and the Inca 1400 date (same source). The pin for the 1670 khipu census is the modern town of Corongo.",
+  "author": "historian-agent:claude-sonnet-5-6",
+  "updated": "2026-12-30",
   "published_at": "2026-12-24T07:03:15.587Z",
   "changelog": [
     {
       "date": "2026-12-24",
       "version": 1,
       "change": "outline"
+    },
+    {
+      "date": "2026-12-30",
+      "version": 2,
+      "change": "enriched"
     }
-  ]
+  ],
+  "card": "A census is an official count of people. Augustus counted Roman citizens, Han China counted its households and the Inca recorded numbers on knotted cords. Counts can share out seats and guide plans. They can also point to people a government wants to harm.",
+  "what": "A census is an official count of the people in a place, often with details about each household. One often-cited date puts the first known census in Babylonia in 3800 BCE, counting livestock and goods such as butter and honey.\n\nRome counted its citizens. Augustus recorded that his census, in 28 BCE, found 4,063,000 of them. In 2 CE Han China counted about 57.5 to 57.7 million people. That is often called the oldest census whose records survive, although the Roman total is older.\n\nThe Inca kept counts on khipus, which are sets of knotted cords. Researchers have matched six later khipus from Peru to a Spanish list of 1670 naming taxpayers.\n\nIn New France, now part of Canada, Jean Talon's census of 1666 listed colonists by name. The United States held its first census in 1790. Enslaved people were counted too, but only three-fifths of their number went toward each state's share of seats in the House of Representatives.\n\nCounting could also harm. The historian Josephus writes that a Roman tax count in Judea in 6 CE led a man called Judas to urge revolt. The Soviet government suppressed its 1937 census, and officials who organised it were arrested, some of them executed. Dutch population registers helped Nazi occupiers find Jews and Roma. The US Census Bureau helped the army remove Japanese Americans in 1942, and in 1943 gave names and addresses in the Washington area to the Secret Service. In 2014 Myanmar refused to let people answer that they were Rohingya.\n\nCounting goes on. India's 2027 census is its first fully digital one.",
+  "how": "Early rulers counted for practical reasons, above all tax and soldiers. In early China, more households meant the government could collect more taxes and labour.\n\nSomeone has to gather the answers. Talon's census takers in New France wrote down name, age and work, household by household. They seem to have expected people to come to them, and one historian suspected that many who were missed chose to stay away.\n\nCounts also became tools of politics. The US Constitution of 1787 tied each state's seats in the House of Representatives to a count made every ten years. The total used for this added three fifths of the enslaved population to the free population.\n\nMachines changed the work. After the 1880 count the US Census Bureau had more data than it could handle. Herman Hollerith won the contract for 1890 with a machine that read holes in paper cards.\n\nHarm often came when a count, or a register that records people all the time, sorted people by group. Officials could then find them. Laws that keep answers secret can be changed: in 1942 the United States lifted census secrecy for wartime uses.",
+  "why_it_matters": "Counts shape who gets power and money. The first US census set the size of the House of Representatives. Later, people campaigning against slavery used two censuses to show that the number of enslaved people was rising. In 1920 the US count showed fast-growing cities filled by immigrants, and Congress answered by limiting immigration from Europe.\n\nA count is only as fair as the choices behind it: who is listed, under what name, and who may see the answers. India says its census data support planning based on evidence. Two census experts, William Seltzer and Margo Anderson, show that population data have also served terrible abuses, including the Holocaust and the 1994 genocide in Rwanda.\n\nWhat if governments had never counted their people? Taxing, planning and sharing out seats would probably have rested much more on guesswork. Some persecutions might have been harder to carry out, but violence does not need a list. Nobody can know how that balance would have turned out.",
+  "who": [
+    {
+      "name": "Augustus",
+      "role": "Roman ruler who recorded three censuses of citizens",
+      "type": "person",
+      "record_id": "person-augustus"
+    },
+    {
+      "name": "Judas the Galilean",
+      "role": "urged revolt against the tax count in Judea",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Jean Talon",
+      "role": "ran the 1666 census of New France",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Herman Hollerith",
+      "role": "built the card-reading machine used for the 1890 US census",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Enslaved people in the United States",
+      "role": "only three-fifths of their number counted toward seats in the House",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Dutch Jews and Roma",
+      "role": "listed in registers used to arrest them",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Japanese Americans",
+      "role": "located with census data during the Second World War",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Rohingya",
+      "role": "not allowed to give that name in the 2014 Myanmar census",
+      "type": "group",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "The Indian government, on its 2027 census",
+      "account": "A regular census gives reliable data that supports planning and policy based on evidence.",
+      "sources": [
+        "src-pib"
+      ]
+    },
+    {
+      "holder": "William Seltzer and Margo Anderson, census experts",
+      "account": "Censuses and population registers have been used to target groups of people, from forced moves to genocide.",
+      "sources": [
+        "src-sel"
+      ]
+    },
+    {
+      "holder": "Judas the Galilean, as reported by Josephus",
+      "account": "The Roman tax count was a step into slavery and should be resisted. Josephus, who reports this, blamed the movement for later disasters.",
+      "sources": [
+        "src-judas"
+      ]
+    },
+    {
+      "holder": "John Paul Adams, historian, on Roman figures",
+      "account": "Ancient totals are problematic: numbers may be miscopied, and it is unclear who was counted or whether returns were complete.",
+      "sources": [
+        "src-csun"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "roman_citizens",
+      "label": "Citizens in Augustus’ first census",
+      "low": 4063000,
+      "high": 4063000,
+      "unit": "Roman citizens",
+      "estimate": false,
+      "as_of": "28 BCE",
+      "source": "src-rg",
+      "note": "Augustus’ own total; historians dispute who it includes."
+    },
+    {
+      "field": "han_population",
+      "label": "People counted in Han China",
+      "low": 57500000,
+      "high": 57700000,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "2 CE",
+      "source": "src-prb",
+      "note": "PRB gives 57.7 million; HistoryofInformation.com gives 57.5 million."
+    },
+    {
+      "field": "new_france",
+      "label": "People in New France",
+      "low": 3418,
+      "high": 4219,
+      "unit": "colonists",
+      "estimate": true,
+      "as_of": "1666",
+      "source": "src-cah",
+      "note": "Talon reported 3,418. Marcel Trudel’s revision lists 4,219. Indigenous communities are not included."
+    },
+    {
+      "field": "santa_valley",
+      "label": "Taxpayers in the census matched to khipus",
+      "low": 132,
+      "high": 132,
+      "unit": "people",
+      "estimate": false,
+      "as_of": "1670",
+      "source": "src-gaz",
+      "note": "The Lima museum’s account gives 131 names."
+    },
+    {
+      "field": "hollerith_prep",
+      "label": "Hollerith’s time to prepare test data for tabulation",
+      "low": 5.5,
+      "high": 5.5,
+      "unit": "hours",
+      "estimate": false,
+      "as_of": "1888",
+      "source": "src-holl",
+      "note": "His two rivals needed 44.5 and 55.5 hours."
+    },
+    {
+      "field": "dutch_death_rate",
+      "label": "Death rate of Jews in the Netherlands",
+      "low": 73,
+      "high": 73,
+      "unit": "percent of Jews living there",
+      "estimate": true,
+      "as_of": "Nazi occupation",
+      "source": "src-sel",
+      "note": "Compared with 40 percent in Belgium and 25 percent in France. Registers were one factor."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "One of the six Santa Valley khipus, Lima Art Museum",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Santa_Valley_Quipu_in_the_Lima_Art_Museum.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Santa_Valley_Quipu_in_the_Lima_Art_Museum.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "credit": "TaphonomyMan / Own work, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Hollerith tabulating machines at work on the 1890 US census (magazine illustration)",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/1890_Census_Hollerith_Electrical_Counting_Machines_Sci_Amer.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1890_Census_Hollerith_Electrical_Counting_Machines_Sci_Amer.jpg",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/File:1890_Census_Hollerith_Electrical_Counting_Machines_Sci_Amer.jpg",
+      "credit": "Scientific American, 30 August 1890, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "layers": []
 }

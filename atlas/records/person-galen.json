@@ -1,12 +1,11 @@
 {
   "id": "person-galen",
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "kind": "person",
   "title": "Galen",
-  "summary": "Galen (129–c. 200 or 216 CE) was a Greek physician and medical author from Pergamon, where in 157 he became doctor to the gladiators. Moving to Rome in the early 160s, he served as court physician to the emperors Marcus Aurelius, Commodus and Septimius Severus. He held anatomy to be the foundation of medicine and taught dissection, carried out on animals. His many books were widely read in Byzantium and the Arab world, and Ibn Sina and Vesalius built on them.",
+  "summary": "Galen of Pergamon, born in 129 CE, was a Greek physician who treated gladiators and then Roman emperors. He studied the body by cutting open animals. His books guided medicine for many centuries, including some serious mistakes.",
   "when": {
     "start": {
       "year": 129
@@ -20,40 +19,44 @@
       "start_plus_years": 0,
       "end_minus_years": 16,
       "end_plus_years": 0,
-      "note": "Galen was born in 129 CE per SEP and Livius; death is placed c. 200 CE by SEP and 216 CE by Livius and the University of Missouri Library."
+      "note": "Born 129. Death is placed about 200 (SEP), after 210 (UCL essay) or 216 (Livius, University of Missouri)."
     },
     "as_recorded": [
       {
-        "calendar": "Julian / CE",
-        "value": "129 CE",
+        "calendar": "CE",
+        "value": "129–c. 200 CE",
         "source": "src-sep-galen"
       },
       {
-        "calendar": "Julian / CE",
+        "calendar": "CE",
         "value": "129-216",
         "source": "src-livius-galen"
       },
       {
-        "calendar": "Julian / CE",
-        "value": "early 160s",
-        "source": "src-sep-galen"
+        "calendar": "CE",
+        "value": "death sometime after A.D. 210",
+        "source": "src-ucl"
       }
     ],
-    "display": "129–c. 200/216 CE"
+    "display": "129 to about 200–216 CE"
   },
   "where": {
-    "lat": 39.1306226,
-    "lon": 27.1844821,
+    "lat": 39.12074,
+    "lon": 27.18052,
     "elevation_m": null,
-    "modern_name": "Pergamon (modern Bergama, İzmir Province, Turkey)",
-    "historical_name": "Pergamon, Province of Asia, Roman Empire",
+    "modern_name": "Bergama (ancient Pergamon), Turkey",
+    "historical_name": "Pergamon, in the Roman province of Asia",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 5,
+    "uncertainty_km": 3,
     "coordinate_sources": [
-      "src-osm-pergamon"
-    ]
+      "src-gn-bergama",
+      "src-osm-asklepion"
+    ],
+    "body": null,
+    "paleo": null,
+    "historical_geography_source": "src-unesco"
   },
   "regions": [
     "western_asia",
@@ -69,22 +72,39 @@
     "justification": "His medical writings guided Byzantine, Arab and European medicine for centuries (R3 D2 T3 L3)."
   },
   "confidence": "established",
-  "audience_note": null,
+  "audience_note": "Mentions experiments on living animals.",
   "related": [
+    {
+      "id": "person-hippocrates",
+      "type": "related"
+    },
     {
       "id": "0165-antonine-plague",
       "type": "contemporary"
+    },
+    {
+      "id": "0830-house-of-wisdom-baghdad",
+      "type": "related"
+    },
+    {
+      "id": "1025-avicenna-canon-of-medicine",
+      "type": "related"
     },
     {
       "id": "person-ibn-al-nafis",
       "type": "related"
     },
     {
-      "id": "1543-scientific-revolution",
+      "id": "1543-vesalius-de-humani-corporis-fabrica",
+      "type": "caused",
+      "because": "Vesalius built his 1543 book partly to show, from human bodies, where Galen's animal-based anatomy was wrong."
+    },
+    {
+      "id": "person-william-harvey",
       "type": "related"
     },
     {
-      "id": "1025-avicenna-canon-of-medicine",
+      "id": "1543-scientific-revolution",
       "type": "related"
     }
   ],
@@ -96,13 +116,14 @@
       "publisher": "Stanford Encyclopedia of Philosophy",
       "author": "P. N. Singer",
       "date_published": "2016-03-18",
-      "accessed": "2026-11-12",
+      "accessed": "2026-12-30",
       "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "where",
-        "summary"
+        "what",
+        "how",
+        "animation"
       ]
     },
     {
@@ -112,13 +133,12 @@
       "publisher": "Livius.org",
       "author": "Jona Lendering",
       "date_published": "2005",
-      "accessed": "2026-11-12",
+      "accessed": "2026-12-30",
       "class": "reference",
       "opened": true,
       "supports": [
         "when",
-        "where",
-        "summary"
+        "what"
       ]
     },
     {
@@ -128,22 +148,286 @@
       "publisher": "University of Missouri Libraries",
       "author": "Special Collections and Archives, University of Missouri Libraries",
       "date_published": "2016",
-      "accessed": "2026-11-12",
+      "accessed": "2026-12-30",
       "class": "archive",
       "opened": true,
       "supports": [
-        "when",
-        "summary"
+        "what",
+        "how",
+        "when"
       ]
     },
     {
-      "id": "src-osm-pergamon",
-      "url": "https://nominatim.openstreetmap.org/search?q=Pergamon&format=json&limit=1",
-      "title": "OpenStreetMap Nominatim: Pergamon",
+      "id": "src-ucl",
+      "url": "https://www.homepages.ucl.ac.uk/~ucgajpd/medicina%20antiqua/bio_gal.html",
+      "title": "Galen: a Biographical Sketch",
+      "publisher": "University College London",
+      "author": "Lee Pearcy",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "when",
+        "what",
+        "how",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-uab",
+      "url": "https://www.library.uab.edu/locations/reynolds/collections/medical-greats/galen",
+      "title": "Galen (129-199 AD), Medical Greats",
+      "publisher": "UAB Libraries, Reynolds-Finley Historical Library",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "archive",
+      "opened": true,
+      "supports": [
+        "what",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-hektoen",
+      "url": "https://hekint.org/2025/09/03/galen/",
+      "title": "Galen",
+      "publisher": "Hektoen International",
+      "author": null,
+      "date_published": "2025-09-03",
+      "accessed": "2026-12-30",
+      "class": "other",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters"
+      ]
+    },
+    {
+      "id": "src-natfac",
+      "url": "https://www.gutenberg.org/cache/epub/43383/pg43383.txt",
+      "title": "On the Natural Faculties",
+      "publisher": "Project Gutenberg",
+      "author": "Galen, translated by Arthur John Brock",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "how"
+      ]
+    },
+    {
+      "id": "src-aina",
+      "url": "http://www.aina.org/articles/hunayn%20ibn-ishaq.pdf",
+      "title": "Hunayn ibn-Ishaq: A Forgotten Legend",
+      "publisher": "Assyrian International News Agency (reprint)",
+      "author": "Samir Johna",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "numbers",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-pulm",
+      "url": "https://pulmonarychronicles.com/index.php/pulmonarychronicles/article/download/377/823?inline=1",
+      "title": "Ibn al-Nafis and the discovery of the pulmonary circulation",
+      "publisher": "The Southwest Respiratory and Critical Care Chronicles",
+      "author": "Abdurahim Aloud",
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-nlm-vesalius",
+      "url": "https://www.nlm.nih.gov/exhibition/historicalanatomies/vesalius_bio.html",
+      "title": "Vesalius: author and title description",
+      "publisher": "US National Library of Medicine",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "reference",
+      "opened": true,
+      "supports": [
+        "why_it_matters",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-unesco",
+      "url": "https://whc.unesco.org/en/list/1457",
+      "title": "Pergamon and its Multi-Layered Cultural Landscape",
+      "publisher": "UNESCO World Heritage Centre",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "government",
+      "opened": true,
+      "supports": [
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-bergama",
+      "url": "https://www.geonames.org/321426/bergama.html",
+      "title": "GeoNames: Bergama",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-osm-asklepion",
+      "url": "https://nominatim.openstreetmap.org/search?q=Asklepion%20Bergama&format=json&limit=3",
+      "title": "OpenStreetMap Nominatim: Asklepion, Bergama",
       "publisher": "OpenStreetMap contributors",
       "author": null,
       "date_published": null,
-      "accessed": "2026-11-12",
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-izmir",
+      "url": "https://www.geonames.org/311046/izmir.html",
+      "title": "GeoNames: Izmir",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-corinth",
+      "url": "https://www.geonames.org/259289/korinthos.html",
+      "title": "GeoNames: Korinthos",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-alexandria",
+      "url": "https://www.geonames.org/361058/alexandria.html",
+      "title": "GeoNames: Alexandria",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-rome",
+      "url": "https://www.geonames.org/3169070/rome.html",
+      "title": "GeoNames: Rome",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-aquileia",
+      "url": "https://www.geonames.org/3182943/aquileia.html",
+      "title": "GeoNames: Aquileia",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-osm-pacis",
+      "url": "https://nominatim.openstreetmap.org/search?q=Templum%20Pacis%20Rome&format=json&limit=3",
+      "title": "OpenStreetMap Nominatim: Tempio della Pace",
+      "publisher": "OpenStreetMap contributors",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-baghdad",
+      "url": "https://www.geonames.org/98182/baghdad.html",
+      "title": "GeoNames: Baghdad",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-cairo",
+      "url": "https://www.geonames.org/360630/cairo.html",
+      "title": "GeoNames: Cairo",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "where"
+      ]
+    },
+    {
+      "id": "src-gn-padua",
+      "url": "https://www.geonames.org/3171728/padua.html",
+      "title": "GeoNames: Padua",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-30",
       "class": "dataset",
       "opened": true,
       "supports": [
@@ -151,9 +435,9 @@
       ]
     }
   ],
-  "reviewer_note": "Coordinator review 2026-11-12: claims checked on SEP, Livius and Missouri pages; summary reworded and the unsourced span of his dominance dropped. Death c. 200 (SEP) or 216 (Livius, Missouri); both shown.",
-  "author": "historian-agent:gemini-flash-outline",
-  "updated": "2026-12-24",
+  "reviewer_note": "Dates of the fire (191/192) and death (c. 200 to 216) differ between sources; Hunayn's death is given as 873 or 877; the Ibn al-Nafis beat is dated by the year of death, not of the writing.",
+  "author": "historian-agent:galen",
+  "updated": "2026-12-31",
   "published_at": "2026-11-12T17:37:51.799Z",
   "changelog": [
     {
@@ -165,48 +449,226 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 3,
+      "change": "enriched"
     }
   ],
   "animation": {
+    "template": "directed",
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 40,
+    "duration_s": 156,
     "beats": [
       {
         "span": "0129",
-        "action": "marker.pin { at: [39.1306, 27.1845], label: 'Pergamon' }",
-        "caption": "Galen is born in Pergamon, a Greek city in Asia Minor.",
+        "action": "marker.pin { at: [39.12074, 27.18052], label: 'Pergamon' }",
+        "caption": "Galen is born in Pergamon. His father, Nicon, is an architect with an interest in mathematics.",
+        "source": "src-ucl",
+        "consequence": false
+      },
+      {
+        "span": "0145",
+        "action": "sites.show { at: [39.11892, 27.16567], labels: ['Healing sanctuary'] }",
+        "caption": "In 144 or 145 a dream persuades his father to let him study medicine. He learns from doctors at the sanctuary of Asclepius.",
+        "source": "src-ucl",
+        "consequence": false
+      },
+      {
+        "span": "0149",
+        "action": "route.draw { points: [39.12074, 27.18052, 38.41273, 27.13838, 37.94007, 22.9513, 31.20176, 29.91582], labels: ['Pergamon', 'Smyrna', 'Corinth', 'Alexandria'], alt: 0.6 }",
+        "caption": "After his father dies in 149, Galen travels for several years to study in Smyrna, Corinth and Alexandria.",
         "source": "src-sep-galen",
         "consequence": false
       },
       {
         "span": "0157",
-        "action": "pulse { lat: 39.13, lon: 27.18, radius_km: 10, label: 'Doctor to the gladiators' }",
-        "caption": "In 157 he becomes doctor to the gladiators there.",
-        "source": "src-livius-galen",
+        "action": "pulse { lat: 39.12074, lon: 27.18052, radius_km: 12, label: 'Gladiator doctor' }",
+        "caption": "In 157 he returns to Pergamon as doctor to the gladiators, and gains experience in treating injuries.",
+        "source": "src-ucl",
         "consequence": false
       },
       {
-        "span": "0162",
-        "action": "flow.arcs { from: [39.13, 27.18], to: [41.89, 12.49], labels: ['Rome'] }",
-        "caption": "He moves to Rome and serves several emperors as physician.",
+        "span": "0161",
+        "action": "flow.arcs { from: [39.12074, 27.18052], to: [41.89193, 12.51133], labels: ['Rome'], alt: 0.6 }",
+        "caption": "By 161 Galen leaves for Rome. His lectures and demonstrations of anatomy soon bring him to the notice of powerful people.",
+        "source": "src-ucl",
+        "consequence": true,
+        "media": 0
+      },
+      {
+        "span": "0168",
+        "action": "route.draw { points: [45.7683, 13.36779, 41.89193, 12.51133], labels: ['Aquileia', 'Rome'], alt: 0.35 }",
+        "caption": "By his own account, the emperors invite him to Aquileia in 168. Plague drives the court back to Rome, where Galen joins it.",
+        "source": "src-ucl",
+        "consequence": false
+      },
+      {
+        "span": "0169",
+        "action": "marker.pin { at: [41.89193, 12.51133], label: 'Writing in Rome' }",
+        "caption": "From 169 to 176, while Marcus Aurelius campaigns in central Europe, Galen stays in Rome and writes many major works.",
         "source": "src-sep-galen",
-        "consequence": false
-      },
-      {
-        "span": "0180",
-        "action": "pulse { lat: 41.89, lon: 12.49, radius_km: 60, label: 'Anatomy first' }",
-        "caption": "He teaches that medicine rests on anatomy. He dissects animals.",
-        "source": "src-missouri-galen",
-        "consequence": false
-      },
-      {
-        "span": "1000",
-        "action": "flow.arcs { from: [41.89, 12.49], to: [41.01, 28.98, 33.32, 44.37], labels: ['Byzantium', 'Arab world'] }",
-        "caption": "His books are read in Byzantium and the Arab world. Ibn Sina and Vesalius build on them.",
-        "source": "src-missouri-galen",
         "consequence": true
+      },
+      {
+        "span": "0191",
+        "action": "sites.show { at: [41.8929, 12.48678], labels: ['Temple of Peace'] }",
+        "caption": "In 191, or 192 by another account, a fire in the Temple of Peace, where he stores manuscripts, destroys important parts of his work.",
+        "source": "src-ucl",
+        "consequence": true
+      },
+      {
+        "span": "0877",
+        "action": "marker.pin { at: [33.34058, 44.40088], label: 'Baghdad' }",
+        "caption": "Hunayn ibn Ishaq of Baghdad dies, in 877 by this account. By his own list, he put 95 of Galen's books into Syriac and 39 into Arabic.",
+        "source": "src-aina",
+        "consequence": true
+      },
+      {
+        "span": "1288",
+        "action": "marker.pin { at: [30.06263, 31.24967], label: 'Doubts in Cairo' }",
+        "caption": "Before dying in Cairo in 1288, Ibn al-Nafis denies Galen's claim that blood passes through pores inside the heart.",
+        "source": "src-pulm",
+        "consequence": true
+      },
+      {
+        "span": "1543",
+        "action": "sites.show { at: [45.40797, 11.88586], labels: ['Padua'] }",
+        "caption": "In 1543 Vesalius, a professor of anatomy at Padua, publishes a great book based on careful dissections. It refutes many of Galen's ideas.",
+        "source": "src-nlm-vesalius",
+        "consequence": true
+      },
+      {
+        "span": "2014",
+        "action": "marker.pin { at: [39.11892, 27.16567], label: 'World Heritage' }",
+        "caption": "In 2014 Pergamon joins the World Heritage List. UNESCO notes that Galen trained here and his works spread from here.",
+        "source": "src-unesco",
+        "consequence": false,
+        "media": 1
       }
     ]
-  }
+  },
+  "card": "Galen was born in Pergamon, in what is now Turkey. He patched up gladiators, moved to Rome and became a doctor to emperors. He cut open animals to learn how bodies work and wrote an enormous number of books. Doctors in Byzantium, the Arab world and Europe relied on them for centuries.",
+  "what": "Galen was born in 129 CE in Pergamon, a Greek city in what is now Turkey. His father was an architect. When Galen was a teenager, his father had a dream that he took as a message from Asclepius, the god of healing, and let his son study medicine. After his father died, Galen travelled to Smyrna, Corinth and Alexandria to learn from leading teachers.\n\nIn 157 he came home to be doctor to the gladiators, the fighters who battled in arenas. In the early 160s he moved to Rome. There he gave public lectures and showed anatomy (how the body is built) by cutting open animals. After a spell back in Pergamon he settled in Rome for good. He served as court physician to the emperors Marcus Aurelius, Commodus and Septimius Severus.\n\nHe wrote constantly. The standard Greek edition of his works fills 21 volumes of about 1,000 pages each. In 191 or 192 a fire destroyed many books that he owned or had stored.\n\nHis anatomy came from animals, especially the Barbary ape, because he could not use human bodies. So some of what he said about people was wrong. Sources disagree about when he died: about 200, after 210, or 216.",
+  "how": "Galen built his medicine on two things: older ideas and his own tests. From the Greek doctor Hippocrates he took the theory of four humors. These were four body fluids, blood, phlegm, yellow bile and black bile, and a healthy person needed them in balance.\n\nHe also insisted that a doctor must know anatomy. He tested ideas on living animals. In one test he tied off the spinal cord of a live pig to argue that the brain is in charge. In another he tied the ureters, the tubes below the kidneys. They swelled with urine, which showed that urine comes down from the kidneys into the bladder. He also showed that arteries carry blood, not air, as an older theory had claimed.\n\nOther ideas were mistaken. He thought the liver made blood, which the body then used up, so he had no idea that blood circulates. He also held that blood could pass through tiny holes in the wall inside the heart. He argued fiercely against rivals, and he wrote about his own life more than any other ancient medical writer did.",
+  "why_it_matters": "Galen's books long outlived him. In ninth-century Baghdad the translator Hunayn ibn Ishaq and his pupils put many of them into Syriac and Arabic. By the twelfth century Latin versions were reaching Europe, where they became a base of medical training.\n\nSuch authority had a cost. Questioning Galen could still bring condemnation in the 1500s. Some doctors did it all the same. In the 1200s Ibn al-Nafis denied that blood passes through the wall inside the heart. In 1543 Andreas Vesalius, who had dissected human bodies, published a great anatomy book that corrected Galen. In the 1600s William Harvey showed that blood circulates.\n\nWhat if Galen's books had not been copied and translated? Doctors might have lost much ancient knowledge. They might also have questioned old ideas sooner. Nobody can know which would have mattered more.",
+  "who": [
+    {
+      "name": "Galen",
+      "role": "physician and writer",
+      "type": "person",
+      "record_id": "person-galen"
+    },
+    {
+      "name": "Marcus Aurelius",
+      "role": "Roman emperor whom Galen served as physician",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Gladiators of Pergamon",
+      "role": "his patients from 157",
+      "type": "group",
+      "record_id": null
+    },
+    {
+      "name": "Hunayn ibn Ishaq",
+      "role": "translated Galen into Syriac and Arabic",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Andreas Vesalius",
+      "role": "corrected Galen's anatomy in 1543",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "Galen cuts into a pig before onlookers, from a 1541 title page",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Galen-Pig-Vivisection.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Galen-Pig-Vivisection.jpg",
+      "license": "Public domain",
+      "license_url": null,
+      "credit": "Unknown author, 1541 Junta edition of Galen's works, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "The healing sanctuary of Asclepius at Pergamon today",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Asklepion_Pergamum_482.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Asklepion_Pergamum_482.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "credit": "QuartierLatin1968 / Flickr, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "A medical history library (UAB)",
+      "account": "Galen's habit of fitting everything into a theory, and his use of animals, especially apes, damaged the accuracy of his anatomy.",
+      "sources": [
+        "src-uab"
+      ]
+    },
+    {
+      "holder": "A medical humanities essay (Hektoen International)",
+      "account": "His authority preserved much ancient knowledge but also held back new ideas; judging him only by his errors would mislead.",
+      "sources": [
+        "src-hektoen"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "volumes",
+      "label": "Volumes in the standard Greek edition",
+      "low": 21,
+      "high": 21,
+      "unit": "volumes of about 1,000 pages",
+      "estimate": false,
+      "source": "src-sep-galen",
+      "note": "A few further works survive only in other languages."
+    },
+    {
+      "field": "syriac",
+      "label": "Galen books Hunayn translated into Syriac",
+      "low": 95,
+      "high": 95,
+      "unit": "books",
+      "estimate": false,
+      "source": "src-aina",
+      "note": "According to Hunayn's own list."
+    },
+    {
+      "field": "arabic",
+      "label": "Galen books Hunayn translated into Arabic",
+      "low": 39,
+      "high": 39,
+      "unit": "books",
+      "estimate": false,
+      "source": "src-aina",
+      "note": "According to Hunayn's own list."
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Claudius Galenus",
+      "language": "la",
+      "period": "later Latin and modern use"
+    },
+    {
+      "name": "Galēnos",
+      "language": "grc",
+      "transliteration": "Galēnos",
+      "period": "his own Greek"
+    }
+  ],
+  "layers": [
+    "science"
+  ]
 }
