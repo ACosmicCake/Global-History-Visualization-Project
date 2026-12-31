@@ -1,12 +1,11 @@
 {
   "schema_version": "1.0.0",
-  "record_version": 2,
-  "tier": "outline",
-  "status": "outline",
+  "record_version": 3,
+  "status": "published",
   "id": "0636-battle-of-yarmouk",
   "kind": "event",
   "title": "Battle of Yarmouk",
-  "summary": "In August 636 a Rashidun Muslim army under Khalid ibn al-Walid defeated a Byzantine army near the Yarmouk River in southern Syria. Sources describe a decisive Muslim victory on the final day, and EBSCO says Syria, Palestine and Egypt were in Muslim hands by 645.",
+  "summary": "In 636 a Muslim army defeated a Byzantine army near the Yarmouk River in Syria. Within a few years the Byzantines had lost Syria, Palestine and Egypt. How big the armies were, and how the fight went, is disputed.",
   "when": {
     "start": {
       "year": 636
@@ -16,11 +15,11 @@
     },
     "precision": "day",
     "uncertainty": {
-      "start_minus_years": 0,
+      "start_minus_years": 2,
       "start_plus_years": 0,
-      "end_minus_years": 0,
+      "end_minus_years": 2,
       "end_plus_years": 0,
-      "note": "Sources agree on the dates; they differ on the length (four days vs six days)."
+      "note": "Most accounts give August 636 (15–20 August). Some sources and Syvänne place the battle in 634 or 635."
     },
     "as_recorded": [
       {
@@ -29,26 +28,33 @@
         "source": "src-ebsco-yarmuk"
       },
       {
-        "calendar": "Gregorian",
-        "value": "15 to 20 August 636 CE",
-        "source": "src-whe-yarmouk"
+        "calendar": "Islamic, with Gregorian equivalent",
+        "value": "12 Rajab 15/20 August 636",
+        "source": "src-avci"
+      },
+      {
+        "calendar": "Seleucid era (damaged Syriac chronicle)",
+        "value": "August 20, 947",
+        "source": "src-avci"
       }
     ],
     "display": "15–20 August 636"
   },
   "where": {
-    "lat": 32.7184645,
-    "lon": 35.8871734,
+    "lat": 32.74175,
+    "lon": 35.75062,
     "elevation_m": null,
-    "modern_name": "Yarmouk River, Jordan/Syria border region (PROXY pin; battlefield not located by the sources)",
-    "historical_name": "Near the Yarmuk River, Byzantine Syria",
+    "modern_name": "Wadi Ruqqad, near the Yarmouk River (Jordan–Syria–Golan border area); approximate, the exact battlefield is not certain",
+    "historical_name": "Near the Yarmouk River, southern Syria, Byzantine Empire",
     "geometry": {
       "type": "point"
     },
-    "uncertainty_km": 40,
+    "uncertainty_km": 30,
     "coordinate_sources": [
-      "src-osm-yarmouk"
-    ]
+      "src-gn-ruqqad",
+      "src-gn-gorge"
+    ],
+    "historical_geography_source": "src-ebsco-yarmuk"
   },
   "regions": [
     "western_asia"
@@ -59,62 +65,319 @@
   "scale": "civilization",
   "importance": {
     "score": 4,
-    "justification": "EBSCO links the Byzantine defeat to the loss of Syria, Palestine and Egypt within a few years."
+    "justification": "The Byzantine defeat led to the lasting loss of Syria and opened the way to the loss of Egypt."
   },
   "confidence": "established",
-  "audience_note": "Concerns a battle with heavy casualties.",
-  "related": [],
+  "audience_note": "Describes a battle with very heavy loss of life.",
+  "related": [
+    {
+      "id": "polity-byzantine-empire",
+      "type": "related"
+    },
+    {
+      "id": "0632-origins-of-the-caliphate",
+      "type": "related"
+    },
+    {
+      "id": "0661-umayyad-caliphate",
+      "type": "related"
+    },
+    {
+      "id": "person-muhammad",
+      "type": "related"
+    },
+    {
+      "id": "polity-sasanian-empire",
+      "type": "related"
+    },
+    {
+      "id": "0630-spread-of-arabic",
+      "type": "related"
+    },
+    {
+      "id": "place-jerusalem",
+      "type": "related"
+    }
+  ],
   "sources": [
     {
       "id": "src-ebsco-yarmuk",
-      "url": "https://www.ebsco.com/research-starters/military-history-and-science/battle-yarmuk/",
-      "title": "Battle of Yarmuk",
+      "url": "https://www.ebsco.com/research-starters/military-history-and-science/battle-yarmuk",
+      "title": "Battle of Yarmūk",
       "publisher": "EBSCO Research Starters",
-      "author": null,
-      "date_published": null,
-      "accessed": "2026-10-22",
+      "author": "Bart L. R. Talbert",
+      "date_published": "2022",
+      "accessed": "2026-12-31",
       "class": "reference",
       "opened": true,
       "supports": [
         "when",
-        "summary",
-        "where"
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "animation"
       ]
     },
     {
-      "id": "src-whe-yarmouk",
-      "url": "https://www.worldhistory.org/article/1563/battle-of-yarmouk/",
-      "title": "Battle of Yarmouk",
-      "publisher": "World History Encyclopedia",
-      "author": null,
+      "id": "src-baladhuri",
+      "url": "https://sourcebooks.web.fordham.edu/source/yarmuk.asp",
+      "title": "Al-Baladhuri: The Battle of the Yarmuk (636) and After",
+      "publisher": "Fordham University, Internet Medieval Sourcebook",
+      "author": "al-Baladhuri, translated by P. K. Hitti and F. C. Murgotten",
       "date_published": null,
-      "accessed": "2026-10-22",
-      "class": "other",
+      "accessed": "2026-12-31",
+      "class": "primary",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "perspectives",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-avci",
+      "url": "https://dergipark.org.tr/tr/download/article-file/3782138",
+      "title": "A Turning Point in the Islamic-Byzantine Struggle: The Battle of Yarmūk (15/636)",
+      "publisher": "Marmara Türkiyat Araştırmaları Dergisi (DergiPark)",
+      "author": "Casim Avcı",
+      "date_published": "2024",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
       "opened": true,
       "supports": [
         "when",
-        "summary",
-        "where"
+        "what",
+        "how",
+        "why_it_matters",
+        "numbers",
+        "perspectives",
+        "animation"
       ]
     },
     {
-      "id": "src-osm-yarmouk",
-      "url": "https://nominatim.openstreetmap.org/search?q=Yarmouk+River&format=json&limit=3",
-      "title": "OpenStreetMap Nominatim result for Yarmouk River",
-      "publisher": "OpenStreetMap contributors",
+      "id": "src-syvanne",
+      "url": "https://czasopisma.uph.edu.pl/historiaswiat/article/download/921/895/1695",
+      "title": "The Capture of Jerusalem by the Muslims in 634",
+      "publisher": "Historia i Świat (University of Siedlce)",
+      "author": "Ilkka Syvänne",
+      "date_published": "2019",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how",
+        "when.uncertainty",
+        "numbers",
+        "perspectives"
+      ]
+    },
+    {
+      "id": "src-kaegi",
+      "url": "https://www.cambridge.org/core/books/byzantium-and-the-early-islamic-conquests/problems-of-cohesion-the-battle-of-jabiya-yarmuk-reconsidered/11378EA7E77C0907D01100C7466D94ED",
+      "title": "Problems of cohesion: the battle of Jābiya-Yarmūk reconsidered (chapter summary)",
+      "publisher": "Cambridge University Press",
+      "author": "Walter E. Kaegi",
+      "date_published": "1992",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "what",
+        "how"
+      ]
+    },
+    {
+      "id": "src-elton",
+      "url": "https://scholarworks.iu.edu/journals/index.php/tmr/article/view/14273",
+      "title": "Review of Kaegi, Byzantium and the Early Islamic Conquests",
+      "publisher": "The Medieval Review (Indiana University)",
+      "author": "Hugh Elton",
+      "date_published": "1994",
+      "accessed": "2026-12-31",
+      "class": "scholarly",
+      "opened": true,
+      "supports": [
+        "how",
+        "perspectives",
+        "numbers"
+      ]
+    },
+    {
+      "id": "src-gn-ruqqad",
+      "url": "https://www.geonames.org/165201/wadi-rukhad.html",
+      "title": "Wadi Rukhad (GeoNames)",
+      "publisher": "GeoNames",
       "author": null,
       "date_published": null,
-      "accessed": "2026-10-22",
+      "accessed": "2026-12-31",
       "class": "dataset",
       "opened": true,
       "supports": [
-        "where"
+        "where",
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-gorge",
+      "url": "https://www.geonames.org/11185647/yarmouk-river-special-conservation-area.html",
+      "title": "Yarmouk River Special Conservation Area (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-antioch",
+      "url": "https://www.geonames.org/323779/antakya.html",
+      "title": "Antakya (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-homs",
+      "url": "https://www.geonames.org/169577/homs.html",
+      "title": "Homs (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-damascus",
+      "url": "https://www.geonames.org/170654/damascus.html",
+      "title": "Damascus (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-medina",
+      "url": "https://www.geonames.org/109223/medina.html",
+      "title": "Medina (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-gaza",
+      "url": "https://www.geonames.org/281133/gaza.html",
+      "title": "Gaza (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-guvrin",
+      "url": "https://www.geonames.org/295467/bet-guvrin.html",
+      "title": "Bet Guvrin (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-jerusalem",
+      "url": "https://www.geonames.org/281184/jerusalem.html",
+      "title": "Jerusalem (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-istanbul",
+      "url": "https://www.geonames.org/745044/istanbul.html",
+      "title": "Istanbul (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-toledo",
+      "url": "https://www.geonames.org/2510409/toledo.html",
+      "title": "Toledo (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
+      ]
+    },
+    {
+      "id": "src-gn-multan",
+      "url": "https://www.geonames.org/1169825/multan.html",
+      "title": "Multan (GeoNames)",
+      "publisher": "GeoNames",
+      "author": null,
+      "date_published": null,
+      "accessed": "2026-12-31",
+      "class": "dataset",
+      "opened": true,
+      "supports": [
+        "animation"
       ]
     }
   ],
-  "reviewer_note": "PROXY PIN at a point on the Yarmouk River (OSM); sources say only \"near the Yarmuk River\" / a plain north of Wadi Yarmuk. EBSCO says the battle \"unfolded over four days\" while its header and WHE give 15-20 August. WHE does not state outnumbering for the Byzantines; it says the Rashidun army was heavily outnumbered.",
-  "author": "historian-agent:o-s109",
-  "updated": "2026-12-24",
+  "reviewer_note": "The day-by-day story rests mainly on one modern retelling (EBSCO) of disputed Arabic accounts; Syvänne dates the battle to 634. The battlefield pin is approximate. Muslim command (Khalid or Abu Ubaydah) is described differently by the sources.",
+  "author": "historian-agent:o-yarmouk",
+  "updated": "2026-12-31",
   "published_at": "2026-10-22T19:01:01.991Z",
   "changelog": [
     {
@@ -126,41 +389,266 @@
       "date": "2026-12-24",
       "version": 2,
       "change": "Rebuilt the sequence so that every step shows its place"
+    },
+    {
+      "date": "2026-12-31",
+      "version": 3,
+      "change": "enriched"
     }
   ],
   "animation": {
     "spec_version": 1,
-    "template": "process",
-    "duration_s": 32,
+    "template": "directed",
+    "duration_s": 160,
     "beats": [
       {
-        "span": "0636-08-15",
-        "action": "flow.arcs { from: [36.2, 36.16], to: [32.72, 35.89], labels: ['Byzantine army'] }",
-        "caption": "A Byzantine army marches into southern Syria.",
-        "source": "src-whe-yarmouk",
+        "span": "0628",
+        "action": "polity.show { names: ['Eastern Roman Empire', 'Sasanian Empire'], as_of: 628, label: 'Byzantium and Persia', keep: 0 }",
+        "caption": "The Byzantine emperor Heraclius ends a long war with Persia. Both empires are left exhausted, just as a new Islamic state rises in Arabia.",
+        "source": "src-ebsco-yarmuk",
+        "consequence": false,
+        "media": 1
+      },
+      {
+        "span": "0633",
+        "action": "flow.arcs { from: [24.46861, 39.61417], to: [31.50161, 34.46672, 33.5102, 36.29128], labels: ['Palestine', 'Southern Syria'], keep: 0 }",
+        "caption": "Abu Bakr, successor of Muhammad, sends four Arab armies, 24,000 men in all, into southern Syria and Palestine.",
+        "source": "src-ebsco-yarmuk",
+        "consequence": false
+      },
+      {
+        "span": "0634-07-30",
+        "action": "marker.pin { at: [31.61294, 34.89571], label: 'Near Ajnadayn' }",
+        "caption": "At Ajnadayn, west of Jerusalem, Khalid and the other Muslim columns rout a Byzantine army under Theodore, brother of Heraclius.",
+        "source": "src-ebsco-yarmuk",
+        "consequence": false
+      },
+      {
+        "span": "0635-09",
+        "action": "marker.pin { at: [33.5102, 36.29128], label: 'Damascus' }",
+        "caption": "The Muslims besiege Damascus and take it. Homs falls to them too.",
+        "source": "src-avci",
+        "consequence": false
+      },
+      {
+        "span": "0636",
+        "action": "route.draw { points: [36.20655, 36.15722, 34.72405, 36.72559, 32.74175, 35.75062], labels: ['Antioch', 'Homs', 'Yarmouk'] }",
+        "caption": "Heraclius stays at Antioch and sends a new army under Theodore Trithurios and the Armenian Vahan to win the land back.",
+        "source": "src-avci",
+        "consequence": false
+      },
+      {
+        "span": "0636",
+        "action": "route.draw { points: [34.72405, 36.72559, 33.5102, 36.29128, 32.74175, 35.75062], labels: ['Homs', 'Damascus', 'Yarmouk'] }",
+        "caption": "The outnumbered Muslims give up Emesa, now Homs, and Damascus. They settle in a strong position near the Yarmouk River.",
+        "source": "src-ebsco-yarmuk",
+        "consequence": false
+      },
+      {
+        "span": "0636",
+        "action": "chart.bars { labels: ['Some Arabic sources', 'Theophanes', 'Kaegi, at most'], values: [200000, 40000, 20000], unit: soldiers, lat: 32.74175, lon: 35.75062 }",
+        "caption": "How big is the Byzantine army? Some Arabic sources say 200,000, Theophanes says 40,000, and the historian Kaegi only 15,000 to 20,000.",
+        "source": "src-avci",
         "consequence": false
       },
       {
         "span": "0636-08-15",
-        "action": "marker.pin { at: [32.7185, 35.8872], label: 'Yarmouk River' }",
-        "caption": "It meets the Muslim army of Khalid ibn al-Walid near the Yarmouk River.",
-        "source": "src-whe-yarmouk",
+        "action": "marker.pin { at: [32.71044, 35.75346], label: 'Wadi Yarmouk' }",
+        "caption": "In one modern reconstruction, the first day passes without result: the foot soldiers of both sides spar on a plain north of the Wadi Yarmouk.",
+        "source": "src-ebsco-yarmuk",
+        "consequence": false
+      },
+      {
+        "span": "0636-08",
+        "action": "pulse { lat: 32.74175, lon: 35.75062, radius_km: 12, label: 'Byzantine attack' }",
+        "caption": "In this account, the Byzantines drive back both wings on the second day. Muslim legend says women from the camp help to halt the retreat.",
+        "source": "src-ebsco-yarmuk",
+        "consequence": false
+      },
+      {
+        "span": "0636-08",
+        "action": "marker.pin { at: [32.74175, 35.75062], label: 'Wadi Ruqqad' }",
+        "caption": "In this account, Khalid strikes with his reserve cavalry on the fourth day. Zarrar's horsemen seize the old Roman bridge over the Wadi Ruqqad.",
+        "source": "src-ebsco-yarmuk",
         "consequence": false
       },
       {
         "span": "0636-08-20",
-        "action": "pulse { lat: 32.72, lon: 35.89, radius_km: 40, label: 'The final day' }",
-        "caption": "On the final day the Muslims win a decisive victory.",
+        "action": "route.draw { points: [32.74175, 35.75062, 32.71044, 35.75346], labels: ['Byzantine army', 'River gorges'] }",
+        "caption": "In this account, the Byzantine army is crushed. Trapped by deep gorges, some soldiers fall to their deaths while others scramble to safety.",
         "source": "src-ebsco-yarmuk",
-        "consequence": false
+        "consequence": true,
+        "media": 0
       },
       {
-        "span": "0645",
-        "action": "sites.show { at: [33.51, 36.31, 31.77, 35.23, 30.04, 31.24], labels: ['Syria', 'Palestine', 'Egypt'], style: seat }",
-        "caption": "By 645 Syria, Palestine and Egypt are in Muslim hands.",
+        "span": "0636-09",
+        "action": "route.draw { points: [36.20655, 36.15722, 41.01384, 28.94966], labels: ['Antioch', 'Constantinople'] }",
+        "caption": "Heraclius fails to rally his scattered army. In despair he leaves Syria and returns to Constantinople.",
+        "source": "src-avci",
+        "consequence": true
+      },
+      {
+        "span": "0638",
+        "action": "marker.pin { at: [31.76904, 35.21633], label: 'Jerusalem' }",
+        "caption": "Jerusalem, besieged, surrenders, in 638 by one account. The caliph Umar comes in person and signs a treaty with the patriarch Sophronios.",
+        "source": "src-avci",
+        "consequence": true
+      },
+      {
+        "span": "0750",
+        "action": "flow.arcs { from: [33.5102, 36.29128], to: [39.8581, -4.02263, 30.19679, 71.47824], labels: ['Spain', 'India'], alt: 1.2 }",
+        "caption": "From Damascus, the armies of the Umayyad caliphs spread Islamic control to India and across North Africa into Spain.",
         "source": "src-ebsco-yarmuk",
         "consequence": true
       }
     ]
-  }
+  },
+  "card": "In the summer of 636 two armies met near the Yarmouk River in southern Syria. One served the Byzantine emperor Heraclius. The other served the young Muslim state of Arabia. The Byzantines were crushed. Old accounts give wildly different army sizes, and even the order of events is argued over.",
+  "what": "In 628 the Byzantine emperor ended a long war with Persia, and both sides were worn out. Soon Muslim armies from Arabia moved into Byzantine Syria and Palestine. In 635 they took Damascus.\n\nEmperor Heraclius answered with a large army. Its leaders included Theodore Trithurios, a high official, and Vahan, an Armenian general. It mixed Byzantine troops with Armenians and Christian Arabs. The Muslims gave up Damascus and Homs and gathered near the Yarmouk River, east of the Jordan. Abu Ubaydah was their commander-in-chief. Khalid ibn al-Walid, an experienced general, led in the field.\n\nOne modern retelling describes several days of fighting in August. The Byzantines push hard at first and reach the Muslim camp. Then the Muslim cavalry cuts the Byzantine horsemen off from the foot soldiers. The Byzantines are trapped against deep river gorges, and many die.\n\nThat story is a reconstruction. None of the Arabic accounts was written at the time, and they often disagree. A damaged Syriac chronicle, thought to date from about 637, gives 20 August 636. The historian Ilkka Syvänne argues instead that the battle belongs in 634 or 635. Army sizes are the worst problem: some old accounts give hundreds of thousands, which is clearly exaggerated.",
+  "how": "Muslim armies had already beaten Byzantine forces at Ajnadayn, Pella and elsewhere, and had taken Damascus. Heraclius gathered one more big army to win the land back. He did not lead it himself but stayed at Antioch.\n\nAccording to one modern account, this army suffered from desertions and quarrels between its different peoples. Its commanders decided to attack while the two sides were probably close to equal. The Muslims held a strong position, with the river gorge on one side and a field of lava rock on the other. Behind them lay the desert, a way of escape.\n\nWhen the Byzantines broke through, Muslim accounts say, women in the camp fought back and urged the men to return. Khalid then used his cavalry reserve against the Byzantine flanks. Horsemen under Zarrar seized the bridge over the Wadi Ruqqad, a deep side valley, which blocked an escape route.\n\nHistorians still argue about why the Byzantines lost. Syvänne blames blunders by the Byzantine leaders, who attacked head on. Walter Kaegi's chapter on the battle points to problems of holding the army together.",
+  "why_it_matters": "The defeat broke Byzantine power in Syria. Heraclius went back to Constantinople, and the empire never raised a second army that could retake the province. The Muslims recovered Damascus and Homs, and other cities surrendered to them. One account dates the surrender of Jerusalem to the caliph Umar to 638. By 645 Syria, Palestine and Egypt were firmly in Muslim hands.\n\nLife did not change all at once. Christians and Jews were tolerated, and much went on as before. Syria became the base for attacks on Asia Minor. Later the Umayyad caliphs ruled from Damascus, and by 750 their armies had carried Islamic rule to India and Spain.\n\nWhat if the Byzantines had won at the Yarmouk? One writer doubts that the Arab armies would then have gone on to their great run of conquests. Nobody can know. The empire was already short of money and soldiers, and the Muslim armies might have come again.",
+  "who": [
+    {
+      "name": "Khalid ibn al-Walid",
+      "role": "Muslim general who led in the field",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Abu Ubaydah",
+      "role": "commander-in-chief of the Muslim armies in Syria",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Heraclius",
+      "role": "Byzantine emperor who raised the army",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Vahan",
+      "role": "Armenian general in the Byzantine army",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Theodore Trithurios",
+      "role": "official who commanded the Byzantine forces",
+      "type": "person",
+      "record_id": null
+    },
+    {
+      "name": "Hind bint Utba",
+      "role": "woman who urged on and joined the Muslim fighters",
+      "type": "person",
+      "record_id": null
+    }
+  ],
+  "perspectives": [
+    {
+      "holder": "Al-Baladhuri, a Muslim historian who died about 892",
+      "account": "The people of Homs, Christians and Jews, say they prefer Muslim rule to the oppression they lived under before.",
+      "sources": [
+        "src-baladhuri"
+      ]
+    },
+    {
+      "holder": "Ilkka Syvänne, modern military historian",
+      "account": "The battle shows gross military incompetence: the Romans attacked head on instead of using their greater numbers. Syvänne also dates it to 634 or 635, not 636.",
+      "sources": [
+        "src-syvanne"
+      ]
+    },
+    {
+      "holder": "Hugh Elton, reviewing Walter Kaegi",
+      "account": "The sources do not allow a simple answer. The first Byzantine setback may not have been the rout it is often said to be.",
+      "sources": [
+        "src-elton"
+      ]
+    }
+  ],
+  "numbers": [
+    {
+      "field": "byzantine_army",
+      "label": "Byzantine army, historians’ estimates",
+      "low": 15000,
+      "high": 100000,
+      "unit": "soldiers",
+      "estimate": true,
+      "as_of": "636",
+      "source": "src-avci",
+      "note": "Kaegi estimates 15,000 to 20,000; De Goeje about 80,000; Avcı 50,000 to 100,000. Some old accounts go up to 800,000, which is clearly exaggerated."
+    },
+    {
+      "field": "muslim_army",
+      "label": "Muslim army, figures in the accounts",
+      "low": 24000,
+      "high": 46000,
+      "unit": "soldiers",
+      "estimate": true,
+      "as_of": "636",
+      "source": "src-avci",
+      "note": "Al-Baladhuri, al-Tabari and Ibn Asakir give 24,000; other accounts go up to 46,000."
+    },
+    {
+      "field": "byzantine_dead",
+      "label": "Byzantine dead according to al-Baladhuri",
+      "low": 70000,
+      "high": 70000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "636",
+      "source": "src-baladhuri",
+      "note": "A figure from one old account, far above Kaegi’s estimate for the whole army. Not reliable."
+    },
+    {
+      "field": "muslim_dead",
+      "label": "Muslim dead, as reported",
+      "low": 3000,
+      "high": 3000,
+      "unit": "people",
+      "estimate": true,
+      "as_of": "636",
+      "source": "src-avci",
+      "note": "Reported figure for Muslims killed in the battle."
+    }
+  ],
+  "media": [
+    {
+      "type": "image",
+      "title": "The Yarmouk River valley today",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Yarmouk_River_Valley.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yarmouk_River_Valley.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "credit": "Staselnik / Own work, via Wikimedia Commons",
+      "verified": true
+    },
+    {
+      "type": "image",
+      "title": "Gold coin of the emperor Heraclius and his son, 629–631",
+      "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Solidus_of_Heraclius_and_Heraclius_Constantine_MET_sf04-2-821s1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Solidus_of_Heraclius_and_Heraclius_Constantine_MET_sf04-2-821s1.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "credit": "The Metropolitan Museum of Art, via Wikimedia Commons",
+      "verified": true
+    }
+  ],
+  "aliases": [
+    {
+      "name": "Yermük Savaşı",
+      "language": "tr",
+      "period": "Modern Turkish name"
+    },
+    {
+      "name": "Battle of Yarmūk",
+      "language": "en",
+      "period": "Scholarly spelling"
+    }
+  ],
+  "layers": [
+    "wars"
+  ]
 }
